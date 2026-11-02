@@ -10,8 +10,7 @@
 use leptos::prelude::*;
 
 /// The diagram ids this module owns.
-pub const IDS: &[&str] =
-    &["beacon-mail", "bunker-cache", "current-runner", "dotfiles-links", "ghost-mail", "nur-index"];
+pub const IDS: &[&str] = &["beacon-mail", "bunker-cache", "current-runner", "ghost-mail"];
 
 /// The bare `<svg>` for one of this module's ids, or `None`.
 pub fn diagram(id: &'static str) -> Option<AnyView> {
@@ -19,9 +18,7 @@ pub fn diagram(id: &'static str) -> Option<AnyView> {
         "beacon-mail" => Some(beacon_mail()),
         "bunker-cache" => Some(bunker_cache()),
         "current-runner" => Some(current_runner()),
-        "dotfiles-links" => Some(dotfiles_links()),
         "ghost-mail" => Some(ghost_mail()),
-        "nur-index" => Some(nur_index()),
         _ => None,
     }
 }
@@ -450,200 +447,6 @@ fn current_runner() -> AnyView {
             <rect class="gfx-badge" x="110" y="338" width="540" height="40" rx="6" />
             <text class="gfx-badge-text" x="380" y="363" text-anchor="middle">
                 "RESULTS STAY LOCAL — NO TELEMETRY, NOTHING IS SENT ANYWHERE"
-            </text>
-        </svg>
-    }
-    .into_any()
-}
-
-/// Dotfiles: the deployment flow — repo files are mapped by the
-///
-/// `qonfig.yaml` link plan onto their `$HOME` targets under the
-/// XDG convention, while the Nix flake's `userEnvironment`
-/// builds the tool set. Counts and targets per `qonfig.yaml`
-///
-/// and `flake.nix`.
-fn dotfiles_links() -> AnyView {
-    view! {
-        <svg
-            class="gfx"
-            viewBox="0 0 760 384"
-            role="img"
-            aria-label="Diagram: Dotfiles deployment — files in the repository pass through the qonfig.yaml link plan (link, clean, create, shell steps) into their $HOME targets under $XDG_CONFIG_HOME, while the Nix flake's userEnvironment package set is built alongside."
-        >
-            <text class="gfx-head" x="380" y="26" text-anchor="middle">
-                "REPO FILES → LINK PLAN → $HOME"
-            </text>
-            <rect class="gfx-panel" x="8" y="48" width="220" height="176" rx="6" />
-            <text class="gfx-head" x="118" y="72" text-anchor="middle">
-                "DOTFILES REPO"
-            </text>
-            <text class="gfx-text" x="24" y="100">
-                ".config/ — 800+ app dirs"
-            </text>
-            <text class="gfx-text" x="24" y="126">
-                "bashrc · zshrc"
-            </text>
-            <text class="gfx-text" x="24" y="152">
-                "tmux · sesh · neovide"
-            </text>
-            <text class="gfx-text" x="24" y="178">
-                "Diver · zed · kitty (force)"
-            </text>
-            <text class="gfx-note" x="24" y="204">
-                "flake.nix alongside"
-            </text>
-            <line class="gfx-arrow" x1="232" y1="136" x2="252" y2="136" />
-            <circle class="gfx-pulse" cx="236" cy="136" r="3.5" />
-            <rect class="gfx-panel" x="256" y="48" width="240" height="176" rx="6" />
-            <text class="gfx-head" x="376" y="72" text-anchor="middle">
-                "QONFIG.YAML LINK PLAN"
-            </text>
-            <text class="gfx-text" x="272" y="100">
-                "link — 25 targets"
-            </text>
-            <text class="gfx-text" x="272" y="126">
-                "create parents · relink stale"
-            </text>
-            <text class="gfx-text" x="272" y="152">
-                "clean — ~ and ~/.config"
-            </text>
-            <text class="gfx-text" x="272" y="178">
-                "create — ~/Downloads"
-            </text>
-            <text class="gfx-text" x="272" y="204">
-                "shell — submodule + ssh setup"
-            </text>
-            <line class="gfx-arrow" x1="500" y1="136" x2="520" y2="136" />
-            <circle
-                class="gfx-pulse"
-                cx="504"
-                cy="136"
-                r="3.5"
-                style="animation-delay:0.8s"
-            />
-            <rect class="gfx-panel" x="524" y="48" width="228" height="176" rx="6" />
-            <text class="gfx-head" x="638" y="72" text-anchor="middle">
-                "$HOME TARGETS"
-            </text>
-            <text class="gfx-text" x="540" y="100">
-                "~/.config/tmux/tmux.conf"
-            </text>
-            <text class="gfx-text" x="540" y="126">
-                "~/.config/diver"
-            </text>
-            <text class="gfx-text" x="540" y="152">
-                "~/.wezterm.lua"
-            </text>
-            <text class="gfx-text" x="540" y="178">
-                "~/.bashrc_user · ~/.zshrc_user"
-            </text>
-            <text class="gfx-note" x="540" y="204">
-                "macOS-only links gated by if:"
-            </text>
-            <rect class="gfx-panel" x="8" y="248" width="744" height="64" rx="6" />
-            <text class="gfx-head" x="380" y="274" text-anchor="middle">
-                "NIX FLAKE — userEnvironment"
-            </text>
-            <text class="gfx-note" x="380" y="296" text-anchor="middle">
-                "buildEnv package set per system (x86_64-linux full · aarch64-linux reduced) — quickstart: nix flake update, then nix develop"
-            </text>
-            <rect class="gfx-badge" x="100" y="328" width="560" height="40" rx="6" />
-            <text class="gfx-badge-text" x="380" y="353" text-anchor="middle">
-                "TARGETS LIVE UNDER $XDG_CONFIG_HOME (~/.config) BY CONVENTION"
-            </text>
-        </svg>
-    }
-    .into_any()
-}
-
-/// NUR: the index flow — `repos.json` registers 581 community
-///
-/// repositories; evaluating `default.nix` resolves each into the
-/// `nur.repos.<name>.<package>` namespace at pinned revisions,
-/// and packages build from source, unreviewed by Nixpkgs.
-fn nur_index() -> AnyView {
-    view! {
-        <svg
-            class="gfx"
-            viewBox="0 0 760 336"
-            role="img"
-            aria-label="Diagram: NUR's index flow — repos.json registers 581 community repositories including Qompass AI's own; evaluation resolves them into the nur.repos attribute namespace at locked revisions; consumers install packages that build from source and are not reviewed by Nixpkgs members."
-        >
-            <text class="gfx-head" x="380" y="26" text-anchor="middle">
-                "ONE INDEX — 581 COMMUNITY REPOSITORIES"
-            </text>
-            <rect class="gfx-panel" x="8" y="48" width="230" height="168" rx="6" />
-            <text class="gfx-head" x="123" y="72" text-anchor="middle">
-                "repos.json"
-            </text>
-            <text class="gfx-text" x="24" y="100">
-                "each entry: a git url"
-            </text>
-            <text class="gfx-text" x="24" y="126">
-                "file · branch · submodules"
-            </text>
-            <rect class="gfx-hot" x="24" y="140" width="198" height="40" rx="6" />
-            <text class="gfx-text" x="123" y="164" text-anchor="middle">
-                "qompassai → nur-packages"
-            </text>
-            <text class="gfx-note" x="24" y="202">
-                "this fork's own entry"
-            </text>
-            <line class="gfx-arrow" x1="242" y1="132" x2="258" y2="132" />
-            <circle class="gfx-pulse" cx="246" cy="132" r="3.5" />
-            <rect class="gfx-panel" x="262" y="48" width="228" height="168" rx="6" />
-            <text class="gfx-head" x="376" y="72" text-anchor="middle">
-                "EVALUATION"
-            </text>
-            <text class="gfx-text" x="278" y="100">
-                "default.nix imports each repo"
-            </text>
-            <text class="gfx-text" x="278" y="126">
-                "repos // repoOverrides"
-            </text>
-            <text class="gfx-text" x="278" y="152">
-                "nur.repos.<name>.<pkg>"
-            </text>
-            <text class="gfx-note" x="278" y="178">
-                "repos.json.lock pins revisions"
-            </text>
-            <text class="gfx-note" x="278" y="202">
-                "updated by bin/nur update"
-            </text>
-            <line class="gfx-arrow" x1="494" y1="132" x2="510" y2="132" />
-            <circle
-                class="gfx-pulse"
-                cx="498"
-                cy="132"
-                r="3.5"
-                style="animation-delay:0.8s"
-            />
-            <rect class="gfx-panel" x="514" y="48" width="238" height="168" rx="6" />
-            <text class="gfx-head" x="633" y="72" text-anchor="middle">
-                "YOUR PACKAGE SET"
-            </text>
-            <text class="gfx-text" x="530" y="100">
-                "overlay / legacyPackages"
-            </text>
-            <text class="gfx-text" x="530" y="126">
-                "NixOS + Home Manager modules"
-            </text>
-            <text class="gfx-text" x="530" y="152">
-                "nix-shell -p nur.repos.…"
-            </text>
-            <text class="gfx-note" x="530" y="178">
-                "find packages at"
-            </text>
-            <text class="gfx-note" x="530" y="202">
-                "nur.nix-community.org"
-            </text>
-            <rect class="gfx-badge" x="100" y="240" width="560" height="40" rx="6" />
-            <text class="gfx-badge-text" x="380" y="265" text-anchor="middle">
-                "PACKAGES BUILD FROM SOURCE — NOT REVIEWED BY NIXPKGS MEMBERS"
-            </text>
-            <text class="gfx-note" x="380" y="312" text-anchor="middle">
-                "Qompass AI's fork of nix-community/NUR — the index is upstream's design, the entry above is Qompass's"
             </text>
         </svg>
     }
