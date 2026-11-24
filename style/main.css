@@ -3982,6 +3982,11 @@ a.download-box .download-state {
   cursor: pointer;
   white-space: nowrap;
 }
+.stepper-prev:disabled,
+.stepper-next:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 .stepper-range {
   flex: 1;
   accent-color: var(--cherenkov);

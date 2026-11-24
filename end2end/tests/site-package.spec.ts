@@ -205,6 +205,44 @@ test('(d) the hero canvas is present and the qubit runs without errors', async (
   expect(errors).toEqual([]);
 });
 
+test('(e) the step-by-step explainer advances on a page reached by navigation', async ({ page }) => {
+  // Reached by navigation, not by load: the Leptos router inserts
+  // the explainer client-side, and the vendored stepper script must
+  // enhance it on insertion. (The Fleet 1.0 bug bound only at page
+  // load, leaving every routed-to page's stepper dead.)
+  await page.goto('/solutions');
+  // Let hydration settle so the click below is a client-side
+  // navigation, not a full page load.
+  await page.waitForLoadState('networkidle');
+  await page.click('.cs-directory a.cs-solution[href="/solutions/phlow-mcp-server"]');
+  await expect(page.locator('[data-stepper]')).toHaveCount(1);
+  const count = page.locator('[data-stepper-count]');
+  const total = Number((await count.innerText()).match(/of (\d+)/)?.[1]);
+  expect(total).toBeGreaterThanOrEqual(3);
+  const prev = page.locator('[data-stepper-prev]');
+  const next = page.locator('[data-stepper-next]');
+  await expect(count).toHaveText(`Step 1 of ${total}`);
+  await expect(prev).toBeDisabled();
+  // Next advances one step, and the panel follows the indicator.
+  await next.click();
+  await expect(count).toHaveText(`Step 2 of ${total}`);
+  await expect(page.locator('[data-stepper-panel].is-active .stepper-title')).toHaveText('How it works');
+  // A numbered marker jumps straight to the last step.
+  await page.locator('button[data-stepper-marker]').nth(total - 1).click();
+  await expect(count).toHaveText(`Step ${total} of ${total}`);
+  await expect(next).toBeDisabled();
+  // Prev steps back one.
+  await prev.click();
+  await expect(count).toHaveText(`Step ${total - 1} of ${total}`);
+  // The slider scrubs back to the first step.
+  await page.locator('[data-stepper-range]').evaluate((el) => {
+    (el as HTMLInputElement).value = '0';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await expect(count).toHaveText(`Step 1 of ${total}`);
+  await expect(prev).toBeDisabled();
+});
+
 test('(d) reduced motion: hero present, static, without errors', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
