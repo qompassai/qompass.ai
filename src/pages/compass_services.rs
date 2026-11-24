@@ -1748,7 +1748,7 @@ mod tests {
             ("vongola", Some("vongola-mcp")),
         ];
         for s in SOLUTIONS.iter().filter(|s| s.class == Class::Mcp) {
-            let want = crates.iter().find(|(slug, _)| *slug == s.slug).map(|(_, c)| *c);
+            let want = crates.iter().find(|(slug, _)| *slug == s.slug).and_then(|(_, c)| *c);
             assert_eq!(s.crate_name(), want, "{}", s.name);
             assert_eq!(
                 s.crate_href(),
