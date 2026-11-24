@@ -17,12 +17,16 @@ use leptos_meta::Title;
 /// ruling, 2026-10-13) — it appears on this page only as a tracker entry.
 /// The two Journal of Investigative Medicine DOIs are abstract-supplement
 /// containers, not works: the individual abstracts from those supplements
-/// carry their own records and render as their own cards.
+/// carry their own records and render as their own cards. The 2022
+/// "Rosie-O" record is excluded by Owner ruling (2026-11-24): of the two
+/// Hugging Face dataset records, the 2023 "Rosio-O" (10.57967/hf/2081)
+/// is the one of record.
 const CARD_EXCLUDED_DOIS: &[&str] = &[
     "10.1097/corr.0000000000003001",
     "10.48448/kwd5-1j32",
     "10.1136/jim-2022-mw",
     "10.1136/jim-2022-wrmc",
+    "10.57967/hf/2090",
 ];
 const CARD_EXCLUDED_TITLES: &[&str] = &["First, Do No Harm: On Making AI Safe, Secure and Trustworthy"];
 
