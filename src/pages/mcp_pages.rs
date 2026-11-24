@@ -438,8 +438,9 @@ pub const MCP_DETAILS: &[McpDetail] = &[
         "seahawk",
         None,
         Some(
-            "Seahawk is a lab broker: it runs on Qompass infrastructure in front of a \
-             live Unreal Editor, under token auth. It is not distributed as a bundle, \
+            "Seahawk is a lab broker: it runs on Qompass infrastructure in front of the \
+             applications it drives — today a live Unreal Editor and a pinned Blender \
+             session — under token auth. It is not distributed as a bundle, \
              and this page does not publish a client config for it.",
         ),
         &[
@@ -447,13 +448,18 @@ pub const MCP_DETAILS: &[McpDetail] = &[
             tool("gui_ground"),
             tool("gui_observe"),
         ],
-        Some("Seahawk's own surface is 14 tools: the brokered Unreal toolset calls (reached through its curated, decide()-gated surface — the downstream census counted 830 tools across 52 toolsets) plus the three gui_* computer-use tools above, gated and benchmarked in the S5 round (2026-10-28)."),
-        "The estate's born-modern broker for Unreal Engine 5.8's built-in MCP server: \
-         token auth, a curated tool surface, execute-class tools default-deny through \
-         a deterministic decide() gate, and an append-only operation log. S4 opened \
-         computer use across the stack through the same gated surface. Lab-only; \
-         registry publication is not authorized, and the broker cannot firewall \
-         Epic's raw editor port — lab discipline is the recorded mitigation.",
+        Some("Seahawk's own surface is pack-composed: the broker core (status, surface, op log), the brokered Unreal toolset calls (reached through its curated, decide()-gated surface — the downstream census counted 830 tools across 52 toolsets), the blender.* tools brokered from the pinned Blender session's stroke-data addon, per-application gui.<app> observe/actuate tools for registered applications, code.feedback from the estate's language tooling, and the three broker-level gui_* computer-use tools above, gated and benchmarked in the S5 round (2026-10-28)."),
+        "The estate's born-modern automation broker for game engines and creative \
+         GUIs: it drives applications through their own scripting and automation \
+         interfaces, behind token auth, a curated tool surface, execute- and \
+         actuate-class tools default-deny through a deterministic decide() gate, \
+         and an append-only operation log. It began as the broker for Unreal \
+         Engine 5.8's built-in MCP server; the same gated surface now drives \
+         Blender — a brokered stroke-data provider on a pinned 5.3.0 session, \
+         with per-application observe/actuate computer use — and registration \
+         extends it to other engines and GUIs of the same class. Lab-only; the \
+         broker cannot firewall an application's own raw ports — lab discipline \
+         is the recorded mitigation.",
     ),
     detail(
         "slipway",
