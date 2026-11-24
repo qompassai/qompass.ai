@@ -738,12 +738,12 @@ not mechanically renamed. Primary conceptual source:
 Language/tool references (reviewed 2026-09-23; use documentation matching your
 pinned version):
 
-- **[C1]** [WG14 public C11 draft, foundational C semantics; C17 profile used here](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf)
+- **[C1]** [WG14 public C11 draft, foundational C semantics; C17 profile used here](https://port70.net/~nsz/c/c11/n1570.pdf)
 - **[C2]** [Clang AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html)
 - **[C3]** [GCC instrumentation and hardening options](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)
 - **[C4]** [Clang UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)
 - **[C5]** [POSIX specification, process and file interfaces](https://pubs.opengroup.org/onlinepubs/9799919799/)
-- **[C6]** [WG14 C23 draft](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf)
+- **[C6]** [WG14 C23 draft](https://port70.net/~nsz/c/c23/n3096.pdf)
 
 The numeric limits, naming choices, function-size review threshold, and example
 API are this guide's policy choices, not claims that the language specification

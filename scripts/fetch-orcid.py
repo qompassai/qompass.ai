@@ -14,6 +14,18 @@ import urllib.request
 ORCID = sys.argv[1] if len(sys.argv) > 1 else "0000-0002-0302-4812"
 URL = f"https://pub.orcid.org/v3.0/{ORCID}/works"
 
+# DOIs ORCID carries (via its Web of Science / Publons feed) that no
+# registry resolves — Crossref, DataCite, and doi.org all return 404
+# for them (checked 2026-11-24). Emitting one would put a dead DOI
+# link on the page, so the doi field is blanked for exactly these and
+# the works fall back to their record URLs. Matched case-insensitively:
+# DOIs are case-insensitive and the record's casing varies.
+UNRESOLVED_DOIS = {
+    "10.1136/jim-2022-erm.154",
+    "10.1136/jim-2022-erm.224",
+    "10.1136/jim-2022-mw.79",
+}
+
 
 def fetch(url: str) -> dict:
     req = urllib.request.Request(url, headers={"Accept": "application/json"})
@@ -104,6 +116,8 @@ def main() -> int:
                 if url.startswith(prefix):
                     doi = url[len(prefix):]
                     break
+        if doi.lower() in UNRESOLVED_DOIS:
+            doi = ""
         works.append(
             {
                 "title": title,
