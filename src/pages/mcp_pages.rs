@@ -476,7 +476,7 @@ pub const MCP_DETAILS: &[McpDetail] = &[
         Some("Tool names read from the server source (2026-10-28); the published record is crates.io slipway-mcp 1.0.0 (the registry entry ai.qompass/slipway remains 0.1.0)."),
         "Release certification as an MCP server: build a release bundle, check it, \
          and certify it against the channel gates (Google Play, F-Droid, itch) with \
-         device verification. Its first witness-bundle consumer is ache; the \
+         device verification. The \
          light-show Play AAB vs F-Droid APK comparison is its L2 consumer. Four \
          certifications (light-show and ONTrack, Play and F-Droid) remain honestly \
          not_certified, blocked on owner-side items recorded in the repo.",
