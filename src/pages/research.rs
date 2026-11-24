@@ -15,12 +15,24 @@ use leptos_meta::Title;
 /// curated cards in the Publications block (matched here by DOI), and
 /// "First, Do No Harm" is research in progress, not a publication (Matt's
 /// ruling, 2026-10-13) — it appears on this page only as a tracker entry.
-const CARD_EXCLUDED_DOIS: &[&str] = &["10.1097/corr.0000000000003001", "10.48448/kwd5-1j32"];
+/// The two Journal of Investigative Medicine DOIs are abstract-supplement
+/// containers, not works: the individual abstracts from those supplements
+/// carry their own records and render as their own cards.
+const CARD_EXCLUDED_DOIS: &[&str] = &[
+    "10.1097/corr.0000000000003001",
+    "10.48448/kwd5-1j32",
+    "10.1136/jim-2022-mw",
+    "10.1136/jim-2022-wrmc",
+];
 const CARD_EXCLUDED_TITLES: &[&str] = &["First, Do No Harm: On Making AI Safe, Secure and Trustworthy"];
 
-/// Whether an ORCID-snapshot work becomes a publication card.
+/// Whether an ORCID-snapshot work becomes a publication card. DOIs are
+/// case-insensitive, and the snapshot preserves the record's own casing,
+/// so the exclusion match does too.
 fn card_included(work: &crate::orcid_data::Work) -> bool {
-    work.kind != "software" && !CARD_EXCLUDED_DOIS.contains(&work.doi) && !CARD_EXCLUDED_TITLES.contains(&work.title)
+    work.kind != "software"
+        && !CARD_EXCLUDED_DOIS.iter().any(|d| d.eq_ignore_ascii_case(work.doi))
+        && !CARD_EXCLUDED_TITLES.contains(&work.title)
 }
 
 /// The format a work's record states, if any: its ORCID work type, refined
