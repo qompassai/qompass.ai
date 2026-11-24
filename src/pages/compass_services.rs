@@ -180,6 +180,17 @@ const fn slug_mark(slug: &str) -> Option<&'static str> {
         b"nur" => "/img/projects/nur.webp",
         b"qjp" => "/img/projects/qjp.webp",
         b"moonwalk" => "/img/projects/moonwalk.webp",
+        b"bloch" => "/img/projects/bloch.webp",
+        b"broadside" => "/img/projects/broadside.webp",
+        b"cartone" => "/img/projects/cartone.webp",
+        b"lupin" => "/img/projects/lupin.webp",
+        b"meister" => "/img/projects/meister.webp",
+        b"periscope" => "/img/projects/periscope.webp",
+        b"phaedrus" => "/img/projects/phaedrus.webp",
+        b"seahawk" => "/img/projects/seahawk.webp",
+        b"slipway" => "/img/projects/slipway.webp",
+        b"tackle" => "/img/projects/tackle.webp",
+        b"theodolite" => "/img/projects/theodolite.webp",
         _ => return None,
     })
 }
@@ -208,11 +219,11 @@ const ROCK: Option<&str> = Some("0.1.0-1");
 /// modules (crates.io: none published). Cardinal assignments are the
 /// Owner's remap, fully ruled 2026-10-25: North 2 (the flagships),
 /// East 7 + the two later East additions (Moonwalk, Telco-Admin),
-/// South 28 (platform/runtime), West 6 (MCP entire). rose.nvim has no version: the
+/// South 28 (platform/runtime), West 17 (MCP entire). rose.nvim has no version: the
 /// repository is archived (GitHub refuses it a release) and rose now
 /// lives inside Diver. The telco-admin practice quizzes live on this
 /// site — their `href` is their own page — and carry no version.
-pub const SOLUTIONS: [Solution; 45] = [
+pub const SOLUTIONS: [Solution; 56] = [
     sol("Diver", "diver", "https://github.com/qompassai/Diver", N, Class::App, V1, "Your blazingly fast everything editor."),
     sol("Rose.nvim", "rose-nvim", "https://github.com/qompassai/rose.nvim", N, Class::App, None, "The archived Neovim front end for Rose; Rose now lives inside Diver."),
     sol("Blaze-TS.nvim", "blaze-ts-nvim", "https://github.com/qompassai/blaze-ts.nvim", E, Class::App, V1, "A tree-sitter grammar for the Mojo programming language, packaged as a Neovim plugin."),
@@ -252,12 +263,23 @@ pub const SOLUTIONS: [Solution; 45] = [
     sol("Diver-Security", "diver-security", "https://luarocks.org/modules/phaedrusflow/diver-security", S, Class::Package, ROCK, "Diver security toolkit: security.* RCE/MiTM/zombie/supply-chain guards, red/blue suites, pass integration, Ghidra bridge, PQC tokens."),
     sol("Diver-Utils", "diver-utils", "https://luarocks.org/modules/phaedrusflow/diver-utils", S, Class::Package, ROCK, "Diver foundations: shared utility library (utils.*), tools.*, plus the shared primitives other diver rocks build on."),
     sol("Hyprlua", "hyprlua", "https://luarocks.org/modules/phaedrusflow/hyprlua", S, Class::Package, ROCK, "LuaCATS annotations for the Hyprland 0.55+ Lua config API."),
-    sol("Vongola", "vongola", "https://github.com/qompassai/vongola", W, Class::App, V1, "A secure, performant reverse-proxy server for your deep tech needs."),
+    sol("Vongola", "vongola", "https://github.com/qompassai/vongola", W, Class::Mcp, Some("1.0.1"), "Read-only operator instrumentation for the Vongola TLS gateway — the secure, performant reverse-proxy server."),
     sol("Bunker", "bunker", "https://github.com/qompassai/bunker", W, Class::App, V1, "An Attic-based Nix binary cache with hybrid Ed25519 + ML-DSA-65 narinfo signing."),
-    sol("Eigenstyle", "eigenstyle", "https://github.com/qompassai/eigenstyle", W, Class::Mcp, V1, "Your voice profile as a tool — a Rust workspace (MCP server, TUI, and GPUI GUI) over a measured writing fingerprint."),
-    sol("Fathom", "fathom", "https://github.com/qompassai/fathom", W, Class::Mcp, V1, "Spec-led Rust port of REA — a reverse-engineering tool provider for agents (MCP/A2A), with evidence-carrying findings and a fail-closed policy gate."),
-    sol("Lumen", "lumen", "https://github.com/qompassai/lumen", W, Class::Mcp, V1, "Lux in motu — a deterministic cross-media conversion engine (2D art, 3D models, engine packages), served over MCP; atelier's image lane folded in (2026-10-27)."),
-    sol("Phlow MCP Server", "phlow-mcp-server", "https://github.com/qompassai/phlow#mcp-wire-contract", W, Class::Mcp, V1, "Phlow's MCP server surface: one safe runtime shared with the CLI and TUI, over the MCP wire contract."),
+    sol("Eigenstyle", "eigenstyle", "https://github.com/qompassai/eigenstyle", W, Class::Mcp, Some("1.0.4"), "Your voice profile as a tool — a Rust workspace (MCP server, TUI, and GPUI GUI) over a measured writing fingerprint."),
+    sol("Fathom", "fathom", "https://github.com/qompassai/fathom", W, Class::Mcp, Some("1.0.0"), "Spec-led Rust port of REA — a reverse-engineering tool provider for agents (MCP/A2A), with evidence-carrying findings and a fail-closed policy gate."),
+    sol("Lumen", "lumen", "https://github.com/qompassai/lumen", W, Class::Mcp, Some("2.1.1"), "Lux in motu — a deterministic cross-media conversion engine (2D art, 3D models, engine packages), served over MCP; atelier's image lane folded in (2026-10-27)."),
+    sol("Phlow MCP Server", "phlow-mcp-server", "https://github.com/qompassai/phlow#mcp-wire-contract", W, Class::Mcp, Some("1.0.0"), "Phlow's MCP server surface: one safe runtime shared with the CLI and TUI, over the MCP wire contract."),
+    sol("Bloch", "bloch", "https://github.com/qompassai/bloch", W, Class::Mcp, Some("1.0.4"), "Roadmaps, lessons, and memory — the estate's learning record: lessons_search and the memory_propose / memory_promote gate for the fleet's lessons."),
+    sol("Broadside", "broadside", "https://github.com/qompassai/broadside", W, Class::Mcp, Some("1.0.0"), "This website as a tool — deterministic build, verify, and deploy for qompass.ai: signed JWKS, receipts, and the honeypot."),
+    sol("Cartone", "cartone", "https://github.com/qompassai/cartone", W, Class::Mcp, Some("0.1.0"), "Generation broker — a job queue and per-job cost ledger over image, video, and TTS routes."),
+    sol("Lupin", "lupin", "https://github.com/qompassai/lupin", W, Class::Mcp, Some("1.0.0"), "Revenue alignment across the Qompass and NTRanch lanes: opportunity ledger, capability matching, and pipeline summary."),
+    sol("Meister", "meister", "https://github.com/qompassai/meister", W, Class::Mcp, Some("0.5.0"), "SFW game maker — authoring and project state for SFW games, with a live lane gate."),
+    sol("Periscope", "periscope", "https://github.com/qompassai/periscope", W, Class::Mcp, Some("1.0.0"), "Neovim broker — a broker into a live Neovim/Diver config: LSP, formatters, linters, DAP, and MATE shared attention."),
+    sol("Phaedrus", "phaedrus", "https://github.com/qompassai/phaedrus", W, Class::Mcp, Some("1.0.0"), "Research feed — literature-watch findings, watchlist, and revenue-candidate drafts."),
+    sol("Seahawk", "seahawk", "https://github.com/qompassai/seahawk", W, Class::Mcp, Some("1.0.3"), "Broker for Unreal Engine's built-in MCP server: token auth, execute-class default-deny through decide(), append-only op log · lab-only."),
+    sol("Slipway", "slipway", "https://github.com/qompassai/slipway", W, Class::Mcp, Some("1.0.0"), "Release certification — Android build, sign, verify, install, and release with measured certification gates."),
+    sol("Tackle", "tackle", "https://github.com/qompassai/tackle", W, Class::Mcp, Some("0.3.0"), "Editor broker — Unity first, Godot later: a live game-editor broker (a committed batch is exactly one undo step); the server tree is now at 0.3.2."),
+    sol("Theodolite", "theodolite", "https://github.com/qompassai/theodolite", W, Class::Mcp, Some("1.0.1"), "Headless LSP bridge — pinned language-server sessions as bounded read tools; read-only by design, no format or lint tools."),
 ];
 
 /// The solution whose page is `/solutions/<slug>`, if any.
@@ -1483,7 +1505,7 @@ mod tests {
     #[test]
     fn the_completed_membership_counts_and_links_are_sound() {
         let counts: Vec<usize> = (0..4).map(|c| solutions_of(c).count()).collect();
-        assert_eq!(counts, vec![2, 9, 28, 6]);
+        assert_eq!(counts, vec![2, 9, 28, 17]);
         for (i, s) in SOLUTIONS.iter().enumerate() {
             assert!(s.cardinal < CARDINALS.len(), "{}", s.name);
             assert!(
@@ -1524,11 +1546,37 @@ mod tests {
     }
 
     #[test]
-    fn github_solutions_carry_v1_00_except_the_archived_rose_nvim() {
+    fn github_solutions_carry_their_published_versions() {
+        // The MCP servers carry their MCP Registry listing versions
+        // (the roster refresh of 2026-11-23, read against the live
+        // Registry); every other GitHub solution carries the v1.00
+        // release of 2026-10-15 — except the archived rose.nvim,
+        // which carries none.
+        let registry_versions: [(&str, &str); 16] = [
+            ("bloch", "1.0.4"),
+            ("broadside", "1.0.0"),
+            ("cartone", "0.1.0"),
+            ("eigenstyle", "1.0.4"),
+            ("fathom", "1.0.0"),
+            ("lumen", "2.1.1"),
+            ("lupin", "1.0.0"),
+            ("meister", "0.5.0"),
+            ("periscope", "1.0.0"),
+            ("phaedrus", "1.0.0"),
+            ("phlow-mcp-server", "1.0.0"),
+            ("seahawk", "1.0.3"),
+            ("slipway", "1.0.0"),
+            ("tackle", "0.3.0"),
+            ("theodolite", "1.0.1"),
+            ("vongola", "1.0.1"),
+        ];
         for s in SOLUTIONS.iter().filter(|s| s.href.starts_with(GITHUB)) {
             if s.slug == "rose-nvim" {
                 assert_eq!(s.version, None);
                 assert_eq!(s.version_href(), None);
+            } else if s.class == Class::Mcp {
+                let want = registry_versions.iter().find(|(slug, _)| *slug == s.slug).map(|(_, v)| *v);
+                assert_eq!(s.version, want, "{}", s.name);
             } else {
                 assert_eq!(s.version, Some("1.00"), "{}", s.name);
             }
@@ -1536,10 +1584,11 @@ mod tests {
         let release = |slug| solution_page(slug).and_then(Solution::version_href);
         assert_eq!(release("qssl").as_deref(), Some("https://github.com/qompassai/qssl/releases/tag/v1.00"));
         assert_eq!(release("diver").as_deref(), Some("https://github.com/qompassai/Diver/releases/tag/v1.00"));
+        assert_eq!(release("lumen").as_deref(), Some("https://github.com/qompassai/lumen/releases/tag/v2.1.1"));
         // The fragment on the href is not part of the repository.
         assert_eq!(
             release("phlow-mcp-server").as_deref(),
-            Some("https://github.com/qompassai/phlow/releases/tag/v1.00")
+            Some("https://github.com/qompassai/phlow/releases/tag/v1.0.0")
         );
     }
 
@@ -1570,8 +1619,8 @@ mod tests {
     #[test]
     fn the_classes_divide_the_fleet() {
         let count = |class| SOLUTIONS.iter().filter(|s| s.class == class).count();
-        assert_eq!(count(Class::App), 29);
-        assert_eq!(count(Class::Mcp), 4);
+        assert_eq!(count(Class::App), 28);
+        assert_eq!(count(Class::Mcp), 16);
         assert_eq!(count(Class::Package), 12);
         // Every package is a LuaRocks module; every MCP server lives on GitHub.
         assert!(SOLUTIONS
@@ -1628,8 +1677,29 @@ mod tests {
             ["Flagship", "Education", "Platform", "MCP"]
         );
         // West is MCP entire: every West solution is an MCP-class
-        // server or a server-bearing app (Vongola, Bunker).
+        // server or a server-bearing app (Bunker).
         let west: Vec<&str> = solutions_of(W).map(|s| s.slug).collect();
-        assert_eq!(west, ["vongola", "bunker", "eigenstyle", "fathom", "lumen", "phlow-mcp-server"]);
+        assert_eq!(
+            west,
+            [
+                "vongola",
+                "bunker",
+                "eigenstyle",
+                "fathom",
+                "lumen",
+                "phlow-mcp-server",
+                "bloch",
+                "broadside",
+                "cartone",
+                "lupin",
+                "meister",
+                "periscope",
+                "phaedrus",
+                "seahawk",
+                "slipway",
+                "tackle",
+                "theodolite"
+            ]
+        );
     }
 }
