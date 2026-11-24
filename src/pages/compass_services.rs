@@ -129,6 +129,30 @@ impl Solution {
     pub const fn mark(&self) -> Option<&'static str> {
         slug_mark(self.slug)
     }
+
+    /// The crates.io package this server publishes as, where it
+    /// publishes one (see `slug_crate` for the three that do not).
+    pub const fn crate_name(&self) -> Option<&'static str> {
+        slug_crate(self.slug)
+    }
+
+    /// The server's crates.io page, where the estate publishes the
+    /// crate.
+    pub fn crate_href(&self) -> Option<String> {
+        self.crate_name().map(|name| format!("https://crates.io/crates/{name}"))
+    }
+
+    /// The server's MCP Registry listing, as recorded in the roster
+    /// table (the phlow MCP server's roster name is `phlow`). Every
+    /// Registry-published server carries one; nothing off the
+    /// roster does.
+    pub fn registry_href(&self) -> Option<&'static str> {
+        if !matches!(self.class, Class::Mcp) {
+            return None;
+        }
+        let key = if self.slug == "phlow-mcp-server" { "phlow" } else { self.slug };
+        MCP_SERVERS.iter().find(|s| s.name == key).and_then(|s| s.registry)
+    }
 }
 
 /// The emblem path for a slug: `/img/projects/<slug>.webp`, spelled out
@@ -191,6 +215,34 @@ const fn slug_mark(slug: &str) -> Option<&'static str> {
         b"slipway" => "/img/projects/slipway.webp",
         b"tackle" => "/img/projects/tackle.webp",
         b"theodolite" => "/img/projects/theodolite.webp",
+        _ => return None,
+    })
+}
+
+/// The crates.io package for a slug, spelled out per server like
+/// the emblem table. Every package here is the estate's own,
+/// published under PhaedrusFlow and verified against the crates.io
+/// record (name, latest version, owner) on 2026-11-24. Three of
+/// the sixteen Registry-published servers are absent on purpose:
+/// fathom, lupin, and periscope publish no estate crate — they
+/// ship as Registry .mcpb bundles — and the crates.io names
+/// `fathom`, `lupin`, and `periscope` belong to other publishers,
+/// so they resolve to None rather than link a stranger's crate.
+const fn slug_crate(slug: &str) -> Option<&'static str> {
+    Some(match slug.as_bytes() {
+        b"bloch" => "blochs",
+        b"broadside" => "broadside-mcp",
+        b"cartone" => "cartone",
+        b"eigenstyle" => "eigenstyle",
+        b"lumen" => "lumen-mcp",
+        b"meister" => "meister",
+        b"phaedrus" => "phaedrus",
+        b"phlow-mcp-server" => "phlow-mcp",
+        b"seahawk" => "seahawk",
+        b"slipway" => "slipway-mcp",
+        b"tackle" => "tackle-mcp",
+        b"theodolite" => "theodolite",
+        b"vongola" => "vongola-mcp",
         _ => return None,
     })
 }
@@ -1667,6 +1719,50 @@ mod tests {
             assert_eq!(s.status, "Published", "{name}");
             assert!(s.href.is_some(), "{name}");
             assert!(s.registry.is_some(), "{name}");
+        }
+    }
+
+    #[test]
+    fn mcp_solutions_link_their_crate_and_registry_listing() {
+        // The estate's crates, verified against crates.io on
+        // 2026-11-24 (owner PhaedrusFlow, latest version on the
+        // released line). fathom, lupin, and periscope publish no
+        // estate crate — the crates.io names are other publishers'
+        // — so they carry no crates link, never a stranger's.
+        let crates: [(&str, Option<&str>); 16] = [
+            ("bloch", Some("blochs")),
+            ("broadside", Some("broadside-mcp")),
+            ("cartone", Some("cartone")),
+            ("eigenstyle", Some("eigenstyle")),
+            ("fathom", None),
+            ("lumen", Some("lumen-mcp")),
+            ("lupin", None),
+            ("meister", Some("meister")),
+            ("periscope", None),
+            ("phaedrus", Some("phaedrus")),
+            ("phlow-mcp-server", Some("phlow-mcp")),
+            ("seahawk", Some("seahawk")),
+            ("slipway", Some("slipway-mcp")),
+            ("tackle", Some("tackle-mcp")),
+            ("theodolite", Some("theodolite")),
+            ("vongola", Some("vongola-mcp")),
+        ];
+        for s in SOLUTIONS.iter().filter(|s| s.class == Class::Mcp) {
+            let want = crates.iter().find(|(slug, _)| *slug == s.slug).map(|(_, c)| *c);
+            assert_eq!(s.crate_name(), want, "{}", s.name);
+            assert_eq!(
+                s.crate_href(),
+                want.map(|name| format!("https://crates.io/crates/{name}")),
+                "{}",
+                s.name
+            );
+            // Every Registry-published server links its listing.
+            assert!(s.registry_href().is_some(), "{}", s.name);
+        }
+        // Nothing off the MCP class borrows a listing or a crate.
+        for s in SOLUTIONS.iter().filter(|s| s.class != Class::Mcp) {
+            assert_eq!(s.crate_name(), None, "{}", s.name);
+            assert_eq!(s.registry_href(), None, "{}", s.name);
         }
     }
 

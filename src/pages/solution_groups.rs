@@ -34,6 +34,12 @@ fn ClassEntry(solution: &'static Solution) -> impl IntoView {
                     .is_some()
                     .then(|| view! { <span>"Version " {version_link(solution)}</span> })}
                 <a href=solution.href>{source_label}</a>
+                {solution
+                    .crate_href()
+                    .map(|href| view! { <a href=href>"crates.io"</a> })}
+                {solution
+                    .registry_href()
+                    .map(|href| view! { <a href=href>"MCP Registry"</a> })}
             </p>
         </article>
     }
