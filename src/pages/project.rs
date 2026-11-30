@@ -17,6 +17,7 @@
 //! degraded, never broken.
 use crate::app_data::{app_guide, AppGuide, GuideControl, GuideEntry, GuideVisual};
 use crate::pages::compass_services::{solution_page, version_link, Solution, CARDINALS};
+use crate::pages::fathom_doc_data::LIVE_TOOLS;
 use crate::pages::stepper::{GuideStepper, SolutionStepper};
 use crate::pages::telco_quizzes::{self, TelcoQuizzes};
 use crate::project_data::{project_page, Benchmark};
@@ -712,6 +713,50 @@ fn SolutionPage(solution: &'static Solution) -> impl IntoView {
                         }
                     })
                     .collect_view()}
+                {(solution.slug == "fathom")
+                    .then(|| {
+                        view! {
+                            <section class="study-section">
+                                <p class="band-label">"THE TOOL CALLING LIST"</p>
+                                <p>
+                                    "Every tool fathom registers and answers today, as registered in its source (main, read 2026-11-30): 197 tools — 110 Read, 59 Execute, 28 Observe. A launch serves a profile of this catalog: the default core profile serves the eight discovery and evidence tools, named packs add one lane each (ghidra, games, art, js, managed, media, observe, web), and the full profile serves the whole list. One further registered tool, list_open_programs, answers not-implemented by design — fathom is stateless per call. The full documentation, including the Ghidra parity program, is on "
+                                    <a href="/solutions/mcp/fathom">"Fathom's MCP page"</a>
+                                    "."
+                                </p>
+                                <figure class="bench">
+                                    <div class="bench-scroll">
+                                        <table class="bench-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>"Tool"</th>
+                                                    <th>"Class"</th>
+                                                    <th>"Provider"</th>
+                                                    <th>"What it does"</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {LIVE_TOOLS
+                                                    .iter()
+                                                    .map(|t| {
+                                                        view! {
+                                                            <tr>
+                                                                <td>
+                                                                    <code>{t.name}</code>
+                                                                </td>
+                                                                <td>{t.class}</td>
+                                                                <td>{t.provider}</td>
+                                                                <td>{t.desc}</td>
+                                                            </tr>
+                                                        }
+                                                    })
+                                                    .collect_view()}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </figure>
+                            </section>
+                        }
+                    })}
                 <BenchmarksSection slug=solution.slug />
                 {(!crate::pages::compass_services::solution_references(solution.slug)
                     .is_empty())
