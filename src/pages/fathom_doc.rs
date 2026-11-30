@@ -1,8 +1,8 @@
 //! Fathom's complete tool documentation, in three states — live,
 //! building, planned — plus the deferred-by-design remainder.
 //!
-//! Sources: the tool registrations in fathom's own source (read
-//! 2026-10-20, including the three il2cpp tools landed by Stage A)
+//! Sources: the tool registrations in fathom's own source (main at
+//! 3ef7b90, read 2026-11-30)
 //! and the Pax-gated parity matrix against the Ghidra-MCP v6.0.0
 //!
 //! The Ghidra report section's program facts come from the parity
@@ -72,10 +72,7 @@ pub fn FathomDoc() -> impl IntoView {
     view! {
         <h2>"Tools — live"</h2>
         <p>
-            "Twenty-eight tools are registered in fathom's source and answer today: the \
-             twenty-five of the core census plus the three IL2CPP tools landed by Stage A \
-             (the chart-lift work of 2026-10-20). Descriptions are the tools' own registered \
-             descriptors."
+            "One hundred ninety-seven tools are registered in fathom's source and answer today: the full catalog a full-profile launch serves, across the core spine, the Ghidra engine, and the games, art, JS, managed, media, observe, and web lanes. A default launch serves the eight core tools; named packs add one lane each. One further registered tool, list_open_programs, answers not-implemented by design — fathom is stateless per call and holds no open-program session. Descriptions are the tools' own registered descriptors."
         </p>
         <figure class="bench">
             <div class="bench-scroll">
@@ -288,7 +285,7 @@ mod tests {
 
     #[test]
     fn the_doc_tables_match_their_sources() {
-        assert_eq!(LIVE_TOOLS.len(), 28);
+        assert_eq!(LIVE_TOOLS.len(), 197);
         assert_eq!(GHIDRA_HAVE.len(), 31);
         assert_eq!(G1_TOOLS.len(), 78);
         assert_eq!(G2_TOOLS.len(), 82);
