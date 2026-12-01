@@ -668,7 +668,6 @@ macro_rules! staged_note {
         ))
     };
 }
-use staged_note;
 
 pub const MCP_LINKS: &[McpLinks] = &[
     links(
