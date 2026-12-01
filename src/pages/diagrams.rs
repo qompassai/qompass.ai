@@ -15,8 +15,8 @@
 //!
 //! Diagrams live in per-batch modules (`b0` = the pilot pages, `b1`…
 //! `b5` = the rollout batches, `b6` = the generated pages' shared
-//! diagrams, built with the pilots) so authors never edit shared
-//! files:
+//! diagrams, built with the pilots, `b7` = one diagram per MCP
+//! server page) so authors never edit shared files:
 //! a batch module owns its ids end to end — the `IDS` list below and
 //! the `diagram` match. The registry delegates in batch order. An
 //! unknown id renders nothing: a page ships a diagram only when one
@@ -36,6 +36,7 @@ pub mod b3;
 pub mod b4;
 pub mod b5;
 pub mod b6;
+pub mod b7;
 
 /// The bare `<svg>` for a diagram id (the caller wraps it in the
 /// figure + caption), or `None` when no batch module owns the id.
@@ -47,13 +48,31 @@ pub fn diagram(id: &'static str) -> Option<AnyView> {
         .or_else(|| b4::diagram(id))
         .or_else(|| b5::diagram(id))
         .or_else(|| b6::diagram(id))
+        .or_else(|| b7::diagram(id))
 }
 
 /// Whether any batch module owns this diagram id. The registry's
 /// integrity tests resolve every id a content file names through
 /// this, without constructing views.
 pub fn known(id: &str) -> bool {
-    [b0::IDS, b1::IDS, b2::IDS, b3::IDS, b4::IDS, b5::IDS, b6::IDS].iter().any(|ids| ids.contains(&id))
+    [b0::IDS, b1::IDS, b2::IDS, b3::IDS, b4::IDS, b5::IDS, b6::IDS, b7::IDS].iter().any(|ids| ids.contains(&id))
+}
+
+/// The diagram for one MCP server page, by roster slug — batch 7
+/// owns one per server; see that module for the tracing rule.
+pub fn mcp_diagram(slug: &str) -> Option<AnyView> {
+    b7::for_slug(slug)
+}
+
+/// Whether an MCP server page's diagram is registered, without
+/// building the view (the page tests pin this for every server).
+pub fn mcp_has_diagram(slug: &str) -> bool {
+    b7::has_diagram(slug)
+}
+
+/// The caption for one MCP server page's diagram.
+pub fn mcp_caption(slug: &str) -> &'static str {
+    b7::caption(slug)
 }
 
 /// The diagram a generated solution page (one with no guide TOML)

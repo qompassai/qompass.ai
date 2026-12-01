@@ -17,6 +17,14 @@
 //! compliance" section: the canonical MCP checklist from the
 //! 2026-10-20 Inspector sweep, with this server's status per row
 //! (data in `compliance_data`, generated from the sweep evidence).
+//!
+//! The facts table also carries the server's publication links
+//! (`MCP_LINKS`, verified firsthand 2026-12-01): version of record,
+//! DOI, crates.io package, and the MCP Registry listing with the
+//! version the listing actually carries — a missing link renders
+//! as its named gap, never a silent omission. Each page carries
+//! one concept diagram (batch 7 in `diagrams`), drawn from the
+//! same record this file keeps.
 
 use crate::pages::compass_services::{mcp_display_name, McpServer, McpServers, MCP_SERVERS};
 use crate::pages::compliance_data::{compliance_for, status_word, ChecklistRow, CHECKLIST_ROWS};
@@ -479,7 +487,7 @@ pub const MCP_DETAILS: &[McpDetail] = &[
             tool("slipway_drive_app"),
             tool("slipway_inspect"),
         ],
-        Some("Tool names read from the server source (2026-10-28); the published record is crates.io slipway-mcp 1.0.0 (the registry entry ai.qompass/slipway remains 0.1.0)."),
+        Some("Tool names read from the server source (2026-10-28); the published record is crates.io slipway-mcp 1.1.1, and the registry entry ai.qompass/slipway lists 1.1.1."),
         "Release certification as an MCP server: build a release bundle, check it, \
          and certify it against the channel gates (Google Play, F-Droid, itch) with \
          device verification. The \
@@ -491,10 +499,10 @@ pub const MCP_DETAILS: &[McpDetail] = &[
         "tackle",
         None,
         Some(
-            "Tackle runs as a stdio MCP server from its repository (crate 0.3.2; the \
-             Registry carries the 0.3.0 build). This page does not reproduce a client \
-             config it has not verified against the current release; the repo carries \
-             the launch.",
+            "Tackle runs as a stdio MCP server from its repository (crate tackle-mcp \
+             0.4.1; the Registry lists 0.4.1). This page does not reproduce a client \
+             config it has not verified against the current release; the repo \
+             carries the launch.",
         ),
         &[
             tool_d("tackle_editor_state", "Editor connection state; a clear “no editor connected” when the session is absent"),
@@ -587,6 +595,386 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          unchanged. Usage: vongola-mcp [--config PATH], default ./vongola.yaml.",
     ),
 ];
+
+/// The publication links for one server: its version of record,
+/// DOI, crates.io package, and MCP Registry listing — verified
+/// firsthand on 2026-12-01 (registry and crates.io APIs, doi.org
+/// resolution, and the Zenodo cure record in the estate's files).
+/// A field that is `None` is a named gap, never a silent omission:
+/// the page renders the note in place of the link, and the note
+/// says what closes the gap. Registry honesty rule: `registry_listed`
+/// is the version the Registry's latest listing actually carries —
+/// for the ten `ai.qompass/*` servers that is a November 2026
+/// publication under the earlier version line, and the corrected
+/// republication at each server's version of record is staged and
+/// pending (the 2026-12-01 dns publish was blocked before it ran);
+/// the site never states the version of record as the Registry's.
+pub struct McpLinks {
+    pub slug: &'static str,
+    /// The version of record (the repo's `server.json`), if one exists.
+    pub version: Option<&'static str>,
+    /// Why there is no version of record, when `version` is `None`.
+    pub version_note: Option<&'static str>,
+    /// Why there is no public source link, when the roster has none.
+    pub source_note: Option<&'static str>,
+    /// The active DOI, if a Zenodo record exists for a release.
+    pub doi: Option<&'static str>,
+    /// What the DOI stamps — or, when `doi` is `None`, the gap.
+    pub doi_note: &'static str,
+    /// The estate-owned crates.io package: (crate name, newest version).
+    pub crates: Option<(&'static str, &'static str)>,
+    /// Why there is no crates.io link, when `crates` is `None`.
+    pub crates_note: Option<&'static str>,
+    /// The MCP Registry's latest listed version, if listed.
+    pub registry_listed: Option<&'static str>,
+    /// The listing's standing — or, when unlisted, the gap.
+    pub registry_note: Option<&'static str>,
+}
+
+const fn links(
+    slug: &'static str,
+    version: Option<&'static str>,
+    version_note: Option<&'static str>,
+    source_note: Option<&'static str>,
+    doi: Option<&'static str>,
+    doi_note: &'static str,
+    crates: Option<(&'static str, &'static str)>,
+    crates_note: Option<&'static str>,
+    registry_listed: Option<&'static str>,
+    registry_note: Option<&'static str>,
+) -> McpLinks {
+    McpLinks {
+        slug,
+        version,
+        version_note,
+        source_note,
+        doi,
+        doi_note,
+        crates,
+        crates_note,
+        registry_listed,
+        registry_note,
+    }
+}
+
+/// The staged-republication note the ten `ai.qompass/*` servers share.
+macro_rules! staged_note {
+    ($v:literal) => {
+        Some(concat!(
+            "Listing from the November 2026 publication line; a corrected republication ",
+            "at the version of record (",
+            $v,
+            ") is staged and pending."
+        ))
+    };
+}
+use staged_note;
+
+pub const MCP_LINKS: &[McpLinks] = &[
+    links(
+        "atelier",
+        None,
+        Some("No server.json — the standalone server was retired before it shipped."),
+        None,
+        None,
+        "No DOI — no GitHub release exists for Zenodo to stamp; this page is the design record.",
+        None,
+        Some("Never published — the crates.io crate named “atelier” is another project."),
+        None,
+        Some("Not listed — folded into Lumen on 2026-10-27."),
+    ),
+    links(
+        "blender-gate",
+        None,
+        Some("No server.json published."),
+        Some("Not public — the repository is not published on GitHub."),
+        None,
+        "No DOI — no public release exists to stamp.",
+        None,
+        Some("Not published to crates.io."),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
+        "bloch",
+        Some("0.5.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24517495"),
+        "stamps the v1.0.4 GitHub release",
+        Some(("blochs", "1.1.0")),
+        None,
+        Some("1.0.4"),
+        staged_note!("0.5.0"),
+    ),
+    links(
+        "broadside",
+        Some("0.1.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24518283"),
+        "stamps the v1.0.0 GitHub release",
+        Some(("broadside-mcp", "1.0.2")),
+        None,
+        Some("1.0.0"),
+        Some(
+            "The listing stamps the v1.0.0 release line; the server's version of \
+             record (server.json) is 0.1.0.",
+        ),
+    ),
+    links(
+        "buccaneer",
+        None,
+        Some("No server.json published."),
+        None,
+        Some("10.5281/zenodo.24730293"),
+        "stamps the v0.1.0 GitHub release",
+        Some(("buccaneer", "0.1.0")),
+        None,
+        None,
+        Some("Not yet listed on the MCP Registry."),
+    ),
+    links(
+        "bunker",
+        None,
+        Some("No server.json — the Stage C server is under construction."),
+        None,
+        Some("10.5281/zenodo.24518624"),
+        "stamps the v1.00 release of the bunker product (the Nix cache server)",
+        None,
+        Some(
+            "The MCP server is not published as a crate — the crates.io crate named \
+             “bunker” is another project.",
+        ),
+        None,
+        Some("Not listed — the server is under construction."),
+    ),
+    links(
+        "cartone",
+        Some("0.1.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24518286"),
+        "stamps the v0.1.0 release",
+        Some(("cartone", "0.1.0")),
+        None,
+        Some("0.1.0"),
+        None,
+    ),
+    links(
+        "eigenstyle",
+        Some("1.0.4"),
+        None,
+        None,
+        Some("10.5281/zenodo.24517545"),
+        "stamps the v1.0.4 release",
+        Some(("eigenstyle", "1.0.4")),
+        None,
+        Some("1.0.4"),
+        None,
+    ),
+    links(
+        "fathom",
+        Some("0.2.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.23874785"),
+        "stamps the v1.0.0 GitHub release",
+        None,
+        Some(
+            "Ships as an MCPB bundle from its GitHub release — the crates.io crate \
+             named “fathom” is YesLogic's font library, unrelated.",
+        ),
+        Some("1.0.0"),
+        staged_note!("0.2.0"),
+    ),
+    links(
+        "ghidra-bridge",
+        None,
+        Some("Upstream — no Qompass version of record."),
+        Some("Upstream — the GhidraMCP project, not a Qompass repository."),
+        None,
+        "No Qompass DOI — upstream project.",
+        None,
+        Some("Not a Qompass crate."),
+        None,
+        Some("Not listed under ai.qompass — upstream project."),
+    ),
+    links(
+        "lumen",
+        Some("0.2.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24511915"),
+        "stamps the v2.1.1 GitHub release",
+        Some(("lumen-mcp", "2.1.1")),
+        None,
+        Some("2.1.1"),
+        staged_note!("0.2.0"),
+    ),
+    links(
+        "lupin",
+        Some("0.1.1"),
+        None,
+        None,
+        Some("10.5281/zenodo.24729987"),
+        "stamps the v1.1.1 release",
+        Some(("lupin-mcp", "1.1.1")),
+        None,
+        Some("1.1.1"),
+        staged_note!("0.1.1"),
+    ),
+    links(
+        "meister",
+        Some("0.7.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24730088"),
+        "stamps the v0.6.1 release — the latest GitHub release",
+        Some(("meister", "0.7.0")),
+        None,
+        Some("0.6.1"),
+        staged_note!("0.7.0"),
+    ),
+    links(
+        "periscope",
+        Some("0.1.1"),
+        None,
+        None,
+        Some("10.5281/zenodo.24731476"),
+        "stamps the v1.1.1 release",
+        Some(("periscope-mcp", "1.1.1")),
+        None,
+        Some("1.1.1"),
+        staged_note!("0.1.1"),
+    ),
+    links(
+        "phaedrus",
+        Some("0.4.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24518423"),
+        "stamps the v1.0.0 release",
+        Some(("phaedrus", "1.0.0")),
+        None,
+        Some("1.0.0"),
+        Some(
+            "The listing stamps the v1.0.0 release line; the server's version of \
+             record (server.json) is 0.4.0.",
+        ),
+    ),
+    links(
+        "phlow",
+        Some("0.1.2"),
+        None,
+        None,
+        Some("10.5281/zenodo.24517563"),
+        "stamps the v1.0.0 release — a record for the v1.1.2 release was re-fired \
+         on 2026-12-01 and is not yet observed",
+        Some(("phlow-mcp", "1.1.2")),
+        None,
+        Some("1.1.2"),
+        staged_note!("0.1.2"),
+    ),
+    links(
+        "seahawk",
+        Some("0.3.1"),
+        None,
+        None,
+        Some("10.5281/zenodo.24518428"),
+        "stamps the v1.0.3 release",
+        Some(("seahawk", "1.3.1")),
+        None,
+        Some("1.3.1"),
+        Some(
+            "The listing follows the seahawk crate line's numbering (crate 1.3.1); \
+             the server's version of record (server.json) is 0.3.1.",
+        ),
+    ),
+    links(
+        "slipway",
+        Some("0.2.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24732411"),
+        "stamps the v1.1.1 release",
+        Some(("slipway-mcp", "1.1.1")),
+        None,
+        Some("1.1.1"),
+        staged_note!("0.2.0"),
+    ),
+    links(
+        "tackle",
+        Some("0.4.1"),
+        None,
+        None,
+        Some("10.5281/zenodo.24732413"),
+        "stamps the v0.4.1 release",
+        Some(("tackle-mcp", "0.4.1")),
+        None,
+        Some("0.4.1"),
+        None,
+    ),
+    links(
+        "theodolite",
+        Some("0.3.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24732415"),
+        "stamps the v1.1.0 release",
+        Some(("theodolite", "1.1.0")),
+        None,
+        Some("1.1.0"),
+        staged_note!("0.3.0"),
+    ),
+    links(
+        "twilight",
+        None,
+        Some("No version of record — the repository carries no version yet; a version ruling is pending."),
+        None,
+        None,
+        "No DOI — no public release exists for Zenodo to stamp.",
+        None,
+        Some(
+            "Not published — the crates.io crate named “twilight” is the \
+             twilight-rs Discord library, unrelated.",
+        ),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
+        "volta",
+        None,
+        Some("No server.json — the MCP surface is at design stage."),
+        None,
+        Some("10.5281/zenodo.24518907"),
+        "stamps the v2025-08-20 release of the key server",
+        None,
+        Some(
+            "The key server is not published as an estate crate — the crates.io \
+             crate named “volta” is another project.",
+        ),
+        None,
+        Some("Not listed — the MCP surface is at design stage."),
+    ),
+    links(
+        "vongola",
+        Some("0.1.1"),
+        None,
+        None,
+        Some("10.5281/zenodo.24517585"),
+        "stamps the v1.0.1 release — no record yet for the v1.1.1 release",
+        Some(("vongola-mcp", "1.1.1")),
+        None,
+        Some("1.1.1"),
+        staged_note!("0.1.1"),
+    ),
+];
+
+/// The publication links for one roster slug, if the roster carries it.
+pub fn mcp_links(slug: &str) -> Option<&'static McpLinks> {
+    MCP_LINKS.iter().find(|l| l.slug == slug)
+}
 
 /// The page data for one roster name, if the roster carries it.
 pub fn mcp_detail(slug: &str) -> Option<&'static McpDetail> {
@@ -694,6 +1082,7 @@ fn ComplianceSection(slug: &'static str) -> impl IntoView {
 fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoView {
     let name = server.name;
     let display = mcp_display_name(name);
+    let links = mcp_links(detail.slug);
     view! {
         <Title text=format!("{display} MCP - Qompass AI") />
         <section class="page mcp-page">
@@ -712,6 +1101,19 @@ fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoV
                                 <td>"Standing"</td>
                                 <td>{server.detail}</td>
                             </tr>
+                            {links.map(|l| {
+                                view! {
+                                    <tr>
+                                        <td>"Version"</td>
+                                        <td>
+                                            {l.version.map_or_else(
+                                                || l.version_note.unwrap_or("").to_string(),
+                                                |v| format!("{v} — version of record (server.json)"),
+                                            )}
+                                        </td>
+                                    </tr>
+                                }
+                            })}
                             {server
                                 .href
                                 .map(|href| {
@@ -723,7 +1125,70 @@ fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoV
                                             </td>
                                         </tr>
                                     }
+                                    .into_any()
+                                })
+                                .or_else(|| {
+                                    links.and_then(|l| l.source_note).map(|note| {
+                                        view! {
+                                            <tr>
+                                                <td>"Source"</td>
+                                                <td>{note}</td>
+                                            </tr>
+                                        }
+                                        .into_any()
+                                    })
                                 })}
+                            {links.map(|l| {
+                                view! {
+                                    <tr>
+                                        <td>"DOI"</td>
+                                        <td>
+                                            {l.doi
+                                                .map(|doi| {
+                                                    view! {
+                                                        <span>
+                                                            <a href=format!("https://doi.org/{doi}")>
+                                                                {doi}
+                                                            </a>
+                                                            {" — "}
+                                                            {l.doi_note}
+                                                        </span>
+                                                    }
+                                                    .into_any()
+                                                })
+                                                .unwrap_or_else(|| {
+                                                    view! { <span>{l.doi_note}</span> }.into_any()
+                                                })}
+                                        </td>
+                                    </tr>
+                                }
+                            })}
+                            {links.map(|l| {
+                                view! {
+                                    <tr>
+                                        <td>"crates.io"</td>
+                                        <td>
+                                            {l.crates
+                                                .map(|(crate_name, crate_version)| {
+                                                    view! {
+                                                        <a
+                                                            href=format!(
+                                                                "https://crates.io/crates/{crate_name}",
+                                                            )
+                                                        >
+                                                            {format!("{crate_name} {crate_version}")}
+                                                        </a>
+                                                    }
+                                                    .into_any()
+                                                })
+                                                .unwrap_or_else(|| {
+                                                    view! { <span>{l.crates_note.unwrap_or("")}</span> }
+                                                        .into_any()
+                                                })}
+                                        </td>
+                                    </tr>
+                                }
+                            })}
                             {server
                                 .registry
                                 .map(|href| {
@@ -732,14 +1197,44 @@ fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoV
                                             <td>"Registry"</td>
                                             <td>
                                                 <a href=href>"MCP Registry"</a>
+                                                {links
+                                                    .and_then(|l| l.registry_listed)
+                                                    .map(|listed| {
+                                                        format!(" — lists {listed} (latest)")
+                                                    })}
+                                                {links
+                                                    .and_then(|l| l.registry_note)
+                                                    .map(|note| format!(". {note}"))}
                                             </td>
                                         </tr>
                                     }
+                                    .into_any()
+                                })
+                                .or_else(|| {
+                                    links.and_then(|l| l.registry_note).map(|note| {
+                                        view! {
+                                            <tr>
+                                                <td>"Registry"</td>
+                                                <td>{note}</td>
+                                            </tr>
+                                        }
+                                        .into_any()
+                                    })
                                 })}
                         </tbody>
                     </table>
                 </div>
             </figure>
+            {crate::pages::diagrams::mcp_diagram(detail.slug).map(|svg| {
+                view! {
+                    <figure class="study-graphic">
+                        {svg}
+                        <figcaption class="study-graphic-caption">
+                            {crate::pages::diagrams::mcp_caption(detail.slug)}
+                        </figcaption>
+                    </figure>
+                }
+            })}
             <h2>"Connect"</h2>
             {detail
                 .launch
@@ -846,6 +1341,31 @@ mod tests {
             let slug = mcp_slug(s.name);
             assert!(mcp_detail(&slug).is_some(), "{}", s.name);
             assert!(mcp_server(&slug).is_some(), "{}", s.name);
+        }
+    }
+
+    #[test]
+    fn every_roster_server_has_links_and_a_diagram() {
+        assert_eq!(MCP_LINKS.len(), MCP_SERVERS.len());
+        for s in MCP_SERVERS {
+            let slug = mcp_slug(s.name);
+            let l = mcp_links(&slug).unwrap_or_else(|| panic!("{}", s.name));
+            assert!(!l.doi_note.is_empty(), "{}", s.name);
+            if let Some(doi) = l.doi {
+                assert!(doi.starts_with("10.5281/zenodo."), "{}: {doi}", s.name);
+            }
+            if l.version.is_none() {
+                assert!(l.version_note.is_some(), "{}", s.name);
+            }
+            if l.crates.is_none() {
+                assert!(l.crates_note.is_some(), "{}", s.name);
+            }
+            if l.registry_listed.is_none() {
+                assert!(l.registry_note.is_some(), "{}", s.name);
+            }
+            assert!(crate::pages::diagrams::mcp_has_diagram(&slug), "{}", s.name);
+            assert!(!crate::pages::diagrams::mcp_caption(&slug).is_empty(), "{}", s.name);
+            assert!(crate::pages::diagrams::known(&format!("mcp-{slug}")), "{}", s.name);
         }
     }
 

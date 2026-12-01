@@ -131,7 +131,7 @@ impl Solution {
     }
 
     /// The crates.io package this server publishes as, where it
-    /// publishes one (see `slug_crate` for the three that do not).
+    /// publishes one (see `slug_crate` for the one that does not).
     pub const fn crate_name(&self) -> Option<&'static str> {
         slug_crate(self.slug)
     }
@@ -222,12 +222,15 @@ const fn slug_mark(slug: &str) -> Option<&'static str> {
 /// The crates.io package for a slug, spelled out per server like
 /// the emblem table. Every package here is the estate's own,
 /// published under PhaedrusFlow and verified against the crates.io
-/// record (name, latest version, owner) on 2026-11-24. Three of
-/// the sixteen Registry-published servers are absent on purpose:
-/// fathom, lupin, and periscope publish no estate crate — they
-/// ship as Registry .mcpb bundles — and the crates.io names
-/// `fathom`, `lupin`, and `periscope` belong to other publishers,
-/// so they resolve to None rather than link a stranger's crate.
+/// record (name, latest version, owner) on 2026-11-24; lupin and
+/// periscope were added on 2026-12-01, when a fresh owner check
+/// showed they publish as `lupin-mcp` and `periscope-mcp` (the
+/// 2026-11-24 pass checked only the bare names, which belong to
+/// other publishers). One of the sixteen Registry-published
+/// servers is absent on purpose: fathom publishes no estate crate
+/// — it ships as a Registry .mcpb bundle — and the crates.io names
+/// `fathom` and `fathom-mcp` belong to other publishers, so it
+/// resolves to None rather than link a stranger's crate.
 const fn slug_crate(slug: &str) -> Option<&'static str> {
     Some(match slug.as_bytes() {
         b"bloch" => "blochs",
@@ -235,7 +238,9 @@ const fn slug_crate(slug: &str) -> Option<&'static str> {
         b"cartone" => "cartone",
         b"eigenstyle" => "eigenstyle",
         b"lumen" => "lumen-mcp",
+        b"lupin" => "lupin-mcp",
         b"meister" => "meister",
+        b"periscope" => "periscope-mcp",
         b"phaedrus" => "phaedrus",
         b"phlow-mcp-server" => "phlow-mcp",
         b"seahawk" => "seahawk",
@@ -315,23 +320,23 @@ pub const SOLUTIONS: [Solution; 56] = [
     sol("Diver-Security", "diver-security", "https://luarocks.org/modules/phaedrusflow/diver-security", S, Class::Package, ROCK, "Diver security toolkit: security.* RCE/MiTM/zombie/supply-chain guards, red/blue suites, pass integration, Ghidra bridge, PQC tokens."),
     sol("Diver-Utils", "diver-utils", "https://luarocks.org/modules/phaedrusflow/diver-utils", S, Class::Package, ROCK, "Diver foundations: shared utility library (utils.*), tools.*, plus the shared primitives other diver rocks build on."),
     sol("Hyprlua", "hyprlua", "https://luarocks.org/modules/phaedrusflow/hyprlua", S, Class::Package, ROCK, "LuaCATS annotations for the Hyprland 0.55+ Lua config API."),
-    sol("Vongola", "vongola", "https://github.com/qompassai/vongola", W, Class::Mcp, Some("1.0.1"), "Read-only operator instrumentation for the Vongola TLS gateway — the secure, performant reverse-proxy server."),
+    sol("Vongola", "vongola", "https://github.com/qompassai/vongola", W, Class::Mcp, Some("1.1.1"), "Read-only operator instrumentation for the Vongola TLS gateway — the secure, performant reverse-proxy server."),
     sol("Bunker", "bunker", "https://github.com/qompassai/bunker", W, Class::App, V1, "An Attic-based Nix binary cache with hybrid Ed25519 + ML-DSA-65 narinfo signing."),
     sol("Eigenstyle", "eigenstyle", "https://github.com/qompassai/eigenstyle", W, Class::Mcp, Some("1.0.4"), "Your voice profile as a tool — a Rust workspace (MCP server, TUI, and GPUI GUI) over a measured writing fingerprint."),
     sol("Fathom", "fathom", "https://github.com/qompassai/fathom", W, Class::Mcp, Some("1.0.0"), "Spec-led Rust port of REA — a reverse-engineering tool provider for agents (MCP/A2A), with evidence-carrying findings and a fail-closed policy gate."),
     sol("Lumen", "lumen", "https://github.com/qompassai/lumen", W, Class::Mcp, Some("2.1.1"), "Lux in motu — a deterministic cross-media conversion engine (2D art, 3D models, engine packages), served over MCP; atelier's image lane folded in (2026-10-27)."),
-    sol("Phlow MCP Server", "phlow-mcp-server", "https://github.com/qompassai/phlow#mcp-wire-contract", W, Class::Mcp, Some("1.0.0"), "Phlow's MCP server surface: one safe runtime shared with the CLI and TUI, over the MCP wire contract."),
+    sol("Phlow MCP Server", "phlow-mcp-server", "https://github.com/qompassai/phlow#mcp-wire-contract", W, Class::Mcp, Some("1.1.2"), "Phlow's MCP server surface: one safe runtime shared with the CLI and TUI, over the MCP wire contract."),
     sol("Bloch", "bloch", "https://github.com/qompassai/bloch", W, Class::Mcp, Some("1.0.4"), "Roadmaps, lessons, and memory — the estate's learning record: lessons_search and the memory_propose / memory_promote gate for the fleet's lessons."),
     sol("Broadside", "broadside", "https://github.com/qompassai/broadside", W, Class::Mcp, Some("1.0.0"), "This website as a tool — deterministic build, verify, and deploy for qompass.ai: signed JWKS, receipts, and the honeypot."),
     sol("Cartone", "cartone", "https://github.com/qompassai/cartone", W, Class::Mcp, Some("0.1.0"), "Generation broker — a job queue and per-job cost ledger over image, video, and TTS routes."),
-    sol("Lupin", "lupin", "https://github.com/qompassai/lupin", W, Class::Mcp, Some("1.0.0"), "Revenue alignment across the Qompass and NTRanch lanes: opportunity ledger, capability matching, and pipeline summary."),
-    sol("Meister", "meister", "https://github.com/qompassai/meister", W, Class::Mcp, Some("0.5.0"), "SFW game maker — authoring and project state for SFW games, with a live lane gate."),
-    sol("Periscope", "periscope", "https://github.com/qompassai/periscope", W, Class::Mcp, Some("1.0.0"), "Neovim broker — a broker into a live Neovim/Diver config: LSP, formatters, linters, DAP, and MATE shared attention."),
+    sol("Lupin", "lupin", "https://github.com/qompassai/lupin", W, Class::Mcp, Some("1.1.1"), "Revenue alignment across the Qompass and NTRanch lanes: opportunity ledger, capability matching, and pipeline summary."),
+    sol("Meister", "meister", "https://github.com/qompassai/meister", W, Class::Mcp, Some("0.6.1"), "SFW game maker — authoring and project state for SFW games, with a live lane gate."),
+    sol("Periscope", "periscope", "https://github.com/qompassai/periscope", W, Class::Mcp, Some("1.1.1"), "Neovim broker — a broker into a live Neovim/Diver config: LSP, formatters, linters, DAP, and MATE shared attention."),
     sol("Phaedrus", "phaedrus", "https://github.com/qompassai/phaedrus", W, Class::Mcp, Some("1.0.0"), "Research feed — literature-watch findings, watchlist, and revenue-candidate drafts."),
     sol("Seahawk", "seahawk", "https://github.com/qompassai/seahawk", W, Class::Mcp, Some("1.0.3"), "Engine- and GUI-general automation broker — Unreal Engine's built-in MCP server and Blender today: token auth, execute-class default-deny through decide(), append-only op log · lab-only."),
-    sol("Slipway", "slipway", "https://github.com/qompassai/slipway", W, Class::Mcp, Some("1.0.0"), "Release certification — Android build, sign, verify, install, and release with measured certification gates."),
-    sol("Tackle", "tackle", "https://github.com/qompassai/tackle", W, Class::Mcp, Some("0.3.0"), "Editor broker — Unity first, Godot later: a live game-editor broker (a committed batch is exactly one undo step); the server tree is now at 0.3.2."),
-    sol("Theodolite", "theodolite", "https://github.com/qompassai/theodolite", W, Class::Mcp, Some("1.0.1"), "Headless LSP bridge — pinned language-server sessions as bounded read tools; read-only by design, no format or lint tools."),
+    sol("Slipway", "slipway", "https://github.com/qompassai/slipway", W, Class::Mcp, Some("1.1.1"), "Release certification — Android build, sign, verify, install, and release with measured certification gates."),
+    sol("Tackle", "tackle", "https://github.com/qompassai/tackle", W, Class::Mcp, Some("0.4.1"), "Editor broker — Unity first, Godot later: a live game-editor broker (a committed batch is exactly one undo step); the server tree is now at 0.4.1."),
+    sol("Theodolite", "theodolite", "https://github.com/qompassai/theodolite", W, Class::Mcp, Some("1.1.0"), "Headless LSP bridge — pinned language-server sessions as bounded read tools; read-only by design, no format or lint tools."),
 ];
 
 /// The solution whose page is `/solutions/<slug>`, if any.
@@ -385,7 +390,9 @@ pub fn mcp_display_name(name: &str) -> String {
 /// Every MCP server in the estate roster, alphabetical — the
 /// public mirror of the internal census, refreshed 2026-11-23
 /// against each server's landed tree (its server.json and
-/// agent-card records) and the live MCP Registry. Qompass lane
+/// agent-card records) and the live MCP Registry. Publication
+/// links and Registry listing versions were re-verified firsthand
+/// on 2026-12-01 and live in `MCP_LINKS` (in `mcp_pages`). Qompass lane
 /// only: servers whose records name the NTRanch lane
 /// (io.github.NTRanch/*) are never listed here.
 ///
@@ -466,7 +473,7 @@ pub const MCP_SERVERS: [McpServer; 23] = [
         "fathom",
         "Reverse engineering and artifact analysis",
         "Published",
-        "MCP Registry ai.qompass/fathom 1.0.0 · reverse-engineering tools for agents over MCP/A2A, with evidence-carrying findings and a fail-closed policy gate · rmcp, modern-era only · DOI 10.5281/zenodo.23503521.",
+        "MCP Registry ai.qompass/fathom 1.0.0 · reverse-engineering tools for agents over MCP/A2A, with evidence-carrying findings and a fail-closed policy gate · rmcp, modern-era only · DOI 10.5281/zenodo.23874785 (the v1.0.0 release record).",
         Some("https://github.com/qompassai/fathom"),
         Some("https://registry.modelcontextprotocol.io/?q=fathom"),
     ),
@@ -482,7 +489,7 @@ pub const MCP_SERVERS: [McpServer; 23] = [
         "lumen",
         "Deterministic conversion between 2D, 3D, and engine packages",
         "Published",
-        "MCP Registry ai.qompass/lumen 2.1.1 (latest listing) · 15 tools in the landed tree, atelier's image lane folded in · rmcp, modern-era only · DOI 10.5281/zenodo.23503519.",
+        "MCP Registry ai.qompass/lumen 2.1.1 (latest listing) · 15 tools in the landed tree, atelier's image lane folded in · rmcp, modern-era only · DOI 10.5281/zenodo.24511915 (the v2.1.1 release record).",
         Some("https://github.com/qompassai/lumen"),
         Some("https://registry.modelcontextprotocol.io/?q=lumen"),
     ),
@@ -490,7 +497,7 @@ pub const MCP_SERVERS: [McpServer; 23] = [
         "lupin",
         "Revenue alignment across the Qompass and NTRanch lanes",
         "Published",
-        "MCP Registry ai.qompass/lupin 1.0.0 · revenue alignment: opportunity ledger, capability matching, and pipeline summary · rmcp, modern-era only.",
+        "MCP Registry ai.qompass/lupin 1.1.1 · revenue alignment: opportunity ledger, capability matching, and pipeline summary · rmcp, modern-era only.",
         Some("https://github.com/qompassai/lupin"),
         Some("https://registry.modelcontextprotocol.io/?q=lupin"),
     ),
@@ -498,7 +505,7 @@ pub const MCP_SERVERS: [McpServer; 23] = [
         "meister",
         "SFW game maker — authoring and project state for SFW games",
         "Published",
-        "MCP Registry ai.qompass/meister 0.5.0 · authoring and project state for SFW games, with a live lane gate · 33 tools in the server's catalog table · rmcp, modern-era only.",
+        "MCP Registry ai.qompass/meister 0.6.1 · authoring and project state for SFW games, with a live lane gate · 33 tools in the server's catalog table · rmcp, modern-era only.",
         Some("https://github.com/qompassai/meister"),
         Some("https://registry.modelcontextprotocol.io/?q=meister"),
     ),
@@ -522,7 +529,7 @@ pub const MCP_SERVERS: [McpServer; 23] = [
         "phlow",
         "Agent runtime — CLI, TUI, and MCP over one safe core",
         "Published",
-        "MCP Registry ai.qompass/phlow 1.0.0 · the phlow-mcp crate is 1.0.2 · rmcp, modern-era only — the migration is complete · the runtime's confinement layer (phlow-seccomp: Landlock and seccomp) is landed on main.",
+        "MCP Registry ai.qompass/phlow 1.1.2 · the phlow-mcp crate is 1.1.2 · rmcp, modern-era only — the migration is complete · the runtime's confinement layer (phlow-seccomp: Landlock and seccomp) is landed on main.",
         Some("https://github.com/qompassai/phlow"),
         Some("https://registry.modelcontextprotocol.io/?q=phlow"),
     ),
@@ -530,7 +537,7 @@ pub const MCP_SERVERS: [McpServer; 23] = [
         "seahawk",
         "Automation broker for engines and GUIs — Unreal and Blender today, curated surface, computer use",
         "Published",
-        "MCP Registry ai.qompass/seahawk 1.0.3 · engine- and GUI-general automation broker — broker for Unreal Engine's built-in MCP server and a pinned Blender session today: token auth, execute-class default-deny through decide(), append-only op log · lab-only · rmcp, modern-era only.",
+        "MCP Registry ai.qompass/seahawk 1.3.1 · engine- and GUI-general automation broker — broker for Unreal Engine's built-in MCP server and a pinned Blender session today: token auth, execute-class default-deny through decide(), append-only op log · lab-only · rmcp, modern-era only.",
         Some("https://github.com/qompassai/seahawk"),
         Some("https://registry.modelcontextprotocol.io/?q=seahawk"),
     ),
@@ -538,7 +545,7 @@ pub const MCP_SERVERS: [McpServer; 23] = [
         "slipway",
         "Release certification — builds, bundles, and device verification",
         "Published",
-        "MCP Registry ai.qompass/slipway 1.0.0 · Android build, sign, verify, install, and release with measured certification gates · rmcp, modern-era only.",
+        "MCP Registry ai.qompass/slipway 1.1.1 · Android build, sign, verify, install, and release with measured certification gates · rmcp, modern-era only.",
         Some("https://github.com/qompassai/slipway"),
         Some("https://registry.modelcontextprotocol.io/?q=slipway"),
     ),
@@ -546,7 +553,7 @@ pub const MCP_SERVERS: [McpServer; 23] = [
         "tackle",
         "Editor broker — Unity first, Godot later",
         "Published",
-        "MCP Registry ai.qompass/tackle 0.3.0 · the server is now 0.3.2: a live game-editor broker (U1 read core, U2 write core — a committed batch is exactly one undo step) · rmcp, modern-era only.",
+        "MCP Registry ai.qompass/tackle 0.4.1 · the server's version of record is 0.4.1: a live game-editor broker (U1 read core, U2 write core — a committed batch is exactly one undo step) · rmcp, modern-era only.",
         Some("https://github.com/qompassai/tackle"),
         Some("https://registry.modelcontextprotocol.io/?q=tackle"),
     ),
@@ -554,7 +561,7 @@ pub const MCP_SERVERS: [McpServer; 23] = [
         "theodolite",
         "Headless LSP bridge — diagnostics and semantics without an editor",
         "Published",
-        "MCP Registry ai.qompass/theodolite 1.0.1 · the 1.0.1 release is landed — tree and Registry agree · pinned language-server sessions as bounded read tools · read-only by design: no format or lint tools · rmcp, modern-era only.",
+        "MCP Registry ai.qompass/theodolite 1.1.0 · the 1.1.0 release is landed · pinned language-server sessions as bounded read tools · read-only by design: no format or lint tools · rmcp, modern-era only.",
         Some("https://github.com/qompassai/theodolite"),
         Some("https://registry.modelcontextprotocol.io/?q=theodolite"),
     ),
@@ -570,7 +577,7 @@ pub const MCP_SERVERS: [McpServer; 23] = [
         "volta",
         "Key service for the signed-authority chain",
         "Design stage",
-        "The key server itself is public: GitHub qompassai/volta, crate 1.1.0 — a Hagrid-derived OpenPGP key service (HKP, VKS API, Web Key Directory, email-verified publication) · the MCP surface for the signed-authority chain remains at design stage.",
+        "The key server itself is public: GitHub qompassai/volta — a Hagrid-derived OpenPGP key service (HKP, VKS API, Web Key Directory, email-verified publication) · the MCP surface for the signed-authority chain remains at design stage.",
         Some("https://github.com/qompassai/volta"),
         None,
     ),
@@ -578,7 +585,7 @@ pub const MCP_SERVERS: [McpServer; 23] = [
         "vongola",
         "Read-only operator instrumentation for the vongola TLS gateway",
         "Published",
-        "MCP Registry ai.qompass/vongola 1.0.1 (latest listing) · read-only operator instrumentation for the vongola TLS gateway · the 1.0.1 cure release · rmcp, modern-era only.",
+        "MCP Registry ai.qompass/vongola 1.1.1 (latest listing) · read-only operator instrumentation for the vongola TLS gateway · rmcp, modern-era only.",
         Some("https://github.com/qompassai/vongola"),
         Some("https://registry.modelcontextprotocol.io/?q=vongola"),
     ),
@@ -1600,10 +1607,14 @@ mod tests {
     #[test]
     fn github_solutions_carry_their_published_versions() {
         // The MCP servers carry their MCP Registry listing versions
-        // (the roster refresh of 2026-11-23, read against the live
-        // Registry); every other GitHub solution carries the v1.00
-        // release of 2026-10-15 — except the archived rose.nvim,
-        // which carries none.
+        // (first read at the roster refresh of 2026-11-23; re-read
+        // against the live Registry on 2026-12-01). One exception:
+        // seahawk's listing follows its crate line (1.3.1), which
+        // has no matching GitHub release, so its card carries the
+        // latest release line (1.0.3) and its server page states
+        // the listing version. Every other GitHub solution carries
+        // the v1.00 release of 2026-10-15 — except the archived
+        // rose.nvim, which carries none.
         let registry_versions: [(&str, &str); 16] = [
             ("bloch", "1.0.4"),
             ("broadside", "1.0.0"),
@@ -1611,16 +1622,16 @@ mod tests {
             ("eigenstyle", "1.0.4"),
             ("fathom", "1.0.0"),
             ("lumen", "2.1.1"),
-            ("lupin", "1.0.0"),
-            ("meister", "0.5.0"),
-            ("periscope", "1.0.0"),
+            ("lupin", "1.1.1"),
+            ("meister", "0.6.1"),
+            ("periscope", "1.1.1"),
             ("phaedrus", "1.0.0"),
-            ("phlow-mcp-server", "1.0.0"),
+            ("phlow-mcp-server", "1.1.2"),
             ("seahawk", "1.0.3"),
-            ("slipway", "1.0.0"),
-            ("tackle", "0.3.0"),
-            ("theodolite", "1.0.1"),
-            ("vongola", "1.0.1"),
+            ("slipway", "1.1.1"),
+            ("tackle", "0.4.1"),
+            ("theodolite", "1.1.0"),
+            ("vongola", "1.1.1"),
         ];
         for s in SOLUTIONS.iter().filter(|s| s.href.starts_with(GITHUB)) {
             if s.slug == "rose-nvim" {
@@ -1640,7 +1651,7 @@ mod tests {
         // The fragment on the href is not part of the repository.
         assert_eq!(
             release("phlow-mcp-server").as_deref(),
-            Some("https://github.com/qompassai/phlow/releases/tag/v1.0.0")
+            Some("https://github.com/qompassai/phlow/releases/tag/v1.1.2")
         );
     }
 
@@ -1726,9 +1737,11 @@ mod tests {
     fn mcp_solutions_link_their_crate_and_registry_listing() {
         // The estate's crates, verified against crates.io on
         // 2026-11-24 (owner PhaedrusFlow, latest version on the
-        // released line). fathom, lupin, and periscope publish no
-        // estate crate — the crates.io names are other publishers'
-        // — so they carry no crates link, never a stranger's.
+        // released line); lupin and periscope were corrected on
+        // 2026-12-01 — they publish as lupin-mcp and periscope-mcp.
+        // fathom publishes no estate crate — the crates.io names
+        // are other publishers' — so it carries no crates link,
+        // never a stranger's.
         let crates: [(&str, Option<&str>); 16] = [
             ("bloch", Some("blochs")),
             ("broadside", Some("broadside-mcp")),
@@ -1736,9 +1749,9 @@ mod tests {
             ("eigenstyle", Some("eigenstyle")),
             ("fathom", None),
             ("lumen", Some("lumen-mcp")),
-            ("lupin", None),
+            ("lupin", Some("lupin-mcp")),
             ("meister", Some("meister")),
-            ("periscope", None),
+            ("periscope", Some("periscope-mcp")),
             ("phaedrus", Some("phaedrus")),
             ("phlow-mcp-server", Some("phlow-mcp")),
             ("seahawk", Some("seahawk")),
