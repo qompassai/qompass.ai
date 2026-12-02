@@ -392,7 +392,10 @@ pub fn mcp_display_name(name: &str) -> String {
 /// against each server's landed tree (its server.json and
 /// agent-card records) and the live MCP Registry. Publication
 /// links and Registry listing versions were re-verified firsthand
-/// on 2026-12-01 and live in `MCP_LINKS` (in `mcp_pages`). Qompass lane
+/// on 2026-12-01 and live in `MCP_LINKS` (in `mcp_pages`). Bosun joined
+/// the roster on 2026-12-01: published to crates.io and the Registry on
+/// 2026-11-27, after the refresh, and verified firsthand at the same
+/// standard. Qompass lane
 /// only: servers whose records name the NTRanch lane
 /// (io.github.NTRanch/*) are never listed here.
 ///
@@ -404,7 +407,7 @@ pub fn mcp_display_name(name: &str) -> String {
 /// and page are read from the server's own source
 /// (crates/vongola-mcp). Every server has a page:
 /// `/solutions/mcp/<name>`.
-pub const MCP_SERVERS: [McpServer; 23] = [
+pub const MCP_SERVERS: [McpServer; 24] = [
     mcp(
         "atelier",
         "Media generation — image, video, and music behind ComfyUI",
@@ -428,6 +431,14 @@ pub const MCP_SERVERS: [McpServer; 23] = [
         "MCP Registry ai.qompass/bloch 1.0.4 (latest listing) · rmcp, modern-era only · lessons_search and the memory_propose / memory_promote gate are how the fleet's servers file and recall oracle-labelled lessons.",
         Some("https://github.com/qompassai/bloch"),
         Some("https://registry.modelcontextprotocol.io/?q=bloch"),
+    ),
+    mcp(
+        "bosun",
+        "Remote device provisioning — inventory, diagnostics, and operator-gated installs for the household fleet",
+        "Published",
+        "MCP Registry ai.qompass/bosun 0.1.3 · rmcp, modern-era only · twelve tools in six groups: inventory and diagnostics read ungated, and every mutation — register, install, update, reboot, MDM push — passes a pure decide() gate that checks the device's declared capability first, then requires operator approval · iOS is served by a real MDM (check-in, SCEP identity, APNs push).",
+        Some("https://github.com/qompassai/bosun"),
+        Some("https://registry.modelcontextprotocol.io/?q=bosun"),
     ),
     mcp(
         "broadside",
@@ -1698,7 +1709,7 @@ mod tests {
 
     #[test]
     fn the_mcp_table_is_alphabetical_unique_and_in_vocabulary() {
-        assert_eq!(MCP_SERVERS.len(), 23);
+        assert_eq!(MCP_SERVERS.len(), 24);
         let vocab = ["Commissioned", "Design stage", "External", "In development", "Legacy", "Live", "Published"];
         for (i, s) in MCP_SERVERS.iter().enumerate() {
             assert!(vocab.contains(&s.status), "{}: {}", s.name, s.status);
@@ -1724,8 +1735,8 @@ mod tests {
     }
 
     #[test]
-    fn the_mcp_table_marks_the_registry_sixteen_published() {
-        for name in ["bloch", "broadside", "cartone", "eigenstyle", "fathom", "lumen", "lupin", "meister", "periscope", "phaedrus", "phlow", "seahawk", "slipway", "tackle", "theodolite", "vongola"] {
+    fn the_mcp_table_marks_the_registry_seventeen_published() {
+        for name in ["bloch", "bosun", "broadside", "cartone", "eigenstyle", "fathom", "lumen", "lupin", "meister", "periscope", "phaedrus", "phlow", "seahawk", "slipway", "tackle", "theodolite", "vongola"] {
             let s = MCP_SERVERS.iter().find(|s| s.name == name).expect(name);
             assert_eq!(s.status, "Published", "{name}");
             assert!(s.href.is_some(), "{name}");
