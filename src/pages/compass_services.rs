@@ -198,6 +198,7 @@ const fn slug_mark(slug: &str) -> Option<&'static str> {
         b"diver-utils" => "/img/projects/diver-utils.webp",
         b"hyprlua" => "/img/projects/hyprlua.webp",
         b"beacon" => "/img/projects/beacon.webp",
+        b"buccaneer" => "/img/projects/buccaneer.webp",
         b"bunker" => "/img/projects/bunker.webp",
         b"debian" => "/img/projects/debian.webp",
         b"network" => "/img/projects/network.webp",
@@ -205,6 +206,7 @@ const fn slug_mark(slug: &str) -> Option<&'static str> {
         b"qjp" => "/img/projects/qjp.webp",
         b"moonwalk" => "/img/projects/moonwalk.webp",
         b"bloch" => "/img/projects/bloch.webp",
+        b"bosun" => "/img/projects/bosun.webp",
         b"broadside" => "/img/projects/broadside.webp",
         b"cartone" => "/img/projects/cartone.webp",
         b"lupin" => "/img/projects/lupin.webp",
@@ -226,7 +228,9 @@ const fn slug_mark(slug: &str) -> Option<&'static str> {
 /// periscope were added on 2026-12-01, when a fresh owner check
 /// showed they publish as `lupin-mcp` and `periscope-mcp` (the
 /// 2026-11-24 pass checked only the bare names, which belong to
-/// other publishers). One of the sixteen Registry-published
+/// other publishers). bosun and buccaneer were added later on
+/// 2026-12-01, owner-verified the same day (`bosun` 0.1.3,
+/// `buccaneer` 0.1.0, both PhaedrusFlow). One of the seventeen Registry-published
 /// servers is absent on purpose: fathom publishes no estate crate
 /// — it ships as a Registry .mcpb bundle — and the crates.io names
 /// `fathom` and `fathom-mcp` belong to other publishers, so it
@@ -234,7 +238,9 @@ const fn slug_mark(slug: &str) -> Option<&'static str> {
 const fn slug_crate(slug: &str) -> Option<&'static str> {
     Some(match slug.as_bytes() {
         b"bloch" => "blochs",
+        b"bosun" => "bosun",
         b"broadside" => "broadside-mcp",
+        b"buccaneer" => "buccaneer",
         b"cartone" => "cartone",
         b"eigenstyle" => "eigenstyle",
         b"lumen" => "lumen-mcp",
@@ -280,7 +286,7 @@ const ROCK: Option<&str> = Some("0.1.0-1");
 /// repository is archived (GitHub refuses it a release) and rose now
 /// lives inside Diver. The telco-admin practice quizzes live on this
 /// site — their `href` is their own page — and carry no version.
-pub const SOLUTIONS: [Solution; 56] = [
+pub const SOLUTIONS: [Solution; 58] = [
     sol("Diver", "diver", "https://github.com/qompassai/Diver", N, Class::App, V1, "Your blazingly fast everything editor."),
     sol("Rose.nvim", "rose-nvim", "https://github.com/qompassai/rose.nvim", N, Class::App, None, "The archived Neovim front end for Rose; Rose now lives inside Diver."),
     sol("Blaze-TS.nvim", "blaze-ts-nvim", "https://github.com/qompassai/blaze-ts.nvim", E, Class::App, V1, "A tree-sitter grammar for the Mojo programming language, packaged as a Neovim plugin."),
@@ -337,6 +343,8 @@ pub const SOLUTIONS: [Solution; 56] = [
     sol("Slipway", "slipway", "https://github.com/qompassai/slipway", W, Class::Mcp, Some("1.1.1"), "Release certification — Android build, sign, verify, install, and release with measured certification gates."),
     sol("Tackle", "tackle", "https://github.com/qompassai/tackle", W, Class::Mcp, Some("0.4.1"), "Editor broker — Unity first, Godot later: a live game-editor broker (a committed batch is exactly one undo step); the server tree is now at 0.4.1."),
     sol("Theodolite", "theodolite", "https://github.com/qompassai/theodolite", W, Class::Mcp, Some("1.1.0"), "Headless LSP bridge — pinned language-server sessions as bounded read tools; read-only by design, no format or lint tools."),
+    sol("Bosun", "bosun", "https://github.com/qompassai/bosun", W, Class::Mcp, Some("0.1.3"), "Remote device provisioning — inventory, diagnostics, and operator-gated installs for the household fleet: reads ungated, every mutation through a pure decide() gate, iOS served by a real MDM."),
+    sol("Buccaneer", "buccaneer", "https://github.com/qompassai/buccaneer", W, Class::Mcp, Some("0.1.0"), "Security-assessment engine — rose-first, chains into fathom: an autonomous penetration-testing agent in Rust — rose-local models by default, deterministic authorization gates, MCP-native, no telemetry."),
 ];
 
 /// The solution whose page is `/solutions/<slug>`, if any.
@@ -542,7 +550,7 @@ pub const MCP_SERVERS: [McpServer; 27] = [
         "periscope",
         "Neovim broker — editor state, LSP/DAP, shared attention",
         "Published",
-        "MCP Registry ai.qompass/periscope 1.0.0 · broker into a live Neovim/Diver config: LSP, formatters, linters, DAP, MATE attention · rmcp, modern-era only.",
+        "MCP Registry ai.qompass/periscope 1.1.1 · broker into a live Neovim/Diver config: LSP, formatters, linters, DAP, MATE attention · rmcp, modern-era only.",
         Some("https://github.com/qompassai/periscope"),
         Some("https://registry.modelcontextprotocol.io/?q=periscope"),
     ),
@@ -1601,7 +1609,7 @@ mod tests {
     #[test]
     fn the_completed_membership_counts_and_links_are_sound() {
         let counts: Vec<usize> = (0..4).map(|c| solutions_of(c).count()).collect();
-        assert_eq!(counts, vec![2, 9, 28, 17]);
+        assert_eq!(counts, vec![2, 9, 28, 19]);
         for (i, s) in SOLUTIONS.iter().enumerate() {
             assert!(s.cardinal < CARDINALS.len(), "{}", s.name);
             assert!(
@@ -1645,16 +1653,22 @@ mod tests {
     fn github_solutions_carry_their_published_versions() {
         // The MCP servers carry their MCP Registry listing versions
         // (first read at the roster refresh of 2026-11-23; re-read
-        // against the live Registry on 2026-12-01). One exception:
+        // against the live Registry on 2026-12-01). Two exceptions:
         // seahawk's listing follows its crate line (1.3.1), which
-        // has no matching GitHub release, so its card carries the
-        // latest release line (1.0.3) and its server page states
-        // the listing version. Every other GitHub solution carries
-        // the v1.00 release of 2026-10-15 — except the archived
-        // rose.nvim, which carries none.
-        let registry_versions: [(&str, &str); 16] = [
+        // has no matching GitHub release — re-verified 2026-12-01:
+        // the v1.3.1 tag exists but no v1.3.1 release does, and the
+        // card's version link points at a release — so its card
+        // carries the latest release line (1.0.3) and its server
+        // page states the listing version. buccaneer has no
+        // Registry listing at all, so its card carries its release
+        // line (0.1.0). Every other GitHub
+        // solution carries the v1.00 release of 2026-10-15 — except
+        // the archived rose.nvim, which carries none.
+        let registry_versions: [(&str, &str); 18] = [
             ("bloch", "1.0.4"),
+            ("bosun", "0.1.3"),
             ("broadside", "1.0.0"),
+            ("buccaneer", "0.1.0"),
             ("cartone", "0.1.0"),
             ("eigenstyle", "1.0.4"),
             ("fathom", "1.0.0"),
@@ -1720,7 +1734,7 @@ mod tests {
     fn the_classes_divide_the_fleet() {
         let count = |class| SOLUTIONS.iter().filter(|s| s.class == class).count();
         assert_eq!(count(Class::App), 28);
-        assert_eq!(count(Class::Mcp), 16);
+        assert_eq!(count(Class::Mcp), 18);
         assert_eq!(count(Class::Package), 12);
         // Every package is a LuaRocks module; every MCP server lives on GitHub.
         assert!(SOLUTIONS
@@ -1775,13 +1789,16 @@ mod tests {
         // The estate's crates, verified against crates.io on
         // 2026-11-24 (owner PhaedrusFlow, latest version on the
         // released line); lupin and periscope were corrected on
-        // 2026-12-01 — they publish as lupin-mcp and periscope-mcp.
-        // fathom publishes no estate crate — the crates.io names
-        // are other publishers' — so it carries no crates link,
-        // never a stranger's.
-        let crates: [(&str, Option<&str>); 16] = [
+        // 2026-12-01 — they publish as lupin-mcp and periscope-mcp;
+        // bosun and buccaneer were added on 2026-12-01, owner-
+        // verified the same day. fathom publishes no estate crate
+        // — the crates.io names are other publishers' — so it
+        // carries no crates link, never a stranger's.
+        let crates: [(&str, Option<&str>); 18] = [
             ("bloch", Some("blochs")),
+            ("bosun", Some("bosun")),
             ("broadside", Some("broadside-mcp")),
+            ("buccaneer", Some("buccaneer")),
             ("cartone", Some("cartone")),
             ("eigenstyle", Some("eigenstyle")),
             ("fathom", None),
@@ -1807,7 +1824,14 @@ mod tests {
                 s.name
             );
             // Every Registry-published server links its listing.
-            assert!(s.registry_href().is_some(), "{}", s.name);
+            // buccaneer is the one MCP solution with no listing to
+            // link — its card runs ahead of a listing (Owner
+            // ruling, 2026-12-01) — so it alone carries none.
+            if s.slug == "buccaneer" {
+                assert!(s.registry_href().is_none(), "{}", s.name);
+            } else {
+                assert!(s.registry_href().is_some(), "{}", s.name);
+            }
         }
         // Nothing off the MCP class borrows a listing or a crate.
         for s in SOLUTIONS.iter().filter(|s| s.class != Class::Mcp) {
@@ -1844,7 +1868,9 @@ mod tests {
                 "seahawk",
                 "slipway",
                 "tackle",
-                "theodolite"
+                "theodolite",
+                "bosun",
+                "buccaneer"
             ]
         );
     }

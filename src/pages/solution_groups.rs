@@ -83,7 +83,7 @@ pub fn McpServersPage() -> impl IntoView {
         <ClassPage
             class=Class::Mcp
             bearing="CHART — THE FLEET, BY CLASS"
-            lede="The MCP servers among the solutions: Model Context Protocol servers that put Qompass tools in front of agents — reverse engineering, voice, media conversion, memory, research, release certification, and the agent runtime itself. Every server published on the MCP Registry is here, at its listing version. The full estate roster — twenty servers, with standings — is at /solutions/mcp. The fleet migrated to rmcp, modern-era only, in October 2026."
+            lede="The MCP servers among the solutions: Model Context Protocol servers that put Qompass tools in front of agents — reverse engineering, voice, media conversion, memory, research, release certification, device provisioning, and the agent runtime itself. Every server published on the MCP Registry is here, at its listing version — and buccaneer is here ahead of a listing, still in development. The full estate roster — twenty-seven servers, with standings — is at /solutions/mcp. The fleet migrated to rmcp, modern-era only, in October 2026."
         />
     }
 }
