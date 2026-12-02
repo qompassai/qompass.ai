@@ -403,9 +403,12 @@ pub fn mcp_display_name(name: &str) -> String {
 /// on 2026-12-01 and live in `MCP_LINKS` (in `mcp_pages`). Bosun joined
 /// the roster on 2026-12-01: published to crates.io and the Registry on
 /// 2026-11-27, after the refresh, and verified firsthand at the same
-/// standard. Pratique, overrule, and Diver's MCP sidecar joined on
+/// standard. Pratique and overrule joined on
 /// 2026-12-01 (completeness census): each verified firsthand at the
-/// same standard. Qompass lane
+/// same standard. Diver's MCP sidecar (diver-mcp-server) joined in
+/// the same census and was struck the same day on the Owner's
+/// ruling: it is the Diver editor's component, not a standalone
+/// product, and editor sidecars are not rostered. Qompass lane
 /// only: servers whose records name the NTRanch lane
 /// (io.github.NTRanch/*) are never listed here.
 ///
@@ -417,7 +420,7 @@ pub fn mcp_display_name(name: &str) -> String {
 /// and page are read from the server's own source
 /// (crates/vongola-mcp). Every server has a page:
 /// `/solutions/mcp/<name>`.
-pub const MCP_SERVERS: [McpServer; 27] = [
+pub const MCP_SERVERS: [McpServer; 26] = [
     mcp(
         "atelier",
         "Media generation — image, video, and music behind ComfyUI",
@@ -481,14 +484,6 @@ pub const MCP_SERVERS: [McpServer; 27] = [
         "MCP Registry ai.qompass/cartone 0.1.0 · a job queue and per-job cost ledger over image, video, and TTS routes · 6 tools · rmcp, modern-era only.",
         Some("https://github.com/qompassai/cartone"),
         Some("https://registry.modelcontextprotocol.io/?q=cartone"),
-    ),
-    mcp(
-        "diver",
-        "The editor's own MCP server — the seven-tool workspace surface, as a Rust sidecar",
-        "Live",
-        "GitHub qompassai/Diver · crate diver-mcp-server 0.1.0 · the Rust rmcp replacement for Diver's in-editor Lua MCP server: seven tools (read_file, list_files, search_text, get_diagnostics, write_file, edit_file, run_command) behind the fail-closed policy gate · stdio, modern-era only · not yet on the MCP Registry.",
-        Some("https://github.com/qompassai/Diver"),
-        None,
     ),
     mcp(
         "eigenstyle",
@@ -1749,7 +1744,7 @@ mod tests {
 
     #[test]
     fn the_mcp_table_is_alphabetical_unique_and_in_vocabulary() {
-        assert_eq!(MCP_SERVERS.len(), 27);
+        assert_eq!(MCP_SERVERS.len(), 26);
         let vocab = ["Commissioned", "Design stage", "External", "In development", "Legacy", "Live", "Published"];
         for (i, s) in MCP_SERVERS.iter().enumerate() {
             assert!(vocab.contains(&s.status), "{}: {}", s.name, s.status);

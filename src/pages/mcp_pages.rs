@@ -282,39 +282,6 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          generated media.",
     ),
     detail(
-        "diver",
-        None,
-        Some(
-            "Diver's MCP server runs as the diver-mcp-server sidecar beside the editor \
-             (crate diver-mcp-server 0.1.0, built from the Diver repo's mcp-server/ \
-             tree): it serves MCP over stdio in the modern protocol era only. This \
-             page does not reproduce a client config it has not verified against the \
-             current release; the repo carries the launch.",
-        ),
-        &[
-            tool("read_file"),
-            tool("list_files"),
-            tool("search_text"),
-            tool("get_diagnostics"),
-            tool("write_file"),
-            tool("edit_file"),
-            tool("run_command"),
-        ],
-        Some("The seven-tool surface, read from the sidecar's own README and Cargo.toml in the Diver repo (2026-12-01): four reads and three writes, with the schemas and annotations carried over unchanged from the Lua server it replaced."),
-        "The MCP server of the Diver editor, rebuilt as a Rust rmcp sidecar under \
-         the fleet's MCP standardization programme (D-113): the in-editor Lua \
-         server's tool surface with its framing moved to the official Rust SDK, \
-         modern protocol era only (2026-07-28), over stdio. Every call passes a \
-         fail-closed policy gate ported from the Lua server's policy module — a \
-         per-tool auto/confirm/deny decision before any handler runs, path \
-         scoping against workspace roots with secret locations denied, and \
-         run_command argv-only (never a shell) behind a bare-name allowlist that \
-         defaults to deny-all. Audit records append to the same tool-calls.jsonl \
-         the Lua server writes. All seven tools were classified \
-         editor-independent, so the sidecar executes them directly and the \
-         private nvim-socket seam is untouched.",
-    ),
-    detail(
         "eigenstyle",
         None,
         Some(
@@ -905,18 +872,6 @@ pub const MCP_LINKS: &[McpLinks] = &[
         None,
         Some("0.1.0"),
         None,
-    ),
-    links(
-        "diver",
-        None,
-        Some("No server.json — the sidecar's version of record is its crate version (diver-mcp-server 0.1.0)."),
-        None,
-        None,
-        "No DOI — the sidecar has no Zenodo record; it publishes through crates.io and the Diver repository.",
-        Some(("diver-mcp-server", "0.1.0")),
-        None,
-        None,
-        Some("Not listed on the MCP Registry."),
     ),
     links(
         "eigenstyle",
