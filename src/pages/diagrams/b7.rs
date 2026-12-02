@@ -19,9 +19,9 @@ use leptos::prelude::*;
 /// The diagram ids this module owns.
 pub const IDS: &[&str] = &[
     "mcp-atelier",
+    "mcp-bacchetta",
     "mcp-blender-gate",
     "mcp-bloch",
-    "mcp-bosun",
     "mcp-broadside",
     "mcp-buccaneer",
     "mcp-bunker",
@@ -102,6 +102,22 @@ fn spec(slug: &str) -> Option<Flow> {
             aria: "Diagram: atelier takes media requests under one launch-time lane profile (qompass or ntranch), runs them through a ComfyUI backend started on demand on the A6000 over loopback, and stamps every output with its profile. It folded into lumen on 2026-10-27.",
             caption: "Atelier's design: one server, two launch-time lane profiles, a ComfyUI backend started on demand — folded into Lumen in October 2026.",
         },
+        "bacchetta" => Flow {
+            title: "INVENTORY → GATE → PROVISION",
+            caller_head: "OPERATOR",
+            caller_lines: &["device questions", "gated action requests"],
+            server_head: "BACCHETTA",
+            server_lines: &["inventory + diagnostics", "decide() gate", "12 tools · 6 groups"],
+            target_head: "HOUSEHOLD FLEET",
+            target_lines: &["Android · Windows · iOS", "iOS by real MDM"],
+            badge: "NO MUTATION WITHOUT OPERATOR APPROVAL",
+            notes: [
+                "Reads flow ungated; register, install, update, reboot, and MDM push",
+                "pass the gate first — capability checked before approval is read.",
+            ],
+            aria: "Diagram: an operator asks bacchetta for device inventory and diagnostics and requests gated actions; bacchetta's pure decide() gate checks that the device declares the capability and that operator approval is present before any register, install, update, reboot, or MDM push reaches the Android, Windows, and iOS fleet.",
+            caption: "Bacchetta: remote device provisioning — inventory and diagnostics for the fleet, with every mutation behind an operator-approval gate.",
+        },
         "blender-gate" => Flow {
             title: "READ FREELY — EXECUTION PASSES THE GATE",
             caller_head: "AGENT CLIENT",
@@ -133,22 +149,6 @@ fn spec(slug: &str) -> Option<Flow> {
             ],
             aria: "Diagram: estate servers and agents file lessons into bloch by memory_propose, its only write channel, which lands in an inbox; a gated memory_promote act moves a lesson into the learning record of roadmaps, ideas, and labelled lessons that the fleet recalls.",
             caption: "Bloch: the estate's learning record — proposals enter through a gate, and promoted lessons are what the fleet recalls.",
-        },
-        "bosun" => Flow {
-            title: "INVENTORY → GATE → PROVISION",
-            caller_head: "OPERATOR",
-            caller_lines: &["device questions", "gated action requests"],
-            server_head: "BOSUN",
-            server_lines: &["inventory + diagnostics", "decide() gate", "12 tools · 6 groups"],
-            target_head: "HOUSEHOLD FLEET",
-            target_lines: &["Android · Windows · iOS", "iOS by real MDM"],
-            badge: "NO MUTATION WITHOUT OPERATOR APPROVAL",
-            notes: [
-                "Reads flow ungated; register, install, update, reboot, and MDM push",
-                "pass the gate first — capability checked before approval is read.",
-            ],
-            aria: "Diagram: an operator asks bosun for device inventory and diagnostics and requests gated actions; bosun's pure decide() gate checks that the device declares the capability and that operator approval is present before any register, install, update, reboot, or MDM push reaches the Android, Windows, and iOS fleet.",
-            caption: "Bosun: remote device provisioning — inventory and diagnostics for the fleet, with every mutation behind an operator-approval gate.",
         },
         "broadside" => Flow {
             title: "BUILD → VERIFY → DEPLOY, BY HASH",

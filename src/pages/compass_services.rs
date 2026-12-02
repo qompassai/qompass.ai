@@ -206,7 +206,7 @@ const fn slug_mark(slug: &str) -> Option<&'static str> {
         b"qjp" => "/img/projects/qjp.webp",
         b"moonwalk" => "/img/projects/moonwalk.webp",
         b"bloch" => "/img/projects/bloch.webp",
-        b"bosun" => "/img/projects/bosun.webp",
+        b"bacchetta" => "/img/projects/bacchetta.webp",
         b"broadside" => "/img/projects/broadside.webp",
         b"cartone" => "/img/projects/cartone.webp",
         b"lupin" => "/img/projects/lupin.webp",
@@ -228,7 +228,8 @@ const fn slug_mark(slug: &str) -> Option<&'static str> {
 /// periscope were added on 2026-12-01, when a fresh owner check
 /// showed they publish as `lupin-mcp` and `periscope-mcp` (the
 /// 2026-11-24 pass checked only the bare names, which belong to
-/// other publishers). bosun and buccaneer were added later on
+/// other publishers). bosun (renamed bacchetta on 2026-12-02) and
+/// buccaneer were added later on
 /// 2026-12-01, owner-verified the same day (`bosun` 0.1.3,
 /// `buccaneer` 0.1.0, both PhaedrusFlow). One of the seventeen Registry-published
 /// servers is absent on purpose: fathom publishes no estate crate
@@ -238,7 +239,7 @@ const fn slug_mark(slug: &str) -> Option<&'static str> {
 const fn slug_crate(slug: &str) -> Option<&'static str> {
     Some(match slug.as_bytes() {
         b"bloch" => "blochs",
-        b"bosun" => "bosun",
+        b"bacchetta" => "bacchetta",
         b"broadside" => "broadside-mcp",
         b"buccaneer" => "buccaneer",
         b"cartone" => "cartone",
@@ -343,7 +344,7 @@ pub const SOLUTIONS: [Solution; 58] = [
     sol("Slipway", "slipway", "https://github.com/qompassai/slipway", W, Class::Mcp, Some("1.1.1"), "Release certification — Android build, sign, verify, install, and release with measured certification gates."),
     sol("Tackle", "tackle", "https://github.com/qompassai/tackle", W, Class::Mcp, Some("0.4.1"), "Editor broker — Unity first, Godot later: a live game-editor broker (a committed batch is exactly one undo step); the server tree is now at 0.4.1."),
     sol("Theodolite", "theodolite", "https://github.com/qompassai/theodolite", W, Class::Mcp, Some("1.1.0"), "Headless LSP bridge — pinned language-server sessions as bounded read tools; read-only by design, no format or lint tools."),
-    sol("Bosun", "bosun", "https://github.com/qompassai/bosun", W, Class::Mcp, Some("0.1.3"), "Remote device provisioning — inventory, diagnostics, and operator-gated installs for the household fleet: reads ungated, every mutation through a pure decide() gate, iOS served by a real MDM."),
+    sol("Bacchetta", "bacchetta", "https://github.com/qompassai/bacchetta", W, Class::Mcp, Some("0.1.3"), "Remote device provisioning — inventory, diagnostics, and operator-gated installs for the household fleet: reads ungated, every mutation through a pure decide() gate, iOS served by a real MDM."),
     sol("Buccaneer", "buccaneer", "https://github.com/qompassai/buccaneer", W, Class::Mcp, Some("0.1.0"), "Security-assessment engine — rose-first, chains into fathom: an autonomous penetration-testing agent in Rust — rose-local models by default, deterministic authorization gates, MCP-native, no telemetry."),
 ];
 
@@ -400,7 +401,8 @@ pub fn mcp_display_name(name: &str) -> String {
 /// against each server's landed tree (its server.json and
 /// agent-card records) and the live MCP Registry. Publication
 /// links and Registry listing versions were re-verified firsthand
-/// on 2026-12-01 and live in `MCP_LINKS` (in `mcp_pages`). Bosun joined
+/// on 2026-12-01 and live in `MCP_LINKS` (in `mcp_pages`). Bosun (renamed
+/// Bacchetta on 2026-12-02) joined
 /// the roster on 2026-12-01: published to crates.io and the Registry on
 /// 2026-11-27, after the refresh, and verified firsthand at the same
 /// standard. Pratique and overrule joined on
@@ -430,6 +432,14 @@ pub const MCP_SERVERS: [McpServer; 26] = [
         None,
     ),
     mcp(
+        "bacchetta",
+        "Remote device provisioning — inventory, diagnostics, and operator-gated installs for the household fleet",
+        "Published",
+        "MCP Registry ai.qompass/bosun 0.1.3 (listed under the former name; renamed bacchetta on 2026-12-02, republication as ai.qompass/bacchetta pending) · rmcp, modern-era only · twelve tools in six groups: inventory and diagnostics read ungated, and every mutation — register, install, update, reboot, MDM push — passes a pure decide() gate that checks the device's declared capability first, then requires operator approval · iOS is served by a real MDM (check-in, SCEP identity, APNs push).",
+        Some("https://github.com/qompassai/bacchetta"),
+        Some("https://registry.modelcontextprotocol.io/?q=bosun"),
+    ),
+    mcp(
         "blender-gate",
         "Live Blender control — read tools, a session lock, and an audited code-execution gate",
         "In development",
@@ -444,14 +454,6 @@ pub const MCP_SERVERS: [McpServer; 26] = [
         "MCP Registry ai.qompass/bloch 1.0.4 (latest listing) · rmcp, modern-era only · lessons_search and the memory_propose / memory_promote gate are how the fleet's servers file and recall oracle-labelled lessons.",
         Some("https://github.com/qompassai/bloch"),
         Some("https://registry.modelcontextprotocol.io/?q=bloch"),
-    ),
-    mcp(
-        "bosun",
-        "Remote device provisioning — inventory, diagnostics, and operator-gated installs for the household fleet",
-        "Published",
-        "MCP Registry ai.qompass/bosun 0.1.3 · rmcp, modern-era only · twelve tools in six groups: inventory and diagnostics read ungated, and every mutation — register, install, update, reboot, MDM push — passes a pure decide() gate that checks the device's declared capability first, then requires operator approval · iOS is served by a real MDM (check-in, SCEP identity, APNs push).",
-        Some("https://github.com/qompassai/bosun"),
-        Some("https://registry.modelcontextprotocol.io/?q=bosun"),
     ),
     mcp(
         "broadside",
@@ -1661,7 +1663,7 @@ mod tests {
         // the archived rose.nvim, which carries none.
         let registry_versions: [(&str, &str); 18] = [
             ("bloch", "1.0.4"),
-            ("bosun", "0.1.3"),
+            ("bacchetta", "0.1.3"),
             ("broadside", "1.0.0"),
             ("buccaneer", "0.1.0"),
             ("cartone", "0.1.0"),
@@ -1771,7 +1773,7 @@ mod tests {
 
     #[test]
     fn the_mcp_table_marks_the_registry_seventeen_published() {
-        for name in ["bloch", "bosun", "broadside", "cartone", "eigenstyle", "fathom", "lumen", "lupin", "meister", "periscope", "phaedrus", "phlow", "seahawk", "slipway", "tackle", "theodolite", "vongola"] {
+        for name in ["bloch", "bacchetta", "broadside", "cartone", "eigenstyle", "fathom", "lumen", "lupin", "meister", "periscope", "phaedrus", "phlow", "seahawk", "slipway", "tackle", "theodolite", "vongola"] {
             let s = MCP_SERVERS.iter().find(|s| s.name == name).expect(name);
             assert_eq!(s.status, "Published", "{name}");
             assert!(s.href.is_some(), "{name}");
@@ -1785,13 +1787,13 @@ mod tests {
         // 2026-11-24 (owner PhaedrusFlow, latest version on the
         // released line); lupin and periscope were corrected on
         // 2026-12-01 — they publish as lupin-mcp and periscope-mcp;
-        // bosun and buccaneer were added on 2026-12-01, owner-
+        // bosun (renamed bacchetta 2026-12-02) and buccaneer were added on 2026-12-01, owner-
         // verified the same day. fathom publishes no estate crate
         // — the crates.io names are other publishers' — so it
         // carries no crates link, never a stranger's.
         let crates: [(&str, Option<&str>); 18] = [
             ("bloch", Some("blochs")),
-            ("bosun", Some("bosun")),
+            ("bacchetta", Some("bacchetta")),
             ("broadside", Some("broadside-mcp")),
             ("buccaneer", Some("buccaneer")),
             ("cartone", Some("cartone")),
@@ -1864,7 +1866,7 @@ mod tests {
                 "slipway",
                 "tackle",
                 "theodolite",
-                "bosun",
+                "bacchetta",
                 "buccaneer"
             ]
         );

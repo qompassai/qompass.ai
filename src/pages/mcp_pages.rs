@@ -95,6 +95,44 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          (2026-10-27), and this page remains as the design record.",
     ),
     detail(
+        "bacchetta",
+        None,
+        Some(
+            "Bacchetta runs as a stdio MCP server from its cargo package (bacchetta 0.1.0; the \
+             bare bacchetta binary serves MCP over stdio, and bacchetta mdm-serve runs the MDM \
+             check-in server). This page does not reproduce a client config it has not \
+             verified against the current release; the repo carries the launch.",
+        ),
+        &[
+            tool("bacchetta_device_list"),
+            tool("bacchetta_device_get"),
+            tool("bacchetta_device_register"),
+            tool("bacchetta_device_diagnostics"),
+            tool("bacchetta_package_list"),
+            tool("bacchetta_package_install"),
+            tool("bacchetta_package_update"),
+            tool("bacchetta_device_reboot"),
+            tool("bacchetta_mdm_enrollment_profile"),
+            tool("bacchetta_mdm_queue"),
+            tool("bacchetta_mdm_send_push"),
+            tool("bacchetta_gate_check"),
+        ],
+        Some("Twelve tools in six role-shaped groups (inventory, diagnostics, packages, power, mdm, gate), read from the server's own README and catalog (src/catalog.rs), 2026-12-01. Reads are ungated; register and every mutation are operator-gated."),
+        "Qompass AI's remote device provisioning server — the boatswain for the \
+         household fleet: one surface that inventories devices, collects their \
+         diagnostics, and, only ever through an operator-approved gate, installs \
+         and updates packages and reboots them, across Android, Windows, and iOS. \
+         Every mutation passes through gate::decide, a pure function that checks \
+         first that the target device declares the capability the action needs, \
+         then that the call carries an operator approval; denials are typed and \
+         return before any backend is touched, and bacchetta_gate_check exposes the \
+         same verdict without performing the action. iOS is served by a real \
+         MDM — check-in endpoint, command queue, SCEP device identity, APNs \
+         push. Stage 1's server-side build is landed and gated (STAGE1.md); its \
+         completion gate, the two round-trips on a real iPhone, stays open \
+         behind the Owner's certificate steps.",
+    ),
+    detail(
         "blender-gate",
         None,
         Some(
@@ -161,44 +199,6 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          Owner/Pax act, and lessons carry their lane labels from birth. Bloch is also \
          the fleet's lesson home under the lane law: an unclassified NTRanch-origin \
          lesson defaults to nsfw and never crosses to a Qompass repo on its own.",
-    ),
-    detail(
-        "bosun",
-        None,
-        Some(
-            "Bosun runs as a stdio MCP server from its cargo package (bosun 0.1.3; the \
-             bare bosun binary serves MCP over stdio, and bosun mdm-serve runs the MDM \
-             check-in server). This page does not reproduce a client config it has not \
-             verified against the current release; the repo carries the launch.",
-        ),
-        &[
-            tool("bosun_device_list"),
-            tool("bosun_device_get"),
-            tool("bosun_device_register"),
-            tool("bosun_device_diagnostics"),
-            tool("bosun_package_list"),
-            tool("bosun_package_install"),
-            tool("bosun_package_update"),
-            tool("bosun_device_reboot"),
-            tool("bosun_mdm_enrollment_profile"),
-            tool("bosun_mdm_queue"),
-            tool("bosun_mdm_send_push"),
-            tool("bosun_gate_check"),
-        ],
-        Some("Twelve tools in six role-shaped groups (inventory, diagnostics, packages, power, mdm, gate), read from the server's own README and catalog (src/catalog.rs), 2026-12-01. Reads are ungated; register and every mutation are operator-gated."),
-        "Qompass AI's remote device provisioning server — the boatswain for the \
-         household fleet: one surface that inventories devices, collects their \
-         diagnostics, and, only ever through an operator-approved gate, installs \
-         and updates packages and reboots them, across Android, Windows, and iOS. \
-         Every mutation passes through gate::decide, a pure function that checks \
-         first that the target device declares the capability the action needs, \
-         then that the call carries an operator approval; denials are typed and \
-         return before any backend is touched, and bosun_gate_check exposes the \
-         same verdict without performing the action. iOS is served by a real \
-         MDM — check-in endpoint, command queue, SCEP device identity, APNs \
-         push. Stage 1's server-side build is landed and gated (STAGE1.md); its \
-         completion gate, the two round-trips on a real iPhone, stays open \
-         behind the Owner's certificate steps.",
     ),
     detail(
         "broadside",
@@ -784,6 +784,18 @@ pub const MCP_LINKS: &[McpLinks] = &[
         Some("Not listed — folded into Lumen on 2026-10-27."),
     ),
     links(
+        "bacchetta",
+        Some("0.1.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24731494"),
+        "stamps the v0.1.3 GitHub release",
+        Some(("bacchetta", "0.1.0")),
+        None,
+        Some("0.1.3"),
+        None,
+    ),
+    links(
         "blender-gate",
         None,
         Some("No server.json published."),
@@ -806,18 +818,6 @@ pub const MCP_LINKS: &[McpLinks] = &[
         None,
         Some("1.0.4"),
         staged_note!("0.5.0"),
-    ),
-    links(
-        "bosun",
-        Some("0.1.3"),
-        None,
-        None,
-        Some("10.5281/zenodo.24731494"),
-        "stamps the v0.1.3 GitHub release",
-        Some(("bosun", "0.1.3")),
-        None,
-        Some("0.1.3"),
-        None,
     ),
     links(
         "broadside",
