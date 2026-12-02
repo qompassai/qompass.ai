@@ -282,6 +282,39 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          generated media.",
     ),
     detail(
+        "diver",
+        None,
+        Some(
+            "Diver's MCP server runs as the diver-mcp-server sidecar beside the editor \
+             (crate diver-mcp-server 0.1.0, built from the Diver repo's mcp-server/ \
+             tree): it serves MCP over stdio in the modern protocol era only. This \
+             page does not reproduce a client config it has not verified against the \
+             current release; the repo carries the launch.",
+        ),
+        &[
+            tool("read_file"),
+            tool("list_files"),
+            tool("search_text"),
+            tool("get_diagnostics"),
+            tool("write_file"),
+            tool("edit_file"),
+            tool("run_command"),
+        ],
+        Some("The seven-tool surface, read from the sidecar's own README and Cargo.toml in the Diver repo (2026-12-01): four reads and three writes, with the schemas and annotations carried over unchanged from the Lua server it replaced."),
+        "The MCP server of the Diver editor, rebuilt as a Rust rmcp sidecar under \
+         the fleet's MCP standardization programme (D-113): the in-editor Lua \
+         server's tool surface with its framing moved to the official Rust SDK, \
+         modern protocol era only (2026-07-28), over stdio. Every call passes a \
+         fail-closed policy gate ported from the Lua server's policy module — a \
+         per-tool auto/confirm/deny decision before any handler runs, path \
+         scoping against workspace roots with secret locations denied, and \
+         run_command argv-only (never a shell) behind a bare-name allowlist that \
+         defaults to deny-all. Audit records append to the same tool-calls.jsonl \
+         the Lua server writes. All seven tools were classified \
+         editor-independent, so the sidecar executes them directly and the \
+         private nvim-socket seam is untouched.",
+    ),
+    detail(
         "eigenstyle",
         None,
         Some(
@@ -417,6 +450,37 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          release preparation — with a live lane gate on the content path.",
     ),
     detail(
+        "overrule",
+        None,
+        Some(
+            "Overrule serves its MCP tools over stdio from its Python package \
+             (overrule.server, run against a built store; the repo's README \
+             carries the exact invocation). This page does not reproduce a client \
+             config it has not verified against the current release; the repo \
+             carries the launch.",
+        ),
+        &[
+            tool_d("decision_context", "The current decision on a topic, what it overruled, what contradicts it, and where it came from"),
+            tool_d("impact_of_change", "The decisions, lessons, and tasks in the blast radius of touching a component"),
+            tool_d("blocked_work", "Which open tasks are blocked, and by which decisions or incidents"),
+            tool_d("lessons_for", "Which lessons apply to a component, and which incident taught each one"),
+            tool_d("brief", "All of the above for one topic, in a single call: the agent's pre-flight briefing"),
+        ],
+        Some("The five tools, read from the server's own README (2026-12-01). Read-only serving is enforced twice: the MCP server exposes only read-only domain tools, and it opens the store with the graph engine's read-only mode."),
+        "Project memory for coding agents. Overrule turns a software project's \
+         decisions, lessons, tasks, incidents, and their provenance — ingested \
+         from its Markdown corpus — into a Relate graph, and gives coding agents \
+         read-only MCP tools that answer the questions a flat file store cannot: \
+         why is it done this way, what does changing this invalidate, and which \
+         hard-won lesson applies here? A decision stands until it is overruled, \
+         and that is not a metaphor: SUPERSEDES is a first-class relationship, so \
+         the graph remembers every ruling, the ruling that replaced it, the \
+         incident that forced the change, and the lesson that now guards it. The \
+         tools are parameterized graph traversals; the same queries back the CLI \
+         fallback. The server is Python (mcp 2.3.0, relate-db 1.4.0), served over \
+         stdio.",
+    ),
+    detail(
         "periscope",
         Some(("/home/phaedrus/.local/bin/periscope", &[])),
         None,
@@ -479,6 +543,38 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          one safe core shared by the CLI, TUI, and MCP surfaces, with operator-approved \
          checks. Note for clients: phlow requires full initialize parameters (protocol \
          version, capabilities, client info); an empty initialize gets no answer.",
+    ),
+    detail(
+        "pratique",
+        None,
+        Some(
+            "Pratique runs as a stdio MCP server from its cargo package (pratique \
+             0.2.0): `pratique serve` is the default command, with exactly one rule \
+             pack loaded per process (--pack, or the PRATIQUE_PACK / config \
+             resolution the README documents). This page does not reproduce a \
+             client config it has not verified against the current release; the \
+             repo carries the launch.",
+        ),
+        &[
+            tool_d("pratique_check_text", "A text subject against the pack's text checks: per-check verdicts with modes, would_deny, reason codes, and matched rule terms"),
+            tool_d("pratique_check_asset", "An asset subject against the pack's asset checks; with purpose upload it is the upload gate"),
+            tool_d("pratique_gate_status", "Pack identity, check wiring and modes, and rule provenance with per-file SHA-256"),
+        ],
+        Some("The three-tool surface, read from the server's own README (2026-12-01). The two check tools are idempotent — the decision is pure; the audit append is bookkeeping — and pratique_gate_status is read-only."),
+        "An enforcement gate for rule packs. One pratique process loads exactly \
+         one rule pack; a pure decide() core evaluates text and asset subjects \
+         against the pack's checks, and every decision is written to the pack's \
+         own append-only audit log. The engine contains no lane- or \
+         content-specific logic — everything rule-like is pack data, and packs \
+         are lane-separated. decide() is pure: no I/O, no clock, no hidden state, \
+         so the same pack and the same subject always return the same verdict. \
+         Subjects over 1,048,576 bytes are an explicit error, never a silent \
+         truncation, and a pack that is missing, malformed, or carries an empty \
+         rule file fails at startup — nothing ever runs on a silent empty \
+         ruleset. The MCP surface is modern-era only (2026-07-28), framed by an \
+         era guard in front of the rmcp SDK; the same core backs the CLI checks, \
+         and the upload gate returns its deny as an exit code an upload path can \
+         branch on. Uploads never fail open.",
     ),
     detail(
         "seahawk",
@@ -811,6 +907,18 @@ pub const MCP_LINKS: &[McpLinks] = &[
         None,
     ),
     links(
+        "diver",
+        None,
+        Some("No server.json — the sidecar's version of record is its crate version (diver-mcp-server 0.1.0)."),
+        None,
+        None,
+        "No DOI — the sidecar has no Zenodo record; it publishes through crates.io and the Diver repository.",
+        Some(("diver-mcp-server", "0.1.0")),
+        None,
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
         "eigenstyle",
         Some("1.0.4"),
         None,
@@ -886,6 +994,18 @@ pub const MCP_LINKS: &[McpLinks] = &[
         staged_note!("0.7.0"),
     ),
     links(
+        "overrule",
+        None,
+        Some("No server.json — the version of record is the Python package version (0.1.0) in the repo's pyproject."),
+        None,
+        Some("10.5281/zenodo.24730165"),
+        "stamps the v0.1.0 GitHub release",
+        None,
+        Some("Not a crates.io package — the server is Python; the PyPI package named “overrule” is another project."),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
         "periscope",
         Some("0.1.1"),
         None,
@@ -924,6 +1044,18 @@ pub const MCP_LINKS: &[McpLinks] = &[
         None,
         Some("1.1.2"),
         staged_note!("0.1.2"),
+    ),
+    links(
+        "pratique",
+        None,
+        Some("No server.json — the version of record is the crate and release line (0.2.0)."),
+        None,
+        Some("10.5281/zenodo.24730288"),
+        "stamps the v0.2.0 GitHub release",
+        Some(("pratique", "0.2.0")),
+        None,
+        None,
+        Some("Not listed on the MCP Registry."),
     ),
     links(
         "seahawk",
