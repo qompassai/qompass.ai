@@ -1,10 +1,12 @@
 //! "Standards" — the standing orders page, `/standards`.
 //!
 //! One editorial page: manifesto, lineage, principles, then all
-//! seventeen language guides as expandable chapters rendered from
-//! `crate::tiger_data` (Matt's own guides, verbatim). Full references
-//! live on quiet per-language pages linked only from their chapter —
-//! the chapter HTML plus seventeen references would push this page
+//! nineteen guides as expandable chapters rendered from
+//! `crate::tiger_data` (Matt's own guides, verbatim): seventeen for
+//! the languages, and two for the disciplines that connect and
+//! judge the work — MCP servers and harnesses. Full references
+//! live on quiet per-guide pages linked only from their chapter —
+//! the chapter HTML plus the references would push this page
 //! far past a sane weight. No chapter needs JavaScript: `<details>`
 //! is native, and everything is in the prerendered HTML.
 use crate::tiger_data::{tiger_reference, TIGER_GUIDES};
@@ -53,11 +55,17 @@ fn icon_glyph(slug: &str) -> &'static str {
         "go" => {
             r#"<g transform="translate(12.75,12.59) scale(0.9375)"><path fill="url(#ts-icon-grad)" d="M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.285.244 1.905-.07.923-.48 1.425-1.228 1.484-2.233z"/></g>"#
         }
+        "harness" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><path d="M8.5 3.5H5.5a2 2 0 0 0-2 2v3" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linecap="round"/><path d="M15.5 3.5h3a2 2 0 0 1 2 2v3" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linecap="round"/><path d="M8.5 20.5H5.5a2 2 0 0 1-2-2v-3" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linecap="round"/><path d="M15.5 20.5h3a2 2 0 0 0 2-2v-3" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linecap="round"/><path d="M8.2 12.3l2.6 2.6 5-5.6" fill="none" stroke="#5FF2C0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>"##
+        }
         "kotlin" => {
             r#"<g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M24 24H0V0h24L12 12Z"/></g>"#
         }
         "lua" => {
             r#"<g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M.38 10.377l-.272-.037c-.048.344-.082.695-.101 1.041l.275.016c.018-.34.051-.682.098-1.02zM4.136 3.289l-.184-.205c-.258.232-.509.48-.746.734l.202.188c.231-.248.476-.49.728-.717zM5.769 2.059l-.146-.235c-.296.186-.586.385-.863.594l.166.219c.27-.203.554-.399.843-.578zM1.824 18.369c.185.297.384.586.593.863l.22-.164c-.205-.271-.399-.555-.58-.844l-.233.145zM1.127 16.402l-.255.104c.129.318.274.635.431.943l.005.01.245-.125-.005-.01c-.153-.301-.295-.611-.421-.922zM.298 9.309l.269.063c.076-.332.168-.664.272-.986l-.261-.087c-.108.332-.202.672-.28 1.01zM.274 12.42l-.275.01c.012.348.04.699.083 1.043l.273-.033c-.042-.336-.069-.68-.081-1.02zM.256 14.506c.073.34.162.682.264 1.014l.263-.08c-.1-.326-.187-.658-.258-.99l-.269.056zM11.573.275L11.563 0c-.348.012-.699.039-1.044.082l.034.273c.338-.041.68-.068 1.02-.08zM23.221 8.566c.1.326.186.66.256.992l.27-.059c-.072-.34-.16-.682-.262-1.014l-.264.081zM17.621 1.389c-.309-.164-.627-.314-.947-.449l-.107.252c.314.133.625.281.926.439l.128-.242zM15.693.572c-.332-.105-.67-.199-1.01-.277l-.063.268c.332.076.664.168.988.273l.085-.264zM6.674 1.545c.298-.15.606-.291.916-.418L7.486.873c-.317.127-.632.272-.937.428l-.015.008.125.244.015-.008zM23.727 11.588l.275-.01a11.797 11.797 0 0 0-.082-1.045l-.273.033c.041.338.068.682.08 1.022zM13.654.105c-.346-.047-.696-.08-1.043-.098l-.014.273c.339.018.683.051 1.019.098l.038-.273zM9.544.527l-.058-.27c-.34.072-.681.16-1.014.264l.081.262c.325-.099.659-.185.991-.256zM1.921 5.469l.231.15c.185-.285.384-.566.592-.834l-.217-.17c-.213.276-.417.563-.606.854zM.943 7.318l.253.107c.132-.313.28-.625.439-.924l-.243-.128c-.163.307-.314.625-.449.945zM18.223 21.943l.145.234c.295-.186.586-.385.863-.594l-.164-.219c-.272.204-.557.4-.844.579zM21.248 19.219l.217.17c.215-.273.418-.561.607-.854l-.23-.148c-.186.285-.385.564-.594.832zM19.855 20.715l.184.203c.258-.23.51-.479.746-.732l-.201-.188c-.23.248-.477.488-.729.717zM22.359 17.504l.244.129c.162-.307.314-.625.449-.945l-.254-.107a11.27 11.27 0 0 1-.439.923zM23.617 13.629l.273.039c.049-.346.082-.695.102-1.043l-.275-.014c-.018.338-.051.682-.1 1.018zM23.156 15.621l.264.086c.107-.332.201-.67.279-1.01l-.268-.063c-.077.333-.169.665-.275.987zM22.453 6.672c.154.303.297.617.424.932l.256-.104c-.131-.322-.277-.643-.436-.953l-.244.125zM8.296 23.418c.331.107.67.201 1.009.279l.062-.268c-.331-.076-.663-.168-.986-.273l-.085.262zM10.335 23.889c.345.049.696.082 1.043.102l.014-.275c-.339-.018-.682-.051-1.019-.098l-.038.271zM17.326 22.449c-.303.154-.613.297-.926.424l.104.256c.318-.131.639-.275.947-.434l.004-.002-.123-.246-.006.002zM4.613 21.467c.274.213.562.418.854.605l.149-.23c-.285-.184-.565-.385-.833-.592l-.17.217zM12.417 23.725l.009.275c.348-.014.699-.041 1.045-.084l-.035-.271c-.336.041-.68.068-1.019.08zM6.37 22.604c.307.162.625.314.946.449l.107-.254c-.313-.133-.624-.279-.924-.439l-.129.244zM3.083 20.041c.233.258.48.51.734.746l.188-.201c-.249-.23-.49-.477-.717-.729l-.205.184zM14.445 23.475l.059.27c.34-.074.68-.162 1.014-.266l-.082-.262c-.325.099-.659.185-.991.258zM21.18.129A2.689 2.689 0 1 0 21.18 5.507 2.689 2.689 0 1 0 21.18.129zM15.324 15.447c0 .471.314.66.852.66.67 0 1.297-.396 1.297-1.016v-.645c-.23.107-.379.141-1.107.24-.735.109-1.042.306-1.042.761zM12 2.818c-5.07 0-9.18 4.109-9.18 9.18 0 5.068 4.11 9.18 9.18 9.18 5.07 0 9.18-4.111 9.18-9.18 0-5.07-4.11-9.18-9.18-9.18zm-2.487 13.77H5.771v-6.023h.769v5.346h2.974v.677zm4.13 0h-.619v-.67c-.405.57-.811.793-1.446.793-.843 0-1.38-.463-1.38-1.182v-3.271h.686v3c0 .52.347.85.893.85.719 0 1.181-.578 1.181-1.461v-2.389h.686v4.33zm-.53-8.393c0-1.484 1.205-2.689 2.689-2.689s2.688 1.205 2.688 2.689-1.203 2.688-2.688 2.688-2.689-1.203-2.689-2.688zm5.567 7.856v.52c-.223.059-.33.074-.471.074-.34 0-.637-.238-.711-.57-.381.406-.918.637-1.471.637-.877 0-1.422-.463-1.422-1.248 0-.527.256-.916.76-1.123.266-.107.414-.141 1.389-.264.545-.066.719-.191.719-.48v-.182c0-.412-.348-.645-.967-.645-.645 0-.957.24-1.016.77h-.693c.041-1 .686-1.404 1.734-1.404 1.066 0 1.627.412 1.627 1.182v2.412c0 .215.133.338.373.338.041-.002.074-.002.149-.017z"/></g>"#
+        }
+        "mcp" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><circle cx="4.8" cy="12" r="3" fill="#5B8CFF"/><rect x="7.8" y="10.9" width="7.4" height="2.2" fill="#5B8CFF"/><rect x="15.2" y="8" width="6.6" height="8" rx="1.5" fill="#5FF2C0"/></g>"##
         }
         "mojo" => {
             r##"<g transform="translate(-37.23,11.4) scale(0.86)"><path d="M79.2321 12.6961C79.4347 13.4689 78.572 14.293 78.572 14.293C78.572 14.293 76.9992 15.2958 77.306 10.993C77.6128 6.69032 70.5651 2.46143 70.5651 2.46143C70.5651 2.46143 70.6053 2.8716 70.5632 5.708C70.5102 9.27747 68.3808 8.05374 68.3808 8.05374C66.2492 10.253 66.443 15.2195 66.443 15.2195C63.8042 17.4671 63.7117 12.794 63.7117 12.794C63.7117 12.794 58.6875 17.6808 64.0605 22.9161C64.0605 22.9161 64.8484 23.6746 63.5892 23.4332C62.6912 23.2612 62.4883 22.9151 62.4883 22.9151C62.4883 22.9151 62.6597 25.0822 68.9953 26.4386C69.1182 26.4626 71.0873 26.836 73.3114 26.4086C78.192 25.3528 79.044 23.3911 79.044 23.3911C79.044 23.3911 78.9407 23.5682 78.1309 23.6473C77.2606 23.7323 78.0077 22.9241 78.0077 22.9241C83.742 19.4562 79.0296 11.9232 79.2321 12.6961Z" fill="#7C5CFF"/><path d="M77.1449 19.8332C78.2872 18.1103 77.4129 16.8261 77.4129 16.8261C75.6233 17.7119 75.0885 17.0924 74.9299 16.5903C74.8672 16.3915 74.8566 16.1804 74.893 15.9757C76.0545 9.43627 71.5631 5.90137 71.6754 6.77467C71.7095 7.03869 71.6623 7.38522 71.5792 7.74106C71.3829 8.58355 71.0078 9.37699 70.4966 10.0858C69.7926 11.0621 68.5203 13.1564 67.8277 16.307C66.8364 20.8171 63.9854 17.5515 63.9854 17.5515C63.9854 17.5515 62.3149 23.0489 69.122 26.4613C69.5229 26.5285 70.7915 26.7047 72.3209 26.5521C76.7936 24.5257 78.3996 20.5673 78.3996 20.5673C78.3996 20.5673 76.0026 21.556 77.1449 19.8332Z" fill="#5B8CFF"/><path d="M75.5851 18.6611C75.5858 18.6593 75.5862 18.6587 75.5862 18.6587L75.5851 18.6611Z" fill="#C9A227"/><path d="M75.5851 18.6611C75.5619 18.7183 75.0823 19.8392 73.3031 20.1241C71.4773 20.4163 72.2797 14.2892 72.2797 14.2892C67.7901 16.3366 68.6239 21.148 68.6239 21.148C68.6239 21.148 67.9066 21.8144 66.9881 21.1471C66.6761 20.9205 67.3591 25.0131 70.2929 26.5885C70.8374 26.6215 71.5174 26.6282 72.2609 26.5577C74.2807 25.206 75.3565 20.9686 75.3565 20.9686L74.43 21.5194L75.5851 18.6611Z" fill="#C9A227"/><path d="M62.6954 12.1968C62.6954 12.1968 62.4336 9.97873 63.7164 8.99973C63.9168 8.84671 64.0519 8.72262 64.1507 8.49529C64.2313 8.31058 64.3562 8.01702 64.2955 7.79726C64.1439 7.24686 66.0057 10.2918 62.6954 12.1968Z" fill="#7C5CFF"/><path d="M72.2747 26.5567C73.0905 25.7316 74.1795 22.4334 74.1795 22.4334C74.1795 22.4334 73.9436 23.1091 73.0634 23.0197C71.8528 22.8964 71.189 19.7913 71.189 19.7913C71.189 19.7913 70.1815 22.431 69.9699 22.8221C69.5243 23.6458 68.7019 22.8213 68.7019 22.8213C68.4836 24.1635 70.2186 26.0874 70.7166 26.6077C71.1783 26.6203 71.708 26.611 72.2747 26.5567Z" fill="#E8EEF7"/></g>"##
@@ -108,8 +116,10 @@ fn chapter_headline(slug: &str) -> Option<&'static str> {
         "c" => Some("Safety-first C — explicit contracts, checked bounds, and disciplined manual ownership, hardened against overflow and use-after-free."),
         "cpp" => Some("Safety-first C++ — C++23 with contracts first, std::expected for validation, Rule-of-Zero RAII ownership, and one explicit exception policy."),
         "go" => Some("Safety-first Go — errors as values, panic reserved for broken contracts, and goroutines, queues, and retries bounded by named limits."),
+        "harness" => Some("Safety-first harnesses — verdicts taken from outside the system under test, planted controls in every session, and every run bounded."),
         "kotlin" => Some("Safety-first Kotlin — contracts that name threading and lifecycle, sealed result types for expected failures, and budgeted resources."),
         "lua" => Some("Safety-first Lua — the runtime named up front, validation by nil-plus-error returns, no bare pcall, and every loop bounded."),
+        "mcp" => Some("Safety-first MCP servers — one domain per server, a bounded tool surface, complete schemas, and every tool annotated from birth."),
         "mojo" => Some("Safety-first Mojo — pinned compiler and libraries, never a moving nightly, typed errors, and recorded evidence for every accelerator target."),
         "nix" => Some("Safety-first Nix — pure evaluation, explicit inputs, and pinned sources, validated by a pinned toolchain."),
         "odin" => Some("Safety-first Odin — explicit allocators on every procedure, typed error returns, and contracts that state ownership and failure behavior."),
@@ -148,11 +158,22 @@ fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
             ("C++ Core Guidelines", "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"),
         ],
         "go" => &[("Go documentation", "https://go.dev/doc/"), ("Effective Go", "https://go.dev/doc/effective_go")],
+        "harness" => &[
+            ("lm-evaluation-harness", "https://github.com/EleutherAI/lm-evaluation-harness"),
+            ("Inspect AI", "https://inspect.aisi.org.uk/"),
+            ("SWE-bench", "https://www.swebench.com/"),
+        ],
         "kotlin" => &[
             ("Kotlin documentation", "https://kotlinlang.org/docs/home.html"),
             ("Kotlin standard library", "https://kotlinlang.org/api/latest/jvm/stdlib/"),
         ],
         "lua" => &[("Lua 5.4 reference manual", "https://www.lua.org/manual/5.4/"), ("LuaJIT", "https://luajit.org/")],
+        "mcp" => &[
+            ("Model Context Protocol", "https://modelcontextprotocol.io/"),
+            ("MCP specification", "https://modelcontextprotocol.io/specification/2025-06-18"),
+            ("Rust SDK — rmcp", "https://github.com/modelcontextprotocol/rust-sdk"),
+            ("MCP Inspector", "https://github.com/modelcontextprotocol/inspector"),
+        ],
         "mojo" => &[
             ("Mojo documentation", "https://docs.modular.com/mojo/"),
             ("Mojo manual", "https://docs.modular.com/mojo/manual/"),
@@ -339,11 +360,14 @@ pub fn TigerStyle() -> impl IntoView {
                 </div>
             </div>
 
-            <h2 class="band-label">"THE ORDERS, BY LANGUAGE"</h2>
+            <h2 class="band-label">"THE ORDERS, BY LANGUAGE AND DISCIPLINE"</h2>
             <p class="on-ai-note">
-                "Seventeen chapters — the operational core of each language's "
-                "guide, verbatim. Open one and read it here; the full reference "
-                "behind each chapter is one link further, on its own page."
+                "Nineteen chapters — the operational core of each guide, "
+                "verbatim: seventeen for the languages we ship, and two for "
+                "the disciplines that connect and judge the work — MCP "
+                "servers and harnesses. Open one and read it here; the full "
+                "reference behind each chapter is one link further, on its "
+                "own page."
             </p>
             <svg class="ts-defs" aria-hidden="true">
                 <defs>
@@ -399,6 +423,17 @@ pub fn TigerStyle() -> impl IntoView {
                                 {lead
                                     .map(|scope| {
                                         view! { <p class="ts-lead">{scope}</p> }
+                                    })}
+                                {crate::pages::diagrams::chapter_diagram(g.slug)
+                                    .map(|svg| {
+                                        view! {
+                                            <figure class="study-graphic">
+                                                {svg}
+                                                <figcaption class="study-graphic-caption">
+                                                    {crate::pages::diagrams::chapter_caption(g.slug)}
+                                                </figcaption>
+                                            </figure>
+                                        }
                                     })}
                                 <div inner_html={g.html}></div>
                                 <p class="ts-refs">

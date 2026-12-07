@@ -2,6 +2,11 @@
 # descriptions (first sentence) from ~/workspace/skills/tiger-style-*/ at
 # import time; the guides beside this file are copied verbatim (frontmatter
 # stripped). Aseprite has two reference documents, joined with a rule.
+# Two chapters are disciplines, not languages (added 2026-12-07): harness
+# (core extracted verbatim from the Harness Programme's GUIDE.md, which is
+# also its full reference) and mcp (the Tiger Style MCP skill; its reference
+# joins the full guide and the corpus-generation practices with a rule,
+# the Aseprite pattern).
 
 [[language]]
 slug = "aseprite"
@@ -34,6 +39,12 @@ scope = "Write or review Go code in Tiger Style: safety-first Go standard with e
 has_reference = true
 
 [[language]]
+slug = "harness"
+name = "Harnesses"
+scope = "A harness is the scaffolding that runs a system under controlled conditions and judges the result without trusting the system's self-report."
+has_reference = true
+
+[[language]]
 slug = "kotlin"
 name = "Kotlin"
 scope = "Write or review Kotlin code in Tiger Style: safety-first Kotlin standard with explicit contracts, assertions, bounded work, and disciplined resource ownership."
@@ -43,6 +54,12 @@ has_reference = true
 slug = "lua"
 name = "Lua"
 scope = "Write or review Lua code in Tiger Style: safety-first Lua standard with explicit contracts, assertions, bounded work, and disciplined ownership."
+has_reference = true
+
+[[language]]
+slug = "mcp"
+name = "MCP Servers"
+scope = "Write or review MCP servers and tools in Matt's Tiger Style: safety-first MCP standard with bounded tool surfaces, complete schemas, annotations from birth, and explicit error, timeout, and security contracts."
 has_reference = true
 
 [[language]]
