@@ -2,14 +2,15 @@
 //!
 //! One editorial page: manifesto, lineage, principles, then all
 //! nineteen guides as expandable chapters rendered from
-//! `crate::tiger_data` (Matt's own guides, verbatim): seventeen for
-//! the languages, and two for the disciplines that connect and
-//! judge the work — MCP servers and harnesses. Full references
+//! `crate::tiger_data` (Matt's own guides, verbatim), in two
+//! bands: first the two for the disciplines that connect and
+//! judge the work — MCP servers and harnesses — then the
+//! seventeen for the languages. Full references
 //! live on quiet per-guide pages linked only from their chapter —
 //! the chapter HTML plus the references would push this page
 //! far past a sane weight. No chapter needs JavaScript: `<details>`
 //! is native, and everything is in the prerendered HTML.
-use crate::tiger_data::{tiger_reference, TIGER_GUIDES};
+use crate::tiger_data::{tiger_reference, TigerGuide, TIGER_GUIDES};
 use leptos::prelude::*;
 use leptos_meta::Title;
 use leptos_router::hooks::use_params_map;
@@ -216,6 +217,83 @@ fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
     }
 }
 
+/// The two AI disciplines among the guides: MCP servers, which
+/// connect models to the world, and harnesses, which judge the
+/// work. On the page they band first, ahead of the languages.
+fn is_ai_guide(slug: &str) -> bool {
+    matches!(slug, "harness" | "mcp")
+}
+
+/// One chapter card — badge, name, headline, and the guide body
+/// in a native `<details>` — rendered identically in both bands.
+fn chapter_card(g: &'static TigerGuide) -> impl IntoView {
+    let headline = chapter_headline(g.slug);
+    let lead = headline.is_none().then_some(g.scope);
+    let icon = format!("{ICON_BADGE}{}", icon_glyph(g.slug));
+    let refs = chapter_references(g.slug)
+        .iter()
+        .enumerate()
+        .map(|(i, &(label, url))| {
+            view! {
+                {(i > 0)
+                    .then(|| {
+                        view! { <span class="ts-ref-sep">" · "</span> }
+                    })}
+                <a href={url} rel="external">{label}</a>
+            }
+        })
+        .collect_view();
+    view! {
+        <details class="ts-chapter" id={format!("chapter-{}", g.slug)}>
+            <summary class="ts-summary">
+                <svg
+                    class="ts-icon"
+                    viewBox="0 0 48 48"
+                    aria-hidden="true"
+                    inner_html={icon}
+                ></svg>
+                <span class="ts-lang">{g.name}</span>
+                {headline
+                    .map(|h| {
+                        view! { <span class="ts-headline">{h}</span> }
+                    })}
+            </summary>
+            <div class="ts-guide">
+                {lead
+                    .map(|scope| {
+                        view! { <p class="ts-lead">{scope}</p> }
+                    })}
+                {crate::pages::diagrams::chapter_diagram(g.slug)
+                    .map(|svg| {
+                        view! {
+                            <figure class="study-graphic">
+                                {svg}
+                                <figcaption class="study-graphic-caption">
+                                    {crate::pages::diagrams::chapter_caption(g.slug)}
+                                </figcaption>
+                            </figure>
+                        }
+                    })}
+                <div inner_html={g.html}></div>
+                <p class="ts-refs">
+                    <span class="ts-refs-label">"References"</span>
+                    {refs}
+                </p>
+            </div>
+            {(g.has_reference)
+                .then(|| {
+                    view! {
+                        <p class="ts-ref-link">
+                            <a href={format!("/standards/{}", g.slug)}>
+                                {format!("Read the full {} reference →", g.name)}
+                            </a>
+                        </p>
+                    }
+                })}
+        </details>
+    }
+}
+
 #[component]
 pub fn TigerStyle() -> impl IntoView {
     view! {
@@ -360,14 +438,13 @@ pub fn TigerStyle() -> impl IntoView {
                 </div>
             </div>
 
-            <h2 class="band-label">"THE ORDERS, BY LANGUAGE AND DISCIPLINE"</h2>
+            <h2 class="band-label">"THE ORDERS, FOR AI"</h2>
             <p class="on-ai-note">
-                "Nineteen chapters — the operational core of each guide, "
-                "verbatim: seventeen for the languages we ship, and two for "
-                "the disciplines that connect and judge the work — MCP "
-                "servers and harnesses. Open one and read it here; the full "
-                "reference behind each chapter is one link further, on its "
-                "own page."
+                "Two chapters — the operational core of each guide, "
+                "verbatim: the disciplines that connect and judge the "
+                "work — MCP servers and harnesses. Open one and read it "
+                "here; the full reference behind each chapter is one link "
+                "further, on its own page."
             </p>
             <svg class="ts-defs" aria-hidden="true">
                 <defs>
@@ -387,73 +464,21 @@ pub fn TigerStyle() -> impl IntoView {
             </svg>
             {TIGER_GUIDES
                 .iter()
-                .map(|g| {
-                    let headline = chapter_headline(g.slug);
-                    let lead = headline.is_none().then_some(g.scope);
-                    let icon = format!("{ICON_BADGE}{}", icon_glyph(g.slug));
-                    let refs = chapter_references(g.slug)
-                        .iter()
-                        .enumerate()
-                        .map(|(i, &(label, url))| {
-                            view! {
-                                {(i > 0)
-                                    .then(|| {
-                                        view! { <span class="ts-ref-sep">" · "</span> }
-                                    })}
-                                <a href={url} rel="external">{label}</a>
-                            }
-                        })
-                        .collect_view();
-                    view! {
-                        <details class="ts-chapter" id={format!("chapter-{}", g.slug)}>
-                            <summary class="ts-summary">
-                                <svg
-                                    class="ts-icon"
-                                    viewBox="0 0 48 48"
-                                    aria-hidden="true"
-                                    inner_html={icon}
-                                ></svg>
-                                <span class="ts-lang">{g.name}</span>
-                                {headline
-                                    .map(|h| {
-                                        view! { <span class="ts-headline">{h}</span> }
-                                    })}
-                            </summary>
-                            <div class="ts-guide">
-                                {lead
-                                    .map(|scope| {
-                                        view! { <p class="ts-lead">{scope}</p> }
-                                    })}
-                                {crate::pages::diagrams::chapter_diagram(g.slug)
-                                    .map(|svg| {
-                                        view! {
-                                            <figure class="study-graphic">
-                                                {svg}
-                                                <figcaption class="study-graphic-caption">
-                                                    {crate::pages::diagrams::chapter_caption(g.slug)}
-                                                </figcaption>
-                                            </figure>
-                                        }
-                                    })}
-                                <div inner_html={g.html}></div>
-                                <p class="ts-refs">
-                                    <span class="ts-refs-label">"References"</span>
-                                    {refs}
-                                </p>
-                            </div>
-                            {(g.has_reference)
-                                .then(|| {
-                                    view! {
-                                        <p class="ts-ref-link">
-                                            <a href={format!("/standards/{}", g.slug)}>
-                                                {format!("Read the full {} reference →", g.name)}
-                                            </a>
-                                        </p>
-                                    }
-                                })}
-                        </details>
-                    }
-                })
+                .filter(|g| is_ai_guide(g.slug))
+                .map(chapter_card)
+                .collect_view()}
+
+            <h2 class="band-label">"THE ORDERS, BY LANGUAGE"</h2>
+            <p class="on-ai-note">
+                "Seventeen chapters — the operational core of each "
+                "language's guide, verbatim. Open one and read it here; "
+                "the full reference behind each chapter is one link "
+                "further, on its own page."
+            </p>
+            {TIGER_GUIDES
+                .iter()
+                .filter(|g| !is_ai_guide(g.slug))
+                .map(chapter_card)
                 .collect_view()}
 
             <p class="ts-closing">
