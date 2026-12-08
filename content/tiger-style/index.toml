@@ -2,11 +2,27 @@
 # descriptions (first sentence) from ~/workspace/skills/tiger-style-*/ at
 # import time; the guides beside this file are copied verbatim (frontmatter
 # stripped). Aseprite has two reference documents, joined with a rule.
-# Two chapters are disciplines, not languages (added 2026-12-07): harness
-# (core extracted verbatim from the Harness Programme's GUIDE.md, which is
-# also its full reference) and mcp (the Tiger Style MCP skill; its reference
+# Eight chapters are disciplines, not languages (harness and mcp added
+# 2026-12-07; skills, agent-cards, models, adapters, memory, and gates
+# added the same day in the second tranche): harness (core extracted
+# verbatim from the Harness Programme's GUIDE.md, which is also its
+# full reference) and mcp (the Tiger Style MCP skill; its reference
 # joins the full guide and the corpus-generation practices with a rule,
-# the Aseprite pattern).
+# the Aseprite pattern). The second-tranche chapters assemble their
+# cores and references from their skills and records of record the
+# same way; adapters is authored from its records at mechanism level.
+
+[[language]]
+slug = "adapters"
+name = "Adapters"
+scope = "Train and admit model adapters in Tiger Style: provenance records pinned before training, datasets frozen by hash, clean-room training, and identity settled by a pre-registered measured bar."
+has_reference = true
+
+[[language]]
+slug = "agent-cards"
+name = "Agent Cards"
+scope = "Author and maintain A2A Agent Cards for the MCP fleet in Tiger Style: spec-valid against A2A v1.0, truthful about the server behind them, and held to the card-server join invariant by test."
+has_reference = true
 
 [[language]]
 slug = "aseprite"
@@ -30,6 +46,12 @@ has_reference = true
 slug = "cpp"
 name = "C++"
 scope = "Write or review C++ code in Tiger Style: safety-first C++ standard with explicit contracts, assertions, bounded work, and disciplined RAII ownership."
+has_reference = true
+
+[[language]]
+slug = "gates"
+name = "Authorization Gates"
+scope = "Decide whether an action may proceed in Tiger Style: one pure decide() function, fail-closed, every failure reported, refusals named, and remedies instead of dead ends."
 has_reference = true
 
 [[language]]
@@ -60,6 +82,18 @@ has_reference = true
 slug = "mcp"
 name = "MCP Servers"
 scope = "Write or review MCP servers and tools in Matt's Tiger Style: safety-first MCP standard with bounded tool surfaces, complete schemas, annotations from birth, and explicit error, timeout, and security contracts."
+has_reference = true
+
+[[language]]
+slug = "memory"
+name = "Memory"
+scope = "Operate fleet memory under lane law in Tiger Style: birth metadata from birth, content labels from a closed set, hash-bound proposals, and a lane wall at promotion."
+has_reference = true
+
+[[language]]
+slug = "models"
+name = "Models"
+scope = "Admit model artefacts in Tiger Style: static intake gates before first load, fail-closed verdicts, quarantine by move, and adjudications recorded per hash."
 has_reference = true
 
 [[language]]
@@ -102,6 +136,12 @@ has_reference = true
 slug = "scala"
 name = "Scala"
 scope = "Write or review Scala code in Tiger Style: safety-first Scala standard with explicit contracts, assertions, bounded work, and disciplined ownership."
+has_reference = true
+
+[[language]]
+slug = "skills"
+name = "Skills"
+scope = "Write, admit, and maintain skills in Tiger Style: skill-first with server-on-evidence graduation, trigger-scoped loading, and outcome evidence ranked by verification strength."
 has_reference = true
 
 [[language]]
