@@ -23,14 +23,6 @@ mechanics — live probe, strict schema validation, declared-versus-live
 drift diff, declared-versus-detected access comparison — live in
 `local-mcp-contract-testing`; run that gate, don't re-derive it here.
 
-**Corpus generation.** Tools and pipes that write asset records
-carry a second codified layer — the D-865 metadata stamp, lane
-refusals, genesis pinning, the flash gate, keeper chains, OPST
-lesson context, and the modern-era probe shape — in
-[references/CORPUS-GENERATION.md](references/CORPUS-GENERATION.md).
-Read it before building or reviewing anything that produces
-assets.
-
 **Normative basis (current).** The estate's standing build standard is
 **rmcp** as the fleet implementation for Rust MCPs, serving the
 **modern era ONLY (protocol version 2026-07-28)** — dual-era/legacy
