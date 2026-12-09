@@ -94,10 +94,6 @@ pub fn FieldNotes() -> impl IntoView {
                             <span class="fn3d-chip-name">"Research"</span>
                             <span class="fn3d-chip-desc">"Post-quantum crypto, agents, systems"</span>
                         </button>
-                        <button type="button" class="fn3d-chip" data-fn3d-select="trainer" aria-pressed="false">
-                            <span class="fn3d-chip-name">"TIA-598 Trainer"</span>
-                            <span class="fn3d-chip-desc">"Drill the fiber colour code"</span>
-                        </button>
                         <button type="button" class="fn3d-chip" data-fn3d-select="light-show" aria-pressed="false">
                             <span class="fn3d-chip-name">"Light Show"</span>
                             <span class="fn3d-chip-desc">"Route light, spend real dB"</span>
@@ -154,19 +150,6 @@ pub fn FieldNotes() -> impl IntoView {
                     </p>
                     <p class="study-link">
                         <a href="/research">"See the research →"</a>
-                    </p>
-                </section>
-                <section class="study-section" id="trainer" data-fn3d-node="trainer">
-                    <p class="band-label">"TIA-598 TRAINER"</p>
-                    <p>
-                        "The fiber color code is the alphabet of the splice tray, and like any "
-                        "alphabet it only gets fast with reps. The trainer drills it three ways — "
-                        "color to position, position to color, and the full sequence in order — "
-                        "with instant feedback and a score per round. Big buttons, built for a "
-                        "phone in a truck cab."
-                    </p>
-                    <p class="study-link">
-                        <a href="/field-notes/trainer">"Open the trainer →"</a>
                     </p>
                 </section>
                 <section class="study-section" id="light-show" data-fn3d-node="light-show">

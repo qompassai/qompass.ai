@@ -1,7 +1,6 @@
 // Field Notes 3D atlas. The page's interactive components — the notes
-// index, the research, the TIA-598 trainer, Light Show, the timeline,
-// the glossary — become six objects in one small scene, all collapsed
-// at load.
+// index, the research, Light Show, the timeline, the glossary —
+// become five objects in one small scene, all collapsed at load.
 // Selecting an object (tap, click, or its label chip) expands the real
 // section in the page below the stage; the sections themselves never
 // move and are never duplicated, so every link, anchor, the timeline's
@@ -152,23 +151,6 @@ function init() {
     return g;
   }
 
-  function buildTrainer() {
-    // The twelve TIA-598 colours, in order, as a ring.
-    const COLORS = [
-      0x0057b8, 0xff6a13, 0x009639, 0x6f2c1f, 0x6c7a89, 0xf2f2f2,
-      0xd22630, 0x1a1a1a, 0xffd100, 0x5f259f, 0xe58aa5, 0x00b2a9,
-    ];
-    const g = new THREE.Group();
-    COLORS.forEach((c, i) => {
-      const a = (i / COLORS.length) * Math.PI * 2;
-      const seg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.5, 0.16), std(c));
-      seg.position.set(Math.cos(a) * 0.55, 0, Math.sin(a) * 0.55);
-      seg.lookAt(0, 0, 0);
-      g.add(seg);
-    });
-    return g;
-  }
-
   function buildLightShow() {
     const g = new THREE.Group();
     const core = new THREE.Mesh(
@@ -225,12 +207,11 @@ function init() {
   const BUILDERS = {
     notes: buildNotes,
     research: buildResearch,
-    trainer: buildTrainer,
     "light-show": buildLightShow,
     timeline: buildTimeline,
     glossary: buildGlossary,
   };
-  const ORDER = ["notes", "research", "trainer", "light-show", "timeline", "glossary"];
+  const ORDER = ["notes", "research", "light-show", "timeline", "glossary"];
 
   const world = new THREE.Group();
   scene.add(world);
