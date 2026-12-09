@@ -51,6 +51,18 @@ function init() {
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   const CAM_HOME = new THREE.Vector3(0, 1.7, 8.4);
   const CAM_LOOK_HOME = new THREE.Vector3(0, 0.1, 0);
+  // Portrait phones see a much narrower horizontal angle than the 42deg
+  // vertical fov suggests; pull the camera back as the aspect narrows so
+  // the whole ring (home) and the whole selected emblem (focus) fit.
+  function frameScale() {
+    return camera.aspect >= 1 ? 1 : Math.min(2.3, 1.3 / camera.aspect);
+  }
+  function homePos() {
+    const f = frameScale();
+    // Scale distance fully, height only partly, so the ring stays
+    // centred in the frame instead of sinking as the camera pulls back.
+    return new THREE.Vector3(CAM_HOME.x, CAM_HOME.y * (1 + (f - 1) * 0.45), CAM_HOME.z * f);
+  }
   camera.position.copy(CAM_HOME);
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.75));
@@ -231,7 +243,7 @@ function init() {
     n.holder.getWorldPosition(p);
     const dir = p.clone().sub(new THREE.Vector3(0, p.y, 0)).normalize();
     if (dir.lengthSq() < 0.01) dir.set(0, 0, 1);
-    const pos = p.clone().add(dir.multiplyScalar(3.1)).add(new THREE.Vector3(0, 0.7, 0));
+    const pos = p.clone().add(dir.multiplyScalar(3.1 * frameScale() * 1.15)).add(new THREE.Vector3(0, 0.7, 0));
     return { pos, look: p };
   }
 
@@ -270,7 +282,7 @@ function init() {
       c.setAttribute("aria-pressed", "false");
     });
     nodes.forEach((n) => { n.targetScale = 1; });
-    animateCam(CAM_HOME, CAM_LOOK_HOME);
+    animateCam(homePos(), CAM_LOOK_HOME);
     setStatus("All components collapsed. Choose one to expand it.");
     if (scroll) stage.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     requestFrame();
@@ -429,6 +441,14 @@ function init() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (!camAnim) {
+      if (selected) {
+        const f = focusFor(selected);
+        animateCam(f.pos, f.look, 0.01);
+      } else {
+        animateCam(homePos(), CAM_LOOK_HOME, 0.01);
+      }
+    }
     renderOnce();
   }
   new ResizeObserver(resize).observe(stage);
