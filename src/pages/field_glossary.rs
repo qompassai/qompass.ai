@@ -73,7 +73,7 @@ pub fn FieldGlossary() -> impl IntoView {
     Effect::new(move |_| enhanced.set(true));
     let shown = move || query.with(|q| GLOSSARY.iter().filter(|t| matches(t, q)).count());
     view! {
-        <section class="study-section fn-glossary" id="glossary">
+        <section class="study-section fn-glossary" id="glossary" data-fn3d-node="glossary">
             <h2 class="band-label">"GLOSSARY"</h2>
             <p>
                 {format!(

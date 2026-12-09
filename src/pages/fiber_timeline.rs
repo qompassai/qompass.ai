@@ -554,7 +554,7 @@ pub fn FiberTimeline() -> impl IntoView {
         ERAS.get(i).map(|era| format!("Era {} of {}: {}, {}", i + 1, ERAS.len(), era.title, era.span))
     };
     view! {
-        <section class="study-section fn-timeline" id="timeline">
+        <section class="study-section fn-timeline" id="timeline" data-fn3d-node="timeline">
             <h2 class="band-label">"FIBER IN THE UNITED STATES — A TIMELINE"</h2>
             <p>
                 "Fifty-odd years from a strand of Corning glass to a federal buildout: sixteen "
