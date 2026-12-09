@@ -1,5 +1,5 @@
 // Field Notes 3D atlas. The page's interactive components — the notes
-// index, the TIA-598 trainer, Light Show, the timeline, the glossary —
+// index, the research, Light Show, the timeline, the glossary —
 // become five objects in one small scene, all collapsed at load.
 // Selecting an object (tap, click, or its label chip) expands the real
 // section in the page below the stage; the sections themselves never
@@ -103,20 +103,51 @@ function init() {
     return g;
   }
 
-  function buildTrainer() {
-    // The twelve TIA-598 colours, in order, as a ring.
-    const COLORS = [
-      0x0057b8, 0xff6a13, 0x009639, 0x6f2c1f, 0x6c7a89, 0xf2f2f2,
-      0xd22630, 0x1a1a1a, 0xffd100, 0x5f259f, 0xe58aa5, 0x00b2a9,
-    ];
+  function buildResearch() {
+    // A lattice — the structure under the post-quantum key exchanges the
+    // research benchmarks — as a tilted 3x3 grid of brass nodes on
+    // Cherenkov struts, with one violet node raised off the plane: the
+    // next point to explore.
     const g = new THREE.Group();
-    COLORS.forEach((c, i) => {
-      const a = (i / COLORS.length) * Math.PI * 2;
-      const seg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.5, 0.16), std(c));
-      seg.position.set(Math.cos(a) * 0.55, 0, Math.sin(a) * 0.55);
-      seg.lookAt(0, 0, 0);
-      g.add(seg);
+    const N = 3;
+    const STEP = 0.42;
+    const nodeGeo = new THREE.SphereGeometry(0.075, 12, 12);
+    const pts = [];
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N; j++) {
+        pts.push(new THREE.Vector3((i - 1) * STEP, 0, (j - 1) * STEP));
+      }
+    }
+    pts.forEach((p) => {
+      const n = new THREE.Mesh(nodeGeo, std(BRASS));
+      n.position.copy(p);
+      g.add(n);
     });
+    const at = (i, j) => pts[i * N + j];
+    const strutPts = [];
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N; j++) {
+        if (i + 1 < N) strutPts.push(at(i, j), at(i + 1, j));
+        if (j + 1 < N) strutPts.push(at(i, j), at(i, j + 1));
+        if (i + 1 < N && j + 1 < N) strutPts.push(at(i, j), at(i + 1, j + 1));
+      }
+    }
+    g.add(new THREE.LineSegments(
+      new THREE.BufferGeometry().setFromPoints(strutPts),
+      new THREE.LineBasicMaterial({ color: CHERENKOV, transparent: true, opacity: 0.85 }),
+    ));
+    const raised = new THREE.Mesh(
+      new THREE.SphereGeometry(0.1, 12, 12),
+      std(VIOLET, { emissive: VIOLET, emissiveIntensity: 0.45 }),
+    );
+    raised.position.set(STEP, 0.42, -STEP);
+    g.add(raised);
+    g.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([at(2, 0).clone(), raised.position.clone()]),
+      new THREE.LineBasicMaterial({ color: VIOLET, transparent: true, opacity: 0.7 }),
+    ));
+    g.rotation.x = -0.5;
+    g.rotation.y = 0.6;
     return g;
   }
 
@@ -175,12 +206,12 @@ function init() {
 
   const BUILDERS = {
     notes: buildNotes,
-    trainer: buildTrainer,
+    research: buildResearch,
     "light-show": buildLightShow,
     timeline: buildTimeline,
     glossary: buildGlossary,
   };
-  const ORDER = ["notes", "trainer", "light-show", "timeline", "glossary"];
+  const ORDER = ["notes", "research", "light-show", "timeline", "glossary"];
 
   const world = new THREE.Group();
   scene.add(world);

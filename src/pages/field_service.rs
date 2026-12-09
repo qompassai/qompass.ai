@@ -1,14 +1,14 @@
-//! Field Notes — fiber notes from a working technician (`/field-notes`).
+//! Field Notes — the notebook of a deep tech explorer (`/field-notes`).
 //!
 //! Renamed from `/field-service` on 2026-10-13; the notes live under
-//! `/field-notes/notes/<slug>`. The landing also carries the US fiber
-//! timeline and the glossary; the telco-admin practice quizzes moved to
+//! `/field-notes/notes/<slug>`. The landing also carries the timeline
+//! and the glossary; the telco-admin practice quizzes moved to
 //! `/solutions/telco-admin-quizzes` on 2026-10-15.
 //!
 //! Every figure in a note is a typical or standard-reference value and
 //! says so on the page; standards are named, never quoted. Nothing here
-//! describes any employer's systems or procedures — only general trade
-//! knowledge from public standards.
+//! describes any employer's systems or procedures — only knowledge drawn
+//! from public sources and standards.
 //!
 //! Adding a note: write its component, add a [`NOTES`] entry (kept in
 //! alphabetical order by title), and add the match arm in
@@ -34,7 +34,7 @@ const NOTES: &[NoteEntry] = &[
     NoteEntry {
         slug: "light-loss-budgets",
         title: "Light-loss budgets",
-        blurb: "dB math from zero, the budget equation, and a PON link worked end to end.",
+        blurb: "dB math from zero, the budget equation, and one link worked end to end.",
     },
     NoteEntry {
         slug: "reading-an-otdr-trace",
@@ -43,8 +43,8 @@ const NOTES: &[NoteEntry] = &[
     },
     NoteEntry {
         slug: "tia-598-color-code",
-        title: "TIA-598 color code",
-        blurb: "The twelve colors, how they name fibers and units, and why it all matters at the splice tray.",
+        title: "The twelve-colour code",
+        blurb: "How a twelve-colour sequence gives every strand and unit a name \u{2014} and why sequence is identity in a crowded cable.",
     },
 ];
 
@@ -81,18 +81,18 @@ pub fn FieldNotes() -> impl IntoView {
             <article class="project-article">
                 <header class="study-head">
                     <h1>"Field Notes"</h1>
-                    <p class="page-lede">"Learning fiber inside out, and teaching it forward."</p>
+                    <p class="page-lede">"Learning deep tech inside out, and teaching it forward."</p>
                 </header>
                 <div class="fn3d-stage" id="fn3d-stage" hidden=true>
                     <canvas id="fn3d-canvas" aria-hidden="true"></canvas>
                     <div class="fn3d-chips" role="group" aria-label="Field Notes components">
                         <button type="button" class="fn3d-chip" data-fn3d-select="notes" aria-pressed="false">
                             <span class="fn3d-chip-name">"Field Notes"</span>
-                            <span class="fn3d-chip-desc">"Three notes from the field"</span>
+                            <span class="fn3d-chip-desc">"Three notes, worked end to end"</span>
                         </button>
-                        <button type="button" class="fn3d-chip" data-fn3d-select="trainer" aria-pressed="false">
-                            <span class="fn3d-chip-name">"TIA-598 Trainer"</span>
-                            <span class="fn3d-chip-desc">"Drill the fiber colour code"</span>
+                        <button type="button" class="fn3d-chip" data-fn3d-select="research" aria-pressed="false">
+                            <span class="fn3d-chip-name">"Research"</span>
+                            <span class="fn3d-chip-desc">"Post-quantum crypto, agents, systems"</span>
                         </button>
                         <button type="button" class="fn3d-chip" data-fn3d-select="light-show" aria-pressed="false">
                             <span class="fn3d-chip-name">"Light Show"</span>
@@ -100,7 +100,7 @@ pub fn FieldNotes() -> impl IntoView {
                         </button>
                         <button type="button" class="fn3d-chip" data-fn3d-select="timeline" aria-pressed="false">
                             <span class="fn3d-chip-name">"Timeline"</span>
-                            <span class="fn3d-chip-desc">"Fiber in the US, 1970\u{2013}2023"</span>
+                            <span class="fn3d-chip-desc">"The US, wired in glass, 1970\u{2013}2023"</span>
                         </button>
                         <button type="button" class="fn3d-chip" data-fn3d-select="glossary" aria-pressed="false">
                             <span class="fn3d-chip-name">"Glossary"</span>
@@ -119,6 +119,10 @@ pub fn FieldNotes() -> impl IntoView {
                 <div class="fn-atlas" id="fn-atlas">
                 <section class="study-section" id="notes" data-fn3d-node="notes">
                     <p class="band-label">"FIELD NOTES"</p>
+                    <p>
+                        "Short, sourced write-ups from the notebook: each one a subject taken "
+                        "apart until it made sense, then written down so it stays learned."
+                    </p>
                     <div class="fs-notes">
                         {NOTES
                             .iter()
@@ -134,26 +138,28 @@ pub fn FieldNotes() -> impl IntoView {
                             .collect_view()}
                     </div>
                 </section>
-                <section class="study-section" id="trainer" data-fn3d-node="trainer">
-                    <p class="band-label">"TIA-598 TRAINER"</p>
+                <section class="study-section" id="research" data-fn3d-node="research">
+                    <p class="band-label">"RESEARCH"</p>
                     <p>
-                        "The fiber color code is the alphabet of the splice tray, and like any "
-                        "alphabet it only gets fast with reps. The trainer drills it three ways — "
-                        "color to position, position to color, and the full sequence in order — "
-                        "with instant feedback and a score per round. Big buttons, built for a "
-                        "phone in a truck cab."
+                        "Field notes are where questions start. The research is where they get "
+                        "answered in the open: post-quantum cryptography, benchmarked key "
+                        "exchange by key exchange; agent runtimes and the protocols that let "
+                        "them work together; and the Odyssey programme — manuscripts on doing "
+                        "deep tech carefully. The record — publications, preprints, and "
+                        "benchmarks — lives on the research page."
                     </p>
                     <p class="study-link">
-                        <a href="/field-notes/trainer">"Open the trainer →"</a>
+                        <a href="/research">"See the research →"</a>
                     </p>
                 </section>
                 <section class="study-section" id="light-show" data-fn3d-node="light-show">
                     <p class="band-label">"LIGHT SHOW"</p>
                     <p>
-                        "Light Show is a training artifact built by an FST: a puzzle game where "
-                        "you route light from the OLT to the customer's ONT and every splice, "
-                        "connector, and splitter costs real dB. If the light-loss budget note "
-                        "is the theory, Light Show is the practice round."
+                        "Light Show is a puzzle game I built to make one idea playable: light "
+                        "has a budget. Route it from source to destination and every hop costs "
+                        "signal, in honest decibels — spend too much and the far end goes dark. "
+                        "If the light-loss budgets note is the theory, Light Show is the "
+                        "practice round."
                     </p>
                     <p class="study-link">
                         <a href="/light-show">"See Light Show →"</a>
@@ -165,8 +171,8 @@ pub fn FieldNotes() -> impl IntoView {
                 <section class="study-section">
                     <p class="band-label">"LEARNING IN PUBLIC"</p>
                     <p>
-                        "I'm still studying — the standards, the test gear, and the field itself — "
-                        "and working through continuing education toward my next license renewal. "
+                        "I'm still studying — cryptography, agent systems, and the physics "
+                        "underneath both — and I work in the open. "
                         "When I learn something worth passing on, it lands here. When a note is "
                         "wrong, it gets corrected here, in the open; if you spot an error, "
                         <a href="/about#identity">"tell me"</a>

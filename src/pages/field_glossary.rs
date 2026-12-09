@@ -78,9 +78,9 @@ pub fn FieldGlossary() -> impl IntoView {
             <p>
                 {format!(
                     concat!(
-                        "{} terms and {} equations from my own study notes — fiber and PON, ",
-                        "electrical theory for the telecom administrator exam, the NEC articles that ",
-                        "govern communications wiring, and the quantum physics I keep next to them. ",
+                        "{} terms and {} equations from my own study notes — optics and ",
+                        "networks, electrical theory, quantum physics, and the AI lexicon, ",
+                        "all kept in one place. ",
                         "Every equation has a legend: each symbol, and its unit where it has one.",
                     ),
                     GLOSSARY.len(),
@@ -96,7 +96,7 @@ pub fn FieldGlossary() -> impl IntoView {
                     class="fn-input"
                     type="search"
                     autocomplete="off"
-                    placeholder="dB, splitter, NEC 770, qubit…"
+                    placeholder="dB, splitter, qubit, engram…"
                     prop:value=move || query.get()
                     on:input=move |ev| query.set(event_target_value(&ev).trim().to_lowercase())
                 />
