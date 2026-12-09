@@ -61,6 +61,20 @@ site-pkg-dir = "pkg"
 site-root = "target/site"
 style-file = "style/main.css"
 
+[profile.dev]
+# Debug-link cure (2026-12-08): at debuginfo=2 the site's own crate emits
+# >10 GiB of .debug_str (fully expanded Leptos/Tachys view-type names, up to
+# ~31 MB per string, duplicated per codegen unit). A normal link merges every
+# object's .debug_str into one output section, and DWARF32 string offsets
+# (R_X86_64_32 relocations in .debug_info) cannot address past 4 GiB, so the
+# debug binary fails to link: "relocation R_X86_64_32 out of range".
+# Split debuginfo keeps each unit's debug data in its own .dwo file beside
+# the objects; no merged .debug_str is ever produced, the link succeeds, and
+# gdb/lldb read the .dwo files with full debuginfo=2 detail. Dev profile
+# only -- release keeps its own profile below and is unaffected.
+# Record: ~/workspace/qompass-debug-link-20261208/RECORD.md (estate record).
+split-debuginfo = "unpacked"
+
 [profile.release]
 lto = "fat"
 opt-level = "z"
