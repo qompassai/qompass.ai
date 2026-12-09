@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 BIN="target/release/qompass-ai"
 SITE="target/site"
 DIST="dist"
-ROUTES=("/" "/research" "/solutions" "/solutions/apps" "/solutions/mcp-servers" "/solutions/packages" "/solutions/mcp" "/analysis" "/standards" "/about" "/privacy" "/legal" "/ontrack/privacy" "/light-show" "/light-show/testers" "/field-notes" "/field-notes/trainer")
+ROUTES=("/" "/research" "/solutions" "/solutions/apps" "/solutions/mcp-servers" "/solutions/packages" "/solutions/mcp" "/analysis" "/standards" "/about" "/privacy" "/legal" "/ontrack/privacy" "/light-show" "/light-show/testers" "/field-notes")
 
 # Tiger Style full references: one quiet page per imported reference,
 # linked only from its chapter on /standards.
@@ -201,9 +201,8 @@ for toml in content/projects/*.toml; do
 done
 
 # And for the Field Service strand, renamed Field Notes on 2026-10-13:
-# the landing, the trainer, and every note moved under /field-notes.
+# the landing and every note moved under /field-notes.
 write_redirect "/field-service" "/field-notes" "Field Notes - Qompass AI" "Field Notes"
-write_redirect "/field-service/trainer" "/field-notes/trainer" "Field Notes - Qompass AI" "the TIA-598 trainer"
 for route in "${NOTE_ROUTES[@]}"; do
     write_redirect "/field-service${route#/field-notes}" "$route" "Field Notes - Qompass AI" "Field Notes"
 done

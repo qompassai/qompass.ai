@@ -33,7 +33,7 @@ FIXED = [
     ("MCP estate index", "/solutions/mcp", "The full MCP server roster, with standings.", "Page"),
     ("Standards", "/standards", "The Tiger Style standards and their references.", "Page"),
     ("Analysis", "/analysis", "On AI: analysis and the Transformer explorer.", "Page"),
-    ("Field Notes", "/field-notes", "Field service notes and the TIA-598 trainer.", "Page"),
+    ("Field Notes", "/field-notes", "Field service notes and the twelve-colour code.", "Page"),
     ("Light Show", "/light-show", "The Light Show game.", "Page"),
     ("About", "/about", "The founder's record and identifiers.", "Page"),
     ("Privacy", "/privacy", "The site privacy policy.", "Page"),

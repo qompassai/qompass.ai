@@ -16,7 +16,34 @@
 //! the index links, so the index is the one list to extend.
 use crate::field_notes_data::{equation_count, GLOSSARY};
 use crate::pages::fiber_timeline::FiberTimeline;
-use crate::pages::fiber_trainer::{fiber_name, swatch_class, FIBERS};
+/// The twelve TIA-598 position colors, in sequence order, with the
+/// CSS class suffix that paints each swatch. The twelve-colour code
+/// note renders its sequence from this table. (The table lived in the
+/// trainer page's module until that page was retired on 2026-12-09.)
+pub const FIBERS: [(&str, &str); 12] = [
+    ("Blue", "blue"),
+    ("Orange", "orange"),
+    ("Green", "green"),
+    ("Brown", "brown"),
+    ("Slate", "slate"),
+    ("White", "white"),
+    ("Red", "red"),
+    ("Black", "black"),
+    ("Yellow", "yellow"),
+    ("Violet", "violet"),
+    ("Rose", "rose"),
+    ("Aqua", "aqua"),
+];
+
+/// Color name for a zero-based position.
+pub fn fiber_name(position: usize) -> &'static str {
+    FIBERS.get(position).map_or("?", |fiber| fiber.0)
+}
+
+/// Swatch class for a zero-based position.
+pub fn swatch_class(position: usize) -> String {
+    format!("ft-swatch fiber-{}", FIBERS.get(position).map_or("unknown", |fiber| fiber.1))
+}
 use crate::pages::field_glossary::FieldGlossary;
 use leptos::prelude::*;
 use leptos_meta::Title;
@@ -50,7 +77,7 @@ const NOTES: &[NoteEntry] = &[
 
 /// Where Field Notes sits in the site's flow — Standards, then
 /// Analysis, then Field Notes, promoted into Research — with working
-/// links both ways. Shared by the landing and the trainer.
+/// links both ways. Shared by the landing and the notes.
 pub fn flow_block() -> impl IntoView {
     view! {
         <section class="study-section fn-flow">
@@ -777,16 +804,6 @@ fn ColorCode() -> impl IntoView {
                 </code>
             </pre>
             <p>"Fiber 31 is the red fiber in the green tube."</p>
-        </section>
-        <section class="study-section">
-            <p class="band-label">"DRILL IT"</p>
-            <p>
-                "Knowing the sequence and recalling it instantly at the tray are two different "
-                "skills. The "
-                <a href="/field-notes/trainer">"TIA-598 trainer"</a>
-                " drills color to position, position to color, and the whole order, with a "
-                "score per round."
-            </p>
         </section>
         <section class="study-section">
             <p class="band-label">"SOURCES AND LIMITS"</p>
