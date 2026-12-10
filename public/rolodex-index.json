@@ -1,0 +1,109 @@
+[
+  {
+    "id": "ardy",
+    "anchor": "rolodex-ardy",
+    "type": "model",
+    "title": "ARDY — Autoregressive Diffusion with Hybrid Representation for Interactive Human Motion Generation",
+    "authors": "Zhao et al., NVIDIA Spatial Intelligence Lab",
+    "keywords": [
+      "animation",
+      "motion generation",
+      "ardy",
+      "soma",
+      "rigging"
+    ],
+    "change_note": "NVIDIA's streaming motion generator, taken through a full estate design study. The rulings it produced set the estate's motion-proposer shape: SOMA 30 adopted as the bridge seed, somaskel30 as the skeleton of record, and ARDY itself kept as an external runtime — only frozen, deterministic rig data crosses into estate processes.",
+    "effect_date": "2026-12-09"
+  },
+  {
+    "id": "flashvsr",
+    "anchor": "rolodex-flashvsr",
+    "type": "model",
+    "title": "FlashVSR",
+    "authors": "Junhao Zhuang et al., OpenImagingLab",
+    "keywords": [
+      "video",
+      "super-resolution",
+      "flashvsr",
+      "upscaling"
+    ],
+    "change_note": "The one-step streaming video super-resolution model whose licence the estate cleared firsthand (Apache-2.0, code and weights). The estate built its adaptation on it — a Nix-flake environment of record and a measured trial ceiling on estate hardware — making it the estate's video upscaling route.",
+    "effect_date": "2026-12-09"
+  },
+  {
+    "id": "mediapipe-face-mesh-478",
+    "anchor": "rolodex-mediapipe-face-mesh-478",
+    "type": "preprint",
+    "title": "Real-time Facial Surface Geometry from Monocular Video on Mobile GPUs",
+    "authors": "Yury Kartynnik, Artsiom Ablavatski, Ivan Grishchenko, Matthias Grundmann (Google Research)",
+    "keywords": [
+      "landmarks",
+      "face mesh",
+      "mediapipe",
+      "interchange",
+      "animation"
+    ],
+    "change_note": "The paper that published MediaPipe's face-mesh topology. The estate adopted that topology — in its 478-point form — as its landmark interchange layout: a data format only, not the MediaPipe detector or its code. Landmark production stays estate-native; the layout is what crosses between tools.",
+    "effect_date": "2026-12-09"
+  },
+  {
+    "id": "corr-letter",
+    "anchor": "rolodex-corr-letter",
+    "type": "paper",
+    "title": "Letter to the Editor: Value-based Healthcare: Can Generative Artificial Intelligence and Large Language Models be a Catalyst for Value-based Healthcare?",
+    "authors": "Matt A. Porter",
+    "keywords": [
+      "generative ai",
+      "value-based healthcare",
+      "evidence",
+      "clinical ai"
+    ],
+    "change_note": "Porter's own published statement of the evidence bar for generative AI in value-based care — where it earns its cost, where it does not, and what it must prove before it touches a patient. It is the standard Qompass AI's peer review and AI-policy work apply, and the Owner named it a first rolodex entry.",
+    "effect_date": "2026-12-09"
+  },
+  {
+    "id": "corr-reply",
+    "anchor": "rolodex-corr-reply",
+    "type": "paper",
+    "title": "Reply to the Letter to the Editor: Value-based Healthcare: Can Generative Artificial Intelligence and Large Language Models be a Catalyst for Value-based Healthcare?",
+    "authors": "Prakash Jayakumar et al.",
+    "keywords": [
+      "generative ai",
+      "value-based healthcare",
+      "correspondence"
+    ],
+    "change_note": "The column authors' published reply to Porter's letter, printed with it in CORR — the other half of the exchange the Owner named as a first rolodex entry.",
+    "effect_date": "2026-12-09"
+  },
+  {
+    "id": "power-of-ten",
+    "anchor": "rolodex-power-of-ten",
+    "type": "paper",
+    "title": "The Power of 10: Rules for Developing Safety-Critical Code",
+    "authors": "Gerard J. Holzmann (NASA/JPL Laboratory for Reliable Software)",
+    "keywords": [
+      "coding standards",
+      "tiger style",
+      "verification",
+      "safety-critical"
+    ],
+    "change_note": "Holzmann's ten rules stand behind TigerBeetle's TigerStyle in the lineage of the estate's Tiger Style — the coding standard (safety over performance over developer experience, explicit contracts, bounded work) that every estate language guide follows. By Owner ruling the Standards page pays that lineage open respect.",
+    "effect_date": "2026-10-12"
+  },
+  {
+    "id": "homa",
+    "anchor": "rolodex-homa",
+    "type": "preprint",
+    "title": "It's Time to Replace TCP in the Datacenter",
+    "authors": "John Ousterhout et al.",
+    "keywords": [
+      "networking",
+      "transport",
+      "homa",
+      "vongola",
+      "volta"
+    ],
+    "change_note": "The Homa transport paper, evaluated at the Owner's ask as a parallel option for two estate systems. Both verdicts were documented negatives — no kernel module for the estate's hardware, and a TCP-shaped serving stack it could only ever sidecar — so the estate kept its TCP course and wrote the revisit triggers down. A rejection that changed the plan is still a change.",
+    "effect_date": "2026-10-10"
+  }
+]

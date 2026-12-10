@@ -188,6 +188,94 @@ pub fn Research() -> impl IntoView {
                     })
                     .collect_view()}
             </div>
+            <h2 class="record-head" id="rolodex">"What Changed the Work"</h2>
+            <p class="record-blurb">
+                "Every card here is a paper, preprint, order, dataset, or model that changed "
+                "something in how Qompass AI works — and says what it changed. The citation "
+                "under each note names the estate record where the change is documented."
+            </p>
+            <div class="rolodex-controls">
+                <input
+                    class="rolodex-search"
+                    id="rolodex-search"
+                    type="search"
+                    placeholder="Search the rolodex…"
+                    aria-label="Search the rolodex"
+                />
+                <div class="rolodex-filters" role="group" aria-label="Filter by type">
+                    <button type="button" class="rolodex-chip is-active" data-filter="all">
+                        "All"
+                    </button>
+                    <button type="button" class="rolodex-chip" data-filter="paper">
+                        "Papers"
+                    </button>
+                    <button type="button" class="rolodex-chip" data-filter="preprint">
+                        "Preprints"
+                    </button>
+                    <button type="button" class="rolodex-chip" data-filter="executive-order">
+                        "Executive Orders"
+                    </button>
+                    <button type="button" class="rolodex-chip" data-filter="dataset">
+                        "Datasets"
+                    </button>
+                    <button type="button" class="rolodex-chip" data-filter="model">
+                        "Models"
+                    </button>
+                </div>
+                <p class="record-meta rolodex-count" id="rolodex-count"></p>
+            </div>
+            <div class="rolodex-strip-wrap">
+                <div class="rolodex-strip" id="rolodex-strip">
+                    {crate::rolodex_data::ROLODEX
+                        .iter()
+                        .map(|e| {
+                            let anchor = format!("rolodex-{}", e.id);
+                            view! {
+                                <article class="rolodex-card" id={anchor} data-kind={e.kind}>
+                                    <p class="entry-kind">
+                                        {e.kind_label} " · CHANGED " {e.effect_year}
+                                    </p>
+                                    <h3>{e.title}</h3>
+                                    <p class="rolodex-authors">{e.authors} " · " {e.date}</p>
+                                    <p>{e.change_note}</p>
+                                    <p class="rolodex-keywords">
+                                        {e
+                                            .keywords
+                                            .iter()
+                                            .map(|k| view! { <span class="rolodex-keyword">{*k}</span> })
+                                            .collect_view()}
+                                    </p>
+                                    <p class="rolodex-pointer">{e.pointer}</p>
+                                    <p class="rolodex-id">{e.identifier_display}</p>
+                                    <p>
+                                        <a href={e.link} rel="noopener">
+                                            {e.link_label}
+                                        </a>
+                                    </p>
+                                </article>
+                            }
+                        })
+                        .collect_view()}
+                </div>
+                <div class="rolodex-nav-row">
+                    <button
+                        type="button"
+                        class="rolodex-nav"
+                        id="rolodex-prev"
+                        aria-label="Previous cards"
+                    >
+                        "←"
+                    </button>
+                    <button
+                        type="button"
+                        class="rolodex-nav"
+                        id="rolodex-next"
+                        aria-label="Next cards"
+                    >
+                        "→"
+                    </button>
+                </div>
+            </div>
             <h2 class="record-head">"On the Odyssey — Research in Progress"</h2>
             <p class="record-meta">
                 "The working log, published as it goes. Only entries flagged public appear "
@@ -350,5 +438,6 @@ pub fn Research() -> impl IntoView {
             </nav>
         </section>
         <script type="module" src="/js/orcid.js"></script>
+        <script type="module" src="/js/rolodex.js"></script>
     }
 }
