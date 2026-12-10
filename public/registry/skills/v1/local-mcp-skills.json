@@ -1,15 +1,15 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-10T05:28:24Z",
-    "census_tool": "generate-skill-registry.py 1 (local structural census; re-sources from the gunsmith census export when registry T2 lands)",
-    "census_version": "1",
-    "source_snapshot_id": "7158624e3ac4b8e28f5fc594585ceb7b9da9de1c17bde8dd5b5943d5c3548adc"
+    "generated_at": "2026-12-10T19:20:57Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.3.0",
+    "source_snapshot_id": "sha256:56ce996ab4431204d72227581cebb2b5c189b358352273c747895425b4ffd1f0"
   },
   "entry": {
     "name": "local-mcp-skills",
     "dir_name": "local-mcp-skills",
-    "home": "workspace/custom-skills",
+    "home": "custom-skills",
     "description": "Serve Agent Skills over MCP (the io.modelcontextprotocol/skills extension, SEP-2640, Final SEP at Beta lifecycle stage): skills as resources under skill:// URIs, enumeration via skills/list, fetch via skills/get, optional directory reads via resources/directory/read, per-file SHA-256 digests in sha256:{hex} form, verbatim-frontmatter manifest entries, and the identity rule that a served skill is identified by the pair server-identity + URI, never the URI alone. This is the authoring skill for the registry T2 serving build. Use when building, reviewing, or ruling fit for skills-serving on any fleet MCP server. Trigger keywords: Skills over MCP, SEP-2640, io.modelcontextprotocol/skills, skill://, skills/list, skills/get, serve skills, registry T2.",
     "version": "63b567b2410b",
     "content_sha256": "63b567b2410b98523dd1445f8edaae1559ac32f26ca7f3089c0df2d1387a15fb",
@@ -31,6 +31,11 @@
         "maturity": ""
       }
     },
-    "history": []
+    "history": [
+      {
+        "version": "63b567b2410b98523dd1445f8edaae1559ac32f26ca7f3089c0df2d1387a15fb",
+        "snapshot_date": "2026-12-10T05:28:24Z"
+      }
+    ]
   }
 }

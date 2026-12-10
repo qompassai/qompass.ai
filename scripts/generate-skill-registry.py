@@ -1,243 +1,71 @@
 #!/usr/bin/env python3
-"""Generate the Skills Registry data from a census of the estate's
-skill trees (registry tranche T2's site half; DESIGN §2.2 / §3).
+"""Generate the Skills Registry from a `qompass-skill-index/1`
+snapshot (registry tranche T2; DESIGN §2.2 / §3.3 / §4.2).
 
-Two phases, one script:
+The snapshot is built by `build-skill-snapshot-from-export.py`
+from the gunsmith census export (`gunsmith-census-export/1`,
+registry T0) — gunsmith's census is the census of record, and
+this generator consumes its snapshot the way the T1 generator
+consumes the MCP snapshot. (The stand-in local census this
+script once ran is retired: T0 landed, and the snapshot's
+`derivation` block names the export it came from.)
 
-1. Census — walk the skill root (default `~/workspace/custom-skills`,
-   override with SKILL_CENSUS_ROOT), parse each `SKILL.md`'s
-   frontmatter, and write the snapshot envelope to
-   `registry/skills-snapshot.json` (`qompass-skill-index/1`).
-2. Generation — from that snapshot, emit:
-   - `src/pages/skill_registry_data.rs` (GENERATED — never hand-edit),
-   - `public/registry/skills/v1/index.json` + one `<name>.json` per
-     entry (the machine-readable registry, DESIGN §3.3),
-   - `registry/skills-generation-report.md` (counts, exclusions,
-     method — the §4.2 generation report for this snapshot).
+From the snapshot, this generator emits:
 
-Field sources (DESIGN §2.2): name / description / provenance from
-SKILL.md frontmatter via the census; `version` is the derived
-content hash (Owner-ruled `registry-skill-version`: a content
-change *is* a version change); `content_sha256` is the canonical
-whole-tree hash in the local form documented below;
-`token_cost` is the estate counter (ceil(chars/4)) over the
-SKILL.md body plus the `references/` inventory, itemised.
+- `src/pages/skill_registry_data.rs` (GENERATED — never
+  hand-edit; a wrong entry is fixed at its source of truth and
+  regenerated),
+- `public/registry/skills/v1/index.json` + one `<name>.json`
+  per published entry (the machine-readable registry,
+  DESIGN §3.3; the format is specified in
+  `registry/qompass-skill-index-1.md`),
+- `registry/skills-generation-report.md` — the §4.2
+  generation report: appearance-gate outcomes, every
+  exclusion / withholding / removal named, never silent.
 
-Scope (DESIGN §2.2): the SFW fleet's skills. A skill whose
-frontmatter `content_label` is not `sfw` does not enter the
-registry; every exclusion is named in the snapshot and the report.
-System skills under /opt/muse/skills carry no estate frontmatter
-and are outside this census root entirely.
+Gates (DESIGN §4.2, §6 T2):
 
-Verification: this build's census is a *local structural check* —
-frontmatter parses, name and description present, directory name
-matches the frontmatter name. It stands in for gunsmith
-`skill_verify` until the census export (registry T0/T2) re-sources
-this generator; the snapshot's `census_tool` says so, on the page
-and in the JSON. A wrong entry is fixed at its source of truth
-(the skill tree) and regenerated — never edited in the outputs.
+- **Scope:** an entry in the snapshot whose frontmatter
+  `content_label` is not `sfw` fails the build by name. (The
+  adapter already excludes such skills into the snapshot's
+  `excluded` list; an out-of-scope entry reaching the
+  generator's entry list means the feed was planted or
+  corrupted, and the build refuses it.)
+- **Well-formedness:** an entry whose census `skill_verify`
+  verdict is not `well-formed` is withheld from every output
+  and named in the generation report. The public catalogue is
+  the estate's governed face; the census keeps the malformed
+  entry and its issues, where the fix is commissioned.
+- **Removal guard:** with `--prior`, an entry the prior
+  snapshot published that is neither published, withheld, nor
+  excluded now fails the build by name unless a human names
+  the removal with `--allow-removal`. Retirement is an act,
+  not a census accident.
+- **History (§4.3):** each entry's `history[]` is carried
+  forward from the prior snapshot — one record per distinct
+  content version, dated by the first snapshot that carried
+  it. History is the only thing that crosses snapshots.
 
-Canonical tree hash (local form): SHA-256 over the skill
-directory's files in byte-sorted relative-path order; per file,
-the digest takes the relative path (UTF-8), a NUL, the content
-length as 8-byte big-endian, then the content. A symlink hashes
-its target string in place of content. Empty directories do not
-contribute. This is the length-prefixed, symlink-aware form the
-design names; gunsmith's tree hash of record supersedes it when
-the census export lands, and the snapshot id changes with it.
+Everything is a pure function of the snapshot (plus the prior
+snapshot, when given): two runs over the same inputs are
+byte-identical.
 """
 
-import hashlib
+import argparse
 import json
-import math
-import os
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 SITE_ROOT = Path(__file__).resolve().parent.parent
-CENSUS_ROOT = Path(os.environ.get(
-    "SKILL_CENSUS_ROOT", Path.home() / "workspace" / "custom-skills"))
-CENSUS_HOME = "workspace/custom-skills"
 FORMAT = "qompass-skill-index/1"
-CENSUS_TOOL = ("generate-skill-registry.py 1 (local structural census; "
-               "re-sources from the gunsmith census export when "
-               "registry T2 lands)")
-CENSUS_VERSION = "1"
 
 
-# ---------------------------------------------------------------- census
-
-def parse_frontmatter(text):
-    """Parse the leading `---` block of a SKILL.md.
-
-    A YAML-subset reader for the fields the registry consumes:
-    top-level scalars (plain, quoted, or folded `>` / `|` blocks)
-    and the nested `metadata.evidence` map (strength,
-    supporting-families, maturity). Returns (fields, body) or
-    (None, body) when there is no frontmatter block.
-    """
-    if not text.startswith("---\n"):
-        return None, text
-    end = text.find("\n---\n", 4)
-    if end == -1:
-        return None, text
-    block = text[4:end]
-    body = text[end + 5:]
-
-    fields = {}
-    evidence = {}
-    lines = block.split("\n")
-    i = 0
-    section = None  # "metadata" / "evidence" while inside those maps
-    while i < len(lines):
-        line = lines[i]
-        i += 1
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        indent = len(line) - len(line.lstrip(" "))
-        stripped = line.strip()
-        if ":" not in stripped:
-            continue
-        key, _, rest = stripped.partition(":")
-        key = key.strip()
-        rest = rest.strip()
-        if indent == 0:
-            section = None
-            if rest in (">", ">-", "|", "|-", ">+", "|+"):
-                folded = []
-                while i < len(lines) and (not lines[i].strip()
-                                          or lines[i][0] == " "):
-                    folded.append(lines[i].strip())
-                    i += 1
-                joiner = " " if rest.startswith(">") else "\n"
-                fields[key] = joiner.join(folded).strip()
-            elif rest:
-                fields[key] = rest.strip("\"'")
-            elif key == "metadata":
-                section = "metadata"
-            continue
-        if section == "metadata" and key == "evidence" and not rest:
-            section = "evidence"
-            continue
-        if section == "evidence":
-            evidence[key] = rest.strip("\"'")
-    if evidence:
-        fields["evidence"] = evidence
-    return fields, body
+def fail(msg):
+    print(f"generate-skill-registry: FAIL: {msg}", file=sys.stderr)
+    return 1
 
 
-def tree_hash(skill_dir):
-    """The canonical whole-tree hash, local form (see module doc)."""
-    digest = hashlib.sha256()
-    files = []
-    for path in skill_dir.rglob("*"):
-        if ".git" in path.parts:
-            continue
-        if path.is_symlink() or path.is_file():
-            files.append(path)
-    for path in sorted(files, key=lambda p: p.relative_to(skill_dir)
-                       .as_posix().encode()):
-        rel = path.relative_to(skill_dir).as_posix()
-        if path.is_symlink():
-            content = os.readlink(path).encode()
-        else:
-            content = path.read_bytes()
-        digest.update(rel.encode())
-        digest.update(b"\0")
-        digest.update(len(content).to_bytes(8, "big"))
-        digest.update(content)
-    return digest.hexdigest()
-
-
-def token_cost(chars):
-    return math.ceil(chars / 4)
-
-
-def census_skill(skill_dir):
-    """One census record for a skill directory, or the exclusion."""
-    dir_name = skill_dir.name
-    skill_md = skill_dir / "SKILL.md"
-    if not skill_md.is_file():
-        return None, (dir_name, "no SKILL.md")
-    text = skill_md.read_text(encoding="utf-8", errors="replace")
-    fields, body = parse_frontmatter(text)
-
-    label = (fields or {}).get("content_label")
-    if label != "sfw":
-        reason = (f"content_label: {label}" if label
-                  else "no content_label in frontmatter")
-        return None, (dir_name, reason)
-
-    issues = []
-    if fields is None:
-        issues.append("frontmatter missing or unparseable")
-        fields = {}
-    name = fields.get("name", "")
-    description = fields.get("description", "")
-    if not name:
-        issues.append("name missing from frontmatter")
-    if not description:
-        issues.append("description missing from frontmatter")
-    if name and name != dir_name:
-        issues.append(f"frontmatter name {name!r} != directory {dir_name!r}")
-
-    ref_chars = 0
-    ref_dir = skill_dir / "references"
-    if ref_dir.is_dir():
-        for path in sorted(ref_dir.rglob("*")):
-            if path.is_file() and not path.is_symlink():
-                ref_chars += len(path.read_bytes())
-
-    content_sha256 = tree_hash(skill_dir)
-    evidence = fields.get("evidence", {})
-    entry = {
-        "name": name or dir_name,
-        "dir_name": dir_name,
-        "home": CENSUS_HOME,
-        "description": " ".join(description.split()),
-        "version": content_sha256[:12],
-        "content_sha256": content_sha256,
-        "token_cost": {
-            "body": token_cost(len(body)),
-            "references": token_cost(ref_chars),
-            "total": token_cost(len(body)) + token_cost(ref_chars),
-        },
-        "verification": {
-            "status": "well-formed" if not issues else "malformed",
-            "issues": issues,
-        },
-        "provenance": {
-            "origin_lane": fields.get("origin_lane", ""),
-            "content_label": label,
-            "evidence": {
-                "strength": evidence.get("strength", ""),
-                "supporting-families": evidence.get("supporting-families", ""),
-                "maturity": evidence.get("maturity", ""),
-            },
-        },
-        "history": [],
-    }
-    return entry, None
-
-
-def run_census():
-    entries = []
-    excluded = []
-    for skill_dir in sorted(CENSUS_ROOT.iterdir()):
-        if not skill_dir.is_dir():
-            continue
-        entry, exclusion = census_skill(skill_dir)
-        if entry is not None:
-            entries.append(entry)
-        else:
-            excluded.append({"dir_name": exclusion[0],
-                             "reason": exclusion[1]})
-    entries.sort(key=lambda e: e["name"])
-    return entries, excluded
-
-
-# ------------------------------------------------------------ generation
+# ------------------------------------------------------------ outputs
 
 def rust_escape(value):
     out = []
@@ -259,19 +87,19 @@ def rust_escape(value):
     return "".join(out)
 
 
-def emit_rust(snapshot, entries, excluded_count):
+def emit_rust(out_dir, envelope, entries, excluded_count):
     lines = [
         "//! GENERATED by scripts/generate-skill-registry.py — do not hand-edit.",
-        f"//! Source snapshot: {snapshot['source_snapshot_id']}",
-        f"//! Generated at: {snapshot['generated_at']}",
+        f"//! Source snapshot: {envelope['source_snapshot_id']}",
+        f"//! Generated at: {envelope['generated_at']}",
         "//! Entries: the skill census snapshot the generator consumed",
         "//! (DESIGN §2.2). A wrong entry is fixed at its source of truth",
         "//! (the skill tree) and regenerated — never edited here.",
         "",
         "/// The census snapshot this build's skill registry speaks for.",
-        f"pub const SKILL_SNAPSHOT_ID: &str = \"{snapshot['source_snapshot_id']}\";",
+        f"pub const SKILL_SNAPSHOT_ID: &str = \"{envelope['source_snapshot_id']}\";",
         "/// When the snapshot was generated (the census run's timestamp).",
-        f"pub const SKILL_GENERATED_AT: &str = \"{snapshot['generated_at']}\";",
+        f"pub const SKILL_GENERATED_AT: &str = \"{envelope['generated_at']}\";",
         "/// Skill directories the census saw but the SFW scope filter",
         "/// excluded (DESIGN §2.2); each is named in the generation report.",
         f"pub const SKILL_EXCLUDED_COUNT: usize = {excluded_count};",
@@ -363,15 +191,16 @@ def emit_rust(snapshot, entries, excluded_count):
         "}",
         "",
     ]
-    path = SITE_ROOT / "src" / "pages" / "skill_registry_data.rs"
+    path = out_dir / "src" / "pages" / "skill_registry_data.rs"
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines), encoding="utf-8")
     return path
 
 
-def emit_json(snapshot, entries):
-    out_dir = SITE_ROOT / "public" / "registry" / "skills" / "v1"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for stale in out_dir.glob("*.json"):
+def emit_json(out_dir, envelope, entries):
+    out = out_dir / "public" / "registry" / "skills" / "v1"
+    out.mkdir(parents=True, exist_ok=True)
+    for stale in out.glob("*.json"):
         stale.unlink()
     index_entries = [{
         "name": e["name"],
@@ -381,100 +210,218 @@ def emit_json(snapshot, entries):
         "token_cost": e["token_cost"]["total"],
         "verification": e["verification"]["status"],
     } for e in entries]
-    index = {"format": FORMAT, "snapshot": snapshot, "entries": index_entries}
-    (out_dir / "index.json").write_text(
+    index = {"format": FORMAT, "snapshot": envelope,
+             "entries": index_entries}
+    (out / "index.json").write_text(
         json.dumps(index, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")
     for e in entries:
-        doc = {"format": FORMAT, "snapshot": snapshot, "entry": e}
-        (out_dir / f"{e['name']}.json").write_text(
+        doc = {"format": FORMAT, "snapshot": envelope, "entry": e}
+        (out / f"{e['name']}.json").write_text(
             json.dumps(doc, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
-    return out_dir
+    return out
 
 
-def emit_report(snapshot, entries, excluded):
-    malformed = [e for e in entries
-                 if e["verification"]["status"] != "well-formed"]
+def emit_report(out_dir, envelope, derivation, entries, excluded,
+                withheld, removals, prior_note):
     lines = [
         "# Skills Registry — generation report",
         "",
-        f"- Snapshot: `{snapshot['source_snapshot_id']}`",
-        f"- Generated at: {snapshot['generated_at']}",
-        f"- Census tool: {snapshot['census_tool']}",
-        f"- Census root: `{CENSUS_ROOT}` (home: `{CENSUS_HOME}`)",
+        f"- Snapshot: `{envelope['source_snapshot_id']}`",
+        f"- Generated at: {envelope['generated_at']}",
+        f"- Census tool: {envelope['census_tool']} "
+        f"{envelope['census_version']} (gunsmith census export, "
+        f"`gunsmith-census-export/1`)",
+    ]
+    if derivation:
+        lines += [
+            f"- Census export sha256: `{derivation['export_sha256']}`",
+            f"- Census export generated at: "
+            f"{derivation['export_generated_at']}",
+            f"- Adapter: {derivation['adapter']} — trees staged "
+            f"from {derivation['trees_staged_from']}; verbatim "
+            f"assertions held per skill (name, description byte "
+            f"length, issue lists).",
+        ]
+    lines += [
         f"- Entries published: {len(entries)}",
-        f"- Directories excluded by the SFW scope filter: {len(excluded)}",
-        f"- Entries not well-formed: {len(malformed)}",
+        f"- Directories excluded by the SFW scope filter: "
+        f"{len(excluded)}",
+        f"- Entries withheld (not well-formed): {len(withheld)}",
+        f"- Prior entries removed by naming: {len(removals)}",
         "",
         "## Method",
         "",
-        "Population: every directory under the census root carrying a",
-        "`SKILL.md`. Scope (DESIGN §2.2): only skills whose frontmatter",
-        "`content_label` is `sfw` enter the registry; the filter is",
-        "applied here, at generation. Version is the derived content",
-        "hash (Owner-ruled); the hash's local canonical form is",
-        "documented in the generator. Verification in this snapshot",
-        "is the generator's structural check (frontmatter parses,",
-        "name and description present, directory name matches the",
-        "frontmatter name) standing in for gunsmith `skill_verify`",
-        "until the census export re-sources this generator.",
-        "",
-        "## Exclusions (named, per DESIGN §4.2)",
+        "Population: every skill in the gunsmith census export of",
+        "record (DESIGN §2.2 — gunsmith's census scope is the",
+        "registry's scope). Field sources: name / description /",
+        "provenance from the censused SKILL.md frontmatter, carried",
+        "verbatim under the adapter's assertions; verification is",
+        "gunsmith `skill_verify`'s verdict, carried verbatim;",
+        "`version` is the derived content hash (Owner-ruled",
+        "`registry-skill-version`), the canonical whole-tree hash",
+        "in its local form; `token_cost` is the estate counter",
+        "(ceil(chars/4)) over the SKILL.md body plus the",
+        "`references/` inventory, itemised. Scope: only skills",
+        "whose frontmatter `content_label` is `sfw` enter the",
+        "registry; the filter is applied by the adapter and every",
+        "exclusion is named below. Malformed entries are withheld",
+        "by this generator and named below (DESIGN §4.2).",
         "",
     ]
+    if prior_note:
+        lines += ["## Supersession", "", prior_note, ""]
+    lines += ["## Exclusions (named, per DESIGN §4.2)", ""]
     if excluded:
         for x in excluded:
-            lines.append(f"- `{x['dir_name']}` — {x['reason']}")
+            lines.append(f"- `{x['name']}` — {x['reason']} "
+                         f"(home: {x['home']})")
     else:
         lines.append("- None.")
-    lines += ["", "## Entries not well-formed", ""]
-    if malformed:
-        for e in malformed:
+    lines += ["", "## Entries withheld — not well-formed "
+              "(named, per DESIGN §4.2)", ""]
+    if withheld:
+        for e in withheld:
             issues = "; ".join(e["verification"]["issues"])
             lines.append(f"- `{e['name']}` — {issues}")
     else:
         lines.append("- None.")
+    lines += ["", "## Prior entries removed by naming "
+              "(per DESIGN §4.2)", ""]
+    if removals:
+        for name in removals:
+            lines.append(f"- `{name}`")
+    else:
+        lines.append("- None.")
     lines.append("")
-    path = SITE_ROOT / "registry" / "skills-generation-report.md"
+    path = out_dir / "registry" / "skills-generation-report.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines), encoding="utf-8")
     return path
 
 
+# -------------------------------------------------------------- main
+
 def main():
-    if not CENSUS_ROOT.is_dir():
-        print(f"generate-skill-registry: census root {CENSUS_ROOT} "
-              "is not a directory", file=sys.stderr)
-        return 1
-    entries, excluded = census()
-    canonical = json.dumps({"entries": entries, "excluded": excluded},
-                           sort_keys=True, ensure_ascii=False)
-    snapshot = {
-        "generated_at": datetime.now(timezone.utc)
-                        .strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "census_tool": CENSUS_TOOL,
-        "census_version": CENSUS_VERSION,
-        "source_snapshot_id": hashlib.sha256(
-            canonical.encode()).hexdigest(),
-    }
-    snapshot_doc = {"format": FORMAT, "snapshot": snapshot,
-                    "entries": entries, "excluded": excluded}
-    snapshot_path = SITE_ROOT / "registry" / "skills-snapshot.json"
-    snapshot_path.parent.mkdir(parents=True, exist_ok=True)
-    snapshot_path.write_text(
-        json.dumps(snapshot_doc, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8")
-    emit_rust(snapshot, entries, len(excluded))
-    emit_json(snapshot, entries)
-    emit_report(snapshot, entries, excluded)
-    print(f"generate-skill-registry: {len(entries)} entries, "
-          f"{len(excluded)} excluded, snapshot "
-          f"{snapshot['source_snapshot_id'][:12]}")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--snapshot", default=str(
+        SITE_ROOT / "registry" / "skills-snapshot.json"))
+    ap.add_argument("--prior", default=None,
+                    help="prior skills snapshot JSON (removal "
+                         "guard + history carry-forward)")
+    ap.add_argument("--allow-removal", action="append", default=[],
+                    help="skill name whose removal a human has "
+                         "named (repeatable)")
+    ap.add_argument("--out-dir", default=str(SITE_ROOT),
+                    help="site tree root to write into")
+    args = ap.parse_args()
+
+    snapshot = json.loads(Path(args.snapshot).read_text())
+    if snapshot.get("format") != FORMAT:
+        return fail(f"{args.snapshot} is not {FORMAT} "
+                    f"(format: {snapshot.get('format')!r})")
+    envelope = snapshot["snapshot"]
+    entries = snapshot["entries"]
+    excluded = snapshot.get("excluded", [])
+    out_dir = Path(args.out_dir)
+
+    # Scope gate: no out-of-scope entry may reach the outputs.
+    for e in entries:
+        label = e["provenance"].get("content_label")
+        if label != "sfw":
+            return fail(f"scope gate: entry {e['name']!r} carries "
+                        f"content_label {label!r} in the snapshot's "
+                        f"entry list — out-of-scope entries are "
+                        f"excluded by the adapter, never published")
+        if e["version"] != e["content_sha256"][:12] \
+                or len(e["content_sha256"]) != 64:
+            return fail(f"snapshot integrity: entry {e['name']!r} "
+                        f"version is not the short form of its "
+                        f"content_sha256")
+        if not e["description"]:
+            return fail(f"snapshot integrity: entry {e['name']!r} "
+                        f"carries no description")
+
+    # Well-formedness gate: malformed entries are withheld.
+    published, withheld = [], []
+    for e in entries:
+        if e["verification"]["status"] == "well-formed":
+            published.append(e)
+        else:
+            withheld.append(e)
+    published.sort(key=lambda e: e["name"])
+
+    # Prior snapshot: removal guard + history carry-forward.
+    removals = []
+    prior_note = None
+    if args.prior:
+        prior = json.loads(Path(args.prior).read_text())
+        prior_entries = {e["name"]: e for e in prior["entries"]}
+        prior_env = prior["snapshot"]
+        accounted = {e["name"] for e in published} \
+            | {e["name"] for e in withheld} \
+            | {x["name"] for x in excluded}
+        disappeared = sorted(set(prior_entries) - accounted)
+        unnamed = [n for n in disappeared
+                   if n not in args.allow_removal]
+        if unnamed:
+            return fail("removal guard: prior entries neither "
+                        "published, withheld, nor excluded now, "
+                        "and not named via --allow-removal: "
+                        + ", ".join(unnamed))
+        removals = disappeared
+        basis = "same census of record" \
+            if prior_env["source_snapshot_id"] \
+            == envelope["source_snapshot_id"] \
+            else "census basis changed (prior: " \
+                 f"{prior_env.get('census_tool', '?')} snapshot " \
+                 f"{prior_env['source_snapshot_id']}; this " \
+                 f"snapshot: gunsmith census export " \
+                 f"{envelope['source_snapshot_id']})"
+        prior_note = (
+            f"This snapshot supersedes `{prior_env['source_snapshot_id']}` "
+            f"(generated {prior_env['generated_at']}) whole, per "
+            f"DESIGN §4.3 — {basis}. "
+            f"{len(removals)} prior entries do not appear in this "
+            f"snapshot and are removed by naming below; retained "
+            f"entries carry their content-version history forward "
+            f"(history is keyed by content hash, so a version first "
+            f"seen under the prior census keeps its first-seen date).")
+        for e in published:
+            history = []
+            p = prior_entries.get(e["name"])
+            if p is not None:
+                history = list(p.get("history", []))
+                if not any(h["version"] == p["content_sha256"]
+                           for h in history):
+                    history.append({
+                        "version": p["content_sha256"],
+                        "snapshot_date": prior_env["generated_at"],
+                    })
+            if not any(h["version"] == e["content_sha256"]
+                       for h in history):
+                history.append({
+                    "version": e["content_sha256"],
+                    "snapshot_date": envelope["generated_at"],
+                })
+            e["history"] = history
+    else:
+        for e in published:
+            e["history"] = [{
+                "version": e["content_sha256"],
+                "snapshot_date": envelope["generated_at"],
+            }]
+
+    emit_rust(out_dir, envelope, published, len(excluded))
+    emit_json(out_dir, envelope, published)
+    emit_report(out_dir, envelope, snapshot.get("derivation"),
+                published, excluded, withheld, removals, prior_note)
+    print(f"generate-skill-registry: {len(published)} entries, "
+          f"{len(excluded)} excluded, {len(withheld)} withheld, "
+          f"{len(removals)} removed by naming, snapshot "
+          f"{envelope['source_snapshot_id']}")
     return 0
-
-
-def census():
-    return run_census()
 
 
 if __name__ == "__main__":

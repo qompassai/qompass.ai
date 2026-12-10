@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-10T05:28:24Z",
-    "census_tool": "generate-skill-registry.py 1 (local structural census; re-sources from the gunsmith census export when registry T2 lands)",
-    "census_version": "1",
-    "source_snapshot_id": "7158624e3ac4b8e28f5fc594585ceb7b9da9de1c17bde8dd5b5943d5c3548adc"
+    "generated_at": "2026-12-10T19:20:57Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.3.0",
+    "source_snapshot_id": "sha256:56ce996ab4431204d72227581cebb2b5c189b358352273c747895425b4ffd1f0"
   },
   "entry": {
     "name": "local-mcp-extensions",
     "dir_name": "local-mcp-extensions",
-    "home": "workspace/custom-skills",
+    "home": "custom-skills",
     "description": "The umbrella discipline for the MCP extension domains that do not stand alone as skills: Server Cards (SEP-2127, experimental), Events in poll mode, the ext-auth shapes (Enterprise-Managed Authorization and OAuth Client Credentials with JWT-assertion shape, Stable 2026-07-28; experimental DPoP and Workload Identity Federation), MCPB packaging (.mcpb zip + manifest.json, server.type \"binary\" for estate Rust servers), and the experimental vocabulary notes (trust/action annotations converging with verification.tool_classes, interceptors SEP-2624, variants SEP-2053 track-only). Carries the family standing rule (adoption additive; conversion only after a recorded trial-and-compare) and the family map across local-mcp-apps, local-mcp-tasks and local-mcp-skills. Use when a lane meets one of these domains or rules whether a domain graduates to its own skill. Trigger keywords: MCP extensions, Server Card, SEP-2127, MCPB, ext-auth, tool annotations, interceptors, variants, events poll mode.",
     "version": "8b9bb48422ef",
     "content_sha256": "8b9bb48422efc5495f04e6b0f16c650a9503edeb8bd1e28b4e236261b72f7a5c",
     "token_cost": {
-      "body": 2521,
+      "body": 2522,
       "references": 3094,
-      "total": 5615
+      "total": 5616
     },
     "verification": {
       "status": "well-formed",
@@ -31,6 +31,11 @@
         "maturity": ""
       }
     },
-    "history": []
+    "history": [
+      {
+        "version": "8b9bb48422efc5495f04e6b0f16c650a9503edeb8bd1e28b4e236261b72f7a5c",
+        "snapshot_date": "2026-12-10T05:28:24Z"
+      }
+    ]
   }
 }
