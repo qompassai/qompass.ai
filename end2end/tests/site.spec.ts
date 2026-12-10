@@ -191,6 +191,16 @@ test('about page closes with the Phaedrus coda', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+// Prerender redirect stubs (scripts/prerender.sh write_redirect)
+// exist only as files in dist/: the dev server has no route for them,
+// while production serves the stub with the same edge headers as every
+// other response. Stub addresses in ALL_ROUTES are therefore fetched
+// from the dist server (end2end/serve-dist.mjs, started by
+// playwright.config.ts) and asserted identically to the dev-server
+// routes — same status, same full header set.
+const DIST_URL = process.env.DIST_URL ?? 'http://127.0.0.1:3002';
+const STUB_ROUTES = new Set(['/contact']);
+
 const ALL_ROUTES = [
   '/',
   '/research',
@@ -207,7 +217,7 @@ const ALL_ROUTES = [
 
 test('security headers are set on every route', async ({ request }) => {
   for (const route of ALL_ROUTES) {
-    const res = await request.get(route);
+    const res = await request.get(STUB_ROUTES.has(route) ? `${DIST_URL}${route}` : route);
     expect(res.status(), route).toBe(200);
     const h = res.headers();
     expect(h['strict-transport-security'], route).toContain('max-age=31536000');
@@ -450,14 +460,18 @@ test('every flow link resolves to a live page', async ({ page, request }) => {
 });
 
 test('/on-ai is a noindex meta-refresh onto /analysis, and nothing says On AI', async ({ page, request }) => {
-  const res = await request.get('/on-ai');
+  // The /on-ai stub is a prerender artefact (scripts/prerender.sh):
+  // it exists only in dist/, so the stub assertions run against the
+  // dist server; the refresh lands on dist's /analysis, and the
+  // "nothing says On AI" sweep below stays on the dev server.
+  const res = await request.get(`${DIST_URL}/on-ai`);
   expect(res.status()).toBe(200);
   const body = await res.text();
   expect(body).toContain('<meta http-equiv="refresh" content="0; url=/analysis" />');
   expect(body).toContain('<link rel="canonical" href="https://qompass.ai/analysis" />');
   expect(body).toContain('<meta name="robots" content="noindex" />');
   expect(body).not.toContain('On AI');
-  await page.goto('/on-ai');
+  await page.goto(`${DIST_URL}/on-ai`);
   await expect(page).toHaveURL(/\/analysis\/?$/);
   await expect(page.getByRole('heading', { name: 'Analysis', exact: true })).toBeVisible();
   for (const route of ['/', '/analysis', '/standards', '/field-notes', '/research']) {
