@@ -191,27 +191,27 @@ EOF
     echo "redirect $from -> $to"
 }
 
-write_redirect "/tiger-style" "/standards"
+# Fixed redirects: the single table in scripts/redirects.tsv, read
+# here for the deployed stubs and embedded by src/main.rs so the dev
+# server serves the same stubs. Add a fixed redirect THERE, not here.
+while IFS=$'\t' read -r redir_from redir_to redir_title redir_label || [ -n "$redir_from" ]; do
+    case "$redir_from" in
+        ''|'#'*) continue ;;
+    esac
+    write_redirect "$redir_from" "$redir_to" "$redir_title" "$redir_label"
+done < scripts/redirects.tsv
+
+# Per-slug Tiger Style references (content-derived, not table entries):
 for ref in content/tiger-style/*-reference.md; do
     [ -e "$ref" ] || continue
     slug="$(basename "$ref" -reference.md)"
     write_redirect "/tiger-style/$slug" "/standards/$slug"
 done
 
-# Same treatment for the CV, folded into /about (record and, since
-# the /contact fold, identifiers) on 2026-10-13: the standalone page is retired, the old
-# address lands on the page that now carries the record.
-write_redirect "/cv" "/about" "About - Qompass AI" "About"
-
-# And for /contact, folded the same day into the identity section of
-# /about: the mailbox, the key, and every identifier now live at
-# /about#identity, and the old address lands there.
-write_redirect "/contact" "/about#identity" "Contact - Qompass AI" "Contact on the About page"
-
-# Same treatment for the fleet index, renamed from Projects to
-# Solutions on 2026-10-13: the grid and every ready study page moved
-# under /solutions, and the old addresses land on their new homes.
-write_redirect "/projects" "/solutions" "Solutions - Qompass AI" "Solutions"
+# Ready project slugs (content-derived): the fleet index was renamed
+# from Projects to Solutions on 2026-10-13, so every ready study page
+# keeps a stub from its old /projects/<slug> address. (The fixed
+# /projects stub itself is a redirects.tsv entry, above.)
 for toml in content/projects/*.toml; do
     [ -e "$toml" ] || continue
     if grep -qE '^[[:space:]]*ready[[:space:]]*=[[:space:]]*true' "$toml"; then
@@ -220,17 +220,13 @@ for toml in content/projects/*.toml; do
     fi
 done
 
-# And for the Field Service strand, renamed Field Notes on 2026-10-13:
-# the landing, the trainer, and every note moved under /field-notes.
-write_redirect "/field-service" "/field-notes" "Field Notes - Qompass AI" "Field Notes"
-write_redirect "/field-service/trainer" "/field-notes/trainer" "Field Notes - Qompass AI" "the TIA-598 trainer"
+# Field-notes routes (content-derived): the Field Service strand was
+# renamed Field Notes on 2026-10-13, so every note keeps a stub from
+# its old /field-service address. (The fixed /field-service and
+# /field-service/trainer stubs are redirects.tsv entries, above.)
 for route in "${NOTE_ROUTES[@]}"; do
     write_redirect "/field-service${route#/field-notes}" "$route" "Field Notes - Qompass AI" "Field Notes"
 done
-
-# And for On AI, renamed Analysis on 2026-10-13 as the middle step of
-# the flow (Standards -> Analysis -> Field Notes).
-write_redirect "/on-ai" "/analysis" "Analysis - Qompass AI" "Analysis"
 
 # The web server reads dist/ as an unprivileged user, so every deployed
 # file must be world-readable and every directory world-traversable.
