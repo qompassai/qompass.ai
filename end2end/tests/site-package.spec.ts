@@ -55,23 +55,25 @@ const SOLUTIONS: { slug: string; name: string; version: string | null; versionHr
   lr('diver-security', 'Diver-Security', 'diver-security'),
   lr('diver-utils', 'Diver-Utils', 'diver-utils'),
   lr('hyprlua', 'Hyprlua', 'hyprlua'),
-  { slug: 'vongola', name: 'Vongola', version: '1.0.1', versionHref: `${GH}vongola/releases/tag/v1.0.1` },
+  { slug: 'vongola', name: 'Vongola', version: '1.1.1', versionHref: `${GH}vongola/releases/tag/v1.1.1` },
   gh('bunker', 'Bunker', 'bunker'),
   { slug: 'eigenstyle', name: 'Eigenstyle', version: '1.0.4', versionHref: `${GH}eigenstyle/releases/tag/v1.0.4` },
   { slug: 'fathom', name: 'Fathom', version: '1.0.0', versionHref: `${GH}fathom/releases/tag/v1.0.0` },
   { slug: 'lumen', name: 'Lumen', version: '2.1.1', versionHref: `${GH}lumen/releases/tag/v2.1.1` },
-  { slug: 'phlow-mcp-server', name: 'Phlow MCP Server', version: '1.0.0', versionHref: `${GH}phlow/releases/tag/v1.0.0` },
+  { slug: 'phlow-mcp-server', name: 'Phlow MCP Server', version: '1.1.2', versionHref: `${GH}phlow/releases/tag/v1.1.2` },
   { slug: 'bloch', name: 'Bloch', version: '1.0.4', versionHref: `${GH}bloch/releases/tag/v1.0.4` },
   { slug: 'broadside', name: 'Broadside', version: '1.0.0', versionHref: `${GH}broadside/releases/tag/v1.0.0` },
   { slug: 'cartone', name: 'Cartone', version: '0.1.0', versionHref: `${GH}cartone/releases/tag/v0.1.0` },
-  { slug: 'lupin', name: 'Lupin', version: '1.0.0', versionHref: `${GH}lupin/releases/tag/v1.0.0` },
-  { slug: 'meister', name: 'Meister', version: '0.5.0', versionHref: `${GH}meister/releases/tag/v0.5.0` },
-  { slug: 'periscope', name: 'Periscope', version: '1.0.0', versionHref: `${GH}periscope/releases/tag/v1.0.0` },
+  { slug: 'lupin', name: 'Lupin', version: '1.1.1', versionHref: `${GH}lupin/releases/tag/v1.1.1` },
+  { slug: 'meister', name: 'Meister', version: '0.6.1', versionHref: `${GH}meister/releases/tag/v0.6.1` },
+  { slug: 'periscope', name: 'Periscope', version: '1.1.1', versionHref: `${GH}periscope/releases/tag/v1.1.1` },
   { slug: 'phaedrus', name: 'Phaedrus', version: '1.0.0', versionHref: `${GH}phaedrus/releases/tag/v1.0.0` },
   { slug: 'seahawk', name: 'Seahawk', version: '1.0.3', versionHref: `${GH}seahawk/releases/tag/v1.0.3` },
-  { slug: 'slipway', name: 'Slipway', version: '1.0.0', versionHref: `${GH}slipway/releases/tag/v1.0.0` },
-  { slug: 'tackle', name: 'Tackle', version: '0.3.0', versionHref: `${GH}tackle/releases/tag/v0.3.0` },
-  { slug: 'theodolite', name: 'Theodolite', version: '1.0.1', versionHref: `${GH}theodolite/releases/tag/v1.0.1` },
+  { slug: 'slipway', name: 'Slipway', version: '1.1.1', versionHref: `${GH}slipway/releases/tag/v1.1.1` },
+  { slug: 'tackle', name: 'Tackle', version: '0.4.1', versionHref: `${GH}tackle/releases/tag/v0.4.1` },
+  { slug: 'theodolite', name: 'Theodolite', version: '1.1.0', versionHref: `${GH}theodolite/releases/tag/v1.1.0` },
+  { slug: 'bacchetta', name: 'Bacchetta', version: '0.1.3', versionHref: `${GH}bacchetta/releases/tag/v0.1.3` },
+  { slug: 'buccaneer', name: 'Buccaneer', version: '0.1.0', versionHref: `${GH}buccaneer/releases/tag/v0.1.0` },
 ];
 
 test('(a) home has no static cardinal cards and no In Progress', async ({ page }) => {
@@ -115,10 +117,10 @@ test('(a) the blend still moves: at NE the readout joins two cardinals, still on
   for (const href of hrefs) expect(href).toMatch(/^\/solutions\/[a-z0-9-]+$/);
 });
 
-test('(b) all 56 solution links point to /solutions/<slug>', async ({ page }) => {
+test('(b) all 58 solution links point to /solutions/<slug>', async ({ page }) => {
   await page.goto('/solutions');
   const links = page.locator('.cs-directory a.cs-solution');
-  await expect(links).toHaveCount(56);
+  await expect(links).toHaveCount(58);
   const got = await links.evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.textContent?.trim()]));
   expect(got).toEqual(SOLUTIONS.map((s) => [`/solutions/${s.slug}`, s.name]));
   // No solution link escapes to GitHub or LuaRocks.
