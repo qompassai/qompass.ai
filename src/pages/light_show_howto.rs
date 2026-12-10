@@ -245,6 +245,36 @@ pub const STEPS: [Step; STEP_COUNT] = [
     },
 ];
 
+/// One step as island props: the guide's prose crosses to the client
+/// as serialized data in the page (built by [`step_data`] from
+/// [`STEPS`]), not as compiled-in literals in the WASM bundle.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct StepData {
+    pub title: String,
+    pub practice: Vec<String>,
+    pub example: Vec<String>,
+    pub requirements: Vec<String>,
+    pub link: Option<(String, String)>,
+    pub checks: Vec<String>,
+}
+
+/// [`STEPS`] as owned props for the island. Called by the
+/// server-rendered page only; the island works from the props it is
+/// handed and never touches the compiled-in table.
+pub fn step_data() -> Vec<StepData> {
+    STEPS
+        .iter()
+        .map(|step| StepData {
+            title: step.title.to_string(),
+            practice: step.practice.iter().map(|p| (*p).to_string()).collect(),
+            example: step.example.iter().map(|p| (*p).to_string()).collect(),
+            requirements: step.requirements.iter().map(|r| (*r).to_string()).collect(),
+            link: step.link.map(|(href, text)| (href.to_string(), text.to_string())),
+            checks: step.checks.iter().map(|c| (*c).to_string()).collect(),
+        })
+        .collect()
+}
+
 /// The visitor's walk through the guide: which step is open and which
 /// boxes are ticked. Out-of-range indices are ignored everywhere.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -255,11 +285,18 @@ pub struct Walk {
 
 impl Default for Walk {
     fn default() -> Self {
-        Self { open: Some(0), ticked: STEPS.iter().map(|step| vec![false; step.checks.len()]).collect() }
+        Self::from_check_counts(&STEPS.iter().map(|step| step.checks.len()).collect::<Vec<_>>())
     }
 }
 
 impl Walk {
+    /// A fresh walk over steps whose checklists have the given
+    /// lengths: the first step open, nothing ticked. The island
+    /// builds its walk this way from its props.
+    pub fn from_check_counts(counts: &[usize]) -> Self {
+        Self { open: Some(0), ticked: counts.iter().map(|&n| vec![false; n]).collect() }
+    }
+
     pub fn open(&self) -> Option<usize> {
         self.open
     }
@@ -304,8 +341,9 @@ pub fn tally_line(done: usize) -> String {
 }
 
 #[island]
-pub fn LightShowHowTo() -> impl IntoView {
-    let walk = RwSignal::new(Walk::default());
+pub fn LightShowHowTo(steps: Vec<StepData>) -> impl IntoView {
+    let counts: Vec<usize> = steps.iter().map(|step| step.checks.len()).collect();
+    let walk = RwSignal::new(Walk::from_check_counts(&counts));
     let enhanced = RwSignal::new(false);
     Effect::new(move |_| enhanced.set(true));
     let heads: [NodeRef<html::Button>; STEP_COUNT] = std::array::from_fn(|_| NodeRef::new());
@@ -315,8 +353,8 @@ pub fn LightShowHowTo() -> impl IntoView {
             let _ = head.focus();
         }
     };
-    let steps = STEPS
-        .iter()
+    let steps = steps
+        .into_iter()
         .enumerate()
         .map(|(i, step)| {
             let is_open = move || !enhanced.get() || walk.with(|w| w.open() == Some(i));
@@ -337,7 +375,7 @@ pub fn LightShowHowTo() -> impl IntoView {
                                     walk.update(|w| w.set_tick(i, j, on));
                                 }
                             />
-                            <span>{*check}</span>
+                            <span>{check.clone()}</span>
                         </label>
                     }
                 })
@@ -347,7 +385,7 @@ pub fn LightShowHowTo() -> impl IntoView {
                     <div class="howto-req">
                         <p class="entry-kind">"HARD REQUIREMENT"</p>
                         <ul class="feature-list">
-                            {step.requirements.iter().map(|r| view! { <li>{*r}</li> }).collect_view()}
+                            {step.requirements.iter().map(|r| view! { <li>{r.clone()}</li> }).collect_view()}
                         </ul>
                     </div>
                 }
@@ -401,10 +439,10 @@ pub fn LightShowHowTo() -> impl IntoView {
                         aria-labelledby=format!("howto-head-{}", i + 1)
                         hidden=move || !is_open()
                     >
-                        {step.practice.iter().map(|p| view! { <p>{*p}</p> }).collect_view()}
+                        {step.practice.iter().map(|p| view! { <p>{p.clone()}</p> }).collect_view()}
                         <div class="howto-example">
                             <p class="entry-kind">"LIGHT SHOW — WORKED EXAMPLE"</p>
-                            {step.example.iter().map(|p| view! { <p>{*p}</p> }).collect_view()}
+                            {step.example.iter().map(|p| view! { <p>{p.clone()}</p> }).collect_view()}
                         </div>
                         {requirements}
                         {link}

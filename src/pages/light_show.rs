@@ -20,7 +20,7 @@
 use leptos::prelude::*;
 use leptos_meta::Title;
 
-use crate::pages::light_show_howto::LightShowHowTo;
+use crate::pages::light_show_howto::{step_data, LightShowHowTo};
 
 /// The app's Google Play listing address.
 ///
@@ -310,7 +310,7 @@ pub fn LightShow() -> impl IntoView {
                         <a href="/light-show/testers">"Become a tester →"</a>
                     </p>
                 </section>
-                <LightShowHowTo />
+                <LightShowHowTo steps=step_data() />
             </article>
         </section>
     }

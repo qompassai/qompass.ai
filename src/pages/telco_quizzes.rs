@@ -257,11 +257,55 @@ fn answer_key(quiz: &'static Quiz) -> impl IntoView {
     }
 }
 
+/// The picker and the one-question-at-a-time runner: the page's one
+/// island. It works from the compiled-in sets, as it must — the
+/// runner's instant feedback reads the same questions, answers, and
+/// explanations the sealed envelopes hold, and the served page must
+/// hold none of them (the spec pins that), so the sets cannot cross
+/// as serialized props the way inert content does. Everything else
+/// on the page — header, stepper, diagram, answer-key panels,
+/// references — is server-rendered chrome outside the island.
 #[island]
-pub fn TelcoQuizzes() -> impl IntoView {
+pub fn QuizRunner() -> impl IntoView {
     let run: RunSignal = RwSignal::new(None);
     let enhanced = RwSignal::new(false);
     Effect::new(move |_| enhanced.set(true));
+    view! {
+        <p class="fn-noscript-note" hidden=move || enhanced.get()>
+            "The interactive quiz and the answer keys run with JavaScript."
+        </p>
+        <div class="fn-quiz-live" hidden=move || !enhanced.get()>
+            <div class="fn-quiz-picker" role="group" aria-label="Choose a practice set">
+                {QUIZZES
+                    .iter()
+                    .enumerate()
+                    .map(|(i, quiz)| {
+                        let active = move || run.with(|r| r.as_ref().map(|r| r.quiz)) == Some(i);
+                        view! {
+                            <button
+                                type="button"
+                                class=move || if active() { "ft-mode is-active" } else { "ft-mode" }
+                                aria-pressed=move || active().to_string()
+                                on:click=move |_| run.set(Some(Run::new(i)))
+                            >
+                                <span class="ft-mode-name">{quiz.title}</span>
+                                <span class="ft-mode-hint">
+                                    {format!("{} questions", quiz.questions.len())}
+                                </span>
+                            </button>
+                        }
+                    })
+                    .collect_view()}
+            </div>
+            <div class="ft-stage" aria-live="polite">
+                {move || run.with(|r| stage_view(run, r.as_ref()))}
+            </div>
+        </div>
+    }
+}
+
+#[component]
+pub fn TelcoQuizzes() -> impl IntoView {
     let solution = solution_page(SLUG);
     let name = solution.map_or("Telco-Admin Practice Quizzes", |s| s.name);
     view! {
@@ -273,7 +317,7 @@ pub fn TelcoQuizzes() -> impl IntoView {
                     <h1>{name}</h1>
                 </header>
                 {solution.map(|s| view! { <SolutionStepper solution=s /> })}
-                {quiz_section(run, enhanced)}
+                {quiz_section()}
                 {crate::pages::diagrams::diagram("telco-answer-keys").map(|svg| {
                     view! {
                         <section class="study-section">
@@ -302,8 +346,8 @@ pub fn TelcoQuizzes() -> impl IntoView {
     }
 }
 
-/// The intro, the picker, and the runner.
-fn quiz_section(run: RunSignal, enhanced: RwSignal<bool>) -> impl IntoView {
+/// The intro and the runner island.
+fn quiz_section() -> impl IntoView {
     view! {
         <section class="study-section fn-quizzes" id="quizzes">
             <h2 class="band-label">"PRACTICE SETS"</h2>
@@ -319,36 +363,7 @@ fn quiz_section(run: RunSignal, enhanced: RwSignal<bool>) -> impl IntoView {
                     question_count(),
                 )}
             </p>
-            <p class="fn-noscript-note" hidden=move || enhanced.get()>
-                "The interactive quiz and the answer keys run with JavaScript."
-            </p>
-            <div class="fn-quiz-live" hidden=move || !enhanced.get()>
-                <div class="fn-quiz-picker" role="group" aria-label="Choose a practice set">
-                    {QUIZZES
-                        .iter()
-                        .enumerate()
-                        .map(|(i, quiz)| {
-                            let active = move || run.with(|r| r.as_ref().map(|r| r.quiz)) == Some(i);
-                            view! {
-                                <button
-                                    type="button"
-                                    class=move || if active() { "ft-mode is-active" } else { "ft-mode" }
-                                    aria-pressed=move || active().to_string()
-                                    on:click=move |_| run.set(Some(Run::new(i)))
-                                >
-                                    <span class="ft-mode-name">{quiz.title}</span>
-                                    <span class="ft-mode-hint">
-                                        {format!("{} questions", quiz.questions.len())}
-                                    </span>
-                                </button>
-                            }
-                        })
-                        .collect_view()}
-                </div>
-                <div class="ft-stage" aria-live="polite">
-                    {move || run.with(|r| stage_view(run, r.as_ref()))}
-                </div>
-            </div>
+            <QuizRunner />
         </section>
     }
 }
