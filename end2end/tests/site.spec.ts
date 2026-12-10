@@ -41,10 +41,32 @@ test('home page loads with zero page errors and zero console errors', async ({ p
 
 test('solutions index links exactly the ready study pages', async ({ page }) => {
   await page.goto('/solutions');
+  // The designed .study-link set, in render order (src/pages/projects.rs):
+  // each fleet entry renders a StudyLink when a ready study page exists
+  // for its slug (content/projects/*.toml flagged ready — only phlow),
+  // else a GuideLink when a ready app guide exists and no study page
+  // claims the route (content/apps/*.toml flagged ready — vongola,
+  // volta, bunker, ghost, diver, light-show; phlow's guide is shadowed
+  // by its study page, fathom has neither). The light-show entry also
+  // carries the hardcoded "Visit the game →" link. Asserting the exact
+  // ordered href+text set fails if a designed link goes missing or
+  // changes target, or an undesigned one appears.
+  const expectedLinks: Array<[string, string]> = [
+    ['/solutions/vongola', 'How it works →'],
+    ['/solutions/volta', 'How it works →'],
+    ['/solutions/bunker', 'How it works →'],
+    ['/solutions/ghost', 'How it works →'],
+    ['/solutions/diver', 'How it works →'],
+    ['/solutions/phlow', 'Read the study →'],
+    ['/solutions/light-show', 'How it works →'],
+    ['/light-show', 'Visit the game →'],
+  ];
   const links = page.locator('.study-link a');
-  await expect(links).toHaveCount(2);
-  await expect(links.first()).toHaveAttribute('href', '/solutions/phlow');
-  await expect(links.nth(1)).toHaveAttribute('href', '/light-show');
+  await expect(links).toHaveCount(expectedLinks.length);
+  for (const [index, [href, text]] of expectedLinks.entries()) {
+    await expect(links.nth(index)).toHaveAttribute('href', href);
+    await expect(links.nth(index)).toHaveText(text);
+  }
   // Download boxes: four platforms per project. Projects with a real
   // binary URL recorded in content/downloads.toml render as links;
   // the rest stay disabled "Coming soon" spans.
