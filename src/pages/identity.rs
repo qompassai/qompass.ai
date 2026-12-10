@@ -387,7 +387,7 @@ pub fn IdentitySection() -> impl IntoView {
 ///   copy button, and tick focus stops switch on after hydration; the
 ///   drift starts only when the visitor has not asked for reduced
 ///   motion.
-#[component]
+#[island]
 fn IdentityCard() -> impl IntoView {
     let ids = CV_IDENTIFIERS;
     let len = ids.len();

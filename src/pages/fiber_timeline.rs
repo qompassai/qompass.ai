@@ -525,7 +525,7 @@ fn step(current: RwSignal<usize>, delta: isize) {
     current.update(|i| *i = i.saturating_add_signed(delta).min(ERAS.len() - 1));
 }
 
-#[component]
+#[island]
 pub fn FiberTimeline() -> impl IntoView {
     let current = RwSignal::new(0_usize);
     let enhanced = RwSignal::new(false);

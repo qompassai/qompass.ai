@@ -66,7 +66,7 @@ fn term_entry(term: &'static GlossaryTerm, query: RwSignal<String>) -> impl Into
     }
 }
 
-#[component]
+#[island]
 pub fn FieldGlossary() -> impl IntoView {
     let query = RwSignal::new(String::new());
     let enhanced = RwSignal::new(false);

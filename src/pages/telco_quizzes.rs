@@ -257,7 +257,7 @@ fn answer_key(quiz: &'static Quiz) -> impl IntoView {
     }
 }
 
-#[component]
+#[island]
 pub fn TelcoQuizzes() -> impl IntoView {
     let run: RunSignal = RwSignal::new(None);
     let enhanced = RwSignal::new(false);

@@ -303,7 +303,7 @@ pub fn tally_line(done: usize) -> String {
     format!("{done} of {STEP_COUNT} steps complete")
 }
 
-#[component]
+#[island]
 pub fn LightShowHowTo() -> impl IntoView {
     let walk = RwSignal::new(Walk::default());
     let enhanced = RwSignal::new(false);

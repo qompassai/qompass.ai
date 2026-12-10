@@ -38,12 +38,14 @@ hydrate = [
     "dep:wasm-bindgen",
     "dep:web-sys",
     "leptos/hydrate",
+    "leptos/islands",
 ]
 ssr = [
     "dep:axum",
     "dep:leptos_axum",
     "dep:tokio",
     "leptos/ssr",
+    "leptos/islands",
     "leptos_meta/ssr",
     "leptos_router/ssr",
 ]

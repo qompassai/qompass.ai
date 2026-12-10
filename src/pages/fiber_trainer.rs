@@ -485,7 +485,7 @@ fn stage_view(drill: DrillSignal, state: Option<&Drill>) -> AnyView {
     )
 }
 
-#[component]
+#[island]
 pub fn FiberTrainer() -> impl IntoView {
     let drill: DrillSignal = RwSignal::new(None);
     view! {

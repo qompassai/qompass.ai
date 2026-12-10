@@ -1173,7 +1173,7 @@ pub fn CardinalCards() -> impl IntoView {
 ///   stops for good. `hovering` pauses it only while the pointer or
 ///   focus is on the instrument.
 /// - `hydrated`, `sweeping`, `dragging` — false in the prerender.
-#[component]
+#[island]
 pub fn CompassServices() -> impl IntoView {
     let bearing = RwSignal::new(0_u16);
     let turn = RwSignal::new(0_i32);
