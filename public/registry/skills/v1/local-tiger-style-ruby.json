@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-tiger-style-ruby",
+    "dir_name": "local-tiger-style-ruby",
+    "home": "custom-skills",
+    "description": "Write or review Ruby code in Matt's Tiger Style: safety-first Ruby standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Ruby - especially scripts, CLIs, services, Rake tasks, and Chef cookbooks. Toolchain pairing: ruby-lsp for LSP (diagnostics, completion, code actions, RuboCop integration), RuboCop for linting and autocorrect formatting (rubyfmt and standardrb also catalogued in Diver), rdbg (the debug gem) for DAP debugging. Covers frozen string literals everywhere, exception discipline (never rescue Exception), nil-vs-false absence semantics, pattern matching without fallthrough surprises, bounded I/O and retries, GVL-aware concurrency, and half-adversarial test splits. Trigger keywords: frozen_string_literal, RuboCop, rescue, GVL, Ractor, pattern matching, Data.define, Prism. See references/TIGER_STYLE_RUBY.md for the full guide.",
+    "version": "c7071cb44b76",
+    "content_sha256": "c7071cb44b76ba9510a9a7e02ff39d1599f6811df6d55c072aeec4e595cd3db8",
+    "token_cost": {
+      "body": 1558,
+      "references": 11275,
+      "total": 12833
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "c7071cb44b76ba9510a9a7e02ff39d1599f6811df6d55c072aeec4e595cd3db8",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

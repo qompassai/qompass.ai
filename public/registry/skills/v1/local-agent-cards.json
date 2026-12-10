@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-agent-cards",
+    "dir_name": "local-agent-cards",
+    "home": "custom-skills",
+    "description": "Author, validate, and maintain A2A Agent Cards for the estate's MCP fleet: the current A2A v1.0.x standard (proto is normative), the spec-valid fleet profile for MCP-over-stdio servers (custom-binding interface, D-1605/D-1607) plus the socket-activated binding for unix-socket-activated servers, the card <-> server.json join invariant, and the validation route (official JSON Schema + positive control). Use when creating or updating an agent-card.json for any fleet server, when wiring a new server into the fleet's manifests, when a card fails validation, or when generating client configs from cards.",
+    "version": "1403ad995de8",
+    "content_sha256": "1403ad995de8ae50df6d323d9ba8459ec61dfa6f0ca155d19082962727988585",
+    "token_cost": {
+      "body": 2409,
+      "references": 4155,
+      "total": 6564
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "independent",
+        "supporting-families": "3",
+        "maturity": "corroborated"
+      }
+    },
+    "history": [
+      {
+        "version": "1403ad995de8ae50df6d323d9ba8459ec61dfa6f0ca155d19082962727988585",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

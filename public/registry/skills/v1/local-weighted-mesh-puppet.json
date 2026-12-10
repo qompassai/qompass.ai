@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-weighted-mesh-puppet",
+    "dir_name": "local-weighted-mesh-puppet",
+    "home": "custom-skills",
+    "description": "Author animation in the weighted-mesh 2D skeletal puppet grammar — the Spine-class portrait/dialogue puppet: every body piece a separate weighted mesh on one atlas page, expression as pre-drawn face part-sets swapped over a shared base, the idle as one strict commensurate cycle of small rotations distributed across the body chain plus per-bone breathing scale, blinks baked as eye-bone scale pulses into the long idle only, and reactions as named animations over the same body cycle — on the estate route with grammar-timed face transitions, not a t=0 swap (see §5). Reference implementation measured from Elven Watcher's Elf_Queen (Spine 4.1, 122 bones). Use when building or animating a 2D puppet character for dialogue/portrait scenes in SFW or NSFW workflows, and when mapping this grammar onto torogao's puppet route, torogao-motion-clip/2, and torogao-facecurves/1. Trigger keywords: weighted-mesh puppet, Spine-class puppet, portrait puppet, dialogue puppet, part-set face, baked blink, attachment swap.",
+    "version": "235fbdaf3dea",
+    "content_sha256": "235fbdaf3deada8b1d4c1645336b86857583f654dddc8b1698f6f3bc449c061e",
+    "token_cost": {
+      "body": 5711,
+      "references": 2825,
+      "total": 8536
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "ntranch-study",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "self-reported",
+        "supporting-families": "0",
+        "maturity": "unrated"
+      }
+    },
+    "history": [
+      {
+        "version": "235fbdaf3deada8b1d4c1645336b86857583f654dddc8b1698f6f3bc449c061e",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

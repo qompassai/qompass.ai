@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-chunked-transcription",
+    "dir_name": "local-chunked-transcription",
+    "home": "custom-skills",
+    "description": "Transcribe long video and audio on primo with the estate's two proven routes (whisper.cpp CPU and GPU torch large-v3): pre-flight against the 3,600 s single-pass cap, chunk media over the cap into ~3,300 s WAV segments with a recorded chunk map, transcribe chunk by chunk with whisper-cli and the large-v3-turbo model, stitch with timestamp offsets and seam marks, and ship every transcript with a full provenance block. File processing only under the AUDIO SILENCE RULE — nothing is ever played aloud. Use when transcribing a video or audio file, especially one over an hour, when a single pass is refused, or when a transcript needs to stand as a record. Trigger keywords: transcribe long video, whisper chunked, large-v3-turbo, transcript lane, 3600 second cap.",
+    "version": "fc2c73c6937c",
+    "content_sha256": "fc2c73c6937c2925807e995f5c32ddb096a78ae4f1e1cdaf5da15afbe6bc379d",
+    "token_cost": {
+      "body": 3252,
+      "references": 0,
+      "total": 3252
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "independent",
+        "supporting-families": "2",
+        "maturity": "corroborated"
+      }
+    },
+    "history": [
+      {
+        "version": "fc2c73c6937c2925807e995f5c32ddb096a78ae4f1e1cdaf5da15afbe6bc379d",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

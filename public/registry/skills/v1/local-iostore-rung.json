@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-iostore-rung",
+    "dir_name": "local-iostore-rung",
+    "home": "custom-skills",
+    "description": "Read and extract Unreal IoStore containers (TOC version 8, UE 5.x) with fathom: full .utoc parse (chunk directory, compression blocks, chunk metas) and .ucas chunk extraction with per-chunk BLAKE3 verify-before- write. Native decode for stored/Zlib/Gzip/LZ4 blocks; Oodle blocks decode through the pinned external ooz decoder behind the ooz_decoder config key — absent decoder means decoder_unavailable, never faked. Commissioned by D-1638 (2026-11-16) to close the IoStore UNKNOWNs in the D-1563 remake programme's disassembly rung. Trigger keywords: iostore, utoc, ucas, unreal container, TOC version 8, oodle, ooz, chunk extraction, iostore rung, extract_iostore_chunks, inspect_iostore_container.",
+    "version": "af0214b3e447",
+    "content_sha256": "af0214b3e447f4de987b9cab264b1134d32d8d6b1d92bd316cb7fb57b257fa26",
+    "token_cost": {
+      "body": 2331,
+      "references": 0,
+      "total": 2331
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "af0214b3e447f4de987b9cab264b1134d32d8d6b1d92bd316cb7fb57b257fa26",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

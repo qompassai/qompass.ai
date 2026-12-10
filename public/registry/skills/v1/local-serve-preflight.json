@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-serve-preflight",
+    "dir_name": "local-serve-preflight",
+    "home": "custom-skills",
+    "description": "Baseline validity for engine/model/serving comparisons: before any comparison battery runs, the baseline arm's binary identity, GPU residency on the named device, backend log evidence, and throughput floor are proven in the same run, and the run writes a terminal VALID/INVALID verdict artefact (serve-verdict/1). Ships serve_gate, a zero-dependency Rust checker that adjudicates a run's verdict artefact against its brief's declared floors (serve-gate/1 manifest). Use when commissioning, running, or reporting any brokered GPU engine/model comparison smoke or battery (llama.cpp vs SGLang, GGUF quant comparisons, serving-stack evaluations), when a smoke's numbers are about to be reported, or when a previous run's validity is in question. Explicitly NOT an MCP tool: no state, no enforcement daemon.",
+    "version": "3c46c3c2aeaf",
+    "content_sha256": "3c46c3c2aeaf72f31a78d328c8b9708bf86799a7030a13ac66398c46a0a4da90",
+    "token_cost": {
+      "body": 1433,
+      "references": 0,
+      "total": 1433
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "3c46c3c2aeaf72f31a78d328c8b9708bf86799a7030a13ac66398c46a0a4da90",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

@@ -122,8 +122,11 @@ def emit_rust(out_dir, envelope, entries, excluded_count):
         "    pub status: &'static str,",
         "    pub issues: &'static str,",
         "    pub origin_lane: &'static str,",
+        "    pub content_label: &'static str,",
         "    pub evidence_strength: &'static str,",
+        "    pub evidence_supporting_families: &'static str,",
         "    pub evidence_maturity: &'static str,",
+        "    pub history: &'static [(&'static str, &'static str)],",
         "}",
         "",
         "#[allow(clippy::too_many_arguments)]",
@@ -140,8 +143,11 @@ def emit_rust(out_dir, envelope, entries, excluded_count):
         "    status: &'static str,",
         "    issues: &'static str,",
         "    origin_lane: &'static str,",
+        "    content_label: &'static str,",
         "    evidence_strength: &'static str,",
+        "    evidence_supporting_families: &'static str,",
         "    evidence_maturity: &'static str,",
+        "    history: &'static [(&'static str, &'static str)],",
         ") -> SkillEntry {",
         "    SkillEntry {",
         "        name,",
@@ -156,8 +162,11 @@ def emit_rust(out_dir, envelope, entries, excluded_count):
         "        status,",
         "        issues,",
         "        origin_lane,",
+        "        content_label,",
         "        evidence_strength,",
+        "        evidence_supporting_families,",
         "        evidence_maturity,",
+        "        history,",
         "    }",
         "}",
         "",
@@ -179,8 +188,15 @@ def emit_rust(out_dir, envelope, entries, excluded_count):
         lines.append(f"        {tc['references']},")
         lines.append(f"        {tc['total']},")
         for value in (e["verification"]["status"], issues,
-                      prov["origin_lane"], ev["strength"], ev["maturity"]):
+                      prov["origin_lane"], prov["content_label"],
+                      ev["strength"], ev["supporting-families"],
+                      ev["maturity"]):
             lines.append(f"        \"{rust_escape(value)}\",")
+        history = ", ".join(
+            f"(\"{rust_escape(h['version'])}\", "
+            f"\"{rust_escape(h['snapshot_date'])}\")"
+            for h in e.get("history", []))
+        lines.append(f"        &[{history}],")
         lines.append("    ),")
     lines += [
         "];",

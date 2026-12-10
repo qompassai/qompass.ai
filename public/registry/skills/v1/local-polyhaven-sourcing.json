@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-polyhaven-sourcing",
+    "dir_name": "local-polyhaven-sourcing",
+    "home": "custom-skills",
+    "description": "Source CC0 HDRIs, PBR textures, and 3D models from Poly Haven by per-asset ingest through the official API: search the catalogue for a named need (results are UNVERIFIED-CLAIM leads), then fetch ONE selected asset through a fail-closed gate that confirms the CC0 assertion on the asset's own page, downloads via dl.polyhaven.org, checks MD5 against the API and records SHA-256 in a per-item terms ledger. Use when Matt or a lane needs environment lighting, ground/surface textures, or prop models for torogao/lumen environments or trial titles. NEVER bulk-download or mirror the catalogue — Poly Haven's site terms bar scraping/data-mining even though the assets are CC0; per-asset ingest is the only shape this skill offers.",
+    "version": "fd04cc103b69",
+    "content_sha256": "fd04cc103b693fc16093e132436ca8602fff571486ade7cb1d5ffdab6859456c",
+    "token_cost": {
+      "body": 1800,
+      "references": 0,
+      "total": 1800
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "fd04cc103b693fc16093e132436ca8602fff571486ade7cb1d5ffdab6859456c",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

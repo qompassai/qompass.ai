@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-tiger-style-typescript",
+    "dir_name": "local-tiger-style-typescript",
+    "home": "custom-skills",
+    "description": "Write or review TypeScript code in Matt's Tiger Style: safety-first TypeScript standard with explicit contracts, assertions, bounded work, and disciplined ownership. Applies whenever TypeScript is written, regenerated, refactored, reviewed, or debugged under the strict profile TypeScript 7.0+ (native compiler; 6.0 retained only as the API sidecar for tooling) and a current ES target (ES2025-era; set target/rootDir/types explicitly), for Node services and Deno projects alike. Toolchain pairing: ts_ls (against the 6.x API, or TypeScript 7's bundled native language server; deno_ls for Deno) for LSP, biome for formatting and linting, the Node DAP adapter for debugging. Covers contract-first design, strict null handling, exhaustive switches, bounded async work, and half-adversarial test splits. Catches any-casts, unhandled promises, and non-exhaustive narrowing. See references/TIGER_STYLE_TYPESCRIPT.md for the full guide.",
+    "version": "b48ed97057f3",
+    "content_sha256": "b48ed97057f32e8078af560ef7c8bd882b72f5e7bd73c35c988cd5d153db05af",
+    "token_cost": {
+      "body": 1504,
+      "references": 9015,
+      "total": 10519
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "independent",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "b48ed97057f32e8078af560ef7c8bd882b72f5e7bd73c35c988cd5d153db05af",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

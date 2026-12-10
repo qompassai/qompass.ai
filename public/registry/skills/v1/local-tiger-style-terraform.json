@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-tiger-style-terraform",
+    "dir_name": "local-tiger-style-terraform",
+    "home": "custom-skills",
+    "description": "Write or review Terraform and OpenTofu configuration in Matt's Tiger Style: safety-first infrastructure-as-code standard with explicit contracts, bounded blast radius, and deterministic plans. Use when writing, regenerating, reviewing, or debugging Terraform modules, root configurations, variables, or state workflows - especially reusable modules and multi-environment roots. Toolchain pairing: terraform-ls for LSP (diagnostics, hover, references), terraform fmt for formatting, tflint for linting; no DAP is catalogued - infrastructure has no step debugger, plans are the execution trace. Covers version pinning with lock files, variable validation and lifecycle preconditions as the assertion system, for_each over count, stable keys and explicit dependencies, state and secret boundaries, and half-adversarial test splits with terraform test. Trigger keywords: HCL, .tf, for_each, state, backend, required_providers, tftest, plan, drift. See references/TIGER_STYLE_TERRAFORM.md for the full guide.",
+    "version": "efa95aa44503",
+    "content_sha256": "efa95aa445034e112d7e5d44b0b1c240ac87f3838173a8e8d8f6b8112dabae67",
+    "token_cost": {
+      "body": 1652,
+      "references": 13170,
+      "total": 14822
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "efa95aa445034e112d7e5d44b0b1c240ac87f3838173a8e8d8f6b8112dabae67",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

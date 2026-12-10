@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-studio-story-done",
+    "dir_name": "local-studio-story-done",
+    "home": "custom-skills",
+    "description": "Close a completed studio story. Runs the closure checks (artifacts-out exist and parse, tests and build results on record, evidence present for visual stories, writes stayed inside the domain grant), collects any outstanding gate verdicts, stamps the story record with its evidence, updates the state file, and writes the decision log entries. Use when a dev-story run hands off for closure, or when the Owner says \"close story <id>\" or \"is this story done\". Do NOT use to close a story whose work is incomplete or whose deterministic checks fail — those return to local-studio-dev-story, and this skill will say so.",
+    "version": "ecbae83fb902",
+    "content_sha256": "ecbae83fb902e9176d64b2f88ed94d1a349fa04bc97ffef85dda25f088f995f2",
+    "token_cost": {
+      "body": 931,
+      "references": 0,
+      "total": 931
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "ecbae83fb902e9176d64b2f88ed94d1a349fa04bc97ffef85dda25f088f995f2",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

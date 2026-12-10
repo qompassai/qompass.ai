@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-lane-record-gate",
+    "dir_name": "local-lane-record-gate",
+    "home": "custom-skills",
+    "description": "The record gate: a lane is complete only when its record exists at the brief-named path and carries its gate verdicts. Ships lane_record_check, a zero-dependency Rust checker that classifies an expected record (or a manifest of them) as PRESENT (exists, gate section + verdict tokens, required sections found), MISSING (no file at the path), or HOLLOW (a file exists but records no gate outcome — the silent-completion shape). Use when accepting a lane's completion, writing a consolidated/coordinator accounting, closing out a fan-out, or auditing whether finished work can actually be claimed. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
+    "version": "0ab6950d8356",
+    "content_sha256": "0ab6950d83566d333ed4101e18edf2958424846c920646d363f053cdfab7f48e",
+    "token_cost": {
+      "body": 1324,
+      "references": 0,
+      "total": 1324
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "0ab6950d83566d333ed4101e18edf2958424846c920646d363f053cdfab7f48e",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

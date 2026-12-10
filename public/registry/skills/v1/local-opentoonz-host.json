@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-opentoonz-host",
+    "dir_name": "local-opentoonz-host",
+    "home": "custom-skills",
+    "description": "Run OpenToonz as a hosted engine for the estate: the host driver of record renders on the DISPLAY route by default (driver-managed private Xvfb, QT_QPA_PLATFORM=xcb, flock-serialised), with the legacy offscreen route only behind an explicit flag. Use when rendering a .tnz scene through the hosted route, when a hosted OpenToonz render comes back empty or segfaults, when landing a driver change, or when scoping an OpenToonz adaptation item. Trigger keywords: OpenToonz host, toonz_driver, tcomposer hosted render, offscreen segfault, Xvfb xcb render route, opentoonz adaptation.",
+    "version": "bab64a69f995",
+    "content_sha256": "bab64a69f9957dad221d00a49cddd2b3d063813c4c8daf40393c28db8e16d16c",
+    "token_cost": {
+      "body": 2087,
+      "references": 273,
+      "total": 2360
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompass",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "self-reported",
+        "supporting-families": "0",
+        "maturity": "unrated"
+      }
+    },
+    "history": [
+      {
+        "version": "bab64a69f9957dad221d00a49cddd2b3d063813c4c8daf40393c28db8e16d16c",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}
