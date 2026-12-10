@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.qompass/eigenstyle",
+  "title": "Eigenstyle",
+  "description": "MCP server for a personal voice profile: corpus, fingerprint, and draft-checking tools.",
+  "version": "1.0.4",
+  "websiteUrl": "https://qompass.ai/solutions/eigenstyle/",
+  "repository": {
+    "url": "https://github.com/qompassai/eigenstyle",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qompassai/eigenstyle/releases/download/v1.0.0/eigenstyle-mcp-1.0.0-linux-x64.mcpb",
+      "fileSha256": "cee350f5a7db2b7e457313472fb8ca2e50f743759e77bf361d0651902036b116",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "ai.qompass/identity": {
+        "publisher": "Qompass AI",
+        "about": "https://qompass.ai/about",
+        "mcpCatalog": "https://qompass.ai/solutions/mcp-servers/",
+        "contact": "mailto:map@qompass.ai",
+        "githubOrganization": "https://github.com/qompassai",
+        "githubMaintainer": "https://github.com/PhaedrusFlow",
+        "gitlabMaintainer": "https://gitlab.com/PhaedrusFlow",
+        "cratesIoMaintainer": "https://crates.io/users/PhaedrusFlow",
+        "huggingFace": "https://huggingface.co/qompass",
+        "orcid": "https://orcid.org/0000-0002-0302-4812",
+        "zenodoCommunity": "https://zenodo.org/communities/qompassai"
+      },
+      "ai.qompass/eigenstyle": {
+        "agentCard": ".well-known/agent-card.json",
+        "versionNote": "Server version of record is 1.0.4: the installed binary reports eigenstyle 1.0.4 to server/discover (D-1543 check), the published crates.io eigenstyle crate is 1.0.4, and the staged mcpb manifest is 1.0.4. This tree's Cargo manifests still read 1.0.0, and the packages entry still references the v1.0.0 mcpb asset because no 1.0.4 mcpb bundle is recorded; no 1.0.4 package is asserted."
+      },
+      "generatedFrom": {
+        "sourceCommit": "7f59b79a8855bc814b9bb7f501ed129ab62b1780",
+        "date": "2026-12-09",
+        "derivedFrom": "live surface of the installed binary (server/discover + tools/list)"
+      }
+    }
+  }
+}

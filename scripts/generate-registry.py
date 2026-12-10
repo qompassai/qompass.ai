@@ -7,12 +7,21 @@ build), §3.3 (machine endpoints), §3.5 (install surface), §4.2
 (appearance gates), §4.3 (supersession/history); ADDENDUM.md A1
 (Atom change feed) and A3 (manifest-diff audit); RATINGS.md §4
 (check-by-check evidence in entry.json; verification.tool_classes
-stays RESERVED and is never emitted).
+is populated only by the toolclass merge — see the adapter and the
+toolclass crate's CONSUMPTION.md — and passes through when present).
 
 Consumes:
-  registry/snapshot.json   the census snapshot (T0 export; until T0
-                           lands, the fixture built by
-                           scripts/build-fixture-snapshot.py)
+  registry/snapshot.json   the census snapshot (the T0 gunsmith
+                           census export, adapted by
+                           scripts/build-snapshot-from-export.py;
+                           the fixture built by
+                           scripts/build-fixture-snapshot.py is
+                           superseded history). The snapshot may
+                           carry an `excluded` list — census members
+                           withheld by the §4.2 appearance gates at
+                           snapshot-build time; they are named in
+                           the generation report, never silently
+                           dropped.
   registry/roster.json     the human-page roster (the retired
                            MCP_SERVERS constant, as data)
 
@@ -232,6 +241,8 @@ def main() -> int:
     snap = json.loads(Path(args.snapshot).read_text())
     envelope = snap["snapshot"]
     entries = snap["entries"]
+    excluded = snap.get("excluded", [])
+    tc_source = snap.get("tool_classes_source")
     prior_entries = {}
     if args.prior:
         prior = json.loads(Path(args.prior).read_text())
@@ -326,14 +337,14 @@ def main() -> int:
             "slug": slug,
             "snapshot": envelope,
             "currency": entry["currency"],
-            "verification": {
-                k: v
-                for k, v in entry["verification"].items()
-                # verification.tool_classes stays RESERVED (ADDENDUM A2 /
-                # RATINGS §4.8): never emitted until a classifier of
-                # record exists.
-                if k != "tool_classes"
-            },
+            # verification passes through whole, including
+            # tool_classes when the snapshot carries it: the
+            # classifier of record (toolclass, RATINGS §4.8) exists,
+            # and the merge that populates the key is the only
+            # source that can (the toolclass crate's CONSUMPTION.md).
+            # Unmerged snapshots keep the key absent — a field with
+            # no named source does not ship.
+            "verification": dict(entry["verification"]),
             "install_state": entry.get("install_state"),
             "install": install,
             "published_official": entry.get("published_official"),
@@ -519,7 +530,15 @@ pub fn registry_entry(slug: &str) -> Option<&'static RegistryEntry> {{
         "entry's checks).",
         f"- Removal guard: {'no prior snapshot (first snapshot)' if not prior_entries else 'PASS — removals named: ' + (', '.join(removed) if removed else 'none')}.",
         "- Card verdict and currency do NOT gate appearance; they are displayed.",
+        f"- Census members withheld at snapshot build: {len(excluded)} (named in the section below; §4.2 — failures are named, never silently dropped).",
         "",
+    ]
+    if excluded:
+        lines += ["## Withheld census members (§4.2)", ""]
+        for x in excluded:
+            lines.append(f"- {x['member']}: {x['reason']}")
+        lines += [""]
+    lines += [
         "## Install withholdings (§3.5 — named, with the missing piece)",
         "",
     ]
@@ -557,6 +576,17 @@ pub fn registry_entry(slug: &str) -> Option<&'static RegistryEntry> {{
         f"- /registry/changes.atom carries {len(feed_changes)} entr(ies) for this snapshot.",
         "",
     ]
+    if tc_source:
+        # CONSUMPTION.md (toolclass crate), Versioning: a posted
+        # class is traceable to the ruleset that produced it — the
+        # report records instrument + ruleset beside the snapshot id.
+        census_line = next(i for i, l in enumerate(lines) if l.startswith("- Census tool:"))
+        lines.insert(
+            census_line + 1,
+            f"- Tool classes: {tc_source['instrument']} {tc_source['instrument_version']}, "
+            f"ruleset {tc_source['ruleset_version']} (classifier document sha256 "
+            f"{tc_source['classes_sha256']}; merged per the toolclass crate's CONSUMPTION.md)",
+        )
     (out / "registry").mkdir(parents=True, exist_ok=True)
     (out / "registry" / "generation-report.md").write_text("\n".join(lines))
     print(

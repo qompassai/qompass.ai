@@ -2,17 +2,26 @@
  "format": "qompass-mcp-registry-index/0.1",
  "divergence": "Full index in one document; no cursor/limit pagination (DESIGN §3.3).",
  "snapshot": {
-  "generated_at": "2026-12-10T05:18:24Z",
-  "census_tool": "fixture-builder (scripts/build-fixture-snapshot.py)",
-  "census_version": "0",
-  "source_snapshot_id": "017e3a021a4893ad3b9ebc82cf2e7da8a98a52d71010eeed3b56910c32e698f6"
+  "census_tool": "gunsmith",
+  "census_version": "0.3.0",
+  "generated_at": "2026-12-09T21:30:00Z",
+  "source_snapshot_id": "sha256:56ce996ab4431204d72227581cebb2b5c189b358352273c747895425b4ffd1f0"
  },
  "servers": [
+  {
+   "name": "ai.qompass/bacchetta",
+   "title": "Bacchetta",
+   "description": "Remote device provisioning MCP: inventory, diagnostics, operator-gated installs, full iOS MDM.",
+   "version": "0.2.0",
+   "server_json": "/registry/v0.1/servers/bacchetta/server.json",
+   "entry": "/registry/v0.1/servers/bacchetta/entry.json",
+   "versions": "/registry/v0.1/servers/bacchetta/versions"
+  },
   {
    "name": "ai.qompass/bloch",
    "title": "Bloch",
    "description": "Fleet memory MCP: cross-repo memory, trackers, idea register, lessons and roadmaps under lane law.",
-   "version": "1.0.0",
+   "version": "0.5.0",
    "server_json": "/registry/v0.1/servers/bloch/server.json",
    "entry": "/registry/v0.1/servers/bloch/entry.json",
    "versions": "/registry/v0.1/servers/bloch/versions"
@@ -27,31 +36,157 @@
    "versions": "/registry/v0.1/servers/broadside/versions"
   },
   {
+   "name": "ai.qompass/eigenstyle",
+   "title": "Eigenstyle",
+   "description": "MCP server for a personal voice profile: corpus, fingerprint, and draft-checking tools.",
+   "version": "1.0.4",
+   "server_json": "/registry/v0.1/servers/eigenstyle/server.json",
+   "entry": "/registry/v0.1/servers/eigenstyle/entry.json",
+   "versions": "/registry/v0.1/servers/eigenstyle/versions"
+  },
+  {
+   "name": "ai.qompass/fathom",
+   "title": "Fathom",
+   "description": "Reverse-engineering tools for agents over MCP/A2A, with evidence-carrying findings.",
+   "version": "0.2.0",
+   "server_json": "/registry/v0.1/servers/fathom/server.json",
+   "entry": "/registry/v0.1/servers/fathom/entry.json",
+   "versions": "/registry/v0.1/servers/fathom/versions"
+  },
+  {
+   "name": "ai.qompass/gunsmith",
+   "title": null,
+   "description": "The fleet skill/agent-card manager: censuses the /opt fleet, verifies each member agent card against its live tools/list, regenerates cards from the live surface, and censuses skills.",
+   "version": "0.2.0",
+   "server_json": "/registry/v0.1/servers/gunsmith/server.json",
+   "entry": "/registry/v0.1/servers/gunsmith/entry.json",
+   "versions": "/registry/v0.1/servers/gunsmith/versions"
+  },
+  {
+   "name": "ai.qompass/lumen",
+   "title": "Lumen",
+   "description": "Cross-media conversion engine: 2D art, 3D models and engine formats, deterministic over MCP.",
+   "version": "0.3.0",
+   "server_json": "/registry/v0.1/servers/lumen/server.json",
+   "entry": "/registry/v0.1/servers/lumen/entry.json",
+   "versions": "/registry/v0.1/servers/lumen/versions"
+  },
+  {
    "name": "ai.qompass/lupin",
    "title": "Lupin",
    "description": "Revenue-alignment MCP server: opportunity ledger, capability matching, Qompass/NTRanch lanes.",
-   "version": "1.0.0",
+   "version": "0.1.1",
    "server_json": "/registry/v0.1/servers/lupin/server.json",
    "entry": "/registry/v0.1/servers/lupin/entry.json",
    "versions": "/registry/v0.1/servers/lupin/versions"
   },
   {
+   "name": "ai.qompass/meister",
+   "title": "Meister",
+   "description": "Qompass SFW game maker MCP: authoring and project state for SFW games, with a live lane gate.",
+   "version": "0.5.0",
+   "server_json": "/registry/v0.1/servers/meister/server.json",
+   "entry": "/registry/v0.1/servers/meister/entry.json",
+   "versions": "/registry/v0.1/servers/meister/versions"
+  },
+  {
+   "name": "ai.qompass/phaedrus",
+   "title": "Phaedrus",
+   "description": "Research-feed MCP server: literature-watch findings, watchlist, and revenue-candidate drafts.",
+   "version": "0.4.0",
+   "server_json": "/registry/v0.1/servers/phaedrus/server.json",
+   "entry": "/registry/v0.1/servers/phaedrus/entry.json",
+   "versions": "/registry/v0.1/servers/phaedrus/versions"
+  },
+  {
+   "name": "ai.qompass/phlow",
+   "title": "Phlow MCP Server",
+   "description": "MCP server for the phlow agent runtime: bounded planner-coder-reviewer agent workflows.",
+   "version": "0.1.3",
+   "server_json": "/registry/v0.1/servers/phlow/server.json",
+   "entry": "/registry/v0.1/servers/phlow/entry.json",
+   "versions": "/registry/v0.1/servers/phlow/versions"
+  },
+  {
+   "name": "ai.qompass/qonfig",
+   "title": "Qonfig",
+   "description": "Qonfig: dotfile manager — parse, validate, plan, and apply link/clean/create/shell configs (YAML, JSON, JSONC), with MCP + A2A faces and a 3D TUI.",
+   "version": "0.2.0",
+   "server_json": "/registry/v0.1/servers/qonfig/server.json",
+   "entry": "/registry/v0.1/servers/qonfig/entry.json",
+   "versions": "/registry/v0.1/servers/qonfig/versions"
+  },
+  {
+   "name": "ai.qompass/qxet",
+   "title": "Qxet",
+   "description": "Content-addressed store for large binary artifacts: FastCDC chunking, SHA-256-addressed deduplicated chunks, hash-verified fail-closed reads. MCP server (modern era only, 2026-07-28) with an A2A face; the qxet CLI surface is preserved whole in qxet-cli.",
+   "version": "0.2.0",
+   "server_json": "/registry/v0.1/servers/qxet/server.json",
+   "entry": "/registry/v0.1/servers/qxet/entry.json",
+   "versions": "/registry/v0.1/servers/qxet/versions"
+  },
+  {
    "name": "ai.qompass/seahawk",
    "title": "Seahawk",
    "description": "Broker for Unreal Engine's built-in MCP server: token auth, execute default-deny, op log. Lab-only.",
-   "version": "1.0.0",
+   "version": "1.2.0",
    "server_json": "/registry/v0.1/servers/seahawk/server.json",
    "entry": "/registry/v0.1/servers/seahawk/entry.json",
    "versions": "/registry/v0.1/servers/seahawk/versions"
   },
   {
-   "name": "ai.qompass/vongola",
-   "title": "Vongola",
-   "description": "Read-only operator instrumentation for the vongola TLS gateway.",
-   "version": "1.0.0",
-   "server_json": "/registry/v0.1/servers/vongola/server.json",
-   "entry": "/registry/v0.1/servers/vongola/entry.json",
-   "versions": "/registry/v0.1/servers/vongola/versions"
+   "name": "ai.qompass/sinfonia",
+   "title": null,
+   "description": "Sinfonia — a symphony of GPUs. Contract core for the estate wireless GPU platform: device capabilities, the frame-return codec ladder, validated session requests, and deterministic host admission for API-remoted rendering (Mesa Venus/Zink), scoped CUDA shims, and NVENC/Quick Sync frame return.",
+   "version": "0.2.0",
+   "server_json": "/registry/v0.1/servers/sinfonia/server.json",
+   "entry": "/registry/v0.1/servers/sinfonia/entry.json",
+   "versions": "/registry/v0.1/servers/sinfonia/versions"
+  },
+  {
+   "name": "ai.qompass/slipway",
+   "title": "Slipway",
+   "description": "Android build/sign/verify/install/release MCP server with measured certification gates.",
+   "version": "0.2.0",
+   "server_json": "/registry/v0.1/servers/slipway/server.json",
+   "entry": "/registry/v0.1/servers/slipway/entry.json",
+   "versions": "/registry/v0.1/servers/slipway/versions"
+  },
+  {
+   "name": "ai.qompass/spina",
+   "title": "Spina",
+   "description": "Clean-room Spine skeleton/animation transcoder to the estate rig format and torogao-motion-clip/2. MCP server (modern era only, 2026-07-28) with an A2A face; the CLI surface (census/transcode/verify/oracle/selftest) is preserved whole.",
+   "version": "0.1.0",
+   "server_json": "/registry/v0.1/servers/spina/server.json",
+   "entry": "/registry/v0.1/servers/spina/entry.json",
+   "versions": "/registry/v0.1/servers/spina/versions"
+  },
+  {
+   "name": "ai.qompass/tackle",
+   "title": "Tackle",
+   "description": "Tackle - live game-editor broker as an MCP stdio server (U1 read core, U2 write core)",
+   "version": "0.4.1",
+   "server_json": "/registry/v0.1/servers/tackle/server.json",
+   "entry": "/registry/v0.1/servers/tackle/entry.json",
+   "versions": "/registry/v0.1/servers/tackle/versions"
+  },
+  {
+   "name": "ai.qompass/theodolite",
+   "title": "Theodolite",
+   "description": "Headless LSP bridge MCP server: pinned language-server sessions as bounded read tools.",
+   "version": "0.3.0",
+   "server_json": "/registry/v0.1/servers/theodolite/server.json",
+   "entry": "/registry/v0.1/servers/theodolite/entry.json",
+   "versions": "/registry/v0.1/servers/theodolite/versions"
+  },
+  {
+   "name": "ai.qompass/twilight",
+   "title": null,
+   "description": "A local-engines front desk for the SFW fleet: detects and drives local model engines, and aligns fine-tuning and abliteration tracks for the lumen-side pipelines under intake, provenance, and measurement gates.",
+   "version": "0.3.0",
+   "server_json": "/registry/v0.1/servers/twilight/server.json",
+   "entry": "/registry/v0.1/servers/twilight/entry.json",
+   "versions": "/registry/v0.1/servers/twilight/versions"
   }
  ]
 }
