@@ -1,0 +1,32 @@
+# Fixed redirect stubs for qompass.ai — the ONE redirect table.
+#
+# Both consumers read this file and nothing else defines a fixed
+# redirect:
+#   - scripts/prerender.sh reads it to write the stub pages into dist/
+#     (the deployed artefact);
+#   - src/main.rs embeds it with include_str! and serves the same stub
+#     bodies from the dev server, so addresses like /contact and /on-ai
+#     answer 200 under `cargo leptos serve` instead of 404ing.
+#
+# Content-derived redirects are NOT table entries and stay in
+# prerender.sh's dynamic loops (per-slug Tiger Style references, ready
+# project slugs, field-notes routes); the dev server does not serve
+# those.
+#
+# Format: one redirect per line, four TAB-separated columns:
+#   from <TAB> to <TAB> title <TAB> label
+# "title" is the stub page's <title>; "label" is the link text in its
+# body. Lines starting with '#' and blank lines are ignored by both
+# consumers.
+#
+# The entries below are the 2026-10-13 renames: /tiger-style moved to
+# /standards, the CV and /contact folded into /about, Projects renamed
+# to Solutions, Field Service renamed to Field Notes, and On AI
+# renamed to Analysis.
+/tiger-style	/standards	Standards - Qompass AI	Standards
+/cv	/about	About - Qompass AI	About
+/contact	/about#identity	Contact - Qompass AI	Contact on the About page
+/projects	/solutions	Solutions - Qompass AI	Solutions
+/field-service	/field-notes	Field Notes - Qompass AI	Field Notes
+/field-service/trainer	/field-notes/trainer	Field Notes - Qompass AI	the TIA-598 trainer
+/on-ai	/analysis	Analysis - Qompass AI	Analysis

@@ -57,6 +57,51 @@ async fn security_headers(request: axum::extract::Request, next: axum::middlewar
     response
 }
 
+/// The fixed redirect table — the ONE place fixed redirects are defined.
+///
+/// `scripts/prerender.sh` reads the same file to write the deployed stub
+/// pages into `dist/`; this server embeds it (see below) and serves the
+/// same stubs in dev, so addresses like `/contact` and `/on-ai` answer
+/// 200 under `cargo leptos serve` instead of 404ing. `include_str!` is
+/// the single-source mechanism: the table is compiled into the binary,
+/// so the dev server needs no runtime file lookup and can never drift
+/// from the table at the commit it was built from — rebuild to pick up
+/// a table edit, exactly as with any other source change. Content-derived
+/// redirects (per-slug Tiger Style references, ready project slugs,
+/// field-notes routes) are not table entries; they stay in
+/// `prerender.sh`'s dynamic loops and are not served here.
+#[cfg(feature = "ssr")]
+const REDIRECTS_TSV: &str = include_str!("../scripts/redirects.tsv");
+
+/// One redirect stub page, byte-identical to the stub
+/// `scripts/prerender.sh`'s `write_redirect` generates for the entry:
+/// same template, same trailing newline.
+#[cfg(feature = "ssr")]
+fn redirect_stub(to: &str, title: &str, label: &str) -> String {
+    format!(
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>{title}</title>\n<link rel=\"canonical\" href=\"https://qompass.ai{to}\" />\n<meta http-equiv=\"refresh\" content=\"0; url={to}\" />\n<meta name=\"robots\" content=\"noindex\" />\n</head>\n<body>\n<p>This page moved to <a href=\"{to}\">{label}</a>.</p>\n</body>\n</html>\n"
+    )
+}
+
+/// Parse `REDIRECTS_TSV` into `(path, stub body)` pairs. Lines starting
+/// with `#` and blank lines are ignored, as they are by `prerender.sh`;
+/// a line without all four tab-separated columns is skipped.
+#[cfg(feature = "ssr")]
+fn redirect_stubs() -> Vec<(&'static str, String)> {
+    let mut stubs = Vec::new();
+    for line in REDIRECTS_TSV.lines() {
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let mut fields = line.split('\t');
+        let (Some(from), Some(to), Some(title), Some(label)) = (fields.next(), fields.next(), fields.next(), fields.next()) else {
+            continue;
+        };
+        stubs.push((from, redirect_stub(to, title, label)));
+    }
+    stubs
+}
+
 #[cfg(feature = "ssr")]
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -70,11 +115,23 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let addr = leptos_options.site_addr;
     let routes = generate_route_list(App);
 
-    let app = Router::new()
-        .leptos_routes(&leptos_options, routes, {
-            let options = leptos_options.clone();
-            move || shell(options.clone())
-        })
+    let mut app = Router::new().leptos_routes(&leptos_options, routes, {
+        let options = leptos_options.clone();
+        move || shell(options.clone())
+    });
+    // Fixed redirect stubs from the shared table (see REDIRECTS_TSV):
+    // explicit routes, so they win over the Leptos fallback below, and
+    // the security-headers layer wraps the whole router, these included.
+    for (path, body) in redirect_stubs() {
+        app = app.route(
+            path,
+            axum::routing::get(move || {
+                let body = body.clone();
+                async move { axum::response::Html(body) }
+            }),
+        );
+    }
+    let app = app
         .fallback(leptos_axum::file_and_error_handler(shell))
         .layer(axum::middleware::from_fn(security_headers))
         .with_state(leptos_options);
