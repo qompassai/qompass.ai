@@ -459,6 +459,13 @@
    "equations": []
   },
   {
+   "term": "Content-Security-Policy (CSP)",
+   "source": "W3C, Content Security Policy Level 3",
+   "definition": "A security header that whitelists the sources a page may load scripts, styles, fonts, images, and other content from; anything not listed is refused. Its main work is containing injection: a script an attacker smuggles into a page cannot run unless its source is whitelisted, and cannot send stolen data to an unlisted origin. qompass.ai pins the hash of its WASM hydration bootstrap script in the policy, so the browser runs exactly that bootstrap and no other inline script.",
+   "symbols": [],
+   "equations": []
+  },
+  {
    "term": "Copper cable attenuation",
    "source": "ta/README.md",
    "definition": "Signal loss per unit length in copper cable, which generally increases with frequency. In the simplified model, the √f term models conductor (skin-effect) loss and the f term models dielectric loss; the constants depend on the cable's construction and materials.",
@@ -850,6 +857,13 @@
    ]
   },
   {
+   "term": "HTTP header",
+   "source": "RFC 9110 (HTTP Semantics)",
+   "definition": "A single line of metadata a server attaches to an HTTP response, written as a name, a colon, and a value, and sent before the body of the response. Headers never appear on the rendered page, but the browser reads and obeys them: they declare the content type, the caching rules, and, in the security headers, the standing limits on what the page is allowed to do. A request carries its own headers in the other direction, naming the formats the client accepts and the credentials it presents.",
+   "symbols": [],
+   "equations": []
+  },
+  {
    "term": "Ideal transformer",
    "source": "ta/README.md",
    "definition": "For an ideal transformer, voltage follows the turns ratio, current varies inversely with turns, and apparent input power equals apparent output power.",
@@ -1005,6 +1019,13 @@
    "term": "Kirchhoff's voltage law (KVL)",
    "source": "ta/README.md",
    "definition": "The algebraic sum of voltage rises and drops around a closed loop is zero — the voltage drops around any loop add up to the source voltage.",
+   "symbols": [],
+   "equations": []
+  },
+  {
+   "term": "Middleware",
+   "source": "Estate usage: the qompass.ai server's global header layer (vongola)",
+   "definition": "In a web server, a layer that every request and response passes through on its way to and from the route handler, able to inspect and modify both. Authentication checks, logging, compression, and header stamping are middleware work: written once and applied to every route uniformly. qompass.ai sets its security headers in one global middleware layer, so a new page inherits the full header set by construction and cannot ship without it by accident.",
    "symbols": [],
    "equations": []
   },
@@ -1591,6 +1612,13 @@
    ]
   },
   {
+   "term": "Referrer-Policy",
+   "source": "W3C, Referrer Policy",
+   "definition": "A security header that controls how much of the current page's address is sent to other sites, in the Referer header, when a link is clicked or a resource is loaded. URLs routinely carry paths and query strings that were never meant to leave the site (search terms, record identifiers, reset tokens), and a permissive policy leaks them to every outbound destination and its logs. The strict policies send at most the origin, meaning the scheme and host, to other sites, and nothing at all on a downgrade from HTTPS to HTTP.",
+   "symbols": [],
+   "equations": []
+  },
+  {
    "term": "RMS voltage",
    "source": "ta/README.md",
    "definition": "For a sinusoidal waveform, the effective AC voltage: the peak voltage divided by √2, about 0.707 of the peak.",
@@ -1636,6 +1664,13 @@
      "id": "eq098"
     }
    ]
+  },
+  {
+   "term": "Security headers",
+   "source": "OWASP Secure Headers Project",
+   "definition": "The subset of HTTP response headers that act as standing instructions to the browser about how it may treat the page: where it may load code and content from, whether it must use HTTPS, whether it may guess at file types, and whether other sites may frame the page. They are defence in depth at the protocol level: each one closes a class of attack (injection, downgrade, sniffing, clickjacking) even when the page's own code is correct. On qompass.ai they are stamped onto every response by one global middleware, so no route can forget them.",
+   "symbols": [],
+   "equations": []
   },
   {
    "term": "Series resistance",
@@ -1801,6 +1836,13 @@
    ]
   },
   {
+   "term": "Strict-Transport-Security (HSTS)",
+   "source": "RFC 6797",
+   "definition": "A security header by which a site instructs the browser to use HTTPS for every future request to it, for a stated period, with no HTTP fallback. Once a browser has seen the header, it rewrites any plain-HTTP link or typed address for the site to HTTPS before sending anything, which kills protocol-downgrade and SSL-stripping attacks. The protection starts only after the first secure visit, which is why the header's value lies in repeat visits and long max-age periods.",
+   "symbols": [],
+   "equations": []
+  },
+  {
    "term": "Three-phase power",
    "source": "ta/README.md",
    "definition": "The real power of a balanced three-phase load, from line-to-line voltage, line current, and power factor. √3 (≈ 1.732) is the line-to-line multiplier for three-phase systems.",
@@ -1866,6 +1908,20 @@
    "term": "Twisted pair",
    "source": "README.md",
    "definition": "Copper wire pairs over which traditional telco infrastructure (DSL, POTS) transmits electrical signals.",
+   "symbols": [],
+   "equations": []
+  },
+  {
+   "term": "X-Content-Type-Options (nosniff)",
+   "source": "WHATWG Fetch Standard; MDN Web Docs",
+   "definition": "A security header, sent with the single value nosniff, that forbids the browser from guessing a response's file type. Without it, a browser may MIME-sniff the bytes, decide that a file served as plain text is really a script, and execute it in the site's origin: the classic way an uploaded or reflected text file becomes cross-site scripting. With nosniff, the declared Content-Type is the type, and a mismatch means the resource is refused.",
+   "symbols": [],
+   "equations": []
+  },
+  {
+   "term": "X-Frame-Options and frame-ancestors",
+   "source": "RFC 7034; W3C, Content Security Policy Level 3",
+   "definition": "Two defences against framing attacks, in which a hostile site embeds a page inside its own page, invisibly or disguised, so that a victim's clicks land on the framed page's buttons: clickjacking. X-Frame-Options is the older header: DENY forbids framing outright, and SAMEORIGIN allows only the site itself. frame-ancestors is its Content-Security-Policy successor and takes a whitelist of the origins allowed to frame the page; modern browsers prefer it, so a careful site sends both.",
    "symbols": [],
    "equations": []
   }
