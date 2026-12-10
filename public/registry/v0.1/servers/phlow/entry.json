@@ -74,7 +74,7 @@
   "termux": {
    "identifier": "phlow-mcp",
    "version": "0.1.3",
-   "command": "cargo install phlow-mcp --version 0.1.3 --root \"$PREFIX/local/qompass/mcp/phlow/0.1.3\""
+   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/mcp-installer/releases/download/v0.1.0/install-mcp-termux.sh -o \"$d/install-mcp-termux.sh\" && echo \"5080892ffba783a06025b2f09b838d87cac873df6e3de9905927bd4376e9739e  $d/install-mcp-termux.sh\" | sha256sum -c - && sh \"$d/install-mcp-termux.sh\" phlow 0.1.3 phlow-mcp"
   },
   "asset_live": {
    "cargo": true
@@ -82,7 +82,7 @@
   "linux_terminal": {
    "identifier": "phlow-mcp",
    "version": "0.1.3",
-   "command": "cargo install phlow-mcp --version 0.1.3 --root \"${XDG_DATA_HOME:-$HOME/.local/share}/qompass/mcp/phlow/0.1.3\""
+   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/mcp-installer/releases/download/v0.1.0/install-mcp.sh -o \"$d/install-mcp.sh\" && echo \"0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c  $d/install-mcp.sh\" | sha256sum -c - && sh \"$d/install-mcp.sh\" cargo phlow 0.1.3 phlow-mcp"
   }
  },
  "published_official": false,

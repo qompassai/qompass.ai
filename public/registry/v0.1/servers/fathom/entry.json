@@ -51,6 +51,11 @@
   "termux": "absent",
   "asset_live": {
    "linux": true
+  },
+  "linux_bundle_terminal": {
+   "identifier": "https://github.com/qompassai/fathom/releases/download/v1.0.0/fathom-mcp-1.0.0-linux-x64.mcpb",
+   "version": "1.0.0",
+   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/mcp-installer/releases/download/v0.1.0/install-mcp.sh -o \"$d/install-mcp.sh\" && echo \"0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c  $d/install-mcp.sh\" | sha256sum -c - && sh \"$d/install-mcp.sh\" bundle fathom 1.0.0 https://github.com/qompassai/fathom/releases/download/v1.0.0/fathom-mcp-1.0.0-linux-x64.mcpb a01454ac8ac89a61c03d01da22ae6168cf4c0057d940a22766c931ae8fa6fdc1"
   }
  },
  "published_official": false,
