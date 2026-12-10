@@ -136,9 +136,27 @@ fn Stepper(name: &'static str, steps: Vec<Step>) -> impl IntoView {
         <section class="stepper" data-stepper tabindex="0" aria-label=format!("{name}: step by step")>
             <div class="stepper-head">
                 <h2>"Step by step"</h2>
-                <span class="stepper-count" data-stepper-count>
-                    {format!("Step 1 of {total}")}
-                </span>
+                // inner_html, not a text child: a text child renders
+                // in SSR as a text node followed by a tachys
+                // placeholder marker (`Step 1 of 6<!>`), and the
+                // vendored stepper.js — which owns this span and
+                // rewrites its text on every scrub — runs its initial
+                // `show(0)` before the WASM hydration walk arrives.
+                // That `textContent` write replaces all of the span's
+                // child nodes, deleting the marker, so the walker
+                // expects a marker node, finds a lone text node, and
+                // panics (tachys hydration.rs: failed to cast marker
+                // node), killing the whole app. As inner_html the
+                // count is element content with no child view and no
+                // marker inside the span, so hydration never walks
+                // nodes the script owns (the same pattern as the
+                // KaTeX spans in project.rs). The value is built
+                // from a bare count, so it can never carry markup.
+                <span
+                    class="stepper-count"
+                    data-stepper-count
+                    inner_html=format!("Step 1 of {total}")
+                ></span>
             </div>
             <div class="stepper-stage">
                 {steps
