@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 // The 2026-10-15 site package: one blended compass readout, solution
 // pages on this site, versions in place of status, the cardinal cards
@@ -130,24 +132,110 @@ test('(b) versions on /solutions link to the release; rose.nvim and the quizzes 
   expect(rockOnes).toBe(0);
 });
 
+// Which surface serves each slug. ProjectDispatch
+// (src/pages/project.rs) resolves /solutions/<slug> in this order:
+// the telco-admin quizzes slug (telco_quizzes::SLUG), a ready study
+// page (content/projects/*.toml, ready only — compiled in by
+// build.rs), a ready app guide (content/apps/*.toml, ready only),
+// then the compass solution page. GUIDE_SLUGS pins the guide-served
+// set on purpose: the (b) test below re-derives the ready sets from
+// the same content files build.rs compiles and fails if they
+// disagree, so a guide or study shipping or retiring (one `ready`
+// flag) is a deliberate, visible change to this table — never a
+// silent change in what a slug renders. (The archived rose.nvim
+// sentence "now lives inside Diver" lives on the compass page,
+// which the rose-nvim guide shadows by this design; it is therefore
+// no longer asserted here.)
+const GUIDE_SLUGS = [
+  'diver', 'rose-nvim', 'blaze-ts-nvim', 'blaze-nvim', 'qluv', 'moonwalk',
+  'qompass-hold', 'radar', 'azimuth', 'current', 'qonfig', 'qudaz', 'qxet',
+  'rose', 'beacon', 'qjp', 'vongola', 'bunker',
+];
+
+// The scalar head of a content file: a guide's own fields (slug,
+// name, kind_line, repo_url, ready) all sit above the first
+// [section]; the `name =` rows further down belong to individual
+// configuration options, not to the guide itself.
+function contentHead(file: string): Record<string, string> {
+  const head = readFileSync(file, 'utf8').split(/^\[/m)[0];
+  const fields: Record<string, string> = {};
+  for (const m of head.matchAll(/^([a-z_]+)\s*=\s*"([^"]*)"/gm)) fields[m[1]] = m[2];
+  const ready = head.match(/^ready\s*=\s*(true|false)/m);
+  if (ready) fields.ready = ready[1];
+  return fields;
+}
+
+// The ready entries of a content directory, keyed by slug — the same
+// ready-only set build.rs compiles in.
+function readyContent(dir: string): Map<string, Record<string, string>> {
+  const out = new Map<string, Record<string, string>>();
+  for (const f of readdirSync(dir)) {
+    if (!f.endsWith('.toml')) continue;
+    const fields = contentHead(join(dir, f));
+    if (fields.ready === 'true' && fields.slug) out.set(fields.slug, fields);
+  }
+  return out;
+}
+
 test('(b) every /solutions/<slug> returns 200 with its name and version', async ({ page, request }) => {
-  test.setTimeout(120_000);
+  // The loop now runs to completion (it used to abort at the second
+  // slug), walking 45 pages with a request and a load apiece, so it
+  // gets real room: the per-assertion timeouts still catch a single
+  // hung page, this budget only has to cover the whole crawl on a
+  // loaded gate machine.
+  test.setTimeout(600_000);
+  // The repo root, from the config's directory (end2end/) or the
+  // working directory, whichever actually holds the content tree.
+  const root = [join(test.info().config.rootDir, '..'), process.cwd(), join(process.cwd(), '..')]
+    .find((r) => { try { readdirSync(join(r, 'content', 'apps')); return true; } catch { return false; } })!;
+  const guides = readyContent(join(root, 'content', 'apps'));
+  const studies = readyContent(join(root, 'content', 'projects'));
+  // The pinned surface table must match the dispatch data: a ready
+  // guide for a solution slug serves the guide page, and a ready
+  // study would shadow both the guide and the compass page.
+  expect(
+    SOLUTIONS.map((s) => s.slug).filter((slug) => guides.has(slug) && !studies.has(slug)),
+    'guide-served slugs derived from content/apps disagree with GUIDE_SLUGS',
+  ).toEqual(GUIDE_SLUGS);
+  expect(
+    SOLUTIONS.map((s) => s.slug).filter((slug) => studies.has(slug)),
+    'a solution slug gained a ready study page; pin its surface in this test',
+  ).toEqual([]);
   for (const s of SOLUTIONS) {
     const res = await request.get(`/solutions/${s.slug}`);
     expect(res.status(), s.slug).toBe(200);
     await page.goto(`/solutions/${s.slug}`);
-    await expect(page.locator('h1'), s.slug).toHaveText(s.name);
     const version = page.locator('.study-meta a.cs-version');
-    if (s.version === null) {
-      await expect(version, s.slug).toHaveCount(0);
-      // The whole article, not just .study-meta: the quizzes page has none.
-      await expect(page.locator('.project-article'), s.slug).not.toContainText('Version');
-      if (s.slug === 'rose-nvim') {
-        await expect(page.locator('.project-article'), s.slug).toContainText('now lives inside Diver');
+    if (GUIDE_SLUGS.includes(s.slug)) {
+      // The guide page renders the guide's own identity: its name as
+      // heading and title, its kind line as the page bearing, its
+      // repo as the source link. Its version link, where the compass
+      // entry carries a version, is rendered from that same record.
+      const guide = guides.get(s.slug)!;
+      await expect(page, s.slug).toHaveTitle(`${guide.name} - Qompass AI`);
+      await expect(page.locator('h1'), s.slug).toHaveText(guide.name);
+      await expect(page.locator('.study-head .page-bearing'), s.slug).toHaveText(guide.kind_line);
+      if (guide.repo_url) {
+        await expect(page.locator(`.study-meta a[href="${guide.repo_url}"]`), s.slug)
+          .toHaveText('Source on GitHub');
+      }
+      if (s.version === null) {
+        await expect(version, s.slug).toHaveCount(0);
+        await expect(page.locator('.project-article'), s.slug).not.toContainText('Version');
+      } else {
+        await expect(version, s.slug).toHaveText(s.version);
+        await expect(version, s.slug).toHaveAttribute('href', s.versionHref!);
       }
     } else {
-      await expect(version, s.slug).toHaveText(s.version);
-      await expect(version, s.slug).toHaveAttribute('href', s.versionHref!);
+      await expect(page.locator('h1'), s.slug).toHaveText(s.name);
+      if (s.version === null) {
+        await expect(version, s.slug).toHaveCount(0);
+        // The whole article, not just .study-meta: the quizzes page has none.
+        await expect(page.locator('.project-article'), s.slug).not.toContainText('Version');
+      } else {
+        await expect(version, s.slug).toHaveText(s.version);
+        await expect(version, s.slug).toHaveAttribute('href', s.versionHref!);
+      }
     }
   }
 });
