@@ -26,6 +26,7 @@ MAX_SUMMARY = 240
 FIXED = [
     ("Home", "/", "Qompass AI — navigating deep tech's murky waters.", "Page"),
     ("Research", "/research", "The research program and its study pages.", "Page"),
+    ("What Changed the Work", "/research#rolodex", "The research rolodex: papers, orders, datasets, and models that changed how Qompass AI works.", "Page"),
     ("Solutions", "/solutions", "Every solution on the compass, by cardinal.", "Page"),
     ("Apps", "/solutions/apps", "The application solutions.", "Page"),
     ("MCP Servers", "/solutions/mcp-servers", "The MCP server solutions.", "Page"),

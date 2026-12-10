@@ -12,6 +12,7 @@ pub mod manuscript_pages_data;
 pub mod orcid_data;
 pub mod pages;
 pub mod project_data;
+pub mod rolodex_data;
 pub mod tiger_data;
 pub mod tracker_data;
 
