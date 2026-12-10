@@ -28,9 +28,10 @@ FIXED = [
     ("Research", "/research", "The research program and its study pages.", "Page"),
     ("Solutions", "/solutions", "Every solution on the compass, by cardinal.", "Page"),
     ("Apps", "/solutions/apps", "The application solutions.", "Page"),
-    ("MCP Servers", "/solutions/mcp-servers", "The MCP server solutions.", "Page"),
+    ("MCP Registry", "/solutions/mcp-servers", "The MCP Registry: the estate's MCP catalogue of record.", "Page"),
     ("Packages", "/solutions/packages", "The LuaRocks package solutions.", "Page"),
-    ("MCP estate index", "/solutions/mcp", "The full MCP server roster, with standings.", "Page"),
+    ("MCP Registry — member table", "/solutions/mcp", "The full MCP server roster, with standings.", "Page"),
+    ("Skills Registry", "/solutions/skills", "The Skills Registry: the estate's skill catalogue of record.", "Page"),
     ("Standards", "/standards", "The Tiger Style standards and their references.", "Page"),
     ("Analysis", "/analysis", "On AI: analysis and the Transformer explorer.", "Page"),
     ("Field Notes", "/field-notes", "Field service notes and the TIA-598 trainer.", "Page"),
@@ -77,6 +78,20 @@ def main() -> int:
     for name, role in mcp_re.findall(mcp_section):
         slug = name.replace(" ", "-")
         add(f"{name} (MCP server)", f"/solutions/mcp/{slug}", role, "MCP Server")
+
+    # Skills Registry entries, from the generated registry data
+    # module (scripts/generate-skill-registry.py): one entry per
+    # registered skill, parsed from the same `skill(...)` records
+    # the pages render.
+    skill_data_path = ROOT / "src/pages/skill_registry_data.rs"
+    if skill_data_path.exists():
+        skill_data = skill_data_path.read_text()
+        skill_re = re.compile(
+            r'skill\(\s*"([^"]+)",\s*"[^"]+",\s*"[^"]+",\s*"((?:[^"\\]|\\.)*)",',
+            re.S,
+        )
+        for name, description in skill_re.findall(skill_data):
+            add(f"{name} (skill)", f"/solutions/skills/{name}", description, "Skill")
 
     for path in sorted(glob.glob(str(ROOT / "content/apps/*.toml"))):
         with open(path, "rb") as fh:

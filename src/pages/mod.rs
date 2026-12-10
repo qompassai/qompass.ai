@@ -23,6 +23,8 @@ pub mod project;
 pub mod projects;
 pub mod re_history;
 pub mod research;
+pub mod skill_registry_data;
+pub mod skills_pages;
 pub mod solution_groups;
 pub mod stepper;
 pub mod telco_quizzes;

@@ -792,19 +792,20 @@ mod tests {
     }
 }
 
-/// The MCP index — `/solutions/mcp`: the estate table itself, with
-/// the reading rules stated once. Every per-server page links back
-/// here, and the prerenderer scrapes this page's table for the
-/// per-server routes.
+/// The MCP Registry's member table — `/solutions/mcp`: the estate
+/// table itself, with the reading rules stated once. Every
+/// per-server page links back here, and the prerenderer scrapes
+/// this page's table for the per-server routes.
 #[component]
 pub fn McpIndex() -> impl IntoView {
     view! {
-        <Title text="MCP Servers - Qompass AI" />
+        <Title text="MCP Registry - Qompass AI" />
         <section class="page">
             <p class="page-bearing">"CHART — THE FLEET, BY PROTOCOL"</p>
-            <h1>"MCP servers"</h1>
+            <h1>"MCP Registry"</h1>
             <p class="page-lede">
-                "Every Model Context Protocol server in the estate, with its standing. "
+                "The registry's member table: every Model Context Protocol server "
+                "in the estate, with its standing, generated from the fleet census. "
                 "Presentation follows the estate's evidence rule — the Elson S. Floyd "
                 "Standard for MCP Presentation and Records: every claim carries its "
                 "basis, grades attach to releases rather than servers, and a server "

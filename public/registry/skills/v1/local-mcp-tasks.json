@@ -1,0 +1,36 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T05:28:24Z",
+    "census_tool": "generate-skill-registry.py 1 (local structural census; re-sources from the gunsmith census export when registry T2 lands)",
+    "census_version": "1",
+    "source_snapshot_id": "7158624e3ac4b8e28f5fc594585ceb7b9da9de1c17bde8dd5b5943d5c3548adc"
+  },
+  "entry": {
+    "name": "local-mcp-tasks",
+    "dir_name": "local-mcp-tasks",
+    "home": "workspace/custom-skills",
+    "description": "Author MCP Tasks surfaces (the io.modelcontextprotocol/tasks extension, SEP-2663, Stable 2026-07-28) on estate MCP servers: task-augmented tools/call returning CreateTaskResult with resultType \"task\", server-sole-decider negotiation, the -32021 missing-capability refusal, the five-state lifecycle driven by tasks/get, tasks/update and tasks/cancel, ttlMs and pollIntervalMs discipline, and status notifications. Conversion of an existing synchronous call to task-shape is never a default: it requires the standing rule's recorded trial-and-compare on the same workload first. Use when adding, reviewing, or ruling fit for a Tasks surface on any fleet MCP server, or when a call's duration or approval-wait shape is being considered for task conversion. Trigger keywords: MCP Tasks, SEP-2663, io.modelcontextprotocol/tasks, CreateTaskResult, task-augmented, tasks/get, long-running tool call.",
+    "version": "e5b0305db91d",
+    "content_sha256": "e5b0305db91dde7386e14eb4d835b3f537bc349a0f750ef47cdb116b95f695ea",
+    "token_cost": {
+      "body": 3479,
+      "references": 1760,
+      "total": 5239
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": []
+  }
+}

@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 BIN="target/release/qompass-ai"
 SITE="target/site"
 DIST="dist"
-ROUTES=("/" "/research" "/solutions" "/solutions/apps" "/solutions/mcp-servers" "/solutions/packages" "/solutions/mcp" "/analysis" "/standards" "/about" "/privacy" "/legal" "/ontrack/privacy" "/light-show" "/light-show/testers" "/field-notes" "/field-notes/trainer")
+ROUTES=("/" "/research" "/solutions" "/solutions/apps" "/solutions/mcp-servers" "/solutions/packages" "/solutions/mcp" "/solutions/skills" "/analysis" "/standards" "/about" "/privacy" "/legal" "/ontrack/privacy" "/light-show" "/light-show/testers" "/field-notes" "/field-notes/trainer")
 
 # Tiger Style full references: one quiet page per imported reference,
 # linked only from its chapter on /standards.
@@ -121,6 +121,22 @@ if [ "${#MCP_ROUTES[@]}" -eq 0 ]; then
     exit 1
 fi
 for route in "${MCP_ROUTES[@]}"; do
+    [ -e "$DIST$route/index.html" ] && continue
+    mkdir -p "$DIST$route"
+    curl -sf "http://127.0.0.1:3000$route" -o "$DIST$route/index.html"
+    echo "prerendered $route -> $DIST$route/index.html"
+done
+
+# Skills Registry pages: one page per skill the /solutions/skills
+# index table links, so SKILL_ENTRIES in the generated
+# src/pages/skill_registry_data.rs is the one place to add a skill.
+mapfile -t SKILL_ROUTES < <(grep -o 'href="/solutions/skills/[a-z0-9-]*"' "$DIST/solutions/skills/index.html" \
+    | sed -e 's/^href="//' -e 's/"$//' | sort -u)
+if [ "${#SKILL_ROUTES[@]}" -eq 0 ]; then
+    echo "prerender: /solutions/skills links no skill pages" >&2
+    exit 1
+fi
+for route in "${SKILL_ROUTES[@]}"; do
     [ -e "$DIST$route/index.html" ] && continue
     mkdir -p "$DIST$route"
     curl -sf "http://127.0.0.1:3000$route" -o "$DIST$route/index.html"

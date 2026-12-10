@@ -1,0 +1,36 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T05:28:24Z",
+    "census_tool": "generate-skill-registry.py 1 (local structural census; re-sources from the gunsmith census export when registry T2 lands)",
+    "census_version": "1",
+    "source_snapshot_id": "7158624e3ac4b8e28f5fc594585ceb7b9da9de1c17bde8dd5b5943d5c3548adc"
+  },
+  "entry": {
+    "name": "local-leptos",
+    "dir_name": "local-leptos",
+    "home": "workspace/custom-skills",
+    "description": "Work on Leptos 0.8 sites in the estate's shape — above all qompass.ai: a cargo-leptos SSG prerendered to a static dist/ by an axum build-time binary. Covers the islands-first shape decision, the checked page-add procedure (page file, mod.rs registration, app.rs route, prerender reachability, nav entry, data module), CSP-hash discipline for the hydration bootstrap on Leptos upgrades, the split WASM profile, WASM-size measurement and budgets, and the hydration-complete contract plain-JS subtrees (orcid.js) depend on. Use when adding or changing a page on qompass.ai, scaffolding from the Rust × Leptos SSG wannier cell, upgrading Leptos, or chasing a WASM-size or CSP regression. Trigger keywords: leptos, qompass.ai, islands, hydrate, prerender, cargo-leptos, CSP hash, wasm bundle.",
+    "version": "8f621268c4a8",
+    "content_sha256": "8f621268c4a85c984af6cf5b65739d86a622ed90b9a6bc4144459f7998e79a23",
+    "token_cost": {
+      "body": 3733,
+      "references": 2409,
+      "total": 6142
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": []
+  }
+}

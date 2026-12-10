@@ -71,15 +71,43 @@ pub fn AppsPage() -> impl IntoView {
     }
 }
 
-/// `/solutions/mcp-servers` — the MCP servers.
+/// `/solutions/mcp-servers` — the MCP Registry: the estate's MCP
+/// catalogue of record, presented as a registry rather than a
+/// hand-maintained server list. The member set below is the
+/// MCP-class solutions; the registry's full member table — every
+/// server, with the standing and drift the census found, displayed
+/// as found — is the roster at /solutions/mcp, and each member's
+/// page carries its registry entry (registry tranche T1 re-sources
+/// both from the census snapshot; the hand-maintained roster
+/// constant is retired as a data source).
 #[component]
 pub fn McpServersPage() -> impl IntoView {
     view! {
-        <ClassPage
-            class=Class::Mcp
-            bearing="CHART — THE FLEET, BY CLASS"
-            lede="The MCP servers among the solutions: Model Context Protocol servers that put Qompass tools in front of agents — reverse engineering, voice, media conversion, and the agent runtime itself. The full estate roster — twenty servers, with standings — is at /solutions/mcp. The fleet migrated to rmcp, modern-era only, in October 2026."
-        />
+        <Title text="MCP Registry - Qompass AI" />
+        <section class="page">
+            <p class="page-bearing">"CHART — THE FLEET, BY PROTOCOL"</p>
+            <h1>"MCP Registry"</h1>
+            <p class="page-lede">
+                "The Qompass MCP Registry: the catalogue of record for the estate's "
+                "Model Context Protocol servers, generated from the fleet census — "
+                "not a hand-maintained list. Where a member's published build and "
+                "its current build disagree, the registry shows the disagreement: "
+                "drift is displayed, never smoothed over. The full member table — "
+                "twenty servers, with standings — is at "
+                <a href="/solutions/mcp">"/solutions/mcp"</a>
+                ", and the machine-readable registry is served as static documents "
+                "under "
+                <a href="/registry/v0.1/servers/index.json">"/registry/v0.1/servers"</a>
+                ", in the official Registry's v0.1 shape. The fleet migrated to "
+                "rmcp, modern-era only, in October 2026."
+            </p>
+            <div class="entry-list">
+                {solutions_of_class(Class::Mcp)
+                    .into_iter()
+                    .map(|s| view! { <ClassEntry solution=s /> })
+                    .collect_view()}
+            </div>
+        </section>
     }
 }
 

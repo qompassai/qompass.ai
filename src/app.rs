@@ -14,6 +14,7 @@ use crate::pages::{
     projects::Projects,
     re_history::ReHistory,
     research::Research,
+    skills_pages::{SkillDispatch, SkillsIndex},
     solution_groups::{AppsPage, McpServersPage, PackagesPage},
     tiger_style::{TigerStyle, TigerStyleDispatch},
 };
@@ -75,7 +76,8 @@ fn Header() -> impl IntoView {
                         <div class="nav-menu">
                             <A href="/solutions">"All Solutions"</A>
                             <A href="/solutions/apps">"Apps"</A>
-                            <A href="/solutions/mcp-servers">"MCP Servers"</A>
+                            <A href="/solutions/mcp-servers">"MCP Registry"</A>
+                            <A href="/solutions/skills">"Skills Registry"</A>
                             <A href="/solutions/packages">"Packages"</A>
                         </div>
                     </details>
@@ -238,6 +240,8 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/standards") view=TigerStyle />
                     <Route path=path!("/standards/:slug") view=TigerStyleDispatch />
                     <Route path=path!("/solutions/mcp") view=McpIndex />
+                    <Route path=path!("/solutions/skills") view=SkillsIndex />
+                    <Route path=path!("/solutions/skills/:name") view=SkillDispatch />
                     <Route path=path!("/solutions/mcp/fathom/re-history") view=ReHistory />
                     <Route path=path!("/solutions/mcp/:name") view=McpDispatch />
                     <Route path=path!("/solutions/:slug") view=ProjectDispatch />

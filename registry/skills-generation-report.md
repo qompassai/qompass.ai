@@ -1,0 +1,286 @@
+# Skills Registry — generation report
+
+- Snapshot: `7158624e3ac4b8e28f5fc594585ceb7b9da9de1c17bde8dd5b5943d5c3548adc`
+- Generated at: 2026-12-10T05:28:24Z
+- Census tool: generate-skill-registry.py 1 (local structural census; re-sources from the gunsmith census export when registry T2 lands)
+- Census root: `/home/hatch/workspace/custom-skills` (home: `workspace/custom-skills`)
+- Entries published: 40
+- Directories excluded by the SFW scope filter: 257
+- Entries not well-formed: 0
+
+## Method
+
+Population: every directory under the census root carrying a
+`SKILL.md`. Scope (DESIGN §2.2): only skills whose frontmatter
+`content_label` is `sfw` enter the registry; the filter is
+applied here, at generation. Version is the derived content
+hash (Owner-ruled); the hash's local canonical form is
+documented in the generator. Verification in this snapshot
+is the generator's structural check (frontmatter parses,
+name and description present, directory name matches the
+frontmatter name) standing in for gunsmith `skill_verify`
+until the census export re-sources this generator.
+
+## Exclusions (named, per DESIGN §4.2)
+
+- `api-and-interface-design` — no content_label in frontmatter
+- `github-personal` — no content_label in frontmatter
+- `local-ache` — content_label: nsfw
+- `local-acp-diver` — no content_label in frontmatter
+- `local-agent-cards` — no content_label in frontmatter
+- `local-agent-file-intake` — no content_label in frontmatter
+- `local-agent-guardrails` — no content_label in frontmatter
+- `local-agentscript-dev` — no content_label in frontmatter
+- `local-ai-surface-ux-eval` — no content_label in frontmatter
+- `local-ambient-life` — no content_label in frontmatter
+- `local-animate-a-character` — no content_label in frontmatter
+- `local-animation-grammar-atlas` — no content_label in frontmatter
+- `local-ardor` — content_label: nsfw
+- `local-art-direction-loop` — no content_label in frontmatter
+- `local-assetripper-rung` — no content_label in frontmatter
+- `local-blender-rigify` — no content_label in frontmatter
+- `local-boudoir-templates` — content_label: nsfw
+- `local-brainstorming` — no content_label in frontmatter
+- `local-bundle-native-reader` — no content_label in frontmatter
+- `local-census-reconcile` — no content_label in frontmatter
+- `local-character-art-production` — no content_label in frontmatter
+- `local-chunked-transcription` — no content_label in frontmatter
+- `local-cinematic-locked-3d` — content_label: nsfw-pure
+- `local-companion-idle-animation` — no content_label in frontmatter
+- `local-constructed-adapter-toolbench` — no content_label in frontmatter
+- `local-create-formal-verification-skill` — no content_label in frontmatter
+- `local-cups-measurement` — content_label: nsfw
+- `local-daddy-style` — content_label: nsfw
+- `local-design-drift-check` — no content_label in frontmatter
+- `local-design-lock` — no content_label in frontmatter
+- `local-diagnosing-sessions` — no content_label in frontmatter
+- `local-dialogue-ensemble-scenes` — content_label: nsfw-pure
+- `local-dimensional-attribution` — no content_label in frontmatter
+- `local-diver-docs` — no content_label in frontmatter
+- `local-diver-lsp-config` — no content_label in frontmatter
+- `local-domain-checker` — no content_label in frontmatter
+- `local-doujin-corpus` — no content_label in frontmatter
+- `local-drawn-pose-cadence` — content_label: nsfw-pure
+- `local-dream-transitions` — no content_label in frontmatter
+- `local-emissive-3d` — content_label: nsfw-pure
+- `local-f3d-verdict-render` — no content_label in frontmatter
+- `local-face-plausibility-gate` — no content_label in frontmatter
+- `local-face-state-measurement` — no content_label in frontmatter
+- `local-fathom-game-extract` — no content_label in frontmatter
+- `local-fdroid-publish` — no content_label in frontmatter
+- `local-finish-tranches` — content_label: nsfw
+- `local-firebase-ai-logic-basics` — no content_label in frontmatter
+- `local-firebase-basics` — no content_label in frontmatter
+- `local-firebase-firestore` — no content_label in frontmatter
+- `local-firebase-security-rules-auditor` — no content_label in frontmatter
+- `local-firestore-rules-creation` — no content_label in frontmatter
+- `local-fleet-parametric-builds` — content_label: nsfw
+- `local-flow-agent` — no content_label in frontmatter
+- `local-frame-exact-long-loop` — content_label: nsfw-pure
+- `local-full-cadence-scenes` — content_label: nsfw-pure
+- `local-game-feel-juice` — no content_label in frontmatter
+- `local-game-intake` — no content_label in frontmatter
+- `local-game-lessons-harvest` — no content_label in frontmatter
+- `local-gate-stack-conformance` — no content_label in frontmatter
+- `local-git-wip-guard` — no content_label in frontmatter
+- `local-glass` — no content_label in frontmatter
+- `local-groom-cloth-first` — no content_label in frontmatter
+- `local-gumroad-census-tools` — no content_label in frontmatter
+- `local-hands-on` — content_label: nsfw
+- `local-headhack-modelled-heads` — no content_label in frontmatter
+- `local-held-cel-animation` — content_label: nsfw-pure
+- `local-held-composition-2d` — content_label: nsfw-pure
+- `local-house-style-3d-ensemble` — content_label: nsfw-pure
+- `local-hyperfine-bench` — no content_label in frontmatter
+- `local-hypno-technique` — no content_label in frontmatter
+- `local-il2cpp-native-rung` — no content_label in frontmatter
+- `local-image-chain-sequences` — content_label: nsfw-pure
+- `local-img-video-mesh-pipeline` — no content_label in frontmatter
+- `local-img2video-pipeline` — no content_label in frontmatter
+- `local-improve-ui-motion` — no content_label in frontmatter
+- `local-iostore-rung` — no content_label in frontmatter
+- `local-job-guards` — no content_label in frontmatter
+- `local-kenney-sourcing` — no content_label in frontmatter
+- `local-kinetic-ui` — no content_label in frontmatter
+- `local-kotama-style` — content_label: nsfw
+- `local-lane-record-gate` — no content_label in frontmatter
+- `local-light-show-publish` — no content_label in frontmatter
+- `local-live-measurement-gate` — no content_label in frontmatter
+- `local-long-cycle-full-cadence` — content_label: nsfw-pure
+- `local-lovense-api` — no content_label in frontmatter
+- `local-lumen-sfw-pipes` — no content_label in frontmatter
+- `local-lumen-sprite-to-3d` — no content_label in frontmatter
+- `local-manga-pages` — no content_label in frontmatter
+- `local-mate-ladder` — no content_label in frontmatter
+- `local-matt-voice` — no content_label in frontmatter
+- `local-mature-avatar-pipeline` — no content_label in frontmatter
+- `local-mcp-contract-testing` — no content_label in frontmatter
+- `local-md-table-format` — no content_label in frontmatter
+- `local-media-qa-gate` — no content_label in frontmatter
+- `local-memory-curation` — no content_label in frontmatter
+- `local-mesh-trial-repair-qa` — no content_label in frontmatter
+- `local-mesmer` — content_label: nsfw
+- `local-midi-generation` — no content_label in frontmatter
+- `local-model-route-ladder` — no content_label in frontmatter
+- `local-moondeep` — content_label: nsfw
+- `local-moondeep-animation` — content_label: nsfw
+- `local-moonwalk-debug` — no content_label in frontmatter
+- `local-multi-animator-3d-set` — content_label: nsfw-pure
+- `local-muse-linkedin-learning` — no content_label in frontmatter
+- `local-mvmz-decrypt-rung` — no content_label in frontmatter
+- `local-nanolize-run` — no content_label in frontmatter
+- `local-netorare` — content_label: nsfw
+- `local-night-school-study` — content_label: nsfw
+- `local-nsfw-face-states` — no content_label in frontmatter
+- `local-ntr-corpus` — content_label: nsfw
+- `local-ontrack-publish` — no content_label in frontmatter
+- `local-opennsfw-library` — no content_label in frontmatter
+- `local-openverse-sourcing` — no content_label in frontmatter
+- `local-p3-production` — no content_label in frontmatter
+- `local-pattern-cards` — content_label: nsfw-pure
+- `local-phlow-patterns` — no content_label in frontmatter
+- `local-phorge-pipeline` — content_label: nsfw
+- `local-pixel-art-micro-loops` — content_label: nsfw-pure
+- `local-pixel-staging` — content_label: nsfw-pure
+- `local-plate-level-packages` — content_label: nsfw
+- `local-polyhaven-sourcing` — no content_label in frontmatter
+- `local-public-apis-leads` — no content_label in frontmatter
+- `local-qonfig` — no content_label in frontmatter
+- `local-qxet` — no content_label in frontmatter
+- `local-readme-media-refresh` — no content_label in frontmatter
+- `local-readonly-db-role` — no content_label in frontmatter
+- `local-receiving-code-review` — no content_label in frontmatter
+- `local-remake-a-game` — no content_label in frontmatter
+- `local-review-ui-motion` — no content_label in frontmatter
+- `local-rose-nvim` — no content_label in frontmatter
+- `local-router-fingerprint` — no content_label in frontmatter
+- `local-scan-wrap` — no content_label in frontmatter
+- `local-screen-contract` — no content_label in frontmatter
+- `local-sculpt-first` — no content_label in frontmatter
+- `local-seamless-micro-loops` — content_label: nsfw-pure
+- `local-semantic-search` — no content_label in frontmatter
+- `local-serve-preflight` — no content_label in frontmatter
+- `local-sf-code-analyzer` — no content_label in frontmatter
+- `local-sf-mcp` — no content_label in frontmatter
+- `local-sf-org-workflows` — no content_label in frontmatter
+- `local-short-cycle-vignettes` — content_label: nsfw-pure
+- `local-signal-from-expert` — no content_label in frontmatter
+- `local-skill-search` — no content_label in frontmatter
+- `local-skill-trust` — no content_label in frontmatter
+- `local-smooth-3d-interpolation` — content_label: nsfw-pure
+- `local-smutbase-census` — no content_label in frontmatter
+- `local-source-mdl-rung` — no content_label in frontmatter
+- `local-spring-gesture-physics` — no content_label in frontmatter
+- `local-sprite-acting` — no content_label in frontmatter
+- `local-strict-clippy-burndown` — no content_label in frontmatter
+- `local-strobe-asset-intake` — no content_label in frontmatter
+- `local-strobe-game` — content_label: nsfw
+- `local-strobe-publish` — content_label: nsfw
+- `local-studio-brainstorm` — no content_label in frontmatter
+- `local-studio-create-epics` — no content_label in frontmatter
+- `local-studio-create-stories` — no content_label in frontmatter
+- `local-studio-design-system` — no content_label in frontmatter
+- `local-studio-dev-story` — no content_label in frontmatter
+- `local-studio-gate-check` — no content_label in frontmatter
+- `local-studio-playtest-report` — no content_label in frontmatter
+- `local-studio-start` — no content_label in frontmatter
+- `local-studio-story-done` — no content_label in frontmatter
+- `local-teach` — no content_label in frontmatter
+- `local-tiger-style-apex` — no content_label in frontmatter
+- `local-tiger-style-aseprite` — no content_label in frontmatter
+- `local-tiger-style-astro` — no content_label in frontmatter
+- `local-tiger-style-awk` — no content_label in frontmatter
+- `local-tiger-style-bash` — no content_label in frontmatter
+- `local-tiger-style-blender` — no content_label in frontmatter
+- `local-tiger-style-c` — no content_label in frontmatter
+- `local-tiger-style-cmake` — no content_label in frontmatter
+- `local-tiger-style-cpp` — no content_label in frontmatter
+- `local-tiger-style-csharp` — no content_label in frontmatter
+- `local-tiger-style-css` — no content_label in frontmatter
+- `local-tiger-style-cuda` — no content_label in frontmatter
+- `local-tiger-style-d` — no content_label in frontmatter
+- `local-tiger-style-dockerfile` — no content_label in frontmatter
+- `local-tiger-style-elixir` — no content_label in frontmatter
+- `local-tiger-style-ffmpeg` — no content_label in frontmatter
+- `local-tiger-style-fish` — no content_label in frontmatter
+- `local-tiger-style-gdscript` — no content_label in frontmatter
+- `local-tiger-style-glsl` — no content_label in frontmatter
+- `local-tiger-style-go` — no content_label in frontmatter
+- `local-tiger-style-godot` — no content_label in frontmatter
+- `local-tiger-style-graphql` — no content_label in frontmatter
+- `local-tiger-style-groovy` — no content_label in frontmatter
+- `local-tiger-style-hcl` — no content_label in frontmatter
+- `local-tiger-style-hlsl` — no content_label in frontmatter
+- `local-tiger-style-html` — no content_label in frontmatter
+- `local-tiger-style-java` — no content_label in frontmatter
+- `local-tiger-style-json` — no content_label in frontmatter
+- `local-tiger-style-julia` — no content_label in frontmatter
+- `local-tiger-style-just` — no content_label in frontmatter
+- `local-tiger-style-kotlin` — no content_label in frontmatter
+- `local-tiger-style-lua` — no content_label in frontmatter
+- `local-tiger-style-maintenance` — no content_label in frontmatter
+- `local-tiger-style-mcp` — no content_label in frontmatter
+- `local-tiger-style-mdx` — no content_label in frontmatter
+- `local-tiger-style-mojo` — no content_label in frontmatter
+- `local-tiger-style-nginx` — no content_label in frontmatter
+- `local-tiger-style-nix` — no content_label in frontmatter
+- `local-tiger-style-odin` — no content_label in frontmatter
+- `local-tiger-style-opengl` — no content_label in frontmatter
+- `local-tiger-style-php` — no content_label in frontmatter
+- `local-tiger-style-powershell` — no content_label in frontmatter
+- `local-tiger-style-proto` — no content_label in frontmatter
+- `local-tiger-style-python` — no content_label in frontmatter
+- `local-tiger-style-r` — no content_label in frontmatter
+- `local-tiger-style-rego` — no content_label in frontmatter
+- `local-tiger-style-ron` — no content_label in frontmatter
+- `local-tiger-style-ruby` — no content_label in frontmatter
+- `local-tiger-style-rust` — no content_label in frontmatter
+- `local-tiger-style-scala` — no content_label in frontmatter
+- `local-tiger-style-slang` — no content_label in frontmatter
+- `local-tiger-style-slint` — no content_label in frontmatter
+- `local-tiger-style-soql` — no content_label in frontmatter
+- `local-tiger-style-spirv` — no content_label in frontmatter
+- `local-tiger-style-sql` — no content_label in frontmatter
+- `local-tiger-style-starlark` — no content_label in frontmatter
+- `local-tiger-style-swift` — no content_label in frontmatter
+- `local-tiger-style-systemd` — no content_label in frontmatter
+- `local-tiger-style-terraform` — no content_label in frontmatter
+- `local-tiger-style-toml` — no content_label in frontmatter
+- `local-tiger-style-triton` — no content_label in frontmatter
+- `local-tiger-style-typescript` — no content_label in frontmatter
+- `local-tiger-style-typst` — no content_label in frontmatter
+- `local-tiger-style-unity` — no content_label in frontmatter
+- `local-tiger-style-unreal` — no content_label in frontmatter
+- `local-tiger-style-verse` — no content_label in frontmatter
+- `local-tiger-style-vim` — no content_label in frontmatter
+- `local-tiger-style-vimdoc` — no content_label in frontmatter
+- `local-tiger-style-visualforce` — no content_label in frontmatter
+- `local-tiger-style-voxel` — no content_label in frontmatter
+- `local-tiger-style-vulkan` — no content_label in frontmatter
+- `local-tiger-style-wgsl` — no content_label in frontmatter
+- `local-tiger-style-yaml` — no content_label in frontmatter
+- `local-tiger-style-zig` — no content_label in frontmatter
+- `local-torogao-cli` — content_label: nsfw
+- `local-torogao-editor` — content_label: nsfw
+- `local-torori-catalogue` — content_label: nsfw
+- `local-tweened-panel-motion` — content_label: nsfw-pure
+- `local-tweened-puppet-loops` — content_label: nsfw-pure
+- `local-usability-audit` — no content_label in frontmatter
+- `local-video-census` — no content_label in frontmatter
+- `local-video-corpus-acquisition` — no content_label in frontmatter
+- `local-video-reference-performance-transfer` — no content_label in frontmatter
+- `local-voice-pipeline` — content_label: nsfw
+- `local-voiced-long-form-scenes` — content_label: nsfw-pure
+- `local-wan-native-parity` — content_label: nsfw
+- `local-wgsl-bevy-shader` — no content_label in frontmatter
+- `local-writing-plans` — no content_label in frontmatter
+- `local-writing-skills` — no content_label in frontmatter
+- `local-wstg-checklist` — no content_label in frontmatter
+- `local_mcp_publish_verify` — no content_label in frontmatter
+- `local_primo_dispatch` — no content_label in frontmatter
+- `local_verify_current_state` — no content_label in frontmatter
+- `luarocks` — no content_label in frontmatter
+
+## Entries not well-formed
+
+- None.
