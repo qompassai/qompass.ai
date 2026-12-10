@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.qompass/vongola",
+  "title": "Vongola",
+  "description": "Read-only operator instrumentation for the vongola TLS gateway.",
+  "version": "1.0.0",
+  "websiteUrl": "https://qompass.ai/solutions/vongola/",
+  "repository": {
+    "url": "https://github.com/qompassai/vongola",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qompassai/vongola/releases/download/v1.0.0/vongola-mcp-1.0.0-linux-x64.mcpb",
+      "fileSha256": "10b6cf63f8f50de10a6a0d5002bf5c2d861868b6a65b463272030f35084f24ce",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "ai.qompass/identity": {
+        "publisher": "Qompass AI",
+        "about": "https://qompass.ai/about",
+        "mcpCatalog": "https://qompass.ai/solutions/mcp-servers/",
+        "contact": "mailto:map@qompass.ai",
+        "githubOrganization": "https://github.com/qompassai",
+        "githubMaintainer": "https://github.com/PhaedrusFlow",
+        "gitlabMaintainer": "https://gitlab.com/PhaedrusFlow",
+        "cratesIoMaintainer": "https://crates.io/users/PhaedrusFlow",
+        "huggingFace": "https://huggingface.co/qompass",
+        "orcid": "https://orcid.org/0000-0002-0302-4812",
+        "zenodoCommunity": "https://zenodo.org/communities/qompassai"
+      }
+    }
+  }
+}

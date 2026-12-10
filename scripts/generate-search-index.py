@@ -73,7 +73,10 @@ def main() -> int:
         r'mcp\(\s*"([^"]+)",\s*"((?:[^"\\]|\\.)*)",\s*"(?:[^"]+)",\s*"(?:[^"\\]|\\.)*",\s*(?:Some|None)',
         re.S,
     )
-    mcp_section = services.split("MCP_SERVERS", 1)[-1]
+    # MCP_SERVERS is generated into registry_data.rs by
+    # scripts/generate-registry.py (registry tranche T1); the roster
+    # is read from there, not from compass_services.rs.
+    mcp_section = (ROOT / "src/pages/registry_data.rs").read_text().split("MCP_SERVERS", 1)[-1]
     for name, role in mcp_re.findall(mcp_section):
         slug = name.replace(" ", "-")
         add(f"{name} (MCP server)", f"/solutions/mcp/{slug}", role, "MCP Server")

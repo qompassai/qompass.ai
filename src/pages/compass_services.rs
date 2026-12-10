@@ -280,7 +280,7 @@ pub struct McpServer {
     pub registry: Option<&'static str>,
 }
 
-const fn mcp(
+pub(crate) const fn mcp(
     name: &'static str,
     role: &'static str,
     status: &'static str,
@@ -308,180 +308,14 @@ pub fn mcp_display_name(name: &str) -> String {
         .join(" ")
 }
 
-/// Every MCP server in the estate roster, alphabetical — the
-/// public mirror of the internal census, verified 2026-10-20, plus
-/// the day's commissions (atelier).
-///
-/// The Ghidra bridge is upstream,
-/// not a Qompass product, and is listed as External because the
-/// estate declares and uses it; rea, the upstream server fathom
-/// superseded, is not listed. Vongola was restored 2026-10-20: the
-/// census omitted it then (corrected the same day), so its entry
-/// and page are read from the server's own source
-/// (crates/vongola-mcp). Every server has a page:
-/// `/solutions/mcp/<name>`.
-pub const MCP_SERVERS: [McpServer; 20] = [
-    mcp(
-        "atelier",
-        "Media generation — image, video, and music behind ComfyUI",
-        "Legacy",
-        "Folded into Lumen as its image lane (2026-10-27) · the standalone server was retired before it shipped; its surface lives on in lumen 1.0.0.",
-        Some("https://github.com/qompassai/atelier"),
-        None,
-    ),
-    mcp(
-        "bloch",
-        "Roadmaps, lessons, and memory — the estate's learning record",
-        "Live",
-        "v0.4.0 · 11 tools · rmcp, modern-era only · lessons_search and the memory_propose / memory_promote gate are how the fleet's servers file and recall oracle-labelled lessons. Not yet on the MCP Registry.",
-        Some("https://github.com/qompassai/bloch"),
-        None,
-    ),
-    mcp(
-        "broadside",
-        "This website — build, verify, deploy, with a honeypot",
-        "Commissioned",
-        "Commissioned 2026-10-20 as press; renamed broadside the same day · design complete, build pending.",
-        None,
-        None,
-    ),
-    mcp(
-        "buccaneer",
-        "Security-assessment engine — rose-first, chains into fathom",
-        "In development",
-        "Tool surface source-verified; the v1 gate is pending. crates.io carries the buccaneer 0.1.0 name reservation (implementation in development).",
-        Some("https://github.com/qompassai/buccaneer"),
-        None,
-    ),
-    mcp(
-        "bunker",
-        "Signed-manifest executor for consequential actions",
-        "In development",
-        "The Stage C server is under construction.",
-        Some("https://github.com/qompassai/bunker"),
-        None,
-    ),
-    mcp(
-        "eigenstyle",
-        "Voice and style fingerprinting for drafts",
-        "Published",
-        "MCP Registry ai.qompass/eigenstyle 0.1.1, as a bundle · the server is now 1.0.0, migrated to rmcp, modern-era only (2026-10-27); the registry bundle is still the 0.1.1 build; crates.io carries eigenstyle 1.0.0.",
-        Some("https://github.com/qompassai/eigenstyle"),
-        Some("https://registry.modelcontextprotocol.io/?q=eigenstyle"),
-    ),
-    mcp(
-        "fathom",
-        "Reverse engineering and artifact analysis",
-        "Published",
-        "MCP Registry ai.qompass/fathom 0.1.1 · the server is now 1.0.0, landed on GitHub main — not yet published to crates.io or the Registry · 158 tools · DOI 10.5281/zenodo.23503521 · migrated to rmcp, modern-era only (2026-10-27).",
-        Some("https://github.com/qompassai/fathom"),
-        Some("https://registry.modelcontextprotocol.io/?q=fathom"),
-    ),
-    mcp(
-        "ghidra bridge",
-        "GhidraMCP plugin surface over stdio, fronting a running Ghidra GUI",
-        "External",
-        "Upstream bridge declared in Diver; not a Qompass product, and not launchable headless.",
-        None,
-        None,
-    ),
-    mcp(
-        "lumen",
-        "Deterministic conversion between 2D, 3D, and engine packages",
-        "Published",
-        "MCP Registry ai.qompass/lumen 0.1.1 · the server is now 1.0.0 — 15 tools, atelier folded in — migrated to rmcp, modern-era only · DOI 10.5281/zenodo.23503519.",
-        Some("https://github.com/qompassai/lumen"),
-        Some("https://registry.modelcontextprotocol.io/?q=lumen"),
-    ),
-    mcp(
-        "lupin",
-        "Revenue alignment across the Qompass and NTRanch lanes",
-        "Published",
-        "MCP Registry ai.qompass/lupin 0.1.0 · 6 tools · the server is now 0.2.0, migrated to rmcp, modern-era only (2026-10-27).",
-        Some("https://github.com/qompassai/lupin"),
-        Some("https://registry.modelcontextprotocol.io/?q=lupin"),
-    ),
-    mcp(
-        "periscope",
-        "Neovim broker — editor state, LSP/DAP, shared attention",
-        "Published",
-        "MCP Registry ai.qompass/periscope 0.1.0 · 16 tools · the server is now 0.2.0, migrated to rmcp, modern-era only (2026-10-27).",
-        Some("https://github.com/qompassai/periscope"),
-        Some("https://registry.modelcontextprotocol.io/?q=periscope"),
-    ),
-    mcp(
-        "phaedrus",
-        "Research feed — findings, watchlists, revenue candidates",
-        "Published",
-        "MCP Registry ai.qompass/phaedrus 0.1.0 · 7 tools · the server is now 0.2.0, migrated to rmcp, modern-era only (2026-10-27).",
-        Some("https://github.com/qompassai/phaedrus"),
-        Some("https://registry.modelcontextprotocol.io/?q=phaedrus"),
-    ),
-    mcp(
-        "phlow",
-        "Agent runtime — CLI, TUI, and MCP over one safe core",
-        "Published",
-        "MCP Registry ai.qompass/phlow 0.2.1 · server name “flow” · 7 tools · migration to rmcp, modern-era only, in progress (2026-10-28).",
-        Some("https://github.com/qompassai/phlow"),
-        Some("https://registry.modelcontextprotocol.io/?q=phlow"),
-    ),
-    mcp(
-        "seahawk",
-        "Broker for Unreal Engine's MCP server — curated surface, computer use",
-        "Live",
-        "Landed 2026-10-27 · token auth, execute-class default-deny through decide(), append-only op log · the downstream Unreal surface censused at 830 tools · not yet on the MCP Registry (publication not authorized).",
-        Some("https://github.com/qompassai/seahawk"),
-        None,
-    ),
-    mcp(
-        "slipway",
-        "Release certification — builds, bundles, and device verification",
-        "Published",
-        "MCP Registry ai.qompass/slipway 0.1.0 · crates.io slipway-mcp 1.0.0 · the server is now 1.0.0 · rmcp, modern-era only.",
-        Some("https://github.com/qompassai/slipway"),
-        Some("https://registry.modelcontextprotocol.io/?q=slipway"),
-    ),
-    mcp(
-        "tackle",
-        "Editor broker — Unity first, Godot later",
-        "In development",
-        "Standardized on rmcp, modern-era only · U2 write core gated 2026-10-28 (crate 0.3.0): a committed batch is exactly one undo step; landing follows the phlow migration.",
-        None,
-        None,
-    ),
-    mcp(
-        "theodolite",
-        "Headless LSP bridge — diagnostics and semantics without an editor",
-        "Published",
-        "MCP Registry ai.qompass/theodolite 0.1.0 · rmcp, modern-era only · read-only by design: no format or lint tools.",
-        Some("https://github.com/qompassai/theodolite"),
-        Some("https://registry.modelcontextprotocol.io/?q=theodolite"),
-    ),
-    mcp(
-        "twilight",
-        "Front desk for local inference engines",
-        "Live",
-        "v0.1.0 · local release; public release pending.",
-        None,
-        None,
-    ),
-    mcp(
-        "volta",
-        "Key service for the signed-authority chain",
-        "Design stage",
-        "Design complete; no repository yet.",
-        None,
-        None,
-    ),
-    mcp(
-        "vongola",
-        "Read-only operator instrumentation for the vongola TLS gateway",
-        "Live",
-        "v0.1.0 · 5 read-only tools · migrated to rmcp, modern-era only, and landed 2026-10-27.",
-        Some("https://github.com/qompassai/vongola"),
-        None,
-    ),
-];
+/// The estate roster itself — MCP_SERVERS — is generated by
+/// scripts/generate-registry.py from registry/roster.json into
+/// src/pages/registry_data.rs (registry tranche T1, 2026-12-09):
+/// the hand-maintained constant that lived here is retired as a
+/// data source. The re-export keeps every existing consumer
+/// (pages, stepper, tests, the search-index generator) on the
+/// one generated array.
+pub use crate::pages::registry_data::MCP_SERVERS;
 
 /// Primary references for a generated solution page (the MCP servers
 ///

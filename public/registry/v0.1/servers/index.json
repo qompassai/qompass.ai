@@ -1,0 +1,57 @@
+{
+ "format": "qompass-mcp-registry-index/0.1",
+ "divergence": "Full index in one document; no cursor/limit pagination (DESIGN §3.3).",
+ "snapshot": {
+  "generated_at": "2026-12-10T05:18:24Z",
+  "census_tool": "fixture-builder (scripts/build-fixture-snapshot.py)",
+  "census_version": "0",
+  "source_snapshot_id": "017e3a021a4893ad3b9ebc82cf2e7da8a98a52d71010eeed3b56910c32e698f6"
+ },
+ "servers": [
+  {
+   "name": "ai.qompass/bloch",
+   "title": "Bloch",
+   "description": "Fleet memory MCP: cross-repo memory, trackers, idea register, lessons and roadmaps under lane law.",
+   "version": "1.0.0",
+   "server_json": "/registry/v0.1/servers/bloch/server.json",
+   "entry": "/registry/v0.1/servers/bloch/entry.json",
+   "versions": "/registry/v0.1/servers/bloch/versions"
+  },
+  {
+   "name": "ai.qompass/broadside",
+   "title": "Broadside",
+   "description": "Deterministic build, verify, and deploy MCP for qompass.ai: signed JWKS, receipts, honeypot.",
+   "version": "1.0.0",
+   "server_json": "/registry/v0.1/servers/broadside/server.json",
+   "entry": "/registry/v0.1/servers/broadside/entry.json",
+   "versions": "/registry/v0.1/servers/broadside/versions"
+  },
+  {
+   "name": "ai.qompass/lupin",
+   "title": "Lupin",
+   "description": "Revenue-alignment MCP server: opportunity ledger, capability matching, Qompass/NTRanch lanes.",
+   "version": "1.0.0",
+   "server_json": "/registry/v0.1/servers/lupin/server.json",
+   "entry": "/registry/v0.1/servers/lupin/entry.json",
+   "versions": "/registry/v0.1/servers/lupin/versions"
+  },
+  {
+   "name": "ai.qompass/seahawk",
+   "title": "Seahawk",
+   "description": "Broker for Unreal Engine's built-in MCP server: token auth, execute default-deny, op log. Lab-only.",
+   "version": "1.0.0",
+   "server_json": "/registry/v0.1/servers/seahawk/server.json",
+   "entry": "/registry/v0.1/servers/seahawk/entry.json",
+   "versions": "/registry/v0.1/servers/seahawk/versions"
+  },
+  {
+   "name": "ai.qompass/vongola",
+   "title": "Vongola",
+   "description": "Read-only operator instrumentation for the vongola TLS gateway.",
+   "version": "1.0.0",
+   "server_json": "/registry/v0.1/servers/vongola/server.json",
+   "entry": "/registry/v0.1/servers/vongola/entry.json",
+   "versions": "/registry/v0.1/servers/vongola/versions"
+  }
+ ]
+}

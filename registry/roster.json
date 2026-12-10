@@ -1,0 +1,165 @@
+{
+ "source": "Extracted verbatim from the hand-maintained MCP_SERVERS constant at site main 37bda13 (src/pages/compass_services.rs) at T1 build time; T1 retires that constant and this file becomes the roster input the registry generator consumes.",
+ "servers": [
+  {
+   "name": "atelier",
+   "role": "Media generation — image, video, and music behind ComfyUI",
+   "status": "Legacy",
+   "detail": "Folded into Lumen as its image lane (2026-10-27) · the standalone server was retired before it shipped; its surface lives on in lumen 1.0.0.",
+   "href": "https://github.com/qompassai/atelier",
+   "registry": null
+  },
+  {
+   "name": "bloch",
+   "role": "Roadmaps, lessons, and memory — the estate's learning record",
+   "status": "Live",
+   "detail": "v0.4.0 · 11 tools · rmcp, modern-era only · lessons_search and the memory_propose / memory_promote gate are how the fleet's servers file and recall oracle-labelled lessons. Not yet on the MCP Registry.",
+   "href": "https://github.com/qompassai/bloch",
+   "registry": null
+  },
+  {
+   "name": "broadside",
+   "role": "This website — build, verify, deploy, with a honeypot",
+   "status": "Commissioned",
+   "detail": "Commissioned 2026-10-20 as press; renamed broadside the same day · design complete, build pending.",
+   "href": null,
+   "registry": null
+  },
+  {
+   "name": "buccaneer",
+   "role": "Security-assessment engine — rose-first, chains into fathom",
+   "status": "In development",
+   "detail": "Tool surface source-verified; the v1 gate is pending. crates.io carries the buccaneer 0.1.0 name reservation (implementation in development).",
+   "href": "https://github.com/qompassai/buccaneer",
+   "registry": null
+  },
+  {
+   "name": "bunker",
+   "role": "Signed-manifest executor for consequential actions",
+   "status": "In development",
+   "detail": "The Stage C server is under construction.",
+   "href": "https://github.com/qompassai/bunker",
+   "registry": null
+  },
+  {
+   "name": "eigenstyle",
+   "role": "Voice and style fingerprinting for drafts",
+   "status": "Published",
+   "detail": "MCP Registry ai.qompass/eigenstyle 0.1.1, as a bundle · the server is now 1.0.0, migrated to rmcp, modern-era only (2026-10-27); the registry bundle is still the 0.1.1 build; crates.io carries eigenstyle 1.0.0.",
+   "href": "https://github.com/qompassai/eigenstyle",
+   "registry": "https://registry.modelcontextprotocol.io/?q=eigenstyle"
+  },
+  {
+   "name": "fathom",
+   "role": "Reverse engineering and artifact analysis",
+   "status": "Published",
+   "detail": "MCP Registry ai.qompass/fathom 0.1.1 · the server is now 1.0.0, landed on GitHub main — not yet published to crates.io or the Registry · 158 tools · DOI 10.5281/zenodo.23503521 · migrated to rmcp, modern-era only (2026-10-27).",
+   "href": "https://github.com/qompassai/fathom",
+   "registry": "https://registry.modelcontextprotocol.io/?q=fathom"
+  },
+  {
+   "name": "ghidra bridge",
+   "role": "GhidraMCP plugin surface over stdio, fronting a running Ghidra GUI",
+   "status": "External",
+   "detail": "Upstream bridge declared in Diver; not a Qompass product, and not launchable headless.",
+   "href": null,
+   "registry": null
+  },
+  {
+   "name": "lumen",
+   "role": "Deterministic conversion between 2D, 3D, and engine packages",
+   "status": "Published",
+   "detail": "MCP Registry ai.qompass/lumen 0.1.1 · the server is now 1.0.0 — 15 tools, atelier folded in — migrated to rmcp, modern-era only · DOI 10.5281/zenodo.23503519.",
+   "href": "https://github.com/qompassai/lumen",
+   "registry": "https://registry.modelcontextprotocol.io/?q=lumen"
+  },
+  {
+   "name": "lupin",
+   "role": "Revenue alignment across the Qompass and NTRanch lanes",
+   "status": "Published",
+   "detail": "MCP Registry ai.qompass/lupin 0.1.0 · 6 tools · the server is now 0.2.0, migrated to rmcp, modern-era only (2026-10-27).",
+   "href": "https://github.com/qompassai/lupin",
+   "registry": "https://registry.modelcontextprotocol.io/?q=lupin"
+  },
+  {
+   "name": "periscope",
+   "role": "Neovim broker — editor state, LSP/DAP, shared attention",
+   "status": "Published",
+   "detail": "MCP Registry ai.qompass/periscope 0.1.0 · 16 tools · the server is now 0.2.0, migrated to rmcp, modern-era only (2026-10-27).",
+   "href": "https://github.com/qompassai/periscope",
+   "registry": "https://registry.modelcontextprotocol.io/?q=periscope"
+  },
+  {
+   "name": "phaedrus",
+   "role": "Research feed — findings, watchlists, revenue candidates",
+   "status": "Published",
+   "detail": "MCP Registry ai.qompass/phaedrus 0.1.0 · 7 tools · the server is now 0.2.0, migrated to rmcp, modern-era only (2026-10-27).",
+   "href": "https://github.com/qompassai/phaedrus",
+   "registry": "https://registry.modelcontextprotocol.io/?q=phaedrus"
+  },
+  {
+   "name": "phlow",
+   "role": "Agent runtime — CLI, TUI, and MCP over one safe core",
+   "status": "Published",
+   "detail": "MCP Registry ai.qompass/phlow 0.2.1 · server name “flow” · 7 tools · migration to rmcp, modern-era only, in progress (2026-10-28).",
+   "href": "https://github.com/qompassai/phlow",
+   "registry": "https://registry.modelcontextprotocol.io/?q=phlow"
+  },
+  {
+   "name": "seahawk",
+   "role": "Broker for Unreal Engine's MCP server — curated surface, computer use",
+   "status": "Live",
+   "detail": "Landed 2026-10-27 · token auth, execute-class default-deny through decide(), append-only op log · the downstream Unreal surface censused at 830 tools · not yet on the MCP Registry (publication not authorized).",
+   "href": "https://github.com/qompassai/seahawk",
+   "registry": null
+  },
+  {
+   "name": "slipway",
+   "role": "Release certification — builds, bundles, and device verification",
+   "status": "Published",
+   "detail": "MCP Registry ai.qompass/slipway 0.1.0 · crates.io slipway-mcp 1.0.0 · the server is now 1.0.0 · rmcp, modern-era only.",
+   "href": "https://github.com/qompassai/slipway",
+   "registry": "https://registry.modelcontextprotocol.io/?q=slipway"
+  },
+  {
+   "name": "tackle",
+   "role": "Editor broker — Unity first, Godot later",
+   "status": "In development",
+   "detail": "Standardized on rmcp, modern-era only · U2 write core gated 2026-10-28 (crate 0.3.0): a committed batch is exactly one undo step; landing follows the phlow migration.",
+   "href": null,
+   "registry": null
+  },
+  {
+   "name": "theodolite",
+   "role": "Headless LSP bridge — diagnostics and semantics without an editor",
+   "status": "Published",
+   "detail": "MCP Registry ai.qompass/theodolite 0.1.0 · rmcp, modern-era only · read-only by design: no format or lint tools.",
+   "href": "https://github.com/qompassai/theodolite",
+   "registry": "https://registry.modelcontextprotocol.io/?q=theodolite"
+  },
+  {
+   "name": "twilight",
+   "role": "Front desk for local inference engines",
+   "status": "Live",
+   "detail": "v0.1.0 · local release; public release pending.",
+   "href": null,
+   "registry": null
+  },
+  {
+   "name": "volta",
+   "role": "Key service for the signed-authority chain",
+   "status": "Design stage",
+   "detail": "Design complete; no repository yet.",
+   "href": null,
+   "registry": null
+  },
+  {
+   "name": "vongola",
+   "role": "Read-only operator instrumentation for the vongola TLS gateway",
+   "status": "Live",
+   "detail": "v0.1.0 · 5 read-only tools · migrated to rmcp, modern-era only, and landed 2026-10-27.",
+   "href": "https://github.com/qompassai/vongola",
+   "registry": null
+  }
+ ]
+}

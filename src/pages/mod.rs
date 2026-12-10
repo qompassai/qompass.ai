@@ -22,6 +22,7 @@ pub mod privacy;
 pub mod project;
 pub mod projects;
 pub mod re_history;
+pub mod registry_data;
 pub mod research;
 pub mod solution_groups;
 pub mod stepper;

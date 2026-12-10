@@ -1,0 +1,236 @@
+{
+ "format": "qompass-registry-snapshot/1 (fixture for T0)",
+ "snapshot": {
+  "generated_at": "2026-12-10T05:18:24Z",
+  "census_tool": "fixture-builder (scripts/build-fixture-snapshot.py)",
+  "census_version": "0",
+  "source_snapshot_id": "017e3a021a4893ad3b9ebc82cf2e7da8a98a52d71010eeed3b56910c32e698f6"
+ },
+ "entries": [
+  {
+   "name": "ai.qompass/bloch",
+   "slug": "bloch",
+   "server_json_raw": "{\"$schema\":\"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\",\"_meta\":{\"io.modelcontextprotocol.registry/publisher-provided\":{\"ai.qompass/identity\":{\"about\":\"https://qompass.ai/about\",\"contact\":\"mailto:map@qompass.ai\",\"cratesIoMaintainer\":\"https://crates.io/users/PhaedrusFlow\",\"githubMaintainer\":\"https://github.com/PhaedrusFlow\",\"githubOrganization\":\"https://github.com/qompassai\",\"gitlabMaintainer\":\"https://gitlab.com/PhaedrusFlow\",\"huggingFace\":\"https://huggingface.co/qompass\",\"mcpCatalog\":\"https://qompass.ai/solutions/mcp-servers/\",\"orcid\":\"https://orcid.org/0000-0002-0302-4812\",\"publisher\":\"Qompass AI\",\"zenodoCommunity\":\"https://zenodo.org/communities/qompassai\"}}},\"description\":\"Fleet memory MCP: cross-repo memory, trackers, idea register, lessons and roadmaps under lane law.\",\"name\":\"ai.qompass/bloch\",\"packages\":[{\"identifier\":\"blochs\",\"registryType\":\"cargo\",\"transport\":{\"type\":\"stdio\"},\"version\":\"1.0.0\"}],\"repository\":{\"source\":\"github\",\"url\":\"https://github.com/qompassai/bloch\"},\"title\":\"Bloch\",\"version\":\"1.0.0\",\"websiteUrl\":\"https://qompass.ai/solutions/bloch/\"}",
+   "server_json_sha256": "6f1695d9afd331de89e5b2c52a5529200ca25d4d32aa3f97f638b3132acf1c88",
+   "currency": {
+    "published": "1.0.0",
+    "latest_released": null,
+    "installed": null,
+    "status": "unknown (fixture — T0 census export pending)"
+   },
+   "verification": {
+    "card_verdict": null,
+    "tool_count": 11,
+    "tool_count_basis": "site census of record, 2026-10-20",
+    "surface_tokens": null,
+    "checked_at": "2026-12-10T05:18:24Z",
+    "checks": [
+     {
+      "name": "server.json validated (staging programme)",
+      "result": "pass",
+      "basis": "mcp-publisher validate against the live official Registry, 2026-11-14 (staging README)"
+     },
+     {
+      "name": "card verdict (gunsmith card_verify)",
+      "result": "not-checked",
+      "basis": "fixture snapshot — the T0 census export has not landed"
+     },
+     {
+      "name": "currency (D-646/D-1543)",
+      "result": "not-checked",
+      "basis": "fixture snapshot — latest_released/installed come from the T0 census export"
+     }
+    ]
+   },
+   "install_state": "unknown (fixture)",
+   "published_official": true,
+   "asset_probes": {
+    "linux_bundle_live": null,
+    "cargo_resolves": true,
+    "probed_at": "2026-12-10T05:18:24Z",
+    "basis": "live HTTPS probe by scripts/build-fixture-snapshot.py at fixture build time"
+   },
+   "history": []
+  },
+  {
+   "name": "ai.qompass/broadside",
+   "slug": "broadside",
+   "server_json_raw": "{\"$schema\":\"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\",\"_meta\":{\"io.modelcontextprotocol.registry/publisher-provided\":{\"ai.qompass/identity\":{\"about\":\"https://qompass.ai/about\",\"contact\":\"mailto:map@qompass.ai\",\"cratesIoMaintainer\":\"https://crates.io/users/PhaedrusFlow\",\"githubMaintainer\":\"https://github.com/PhaedrusFlow\",\"githubOrganization\":\"https://github.com/qompassai\",\"gitlabMaintainer\":\"https://gitlab.com/PhaedrusFlow\",\"huggingFace\":\"https://huggingface.co/qompass\",\"mcpCatalog\":\"https://qompass.ai/solutions/mcp-servers/\",\"orcid\":\"https://orcid.org/0000-0002-0302-4812\",\"publisher\":\"Qompass AI\",\"zenodoCommunity\":\"https://zenodo.org/communities/qompassai\"}}},\"description\":\"Deterministic build, verify, and deploy MCP for qompass.ai: signed JWKS, receipts, honeypot.\",\"name\":\"ai.qompass/broadside\",\"packages\":[{\"fileSha256\":\"406e0a062c61da12ba562a480e89d6ed53d910a2f71505aaf372c6dd9eaa9a77\",\"identifier\":\"https://github.com/qompassai/broadside/releases/download/v1.0.0/broadside-mcp-1.0.0-linux-x64.mcpb\",\"registryType\":\"mcpb\",\"transport\":{\"type\":\"stdio\"}}],\"repository\":{\"source\":\"github\",\"url\":\"https://github.com/qompassai/broadside\"},\"title\":\"Broadside\",\"version\":\"1.0.0\",\"websiteUrl\":\"https://qompass.ai/solutions/broadside/\"}\n",
+   "server_json_sha256": "e689eb29fb7ee9ecf7db0948b43ad68758f15e09fe60ad3ae672d9c32189d35a",
+   "currency": {
+    "published": "1.0.0",
+    "latest_released": null,
+    "installed": null,
+    "status": "unknown (fixture — T0 census export pending)"
+   },
+   "verification": {
+    "card_verdict": null,
+    "tool_count": null,
+    "tool_count_basis": null,
+    "surface_tokens": null,
+    "checked_at": "2026-12-10T05:18:24Z",
+    "checks": [
+     {
+      "name": "server.json validated (staging programme)",
+      "result": "pass",
+      "basis": "mcp-publisher validate against the live official Registry, 2026-11-14 (staging README)"
+     },
+     {
+      "name": "card verdict (gunsmith card_verify)",
+      "result": "not-checked",
+      "basis": "fixture snapshot — the T0 census export has not landed"
+     },
+     {
+      "name": "currency (D-646/D-1543)",
+      "result": "not-checked",
+      "basis": "fixture snapshot — latest_released/installed come from the T0 census export"
+     }
+    ]
+   },
+   "install_state": "unknown (fixture)",
+   "published_official": true,
+   "asset_probes": {
+    "linux_bundle_live": false,
+    "cargo_resolves": null,
+    "probed_at": "2026-12-10T05:18:24Z",
+    "basis": "live HTTPS probe by scripts/build-fixture-snapshot.py at fixture build time"
+   },
+   "history": []
+  },
+  {
+   "name": "ai.qompass/lupin",
+   "slug": "lupin",
+   "server_json_raw": "{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\",\n  \"name\": \"ai.qompass/lupin\",\n  \"title\": \"Lupin\",\n  \"description\": \"Revenue-alignment MCP server: opportunity ledger, capability matching, Qompass/NTRanch lanes.\",\n  \"version\": \"1.0.0\",\n  \"websiteUrl\": \"https://qompass.ai/solutions/lupin/\",\n  \"repository\": {\n    \"url\": \"https://github.com/qompassai/lupin\",\n    \"source\": \"github\"\n  },\n  \"packages\": [\n    {\n      \"registryType\": \"mcpb\",\n      \"identifier\": \"https://github.com/qompassai/lupin/releases/download/v1.0.0/lupin-mcp-1.0.0-linux-x64.mcpb\",\n      \"fileSha256\": \"ee8a0f38ecbd9b0983de70c84f5285aebe24ac0b815737909c45263574fff6fc\",\n      \"transport\": {\n        \"type\": \"stdio\"\n      }\n    },\n    {\n      \"registryType\": \"cargo\",\n      \"identifier\": \"lupin-mcp\",\n      \"version\": \"1.0.0\",\n      \"transport\": {\n        \"type\": \"stdio\"\n      }\n    }\n  ],\n  \"_meta\": {\n    \"io.modelcontextprotocol.registry/publisher-provided\": {\n      \"ai.qompass/identity\": {\n        \"publisher\": \"Qompass AI\",\n        \"about\": \"https://qompass.ai/about\",\n        \"mcpCatalog\": \"https://qompass.ai/solutions/mcp-servers/\",\n        \"contact\": \"mailto:map@qompass.ai\",\n        \"githubOrganization\": \"https://github.com/qompassai\",\n        \"githubMaintainer\": \"https://github.com/PhaedrusFlow\",\n        \"gitlabMaintainer\": \"https://gitlab.com/PhaedrusFlow\",\n        \"cratesIoMaintainer\": \"https://crates.io/users/PhaedrusFlow\",\n        \"huggingFace\": \"https://huggingface.co/qompass\",\n        \"orcid\": \"https://orcid.org/0000-0002-0302-4812\",\n        \"zenodoCommunity\": \"https://zenodo.org/communities/qompassai\"\n      }\n    }\n  }\n}\n",
+   "server_json_sha256": "fcc24d0b2fe613b301716ebcd6b79c70ffc281a9a4a820b7e1f237a7b26c2dbd",
+   "currency": {
+    "published": "1.0.0",
+    "latest_released": null,
+    "installed": null,
+    "status": "unknown (fixture — T0 census export pending)"
+   },
+   "verification": {
+    "card_verdict": null,
+    "tool_count": 6,
+    "tool_count_basis": "site census of record, 2026-10-20",
+    "surface_tokens": null,
+    "checked_at": "2026-12-10T05:18:24Z",
+    "checks": [
+     {
+      "name": "server.json validated (staging programme)",
+      "result": "pass",
+      "basis": "mcp-publisher validate against the live official Registry, 2026-11-14 (staging README)"
+     },
+     {
+      "name": "card verdict (gunsmith card_verify)",
+      "result": "not-checked",
+      "basis": "fixture snapshot — the T0 census export has not landed"
+     },
+     {
+      "name": "currency (D-646/D-1543)",
+      "result": "not-checked",
+      "basis": "fixture snapshot — latest_released/installed come from the T0 census export"
+     }
+    ]
+   },
+   "install_state": "unknown (fixture)",
+   "published_official": true,
+   "asset_probes": {
+    "linux_bundle_live": true,
+    "cargo_resolves": true,
+    "probed_at": "2026-12-10T05:18:24Z",
+    "basis": "live HTTPS probe by scripts/build-fixture-snapshot.py at fixture build time"
+   },
+   "history": []
+  },
+  {
+   "name": "ai.qompass/seahawk",
+   "slug": "seahawk",
+   "server_json_raw": "{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\",\n  \"_meta\": {\n    \"io.modelcontextprotocol.registry/publisher-provided\": {\n      \"ai.qompass/identity\": {\n        \"about\": \"https://qompass.ai/about\",\n        \"contact\": \"mailto:map@qompass.ai\",\n        \"cratesIoMaintainer\": \"https://crates.io/users/PhaedrusFlow\",\n        \"githubMaintainer\": \"https://github.com/PhaedrusFlow\",\n        \"githubOrganization\": \"https://github.com/qompassai\",\n        \"gitlabMaintainer\": \"https://gitlab.com/PhaedrusFlow\",\n        \"huggingFace\": \"https://huggingface.co/qompass\",\n        \"mcpCatalog\": \"https://qompass.ai/solutions/mcp-servers/\",\n        \"orcid\": \"https://orcid.org/0000-0002-0302-4812\",\n        \"publisher\": \"Qompass AI\",\n        \"zenodoCommunity\": \"https://zenodo.org/communities/qompassai\"\n      }\n    }\n  },\n  \"description\": \"Broker for Unreal Engine's built-in MCP server: token auth, execute default-deny, op log. Lab-only.\",\n  \"name\": \"ai.qompass/seahawk\",\n  \"packages\": [\n    {\n      \"registryType\": \"mcpb\",\n      \"identifier\": \"https://github.com/qompassai/seahawk/releases/download/v1.0.0/seahawk-mcp-1.0.0-linux-x64.mcpb\",\n      \"fileSha256\": \"326b31e442486440c2364f257600a63616c543924cd7b08a70540f4841c32fe2\",\n      \"transport\": {\n        \"type\": \"stdio\"\n      },\n      \"version\": \"1.0.0\"\n    }\n  ],\n  \"repository\": {\n    \"source\": \"github\",\n    \"url\": \"https://github.com/qompassai/seahawk\"\n  },\n  \"title\": \"Seahawk\",\n  \"version\": \"1.0.0\",\n  \"websiteUrl\": \"https://qompass.ai/solutions/seahawk/\"\n}\n",
+   "server_json_sha256": "132942bd39cbc8e7cc7d3755f2ec2d7a34ffd8dc71dce3c3ba2fef8cf51a96d9",
+   "currency": {
+    "published": "1.0.0",
+    "latest_released": null,
+    "installed": null,
+    "status": "unknown (fixture — T0 census export pending)"
+   },
+   "verification": {
+    "card_verdict": null,
+    "tool_count": 14,
+    "tool_count_basis": "site census of record, 2026-10-20",
+    "surface_tokens": null,
+    "checked_at": "2026-12-10T05:18:24Z",
+    "checks": [
+     {
+      "name": "server.json validated (staging programme)",
+      "result": "pass",
+      "basis": "mcp-publisher validate against the live official Registry, 2026-11-14 (staging README)"
+     },
+     {
+      "name": "card verdict (gunsmith card_verify)",
+      "result": "not-checked",
+      "basis": "fixture snapshot — the T0 census export has not landed"
+     },
+     {
+      "name": "currency (D-646/D-1543)",
+      "result": "not-checked",
+      "basis": "fixture snapshot — latest_released/installed come from the T0 census export"
+     }
+    ]
+   },
+   "install_state": "unknown (fixture)",
+   "published_official": true,
+   "asset_probes": {
+    "linux_bundle_live": false,
+    "cargo_resolves": null,
+    "probed_at": "2026-12-10T05:18:24Z",
+    "basis": "live HTTPS probe by scripts/build-fixture-snapshot.py at fixture build time"
+   },
+   "history": []
+  },
+  {
+   "name": "ai.qompass/vongola",
+   "slug": "vongola",
+   "server_json_raw": "{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\",\n  \"name\": \"ai.qompass/vongola\",\n  \"title\": \"Vongola\",\n  \"description\": \"Read-only operator instrumentation for the vongola TLS gateway.\",\n  \"version\": \"1.0.0\",\n  \"websiteUrl\": \"https://qompass.ai/solutions/vongola/\",\n  \"repository\": {\n    \"url\": \"https://github.com/qompassai/vongola\",\n    \"source\": \"github\"\n  },\n  \"packages\": [\n    {\n      \"registryType\": \"mcpb\",\n      \"identifier\": \"https://github.com/qompassai/vongola/releases/download/v1.0.0/vongola-mcp-1.0.0-linux-x64.mcpb\",\n      \"fileSha256\": \"10b6cf63f8f50de10a6a0d5002bf5c2d861868b6a65b463272030f35084f24ce\",\n      \"transport\": {\n        \"type\": \"stdio\"\n      }\n    }\n  ],\n  \"_meta\": {\n    \"io.modelcontextprotocol.registry/publisher-provided\": {\n      \"ai.qompass/identity\": {\n        \"publisher\": \"Qompass AI\",\n        \"about\": \"https://qompass.ai/about\",\n        \"mcpCatalog\": \"https://qompass.ai/solutions/mcp-servers/\",\n        \"contact\": \"mailto:map@qompass.ai\",\n        \"githubOrganization\": \"https://github.com/qompassai\",\n        \"githubMaintainer\": \"https://github.com/PhaedrusFlow\",\n        \"gitlabMaintainer\": \"https://gitlab.com/PhaedrusFlow\",\n        \"cratesIoMaintainer\": \"https://crates.io/users/PhaedrusFlow\",\n        \"huggingFace\": \"https://huggingface.co/qompass\",\n        \"orcid\": \"https://orcid.org/0000-0002-0302-4812\",\n        \"zenodoCommunity\": \"https://zenodo.org/communities/qompassai\"\n      }\n    }\n  }\n}",
+   "server_json_sha256": "b1adb1ac4d1613a1ec26929a6d451dc27472fea7f2fce63044e074f33444d128",
+   "currency": {
+    "published": "1.0.0",
+    "latest_released": null,
+    "installed": null,
+    "status": "unknown (fixture — T0 census export pending)"
+   },
+   "verification": {
+    "card_verdict": null,
+    "tool_count": 5,
+    "tool_count_basis": "site census of record, 2026-10-20",
+    "surface_tokens": null,
+    "checked_at": "2026-12-10T05:18:24Z",
+    "checks": [
+     {
+      "name": "server.json validated (staging programme)",
+      "result": "pass",
+      "basis": "mcp-publisher validate against the live official Registry, 2026-11-14 (staging README)"
+     },
+     {
+      "name": "card verdict (gunsmith card_verify)",
+      "result": "not-checked",
+      "basis": "fixture snapshot — the T0 census export has not landed"
+     },
+     {
+      "name": "currency (D-646/D-1543)",
+      "result": "not-checked",
+      "basis": "fixture snapshot — latest_released/installed come from the T0 census export"
+     }
+    ]
+   },
+   "install_state": "unknown (fixture)",
+   "published_official": true,
+   "asset_probes": {
+    "linux_bundle_live": false,
+    "cargo_resolves": null,
+    "probed_at": "2026-12-10T05:18:24Z",
+    "basis": "live HTTPS probe by scripts/build-fixture-snapshot.py at fixture build time"
+   },
+   "history": []
+  }
+ ]
+}

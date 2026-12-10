@@ -1,0 +1,63 @@
+{
+ "name": "ai.qompass/seahawk",
+ "slug": "seahawk",
+ "snapshot": {
+  "generated_at": "2026-12-10T05:18:24Z",
+  "census_tool": "fixture-builder (scripts/build-fixture-snapshot.py)",
+  "census_version": "0",
+  "source_snapshot_id": "017e3a021a4893ad3b9ebc82cf2e7da8a98a52d71010eeed3b56910c32e698f6"
+ },
+ "currency": {
+  "published": "1.0.0",
+  "latest_released": null,
+  "installed": null,
+  "status": "unknown (fixture — T0 census export pending)"
+ },
+ "verification": {
+  "card_verdict": null,
+  "tool_count": 14,
+  "tool_count_basis": "site census of record, 2026-10-20",
+  "surface_tokens": null,
+  "checked_at": "2026-12-10T05:18:24Z",
+  "checks": [
+   {
+    "name": "server.json validated (staging programme)",
+    "result": "pass",
+    "basis": "mcp-publisher validate against the live official Registry, 2026-11-14 (staging README)"
+   },
+   {
+    "name": "card verdict (gunsmith card_verify)",
+    "result": "not-checked",
+    "basis": "fixture snapshot — the T0 census export has not landed"
+   },
+   {
+    "name": "currency (D-646/D-1543)",
+    "result": "not-checked",
+    "basis": "fixture snapshot — latest_released/installed come from the T0 census export"
+   }
+  ]
+ },
+ "install_state": "unknown (fixture)",
+ "install": {
+  "linux": "absent",
+  "windows": "absent",
+  "termux": "absent",
+  "asset_live": {}
+ },
+ "published_official": true,
+ "history": [
+  {
+   "version": "1.0.0",
+   "snapshot_date": "2026-12-10T05:18:24Z"
+  }
+ ],
+ "ratings": {
+  "provenance": {
+   "package_sha256": "326b31e442486440c2364f257600a63616c543924cd7b08a70540f4841c32fe2",
+   "server_json_sha256": "132942bd39cbc8e7cc7d3755f2ec2d7a34ffd8dc71dce3c3ba2fef8cf51a96d9",
+   "slsa_build_level": "L1",
+   "basis": "provenance exists: build record + pinned hash of record (RATINGS.md §4.1)",
+   "checked_at": "2026-12-10T05:18:24Z"
+  }
+ }
+}
