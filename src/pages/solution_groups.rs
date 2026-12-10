@@ -3,7 +3,7 @@
 //!
 //! The three classes the main nav's Solutions dropdown differentiates.
 //! Each page lists its class alphabetically, in the /solutions entry
-//! idiom: mark, kind line, name, blurb, the version linked to its
+//! idiom: mark, name, blurb, the version linked to its
 //! release, and the way through to the solution's own page and source.
 use crate::pages::compass_services::{solutions_of_class, version_link, Class, Solution};
 use leptos::prelude::*;
@@ -24,7 +24,6 @@ fn ClassEntry(solution: &'static Solution) -> impl IntoView {
             {solution
                 .mark()
                 .map(|mark| view! { <img class="project-mark" src=mark alt=solution.name /> })}
-            <p class="entry-kind">{solution.class.label().to_uppercase()}</p>
             <h2>
                 <a href=format!("/solutions/{}", solution.slug)>{solution.name}</a>
             </h2>
@@ -35,6 +34,12 @@ fn ClassEntry(solution: &'static Solution) -> impl IntoView {
                     .is_some()
                     .then(|| view! { <span>"Version " {version_link(solution)}</span> })}
                 <a href=solution.href>{source_label}</a>
+                {solution
+                    .crate_href()
+                    .map(|href| view! { <a href=href>"crates.io"</a> })}
+                {solution
+                    .registry_href()
+                    .map(|href| view! { <a href=href>"MCP Registry"</a> })}
             </p>
         </article>
     }
@@ -93,7 +98,7 @@ pub fn McpServersPage() -> impl IntoView {
                 "not a hand-maintained list. Where a member's published build and "
                 "its current build disagree, the registry shows the disagreement: "
                 "drift is displayed, never smoothed over. The full member table — "
-                "twenty servers, with standings — is at "
+                "twenty-six servers, with standings — is at "
                 <a href="/solutions/mcp">"/solutions/mcp"</a>
                 ", and the machine-readable registry is served as static documents "
                 "under "

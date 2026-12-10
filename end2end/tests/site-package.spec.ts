@@ -5,7 +5,7 @@ import { join } from 'node:path';
 // The 2026-10-15 site package: one blended compass readout, solution
 // pages on this site, versions in place of status, the cardinal cards
 // on /solutions, and the factory hero. The table below is an independent
-// oracle for the 45 solutions — written from the package order, not
+// oracle for the 56 solutions — written from the package order, not
 // read from src/pages/compass_services.rs. Two carry no version: the
 // archived rose.nvim, and the telco-admin quizzes, which live here.
 const GH = 'https://github.com/qompassai/';
@@ -55,12 +55,23 @@ const SOLUTIONS: { slug: string; name: string; version: string | null; versionHr
   lr('diver-security', 'Diver-Security', 'diver-security'),
   lr('diver-utils', 'Diver-Utils', 'diver-utils'),
   lr('hyprlua', 'Hyprlua', 'hyprlua'),
-  gh('vongola', 'Vongola', 'vongola'),
+  { slug: 'vongola', name: 'Vongola', version: '1.0.1', versionHref: `${GH}vongola/releases/tag/v1.0.1` },
   gh('bunker', 'Bunker', 'bunker'),
-  gh('eigenstyle', 'Eigenstyle', 'eigenstyle'),
-  gh('fathom', 'Fathom', 'fathom'),
-  gh('lumen', 'Lumen', 'lumen'),
-  gh('phlow-mcp-server', 'Phlow MCP Server', 'phlow'),
+  { slug: 'eigenstyle', name: 'Eigenstyle', version: '1.0.4', versionHref: `${GH}eigenstyle/releases/tag/v1.0.4` },
+  { slug: 'fathom', name: 'Fathom', version: '1.0.0', versionHref: `${GH}fathom/releases/tag/v1.0.0` },
+  { slug: 'lumen', name: 'Lumen', version: '2.1.1', versionHref: `${GH}lumen/releases/tag/v2.1.1` },
+  { slug: 'phlow-mcp-server', name: 'Phlow MCP Server', version: '1.0.0', versionHref: `${GH}phlow/releases/tag/v1.0.0` },
+  { slug: 'bloch', name: 'Bloch', version: '1.0.4', versionHref: `${GH}bloch/releases/tag/v1.0.4` },
+  { slug: 'broadside', name: 'Broadside', version: '1.0.0', versionHref: `${GH}broadside/releases/tag/v1.0.0` },
+  { slug: 'cartone', name: 'Cartone', version: '0.1.0', versionHref: `${GH}cartone/releases/tag/v0.1.0` },
+  { slug: 'lupin', name: 'Lupin', version: '1.0.0', versionHref: `${GH}lupin/releases/tag/v1.0.0` },
+  { slug: 'meister', name: 'Meister', version: '0.5.0', versionHref: `${GH}meister/releases/tag/v0.5.0` },
+  { slug: 'periscope', name: 'Periscope', version: '1.0.0', versionHref: `${GH}periscope/releases/tag/v1.0.0` },
+  { slug: 'phaedrus', name: 'Phaedrus', version: '1.0.0', versionHref: `${GH}phaedrus/releases/tag/v1.0.0` },
+  { slug: 'seahawk', name: 'Seahawk', version: '1.0.3', versionHref: `${GH}seahawk/releases/tag/v1.0.3` },
+  { slug: 'slipway', name: 'Slipway', version: '1.0.0', versionHref: `${GH}slipway/releases/tag/v1.0.0` },
+  { slug: 'tackle', name: 'Tackle', version: '0.3.0', versionHref: `${GH}tackle/releases/tag/v0.3.0` },
+  { slug: 'theodolite', name: 'Theodolite', version: '1.0.1', versionHref: `${GH}theodolite/releases/tag/v1.0.1` },
 ];
 
 test('(a) home has no static cardinal cards and no In Progress', async ({ page }) => {
@@ -104,10 +115,10 @@ test('(a) the blend still moves: at NE the readout joins two cardinals, still on
   for (const href of hrefs) expect(href).toMatch(/^\/solutions\/[a-z0-9-]+$/);
 });
 
-test('(b) all 45 solution links point to /solutions/<slug>', async ({ page }) => {
+test('(b) all 56 solution links point to /solutions/<slug>', async ({ page }) => {
   await page.goto('/solutions');
   const links = page.locator('.cs-directory a.cs-solution');
-  await expect(links).toHaveCount(45);
+  await expect(links).toHaveCount(56);
   const got = await links.evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.textContent?.trim()]));
   expect(got).toEqual(SOLUTIONS.map((s) => [`/solutions/${s.slug}`, s.name]));
   // No solution link escapes to GitHub or LuaRocks.
@@ -280,6 +291,44 @@ test('(d) the hero canvas is present and the factory runs without errors', async
   // Long enough for several station beats of the factory lap.
   await page.waitForTimeout(6_000);
   expect(errors).toEqual([]);
+});
+
+test('(e) the step-by-step explainer advances on a page reached by navigation', async ({ page }) => {
+  // Reached by navigation, not by load: the Leptos router inserts
+  // the explainer client-side, and the vendored stepper script must
+  // enhance it on insertion. (The Fleet 1.0 bug bound only at page
+  // load, leaving every routed-to page's stepper dead.)
+  await page.goto('/solutions');
+  // Let hydration settle so the click below is a client-side
+  // navigation, not a full page load.
+  await page.waitForLoadState('networkidle');
+  await page.click('.cs-directory a.cs-solution[href="/solutions/phlow-mcp-server"]');
+  await expect(page.locator('[data-stepper]')).toHaveCount(1);
+  const count = page.locator('[data-stepper-count]');
+  const total = Number((await count.innerText()).match(/of (\d+)/)?.[1]);
+  expect(total).toBeGreaterThanOrEqual(3);
+  const prev = page.locator('[data-stepper-prev]');
+  const next = page.locator('[data-stepper-next]');
+  await expect(count).toHaveText(`Step 1 of ${total}`);
+  await expect(prev).toBeDisabled();
+  // Next advances one step, and the panel follows the indicator.
+  await next.click();
+  await expect(count).toHaveText(`Step 2 of ${total}`);
+  await expect(page.locator('[data-stepper-panel].is-active .stepper-title')).toHaveText('How it works');
+  // A numbered marker jumps straight to the last step.
+  await page.locator('button[data-stepper-marker]').nth(total - 1).click();
+  await expect(count).toHaveText(`Step ${total} of ${total}`);
+  await expect(next).toBeDisabled();
+  // Prev steps back one.
+  await prev.click();
+  await expect(count).toHaveText(`Step ${total - 1} of ${total}`);
+  // The slider scrubs back to the first step.
+  await page.locator('[data-stepper-range]').evaluate((el) => {
+    (el as HTMLInputElement).value = '0';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await expect(count).toHaveText(`Step 1 of ${total}`);
+  await expect(prev).toBeDisabled();
 });
 
 test('(d) reduced motion: hero present, static, without errors', async ({ browser }) => {

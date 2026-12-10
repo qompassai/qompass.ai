@@ -172,14 +172,6 @@ pub static WORKS: &[Work] = &[
         kind: "other",
     },
     Work {
-        title: "The Mission of Mentorship: The \"Marrow\" of Orthopaedics",
-        url: "https://doi.org/10.13140/rg.2.2.16748.44165/1",
-        venue: "other",
-        year: "2022",
-        doi: "10.13140/rg.2.2.16748.44165/1",
-        kind: "other",
-    },
-    Work {
         title: "Posterior Reversible Encephalopathy Syndrome with Postoperative Hematoma After C4-C6 Spinal Fusion: A Case Report.",
         url: "https://doi.org/10.2106/jbjs.cc.21.00700",
         venue: "JBJS Case Connector",
@@ -208,7 +200,7 @@ pub static WORKS: &[Work] = &[
         url: "https://publons.com/wos-op/publon/56352299/",
         venue: "Journal of Investigative Medicine",
         year: "2022",
-        doi: "10.1136/JIM-2022-ERM.224",
+        doi: "",
         kind: "journal-article",
     },
     Work {
@@ -216,7 +208,7 @@ pub static WORKS: &[Work] = &[
         url: "https://publons.com/wos-op/publon/56352298/",
         venue: "Journal of Investigative Medicine",
         year: "2022",
-        doi: "10.1136/JIM-2022-MW.79",
+        doi: "",
         kind: "journal-article",
     },
     Work {
@@ -240,7 +232,7 @@ pub static WORKS: &[Work] = &[
         url: "https://publons.com/wos-op/publon/56352301/",
         venue: "Journal of Investigative Medicine",
         year: "2022",
-        doi: "10.1136/JIM-2022-ERM.154",
+        doi: "",
         kind: "journal-article",
     },
     Work {
@@ -249,14 +241,6 @@ pub static WORKS: &[Work] = &[
         venue: "other",
         year: "2021",
         doi: "10.13140/rg.2.2.12421.42721/1",
-        kind: "other",
-    },
-    Work {
-        title: "Multi-Stage Combined Anterior-Posterior Decompression and Fusion as Corrective Intervention in Octogenarian Population with Prior Spinal Fusion Attempt and Pseudarthrosis",
-        url: "https://doi.org/10.13140/rg.2.2.20757.60649/1",
-        venue: "other",
-        year: "2021",
-        doi: "10.13140/rg.2.2.20757.60649/1",
         kind: "other",
     },
     Work {

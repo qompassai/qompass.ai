@@ -17,6 +17,14 @@
 //! compliance" section: the canonical MCP checklist from the
 //! 2026-10-20 Inspector sweep, with this server's status per row
 //! (data in `compliance_data`, generated from the sweep evidence).
+//!
+//! The facts table also carries the server's publication links
+//! (`MCP_LINKS`, verified firsthand 2026-12-01): version of record,
+//! DOI, crates.io package, and the MCP Registry listing with the
+//! version the listing actually carries — a missing link renders
+//! as its named gap, never a silent omission. Each page carries
+//! one concept diagram (batch 7 in `diagrams`), drawn from the
+//! same record this file keeps.
 
 use crate::pages::compass_services::{mcp_display_name, McpServer, McpServers, MCP_SERVERS};
 use crate::pages::compliance_data::{compliance_for, status_word, ChecklistRow, CHECKLIST_ROWS};
@@ -87,6 +95,83 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          (2026-10-27), and this page remains as the design record.",
     ),
     detail(
+        "bacchetta",
+        None,
+        Some(
+            "Bacchetta runs as a stdio MCP server from its cargo package (bacchetta 0.1.0; the \
+             bare bacchetta binary serves MCP over stdio, and bacchetta mdm-serve runs the MDM \
+             check-in server). This page does not reproduce a client config it has not \
+             verified against the current release; the repo carries the launch.",
+        ),
+        &[
+            tool("bacchetta_device_list"),
+            tool("bacchetta_device_get"),
+            tool("bacchetta_device_register"),
+            tool("bacchetta_device_diagnostics"),
+            tool("bacchetta_package_list"),
+            tool("bacchetta_package_install"),
+            tool("bacchetta_package_update"),
+            tool("bacchetta_device_reboot"),
+            tool("bacchetta_mdm_enrollment_profile"),
+            tool("bacchetta_mdm_queue"),
+            tool("bacchetta_mdm_send_push"),
+            tool("bacchetta_gate_check"),
+        ],
+        Some("Twelve tools in six role-shaped groups (inventory, diagnostics, packages, power, mdm, gate), read from the server's own README and catalog (src/catalog.rs), 2026-12-01. Reads are ungated; register and every mutation are operator-gated."),
+        "Qompass AI's remote device provisioning server — the boatswain for the \
+         household fleet: one surface that inventories devices, collects their \
+         diagnostics, and, only ever through an operator-approved gate, installs \
+         and updates packages and reboots them, across Android, Windows, and iOS. \
+         Every mutation passes through gate::decide, a pure function that checks \
+         first that the target device declares the capability the action needs, \
+         then that the call carries an operator approval; denials are typed and \
+         return before any backend is touched, and bacchetta_gate_check exposes the \
+         same verdict without performing the action. iOS is served by a real \
+         MDM — check-in endpoint, command queue, SCEP device identity, APNs \
+         push. Stage 1's server-side build is landed and gated (STAGE1.md); its \
+         completion gate, the two round-trips on a real iPhone, stays open \
+         behind the Owner's certificate steps.",
+    ),
+    detail(
+        "blender-gate",
+        None,
+        Some(
+            "Blender-gate runs as a stdio MCP server from its repository, driving a live \
+             Blender instance through its add-on over loopback. This page does not \
+             reproduce a client config it has not verified against the current \
+             release; the repo carries the launch.",
+        ),
+        &[
+            tool("bridge_status"),
+            tool("blend_file_summary"),
+            tool("list_objects"),
+            tool("object_summary"),
+            tool("collection_summary"),
+            tool("viewport_screenshot"),
+            tool("viewport_navigate"),
+            tool("render_thumbnail"),
+            tool("render_viewport"),
+            tool("api_docs_search"),
+            tool("session_open"),
+            tool("session_close"),
+            tool("lock_acquire"),
+            tool("lock_release"),
+            tool("lock_status"),
+            tool("execute_code"),
+            tool("blend_open"),
+            tool("blend_save"),
+            tool("scene_spec_export"),
+            tool("scene_spec_apply")
+        ],
+        Some("The served tool table, read from the server's own src/tools.rs (2026-11-23): read tools, session and lock tools, and the gated execute_code."),
+        "A clean-room Rust MCP server for a live Blender instance — the estate's answer \
+         to the Blender Lab MCP, with the guard layer designed in rather than wrapped on \
+         afterwards: policy, a decide() gate, and audit on the execution path, a \
+         single-writer session lock, and lane stamps on every session. The headless \
+         batch and census route stays with the estate's other Blender tooling; \
+         blender-gate is the live route.",
+    ),
+    detail(
         "bloch",
         None,
         Some(
@@ -119,9 +204,9 @@ pub const MCP_DETAILS: &[McpDetail] = &[
         "broadside",
         None,
         Some(
-            "Broadside is commissioned, not built: the study, program, and honeypot design are \
-             complete and the build stages are queued. There is no binary and no launch \
-             command yet.",
+            "Broadside runs as a stdio MCP server from its repository (the 1.0.0 build \
+             is on the MCP Registry). This page does not reproduce a client config it \
+             has not verified against the current release; the repo carries the launch.",
         ),
         &[
             tool_d("broadside_status", "Site tree state, dist freshness, last deployed hash"),
@@ -130,7 +215,7 @@ pub const MCP_DETAILS: &[McpDetail] = &[
             tool_d("broadside_verify", "The gate battery: tests, data freshness, citation verification, the JWKS against the signed key record"),
             tool_d("broadside_deploy", "Deploy one dist hash, only against a passing verify receipt for that hash"),
         ],
-        Some("The designed tool surface from the broadside program (P1–P3)."),
+        Some("The tool surface from the broadside program (P1–P3), as designed; this page has not re-verified it tool-by-tool against the 1.0.0 build."),
         "This website's own pipeline as an MCP server: build, verify, and deploy qompass.ai, \
          with an append-only receipt log that vongola reads (vongola stays read-only; broadside \
          holds the deploy key). The design includes a honeypot: canary endpoints and \
@@ -173,6 +258,28 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          executor verifies the signature, checks revocation freshness, consumes the nonce, \
          and re-runs the decision at dispatch time. Consequential actions — delete, publish, \
          send — exist only inside that envelope.",
+    ),
+    detail(
+        "cartone",
+        None,
+        Some(
+            "Cartone runs as a stdio MCP server from its repository (cargo package \
+             cartone 0.1.0). This page does not reproduce a client config it has not \
+             verified against the current release; the repo carries the launch.",
+        ),
+        &[
+            tool("submit_job"),
+            tool("get_job"),
+            tool("list_jobs"),
+            tool("cancel_job"),
+            tool("list_routes"),
+            tool("ledger_summary")
+        ],
+        Some("The served surface, read from the server's catalog table (src/catalog.rs) and dispatch (src/server.rs), 2026-11-23."),
+        "The generation broker: clients submit jobs over image, video, and TTS routes; \
+         cartone queues them, passes them through its decide() gate, and keeps a \
+         per-job cost ledger — ledger_summary is the fleet's spend record for \
+         generated media.",
     ),
     detail(
         "eigenstyle",
@@ -262,6 +369,85 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          the operator changes a lane. Phaedrus files research findings into lupin as drafts.",
     ),
     detail(
+        "meister",
+        None,
+        Some(
+            "Meister runs as a stdio MCP server from its repository. This page does not \
+             reproduce a client config it has not verified against the current \
+             release; the repo carries the launch.",
+        ),
+        &[
+            tool("meister_project_create"),
+            tool("meister_project_inspect"),
+            tool("meister_project_list"),
+            tool("meister_cast_add"),
+            tool("meister_cast_lock"),
+            tool("meister_canon_check"),
+            tool("meister_scene_define"),
+            tool("meister_system_define"),
+            tool("meister_scene_validate"),
+            tool("meister_dialogue_author"),
+            tool("meister_dialogue_get"),
+            tool("meister_reaction_set"),
+            tool("meister_story_define"),
+            tool("meister_level_compose"),
+            tool("meister_playtest_generate"),
+            tool("meister_rating_record"),
+            tool("meister_accessibility_check"),
+            tool("meister_content_summary"),
+            tool("meister_asset_intake"),
+            tool("meister_asset_route"),
+            tool("meister_asset_chain_get"),
+            tool("meister_verdict_record"),
+            tool("meister_playtest_define"),
+            tool("meister_replay_check"),
+            tool("meister_defect_record"),
+            tool("meister_emit"),
+            tool("meister_channel_list"),
+            tool("meister_release_prepare"),
+            tool("meister_preflight_run"),
+            tool("meister_account_register"),
+            tool("meister_account_inspect"),
+            tool("meister_account_verify"),
+            tool("meister_lane_check")
+        ],
+        Some("The served surface, read from the server's catalog table (src/catalog.rs), 2026-11-23."),
+        "The Qompass SFW game maker: authoring and project state for SFW games — \
+         projects, cast, canon, scenes, systems, dialogue, levels, playtests, and \
+         release preparation — with a live lane gate on the content path.",
+    ),
+    detail(
+        "overrule",
+        None,
+        Some(
+            "Overrule serves its MCP tools over stdio from its Python package \
+             (overrule.server, run against a built store; the repo's README \
+             carries the exact invocation). This page does not reproduce a client \
+             config it has not verified against the current release; the repo \
+             carries the launch.",
+        ),
+        &[
+            tool_d("decision_context", "The current decision on a topic, what it overruled, what contradicts it, and where it came from"),
+            tool_d("impact_of_change", "The decisions, lessons, and tasks in the blast radius of touching a component"),
+            tool_d("blocked_work", "Which open tasks are blocked, and by which decisions or incidents"),
+            tool_d("lessons_for", "Which lessons apply to a component, and which incident taught each one"),
+            tool_d("brief", "All of the above for one topic, in a single call: the agent's pre-flight briefing"),
+        ],
+        Some("The five tools, read from the server's own README (2026-12-01). Read-only serving is enforced twice: the MCP server exposes only read-only domain tools, and it opens the store with the graph engine's read-only mode."),
+        "Project memory for coding agents. Overrule turns a software project's \
+         decisions, lessons, tasks, incidents, and their provenance — ingested \
+         from its Markdown corpus — into a Relate graph, and gives coding agents \
+         read-only MCP tools that answer the questions a flat file store cannot: \
+         why is it done this way, what does changing this invalidate, and which \
+         hard-won lesson applies here? A decision stands until it is overruled, \
+         and that is not a metaphor: SUPERSEDES is a first-class relationship, so \
+         the graph remembers every ruling, the ruling that replaced it, the \
+         incident that forced the change, and the lesson that now guards it. The \
+         tools are parameterized graph traversals; the same queries back the CLI \
+         fallback. The server is Python (mcp 2.3.0, relate-db 1.4.0), served over \
+         stdio.",
+    ),
+    detail(
         "periscope",
         Some(("/home/phaedrus/.local/bin/periscope", &[])),
         None,
@@ -326,11 +512,44 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          version, capabilities, client info); an empty initialize gets no answer.",
     ),
     detail(
+        "pratique",
+        None,
+        Some(
+            "Pratique runs as a stdio MCP server from its cargo package (pratique \
+             0.2.0): `pratique serve` is the default command, with exactly one rule \
+             pack loaded per process (--pack, or the PRATIQUE_PACK / config \
+             resolution the README documents). This page does not reproduce a \
+             client config it has not verified against the current release; the \
+             repo carries the launch.",
+        ),
+        &[
+            tool_d("pratique_check_text", "A text subject against the pack's text checks: per-check verdicts with modes, would_deny, reason codes, and matched rule terms"),
+            tool_d("pratique_check_asset", "An asset subject against the pack's asset checks; with purpose upload it is the upload gate"),
+            tool_d("pratique_gate_status", "Pack identity, check wiring and modes, and rule provenance with per-file SHA-256"),
+        ],
+        Some("The three-tool surface, read from the server's own README (2026-12-01). The two check tools are idempotent — the decision is pure; the audit append is bookkeeping — and pratique_gate_status is read-only."),
+        "An enforcement gate for rule packs. One pratique process loads exactly \
+         one rule pack; a pure decide() core evaluates text and asset subjects \
+         against the pack's checks, and every decision is written to the pack's \
+         own append-only audit log. The engine contains no lane- or \
+         content-specific logic — everything rule-like is pack data, and packs \
+         are lane-separated. decide() is pure: no I/O, no clock, no hidden state, \
+         so the same pack and the same subject always return the same verdict. \
+         Subjects over 1,048,576 bytes are an explicit error, never a silent \
+         truncation, and a pack that is missing, malformed, or carries an empty \
+         rule file fails at startup — nothing ever runs on a silent empty \
+         ruleset. The MCP surface is modern-era only (2026-07-28), framed by an \
+         era guard in front of the rmcp SDK; the same core backs the CLI checks, \
+         and the upload gate returns its deny as an exit code an upload path can \
+         branch on. Uploads never fail open.",
+    ),
+    detail(
         "seahawk",
         None,
         Some(
-            "Seahawk is a lab broker: it runs on Qompass infrastructure in front of a \
-             live Unreal Editor, under token auth. It is not distributed as a bundle, \
+            "Seahawk is a lab broker: it runs on Qompass infrastructure in front of the \
+             applications it drives — today a live Unreal Editor and a pinned Blender \
+             session — under token auth. It is not distributed as a bundle, \
              and this page does not publish a client config for it.",
         ),
         &[
@@ -338,13 +557,18 @@ pub const MCP_DETAILS: &[McpDetail] = &[
             tool("gui_ground"),
             tool("gui_observe"),
         ],
-        Some("Seahawk's own surface is 14 tools: the brokered Unreal toolset calls (reached through its curated, decide()-gated surface — the downstream census counted 830 tools across 52 toolsets) plus the three gui_* computer-use tools above, gated and benchmarked in the S5 round (2026-10-28)."),
-        "The estate's born-modern broker for Unreal Engine 5.8's built-in MCP server: \
-         token auth, a curated tool surface, execute-class tools default-deny through \
-         a deterministic decide() gate, and an append-only operation log. S4 opened \
-         computer use across the stack through the same gated surface. Lab-only; \
-         registry publication is not authorized, and the broker cannot firewall \
-         Epic's raw editor port — lab discipline is the recorded mitigation.",
+        Some("Seahawk's own surface is pack-composed: the broker core (status, surface, op log), the brokered Unreal toolset calls (reached through its curated, decide()-gated surface — the downstream census counted 830 tools across 52 toolsets), the blender.* tools brokered from the pinned Blender session's stroke-data addon, per-application gui.<app> observe/actuate tools for registered applications, code.feedback from the estate's language tooling, and the three broker-level gui_* computer-use tools above, gated and benchmarked in the S5 round (2026-10-28)."),
+        "The estate's born-modern automation broker for game engines and creative \
+         GUIs: it drives applications through their own scripting and automation \
+         interfaces, behind token auth, a curated tool surface, execute- and \
+         actuate-class tools default-deny through a deterministic decide() gate, \
+         and an append-only operation log. It began as the broker for Unreal \
+         Engine 5.8's built-in MCP server; the same gated surface now drives \
+         Blender — a brokered stroke-data provider on a pinned 5.3.0 session, \
+         with per-application observe/actuate computer use — and registration \
+         extends it to other engines and GUIs of the same class. Lab-only; the \
+         broker cannot firewall an application's own raw ports — lab discipline \
+         is the recorded mitigation.",
     ),
     detail(
         "slipway",
@@ -364,10 +588,10 @@ pub const MCP_DETAILS: &[McpDetail] = &[
             tool("slipway_drive_app"),
             tool("slipway_inspect"),
         ],
-        Some("Tool names read from the server source (2026-10-28); the published record is crates.io slipway-mcp 1.0.0 (the registry entry ai.qompass/slipway remains 0.1.0)."),
+        Some("Tool names read from the server source (2026-10-28); the published record is crates.io slipway-mcp 1.1.1, and the registry entry ai.qompass/slipway lists 1.1.1."),
         "Release certification as an MCP server: build a release bundle, check it, \
          and certify it against the channel gates (Google Play, F-Droid, itch) with \
-         device verification. Its first witness-bundle consumer is ache; the \
+         device verification. The \
          light-show Play AAB vs F-Droid APK comparison is its L2 consumer. Four \
          certifications (light-show and ONTrack, Play and F-Droid) remain honestly \
          not_certified, blocked on owner-side items recorded in the repo.",
@@ -376,9 +600,10 @@ pub const MCP_DETAILS: &[McpDetail] = &[
         "tackle",
         None,
         Some(
-            "Tackle is built but not yet landed: the U2 write core is gated (crate 0.3.0, \
-             2026-10-28) and its landing follows the phlow migration. This page publishes \
-             the standing; no client config is shown until the landed release is probed.",
+            "Tackle runs as a stdio MCP server from its repository (crate tackle-mcp \
+             0.4.1; the Registry lists 0.4.1). This page does not reproduce a client \
+             config it has not verified against the current release; the repo \
+             carries the launch.",
         ),
         &[
             tool_d("tackle_editor_state", "Editor connection state; a clear “no editor connected” when the session is absent"),
@@ -471,6 +696,421 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          unchanged. Usage: vongola-mcp [--config PATH], default ./vongola.yaml.",
     ),
 ];
+
+/// The publication links for one server: its version of record,
+/// DOI, crates.io package, and MCP Registry listing — verified
+/// firsthand on 2026-12-01 (registry and crates.io APIs, doi.org
+/// resolution, and the Zenodo cure record in the estate's files).
+/// A field that is `None` is a named gap, never a silent omission:
+/// the page renders the note in place of the link, and the note
+/// says what closes the gap. Registry honesty rule: `registry_listed`
+/// is the version the Registry's latest listing actually carries —
+/// for ten of the `ai.qompass/*` servers that is a November 2026
+/// publication under the earlier version line, and the corrected
+/// republication at each server's version of record is staged and
+/// pending (the 2026-12-01 dns publish was blocked before it ran);
+/// the site never states the version of record as the Registry's.
+pub struct McpLinks {
+    pub slug: &'static str,
+    /// The version of record (the repo's `server.json`), if one exists.
+    pub version: Option<&'static str>,
+    /// Why there is no version of record, when `version` is `None`.
+    pub version_note: Option<&'static str>,
+    /// Why there is no public source link, when the roster has none.
+    pub source_note: Option<&'static str>,
+    /// The active DOI, if a Zenodo record exists for a release.
+    pub doi: Option<&'static str>,
+    /// What the DOI stamps — or, when `doi` is `None`, the gap.
+    pub doi_note: &'static str,
+    /// The estate-owned crates.io package: (crate name, newest version).
+    pub crates: Option<(&'static str, &'static str)>,
+    /// Why there is no crates.io link, when `crates` is `None`.
+    pub crates_note: Option<&'static str>,
+    /// The MCP Registry's latest listed version, if listed.
+    pub registry_listed: Option<&'static str>,
+    /// The listing's standing — or, when unlisted, the gap.
+    pub registry_note: Option<&'static str>,
+}
+
+const fn links(
+    slug: &'static str,
+    version: Option<&'static str>,
+    version_note: Option<&'static str>,
+    source_note: Option<&'static str>,
+    doi: Option<&'static str>,
+    doi_note: &'static str,
+    crates: Option<(&'static str, &'static str)>,
+    crates_note: Option<&'static str>,
+    registry_listed: Option<&'static str>,
+    registry_note: Option<&'static str>,
+) -> McpLinks {
+    McpLinks {
+        slug,
+        version,
+        version_note,
+        source_note,
+        doi,
+        doi_note,
+        crates,
+        crates_note,
+        registry_listed,
+        registry_note,
+    }
+}
+
+/// The staged-republication note the ten `ai.qompass/*` servers share.
+macro_rules! staged_note {
+    ($v:literal) => {
+        Some(concat!(
+            "Listing from the November 2026 publication line; a corrected republication ",
+            "at the version of record (",
+            $v,
+            ") is staged and pending."
+        ))
+    };
+}
+
+pub const MCP_LINKS: &[McpLinks] = &[
+    links(
+        "atelier",
+        None,
+        Some("No server.json — the standalone server was retired before it shipped."),
+        None,
+        None,
+        "No DOI — no GitHub release exists for Zenodo to stamp; this page is the design record.",
+        None,
+        Some("Never published — the crates.io crate named “atelier” is another project."),
+        None,
+        Some("Not listed — folded into Lumen on 2026-10-27."),
+    ),
+    links(
+        "bacchetta",
+        Some("0.1.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24731494"),
+        "stamps the v0.1.3 GitHub release",
+        Some(("bacchetta", "0.1.0")),
+        None,
+        Some("0.1.3"),
+        None,
+    ),
+    links(
+        "blender-gate",
+        None,
+        Some("No server.json published."),
+        Some("Not public — the repository is not published on GitHub."),
+        None,
+        "No DOI — no public release exists to stamp.",
+        None,
+        Some("Not published to crates.io."),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
+        "bloch",
+        Some("0.5.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24517495"),
+        "stamps the v1.0.4 GitHub release",
+        Some(("blochs", "1.1.0")),
+        None,
+        Some("1.0.4"),
+        staged_note!("0.5.0"),
+    ),
+    links(
+        "broadside",
+        Some("0.1.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24518283"),
+        "stamps the v1.0.0 GitHub release",
+        Some(("broadside-mcp", "1.0.2")),
+        None,
+        Some("1.0.0"),
+        Some(
+            "The listing stamps the v1.0.0 release line; the server's version of \
+             record (server.json) is 0.1.0.",
+        ),
+    ),
+    links(
+        "buccaneer",
+        None,
+        Some("No server.json published."),
+        None,
+        Some("10.5281/zenodo.24730293"),
+        "stamps the v0.1.0 GitHub release",
+        Some(("buccaneer", "0.1.0")),
+        None,
+        None,
+        Some("Not yet listed on the MCP Registry."),
+    ),
+    links(
+        "bunker",
+        None,
+        Some("No server.json — the Stage C server is under construction."),
+        None,
+        Some("10.5281/zenodo.24518624"),
+        "stamps the v1.00 release of the bunker product (the Nix cache server)",
+        None,
+        Some(
+            "The MCP server is not published as a crate — the crates.io crate named \
+             “bunker” is another project.",
+        ),
+        None,
+        Some("Not listed — the server is under construction."),
+    ),
+    links(
+        "cartone",
+        Some("0.1.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24518286"),
+        "stamps the v0.1.0 release",
+        Some(("cartone", "0.1.0")),
+        None,
+        Some("0.1.0"),
+        None,
+    ),
+    links(
+        "eigenstyle",
+        Some("1.0.4"),
+        None,
+        None,
+        Some("10.5281/zenodo.24517545"),
+        "stamps the v1.0.4 release",
+        Some(("eigenstyle", "1.0.4")),
+        None,
+        Some("1.0.4"),
+        None,
+    ),
+    links(
+        "fathom",
+        Some("0.2.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.23874785"),
+        "stamps the v1.0.0 GitHub release",
+        None,
+        Some(
+            "Ships as an MCPB bundle from its GitHub release — the crates.io crate \
+             named “fathom” is YesLogic's font library, unrelated.",
+        ),
+        Some("1.0.0"),
+        staged_note!("0.2.0"),
+    ),
+    links(
+        "ghidra-bridge",
+        None,
+        Some("Upstream — no Qompass version of record."),
+        Some("Upstream — the GhidraMCP project, not a Qompass repository."),
+        None,
+        "No Qompass DOI — upstream project.",
+        None,
+        Some("Not a Qompass crate."),
+        None,
+        Some("Not listed under ai.qompass — upstream project."),
+    ),
+    links(
+        "lumen",
+        Some("0.2.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24511915"),
+        "stamps the v2.1.1 GitHub release",
+        Some(("lumen-mcp", "2.1.1")),
+        None,
+        Some("2.1.1"),
+        staged_note!("0.2.0"),
+    ),
+    links(
+        "lupin",
+        Some("0.1.1"),
+        None,
+        None,
+        Some("10.5281/zenodo.24729987"),
+        "stamps the v1.1.1 release",
+        Some(("lupin-mcp", "1.1.1")),
+        None,
+        Some("1.1.1"),
+        staged_note!("0.1.1"),
+    ),
+    links(
+        "meister",
+        Some("0.7.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24730088"),
+        "stamps the v0.6.1 release — the latest GitHub release",
+        Some(("meister", "0.7.0")),
+        None,
+        Some("0.6.1"),
+        staged_note!("0.7.0"),
+    ),
+    links(
+        "overrule",
+        None,
+        Some("No server.json — the version of record is the Python package version (0.1.0) in the repo's pyproject."),
+        None,
+        Some("10.5281/zenodo.24730165"),
+        "stamps the v0.1.0 GitHub release",
+        None,
+        Some("Not a crates.io package — the server is Python; the PyPI package named “overrule” is another project."),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
+        "periscope",
+        Some("0.1.1"),
+        None,
+        None,
+        Some("10.5281/zenodo.24731476"),
+        "stamps the v1.1.1 release",
+        Some(("periscope-mcp", "1.1.1")),
+        None,
+        Some("1.1.1"),
+        staged_note!("0.1.1"),
+    ),
+    links(
+        "phaedrus",
+        Some("0.4.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24518423"),
+        "stamps the v1.0.0 release",
+        Some(("phaedrus", "1.0.0")),
+        None,
+        Some("1.0.0"),
+        Some(
+            "The listing stamps the v1.0.0 release line; the server's version of \
+             record (server.json) is 0.4.0.",
+        ),
+    ),
+    links(
+        "phlow",
+        Some("0.1.2"),
+        None,
+        None,
+        Some("10.5281/zenodo.24517563"),
+        "stamps the v1.0.0 release — a record for the v1.1.2 release was re-fired \
+         on 2026-12-01 and is not yet observed",
+        Some(("phlow-mcp", "1.1.2")),
+        None,
+        Some("1.1.2"),
+        staged_note!("0.1.2"),
+    ),
+    links(
+        "pratique",
+        None,
+        Some("No server.json — the version of record is the crate and release line (0.2.0)."),
+        None,
+        Some("10.5281/zenodo.24730288"),
+        "stamps the v0.2.0 GitHub release",
+        Some(("pratique", "0.2.0")),
+        None,
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
+        "seahawk",
+        Some("0.3.1"),
+        None,
+        None,
+        Some("10.5281/zenodo.24518428"),
+        "stamps the v1.0.3 release",
+        Some(("seahawk", "1.3.1")),
+        None,
+        Some("1.3.1"),
+        Some(
+            "The listing follows the seahawk crate line's numbering (crate 1.3.1); \
+             the server's version of record (server.json) is 0.3.1.",
+        ),
+    ),
+    links(
+        "slipway",
+        Some("0.2.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24732411"),
+        "stamps the v1.1.1 release",
+        Some(("slipway-mcp", "1.1.1")),
+        None,
+        Some("1.1.1"),
+        staged_note!("0.2.0"),
+    ),
+    links(
+        "tackle",
+        Some("0.4.1"),
+        None,
+        None,
+        Some("10.5281/zenodo.24732413"),
+        "stamps the v0.4.1 release",
+        Some(("tackle-mcp", "0.4.1")),
+        None,
+        Some("0.4.1"),
+        None,
+    ),
+    links(
+        "theodolite",
+        Some("0.3.0"),
+        None,
+        None,
+        Some("10.5281/zenodo.24732415"),
+        "stamps the v1.1.0 release",
+        Some(("theodolite", "1.1.0")),
+        None,
+        Some("1.1.0"),
+        staged_note!("0.3.0"),
+    ),
+    links(
+        "twilight",
+        None,
+        Some("No version of record — the repository carries no version yet; a version ruling is pending."),
+        None,
+        None,
+        "No DOI — no public release exists for Zenodo to stamp.",
+        None,
+        Some(
+            "Not published — the crates.io crate named “twilight” is the \
+             twilight-rs Discord library, unrelated.",
+        ),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
+        "volta",
+        None,
+        Some("No server.json — the MCP surface is at design stage."),
+        None,
+        Some("10.5281/zenodo.24518907"),
+        "stamps the v2025-08-20 release of the key server",
+        None,
+        Some(
+            "The key server is not published as an estate crate — the crates.io \
+             crate named “volta” is another project.",
+        ),
+        None,
+        Some("Not listed — the MCP surface is at design stage."),
+    ),
+    links(
+        "vongola",
+        Some("0.1.1"),
+        None,
+        None,
+        Some("10.5281/zenodo.24517585"),
+        "stamps the v1.0.1 release — no record yet for the v1.1.1 release",
+        Some(("vongola-mcp", "1.1.1")),
+        None,
+        Some("1.1.1"),
+        staged_note!("0.1.1"),
+    ),
+];
+
+/// The publication links for one roster slug, if the roster carries it.
+pub fn mcp_links(slug: &str) -> Option<&'static McpLinks> {
+    MCP_LINKS.iter().find(|l| l.slug == slug)
+}
 
 /// The page data for one roster name, if the roster carries it.
 pub fn mcp_detail(slug: &str) -> Option<&'static McpDetail> {
@@ -578,6 +1218,7 @@ fn ComplianceSection(slug: &'static str) -> impl IntoView {
 fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoView {
     let name = server.name;
     let display = mcp_display_name(name);
+    let links = mcp_links(detail.slug);
     view! {
         <Title text=format!("{display} MCP - Qompass AI") />
         <section class="page mcp-page">
@@ -596,6 +1237,19 @@ fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoV
                                 <td>"Standing"</td>
                                 <td>{server.detail}</td>
                             </tr>
+                            {links.map(|l| {
+                                view! {
+                                    <tr>
+                                        <td>"Version"</td>
+                                        <td>
+                                            {l.version.map_or_else(
+                                                || l.version_note.unwrap_or("").to_string(),
+                                                |v| format!("{v} — version of record (server.json)"),
+                                            )}
+                                        </td>
+                                    </tr>
+                                }
+                            })}
                             {server
                                 .href
                                 .map(|href| {
@@ -607,7 +1261,70 @@ fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoV
                                             </td>
                                         </tr>
                                     }
+                                    .into_any()
+                                })
+                                .or_else(|| {
+                                    links.and_then(|l| l.source_note).map(|note| {
+                                        view! {
+                                            <tr>
+                                                <td>"Source"</td>
+                                                <td>{note}</td>
+                                            </tr>
+                                        }
+                                        .into_any()
+                                    })
                                 })}
+                            {links.map(|l| {
+                                view! {
+                                    <tr>
+                                        <td>"DOI"</td>
+                                        <td>
+                                            {l.doi
+                                                .map(|doi| {
+                                                    view! {
+                                                        <span>
+                                                            <a href=format!("https://doi.org/{doi}")>
+                                                                {doi}
+                                                            </a>
+                                                            {" — "}
+                                                            {l.doi_note}
+                                                        </span>
+                                                    }
+                                                    .into_any()
+                                                })
+                                                .unwrap_or_else(|| {
+                                                    view! { <span>{l.doi_note}</span> }.into_any()
+                                                })}
+                                        </td>
+                                    </tr>
+                                }
+                            })}
+                            {links.map(|l| {
+                                view! {
+                                    <tr>
+                                        <td>"crates.io"</td>
+                                        <td>
+                                            {l.crates
+                                                .map(|(crate_name, crate_version)| {
+                                                    view! {
+                                                        <a
+                                                            href=format!(
+                                                                "https://crates.io/crates/{crate_name}",
+                                                            )
+                                                        >
+                                                            {format!("{crate_name} {crate_version}")}
+                                                        </a>
+                                                    }
+                                                    .into_any()
+                                                })
+                                                .unwrap_or_else(|| {
+                                                    view! { <span>{l.crates_note.unwrap_or("")}</span> }
+                                                        .into_any()
+                                                })}
+                                        </td>
+                                    </tr>
+                                }
+                            })}
                             {server
                                 .registry
                                 .map(|href| {
@@ -616,14 +1333,44 @@ fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoV
                                             <td>"Registry"</td>
                                             <td>
                                                 <a href=href>"MCP Registry"</a>
+                                                {links
+                                                    .and_then(|l| l.registry_listed)
+                                                    .map(|listed| {
+                                                        format!(" — lists {listed} (latest)")
+                                                    })}
+                                                {links
+                                                    .and_then(|l| l.registry_note)
+                                                    .map(|note| format!(". {note}"))}
                                             </td>
                                         </tr>
                                     }
+                                    .into_any()
+                                })
+                                .or_else(|| {
+                                    links.and_then(|l| l.registry_note).map(|note| {
+                                        view! {
+                                            <tr>
+                                                <td>"Registry"</td>
+                                                <td>{note}</td>
+                                            </tr>
+                                        }
+                                        .into_any()
+                                    })
                                 })}
                         </tbody>
                     </table>
                 </div>
             </figure>
+            {crate::pages::diagrams::mcp_diagram(detail.slug).map(|svg| {
+                view! {
+                    <figure class="study-graphic">
+                        {svg}
+                        <figcaption class="study-graphic-caption">
+                            {crate::pages::diagrams::mcp_caption(detail.slug)}
+                        </figcaption>
+                    </figure>
+                }
+            })}
             <h2>"Connect"</h2>
             {detail
                 .launch
@@ -730,6 +1477,31 @@ mod tests {
             let slug = mcp_slug(s.name);
             assert!(mcp_detail(&slug).is_some(), "{}", s.name);
             assert!(mcp_server(&slug).is_some(), "{}", s.name);
+        }
+    }
+
+    #[test]
+    fn every_roster_server_has_links_and_a_diagram() {
+        assert_eq!(MCP_LINKS.len(), MCP_SERVERS.len());
+        for s in MCP_SERVERS {
+            let slug = mcp_slug(s.name);
+            let l = mcp_links(&slug).unwrap_or_else(|| panic!("{}", s.name));
+            assert!(!l.doi_note.is_empty(), "{}", s.name);
+            if let Some(doi) = l.doi {
+                assert!(doi.starts_with("10.5281/zenodo."), "{}: {doi}", s.name);
+            }
+            if l.version.is_none() {
+                assert!(l.version_note.is_some(), "{}", s.name);
+            }
+            if l.crates.is_none() {
+                assert!(l.crates_note.is_some(), "{}", s.name);
+            }
+            if l.registry_listed.is_none() {
+                assert!(l.registry_note.is_some(), "{}", s.name);
+            }
+            assert!(crate::pages::diagrams::mcp_has_diagram(&slug), "{}", s.name);
+            assert!(!crate::pages::diagrams::mcp_caption(&slug).is_empty(), "{}", s.name);
+            assert!(crate::pages::diagrams::known(&format!("mcp-{slug}")), "{}", s.name);
         }
     }
 

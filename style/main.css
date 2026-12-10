@@ -2668,6 +2668,51 @@ a.download-box .download-state {
   margin: 0 auto 0.7rem;
   max-width: 54rem;
 }
+/* — Standards bands: each band is a collapsible section with a
+   centred heading; its cards fill the width in a responsive grid
+   that falls back to one column on narrow screens. — */
+.ts-band {
+  margin: 0 0 1.4rem;
+}
+.ts-band-summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.3rem 0 0.1rem;
+  text-align: center;
+}
+.ts-band-summary::-webkit-details-marker {
+  display: none;
+}
+.ts-band-summary .band-label {
+  margin: 0;
+}
+.ts-band-summary::after {
+  color: var(--brass);
+  content: "▾";
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.ts-band[open ] > .ts-band-summary::after {
+  transform: rotate(180deg);
+}
+.ts-band .on-ai-note {
+  margin-inline: auto;
+  max-width: 46rem;
+  text-align: center;
+}
+.ts-band-grid {
+  align-items: start;
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  margin-top: 1rem;
+}
+.ts-band-grid > .ts-chapter {
+  margin: 0;
+  max-width: none;
+  width: 100%;
+}
 .ts-summary {
   align-items: center;
   cursor: pointer;
@@ -4101,6 +4146,11 @@ a.download-box .download-state {
   padding: 0.35rem 0.6rem;
   cursor: pointer;
   white-space: nowrap;
+}
+.stepper-prev:disabled,
+.stepper-next:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 .stepper-range {
   flex: 1;

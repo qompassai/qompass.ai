@@ -7,17 +7,72 @@ newest first and capped at 100 works. Rust string literals are emitted via
 json.dumps, whose escaping is compatible for our content.
 """
 import json
+import re
 import sys
 import urllib.request
 
 ORCID = sys.argv[1] if len(sys.argv) > 1 else "0000-0002-0302-4812"
 URL = f"https://pub.orcid.org/v3.0/{ORCID}/works"
 
+# DOIs ORCID carries (via its Web of Science / Publons feed) that no
+# registry resolves — Crossref, DataCite, and doi.org all return 404
+# for them (checked 2026-11-24). Emitting one would put a dead DOI
+# link on the page, so the doi field is blanked for exactly these and
+# the works fall back to their record URLs. Matched case-insensitively:
+# DOIs are case-insensitive and the record's casing varies.
+UNRESOLVED_DOIS = {
+    "10.1136/jim-2022-erm.154",
+    "10.1136/jim-2022-erm.224",
+    "10.1136/jim-2022-mw.79",
+}
+
 
 def fetch(url: str) -> dict:
     req = urllib.request.Request(url, headers={"Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.load(resp)
+
+
+def title_key(title: str) -> str:
+    """Identity key for a work: case, punctuation, and quoting are not
+    distinctions (the same talk deposited twice differs exactly there)."""
+    return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+
+
+def record_rank(w: dict) -> tuple:
+    """Which record of the same work to keep, best first: a record with a
+    real venue (not the type echoed back) over one without; a typed work
+    over 'other'; a publisher DOI over a ResearchGate deposit DOI
+    (10.13140); then the later year."""
+    real_venue = bool(w["venue"]) and w["venue"] != w["kind"] and w["venue"] != "other"
+    kind_rank = {"journal-article": 0, "lecture-speech": 1, "data-set": 2, "preprint": 3}.get(w["kind"], 4)
+    rg_doi = w["doi"].lower().startswith("10.13140/")
+    try:
+        year = int(w["year"] or 0)
+    except ValueError:
+        year = 0
+    return (0 if real_venue else 1, kind_rank, 1 if rg_doi else 0, -year)
+
+
+def dedupe(works: list) -> list:
+    """Collapse records of the same work. ORCID groups works by shared
+    external identifiers, so one work deposited under two different DOIs
+    arrives as two groups and would render as two cards."""
+    best = {}
+    order = []
+    for w in works:
+        key = title_key(w["title"])
+        if key not in best:
+            best[key] = w
+            order.append(key)
+        elif record_rank(w) < record_rank(best[key]):
+            print(f"dedupe: dropping {best[key]['title']!r} ({best[key]['year']}, {best[key]['doi'] or 'no DOI'}) "
+                  f"in favour of {w['title']!r} ({w['year']}, {w['doi'] or 'no DOI'})")
+            best[key] = w
+        else:
+            print(f"dedupe: dropping {w['title']!r} ({w['year']}, {w['doi'] or 'no DOI'}) "
+                  f"in favour of {best[key]['title']!r} ({best[key]['year']}, {best[key]['doi'] or 'no DOI'})")
+    return [best[key] for key in order]
 
 
 def main() -> int:
@@ -61,6 +116,8 @@ def main() -> int:
                 if url.startswith(prefix):
                     doi = url[len(prefix):]
                     break
+        if doi.lower() in UNRESOLVED_DOIS:
+            doi = ""
         works.append(
             {
                 "title": title,
@@ -71,6 +128,7 @@ def main() -> int:
                 "kind": work_type,
             }
         )
+    works = dedupe(works)
     works.sort(key=lambda x: x["year"], reverse=True)
     works = works[:100]
 

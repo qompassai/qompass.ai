@@ -30,6 +30,18 @@
   "kind": "MCP Server"
  },
  {
+  "title": "bacchetta (MCP server)",
+  "url": "/solutions/mcp/bacchetta",
+  "summary": "Remote device provisioning — inventory, diagnostics, and operator-gated installs for the household fleet",
+  "kind": "MCP Server"
+ },
+ {
+  "title": "blender-gate (MCP server)",
+  "url": "/solutions/mcp/blender-gate",
+  "summary": "Live Blender control — read tools, a session lock, and an audited code-execution gate",
+  "kind": "MCP Server"
+ },
+ {
   "title": "bloch (MCP server)",
   "url": "/solutions/mcp/bloch",
   "summary": "Roadmaps, lessons, and memory — the estate's learning record",
@@ -51,6 +63,12 @@
   "title": "bunker (MCP server)",
   "url": "/solutions/mcp/bunker",
   "summary": "Signed-manifest executor for consequential actions",
+  "kind": "MCP Server"
+ },
+ {
+  "title": "cartone (MCP server)",
+  "url": "/solutions/mcp/cartone",
+  "summary": "Generation broker — job queue and per-job cost ledger over image, video, and TTS routes",
   "kind": "MCP Server"
  },
  {
@@ -84,6 +102,18 @@
   "kind": "MCP Server"
  },
  {
+  "title": "meister (MCP server)",
+  "url": "/solutions/mcp/meister",
+  "summary": "SFW game maker — authoring and project state for SFW games",
+  "kind": "MCP Server"
+ },
+ {
+  "title": "overrule (MCP server)",
+  "url": "/solutions/mcp/overrule",
+  "summary": "Project memory for coding agents — decisions, lessons, tasks, and provenance as a graph",
+  "kind": "MCP Server"
+ },
+ {
   "title": "periscope (MCP server)",
   "url": "/solutions/mcp/periscope",
   "summary": "Neovim broker — editor state, LSP/DAP, shared attention",
@@ -102,9 +132,15 @@
   "kind": "MCP Server"
  },
  {
+  "title": "pratique (MCP server)",
+  "url": "/solutions/mcp/pratique",
+  "summary": "Enforcement gate — a pure decide() core over lane-separated rule packs",
+  "kind": "MCP Server"
+ },
+ {
   "title": "seahawk (MCP server)",
   "url": "/solutions/mcp/seahawk",
-  "summary": "Broker for Unreal Engine's MCP server — curated surface, computer use",
+  "summary": "Automation broker for engines and GUIs — Unreal and Blender today, curated surface, computer use",
   "kind": "MCP Server"
  },
  {
@@ -402,10 +438,34 @@
   "kind": "Solution — App"
  },
  {
-  "title": "Vongola",
-  "url": "/solutions/vongola",
-  "summary": "A secure, performant reverse-proxy server for your deep tech needs.",
-  "kind": "Solution — App"
+  "title": "Bacchetta",
+  "url": "/solutions/bacchetta",
+  "summary": "Remote device provisioning — inventory, diagnostics, and operator-gated installs for the household fleet: reads ungated, every mutation through a pure decide() gate, iOS served by a real MDM.",
+  "kind": "Solution — MCP Server"
+ },
+ {
+  "title": "Bloch",
+  "url": "/solutions/bloch",
+  "summary": "Roadmaps, lessons, and memory — the estate's learning record: lessons_search and the memory_propose / memory_promote gate for the fleet's lessons.",
+  "kind": "Solution — MCP Server"
+ },
+ {
+  "title": "Broadside",
+  "url": "/solutions/broadside",
+  "summary": "This website as a tool — deterministic build, verify, and deploy for qompass.ai: signed JWKS, receipts, and the honeypot.",
+  "kind": "Solution — MCP Server"
+ },
+ {
+  "title": "Buccaneer",
+  "url": "/solutions/buccaneer",
+  "summary": "Security-assessment engine — rose-first, chains into fathom: an autonomous penetration-testing agent in Rust — rose-local models by default, deterministic authorization gates, MCP-native, no telemetry.",
+  "kind": "Solution — MCP Server"
+ },
+ {
+  "title": "Cartone",
+  "url": "/solutions/cartone",
+  "summary": "Generation broker — a job queue and per-job cost ledger over image, video, and TTS routes.",
+  "kind": "Solution — MCP Server"
  },
  {
   "title": "Eigenstyle",
@@ -426,9 +486,63 @@
   "kind": "Solution — MCP Server"
  },
  {
+  "title": "Lupin",
+  "url": "/solutions/lupin",
+  "summary": "Revenue alignment across the Qompass and NTRanch lanes: opportunity ledger, capability matching, and pipeline summary.",
+  "kind": "Solution — MCP Server"
+ },
+ {
+  "title": "Meister",
+  "url": "/solutions/meister",
+  "summary": "SFW game maker — authoring and project state for SFW games, with a live lane gate.",
+  "kind": "Solution — MCP Server"
+ },
+ {
+  "title": "Periscope",
+  "url": "/solutions/periscope",
+  "summary": "Neovim broker — a broker into a live Neovim/Diver config: LSP, formatters, linters, DAP, and MATE shared attention.",
+  "kind": "Solution — MCP Server"
+ },
+ {
+  "title": "Phaedrus",
+  "url": "/solutions/phaedrus",
+  "summary": "Research feed — literature-watch findings, watchlist, and revenue-candidate drafts.",
+  "kind": "Solution — MCP Server"
+ },
+ {
   "title": "Phlow MCP Server",
   "url": "/solutions/phlow-mcp-server",
   "summary": "Phlow's MCP server surface: one safe runtime shared with the CLI and TUI, over the MCP wire contract.",
+  "kind": "Solution — MCP Server"
+ },
+ {
+  "title": "Seahawk",
+  "url": "/solutions/seahawk",
+  "summary": "Engine- and GUI-general automation broker — Unreal Engine's built-in MCP server and Blender today: token auth, execute-class default-deny through decide(), append-only op log · lab-only.",
+  "kind": "Solution — MCP Server"
+ },
+ {
+  "title": "Slipway",
+  "url": "/solutions/slipway",
+  "summary": "Release certification — Android build, sign, verify, install, and release with measured certification gates.",
+  "kind": "Solution — MCP Server"
+ },
+ {
+  "title": "Tackle",
+  "url": "/solutions/tackle",
+  "summary": "Editor broker — Unity first, Godot later: a live game-editor broker (a committed batch is exactly one undo step); the server tree is now at 0.4.1.",
+  "kind": "Solution — MCP Server"
+ },
+ {
+  "title": "Theodolite",
+  "url": "/solutions/theodolite",
+  "summary": "Headless LSP bridge — pinned language-server sessions as bounded read tools; read-only by design, no format or lint tools.",
+  "kind": "Solution — MCP Server"
+ },
+ {
+  "title": "Vongola",
+  "url": "/solutions/vongola",
+  "summary": "Read-only operator instrumentation for the Vongola TLS gateway — the secure, performant reverse-proxy server.",
   "kind": "Solution — MCP Server"
  },
  {

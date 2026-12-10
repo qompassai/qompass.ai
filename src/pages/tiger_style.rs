@@ -1,13 +1,18 @@
 //! "Standards" — the standing orders page, `/standards`.
 //!
 //! One editorial page: manifesto, lineage, principles, then all
-//! seventeen language guides as expandable chapters rendered from
-//! `crate::tiger_data` (Matt's own guides, verbatim). Full references
-//! live on quiet per-language pages linked only from their chapter —
-//! the chapter HTML plus seventeen references would push this page
+//! twenty-five guides as expandable chapters rendered from
+//! `crate::tiger_data` (Matt's own guides, verbatim), in two
+//! bands: first the eight for the disciplines that connect,
+//! judge, equip, describe, admit, remember, and allow the
+//! work — MCP servers, harnesses, skills, agent cards, models,
+//! adapters, memory, and authorization gates — then the
+//! seventeen for the languages. Full references
+//! live on quiet per-guide pages linked only from their chapter —
+//! the chapter HTML plus the references would push this page
 //! far past a sane weight. No chapter needs JavaScript: `<details>`
 //! is native, and everything is in the prerendered HTML.
-use crate::tiger_data::{tiger_reference, TIGER_GUIDES};
+use crate::tiger_data::{tiger_reference, TigerGuide, TIGER_GUIDES};
 use leptos::prelude::*;
 use leptos_meta::Title;
 use leptos_router::hooks::use_params_map;
@@ -35,9 +40,19 @@ const ICON_BADGE: &str = r#"<circle class="ts-icon-halo" cx="24" cy="24" r="11" 
 /// Modular's wordmark asset on mojolang.org. WGSL is the
 /// exception: the W3C and the `GPUWeb` group publish a WebGPU
 /// logo but no WGSL mark of its own, so the chapter keeps a
-/// drawn wave glyph rather than borrow WebGPU's.
+/// drawn wave glyph rather than borrow WebGPU's. The discipline
+/// chapters' marks are drawn the same way: harness and MCP in
+/// flat palette tones, and the second-tranche chapters — skills,
+/// agent cards, models, adapters, memory, gates — as simple
+/// drawn glyphs in the same two tones.
 fn icon_glyph(slug: &str) -> &'static str {
     match slug {
+        "adapters" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><rect x="3" y="7" width="13" height="13" rx="2" fill="none" stroke="#5B8CFF" stroke-width="2.1"/><rect x="9" y="3" width="12" height="12" rx="2" fill="#5FF2C0"/><path d="M15 6.5v5M12.5 9h5" stroke="#0A1220" stroke-width="1.8" stroke-linecap="round"/></g>"##
+        }
+        "agent-cards" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="#5B8CFF" stroke-width="2.1"/><circle cx="8" cy="10" r="1.8" fill="#5FF2C0"/><path d="M12 10h5.5M6.5 15.5h11" stroke="#5FF2C0" stroke-width="1.8" stroke-linecap="round"/></g>"##
+        }
         "aseprite" => {
             r#"<g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M4.006 0v1.6h15.988V0zm15.988 1.6v1.6h1.6V1.6zm1.6 1.6v14.4h-1.6v1.6H4.006v-1.6h-1.6V3.2H.809v17.6h1.599v1.6h1.599V24h15.988v-1.6h1.6v-1.6h1.598V3.2zm-19.187 0h1.599V1.6h-1.6zm4.796 3.2v6.4h1.6V6.4zm7.995 0v6.4h1.599V6.4z"/></g>"#
         }
@@ -50,14 +65,29 @@ fn icon_glyph(slug: &str) -> &'static str {
         "cpp" => {
             r#"<g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></g>"#
         }
+        "gates" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><path d="M5 4v16M19 4v16" stroke="#5B8CFF" stroke-width="2.4" stroke-linecap="round"/><path d="M5 9h14" stroke="#5B8CFF" stroke-width="2.1"/><path d="M8.6 15.2l2.3 2.3 4.5-5" fill="none" stroke="#5FF2C0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>"##
+        }
         "go" => {
             r#"<g transform="translate(12.75,12.59) scale(0.9375)"><path fill="url(#ts-icon-grad)" d="M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.285.244 1.905-.07.923-.48 1.425-1.228 1.484-2.233z"/></g>"#
+        }
+        "harness" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><path d="M8.5 3.5H5.5a2 2 0 0 0-2 2v3" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linecap="round"/><path d="M15.5 3.5h3a2 2 0 0 1 2 2v3" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linecap="round"/><path d="M8.5 20.5H5.5a2 2 0 0 1-2-2v-3" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linecap="round"/><path d="M15.5 20.5h3a2 2 0 0 0 2-2v-3" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linecap="round"/><path d="M8.2 12.3l2.6 2.6 5-5.6" fill="none" stroke="#5FF2C0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>"##
         }
         "kotlin" => {
             r#"<g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M24 24H0V0h24L12 12Z"/></g>"#
         }
         "lua" => {
             r#"<g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M.38 10.377l-.272-.037c-.048.344-.082.695-.101 1.041l.275.016c.018-.34.051-.682.098-1.02zM4.136 3.289l-.184-.205c-.258.232-.509.48-.746.734l.202.188c.231-.248.476-.49.728-.717zM5.769 2.059l-.146-.235c-.296.186-.586.385-.863.594l.166.219c.27-.203.554-.399.843-.578zM1.824 18.369c.185.297.384.586.593.863l.22-.164c-.205-.271-.399-.555-.58-.844l-.233.145zM1.127 16.402l-.255.104c.129.318.274.635.431.943l.005.01.245-.125-.005-.01c-.153-.301-.295-.611-.421-.922zM.298 9.309l.269.063c.076-.332.168-.664.272-.986l-.261-.087c-.108.332-.202.672-.28 1.01zM.274 12.42l-.275.01c.012.348.04.699.083 1.043l.273-.033c-.042-.336-.069-.68-.081-1.02zM.256 14.506c.073.34.162.682.264 1.014l.263-.08c-.1-.326-.187-.658-.258-.99l-.269.056zM11.573.275L11.563 0c-.348.012-.699.039-1.044.082l.034.273c.338-.041.68-.068 1.02-.08zM23.221 8.566c.1.326.186.66.256.992l.27-.059c-.072-.34-.16-.682-.262-1.014l-.264.081zM17.621 1.389c-.309-.164-.627-.314-.947-.449l-.107.252c.314.133.625.281.926.439l.128-.242zM15.693.572c-.332-.105-.67-.199-1.01-.277l-.063.268c.332.076.664.168.988.273l.085-.264zM6.674 1.545c.298-.15.606-.291.916-.418L7.486.873c-.317.127-.632.272-.937.428l-.015.008.125.244.015-.008zM23.727 11.588l.275-.01a11.797 11.797 0 0 0-.082-1.045l-.273.033c.041.338.068.682.08 1.022zM13.654.105c-.346-.047-.696-.08-1.043-.098l-.014.273c.339.018.683.051 1.019.098l.038-.273zM9.544.527l-.058-.27c-.34.072-.681.16-1.014.264l.081.262c.325-.099.659-.185.991-.256zM1.921 5.469l.231.15c.185-.285.384-.566.592-.834l-.217-.17c-.213.276-.417.563-.606.854zM.943 7.318l.253.107c.132-.313.28-.625.439-.924l-.243-.128c-.163.307-.314.625-.449.945zM18.223 21.943l.145.234c.295-.186.586-.385.863-.594l-.164-.219c-.272.204-.557.4-.844.579zM21.248 19.219l.217.17c.215-.273.418-.561.607-.854l-.23-.148c-.186.285-.385.564-.594.832zM19.855 20.715l.184.203c.258-.23.51-.479.746-.732l-.201-.188c-.23.248-.477.488-.729.717zM22.359 17.504l.244.129c.162-.307.314-.625.449-.945l-.254-.107a11.27 11.27 0 0 1-.439.923zM23.617 13.629l.273.039c.049-.346.082-.695.102-1.043l-.275-.014c-.018.338-.051.682-.1 1.018zM23.156 15.621l.264.086c.107-.332.201-.67.279-1.01l-.268-.063c-.077.333-.169.665-.275.987zM22.453 6.672c.154.303.297.617.424.932l.256-.104c-.131-.322-.277-.643-.436-.953l-.244.125zM8.296 23.418c.331.107.67.201 1.009.279l.062-.268c-.331-.076-.663-.168-.986-.273l-.085.262zM10.335 23.889c.345.049.696.082 1.043.102l.014-.275c-.339-.018-.682-.051-1.019-.098l-.038.271zM17.326 22.449c-.303.154-.613.297-.926.424l.104.256c.318-.131.639-.275.947-.434l.004-.002-.123-.246-.006.002zM4.613 21.467c.274.213.562.418.854.605l.149-.23c-.285-.184-.565-.385-.833-.592l-.17.217zM12.417 23.725l.009.275c.348-.014.699-.041 1.045-.084l-.035-.271c-.336.041-.68.068-1.019.08zM6.37 22.604c.307.162.625.314.946.449l.107-.254c-.313-.133-.624-.279-.924-.439l-.129.244zM3.083 20.041c.233.258.48.51.734.746l.188-.201c-.249-.23-.49-.477-.717-.729l-.205.184zM14.445 23.475l.059.27c.34-.074.68-.162 1.014-.266l-.082-.262c-.325.099-.659.185-.991.258zM21.18.129A2.689 2.689 0 1 0 21.18 5.507 2.689 2.689 0 1 0 21.18.129zM15.324 15.447c0 .471.314.66.852.66.67 0 1.297-.396 1.297-1.016v-.645c-.23.107-.379.141-1.107.24-.735.109-1.042.306-1.042.761zM12 2.818c-5.07 0-9.18 4.109-9.18 9.18 0 5.068 4.11 9.18 9.18 9.18 5.07 0 9.18-4.111 9.18-9.18 0-5.07-4.11-9.18-9.18-9.18zm-2.487 13.77H5.771v-6.023h.769v5.346h2.974v.677zm4.13 0h-.619v-.67c-.405.57-.811.793-1.446.793-.843 0-1.38-.463-1.38-1.182v-3.271h.686v3c0 .52.347.85.893.85.719 0 1.181-.578 1.181-1.461v-2.389h.686v4.33zm-.53-8.393c0-1.484 1.205-2.689 2.689-2.689s2.688 1.205 2.688 2.689-1.203 2.688-2.688 2.688-2.689-1.203-2.689-2.688zm5.567 7.856v.52c-.223.059-.33.074-.471.074-.34 0-.637-.238-.711-.57-.381.406-.918.637-1.471.637-.877 0-1.422-.463-1.422-1.248 0-.527.256-.916.76-1.123.266-.107.414-.141 1.389-.264.545-.066.719-.191.719-.48v-.182c0-.412-.348-.645-.967-.645-.645 0-.957.24-1.016.77h-.693c.041-1 .686-1.404 1.734-1.404 1.066 0 1.627.412 1.627 1.182v2.412c0 .215.133.338.373.338.041-.002.074-.002.149-.017z"/></g>"#
+        }
+        "mcp" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><circle cx="4.8" cy="12" r="3" fill="#5B8CFF"/><rect x="7.8" y="10.9" width="7.4" height="2.2" fill="#5B8CFF"/><rect x="15.2" y="8" width="6.6" height="8" rx="1.5" fill="#5FF2C0"/></g>"##
+        }
+        "memory" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><rect x="4" y="4" width="16" height="4.4" rx="1.6" fill="#5FF2C0"/><rect x="4" y="9.8" width="16" height="4.4" rx="1.6" fill="#5B8CFF"/><rect x="4" y="15.6" width="16" height="4.4" rx="1.6" fill="#5B8CFF" opacity=".45"/></g>"##
+        }
+        "models" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><path d="M12 3.2l7.6 4.4v8.8L12 20.8l-7.6-4.4V7.6z" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="#5FF2C0"/></g>"##
         }
         "mojo" => {
             r##"<g transform="translate(-37.23,11.4) scale(0.86)"><path d="M79.2321 12.6961C79.4347 13.4689 78.572 14.293 78.572 14.293C78.572 14.293 76.9992 15.2958 77.306 10.993C77.6128 6.69032 70.5651 2.46143 70.5651 2.46143C70.5651 2.46143 70.6053 2.8716 70.5632 5.708C70.5102 9.27747 68.3808 8.05374 68.3808 8.05374C66.2492 10.253 66.443 15.2195 66.443 15.2195C63.8042 17.4671 63.7117 12.794 63.7117 12.794C63.7117 12.794 58.6875 17.6808 64.0605 22.9161C64.0605 22.9161 64.8484 23.6746 63.5892 23.4332C62.6912 23.2612 62.4883 22.9151 62.4883 22.9151C62.4883 22.9151 62.6597 25.0822 68.9953 26.4386C69.1182 26.4626 71.0873 26.836 73.3114 26.4086C78.192 25.3528 79.044 23.3911 79.044 23.3911C79.044 23.3911 78.9407 23.5682 78.1309 23.6473C77.2606 23.7323 78.0077 22.9241 78.0077 22.9241C83.742 19.4562 79.0296 11.9232 79.2321 12.6961Z" fill="#7C5CFF"/><path d="M77.1449 19.8332C78.2872 18.1103 77.4129 16.8261 77.4129 16.8261C75.6233 17.7119 75.0885 17.0924 74.9299 16.5903C74.8672 16.3915 74.8566 16.1804 74.893 15.9757C76.0545 9.43627 71.5631 5.90137 71.6754 6.77467C71.7095 7.03869 71.6623 7.38522 71.5792 7.74106C71.3829 8.58355 71.0078 9.37699 70.4966 10.0858C69.7926 11.0621 68.5203 13.1564 67.8277 16.307C66.8364 20.8171 63.9854 17.5515 63.9854 17.5515C63.9854 17.5515 62.3149 23.0489 69.122 26.4613C69.5229 26.5285 70.7915 26.7047 72.3209 26.5521C76.7936 24.5257 78.3996 20.5673 78.3996 20.5673C78.3996 20.5673 76.0026 21.556 77.1449 19.8332Z" fill="#5B8CFF"/><path d="M75.5851 18.6611C75.5858 18.6593 75.5862 18.6587 75.5862 18.6587L75.5851 18.6611Z" fill="#C9A227"/><path d="M75.5851 18.6611C75.5619 18.7183 75.0823 19.8392 73.3031 20.1241C71.4773 20.4163 72.2797 14.2892 72.2797 14.2892C67.7901 16.3366 68.6239 21.148 68.6239 21.148C68.6239 21.148 67.9066 21.8144 66.9881 21.1471C66.6761 20.9205 67.3591 25.0131 70.2929 26.5885C70.8374 26.6215 71.5174 26.6282 72.2609 26.5577C74.2807 25.206 75.3565 20.9686 75.3565 20.9686L74.43 21.5194L75.5851 18.6611Z" fill="#C9A227"/><path d="M62.6954 12.1968C62.6954 12.1968 62.4336 9.97873 63.7164 8.99973C63.9168 8.84671 64.0519 8.72262 64.1507 8.49529C64.2313 8.31058 64.3562 8.01702 64.2955 7.79726C64.1439 7.24686 66.0057 10.2918 62.6954 12.1968Z" fill="#7C5CFF"/><path d="M72.2747 26.5567C73.0905 25.7316 74.1795 22.4334 74.1795 22.4334C74.1795 22.4334 73.9436 23.1091 73.0634 23.0197C71.8528 22.8964 71.189 19.7913 71.189 19.7913C71.189 19.7913 70.1815 22.431 69.9699 22.8221C69.5243 23.6458 68.7019 22.8213 68.7019 22.8213C68.4836 24.1635 70.2186 26.0874 70.7166 26.6077C71.1783 26.6203 71.708 26.611 72.2747 26.5567Z" fill="#E8EEF7"/></g>"##
@@ -79,6 +109,9 @@ fn icon_glyph(slug: &str) -> &'static str {
         }
         "scala" => {
             r#"<g transform="translate(13.25,13.25) scale(0.8958)"><path fill="url(#ts-icon-grad)" d="M4.589 24c4.537 0 13.81-1.516 14.821-3v-5.729c-.957 1.408-10.284 2.912-14.821 2.912V24zM4.589 16.365c4.537 0 13.81-1.516 14.821-3V7.636c-.957 1.408-10.284 2.912-14.821 2.912v5.817zM4.589 8.729c4.537 0 13.81-1.516 14.821-3V0C18.453 1.408 9.126 2.912 4.589 2.912v5.817z"/></g>"#
+        }
+        "skills" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9z" fill="#5FF2C0"/><circle cx="18.6" cy="17.6" r="1.7" fill="#5B8CFF"/></g>"##
         }
         "typescript" => {
             r#"<g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></g>"#
@@ -103,13 +136,20 @@ fn icon_glyph(slug: &str) -> &'static str {
 /// chapter as the lead instead and its header is name-only.
 fn chapter_headline(slug: &str) -> Option<&'static str> {
     match slug {
+        "adapters" => Some("Safety-first adapters — provenance pinned before training, datasets frozen by hash, and identity settled by a measured bar that has failed every contender put to it."),
+        "agent-cards" => Some("Safety-first agent cards — valid against the A2A standard, truthful about the server behind them, and held to the join invariant by test."),
         "aseprite" => Some("Safety-first Aseprite — headless CLI and Lua pipelines with explicit contracts, version guards, and every flag verified against official docs."),
         "bash" => Some("Safety-first Bash — strict mode, every expansion quoted, bounds on every loop and retry, and exit statuses checked, never assumed."),
         "c" => Some("Safety-first C — explicit contracts, checked bounds, and disciplined manual ownership, hardened against overflow and use-after-free."),
         "cpp" => Some("Safety-first C++ — C++23 with contracts first, std::expected for validation, Rule-of-Zero RAII ownership, and one explicit exception policy."),
+        "gates" => Some("Safety-first authorization gates — one pure decide() function, fail-closed, every failure named, and no override parameter anywhere."),
         "go" => Some("Safety-first Go — errors as values, panic reserved for broken contracts, and goroutines, queues, and retries bounded by named limits."),
+        "harness" => Some("Safety-first harnesses — verdicts taken from outside the system under test, planted controls in every session, and every run bounded."),
         "kotlin" => Some("Safety-first Kotlin — contracts that name threading and lifecycle, sealed result types for expected failures, and budgeted resources."),
         "lua" => Some("Safety-first Lua — the runtime named up front, validation by nil-plus-error returns, no bare pcall, and every loop bounded."),
+        "mcp" => Some("Safety-first MCP servers — one domain per server, a bounded tool surface, complete schemas, and every tool annotated from birth."),
+        "memory" => Some("Safety-first fleet memory — birth metadata from birth, labels from a closed set, and promotion only through the gate."),
+        "models" => Some("Safety-first model intake — no artefact loads before the gate, suspicious blocks, and every exception is an adjudication on record."),
         "mojo" => Some("Safety-first Mojo — pinned compiler and libraries, never a moving nightly, typed errors, and recorded evidence for every accelerator target."),
         "nix" => Some("Safety-first Nix — pure evaluation, explicit inputs, and pinned sources, validated by a pinned toolchain."),
         "odin" => Some("Safety-first Odin — explicit allocators on every procedure, typed error returns, and contracts that state ownership and failure behavior."),
@@ -117,6 +157,7 @@ fn chapter_headline(slug: &str) -> Option<&'static str> {
         "python" => Some("Safety-first Python — typed signatures, precise domain exceptions, bounded I/O and retries, and validation that survives python -O."),
         "rust" => Some("Safety-first Rust — pinned toolchain, typed errors over panics, an owner for every allocation and task, and bounds with units."),
         "scala" => Some("Safety-first Scala — total functions over ADTs, input parsed into validated domain values, effect discipline, and bounded executors and queues."),
+        "skills" => Some("Safety-first skills — thin capabilities start as skills, graduate to servers only on evidence, and carry their outcome history with them."),
         "typescript" => Some("Safety-first TypeScript under the strict profile — explicit contracts, strict null handling, and bounded async work."),
         "wgsl" => Some("Safety-first WGSL — explicit shader contracts, 16-byte uniform alignment, naga validation, and portability proven on every target backend."),
         "zig" => Some("Safety-first Zig — explicit allocators, documented error unions, comptime proofs, and tests run in Debug and ReleaseSafe alike."),
@@ -131,6 +172,14 @@ fn chapter_headline(slug: &str) -> Option<&'static str> {
 /// it fits. Every URL verified live when this list was written.
 fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
     match slug {
+        "adapters" => &[
+            ("LoRA — Low-Rank Adaptation (Hu et al.)", "https://arxiv.org/abs/2106.09685"),
+            ("PEFT documentation", "https://huggingface.co/docs/peft"),
+        ],
+        "agent-cards" => &[
+            ("A2A Protocol", "https://a2a-protocol.org/"),
+            ("A2A Inspector", "https://github.com/a2aproject/a2a-inspector"),
+        ],
         "aseprite" => &[
             ("Aseprite", "https://www.aseprite.org/"),
             ("Aseprite CLI docs", "https://www.aseprite.org/docs/cli/"),
@@ -147,12 +196,33 @@ fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
             ("C++ reference (cppreference)", "https://en.cppreference.com/w/cpp"),
             ("C++ Core Guidelines", "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"),
         ],
+        "gates" => &[
+            ("phlow — the agent runtime", "https://github.com/qompassai/phlow"),
+            ("Kani — the Rust verifier", "https://model-checking.github.io/kani/"),
+            ("Cedar policy language", "https://www.cedarpolicy.com/"),
+        ],
         "go" => &[("Go documentation", "https://go.dev/doc/"), ("Effective Go", "https://go.dev/doc/effective_go")],
+        "harness" => &[
+            ("lm-evaluation-harness", "https://github.com/EleutherAI/lm-evaluation-harness"),
+            ("Inspect AI", "https://inspect.aisi.org.uk/"),
+            ("SWE-bench", "https://www.swebench.com/"),
+        ],
         "kotlin" => &[
             ("Kotlin documentation", "https://kotlinlang.org/docs/home.html"),
             ("Kotlin standard library", "https://kotlinlang.org/api/latest/jvm/stdlib/"),
         ],
         "lua" => &[("Lua 5.4 reference manual", "https://www.lua.org/manual/5.4/"), ("LuaJIT", "https://luajit.org/")],
+        "mcp" => &[
+            ("Model Context Protocol", "https://modelcontextprotocol.io/"),
+            ("MCP specification", "https://modelcontextprotocol.io/specification/2025-06-18"),
+            ("Rust SDK — rmcp", "https://github.com/modelcontextprotocol/rust-sdk"),
+            ("MCP Inspector", "https://github.com/modelcontextprotocol/inspector"),
+        ],
+        "memory" => &[("Letta", "https://www.letta.com/"), ("Zep", "https://www.getzep.com/")],
+        "models" => &[
+            ("Safetensors", "https://huggingface.co/docs/safetensors"),
+            ("GGUF format", "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md"),
+        ],
         "mojo" => &[
             ("Mojo documentation", "https://docs.modular.com/mojo/"),
             ("Mojo manual", "https://docs.modular.com/mojo/manual/"),
@@ -182,6 +252,7 @@ fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
             ("Scala documentation", "https://docs.scala-lang.org/"),
             ("Scala 3 Book", "https://docs.scala-lang.org/scala3/book/introduction.html"),
         ],
+        "skills" => &[("Agent Skills", "https://agentskills.io/")],
         "typescript" => {
             &[("TypeScript documentation", "https://www.typescriptlang.org/docs/"), ("Biome", "https://biomejs.dev/")]
         }
@@ -192,6 +263,87 @@ fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
             ("TigerStyle", "https://tigerstyle.dev/"),
         ],
         _ => &[],
+    }
+}
+
+/// The eight AI disciplines among the guides.
+///
+/// MCP servers connect models to the world; harnesses judge
+/// the work; and skills, agent cards, models, adapters,
+/// memory, and authorization gates govern how the work is
+/// equipped, described, admitted, trained, remembered, and
+/// allowed. On the page they band first, ahead of the languages.
+fn is_ai_guide(slug: &str) -> bool {
+    matches!(slug, "adapters" | "agent-cards" | "gates" | "harness" | "mcp" | "memory" | "models" | "skills")
+}
+
+/// One chapter card — badge, name, headline, and the guide body
+/// in a native `<details>` — rendered identically in both bands.
+fn chapter_card(g: &'static TigerGuide) -> impl IntoView {
+    let headline = chapter_headline(g.slug);
+    let lead = headline.is_none().then_some(g.scope);
+    let icon = format!("{ICON_BADGE}{}", icon_glyph(g.slug));
+    let refs = chapter_references(g.slug)
+        .iter()
+        .enumerate()
+        .map(|(i, &(label, url))| {
+            view! {
+                {(i > 0)
+                    .then(|| {
+                        view! { <span class="ts-ref-sep">" · "</span> }
+                    })}
+                <a href={url} rel="external">{label}</a>
+            }
+        })
+        .collect_view();
+    view! {
+        <details class="ts-chapter" id={format!("chapter-{}", g.slug)}>
+            <summary class="ts-summary">
+                <svg
+                    class="ts-icon"
+                    viewBox="0 0 48 48"
+                    aria-hidden="true"
+                    inner_html={icon}
+                ></svg>
+                <span class="ts-lang">{g.name}</span>
+                {headline
+                    .map(|h| {
+                        view! { <span class="ts-headline">{h}</span> }
+                    })}
+            </summary>
+            <div class="ts-guide">
+                {lead
+                    .map(|scope| {
+                        view! { <p class="ts-lead">{scope}</p> }
+                    })}
+                {crate::pages::diagrams::chapter_diagram(g.slug)
+                    .map(|svg| {
+                        view! {
+                            <figure class="study-graphic">
+                                {svg}
+                                <figcaption class="study-graphic-caption">
+                                    {crate::pages::diagrams::chapter_caption(g.slug)}
+                                </figcaption>
+                            </figure>
+                        }
+                    })}
+                <div inner_html={g.html}></div>
+                <p class="ts-refs">
+                    <span class="ts-refs-label">"References"</span>
+                    {refs}
+                </p>
+            </div>
+            {(g.has_reference)
+                .then(|| {
+                    view! {
+                        <p class="ts-ref-link">
+                            <a href={format!("/standards/{}", g.slug)}>
+                                {format!("Read the full {} reference →", g.name)}
+                            </a>
+                        </p>
+                    }
+                })}
+        </details>
     }
 }
 
@@ -339,12 +491,6 @@ pub fn TigerStyle() -> impl IntoView {
                 </div>
             </div>
 
-            <h2 class="band-label">"THE ORDERS, BY LANGUAGE"</h2>
-            <p class="on-ai-note">
-                "Seventeen chapters — the operational core of each language's "
-                "guide, verbatim. Open one and read it here; the full reference "
-                "behind each chapter is one link further, on its own page."
-            </p>
             <svg class="ts-defs" aria-hidden="true">
                 <defs>
                     <linearGradient
@@ -361,65 +507,45 @@ pub fn TigerStyle() -> impl IntoView {
                     </linearGradient>
                 </defs>
             </svg>
-            {TIGER_GUIDES
-                .iter()
-                .map(|g| {
-                    let headline = chapter_headline(g.slug);
-                    let lead = headline.is_none().then_some(g.scope);
-                    let icon = format!("{ICON_BADGE}{}", icon_glyph(g.slug));
-                    let refs = chapter_references(g.slug)
+            <details class="ts-band" open=true>
+                <summary class="ts-band-summary">
+                    <h2 class="band-label">"THE ORDERS, FOR AI"</h2>
+                </summary>
+                <p class="on-ai-note">
+                    "Eight chapters — the disciplines that connect, judge, "
+                    "equip, describe, admit, remember, and allow the work: "
+                    "MCP servers, harnesses, skills, agent cards, models, "
+                    "adapters, memory, and authorization gates. Open one "
+                    "and read it here; the full reference behind each "
+                    "chapter is one link further, on its own page."
+                </p>
+                <div class="ts-band-grid">
+                    {TIGER_GUIDES
                         .iter()
-                        .enumerate()
-                        .map(|(i, &(label, url))| {
-                            view! {
-                                {(i > 0)
-                                    .then(|| {
-                                        view! { <span class="ts-ref-sep">" · "</span> }
-                                    })}
-                                <a href={url} rel="external">{label}</a>
-                            }
-                        })
-                        .collect_view();
-                    view! {
-                        <details class="ts-chapter" id={format!("chapter-{}", g.slug)}>
-                            <summary class="ts-summary">
-                                <svg
-                                    class="ts-icon"
-                                    viewBox="0 0 48 48"
-                                    aria-hidden="true"
-                                    inner_html={icon}
-                                ></svg>
-                                <span class="ts-lang">{g.name}</span>
-                                {headline
-                                    .map(|h| {
-                                        view! { <span class="ts-headline">{h}</span> }
-                                    })}
-                            </summary>
-                            <div class="ts-guide">
-                                {lead
-                                    .map(|scope| {
-                                        view! { <p class="ts-lead">{scope}</p> }
-                                    })}
-                                <div inner_html={g.html}></div>
-                                <p class="ts-refs">
-                                    <span class="ts-refs-label">"References"</span>
-                                    {refs}
-                                </p>
-                            </div>
-                            {(g.has_reference)
-                                .then(|| {
-                                    view! {
-                                        <p class="ts-ref-link">
-                                            <a href={format!("/standards/{}", g.slug)}>
-                                                {format!("Read the full {} reference →", g.name)}
-                                            </a>
-                                        </p>
-                                    }
-                                })}
-                        </details>
-                    }
-                })
-                .collect_view()}
+                        .filter(|g| is_ai_guide(g.slug))
+                        .map(chapter_card)
+                        .collect_view()}
+                </div>
+            </details>
+
+            <details class="ts-band" open=true>
+                <summary class="ts-band-summary">
+                    <h2 class="band-label">"THE ORDERS, BY LANGUAGE"</h2>
+                </summary>
+                <p class="on-ai-note">
+                    "Seventeen chapters — the operational core of each "
+                    "language's guide, verbatim. Open one and read it here; "
+                    "the full reference behind each chapter is one link "
+                    "further, on its own page."
+                </p>
+                <div class="ts-band-grid">
+                    {TIGER_GUIDES
+                        .iter()
+                        .filter(|g| !is_ai_guide(g.slug))
+                        .map(chapter_card)
+                        .collect_view()}
+                </div>
+            </details>
 
             <p class="ts-closing">
                 "These orders are standing: they do not expire between releases, "
