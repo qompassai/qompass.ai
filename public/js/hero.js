@@ -1,9 +1,14 @@
 // deno-lint-ignore-file
 // Browser module (Three.js hero scene). Deno lint rules target the Deno runtime and do not apply here.
-// Qompass hero: a superposition qubit. One particle cloud holds a project
-// mark, bursts outward on a swirl into a Bloch-sphere cloud, and
-// reconverges into the next mark — the twelve marks, one at a time.
-// Reduced motion: the first mark, settled, drawn once; nothing moves.
+// Qompass hero: the fleet factory. A production line of MCP servers —
+// real members of the fleet — works a glowing artefact down the line:
+// phlow routes the job, each station adds its layer, agent-to-agent
+// (A2A) pulses confer above the line, two stations open their MCP App
+// surfaces, and at the end of the line the artefact is sealed with a
+// hybrid post-quantum signature (Ed25519 + ML-DSA-65) and shipped with
+// its receipt. One 26-second lap, seamless: every motion is a pure
+// function of the lap clock. Reduced motion: one settled frame of the
+// line at work, drawn once; nothing moves.
 // Three.js is vendored locally (no CDN): /js/vendor/three.module.min.js
 import * as THREE from "/js/vendor/three.module.min.js";
 
@@ -12,163 +17,627 @@ if (canvas) {
   const BRASS = new THREE.Color(0xc9a227);
   const CHERENKOV = new THREE.Color(0x5b8cff);
   const VIOLET = new THREE.Color(0x7c5cff);
+  const OFFWHITE = new THREE.Color(0xf2f0e9);
 
-  const MARKS = [
-    "bunker", "diver", "fathom", "ghost", "light-show", "mindthegap",
-    "odyssey", "periscope", "phlow", "tko", "volta", "vongola",
-  ].map((name) => `/img/projects/${name}.webp`);
+  // The stations are real fleet members (the published registry set).
+  const STATIONS = ["phlow", "fathom", "gunsmith", "bloch", "spina", "seahawk", "meister"];
+  const LOOP = 26; // seconds per lap
+  const LINE_T0 = 1.0; // the line starts after intake
+  const SLOT = 1.9; // per-station slot: travel 0.55 + work 1.35
+  const WORK = 1.35;
+  const LINE_Z = 0.62; // conveyor line, front half of the floor
+  const RIDE_Y = 1.0; // workpiece centre height on the line (clears the caps)
+  const GATE = new THREE.Vector3(2.62, 1.0, LINE_Z);
 
-  const COUNT = 1800; // particles
-  const HALF = 1.45; // half-width of a held mark, world units
-  const CLOUD = 2.35; // radius of the superposition cloud
-  const GRID = 128; // marks are sampled on a GRID x GRID raster
-  const INSET = 8; // raster cells skipped at each edge (rounded corners)
-  const BRIGHT = 110; // a cell is part of the mark above this max channel
-  const HOLD = 2.6; // seconds a mark is held
-  const BURST = 1.1; // seconds outward
-  const CONVERGE = 1.5; // seconds inward
+  const stationX = (i) => -2.3 + i * 0.72;
+
+  // Seeded scatter (dust, sparkles): constants after init, so the lap
+  // is a pure function of its clock.
+  let seed = 0x9e3779b9;
+  const rnd = () => {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 2, 0.1, 100);
-  camera.position.set(0, 0.3, 7.2);
-  camera.lookAt(0, 0, 0);
+  camera.position.set(0, 3.2, 6.6);
+  camera.lookAt(0, 0.05, 0);
+  scene.add(new THREE.AmbientLight(0x8899bb, 0.55));
+  const key = new THREE.DirectionalLight(0xfff2d8, 1.6);
+  key.position.set(3.5, 6, 4.5);
+  scene.add(key);
+  const rim = new THREE.PointLight(0x5b8cff, 12, 20);
+  rim.position.set(-4, 2.2, -2.5);
+  scene.add(rim);
 
-  const qubit = new THREE.Group();
-  qubit.position.x = 1.9; // leave the left of the hero for the headline
-  scene.add(qubit);
+  const factory = new THREE.Group();
+  scene.add(factory);
 
-  function ring(radius, color, opacity) {
-    const pts = [];
-    for (let i = 0; i <= 128; i++) {
-      const a = (i / 128) * Math.PI * 2;
-      pts.push(new THREE.Vector3(Math.cos(a) * radius, 0, Math.sin(a) * radius));
-    }
-    const geo = new THREE.BufferGeometry().setFromPoints(pts);
-    const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity });
-    return new THREE.Line(geo, mat);
+  const std = (color, rough, metal, extra = {}) =>
+    new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, ...extra });
+
+  // ---- Canvas-texture helpers -------------------------------------------
+  function makeTex(w, h, draw) {
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    draw(c.getContext("2d"), w, h);
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    return { c, tex };
   }
+  const MONO = "ui-monospace, Menlo, Consolas, monospace";
 
-  // The Bloch sphere the cloud lives on: a brass equator, a violet meridian.
-  const equator = ring(CLOUD, BRASS, 0.32);
-  equator.rotation.x = 0.28;
-  const meridian = ring(CLOUD, VIOLET, 0.22);
-  meridian.rotation.set(Math.PI / 2, 0, 0.35);
-  qubit.add(equator, meridian);
+  // A soft round sprite so points read as light, not squares.
+  const dotTex = makeTex(32, 32, (g) => {
+    const glow = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    glow.addColorStop(0, "rgba(255,255,255,1)");
+    glow.addColorStop(0.45, "rgba(255,255,255,0.55)");
+    glow.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = glow;
+    g.fillRect(0, 0, 32, 32);
+  }).tex;
 
-  // A soft round dot, drawn once, so particles read as light, not squares.
-  const dotCanvas = document.createElement("canvas");
-  dotCanvas.width = dotCanvas.height = 32;
-  const dctx = dotCanvas.getContext("2d");
-  const glow = dctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-  glow.addColorStop(0, "rgba(255,255,255,1)");
-  glow.addColorStop(0.45, "rgba(255,255,255,0.55)");
-  glow.addColorStop(1, "rgba(255,255,255,0)");
-  dctx.fillStyle = glow;
-  dctx.fillRect(0, 0, 32, 32);
+  // ---- The plinth: layered slab, glass factory floor, brass rim ---------
+  const plinth = new THREE.Group();
+  factory.add(plinth);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(5.9, 0.42, 3.3), std(0x14161d, 0.38, 0.65));
+  base.position.y = 0.0;
+  plinth.add(base);
+  const mid = new THREE.Mesh(new THREE.BoxGeometry(5.7, 0.14, 3.1), std(0x1d212c, 0.3, 0.7));
+  mid.position.y = 0.28;
+  plinth.add(mid);
 
-  const positions = new Float32Array(COUNT * 3);
-  const colors = new Float32Array(COUNT * 3);
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  const points = new THREE.Points(
-    geo,
-    new THREE.PointsMaterial({
-      size: 0.075,
-      map: new THREE.CanvasTexture(dotCanvas),
-      vertexColors: true,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    }),
+  // Floor plate with circuit traces drawn once (brass/cherenkov on glass).
+  const floorTex = makeTex(1024, 544, (g, w, h) => {
+    g.fillStyle = "#0a0c13";
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = "rgba(201,162,39,0.30)";
+    g.lineWidth = 2;
+    for (let i = 0; i < 26; i++) {
+      const x = rnd() * w, y = rnd() * h, len = 60 + rnd() * 200;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x + len, y);
+      g.lineTo(x + len, y + (rnd() - 0.5) * 90);
+      g.stroke();
+      g.fillStyle = "rgba(91,140,255,0.35)";
+      g.fillRect(x + len - 3, y + (rnd() - 0.5) * 90 - 3, 6, 6);
+    }
+    g.strokeStyle = "rgba(91,140,255,0.20)";
+    for (let i = 0; i < 12; i++) {
+      const x = rnd() * w, y = rnd() * h;
+      g.strokeRect(x, y, 26 + rnd() * 40, 18 + rnd() * 26);
+    }
+  }).tex;
+  const floor = new THREE.Mesh(
+    new THREE.BoxGeometry(5.6, 0.1, 3.0),
+    std(0xffffff, 0.32, 0.45, { map: floorTex, emissive: 0x555555, emissiveMap: floorTex }),
   );
-  qubit.add(points);
-
-  // Luminance onto the palette: dim violet, mid cherenkov, bright brass.
-  const tint = new THREE.Color();
-  function paletteAt(l) {
-    if (l < 0.5) return tint.copy(VIOLET).lerp(CHERENKOV, l / 0.5);
-    return tint.copy(CHERENKOV).lerp(BRASS, (l - 0.5) / 0.5);
+  floor.position.y = 0.4;
+  plinth.add(floor);
+  // Brass rim light around the floor edge.
+  const rimMat = new THREE.MeshBasicMaterial({ color: BRASS });
+  for (const [w, d, x, z] of [[5.64, 0.045, 0, 1.51], [5.64, 0.045, 0, -1.51], [0.045, 3.0, 2.81, 0], [0.045, 3.0, -2.81, 0]]) {
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(w, 0.03, d), rimMat);
+    strip.position.set(x, 0.44, z);
+    plinth.add(strip);
   }
 
-  // One mark as COUNT particle targets: positions on the bright cells of
-  // the raster (sampled with replacement, jittered within a cell) and a
-  // palette color per particle. Rejects if the mark has no bright cells.
-  const raster = document.createElement("canvas");
-  raster.width = raster.height = GRID;
-  const rctx = raster.getContext("2d", { willReadFrequently: true });
-  async function sample(src) {
-    const img = new Image();
-    img.src = src;
-    await img.decode();
-    rctx.clearRect(0, 0, GRID, GRID);
-    rctx.drawImage(img, 0, 0, GRID, GRID);
-    const data = rctx.getImageData(0, 0, GRID, GRID).data;
-    const cells = [];
-    for (let y = INSET; y < GRID - INSET; y++) {
-      for (let x = INSET; x < GRID - INSET; x++) {
-        const i = (y * GRID + x) * 4;
-        const peak = Math.max(data[i], data[i + 1], data[i + 2]);
-        if (peak > BRIGHT) cells.push(x, y, peak);
+  // ---- The ticker: a dot-matrix band on the plinth's front face ---------
+  const TICKER_TEXT =
+    "46 MCP SERVERS ON THE FLOOR — AGENT CARDS VERIFIED — A2A IN FLIGHT — " +
+    "EVERY ARTEFACT HYBRID-SIGNED: ED25519 + ML-DSA-65 — REGISTRY PUBLISHED — ";
+  const ticker = makeTex(2048, 128, () => {});
+  const tickerPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.5, 0.34),
+    new THREE.MeshBasicMaterial({ map: ticker.tex, transparent: true }),
+  );
+  tickerPlane.position.set(0, 0.0, 1.66);
+  plinth.add(tickerPlane);
+  function drawTicker(scroll) {
+    const g = ticker.c.getContext("2d");
+    g.fillStyle = "#070503";
+    g.fillRect(0, 0, 2048, 128);
+    g.font = `700 48px ${MONO}`;
+    g.textBaseline = "middle";
+    const unit = g.measureText(TICKER_TEXT).width;
+    g.fillStyle = "#e8b64c";
+    for (let x = -scroll % unit - unit; x < 2048; x += unit) g.fillText(TICKER_TEXT, x, 68);
+    // LED matrix segmentation: a punched dot grid over the glyphs.
+    g.fillStyle = "rgba(7,5,3,0.55)";
+    for (let y = 4; y < 128; y += 8) for (let x = 4; x < 2048; x += 8) g.fillRect(x, y, 2.4, 2.4);
+    ticker.tex.needsUpdate = true;
+  }
+  drawTicker(0);
+
+  // ---- The process tag (the reference's floating process label) ---------
+  const TAG_TEXTS = [
+    "Routing the job · phlow",
+    "The fleet at work",
+    "Agents conferring · A2A",
+    "Sealing · Ed25519 + ML-DSA-65",
+    "Shipped · receipt verified",
+  ];
+  const tagTex = makeTex(1024, 150, () => {});
+  function drawTag(text) {
+    const g = tagTex.c.getContext("2d");
+    g.clearRect(0, 0, 1024, 150);
+    g.fillStyle = "rgba(5,7,12,0.92)";
+    g.beginPath();
+    g.roundRect(6, 6, 1012, 138, 26);
+    g.fill();
+    g.strokeStyle = "rgba(201,162,39,0.85)";
+    g.lineWidth = 3;
+    g.stroke();
+    g.font = `600 54px ${MONO}`;
+    g.fillStyle = "#f2f0e9";
+    g.textBaseline = "middle";
+    g.fillText(text, 44, 78);
+    tagTex.tex.needsUpdate = true;
+  }
+  drawTag(TAG_TEXTS[0]);
+  const tag = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.3, 0.3),
+    new THREE.MeshBasicMaterial({ map: tagTex.tex, transparent: true }),
+  );
+  tag.position.set(-0.95, 1.68, -0.95);
+  tag.rotation.x = -0.35;
+  factory.add(tag);
+  const tagDots = [];
+  for (let i = 0; i < 3; i++) {
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.032, 10, 10),
+      new THREE.MeshBasicMaterial({ color: BRASS }),
+    );
+    dot.position.set(-0.1 + i * 0.11, 1.68, -0.93);
+    factory.add(dot);
+    tagDots.push(dot);
+  }
+
+  // ---- Stations ----------------------------------------------------------
+  const stations = [];
+  const conveyor = new THREE.Mesh(
+    new THREE.BoxGeometry(5.3, 0.02, 0.3),
+    new THREE.MeshBasicMaterial({ color: CHERENKOV, transparent: true, opacity: 0.30 }),
+  );
+  conveyor.position.set(-0.14, 0.46, LINE_Z);
+  factory.add(conveyor);
+
+  function nameplate(name) {
+    return makeTex(256, 76, (g, w, h) => {
+      g.clearRect(0, 0, w, h);
+      g.fillStyle = "#c9a227";
+      g.beginPath();
+      g.arc(20, h / 2, 8, 0, Math.PI * 2);
+      g.fill();
+      g.font = `700 40px ${MONO}`;
+      g.fillStyle = "#f2f0e9";
+      g.textBaseline = "middle";
+      g.fillText(name, 42, h / 2 + 2);
+    }).tex;
+  }
+
+  for (let i = 0; i < STATIONS.length; i++) {
+    const grp = new THREE.Group();
+    grp.position.set(stationX(i), 0.45, LINE_Z);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.5), std(0x181c26, 0.35, 0.6));
+    body.position.y = 0.15;
+    grp.add(body);
+    const capMat = new THREE.MeshStandardMaterial({
+      color: 0x11131c, roughness: 0.4, metalness: 0.3,
+      emissive: VIOLET, emissiveIntensity: 0.35,
+    });
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.07, 0.4), capMat);
+    cap.position.y = 0.33;
+    grp.add(cap);
+    const plate = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.6, 0.18),
+      new THREE.MeshBasicMaterial({ map: nameplate(STATIONS[i]), transparent: true }),
+    );
+    plate.position.set(0, 0.2, 0.26);
+    plate.rotation.x = -0.3;
+    grp.add(plate);
+    // The work beam: a shaft of light from the cap while the station works.
+    const beamMat = new THREE.MeshBasicMaterial({
+      color: CHERENKOV, transparent: true, opacity: 0,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    });
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.4, 8, 1, true), beamMat);
+    beam.position.y = 0.48;
+    grp.add(beam);
+    factory.add(grp);
+    stations.push({ grp, capMat, beamMat });
+  }
+
+  // ---- MCP App surfaces ---------------------------------------------------
+  function appPanel(title, rows) {
+    return makeTex(512, 340, (g, w, h) => {
+      g.fillStyle = "rgba(7,10,18,0.96)";
+      g.beginPath();
+      g.roundRect(4, 4, w - 8, h - 8, 18);
+      g.fill();
+      g.strokeStyle = "rgba(91,140,255,0.7)";
+      g.lineWidth = 3;
+      g.stroke();
+      for (let i = 0; i < 3; i++) {
+        g.fillStyle = ["#c9a227", "#5b8cff", "#7c5cff"][i];
+        g.beginPath();
+        g.arc(36 + i * 30, 34, 8, 0, Math.PI * 2);
+        g.fill();
       }
-    }
-    if (cells.length === 0) throw new Error(`hero: no bright cells in ${src}`);
-    const pos = new Float32Array(COUNT * 3);
-    const col = new Float32Array(COUNT * 3);
-    const cell = (2 * HALF) / GRID;
-    for (let p = 0; p < COUNT; p++) {
-      const c = Math.floor(Math.random() * (cells.length / 3)) * 3;
-      pos[p * 3] = (cells[c] / GRID - 0.5) * 2 * HALF + Math.random() * cell;
-      pos[p * 3 + 1] = (0.5 - cells[c + 1] / GRID) * 2 * HALF - Math.random() * cell;
-      pos[p * 3 + 2] = (Math.random() - 0.5) * 0.12;
-      const l = (cells[c + 2] - BRIGHT) / (255 - BRIGHT);
-      paletteAt(l).toArray(col, p * 3);
-    }
-    return { pos, col };
+      g.font = `600 27px ${MONO}`;
+      g.fillStyle = "#f2f0e9";
+      g.fillText(title, 130, 43);
+      const cols = [BRASS, CHERENKOV, VIOLET];
+      rows.forEach((r, j) => {
+        const y = 92 + j * 46;
+        g.fillStyle = "rgba(242,240,233,0.75)";
+        g.font = `24px ${MONO}`;
+        g.fillText(r[0], 28, y + 8);
+        g.fillStyle = "rgba(255,255,255,0.14)";
+        g.fillRect(190, y - 9, 290, 17);
+        g.fillStyle = `#${cols[j % 3].getHexString()}`;
+        g.fillRect(190, y - 9, 290 * r[1], 17);
+      });
+    }).tex;
+  }
+  const panels = [];
+  for (const [idx, title] of [[2, "gunsmith · census"], [5, "seahawk · routes"]]) {
+    const tex = appPanel(title, idx === 2
+      ? [["members", 0.92], ["cards ok", 0.86], ["drift", 0.12], ["skills", 0.64]]
+      : [["routes", 0.78], ["healthy", 0.95], ["queued", 0.3], ["signed", 0.88]]);
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, side: THREE.DoubleSide });
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.66), mat);
+    panel.position.set(stationX(idx), 0.62, LINE_Z - 0.52);
+    factory.add(panel);
+    panels.push({ idx, panel, mat });
   }
 
-  // The superposition cloud: a fresh point in a shell of the Bloch
-  // sphere per particle, and a whole number of turns (1 or 2) so every
-  // swirl ends unrotated, exactly on the next mark.
-  const cloud = new Float32Array(COUNT * 3);
-  const turns = new Float32Array(COUNT);
-  function scatter() {
-    for (let p = 0; p < COUNT; p++) {
-      const u = Math.random() * 2 - 1;
-      const a = Math.random() * Math.PI * 2;
-      const r = CLOUD * (0.75 + 0.25 * Math.random());
-      const s = Math.sqrt(1 - u * u);
-      cloud[p * 3] = r * s * Math.cos(a);
-      cloud[p * 3 + 1] = r * u;
-      cloud[p * 3 + 2] = r * s * Math.sin(a);
-      turns[p] = Math.random() < 0.7 ? 1 : 2;
-    }
+  // ---- A2A arcs + pulses ---------------------------------------------------
+  const arcPairs = [];
+  for (let i = 0; i < STATIONS.length - 1; i++) arcPairs.push([i, i + 1, 0.5]);
+  arcPairs.push([0, 6, 1.15], [2, 5, 0.85]);
+  const arcs = arcPairs.map(([a, b, peak]) => {
+    const p0 = new THREE.Vector3(stationX(a), 1.12, LINE_Z);
+    const p2 = new THREE.Vector3(stationX(b), 1.12, LINE_Z);
+    const p1 = p0.clone().add(p2).multiplyScalar(0.5); p1.y += peak;
+    const curve = new THREE.QuadraticBezierCurve3(p0, p1, p2);
+    const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(40));
+    const line = new THREE.Line(geo, new THREE.LineBasicMaterial({
+      color: BRASS, transparent: true, opacity: 0.28,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    }));
+    factory.add(line);
+    return { curve, a, b, line };
+  });
+  const PULSES = 56;
+  const pulsePos = new Float32Array(PULSES * 3);
+  const pulseCol = new Float32Array(PULSES * 3);
+  const pulseSeed = [];
+  for (let p = 0; p < PULSES; p++) {
+    pulseSeed.push({ arc: Math.floor(rnd() * arcs.length), off: rnd(), speed: 0.05 + rnd() * 0.08 });
+  }
+  const pulseGeo = new THREE.BufferGeometry();
+  pulseGeo.setAttribute("position", new THREE.BufferAttribute(pulsePos, 3));
+  pulseGeo.setAttribute("color", new THREE.BufferAttribute(pulseCol, 3));
+  const pulses = new THREE.Points(pulseGeo, new THREE.PointsMaterial({
+    size: 0.085, map: dotTex, vertexColors: true, transparent: true,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  factory.add(pulses);
+
+  // ---- Sparkles: a per-station burst pool, periodic in the lap ----------
+  const SPARKS = 30 * STATIONS.length;
+  const sparkPos = new Float32Array(SPARKS * 3);
+  const sparkCol = new Float32Array(SPARKS * 3);
+  const sparkSeed = [];
+  for (let s = 0; s < SPARKS; s++) {
+    sparkSeed.push({ st: Math.floor(s / 30), a: rnd() * Math.PI * 2, r: 0.1 + rnd() * 0.3, h: 0.3 + rnd() * 0.75, ph: rnd() });
+  }
+  const sparkGeo = new THREE.BufferGeometry();
+  sparkGeo.setAttribute("position", new THREE.BufferAttribute(sparkPos, 3));
+  sparkGeo.setAttribute("color", new THREE.BufferAttribute(sparkCol, 3));
+  const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({
+    size: 0.07, map: dotTex, vertexColors: true, transparent: true,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  factory.add(sparks);
+
+  // ---- Ambient dust -------------------------------------------------------
+  const DUST = 380;
+  const dustPos = new Float32Array(DUST * 3);
+  for (let p = 0; p < DUST; p++) {
+    const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = 3.2 + rnd() * 2.4;
+    const s = Math.sqrt(1 - u * u);
+    dustPos[p * 3] = r * s * Math.cos(a);
+    dustPos[p * 3 + 1] = r * u * 0.6 + 0.6;
+    dustPos[p * 3 + 2] = r * s * Math.sin(a);
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+    size: 0.045, map: dotTex, color: 0x8fa3cc, transparent: true, opacity: 0.5,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  factory.add(dust);
+
+  // ---- The workpiece ------------------------------------------------------
+  function makeWorkpiece() {
+    const grp = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0x232838, roughness: 0.3, metalness: 0.5,
+      emissive: VIOLET, emissiveIntensity: 0.55, transparent: true,
+    });
+    const cube = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 0.3), mat);
+    grp.add(cube);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0x10131c, roughness: 0.25, metalness: 0.4,
+      emissive: CHERENKOV, emissiveIntensity: 1.4, transparent: true,
+    });
+    const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.13), coreMat);
+    grp.add(core);
+    const frame = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(0.37, 0.37, 0.37)),
+      new THREE.LineBasicMaterial({ color: BRASS, transparent: true, opacity: 0 }),
+    );
+    grp.add(frame);
+    const receiptMat = new THREE.MeshStandardMaterial({
+      color: 0x2a2110, roughness: 0.3, metalness: 0.6,
+      emissive: BRASS, emissiveIntensity: 1.2, transparent: true, opacity: 0,
+    });
+    const receipt = new THREE.Mesh(new THREE.OctahedronGeometry(0.085), receiptMat);
+    receipt.position.y = 0.24;
+    grp.add(receipt);
+    factory.add(grp);
+    return { grp, mat, core, coreMat, frame, receipt, receiptMat };
+  }
+  const cubeA = makeWorkpiece(); // this lap's artefact
+  const cubeB = makeWorkpiece(); // next lap's, enters during the settle
+  cubeB.grp.visible = false;
+
+  // ---- The sealing gate: a classical ring + a lattice ring ---------------
+  const gateGrp = new THREE.Group();
+  gateGrp.position.copy(GATE);
+  factory.add(gateGrp);
+  const ringEd = new THREE.Mesh(
+    new THREE.TorusGeometry(0.44, 0.028, 10, 48),
+    new THREE.MeshStandardMaterial({ color: 0x2a2110, roughness: 0.3, metalness: 0.7, emissive: BRASS, emissiveIntensity: 0.7 }),
+  );
+  ringEd.rotation.y = Math.PI / 2;
+  gateGrp.add(ringEd);
+  const lattice = new THREE.Group();
+  const latMat = new THREE.MeshStandardMaterial({
+    color: 0x1a1430, roughness: 0.35, metalness: 0.5, emissive: VIOLET, emissiveIntensity: 0.9,
+  });
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2;
+    const cell = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.075, 0.075), latMat);
+    cell.position.set(0, Math.cos(a) * 0.56, Math.sin(a) * 0.56);
+    lattice.add(cell);
+  }
+  gateGrp.add(lattice);
+  const shimmerMat = new THREE.MeshBasicMaterial({
+    color: BRASS, transparent: true, opacity: 0,
+    blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.FrontSide,
+  });
+  const shimmer = new THREE.Mesh(new THREE.SphereGeometry(0.4, 24, 16), shimmerMat);
+  gateGrp.add(shimmer);
+  // Gate pylons flanking the line.
+  for (const dz of [-0.66, 0.66]) {
+    const pylon = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.55, 0.1), std(0x181c26, 0.35, 0.6));
+    pylon.position.set(GATE.x, 0.72, LINE_Z + dz);
+    factory.add(pylon);
   }
 
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  // ---- Motion: everything is a function of the lap clock ------------------
   const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const seg = (lt, a, b) => clamp01((lt - a) / (b - a));
+  const tmp = new THREE.Color();
 
-  // Place every particle between `from` and `to` at fraction e, turned
-  // about the view axis by `phase` of its turns (phase 1 = full turns).
-  function place(from, to, e, phase, fromCol, toCol, ce) {
-    for (let p = 0; p < COUNT; p++) {
-      const i = p * 3;
-      const x = from[i] + (to[i] - from[i]) * e;
-      const y = from[i + 1] + (to[i + 1] - from[i + 1]) * e;
-      const th = phase * turns[p] * Math.PI * 2;
-      const c = Math.cos(th);
-      const s = Math.sin(th);
-      positions[i] = x * c - y * s;
-      positions[i + 1] = x * s + y * c;
-      positions[i + 2] = from[i + 2] + (to[i + 2] - from[i + 2]) * e;
-      for (let k = 0; k < 3; k++) {
-        colors[i + k] = fromCol[i + k] + (toCol[i + k] - fromCol[i + k]) * ce;
+  function tagPhase(lt) {
+    if (lt < 2.9) return 0;
+    if (lt < 9.5) return 1;
+    if (lt < 13.75) return 2;
+    if (lt < 18.75) return 3;
+    return 4;
+  }
+
+  // Workpiece state at lap time lt. `next` renders the incoming raw cube.
+  function poseWorkpiece(w, lt, next) {
+    const g = w.grp;
+    if (next) {
+      // Visible only in the settle: slides in and waits at station 0.
+      const vis = lt >= 21.75;
+      g.visible = vis;
+      if (!vis) return;
+      const e = easeOut(seg(lt, 21.75, 23.5));
+      g.position.set(-3.3 + (stationX(0) + 3.3) * e, RIDE_Y, LINE_Z);
+      g.rotation.set(0, 0, 0);
+      w.mat.emissive.copy(VIOLET);
+      w.mat.emissiveIntensity = 0.55;
+      w.mat.opacity = 1;
+      w.core.visible = false;
+      w.frame.material.opacity = 0;
+      w.receiptMat.opacity = 0;
+      return;
+    }
+    g.visible = true;
+    let x, y = RIDE_Y, rotY = 0, progress = 0;
+    if (lt < LINE_T0) {
+      const e = easeOut(seg(lt, 0, LINE_T0));
+      x = -3.3 + (stationX(0) + 3.3) * e;
+    } else if (lt < 13.75) {
+      const rel = lt - LINE_T0;
+      const i = Math.min(STATIONS.length - 1, Math.floor(rel / SLOT));
+      const local = rel - i * SLOT;
+      progress = (i + Math.min(local, WORK) / WORK) / STATIONS.length;
+      if (local < WORK || i === STATIONS.length - 1) {
+        x = stationX(i);
+        rotY = Math.sin(lt * 2.2) * 0.06;
+        if (local < WORK) y = RIDE_Y + Math.sin((local / WORK) * Math.PI) * 0.05;
+      } else {
+        const e = easeInOut((local - WORK) / (SLOT - WORK));
+        x = stationX(i) + (stationX(i + 1) - stationX(i)) * e;
+      }
+    } else if (lt < 14.75) {
+      const e = easeInOut(seg(lt, 13.75, 14.75));
+      x = stationX(6) + (GATE.x - stationX(6)) * e;
+      y = RIDE_Y + (GATE.y - RIDE_Y) * e;
+      progress = 1;
+    } else if (lt < 18.75) {
+      x = GATE.x; y = GATE.y;
+      rotY = seg(lt, 14.75, 18.75) * Math.PI * 2;
+      progress = 1;
+    } else if (lt < 21.75) {
+      const e = easeInOut(seg(lt, 18.75, 21.75));
+      x = GATE.x + 1.15 * e;
+      y = GATE.y + 1.25 * e;
+      rotY = Math.PI * 2 + e * 1.2;
+      progress = 1;
+      w.mat.opacity = 1 - seg(lt, 20.75, 21.75);
+      w.receiptMat.opacity = w.mat.opacity;
+      w.coreMat.opacity = w.mat.opacity;
+      g.scale.setScalar(1 - 0.45 * e);
+    }
+    if (lt < 18.75) {
+      w.mat.opacity = 1;
+      w.coreMat.opacity = 1;
+      g.scale.setScalar(1);
+    }
+    g.position.set(x, y, LINE_Z);
+    g.rotation.set(0, rotY, 0);
+    // Colour journey: violet raw -> cherenkov in work -> brass sealed.
+    if (lt < 14.75) {
+      tmp.copy(VIOLET).lerp(CHERENKOV, clamp01(progress * 1.6));
+      w.mat.emissive.copy(tmp);
+      w.mat.emissiveIntensity = 0.55 + progress * 0.5;
+    } else {
+      const seal = seg(lt, 16.25, 17.6);
+      tmp.copy(CHERENKOV).lerp(BRASS, seal);
+      w.mat.emissive.copy(tmp);
+      w.mat.emissiveIntensity = 1.05 + seal * 0.9;
+    }
+    // Growth: the core appears at station 3, the brass frame at station 5.
+    const coreIn = seg(lt, LINE_T0 + 3 * SLOT, LINE_T0 + 3 * SLOT + WORK);
+    w.core.visible = coreIn > 0 && lt < 21.75;
+    w.core.scale.setScalar(Math.max(0.001, coreIn));
+    w.core.rotation.y = lt * 1.4;
+    w.frame.material.opacity = 0.9 * seg(lt, LINE_T0 + 5 * SLOT, LINE_T0 + 5 * SLOT + WORK) * (lt < 18.75 ? 1 : w.mat.opacity);
+    // The receipt stamps on at the seal moment and rides the artefact out.
+    const stamp = seg(lt, 17.25, 17.7);
+    w.receiptMat.opacity = stamp * (lt < 18.75 ? 1 : w.mat.opacity);
+    w.receipt.position.y = 0.24 + (1 - stamp) * 0.35;
+    w.receipt.rotation.y = lt * 2.0;
+  }
+
+  let lastTag = -1;
+  let lastTickerDraw = 0;
+  let baseY = -0.1; // resize() sets the layout offset; pose() adds the sway
+  function pose(lt, nowMs) {
+    factory.rotation.y = Math.sin((lt / LOOP) * Math.PI * 2) * 0.045;
+    factory.position.y = baseY + Math.sin((lt / LOOP) * Math.PI * 4) * 0.02;
+
+    const tp = tagPhase(lt);
+    if (tp !== lastTag) { drawTag(TAG_TEXTS[tp]); lastTag = tp; }
+    const blink = Math.floor(lt * 2.4) % 3;
+    tagDots.forEach((d, i) => d.material.color.copy(i === blink ? OFFWHITE : BRASS));
+    if (nowMs - lastTickerDraw > 110) {
+      drawTicker(nowMs * 0.055);
+      lastTickerDraw = nowMs;
+    }
+
+    // Stations: caps, beams, panels.
+    for (let i = 0; i < STATIONS.length; i++) {
+      const arrive = LINE_T0 + i * SLOT;
+      const working = lt >= arrive && lt < arrive + WORK;
+      const done = lt >= arrive + WORK && lt < 21.75;
+      const st = stations[i];
+      if (working) {
+        const pulse = 0.75 + Math.sin(lt * 9) * 0.25;
+        st.capMat.emissive.copy(CHERENKOV);
+        st.capMat.emissiveIntensity = 1.5 * pulse;
+        st.beamMat.opacity = 0.35 + 0.3 * Math.sin(lt * 9);
+      } else if (done) {
+        st.capMat.emissive.copy(BRASS);
+        st.capMat.emissiveIntensity = 0.8;
+        st.beamMat.opacity = 0;
+      } else {
+        st.capMat.emissive.copy(VIOLET);
+        st.capMat.emissiveIntensity = 0.35;
+        st.beamMat.opacity = 0;
       }
     }
-    geo.attributes.position.needsUpdate = true;
-    geo.attributes.color.needsUpdate = true;
+    for (const p of panels) {
+      const arrive = LINE_T0 + p.idx * SLOT;
+      const up = seg(lt, arrive, arrive + 0.5) * (1 - seg(lt, arrive + SLOT + 0.6, arrive + SLOT + 1.2));
+      p.mat.opacity = up * 0.96;
+      p.panel.visible = up > 0.01;
+      p.panel.position.y = 0.62 + up * 0.55;
+      p.panel.rotation.x = -0.32 - (1 - up) * 0.9;
+    }
+
+    // A2A pulses: continuous flow; arcs beside the working station flare.
+    const workingIdx = lt >= LINE_T0 && lt < 13.75
+      ? Math.min(6, Math.floor((lt - LINE_T0) / SLOT)) : -1;
+    for (let p = 0; p < PULSES; p++) {
+      const s = pulseSeed[p];
+      const arc = arcs[s.arc];
+      const u = (s.off + lt * s.speed) % 1;
+      const pt = arc.curve.getPoint(u);
+      pulsePos[p * 3] = pt.x; pulsePos[p * 3 + 1] = pt.y; pulsePos[p * 3 + 2] = pt.z;
+      const flare = (arc.a === workingIdx || arc.b === workingIdx) ? 1 : 0.25;
+      tmp.copy(BRASS).multiplyScalar(flare * (0.55 + 0.45 * Math.sin(u * Math.PI)));
+      tmp.toArray(pulseCol, p * 3);
+    }
+    pulseGeo.attributes.position.needsUpdate = true;
+    pulseGeo.attributes.color.needsUpdate = true;
+    for (const arc of arcs) {
+      arc.line.material.opacity = (arc.a === workingIdx || arc.b === workingIdx) ? 0.6 : 0.26;
+    }
+
+    // Sparkles ride the working station's beat.
+    for (let s = 0; s < SPARKS; s++) {
+      const sd = sparkSeed[s];
+      const arrive = LINE_T0 + sd.st * SLOT;
+      const local = (lt - arrive) / WORK;
+      const on = local >= 0 && local <= 1;
+      const cx = stationX(sd.st), cy = 1.18, cz = LINE_Z;
+      if (on) {
+        const rise = (local + sd.ph * 0.3) % 1;
+        sparkPos[s * 3] = cx + Math.cos(sd.a) * sd.r * (1 - rise * 0.5);
+        sparkPos[s * 3 + 1] = cy + rise * sd.h;
+        sparkPos[s * 3 + 2] = cz + Math.sin(sd.a) * sd.r * (1 - rise * 0.5);
+        tmp.copy(CHERENKOV).lerp(OFFWHITE, rise).multiplyScalar((1 - rise) * 0.9);
+      } else {
+        sparkPos[s * 3] = cx; sparkPos[s * 3 + 1] = -10; sparkPos[s * 3 + 2] = cz;
+        tmp.setRGB(0, 0, 0);
+      }
+      tmp.toArray(sparkCol, s * 3);
+    }
+    sparkGeo.attributes.position.needsUpdate = true;
+    sparkGeo.attributes.color.needsUpdate = true;
+
+    // The gate: rings idle-slow, spin up for the seal, shimmer at the stamp.
+    const sealing = lt >= 14.75 && lt < 18.75;
+    const spin = sealing ? 0.9 + seg(lt, 14.75, 16.25) * 2.6 : 0.25;
+    ringEd.rotation.x = lt * spin * 0.7;
+    lattice.rotation.x = -lt * spin;
+    const shimmerT = seg(lt, 17.0, 17.9);
+    shimmerMat.opacity = sealing ? Math.sin(shimmerT * Math.PI) * 0.16 : 0;
+    shimmer.scale.setScalar(0.6 + shimmerT * 0.75);
+    latMat.emissiveIntensity = sealing ? 0.9 + Math.sin(lt * 7) * 0.35 : 0.9;
+    ringEd.material.emissiveIntensity = sealing ? 0.7 + Math.sin(shimmerT * Math.PI) * 1.3 : 0.7;
+
+    poseWorkpiece(cubeA, lt, false);
+    poseWorkpiece(cubeB, lt, true);
+    dust.rotation.y = Math.sin((lt / LOOP) * Math.PI * 2) * 0.05;
   }
 
   function resize() {
@@ -177,100 +646,34 @@ if (canvas) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    qubit.position.x = w < 760 ? 0 : 1.9;
-    qubit.position.y = w < 760 ? 1.15 : 0;
+    if (w < 760) {
+      // Narrow: pull the camera back so the whole line fits the frame.
+      factory.position.x = 0;
+      baseY = 0.3;
+      factory.scale.setScalar(0.72);
+      camera.position.set(0, 4.2, 9.6);
+    } else {
+      factory.position.x = 0.85;
+      baseY = -0.1;
+      factory.scale.setScalar(0.95);
+      camera.position.set(0, 3.2, 6.6);
+    }
+    camera.lookAt(0, 0.05, 0);
   }
   window.addEventListener("resize", resize);
   resize();
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   if (reduced) {
-    // Static mark: the first mark settled in place, redrawn only on resize.
-    sample(MARKS[0]).then(
-      ({ pos, col }) => {
-        place(pos, pos, 0, 0, col, col, 0);
-        renderer.render(scene, camera);
-        window.addEventListener("resize", () => renderer.render(scene, camera));
-      },
-      () => renderer.render(scene, camera),
-    );
+    // One settled frame: the line mid-work, a panel up, pulses frozen.
+    pose(6.4, 0);
+    renderer.render(scene, camera);
+    window.addEventListener("resize", () => { pose(6.4, 0); renderer.render(scene, camera); });
   } else {
-    // State: the mark held (`held`), the mark coming (`ready` once its
-    // load, started at the top of each hold, resolves), the phase clock.
-    let index = 0;
-    let held = null;
-    let ready = null;
-    let phase = "converge";
-    let phaseStart = 0;
-    let from = null; // positions the current converge starts from
-    let fromCol = null;
-
-    // A mark that fails to load is skipped; a full lap of failures
-    // stops trying and leaves the cloud turning where it is.
-    let misses = 0;
-    const fetchNext = () => {
-      const i = index;
-      ready = null;
-      sample(MARKS[i]).then(
-        (t) => { misses = 0; ready = t; },
-        () => {
-          misses += 1;
-          if (misses >= MARKS.length) return;
-          index = (i + 1) % MARKS.length;
-          fetchNext();
-        },
-      );
-    };
-
-    // Entry: the cloud converges onto the first mark.
-    scatter();
-    from = cloud;
-    fromCol = new Float32Array(COUNT * 3).fill(0.35);
-    place(cloud, cloud, 0, 0.5, fromCol, fromCol, 0);
-    fetchNext();
-
     const clock = new THREE.Clock();
     function tick() {
       const t = clock.getElapsedTime();
-      const dt = t - phaseStart;
-      qubit.rotation.y = Math.sin(t * 0.25) * 0.28;
-      equator.rotation.y = t * 0.12;
-      meridian.rotation.z = 0.35 + t * 0.05;
-
-      if (phase === "converge") {
-        if (!ready) {
-          phaseStart = t; // still loading: hold the cloud where it is
-        } else {
-          const p = Math.min(dt / CONVERGE, 1);
-          const e = easeInOut(p);
-          place(from, ready.pos, e, 0.5 + 0.5 * e, fromCol, ready.col, e);
-          if (p >= 1) {
-            held = ready;
-            index = (index + 1) % MARKS.length;
-            fetchNext();
-            phase = "hold";
-            phaseStart = t;
-          }
-        }
-      } else if (phase === "hold") {
-        if (dt >= HOLD && ready) {
-          scatter();
-          phase = "burst";
-          phaseStart = t;
-        }
-      } else if (phase === "burst") {
-        const p = Math.min(dt / BURST, 1);
-        const e = easeOut(p);
-        place(held.pos, cloud, e, 0.5 * e, held.col, held.col, 0);
-        if (p >= 1) {
-          from = cloud;
-          fromCol = held.col;
-          phase = "converge";
-          phaseStart = t;
-        }
-      }
-
+      pose(t % LOOP, performance.now());
       renderer.render(scene, camera);
       requestAnimationFrame(tick);
     }

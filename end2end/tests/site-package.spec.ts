@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 // The 2026-10-15 site package: one blended compass readout, solution
 // pages on this site, versions in place of status, the cardinal cards
-// on /solutions, and the qubit hero. The table below is an independent
+// on /solutions, and the factory hero. The table below is an independent
 // oracle for the 45 solutions — written from the package order, not
 // read from src/pages/compass_services.rs. Two carry no version: the
 // archived rose.nvim, and the telco-admin quizzes, which live here.
@@ -180,7 +180,7 @@ test('(c) /solutions shows the four cardinal cards below the eight fleet entries
   expect(await page.locator('body').innerText()).not.toContain('In Progress');
 });
 
-test('(d) the hero canvas is present and the qubit runs without errors', async ({ page }) => {
+test('(d) the hero canvas is present and the factory runs without errors', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
@@ -189,7 +189,7 @@ test('(d) the hero canvas is present and the qubit runs without errors', async (
   await expect(hero).toBeAttached();
   const box = await hero.boundingBox();
   expect(box && box.width > 0 && box.height > 0).toBe(true);
-  // Long enough for a hold, a burst, and a reconverge onto the next mark.
+  // Long enough for several station beats of the factory lap.
   await page.waitForTimeout(6_000);
   expect(errors).toEqual([]);
 });
@@ -200,13 +200,14 @@ test('(d) reduced motion: hero present, static, without errors', async ({ browse
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
-  // Only the first mark is fetched under reduced motion.
+  // The factory hero draws every texture procedurally; it fetches no
+  // project marks, under reduced motion or otherwise.
   const marks: string[] = [];
   page.on('request', (r) => { if (r.url().includes('/img/projects/')) marks.push(new URL(r.url()).pathname); });
   await page.goto('/');
   await expect(page.locator('canvas#qompass-hero')).toBeAttached();
   await page.waitForTimeout(2_000);
   expect(errors).toEqual([]);
-  expect(marks).toEqual(['/img/projects/bunker.webp']);
+  expect(marks).toEqual([]);
   await context.close();
 });
