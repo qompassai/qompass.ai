@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-scan-wrap",
     "dir_name": "local-scan-wrap",
     "home": "custom-skills",
-    "description": "Carry a scanned subject into the estate's standard topology: local photogrammetry (Meshroom/AliceVision) from a photo set, then non-rigid wrapping of a factory standard-topology basemesh onto the scan (NICP with Laplacian-smoothed displacement field, shape-key field transfer), so the result keeps the basemesh's topology, UVs, weights, rig and expression panel while taking its form from the scan. Use when Matt asks to scan-wrap a subject, fit a basemesh to a scan, build a digital double, or evaluate the MetaHuman/Wrap route locally. Local/free only; MetaHuman itself is grammar study, never a dependency (its licence bars AI training and it cannot carry estate titles).",
-    "version": "e3b1d901140d",
-    "content_sha256": "e3b1d901140d697bfab3325b399cf0ad3843b33f9d957e410156ee73b0e8127b",
+    "description": "Carry a scanned subject into the estate's standard topology: local photogrammetry (Meshroom/AliceVision) from a photo set, then non-rigid wrapping of a factory standard-topology basemesh onto the scan (NICP with Laplacian-smoothed displacement field, shape-key field transfer), so the result keeps the basemesh's topology, UVs, weights, rig and expression panel while taking its form from the scan. Use when the Owner asks to scan-wrap a subject, fit a basemesh to a scan, build a digital double, or evaluate the MetaHuman/Wrap route locally. Local/free only; MetaHuman itself is grammar study, never a dependency (its licence bars AI training and it cannot carry estate titles).",
+    "version": "793ddaddfacf",
+    "content_sha256": "793ddaddfacf2a1755c41db1da70dc6c804e3f3a5ce6aa7c07f8b977ce29fd76",
     "token_cost": {
       "body": 1478,
       "references": 0,
@@ -35,6 +35,10 @@
       {
         "version": "e3b1d901140d697bfab3325b399cf0ad3843b33f9d957e410156ee73b0e8127b",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "793ddaddfacf2a1755c41db1da70dc6c804e3f3a5ce6aa7c07f8b977ce29fd76",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-zig",
     "dir_name": "local-tiger-style-zig",
     "home": "custom-skills",
-    "description": "Write or review Zig code in Matt's Tiger Style: safety-first Zig standard with explicit contracts, error-union handling, bounded work, and disciplined allocator ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Zig - especially systems code, cross-platform libraries, and comptime-heavy designs. Toolchain pairing: zls for LSP (diagnostics, completions, code actions), zig fmt for formatting, lldb-dap for DAP debugging. Covers contract-first design, explicit allocators, exhaustive error sets, bounded buffers, and half-adversarial test splits. Trigger keywords: allocators, error unions, comptime, undefined behavior, packed structs. See references/TIGER_STYLE_ZIG.md for the full guide.",
-    "version": "d0cb33c743ac",
-    "content_sha256": "d0cb33c743ac1927fff461fe66d2b36aa756947a680c75efb779af9968fcaee3",
+    "description": "Write or review Zig code in the Owner's Tiger Style: safety-first Zig standard with explicit contracts, error-union handling, bounded work, and disciplined allocator ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Zig - especially systems code, cross-platform libraries, and comptime-heavy designs. Toolchain pairing: zls for LSP (diagnostics, completions, code actions), zig fmt for formatting, lldb-dap for DAP debugging. Covers contract-first design, explicit allocators, exhaustive error sets, bounded buffers, and half-adversarial test splits. Trigger keywords: allocators, error unions, comptime, undefined behavior, packed structs. See references/TIGER_STYLE_ZIG.md for the full guide.",
+    "version": "a5ed9598b0e3",
+    "content_sha256": "a5ed9598b0e3a5e2cc3ed41c41949fae2c7fa1404d7ec399a3a3eb902e380568",
     "token_cost": {
-      "body": 2218,
+      "body": 2221,
       "references": 13303,
-      "total": 15521
+      "total": 15524
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "d0cb33c743ac1927fff461fe66d2b36aa756947a680c75efb779af9968fcaee3",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "a5ed9598b0e3a5e2cc3ed41c41949fae2c7fa1404d7ec399a3a3eb902e380568",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

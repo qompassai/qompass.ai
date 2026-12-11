@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-ffmpeg",
     "dir_name": "local-tiger-style-ffmpeg",
     "home": "custom-skills",
-    "description": "Drive ffmpeg/ffprobe media pipelines in Matt's Tiger Style: safety-first standard where every conversion is a deterministic converter with declared contracts, ffprobe evidence before and after, explicit quality settings, and hashes recorded. Use when writing, regenerating, refactoring, or reviewing ffmpeg/ffprobe commands - especially study extractions (frame grids, contact sheets), GIF assembly from sprite strips, img2video finishing, and README media. Toolchain pairing: ffmpeg + ffprobe, wrapper scripts follow tiger-style-bash; no LSP, formatter, or DAP exists for ffmpeg command lines themselves. Covers converter contracts, determinism and its encoder limits, colour/range discipline, measurement honesty (scene/blackdetect thresholds stated with every claim), the audio silence rule, and half-adversarial testing. Trigger keywords: ffmpeg, ffprobe, transcode, frame extraction, contact sheet, palettegen, paletteuse, GIF assembly, loudnorm, blackdetect, stream copy, CRF, pix_fmt, converter contract.",
-    "version": "e040903a7d43",
-    "content_sha256": "e040903a7d435c64ee503337a3eaaf75126e463d40ef731affe9294c5bc3e1e9",
+    "description": "Drive ffmpeg/ffprobe media pipelines in the Owner's Tiger Style: safety-first standard where every conversion is a deterministic converter with declared contracts, ffprobe evidence before and after, explicit quality settings, and hashes recorded. Use when writing, regenerating, refactoring, or reviewing ffmpeg/ffprobe commands - especially study extractions (frame grids, contact sheets), GIF assembly from sprite strips, img2video finishing, and README media. Toolchain pairing: ffmpeg + ffprobe, wrapper scripts follow tiger-style-bash; no LSP, formatter, or DAP exists for ffmpeg command lines themselves. Covers converter contracts, determinism and its encoder limits, colour/range discipline, measurement honesty (scene/blackdetect thresholds stated with every claim), the audio silence rule, and half-adversarial testing. Trigger keywords: ffmpeg, ffprobe, transcode, frame extraction, contact sheet, palettegen, paletteuse, GIF assembly, loudnorm, blackdetect, stream copy, CRF, pix_fmt, converter contract.",
+    "version": "78de9dbf60e9",
+    "content_sha256": "78de9dbf60e96cd1fe7dbc37220b8f10d9579167ebb80d596d7ff153b101cc3a",
     "token_cost": {
-      "body": 2431,
+      "body": 2433,
       "references": 17403,
-      "total": 19834
+      "total": 19836
     },
     "verification": {
       "status": "well-formed",
@@ -39,6 +39,10 @@
       {
         "version": "e040903a7d435c64ee503337a3eaaf75126e463d40ef731affe9294c5bc3e1e9",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "78de9dbf60e96cd1fe7dbc37220b8f10d9579167ebb80d596d7ff153b101cc3a",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

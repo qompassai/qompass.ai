@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-just",
     "dir_name": "local-tiger-style-just",
     "home": "custom-skills",
-    "description": "Write or review justfiles in Matt's Tiger Style: safety-first standard for the just command runner with explicit contracts, guards, bounded work, and disciplined side effects. Use when writing, regenerating, reviewing, or debugging justfiles and just recipes. Toolchain pairing: just-lsp for LSP, just's own formatter (`just --fmt --unstable`, as Diver invokes it) for formatting; no DAP - a command runner has no debugger. Covers settings discipline (explicit shell, no ambient dotenv), parameters and variables as the input contract, guard assertions with failure messages, dependency and module structure, quoting and injection discipline, destructive-recipe confirmation, working-directory semantics, and half-adversarial test splits. Trigger keywords: just, justfile, recipe, just --fmt, just-lsp, set shell, mod, import, confirm, dry-run. See references/TIGER_STYLE_JUST.md for the full guide.",
-    "version": "b5bbb38d8fb1",
-    "content_sha256": "b5bbb38d8fb1812011d6399edc8266de1317330729b6a11e9fe9e57b596eda48",
+    "description": "Write or review justfiles in the Owner's Tiger Style: safety-first standard for the just command runner with explicit contracts, guards, bounded work, and disciplined side effects. Use when writing, regenerating, reviewing, or debugging justfiles and just recipes. Toolchain pairing: just-lsp for LSP, just's own formatter (`just --fmt --unstable`, as Diver invokes it) for formatting; no DAP - a command runner has no debugger. Covers settings discipline (explicit shell, no ambient dotenv), parameters and variables as the input contract, guard assertions with failure messages, dependency and module structure, quoting and injection discipline, destructive-recipe confirmation, working-directory semantics, and half-adversarial test splits. Trigger keywords: just, justfile, recipe, just --fmt, just-lsp, set shell, mod, import, confirm, dry-run. See references/TIGER_STYLE_JUST.md for the full guide.",
+    "version": "d1e37ba3422c",
+    "content_sha256": "d1e37ba3422c94c61cfe1e2deeee46608ba12b89a95b150ead9e60adae67f136",
     "token_cost": {
-      "body": 1358,
-      "references": 11987,
-      "total": 13345
+      "body": 1360,
+      "references": 11988,
+      "total": 13348
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "b5bbb38d8fb1812011d6399edc8266de1317330729b6a11e9fe9e57b596eda48",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "d1e37ba3422c94c61cfe1e2deeee46608ba12b89a95b150ead9e60adae67f136",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

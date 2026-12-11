@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-cpp",
     "dir_name": "local-tiger-style-cpp",
     "home": "custom-skills",
-    "description": "Write or review C++ code in Matt's Tiger Style: safety-first C++ standard with explicit contracts, assertions, bounded work, and disciplined RAII ownership. Use when writing, regenerating, refactoring, reviewing, or debugging C++ - especially C++23 with std::expected, services, and performance-sensitive libraries. Toolchain pairing: clangd for LSP (diagnostics, completions, code actions), clang-format for formatting, clang-tidy for static analysis (cppcoreguidelines-*, bugprone-*, cert-*, clang-analyzer-* checks, including the Clang Static Analyzer checks), lldb-dap for DAP debugging. Covers contract-first design, error handling via std::expected, no exceptions across boundaries, bounded containers, and half-adversarial test splits. Trigger keywords: RAII, move semantics, std::expected, exception safety, templates, data race, C++23. See references/TIGER_STYLE_CPP.md for the full guide.",
-    "version": "8e5d9feb6be3",
-    "content_sha256": "8e5d9feb6be334b1d273494c4917e58d8a1e16c3620d1b69f660c61369b54175",
+    "description": "Write or review C++ code in the Owner's Tiger Style: safety-first C++ standard with explicit contracts, assertions, bounded work, and disciplined RAII ownership. Use when writing, regenerating, refactoring, reviewing, or debugging C++ - especially C++23 with std::expected, services, and performance-sensitive libraries. Toolchain pairing: clangd for LSP (diagnostics, completions, code actions), clang-format for formatting, clang-tidy for static analysis (cppcoreguidelines-*, bugprone-*, cert-*, clang-analyzer-* checks, including the Clang Static Analyzer checks), lldb-dap for DAP debugging. Covers contract-first design, error handling via std::expected, no exceptions across boundaries, bounded containers, and half-adversarial test splits. Trigger keywords: RAII, move semantics, std::expected, exception safety, templates, data race, C++23. See references/TIGER_STYLE_CPP.md for the full guide.",
+    "version": "1a09e4f7588a",
+    "content_sha256": "1a09e4f7588a6a6364c880b19a38ca41ca7f9bc67271316b90ab286cd88fc02f",
     "token_cost": {
-      "body": 1548,
+      "body": 1550,
       "references": 9239,
-      "total": 10787
+      "total": 10789
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "8e5d9feb6be334b1d273494c4917e58d8a1e16c3620d1b69f660c61369b54175",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "1a09e4f7588a6a6364c880b19a38ca41ca7f9bc67271316b90ab286cd88fc02f",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

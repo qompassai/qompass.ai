@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-vim",
     "dir_name": "local-tiger-style-vim",
     "home": "custom-skills",
-    "description": "Write or review Vim script in Matt's Tiger Style: safety-first standard for Vim 9 and legacy dialects with explicit contracts, bounded work, and disciplined side effects. Use when writing, regenerating, refactoring, reviewing, or debugging Vim script - plugins, autoload libraries, commands, mappings, or editor automation - for Vim itself or for files that must also load in Neovim. Toolchain pairing: vim-language-server for LSP (diagnostics, completion), vint for linting; no formatter is catalogued for Vim script in Diver - the editor's own indent files and this guide's layout rules are the format. No DAP is catalogued for Vim script. Covers the Vim9-vs-legacy dialect decision (Neovim does not run Vim9), function! abort discipline, scope prefixes, ==# and is comparison discipline, autoload contracts, and half-adversarial test splits with Vim's assert_* functions. Trigger keywords: Vim script, Vim9, vim9script, autoload, plugin, function!, abort, vint, .vim. See references/TIGER_STYLE_VIM.md for the full guide.",
-    "version": "0bcddb473920",
-    "content_sha256": "0bcddb473920360515ef089f3e6ca35d218a54326ab0401ecdcf293ee71b6b8b",
+    "description": "Write or review Vim script in the Owner's Tiger Style: safety-first standard for Vim 9 and legacy dialects with explicit contracts, bounded work, and disciplined side effects. Use when writing, regenerating, refactoring, reviewing, or debugging Vim script - plugins, autoload libraries, commands, mappings, or editor automation - for Vim itself or for files that must also load in Neovim. Toolchain pairing: vim-language-server for LSP (diagnostics, completion), vint for linting; no formatter is catalogued for Vim script in Diver - the editor's own indent files and this guide's layout rules are the format. No DAP is catalogued for Vim script. Covers the Vim9-vs-legacy dialect decision (Neovim does not run Vim9), function! abort discipline, scope prefixes, ==# and is comparison discipline, autoload contracts, and half-adversarial test splits. Trigger keywords: Vim script, Vim9, vim9script, autoload, plugin, function!, abort, vint, .vim. See references/TIGER_STYLE_VIM.md for the full guide.",
+    "version": "c333c3e9e21e",
+    "content_sha256": "c333c3e9e21e156e9aab9713681789f43e54c4df552e9b4330dc05506d7013f4",
     "token_cost": {
-      "body": 1414,
+      "body": 1417,
       "references": 10983,
-      "total": 12397
+      "total": 12400
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "0bcddb473920360515ef089f3e6ca35d218a54326ab0401ecdcf293ee71b6b8b",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "c333c3e9e21e156e9aab9713681789f43e54c4df552e9b4330dc05506d7013f4",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

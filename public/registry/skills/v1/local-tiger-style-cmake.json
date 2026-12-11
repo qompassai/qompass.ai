@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-cmake",
     "dir_name": "local-tiger-style-cmake",
     "home": "custom-skills",
-    "description": "Write or review CMake build definitions in Matt's Tiger Style: safety-first CMake standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging CMake - especially C/C++ project builds, native dependency wiring, and cross-platform shipping. Toolchain pairing: neocmakelsp for LSP (diagnostics, completions, definitions), cmake-format for formatting, CMake's built-in debugger (cmake --debugger, 3.27+) for DAP script debugging. Covers target-based discipline with usage requirements as contracts, presets as the reproducible entry point, a pinned per-class dependency policy, install/export rules, and half-adversarial build testing. Trigger keywords: CMakeLists, target_link_libraries, FetchContent, CMakePresets, toolchain file, CTest, generator expression, file sets. See references/TIGER_STYLE_CMAKE.md for the full guide.",
-    "version": "3a4a32df8530",
-    "content_sha256": "3a4a32df85307387cb55081efe04e7e49278b5e290138fcab5daefc630b1e909",
+    "description": "Write or review CMake build definitions in the Owner's Tiger Style: safety-first CMake standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging CMake - especially C/C++ project builds, native dependency wiring, and cross-platform shipping. Toolchain pairing: neocmakelsp for LSP (diagnostics, completions, definitions), cmake-format for formatting, CMake's built-in debugger (cmake --debugger, 3.27+) for DAP script debugging. Covers target-based discipline with usage requirements as contracts, presets as the reproducible entry point, a pinned per-class dependency policy, install/export rules, and half-adversarial build testing. Trigger keywords: CMakeLists, target_link_libraries, FetchContent, CMakePresets, toolchain file, CTest, generator expression, file sets. See references/TIGER_STYLE_CMAKE.md for the full guide.",
+    "version": "06b61079436f",
+    "content_sha256": "06b61079436f8b2c5e7e3fb456334cc0e5e84b9b79aa5dec104ab5de94915741",
     "token_cost": {
-      "body": 1591,
+      "body": 1593,
       "references": 20299,
-      "total": 21890
+      "total": 21892
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "3a4a32df85307387cb55081efe04e7e49278b5e290138fcab5daefc630b1e909",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "06b61079436f8b2c5e7e3fb456334cc0e5e84b9b79aa5dec104ab5de94915741",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

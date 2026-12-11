@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-powershell",
     "dir_name": "local-tiger-style-powershell",
     "home": "custom-skills",
-    "description": "Write or review PowerShell in Matt's Tiger Style: safety-first PowerShell standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging PowerShell - especially Windows automation, build/release scripts, and cross-platform tooling for the light-show and phlow Windows targets. Toolchain pairing: PowerShell Editor Services for LSP, PSScriptAnalyzer for linting (zero findings), Invoke-Formatter for formatting, the PowerShell Editor Services debug adapter for DAP debugging. Covers contract-first design, strict mode with a Stop error contract, pipeline object discipline, null and unwrapping discipline, bounded jobs and parallel work, native-command exit discipline, and half-adversarial test splits. Trigger keywords: pwsh, Set-StrictMode, ErrorActionPreference, LASTEXITCODE, splatting, pipeline unwrapping, PSScriptAnalyzer, Pester, ShouldProcess. See references/TIGER_STYLE_POWERSHELL.md for the full guide.",
-    "version": "0a2d86252a66",
-    "content_sha256": "0a2d86252a66fd701aa5650aa29352bc66672013689cc786a745bf949f3a7317",
+    "description": "Write or review PowerShell in the Owner's Tiger Style: safety-first PowerShell standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging PowerShell - especially Windows automation, build/release scripts, and cross-platform tooling for the light-show and phlow Windows targets. Toolchain pairing: PowerShell Editor Services for LSP, PSScriptAnalyzer for linting (zero findings), Invoke-Formatter for formatting, the PowerShell Editor Services debug adapter for DAP debugging. Covers contract-first design, strict mode with a Stop error contract, pipeline object discipline, null and unwrapping discipline, bounded jobs and parallel work, native-command exit discipline, and half-adversarial test splits. Trigger keywords: pwsh, Set-StrictMode, ErrorActionPreference, LASTEXITCODE, splatting, pipeline unwrapping, PSScriptAnalyzer, Pester, ShouldProcess. See references/TIGER_STYLE_POWERSHELL.md for the full guide.",
+    "version": "2ba8f869184a",
+    "content_sha256": "2ba8f869184a6c4897b2206b32afd5de27b81525621cbeb763432b53e770ac35",
     "token_cost": {
-      "body": 1986,
+      "body": 1988,
       "references": 16746,
-      "total": 18732
+      "total": 18734
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "0a2d86252a66fd701aa5650aa29352bc66672013689cc786a745bf949f3a7317",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "2ba8f869184a6c4897b2206b32afd5de27b81525621cbeb763432b53e770ac35",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

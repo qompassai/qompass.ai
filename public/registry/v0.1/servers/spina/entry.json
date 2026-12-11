@@ -3,43 +3,39 @@
  "slug": "spina",
  "snapshot": {
   "census_tool": "gunsmith",
-  "census_version": "0.3.0",
-  "generated_at": "2026-12-09T21:30:00Z",
-  "source_snapshot_id": "sha256:56ce996ab4431204d72227581cebb2b5c189b358352273c747895425b4ffd1f0"
+  "census_version": "0.5.0",
+  "generated_at": "2026-12-11T04:26:06Z",
+  "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
  },
  "currency": {
-  "installed": null,
+  "published": "0.2.0",
   "latest_released": null,
-  "published": "0.1.0",
+  "installed": null,
   "status": "partial — latest_released not sourced (no cargo package record on crates.io); installed not sourced (no live surface version report)"
  },
  "verification": {
   "card_verdict": "error",
-  "checked_at": "2026-12-09T21:30:00Z",
+  "tool_count": null,
+  "tool_count_basis": null,
+  "surface_tokens": null,
+  "checked_at": "2026-12-11T04:26:06Z",
   "checks": [
    {
-    "basis": "gunsmith card_verify: live probe failed — GUN-LIVE-FAILED: spina: spawn spina: No such file or directory (os error 2) (spawn-failed)",
     "name": "card verdict (gunsmith card_verify)",
-    "result": "not-checked"
+    "result": "not-checked",
+    "basis": "gunsmith card_verify: live probe failed — GUN-LIVE-FAILED: spina: spawn spina: No such file or directory (os error 2) (spawn-failed)"
    },
    {
-    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host",
     "name": "server.json validated",
-    "result": "not-checked"
+    "result": "not-checked",
+    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host"
    },
    {
-    "basis": "published 0.1.0 (server.json); latest_released None (crates.io); installed None (not sourced)",
     "name": "currency (D-646/D-1543)",
-    "result": "not-checked"
+    "result": "not-checked",
+    "basis": "published 0.2.0 (server.json); latest_released None (crates.io); installed None (not sourced)"
    }
-  ],
-  "surface_tokens": null,
-  "tool_classes": {
-   "reason": "GUN-LIVE-FAILED: spina: spawn spina: No such file or directory (os error 2) (spawn-failed)",
-   "state": "unprobed"
-  },
-  "tool_count": null,
-  "tool_count_basis": null
+  ]
  },
  "install_state": "installed",
  "install": {
@@ -53,15 +49,19 @@
   {
    "version": "0.1.0",
    "snapshot_date": "2026-12-09T21:30:00Z"
+  },
+  {
+   "version": "0.2.0",
+   "snapshot_date": "2026-12-11T04:26:06Z"
   }
  ],
  "ratings": {
   "provenance": {
    "package_sha256": null,
-   "server_json_sha256": "0b54affea5ddd4683cd72f586094e196df99856781f3e2cc018f2112881396e6",
+   "server_json_sha256": "b77b68710dcb65b1ca8ea1a47effb7204f4c741b9ccec3e0eb1c35aee67e204e",
    "slsa_build_level": "L1",
    "basis": "provenance exists: build record + pinned hash of record (RATINGS.md §4.1)",
-   "checked_at": "2026-12-09T21:30:00Z"
+   "checked_at": "2026-12-11T04:26:06Z"
   }
  }
 }

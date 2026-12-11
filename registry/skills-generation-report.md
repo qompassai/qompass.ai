@@ -1,15 +1,15 @@
 # Skills Registry — generation report
 
-- Snapshot: `sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289`
-- Generated at: 2026-12-11T02:25:00Z
+- Snapshot: `sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213`
+- Generated at: 2026-12-11T04:26:06Z
 - Census tool: gunsmith 0.5.0 (gunsmith census export, `gunsmith-census-export/1`)
-- Census export sha256: `e70af640c8f4b720a44f02a5834e82f21cd3244d2d9fa83e8825be17dbf643d4`
-- Census export generated at: 2026-12-11T02:24:00Z
+- Census export sha256: `5c4ec9aa3cc8ee466e88012cd5deaf5fdd39066344309d69e16f7f61b43daf3c`
+- Census export generated at: 2026-12-11T04:26:06Z
 - Adapter: build-skill-snapshot-from-export.py 1 — trees staged from primo (the census host), at the paths the census names; verbatim assertions held per skill (name, description byte length, issue lists).
 - Entries published: 243
 - Directories excluded by the SFW scope filter: 55
 - Entries withheld (not well-formed): 0
-- Prior entries removed by naming: 6
+- Prior entries removed by naming: 1
 
 ## Method
 
@@ -31,7 +31,7 @@ by this generator and named below (DESIGN §4.2).
 
 ## Supersession
 
-This snapshot supersedes `sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f` (generated 2026-12-10T21:26:00Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f; this snapshot: gunsmith census export sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289). 6 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
+This snapshot supersedes `sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289` (generated 2026-12-11T02:25:00Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289; this snapshot: gunsmith census export sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213). 1 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
 
 ## Exclusions (named, per DESIGN §4.2)
 
@@ -97,9 +97,4 @@ This snapshot supersedes `sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c32
 
 ## Prior entries removed by naming (per DESIGN §4.2)
 
-- `firebase-ai-logic-basics`
-- `firebase-basics`
-- `firebase-firestore`
-- `firebase-security-rules-auditor`
-- `firestore-rules-creation`
-- `local_mcp_publish_verify`
+- `local-matt-voice`

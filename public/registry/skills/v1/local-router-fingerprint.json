@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-router-fingerprint",
     "dir_name": "local-router-fingerprint",
     "home": "custom-skills",
     "description": "Route estate skills by project fingerprint: declare a project's engine, languages, pipeline stages and Bloch lane in a project-fingerprint.toml (schema estate-project-fingerprint/1), scope the 250+ skill corpus to the candidates that can apply to that project before ranking, and fall back to the unscoped ranking when the scoped signal is weak. Use when starting work in a project tree and choosing which skills apply, when a lane brief needs its fingerprint admission block, when authoring or amending a project fingerprint, or when skill search returns skills that cannot apply to the project in front of you (Neovim skills inside a game title, RE skills inside an editor config). The router fingerprint is a deterministic pre-filter in front of skill search + skill-trust, never a replacement ranker.",
-    "version": "dc30a2c3898f",
-    "content_sha256": "dc30a2c3898fcb3161d782f3ba28a67b7ccbd800b867c0acbf351dfbc2ccd61f",
+    "version": "8ef9415c88e8",
+    "content_sha256": "8ef9415c88e89dfb1788a3713e838520e3aac2578388c61c5fa8ce75e75f476c",
     "token_cost": {
-      "body": 1740,
-      "references": 2621,
-      "total": 4361
+      "body": 1741,
+      "references": 2623,
+      "total": 4364
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "dc30a2c3898fcb3161d782f3ba28a67b7ccbd800b867c0acbf351dfbc2ccd61f",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "8ef9415c88e89dfb1788a3713e838520e3aac2578388c61c5fa8ce75e75f476c",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

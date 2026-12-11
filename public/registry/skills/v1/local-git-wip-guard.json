@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-git-wip-guard",
     "dir_name": "local-git-wip-guard",
     "home": "custom-skills",
-    "description": "Guard Matt's uncommitted repo work against destructive git operations. Trigger before any git command that can discard working-tree changes (reset --hard, clean, checkout/restore of dirty paths, or syncing a local branch to a remote ref) in ~/workspace/repos/*, in the primo GitHub mirrors ~/.GH/Qompass/<repo> and ~/.GH/NTRanch/<repo>, or any repo Matt owns.",
-    "version": "953736d3482c",
-    "content_sha256": "953736d3482c0cf2e7c0594822e5b73e412ad39f2c81bb629c380860a01ff81d",
+    "description": "Guard the Owner's uncommitted repo work against destructive git operations. Trigger before any git command that can discard working-tree changes (reset --hard, clean, checkout/restore of dirty paths, or syncing a local branch to a remote ref) in ~/workspace/repos/*, in the primo GitHub mirrors ~/.GH/Qompass/<repo> and ~/.GH/NTRanch/<repo>, or any repo the Owner owns.",
+    "version": "d37a50880786",
+    "content_sha256": "d37a50880786efac925dedb05f2d5cc39e31bf1230d790234d02f8d7682135b0",
     "token_cost": {
-      "body": 2001,
+      "body": 2010,
       "references": 0,
-      "total": 2001
+      "total": 2010
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "953736d3482c0cf2e7c0594822e5b73e412ad39f2c81bb629c380860a01ff81d",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "d37a50880786efac925dedb05f2d5cc39e31bf1230d790234d02f8d7682135b0",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

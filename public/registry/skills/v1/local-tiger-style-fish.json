@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-fish",
     "dir_name": "local-tiger-style-fish",
     "home": "custom-skills",
-    "description": "Write or review fish shell code in Matt's Tiger Style: safety-first fish standard with explicit contracts, bounded work, and disciplined variable scope. Use when writing, regenerating, refactoring, reviewing, or debugging fish - especially kept scripts, functions, and config that must run non-interactively and fail loudly. Toolchain pairing: fish-lsp for LSP, fish_indent for formatting (ships with fish itself), and the native fish --no-execute parse check Diver wires as its fish linter; no DAP is catalogued for fish. Covers contract-first script design, list and scope discipline (local/global/universal), status-based error handling with $status and $pipestatus, quoting and expansion traps, bounded loops and reads, and half-adversarial test splits. Trigger keywords: fish shell, set -l, universal variables, fish_indent, string builtin, command substitution, $status. See references/TIGER_STYLE_FISH.md for the full guide.",
-    "version": "1ea776366a99",
-    "content_sha256": "1ea776366a99496ed97dfb0c802c4f13098314b7f3edcd15962568885bed9604",
+    "description": "Write or review fish shell code in the Owner's Tiger Style: safety-first fish standard with explicit contracts, bounded work, and disciplined variable scope. Use when writing, regenerating, refactoring, reviewing, or debugging fish - especially kept scripts, functions, and config that must run non-interactively and fail loudly. Toolchain pairing: fish-lsp for LSP, fish_indent for formatting (ships with fish itself), and the native fish --no-execute parse check Diver wires as its fish linter; no DAP is catalogued for fish. Covers contract-first script design, list and scope discipline (local/global/universal), status-based error handling with $status and $pipestatus, quoting and expansion traps, bounded loops and reads, and half-adversarial test splits. Trigger keywords: fish shell, set -l, universal variables, fish_indent, string builtin, command substitution, $status. See references/TIGER_STYLE_FISH.md for the full guide.",
+    "version": "fd691578e0d6",
+    "content_sha256": "fd691578e0d6897ac2b28c665588db1de1942adccb9485799058bd3b9c67150a",
     "token_cost": {
-      "body": 1435,
-      "references": 9881,
-      "total": 11316
+      "body": 1437,
+      "references": 9882,
+      "total": 11319
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "1ea776366a99496ed97dfb0c802c4f13098314b7f3edcd15962568885bed9604",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "fd691578e0d6897ac2b28c665588db1de1942adccb9485799058bd3b9c67150a",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

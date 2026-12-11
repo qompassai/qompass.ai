@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-skill-search",
     "dir_name": "local-skill-search",
     "home": "custom-skills",
     "description": "Search the derived skill catalog and NOMINATE candidate skills for a task: the catalog is a sharded artefact generated from the fleet skill census (276 canonical skills), split into SFW and NSFW scopes that are never merged (Bloch law — an NSFW-classified skill never appears in the SFW shard). A search reads a small index plus one to three category shards and returns a ranked nomination list carrying the census's own metadata (name, description, member, side classification, path). This skill nominates only: it never executes, loads, or edits a skill. Zero-dependency Rust tool (skill-catalog). Use when starting a task and the right estate skill is not already known, when several skills are confusable, or when checking whether a capability exists in the fleet at all. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
-    "version": "31357fa85516",
-    "content_sha256": "31357fa85516084bc4de1b7746d382953f721afae0a4089ee718928a37e839af",
+    "version": "3048cf2c6c00",
+    "content_sha256": "3048cf2c6c0020886eb29c33783887aa37b403c2ca5b283ffa7908c94a899c55",
     "token_cost": {
       "body": 1882,
       "references": 0,
@@ -35,6 +35,10 @@
       {
         "version": "31357fa85516084bc4de1b7746d382953f721afae0a4089ee718928a37e839af",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "3048cf2c6c0020886eb29c33783887aa37b403c2ca5b283ffa7908c94a899c55",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

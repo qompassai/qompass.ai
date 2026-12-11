@@ -3,43 +3,39 @@
  "slug": "bacchetta",
  "snapshot": {
   "census_tool": "gunsmith",
-  "census_version": "0.3.0",
-  "generated_at": "2026-12-09T21:30:00Z",
-  "source_snapshot_id": "sha256:56ce996ab4431204d72227581cebb2b5c189b358352273c747895425b4ffd1f0"
+  "census_version": "0.5.0",
+  "generated_at": "2026-12-11T04:26:06Z",
+  "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
  },
  "currency": {
-  "installed": null,
+  "published": "0.3.0",
   "latest_released": "0.1.0",
-  "published": "0.2.0",
-  "status": "partial — installed not sourced (no live surface version report)"
+  "installed": "0.3.0",
+  "status": "drift"
  },
  "verification": {
-  "card_verdict": "error",
-  "checked_at": "2026-12-09T21:30:00Z",
+  "card_verdict": "agree",
+  "tool_count": 12,
+  "tool_count_basis": "live tools/list via gunsmith surface_index (T0 census export)",
+  "surface_tokens": 2151,
+  "checked_at": "2026-12-11T04:26:06Z",
   "checks": [
    {
-    "basis": "gunsmith card_verify: live probe failed — GUN-LIVE-FAILED: bacchetta: spawn ~/.local/bin/bacchetta: No such file or directory (os error 2) (spawn-failed)",
     "name": "card verdict (gunsmith card_verify)",
-    "result": "not-checked"
+    "result": "pass",
+    "basis": "gunsmith card_verify against the member's live surface (T0 census export): agree"
    },
    {
-    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host",
     "name": "server.json validated",
-    "result": "not-checked"
+    "result": "not-checked",
+    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host"
    },
    {
-    "basis": "published 0.2.0 (server.json); latest_released 0.1.0 (crates.io); installed None (not sourced)",
     "name": "currency (D-646/D-1543)",
-    "result": "not-checked"
+    "result": "fail",
+    "basis": "published 0.3.0 (server.json); latest_released 0.1.0 (crates.io); installed 0.3.0 (live surface server_version (gunsmith surface_index, T0 census export))"
    }
-  ],
-  "surface_tokens": null,
-  "tool_classes": {
-   "reason": "GUN-LIVE-FAILED: bacchetta: spawn ~/.local/bin/bacchetta: No such file or directory (os error 2) (spawn-failed)",
-   "state": "unprobed"
-  },
-  "tool_count": null,
-  "tool_count_basis": null
+  ]
  },
  "install_state": "installed",
  "install": {
@@ -64,15 +60,19 @@
   {
    "version": "0.2.0",
    "snapshot_date": "2026-12-09T21:30:00Z"
+  },
+  {
+   "version": "0.3.0",
+   "snapshot_date": "2026-12-11T04:26:06Z"
   }
  ],
  "ratings": {
   "provenance": {
    "package_sha256": null,
-   "server_json_sha256": "e63d667559d6f958c8ba4a634a12570c7c3fd5daf973bb128dafb3b64c84861a",
+   "server_json_sha256": "39e551271f041df35be09cb420d23c82dab643cff982a204381d81a84dd3edb0",
    "slsa_build_level": "L1",
    "basis": "provenance exists: build record + pinned hash of record (RATINGS.md §4.1)",
-   "checked_at": "2026-12-09T21:30:00Z"
+   "checked_at": "2026-12-11T04:26:06Z"
   }
  }
 }

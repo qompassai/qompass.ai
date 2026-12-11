@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-bash",
     "dir_name": "local-tiger-style-bash",
     "home": "custom-skills",
-    "description": "Write or review Bash scripts in Matt's Tiger Style: safety-first shell standard with explicit contracts, strict mode, bounded work, and disciplined quoting. Use when writing, regenerating, refactoring, reviewing, or debugging shell scripts - especially installers, CI scripts, git hooks, and system automation. Toolchain pairing: bash-language-server for LSP, shfmt for formatting, shellcheck (zero warnings) for linting, bashdb for DAP debugging, bats for testing. Covers contract-first design, strict-mode discipline, quoting rules, temp-file hygiene, explicit error handling, and half-adversarial test splits. Trigger keywords: shebang, pipefail, shellcheck, shfmt, mktemp, trap, bats, bashdb, quoting, glob. See references/TIGER_STYLE_BASH.md for the full guide.",
-    "version": "61bb7c3fb686",
-    "content_sha256": "61bb7c3fb6863e0cff3720b385f1c730f74c69d1b89294b236ba7dd826e4200d",
+    "description": "Write or review Bash scripts in the Owner's Tiger Style: safety-first shell standard with explicit contracts, strict mode, bounded work, and disciplined quoting. Use when writing, regenerating, refactoring, reviewing, or debugging shell scripts - especially installers, CI scripts, git hooks, and system automation. Toolchain pairing: bash-language-server for LSP, shfmt for formatting, shellcheck (zero warnings) for linting, bashdb for DAP debugging, bats for testing. Covers contract-first design, strict-mode discipline, quoting rules, temp-file hygiene, explicit error handling, and half-adversarial test splits. Trigger keywords: shebang, pipefail, shellcheck, shfmt, mktemp, trap, bats, bashdb, quoting, glob. See references/TIGER_STYLE_BASH.md for the full guide.",
+    "version": "283afa6f152f",
+    "content_sha256": "283afa6f152fe473bfd1ac9057260b7db276a2dfb9a1900e34b1411aa867205d",
     "token_cost": {
-      "body": 1457,
+      "body": 1460,
       "references": 6772,
-      "total": 8229
+      "total": 8232
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "61bb7c3fb6863e0cff3720b385f1c730f74c69d1b89294b236ba7dd826e4200d",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "283afa6f152fe473bfd1ac9057260b7db276a2dfb9a1900e34b1411aa867205d",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

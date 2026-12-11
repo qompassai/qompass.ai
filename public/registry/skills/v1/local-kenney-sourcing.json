@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-kenney-sourcing",
     "dir_name": "local-kenney-sourcing",
     "home": "custom-skills",
-    "description": "Source Kenney game-asset kits (kenney.nl — 2D sprites, 3D kits, UI, audio) with a mandatory verification gate: search results are UNVERIFIED licence claims (leads), and a kit becomes usable only when kenney_fetch.py confirms the CC0 assertion on that kit's OWN page, downloads that one kit through the site's own free-download flow, cross-checks the zip's bundled licence file, and writes a per-item terms ledger entry with the SHA-256. Use when Matt wants coherent shippable kits for build-ahead trial titles (torogao/lumen/ardor) or meister example content. Kenney also hosts/sells non-CC0 content (the paid All-in-1 bundle, the Kenney logo) — never ship, download into a title tree, or catalogue a kit on the site-wide CC0 position alone.",
-    "version": "c2201291f2ac",
-    "content_sha256": "c2201291f2ac59b2a616b20246679212ec3d31b5ce179fbcd2bc28fa2e3608fb",
+    "description": "Source Kenney game-asset kits (kenney.nl — 2D sprites, 3D kits, UI, audio) with a mandatory verification gate: search results are UNVERIFIED licence claims (leads), and a kit becomes usable only when kenney_fetch.py confirms the CC0 assertion on that kit's OWN page, downloads that one kit through the site's own free-download flow, cross-checks the zip's bundled licence file, and writes a per-item terms ledger entry with the SHA-256. Use when the Owner wants coherent shippable kits for build-ahead trial titles (torogao/lumen/ardor) or meister example content. Kenney also hosts/sells non-CC0 content (the paid All-in-1 bundle, the Kenney logo) — never ship, download into a title tree, or catalogue a kit on the site-wide CC0 position alone.",
+    "version": "63134e776f80",
+    "content_sha256": "63134e776f80c3a45635f1705c4a6878db18579c812ff4c880620461d75920b3",
     "token_cost": {
-      "body": 1813,
+      "body": 1814,
       "references": 0,
-      "total": 1813
+      "total": 1814
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "c2201291f2ac59b2a616b20246679212ec3d31b5ce179fbcd2bc28fa2e3608fb",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "63134e776f80c3a45635f1705c4a6878db18579c812ff4c880620461d75920b3",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

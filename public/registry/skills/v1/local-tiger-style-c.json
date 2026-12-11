@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-c",
     "dir_name": "local-tiger-style-c",
     "home": "custom-skills",
-    "description": "Write or review C code in Matt's Tiger Style: safety-first C standard with explicit contracts, assertions, bounded work, and disciplined manual memory ownership. Applies whenever C code is written, regenerated, refactored, reviewed, or debugged - from systems libraries and POSIX/Linux adapters to embedded targets. Toolchain pairing: clangd for LSP (diagnostics, completions, code actions), clang-format for formatting, clang-tidy for static analysis (bugprone-*, cert-*, clang-analyzer-*, concurrency-* checks, including the Clang Static Analyzer checks), lldb-dap for DAP debugging. Covers contract-first design, error-code discipline, no hidden allocation, bounded loops and buffers, and half-adversarial test splits. Hardens against buffer overflows, use-after-free, and integer overflow. See references/TIGER_STYLE_C.md for the full guide.",
-    "version": "839e8990f717",
-    "content_sha256": "839e8990f717efed162d515cd6582c1ea505ed330f65e5a36a4b16d76ef92e54",
+    "description": "Write or review C code in the Owner's Tiger Style: safety-first C standard with explicit contracts, assertions, bounded work, and disciplined manual memory ownership. Applies whenever C code is written, regenerated, refactored, reviewed, or debugged - from systems libraries and POSIX/Linux adapters to embedded targets. Toolchain pairing: clangd for LSP (diagnostics, completions, code actions), clang-format for formatting, clang-tidy for static analysis (bugprone-*, cert-*, clang-analyzer-*, concurrency-* checks, including the Clang Static Analyzer checks), lldb-dap for DAP debugging. Covers contract-first design, error-code discipline, no hidden allocation, bounded loops and buffers, and half-adversarial test splits. Hardens against buffer overflows, use-after-free, and integer overflow. See references/TIGER_STYLE_C.md for the full guide.",
+    "version": "4b75b6d85faa",
+    "content_sha256": "4b75b6d85faae33cdd1f8a9c35d8f5ae4007b591f5509808ca2e2bb743ce8268",
     "token_cost": {
-      "body": 1850,
+      "body": 1852,
       "references": 8729,
-      "total": 10579
+      "total": 10581
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "839e8990f717efed162d515cd6582c1ea505ed330f65e5a36a4b16d76ef92e54",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "4b75b6d85faae33cdd1f8a9c35d8f5ae4007b591f5509808ca2e2bb743ce8268",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

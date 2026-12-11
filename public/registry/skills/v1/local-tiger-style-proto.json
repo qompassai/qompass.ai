@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-proto",
     "dir_name": "local-tiger-style-proto",
     "home": "custom-skills",
-    "description": "Write or review Protocol Buffers schemas in Matt's Tiger Style: safety-first standard treating .proto files as wire contracts with explicit presence semantics, reserved-number discipline, and bounded message shapes. Use when writing, regenerating, reviewing, or debugging .proto schemas, buf workspaces, or generated-code boundaries. Toolchain pairing: proto for LSP (per Diver's LANG_TODO tracker; server support for proto is young, so the compiler is the gate), buf format for formatting (clang-format also catalogued in Diver), buf lint and protolint for linting; no DAP - a schema language has no debugger. Covers proto3 house dialect with editions awareness, field-number allocation and reservation, implicit vs explicit presence, packed repeated fields, map and oneof discipline, breaking-change gates with buf breaking, and half-adversarial test splits. Trigger keywords: proto3, editions, field number, reserved, oneof, buf lint, buf breaking, protoc, wire compatibility.",
-    "version": "54a99fdd65eb",
-    "content_sha256": "54a99fdd65eb7aa0d2982e2e8857a0a628c84aa7496ea0204dc78d1484edc674",
+    "description": "Write or review Protocol Buffers schemas in the Owner's Tiger Style: safety-first standard treating .proto files as wire contracts with explicit presence semantics, reserved-number discipline, and bounded message shapes. Use when writing, regenerating, reviewing, or debugging .proto schemas, buf workspaces, or generated-code boundaries. Toolchain pairing: proto for LSP (per Diver's LANG_TODO tracker; server support for proto is young, so the compiler is the gate), buf format for formatting (clang-format also catalogued in Diver), buf lint and protolint for linting; no DAP - a schema language has no debugger. Covers proto3 house dialect with editions awareness, field-number allocation and reservation, implicit vs explicit presence, packed repeated fields, map and oneof discipline, breaking-change gates with buf breaking, and half-adversarial test splits. Trigger keywords: proto3, editions, field number, reserved, oneof, buf lint, buf breaking, protoc, wire compatibility.",
+    "version": "a460d30fc24f",
+    "content_sha256": "a460d30fc24f886eca649613033b70b89c3319e25a04ac2de534c223713d46e6",
     "token_cost": {
-      "body": 1410,
+      "body": 1412,
       "references": 12169,
-      "total": 13579
+      "total": 13581
     },
     "verification": {
       "status": "well-formed",
@@ -39,6 +39,10 @@
       {
         "version": "54a99fdd65eb7aa0d2982e2e8857a0a628c84aa7496ea0204dc78d1484edc674",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "a460d30fc24f886eca649613033b70b89c3319e25a04ac2de534c223713d46e6",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

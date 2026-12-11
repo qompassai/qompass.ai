@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-ron",
     "dir_name": "local-tiger-style-ron",
     "home": "custom-skills",
-    "description": "Write or review RON (Rusty Object Notation) documents and their Rust loaders in Matt's Tiger Style: safety-first standard treating RON as a typed contract format for the Serde data model, with schema-first discipline, bounded parsing, and deterministic emission. Use when writing, regenerating, reviewing, or debugging .ron configuration files, game/engine data, fixtures, or the Rust code that loads them. Toolchain pairing: ron-lsp for LSP (diagnostics, hover, completion); no formatter is catalogued in Diver for RON - canonical formatting is the ron crate's PrettyConfig output; no DAP - a data format has no debugger. Covers explicit struct names and field names over positional guessing, missing-vs-None-vs-default discipline, extension flags (implicit_some, unwrap_newtypes) as named contract decisions, duplicate-key and trailing-content rejection, bounded input sizes and nesting depth, and half-adversarial test splits. Trigger keywords: RON, Rusty Object Notation, ron crate, PrettyConfig, implicit_some.",
-    "version": "4c13c7342c9f",
-    "content_sha256": "4c13c7342c9f07820082addc8627967c2d403dbc787e477b10f513a939b88c6f",
+    "description": "Write or review RON (Rusty Object Notation) documents and their Rust loaders in the Owner's Tiger Style: safety-first standard treating RON as a typed contract format for the Serde data model, with schema-first discipline, bounded parsing, and deterministic emission. Use when writing, regenerating, reviewing, or debugging .ron configuration files, game/engine data, fixtures, or the Rust code that loads them. Toolchain pairing: ron-lsp for LSP (diagnostics, hover, completion); no formatter is catalogued in Diver for RON - canonical formatting is the ron crate's PrettyConfig output; no DAP - a data format has no debugger. Covers explicit struct names and field names over positional guessing, missing-vs-None-vs-default discipline, extension flags (implicit_some, unwrap_newtypes) as named contract decisions, duplicate-key and trailing-content rejection, bounded input sizes and nesting depth, and half-adversarial test splits. Trigger keywords: RON, Rusty Object Notation, ron crate, PrettyConfig, implicit_some.",
+    "version": "55dbcac35acd",
+    "content_sha256": "55dbcac35acd2fe355f3aedfbd4665925f4fe8a6dbabe54f09c19ec55afc9860",
     "token_cost": {
-      "body": 1463,
+      "body": 1466,
       "references": 10623,
-      "total": 12086
+      "total": 12089
     },
     "verification": {
       "status": "well-formed",
@@ -39,6 +39,10 @@
       {
         "version": "4c13c7342c9f07820082addc8627967c2d403dbc787e477b10f513a939b88c6f",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "55dbcac35acd2fe355f3aedfbd4665925f4fe8a6dbabe54f09c19ec55afc9860",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

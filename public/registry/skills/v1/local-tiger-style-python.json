@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-python",
     "dir_name": "local-tiger-style-python",
     "home": "custom-skills",
-    "description": "Write or review Python code in Matt's Tiger Style: safety-first Python standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Python - especially scripts, CLIs, and services. Toolchain pairing: ruff for LSP (lint diagnostics, code actions), ruff-format for formatting, debugpy for DAP debugging. Covers contract-first design, typed signatures, exception discipline, bounded I/O and retries, and half-adversarial test splits. Trigger keywords: type hints, exception chaining, asyncio, import cycle, packaging, GIL. See references/TIGER_STYLE_PYTHON.md for the full guide.",
-    "version": "384bacb050cd",
-    "content_sha256": "384bacb050cd056c60dc3d70c4b7f77404905ab8b4213950a02111437f07522f",
+    "description": "Write or review Python code in the Owner's Tiger Style: safety-first Python standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Python - especially scripts, CLIs, and services. Toolchain pairing: ruff for LSP (lint diagnostics, code actions), ruff-format for formatting, debugpy for DAP debugging. Covers contract-first design, typed signatures, exception discipline, bounded I/O and retries, and half-adversarial test splits. Trigger keywords: type hints, exception chaining, asyncio, import cycle, packaging, GIL. See references/TIGER_STYLE_PYTHON.md for the full guide.",
+    "version": "f182ebcfb498",
+    "content_sha256": "f182ebcfb498b215ff4bdfeff13968fe70a998d4fdea52489ed4760c67866614",
     "token_cost": {
-      "body": 1790,
+      "body": 1793,
       "references": 9757,
-      "total": 11547
+      "total": 11550
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "384bacb050cd056c60dc3d70c4b7f77404905ab8b4213950a02111437f07522f",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "f182ebcfb498b215ff4bdfeff13968fe70a998d4fdea52489ed4760c67866614",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

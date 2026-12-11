@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-mcp-skills",
     "dir_name": "local-mcp-skills",
     "home": "custom-skills",
     "description": "Serve Agent Skills over MCP (the io.modelcontextprotocol/skills extension, SEP-2640, Final SEP at Beta lifecycle stage): skills as resources under skill:// URIs, enumeration via skills/list, fetch via skills/get, optional directory reads via resources/directory/read, per-file SHA-256 digests in sha256:{hex} form, verbatim-frontmatter manifest entries, and the identity rule that a served skill is identified by the pair server-identity + URI, never the URI alone. This is the authoring skill for the registry T2 serving build. Use when building, reviewing, or ruling fit for skills-serving on any fleet MCP server. Trigger keywords: Skills over MCP, SEP-2640, io.modelcontextprotocol/skills, skill://, skills/list, skills/get, serve skills, registry T2.",
-    "version": "63b567b2410b",
-    "content_sha256": "63b567b2410b98523dd1445f8edaae1559ac32f26ca7f3089c0df2d1387a15fb",
+    "version": "52e551d698de",
+    "content_sha256": "52e551d698decb7272f409f1f4859974b0e4caeb6234ed17189a3ccd909f416d",
     "token_cost": {
-      "body": 3375,
+      "body": 3374,
       "references": 1500,
-      "total": 4875
+      "total": 4874
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "63b567b2410b98523dd1445f8edaae1559ac32f26ca7f3089c0df2d1387a15fb",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "52e551d698decb7272f409f1f4859974b0e4caeb6234ed17189a3ccd909f416d",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

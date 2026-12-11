@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-mdx",
     "dir_name": "local-tiger-style-mdx",
     "home": "custom-skills",
-    "description": "Write or review MDX documents in Matt's Tiger Style: safety-first standard treating an .mdx file as code that renders - bounded ESM, contracted components, and prose that survives the parser. Use when writing, regenerating, reviewing, or debugging MDX for documentation sites, content pages, or component-driven articles. Toolchain pairing: mdxana for LSP (per Diver's LANG_TODO tracker - the MDX analyzer entry), prettier for formatting (Diver: prettierd then prettier), markdownlint-cli2 and rumdl for linting (Diver registers both for markdown.mdx; its alex linter carries an explicit MDX mode); no DAP - a document format has no debugger. Covers MDX 3 format discipline (blank-line interleaving, escapes, ESM placement), frontmatter as a plugin-owned contract, component contracts and prop bounds, the rule that MDX is code and never a safe container for untrusted text, and half-adversarial test splits. Trigger keywords: MDX, JSX, frontmatter, components prop, mdx-analyzer, remark, rehype, expression.",
-    "version": "e6b7e664e3e2",
-    "content_sha256": "e6b7e664e3e25186c3b8d25542296ca5a3c8db50f367bb77bea3b9df7bf88e33",
+    "description": "Write or review MDX documents in the Owner's Tiger Style: safety-first standard treating an .mdx file as code that renders - bounded ESM, contracted components, and prose that survives the parser. Use when writing, regenerating, reviewing, or debugging MDX for documentation sites, content pages, or component-driven articles. Toolchain pairing: mdxana for LSP (per Diver's LANG_TODO tracker - the MDX analyzer entry), prettier for formatting (Diver: prettierd then prettier), markdownlint-cli2 and rumdl for linting (Diver registers both for markdown.mdx; its alex linter carries an explicit MDX mode); no DAP - a document format has no debugger. Covers MDX 3 format discipline (blank-line interleaving, escapes, ESM placement), frontmatter as a plugin-owned contract, component contracts and prop bounds, the rule that MDX is code and never a safe container for untrusted text, and half-adversarial test splits. Trigger keywords: MDX, JSX, frontmatter, components prop, mdx-analyzer, remark, rehype, expression.",
+    "version": "67ebfd942431",
+    "content_sha256": "67ebfd9424318f65989fd6cf8283b9175a1766edfcff857f96d9d90039c13946",
     "token_cost": {
-      "body": 1444,
-      "references": 11383,
-      "total": 12827
+      "body": 1446,
+      "references": 11384,
+      "total": 12830
     },
     "verification": {
       "status": "well-formed",
@@ -39,6 +39,10 @@
       {
         "version": "e6b7e664e3e25186c3b8d25542296ca5a3c8db50f367bb77bea3b9df7bf88e33",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "67ebfd9424318f65989fd6cf8283b9175a1766edfcff857f96d9d90039c13946",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-json",
     "dir_name": "local-tiger-style-json",
     "home": "custom-skills",
-    "description": "Write or review JSON documents, schemas, and pipelines in Matt's Tiger Style: safety-first standard treating JSON as a contract format (RFC 8259, I-JSON profile) with schema-first discipline, bounded parsing, and deterministic emission. Use when writing, regenerating, reviewing, or debugging JSON artifacts, JSON Schema, jq filters, NDJSON streams, config files, or lockfiles. Toolchain pairing: jsonls (vscode-json-language-server) for LSP with schema association, jq for terminal validation, canonicalization, and filters; no DAP - a data format has no debugger. Covers closed-object schemas on JSON Schema Draft 2020-12, missing-vs-null-vs-empty discipline, number precision limits (2^53, money as strings or minor units), duplicate-key rejection, JCS (RFC 8785) canonicalization for hashed or signed documents, parser-differential security, and half-adversarial test splits. Trigger keywords: JSON Schema, $schema, jq, canonical, JCS, NDJSON, JSONC, JSON5, duplicate keys, prototype pollution.",
-    "version": "acc19dd6c42a",
-    "content_sha256": "acc19dd6c42a4a3b82d3b741c3b67c9b449d4cbc417737915a4f43e9a887f3a8",
+    "description": "Write or review JSON documents, schemas, and pipelines in the Owner's Tiger Style: safety-first standard treating JSON as a contract format (RFC 8259, I-JSON profile) with schema-first discipline, bounded parsing, and deterministic emission. Use when writing, regenerating, reviewing, or debugging JSON artifacts, JSON Schema, jq filters, NDJSON streams, config files, or lockfiles. Toolchain pairing: jsonls (vscode-json-language-server) for LSP with schema association, jq for terminal validation, canonicalization, and filters; no DAP - a data format has no debugger. Covers closed-object schemas on JSON Schema Draft 2020-12, missing-vs-null-vs-empty discipline, number precision limits (2^53, money as strings or minor units), duplicate-key rejection, JCS (RFC 8785) canonicalization for hashed or signed documents, parser-differential security, and half-adversarial test splits. Trigger keywords: JSON Schema, $schema, jq, canonical, JCS, NDJSON, JSONC, JSON5, duplicate keys, prototype pollution.",
+    "version": "9a1130fdb4c5",
+    "content_sha256": "9a1130fdb4c5f34376d775aade6a9b23be4ffe5dbe66302ab623a56236c0181e",
     "token_cost": {
-      "body": 1361,
+      "body": 1364,
       "references": 12737,
-      "total": 14098
+      "total": 14101
     },
     "verification": {
       "status": "well-formed",
@@ -39,6 +39,10 @@
       {
         "version": "acc19dd6c42a4a3b82d3b741c3b67c9b449d4cbc417737915a4f43e9a887f3a8",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "9a1130fdb4c5f34376d775aade6a9b23be4ffe5dbe66302ab623a56236c0181e",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

@@ -3,79 +3,76 @@
  "slug": "meister",
  "snapshot": {
   "census_tool": "gunsmith",
-  "census_version": "0.3.0",
-  "generated_at": "2026-12-09T21:30:00Z",
-  "source_snapshot_id": "sha256:56ce996ab4431204d72227581cebb2b5c189b358352273c747895425b4ffd1f0"
+  "census_version": "0.5.0",
+  "generated_at": "2026-12-11T04:26:06Z",
+  "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
  },
  "currency": {
-  "installed": "0.5.0",
-  "latest_released": null,
-  "published": "0.5.0",
-  "status": "partial — latest_released not sourced (no cargo package)"
+  "published": "0.7.0",
+  "latest_released": "0.7.0",
+  "installed": "0.7.0",
+  "status": "current"
  },
  "verification": {
-  "card_verdict": "agree",
-  "checked_at": "2026-12-09T21:30:00Z",
+  "card_verdict": "disagree",
+  "tool_count": 4,
+  "tool_count_basis": "live tools/list via gunsmith surface_index (T0 census export)",
+  "surface_tokens": 923,
+  "checked_at": "2026-12-11T04:26:06Z",
   "checks": [
    {
-    "basis": "gunsmith card_verify against the member's live surface (T0 census export): agree",
     "name": "card verdict (gunsmith card_verify)",
-    "result": "pass"
+    "result": "fail",
+    "basis": "gunsmith card_verify against the member's live surface (T0 census export): disagree (10 diff(s), named in the export)"
    },
    {
-    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host",
     "name": "server.json validated",
-    "result": "not-checked"
+    "result": "not-checked",
+    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host"
    },
    {
-    "basis": "published 0.5.0 (server.json); latest_released None (crates.io); installed 0.5.0 (live surface server_version (gunsmith surface_index, T0 census export))",
     "name": "currency (D-646/D-1543)",
-    "result": "not-checked"
+    "result": "pass",
+    "basis": "published 0.7.0 (server.json); latest_released 0.7.0 (crates.io); installed 0.7.0 (live surface server_version (gunsmith surface_index, T0 census export))"
    }
-  ],
-  "surface_tokens": 907,
-  "tool_classes": [
-   {
-    "classes": [],
-    "tool": "meister_canon_check"
-   },
-   {
-    "classes": [],
-    "tool": "meister_lane_check"
-   },
-   {
-    "classes": [],
-    "tool": "meister_project_inspect"
-   },
-   {
-    "classes": [],
-    "tool": "meister_project_list"
-   }
-  ],
-  "tool_count": 4,
-  "tool_count_basis": "live tools/list via gunsmith surface_index (T0 census export)"
+  ]
  },
  "install_state": "installed",
  "install": {
   "linux": "absent",
   "windows": "absent",
-  "termux": "absent",
-  "asset_live": {}
+  "termux": {
+   "identifier": "meister",
+   "version": "0.7.0",
+   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/mcp-installer/releases/download/v0.1.0/install-mcp-termux.sh -o \"$d/install-mcp-termux.sh\" && echo \"5080892ffba783a06025b2f09b838d87cac873df6e3de9905927bd4376e9739e  $d/install-mcp-termux.sh\" | sha256sum -c - && sh \"$d/install-mcp-termux.sh\" meister 0.7.0 meister"
+  },
+  "asset_live": {
+   "cargo": true
+  },
+  "linux_terminal": {
+   "identifier": "meister",
+   "version": "0.7.0",
+   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/mcp-installer/releases/download/v0.1.0/install-mcp.sh -o \"$d/install-mcp.sh\" && echo \"0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c  $d/install-mcp.sh\" | sha256sum -c - && sh \"$d/install-mcp.sh\" cargo meister 0.7.0 meister"
+  }
  },
  "published_official": false,
  "history": [
   {
    "version": "0.5.0",
    "snapshot_date": "2026-12-09T21:30:00Z"
+  },
+  {
+   "version": "0.7.0",
+   "snapshot_date": "2026-12-11T04:26:06Z"
   }
  ],
  "ratings": {
   "provenance": {
    "package_sha256": null,
-   "server_json_sha256": "b5501c2082750896ef5b1b15f8e43ba61bb9656b39b2367120db5fc6dd085b45",
+   "server_json_sha256": "6c2e7909b6df593f761158e3dadfcbd39e223871e5e5e021cdf427e4a7c8f3f1",
    "slsa_build_level": "L1",
    "basis": "provenance exists: build record + pinned hash of record (RATINGS.md §4.1)",
-   "checked_at": "2026-12-09T21:30:00Z"
+   "checked_at": "2026-12-11T04:26:06Z"
   }
  }
 }

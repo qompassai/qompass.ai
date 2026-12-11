@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-typescript",
     "dir_name": "local-tiger-style-typescript",
     "home": "custom-skills",
-    "description": "Write or review TypeScript code in Matt's Tiger Style: safety-first TypeScript standard with explicit contracts, assertions, bounded work, and disciplined ownership. Applies whenever TypeScript is written, regenerated, refactored, reviewed, or debugged under the strict profile TypeScript 7.0+ (native compiler; 6.0 retained only as the API sidecar for tooling) and a current ES target (ES2025-era; set target/rootDir/types explicitly), for Node services and Deno projects alike. Toolchain pairing: ts_ls (against the 6.x API, or TypeScript 7's bundled native language server; deno_ls for Deno) for LSP, biome for formatting and linting, the Node DAP adapter for debugging. Covers contract-first design, strict null handling, exhaustive switches, bounded async work, and half-adversarial test splits. Catches any-casts, unhandled promises, and non-exhaustive narrowing. See references/TIGER_STYLE_TYPESCRIPT.md for the full guide.",
-    "version": "b48ed97057f3",
-    "content_sha256": "b48ed97057f32e8078af560ef7c8bd882b72f5e7bd73c35c988cd5d153db05af",
+    "description": "Write or review TypeScript code in the Owner's Tiger Style: safety-first TypeScript standard with explicit contracts, assertions, bounded work, and disciplined ownership. Applies whenever TypeScript is written, regenerated, refactored, reviewed, or debugged under the strict profile TypeScript 7.0+ (native compiler; 6.0 retained only as the API sidecar for tooling) and a current ES target (ES2025-era; set target/rootDir/types explicitly), for Node services and Deno projects alike. Toolchain pairing: ts_ls (against the 6.x API, or TypeScript 7's bundled native language server; deno_ls for Deno) for LSP, biome for formatting and linting, the Node DAP adapter for debugging. Covers contract-first design, strict null handling, exhaustive switches, bounded async work, and half-adversarial test splits. Catches any-casts, unhandled promises, and non-exhaustive narrowing. See references/TIGER_STYLE_TYPESCRIPT.md for the full guide.",
+    "version": "756edb6e79ae",
+    "content_sha256": "756edb6e79ae057df6ae94ae3a056b40c00f910ee77c0774ff45b47e18719540",
     "token_cost": {
-      "body": 1504,
+      "body": 1506,
       "references": 9015,
-      "total": 10519
+      "total": 10521
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "b48ed97057f32e8078af560ef7c8bd882b72f5e7bd73c35c988cd5d153db05af",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "756edb6e79ae057df6ae94ae3a056b40c00f910ee77c0774ff45b47e18719540",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

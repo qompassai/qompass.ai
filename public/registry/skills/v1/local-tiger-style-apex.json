@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-apex",
     "dir_name": "local-tiger-style-apex",
     "home": "custom-skills",
-    "description": "Write or review Salesforce Apex code in Matt's Tiger Style: safety-first Apex standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Apex - especially triggers, bulk data services, integrations, and asynchronous processing. Toolchain pairing: apex_ls (the Jorje-based Apex Language Server) for LSP; apexfmt for formatting; Salesforce Code Analyzer v5 (PMD plus the SFGE graph engine for data-flow analysis) and lightning-flow-scanner, both driven through the sf CLI, for static analysis; the Salesforce Apex debugger adapters for DAP debugging. Covers governor-limit budgeting with headroom, bulkification as law, one-trigger-per-object handler architecture, user-mode CRUD/FLS enforcement and sharing discipline, and half-adversarial test splits. Trigger keywords: governor limits, bulkify, trigger handler, Queueable, Batchable, with sharing, USER_MODE, SOQL injection, Named Credentials, Test.startTest.",
-    "version": "dbc37deb0144",
-    "content_sha256": "dbc37deb0144c166d3af291be55e28ce7653cd1a5162318a84f5305544858b0e",
+    "description": "Write or review Salesforce Apex code in the Owner's Tiger Style: safety-first Apex standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Apex - especially triggers, bulk data services, integrations, and asynchronous processing. Toolchain pairing: apex_ls (the Jorje-based Apex Language Server) for LSP; apexfmt for formatting; Salesforce Code Analyzer v5 (PMD plus the SFGE graph engine for data-flow analysis) and lightning-flow-scanner, both driven through the sf CLI, for static analysis; the Salesforce Apex debugger adapters for DAP debugging. Covers governor-limit budgeting with headroom, bulkification as law, one-trigger-per-object handler architecture, user-mode CRUD/FLS enforcement and sharing discipline, and half-adversarial test splits. Trigger keywords: governor limits, bulkify, trigger handler, Queueable, Batchable, with sharing, USER_MODE, SOQL injection, Named Credentials, Test.startTest.",
+    "version": "c779fc49e21e",
+    "content_sha256": "c779fc49e21e527df418bdc7b4df37b03dcb8bc11e52bf196ea35e789d0da748",
     "token_cost": {
-      "body": 1997,
-      "references": 19263,
-      "total": 21260
+      "body": 2000,
+      "references": 19266,
+      "total": 21266
     },
     "verification": {
       "status": "well-formed",
@@ -39,6 +39,10 @@
       {
         "version": "dbc37deb0144c166d3af291be55e28ce7653cd1a5162318a84f5305544858b0e",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "c779fc49e21e527df418bdc7b4df37b03dcb8bc11e52bf196ea35e789d0da748",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

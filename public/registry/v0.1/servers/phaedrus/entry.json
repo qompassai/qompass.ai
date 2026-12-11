@@ -3,43 +3,39 @@
  "slug": "phaedrus",
  "snapshot": {
   "census_tool": "gunsmith",
-  "census_version": "0.3.0",
-  "generated_at": "2026-12-09T21:30:00Z",
-  "source_snapshot_id": "sha256:56ce996ab4431204d72227581cebb2b5c189b358352273c747895425b4ffd1f0"
+  "census_version": "0.5.0",
+  "generated_at": "2026-12-11T04:26:06Z",
+  "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
  },
  "currency": {
-  "installed": null,
-  "latest_released": null,
   "published": "0.4.0",
-  "status": "partial — latest_released not sourced (no cargo package); installed not sourced (no live surface version report)"
+  "latest_released": null,
+  "installed": "0.4.0",
+  "status": "partial — latest_released not sourced (no cargo package)"
  },
  "verification": {
-  "card_verdict": "error",
-  "checked_at": "2026-12-09T21:30:00Z",
+  "card_verdict": "agree",
+  "tool_count": 8,
+  "tool_count_basis": "live tools/list via gunsmith surface_index (T0 census export)",
+  "surface_tokens": 536,
+  "checked_at": "2026-12-11T04:26:06Z",
   "checks": [
    {
-    "basis": "gunsmith card_verify: live probe failed — GUN-LIVE-FAILED: phaedrus: spawn ~/.cargo/bin/phaedrus: No such file or directory (os error 2) (spawn-failed)",
     "name": "card verdict (gunsmith card_verify)",
-    "result": "not-checked"
+    "result": "pass",
+    "basis": "gunsmith card_verify against the member's live surface (T0 census export): agree"
    },
    {
-    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host",
     "name": "server.json validated",
-    "result": "not-checked"
+    "result": "not-checked",
+    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host"
    },
    {
-    "basis": "published 0.4.0 (server.json); latest_released None (crates.io); installed None (not sourced)",
     "name": "currency (D-646/D-1543)",
-    "result": "not-checked"
+    "result": "not-checked",
+    "basis": "published 0.4.0 (server.json); latest_released None (crates.io); installed 0.4.0 (live surface server_version (gunsmith surface_index, T0 census export))"
    }
-  ],
-  "surface_tokens": null,
-  "tool_classes": {
-   "reason": "GUN-LIVE-FAILED: phaedrus: spawn ~/.cargo/bin/phaedrus: No such file or directory (os error 2) (spawn-failed)",
-   "state": "unprobed"
-  },
-  "tool_count": null,
-  "tool_count_basis": null
+  ]
  },
  "install_state": "installed",
  "install": {
@@ -68,10 +64,10 @@
  "ratings": {
   "provenance": {
    "package_sha256": "462ab57d3df3e1f4b4f06998c9899732398c4b97c9af544a064e0305c8b68509",
-   "server_json_sha256": "e73174013bc0f0f111c5356bf936208a2854c5efcf58aaeba8b5938d5060584b",
+   "server_json_sha256": "821bb36018e950a8301fdbcf376b2ff2c6f919e17374f903ec4e89578ed43040",
    "slsa_build_level": "L1",
    "basis": "provenance exists: build record + pinned hash of record (RATINGS.md §4.1)",
-   "checked_at": "2026-12-09T21:30:00Z"
+   "checked_at": "2026-12-11T04:26:06Z"
   }
  }
 }

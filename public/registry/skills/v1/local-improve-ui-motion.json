@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-improve-ui-motion",
     "dir_name": "local-improve-ui-motion",
     "home": "custom-skills",
-    "description": "Read-only audit of UI motion on Slint surfaces (torogao apps, MoonDeep mobile, rig editor, workbench) that emits brief-grade execution plans. Modes: audit (fix what is badly built), find (places that do not animate but should, via the frequency/purpose/speed/function gate; mandatory rejected-candidates section), remove (motion that should not exist — decorative, redundant, high-frequency, OE-1b-violating — never executed by the audit), measure (the record→recheck loop: capture realised motion as frame bursts and contact sheets, rank defects by frame cost, tune constants, re-measure to closure). Trigger when Matt asks to \"audit the UI motion\", \"improve the animations in this app\", \"what should animate here\", \"make this feel better\", \"this feels over-animated / tone down the motion\", \"measure the running app's motion\", \"how does this actually animate\", or wants a roadmap of motion fixes across a Slint surface rather than a single-diff review (that gate is local-review-ui-motion).",
-    "version": "342c491cd99b",
-    "content_sha256": "342c491cd99bea834ed21343366cb414d0f60e12c9c915133a484b639fb4dca9",
+    "description": "Read-only audit of UI motion on Slint surfaces (torogao apps, MoonDeep mobile, rig editor, workbench) that emits brief-grade execution plans. Modes: audit (fix what is badly built), find (places that do not animate but should, via the frequency/purpose/speed/function gate; mandatory rejected-candidates section), remove (motion that should not exist — decorative, redundant, high-frequency, OE-1b-violating — never executed by the audit), measure (the record→recheck loop: capture realised motion as frame bursts and contact sheets, rank defects by frame cost, tune constants, re-measure to closure). Trigger when the Owner asks to \"audit the UI motion\", \"improve the animations in this app\", \"what should animate here\", \"make this feel better\", \"this feels over-animated / tone down the motion\", \"measure the running app's motion\", \"how does this actually animate\", or wants a roadmap of motion fixes across a Slint surface rather than a single-diff review (that gate is local-review-ui-motion).",
+    "version": "5ebace70990b",
+    "content_sha256": "5ebace70990b88265e0d5d470de8b169d12b207871d46c3314e18d8c7b4ebb6c",
     "token_cost": {
-      "body": 5198,
+      "body": 5201,
       "references": 7782,
-      "total": 12980
+      "total": 12983
     },
     "verification": {
       "status": "well-formed",
@@ -39,6 +39,10 @@
       {
         "version": "342c491cd99bea834ed21343366cb414d0f60e12c9c915133a484b639fb4dca9",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "5ebace70990b88265e0d5d470de8b169d12b207871d46c3314e18d8c7b4ebb6c",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

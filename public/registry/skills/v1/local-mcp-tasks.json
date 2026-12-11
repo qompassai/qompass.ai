@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-mcp-tasks",
     "dir_name": "local-mcp-tasks",
     "home": "custom-skills",
     "description": "Author MCP Tasks surfaces (the io.modelcontextprotocol/tasks extension, SEP-2663, Stable 2026-07-28) on estate MCP servers: task-augmented tools/call returning CreateTaskResult with resultType \"task\", server-sole-decider negotiation, the -32021 missing-capability refusal, the five-state lifecycle driven by tasks/get, tasks/update and tasks/cancel, ttlMs and pollIntervalMs discipline, and status notifications. Conversion of an existing synchronous call to task-shape is never a default: it requires the standing rule's recorded trial-and-compare on the same workload first. Use when adding, reviewing, or ruling fit for a Tasks surface on any fleet MCP server, or when a call's duration or approval-wait shape is being considered for task conversion. Trigger keywords: MCP Tasks, SEP-2663, io.modelcontextprotocol/tasks, CreateTaskResult, task-augmented, tasks/get, long-running tool call.",
-    "version": "e5b0305db91d",
-    "content_sha256": "e5b0305db91dde7386e14eb4d835b3f537bc349a0f750ef47cdb116b95f695ea",
+    "version": "cb182bad6b51",
+    "content_sha256": "cb182bad6b51f0e615fe6fe1a1935e3d0c8183b47cec810d17226a7a2821eee6",
     "token_cost": {
-      "body": 3479,
+      "body": 3478,
       "references": 1760,
-      "total": 5239
+      "total": 5238
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "e5b0305db91dde7386e14eb4d835b3f537bc349a0f750ef47cdb116b95f695ea",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "cb182bad6b51f0e615fe6fe1a1935e3d0c8183b47cec810d17226a7a2821eee6",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

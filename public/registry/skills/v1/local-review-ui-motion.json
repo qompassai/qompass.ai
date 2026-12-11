@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-review-ui-motion",
     "dir_name": "local-review-ui-motion",
     "home": "custom-skills",
-    "description": "Block/Approve gate for application-UI motion in Slint: review .slint diffs (menus, panels, sheets, toasts, drawers, in torogao apps, MoonDeep mobile, the rig editor, the desktop workbench) against ten motion standards with exact Slint values — frequency gate (never animate keyboard-initiated actions), sub-300ms duration budgets, strong ease-out cubic-bezier tokens, no ease-in on UI, no transform-scale from 0%, trigger-anchored transform-origin, interruptible animate blocks over Timer loops, render-only properties, reduced-motion honoured, OE-1b flicker safety. Also judges realised-motion evidence when supplied: frame-burst contact sheets compared against the motion the diff declares (realised duration, dropped frames, drift tails, luminance swings). Trigger when Matt asks to review UI animation, check a Slint transition or easing, gate motion in an app screen, or audit durations in a diff. NOT character animation — that is local-animate-a-character; NOT animated text — that is local-kinetic-ui.",
-    "version": "10413b68b164",
-    "content_sha256": "10413b68b164cd0ab5f3d9bea0f403ea75b7fea18231e740b2b188755fce75d9",
+    "description": "Block/Approve gate for application-UI motion in Slint: review .slint diffs (menus, panels, sheets, toasts, drawers, in torogao apps, MoonDeep mobile, the rig editor, the desktop workbench) against ten motion standards with exact Slint values — frequency gate (never animate keyboard-initiated actions), sub-300ms duration budgets, strong ease-out cubic-bezier tokens, no ease-in on UI, no transform-scale from 0%, trigger-anchored transform-origin, interruptible animate blocks over Timer loops, render-only properties, reduced-motion honoured, OE-1b flicker safety. Also judges realised-motion evidence when supplied: frame-burst contact sheets compared against the motion the diff declares (realised duration, dropped frames, drift tails, luminance swings). Trigger when the Owner asks to review UI animation, check a Slint transition or easing, gate motion in an app screen, or audit durations in a diff. NOT character animation — that is local-animate-a-character; NOT animated text — that is local-kinetic-ui.",
+    "version": "1d130cd42a1c",
+    "content_sha256": "1d130cd42a1cc23e9f07ea82141c69c43a8f38e87a751557ceadd683547762ea",
     "token_cost": {
       "body": 4874,
       "references": 6765,
@@ -39,6 +39,10 @@
       {
         "version": "10413b68b164cd0ab5f3d9bea0f403ea75b7fea18231e740b2b188755fce75d9",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "1d130cd42a1cc23e9f07ea82141c69c43a8f38e87a751557ceadd683547762ea",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

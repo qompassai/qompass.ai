@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-go",
     "dir_name": "local-tiger-style-go",
     "home": "custom-skills",
-    "description": "Write or review Go code in Matt's Tiger Style: safety-first Go standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Go - especially CLIs, services, and tooling. Toolchain pairing: gopls for LSP (diagnostics, completions, code actions), gofmt and goimports for formatting, delve (dlv) for DAP debugging. Covers contract-first design, errors-as-values with %w wrapping, bounded goroutines and retries, and half-adversarial test splits. Trigger keywords: goroutine leak, data race, error wrapping, nil map, context cancellation, cgo. See references/TIGER_STYLE_GO.md for the full guide.",
-    "version": "077fc3fe2d4c",
-    "content_sha256": "077fc3fe2d4cbea82572bcd11e7d1c8a13e92b20c57b6740e119003c0106a9f4",
+    "description": "Write or review Go code in the Owner's Tiger Style: safety-first Go standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Go - especially CLIs, services, and tooling. Toolchain pairing: gopls for LSP (diagnostics, completions, code actions), gofmt and goimports for formatting, delve (dlv) for DAP debugging. Covers contract-first design, errors-as-values with %w wrapping, bounded goroutines and retries, and half-adversarial test splits. Trigger keywords: goroutine leak, data race, error wrapping, nil map, context cancellation, cgo. See references/TIGER_STYLE_GO.md for the full guide.",
+    "version": "704d554a4494",
+    "content_sha256": "704d554a4494a905c86e5ddf10feb9287e19d1f4351c1459486eed16bce2b400",
     "token_cost": {
-      "body": 1363,
+      "body": 1365,
       "references": 8360,
-      "total": 9723
+      "total": 9725
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "077fc3fe2d4cbea82572bcd11e7d1c8a13e92b20c57b6740e119003c0106a9f4",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "704d554a4494a905c86e5ddf10feb9287e19d1f4351c1459486eed16bce2b400",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

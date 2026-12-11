@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-java",
     "dir_name": "local-tiger-style-java",
     "home": "custom-skills",
-    "description": "Write or review Java code in Matt's Tiger Style: safety-first Java standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Java - especially plain JVM services, CLI tools, and Android-adjacent library code. Toolchain pairing: jdtls (Eclipse JDT LS) for LSP (diagnostics, completions, code actions), google-java-format for formatting, java-debug (the JDT LS debug plugin) for DAP debugging. Covers contract-first design, null discipline with JSpecify annotations, checked/unchecked exception policy, bounded collections and executors, records and sealed types, virtual threads, and half-adversarial test splits. Trigger keywords: virtual threads, Optional, records, sealed classes, NullPointerException, equals/hashCode, Gradle wrapper, checked exceptions, JSpecify. See references/TIGER_STYLE_JAVA.md for the full guide.",
-    "version": "bdcf11110766",
-    "content_sha256": "bdcf111107664a587603786f79f8d9583b281a147761e1c7d0c1207de17f3621",
+    "description": "Write or review Java code in the Owner's Tiger Style: safety-first Java standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Java - especially plain JVM services, CLI tools, and Android-adjacent library code. Toolchain pairing: jdtls (Eclipse JDT LS) for LSP (diagnostics, completions, code actions), google-java-format for formatting, java-debug (the JDT LS debug plugin) for DAP debugging. Covers contract-first design, null discipline with JSpecify annotations, checked/unchecked exception policy, bounded collections and executors, records and sealed types, virtual threads, and half-adversarial test splits. Trigger keywords: virtual threads, Optional, records, sealed classes, NullPointerException, equals/hashCode, Gradle wrapper, checked exceptions, JSpecify. See references/TIGER_STYLE_JAVA.md for the full guide.",
+    "version": "a0265985a2c8",
+    "content_sha256": "a0265985a2c86b2b741fc29ca342e3af1e3c25ac0c334d7a563853bb484b0efc",
     "token_cost": {
-      "body": 1795,
+      "body": 1798,
       "references": 14951,
-      "total": 16746
+      "total": 16749
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "bdcf111107664a587603786f79f8d9583b281a147761e1c7d0c1207de17f3621",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "a0265985a2c86b2b741fc29ca342e3af1e3c25ac0c334d7a563853bb484b0efc",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

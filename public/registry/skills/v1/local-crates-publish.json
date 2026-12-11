@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-crates-publish",
     "dir_name": "local-crates-publish",
     "home": "custom-skills",
     "description": "Publish an estate Rust crate to crates.io the way that actually shipped: cargo publish on primo, with the account token read only inside the primo shell from pass (crates.io/ntranch-token for the NTRanch account) into CARGO_REGISTRY_TOKEN in the same invocation, a name-availability Gate 0 with positive controls, tree re-confirmation against the live head (never a stale mirror), a dry-run before the real publish, and independent API read-back (crate record, sole-owner check, not-yanked). Use when publishing a crate to crates.io, preparing a first publish (name claim), or verifying what crates.io carries for an estate crate. Trigger keywords: crates.io publish, cargo publish, CARGO_REGISTRY_TOKEN, ntranch-token, dry-run publish, sole owner, name claim, duenna 0.1.1.",
-    "version": "b320dba86774",
-    "content_sha256": "b320dba86774c3ab8bbed15750498dc94bd05a16b72415f04d034ad7c6840183",
+    "version": "839eb23977bb",
+    "content_sha256": "839eb23977bbb4c3556d158728de79937355387a8af3bba411898e499dc7ff69",
     "token_cost": {
-      "body": 1709,
+      "body": 1710,
       "references": 0,
-      "total": 1709
+      "total": 1710
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "b320dba86774c3ab8bbed15750498dc94bd05a16b72415f04d034ad7c6840183",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "839eb23977bbb4c3556d158728de79937355387a8af3bba411898e499dc7ff69",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

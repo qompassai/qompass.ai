@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-polyhaven-sourcing",
     "dir_name": "local-polyhaven-sourcing",
     "home": "custom-skills",
-    "description": "Source CC0 HDRIs, PBR textures, and 3D models from Poly Haven by per-asset ingest through the official API: search the catalogue for a named need (results are UNVERIFIED-CLAIM leads), then fetch ONE selected asset through a fail-closed gate that confirms the CC0 assertion on the asset's own page, downloads via dl.polyhaven.org, checks MD5 against the API and records SHA-256 in a per-item terms ledger. Use when Matt or a lane needs environment lighting, ground/surface textures, or prop models for torogao/lumen environments or trial titles. NEVER bulk-download or mirror the catalogue — Poly Haven's site terms bar scraping/data-mining even though the assets are CC0; per-asset ingest is the only shape this skill offers.",
-    "version": "fd04cc103b69",
-    "content_sha256": "fd04cc103b693fc16093e132436ca8602fff571486ade7cb1d5ffdab6859456c",
+    "description": "Source CC0 HDRIs, PBR textures, and 3D models from Poly Haven by per-asset ingest through the official API: search the catalogue for a named need (results are UNVERIFIED-CLAIM leads), then fetch ONE selected asset through a fail-closed gate that confirms the CC0 assertion on the asset's own page, downloads via dl.polyhaven.org, checks MD5 against the API and records SHA-256 in a per-item terms ledger. Use when the Owner or a lane needs environment lighting, ground/surface textures, or prop models for torogao/lumen environments or trial titles. NEVER bulk-download or mirror the catalogue — Poly Haven's site terms bar scraping/data-mining even though the assets are CC0; per-asset ingest is the only shape this skill offers.",
+    "version": "95f2fd666be4",
+    "content_sha256": "95f2fd666be4c1bbaad2f08a617774a95bc01c7e45338e0a3d2fda661b3bdf30",
     "token_cost": {
-      "body": 1800,
+      "body": 1802,
       "references": 0,
-      "total": 1800
+      "total": 1802
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "fd04cc103b693fc16093e132436ca8602fff571486ade7cb1d5ffdab6859456c",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "95f2fd666be4c1bbaad2f08a617774a95bc01c7e45338e0a3d2fda661b3bdf30",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

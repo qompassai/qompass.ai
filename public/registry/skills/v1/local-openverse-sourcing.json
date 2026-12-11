@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-openverse-sourcing",
     "dir_name": "local-openverse-sourcing",
     "home": "custom-skills",
-    "description": "Source openly licensed media (images and audio) through Openverse with a mandatory verification gate: search results are UNVERIFIED licence claims (leads), and an item becomes usable only when openverse_verify.py confirms the licence on the work's own page at the source provider and writes a per-item terms ledger entry. Use when Matt wants reference photos, textures, trailer stills, or affirmatively licensed SFX/music discovered beside torori. Openverse does NOT verify licensing itself — never ship, download into a title tree, or catalogue anything on an Openverse claim alone. No video exists in Openverse; audio is thin (Wikimedia Commons, Jamendo, Freesound only).",
-    "version": "267b292d22f7",
-    "content_sha256": "267b292d22f725440827627c8c4dd6efef4023ff9877d35ae798e47f8dadc35a",
+    "description": "Source openly licensed media (images and audio) through Openverse with a mandatory verification gate: search results are UNVERIFIED licence claims (leads), and an item becomes usable only when openverse_verify.py confirms the licence on the work's own page at the source provider and writes a per-item terms ledger entry. Use when the Owner wants reference photos, textures, trailer stills, or affirmatively licensed SFX/music discovered beside torori. Openverse does NOT verify licensing itself — never ship, download into a title tree, or catalogue anything on an Openverse claim alone. No video exists in Openverse; audio is thin (Wikimedia Commons, Jamendo, Freesound only).",
+    "version": "8d1d4860cb0e",
+    "content_sha256": "8d1d4860cb0e4b524a8d7ab557e6e8fc5c5ff936e6b3358ebaccdab4b7cb3037",
     "token_cost": {
-      "body": 2080,
+      "body": 2081,
       "references": 0,
-      "total": 2080
+      "total": 2081
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "267b292d22f725440827627c8c4dd6efef4023ff9877d35ae798e47f8dadc35a",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "8d1d4860cb0e4b524a8d7ab557e6e8fc5c5ff936e6b3358ebaccdab4b7cb3037",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

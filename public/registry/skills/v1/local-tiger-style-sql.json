@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-sql",
     "dir_name": "local-tiger-style-sql",
     "home": "custom-skills",
-    "description": "Write or review SQL in Matt's Tiger Style: safety-first SQL standard with explicit result contracts, constraints as the schema-level assertion system, bounded queries, and disciplined transaction and migration ownership. Use when writing, regenerating, refactoring, reviewing, or debugging SQL - schema DDL, migrations, queries, and PL/pgSQL - with PostgreSQL as the house dialect. Toolchain pairing: postgres-language-server for LSP (schema-aware completion, EXPLAIN-backed type checking, safety linting), sqruff for linting and formatting (plus its connection-free LSP), psql for the terminal workflow. Covers contract-first query design, parameterization as the injection boundary, NULL three-valued-logic discipline, money-as-numeric typing, deterministic ordering, and half-adversarial test splits. Trigger keywords: migration, constraint, NULL, injection, EXPLAIN, transaction, index, upsert, search_path. See references/TIGER_STYLE_SQL.md for the full guide.",
-    "version": "7d689d0cbf30",
-    "content_sha256": "7d689d0cbf30b988b0ff57d1df0cc2f7fb9dd06de8f4cb3762c6fd8431461b08",
+    "description": "Write or review SQL in the Owner's Tiger Style: safety-first SQL standard with explicit result contracts, constraints as the schema-level assertion system, bounded queries, and disciplined transaction and migration ownership. Use when writing, regenerating, refactoring, reviewing, or debugging SQL - schema DDL, migrations, queries, and PL/pgSQL - with PostgreSQL as the house dialect. Toolchain pairing: postgres-language-server for LSP (schema-aware completion, EXPLAIN-backed type checking, safety linting), sqruff for linting and formatting (plus its connection-free LSP), psql for the terminal workflow. Covers contract-first query design, parameterization as the injection boundary, NULL three-valued-logic discipline, money-as-numeric typing, deterministic ordering, and half-adversarial test splits. Trigger keywords: migration, constraint, NULL, injection, EXPLAIN, transaction, index, upsert, search_path. See references/TIGER_STYLE_SQL.md for the full guide.",
+    "version": "0e400f500f31",
+    "content_sha256": "0e400f500f3111c8337ac7161ecee91d5f853bb20fb20b8e2d5bf69b96c562d5",
     "token_cost": {
-      "body": 1655,
+      "body": 1658,
       "references": 17436,
-      "total": 19091
+      "total": 19094
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "7d689d0cbf30b988b0ff57d1df0cc2f7fb9dd06de8f4cb3762c6fd8431461b08",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "0e400f500f3111c8337ac7161ecee91d5f853bb20fb20b8e2d5bf69b96c562d5",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

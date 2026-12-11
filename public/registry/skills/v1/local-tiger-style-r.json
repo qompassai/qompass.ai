@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-r",
     "dir_name": "local-tiger-style-r",
     "home": "custom-skills",
-    "description": "Write or review R code in Matt's Tiger Style: safety-first R standard with explicit contracts, bounded vectorised work, and disciplined handling of NA, recycling, and lazy evaluation. Use when writing, regenerating, refactoring, reviewing, or debugging R - especially analysis scripts, data pipelines, and packages. Toolchain pairing: air for LSP and formatting (Posit's air is both the R language server and formatter; Diver's LANG_TODO names air, and Diver catalogues air plus the styler package as formatters), vscDebugger for DAP debugging (attach-only; see the guide for the honest limits), no linter is catalogued for R in Diver. Covers contract-first function design with explicit shape checks, NA/NaN/NULL absence discipline, recycling and drop traps, vapply over sapply, environment and search-path hygiene, seed discipline, and half-adversarial test splits. Trigger keywords: NA, recycling, vapply, data.frame, stopifnot, Rscript, air format, lazy evaluation. See references/TIGER_STYLE_R.md for the full guide.",
-    "version": "8d62ec3ae9d7",
-    "content_sha256": "8d62ec3ae9d7c5dcaec35d2b068231c84ec113a8781c6eb87eb8d61bdd3f0536",
+    "description": "Write or review R code in the Owner's Tiger Style: safety-first R standard with explicit contracts, bounded vectorised work, and disciplined handling of NA, recycling, and lazy evaluation. Use when writing, regenerating, refactoring, reviewing, or debugging R - especially analysis scripts, data pipelines, and packages. Toolchain pairing: air for LSP and formatting (Posit's air is both the R language server and formatter; Diver's LANG_TODO names air, and Diver catalogues air plus the styler package as formatters), vscDebugger for DAP debugging (attach-only), no linter is catalogued for R in Diver. Covers contract-first function design with explicit shape checks, NA/NaN/NULL absence discipline, recycling and drop traps, vapply over sapply, environment and search-path hygiene, seed discipline, and half-adversarial test splits. Trigger keywords: NA, recycling, vapply, data.frame, stopifnot, Rscript, air format, lazy evaluation. See references/TIGER_STYLE_R.md for the full guide.",
+    "version": "172638fa06f8",
+    "content_sha256": "172638fa06f8155c52d68b5a409d39c72cd7cd9294e0c94de94d68706f1b5ed9",
     "token_cost": {
-      "body": 1511,
+      "body": 1514,
       "references": 11523,
-      "total": 13034
+      "total": 13037
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "8d62ec3ae9d7c5dcaec35d2b068231c84ec113a8781c6eb87eb8d61bdd3f0536",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "172638fa06f8155c52d68b5a409d39c72cd7cd9294e0c94de94d68706f1b5ed9",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

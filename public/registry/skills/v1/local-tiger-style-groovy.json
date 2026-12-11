@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-groovy",
     "dir_name": "local-tiger-style-groovy",
     "home": "custom-skills",
-    "description": "Write or review Groovy code in Matt's Tiger Style: safety-first Groovy standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Groovy - especially Gradle build logic, Jenkins shared libraries, and JVM services or scripts. Toolchain pairing: groovy language server (groovy-language-server, run as a Java jar) for LSP, no formatter catalogued in Diver for Groovy (npm-groovy-lint is catalogued as the linter, with an opt-in fix pass), no DAP adapter catalogued. Covers contract-first design with @CompileStatic as the default posture, def discipline, GString and truthiness traps, metaprogramming bans on production paths, GroovyShell evaluation security, bounded I/O and retries, and half-adversarial test splits. Trigger keywords: CompileStatic, def, GString, closure, Spock, Gradle, Jenkinsfile, metaclass, safe navigation, Elvis. See references/TIGER_STYLE_GROOVY.md for the full guide.",
-    "version": "e45f1ef7bcb5",
-    "content_sha256": "e45f1ef7bcb5e5c1ce1158351a0641e68c759bae8b90e9bbba60e210a681c357",
+    "description": "Write or review Groovy code in the Owner's Tiger Style: safety-first Groovy standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Groovy - especially Gradle build logic, Jenkins shared libraries, and JVM services or scripts. Toolchain pairing: groovy language server (groovy-language-server, run as a Java jar) for LSP, no formatter catalogued in Diver for Groovy (npm-groovy-lint is catalogued as the linter, with an opt-in fix pass), no DAP adapter catalogued. Covers contract-first design with @CompileStatic as the default posture, def discipline, GString and truthiness traps, metaprogramming bans on production paths, GroovyShell evaluation security, bounded I/O and retries, and half-adversarial test splits. Trigger keywords: CompileStatic, def, GString, closure, Spock, Gradle, Jenkinsfile, metaclass, safe navigation, Elvis. See references/TIGER_STYLE_GROOVY.md for the full guide.",
+    "version": "050d72f002c6",
+    "content_sha256": "050d72f002c60d603f73c0e0b45cf1144a6a0c00f8d93d8627e631047f7ab63b",
     "token_cost": {
-      "body": 1356,
-      "references": 12801,
-      "total": 14157
+      "body": 1359,
+      "references": 12802,
+      "total": 14161
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "e45f1ef7bcb5e5c1ce1158351a0641e68c759bae8b90e9bbba60e210a681c357",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "050d72f002c60d603f73c0e0b45cf1144a6a0c00f8d93d8627e631047f7ab63b",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

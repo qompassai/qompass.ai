@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-awk",
     "dir_name": "local-tiger-style-awk",
     "home": "custom-skills",
-    "description": "Write or review AWK code in Matt's Tiger Style: safety-first AWK standard with explicit contracts, bounded record processing, and disciplined field handling. Use when writing, regenerating, refactoring, reviewing, or debugging AWK - especially one-pass log filters, report generators, and text pipelines that must behave identically under gawk and portable awks. Toolchain pairing: awk-language-server for LSP, gawk --lint (Diver's catalogued linter) for diagnostics; no formatter is catalogued in Diver for AWK and no DAP exists. Covers contract-first pattern-action design, FS/RS discipline, numeric-string conversion traps, bounded getline and record counts, deterministic output ordering, and half-adversarial test splits. Trigger keywords: gawk, mawk, pattern-action, FS, RS, getline, OFMT, sorted_in, --lint. See references/TIGER_STYLE_AWK.md for the full guide.",
-    "version": "3b9275860896",
-    "content_sha256": "3b927586089634e6e63eb1793de8f424621b7a14b28c718774c1deca9f170d92",
+    "description": "Write or review AWK code in the Owner's Tiger Style: safety-first AWK standard with explicit contracts, bounded record processing, and disciplined field handling. Use when writing, regenerating, refactoring, reviewing, or debugging AWK - especially one-pass log filters, report generators, and text pipelines that must behave identically under gawk and portable awks. Toolchain pairing: awk-language-server for LSP, gawk --lint (Diver's catalogued linter) for diagnostics; no formatter is catalogued in Diver for AWK and no DAP exists. Covers contract-first pattern-action design, FS/RS discipline, numeric-string conversion traps, bounded getline and record counts, deterministic output ordering, and half-adversarial test splits. Trigger keywords: gawk, mawk, pattern-action, FS, RS, getline, OFMT, sorted_in, --lint. See references/TIGER_STYLE_AWK.md for the full guide.",
+    "version": "acce5506dd6b",
+    "content_sha256": "acce5506dd6b4f07c00fc9cb0f0a846f2cd8861bb45a762988b939022579ad25",
     "token_cost": {
-      "body": 1348,
-      "references": 10013,
-      "total": 11361
+      "body": 1351,
+      "references": 10014,
+      "total": 11365
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "3b927586089634e6e63eb1793de8f424621b7a14b28c718774c1deca9f170d92",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "acce5506dd6b4f07c00fc9cb0f0a846f2cd8861bb45a762988b939022579ad25",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

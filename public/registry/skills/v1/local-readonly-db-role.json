@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-readonly-db-role",
     "dir_name": "local-readonly-db-role",
     "home": "custom-skills",
     "description": "Provision and verify a SELECT-only PostgreSQL role for agent read access: SELECT grants with default privileges covering future tables, denylist revokes for sensitive schemas and tables, read-only transaction default with a bounded statement timeout, credential hand-off through primo pass, idempotent reconcile with drift reporting, and two-layer verification (catalog metadata checks plus live-fire probes run as the role). Use when giving an agent standing read access to a project database, when auditing whether an existing reader role is still exactly SELECT-only, when a new sensitive table must be denylisted, or when rotating the reader credential. Trigger keywords: read-only role, agent_reader, SELECT-only, default privileges, denylist revoke, statement_timeout, default_transaction_read_only, pg_roles, has_table_privilege.",
-    "version": "0f89f46259bf",
-    "content_sha256": "0f89f46259bf9b2d88468d29d07fb9af8bbd8541fd28eb733e6352738b19f8c5",
+    "version": "fe624aae6ab8",
+    "content_sha256": "fe624aae6ab84376c959b67ec8b4b0a475bfa1a193d9545fcbb0581aac8fb15f",
     "token_cost": {
-      "body": 2001,
+      "body": 2002,
       "references": 6534,
-      "total": 8535
+      "total": 8536
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "0f89f46259bf9b2d88468d29d07fb9af8bbd8541fd28eb733e6352738b19f8c5",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "fe624aae6ab84376c959b67ec8b4b0a475bfa1a193d9545fcbb0581aac8fb15f",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-visualforce",
     "dir_name": "local-tiger-style-visualforce",
     "home": "custom-skills",
-    "description": "Write or review Visualforce in Matt's Tiger Style: safety-first Visualforce standard with explicit page contracts, a budgeted view state, and disciplined output encoding. Use when writing, regenerating, refactoring, reviewing, or debugging Visualforce pages, components, and email templates - especially pages exposed to guest users, PDF output, and pages coexisting with Lightning. Toolchain pairing: the Salesforce CLI (sf) for deploy and test, Salesforce Code Analyzer (PMD carries the VfUnescapeEl and VfCsrf security rules) for static checks, and visualforce_ls in Matt's diver config. Covers context-correct escaping (HTMLENCODE, JSENCODE, JSINHTMLENCODE, URLENCODE), the escape=\"false\" hazard, no-DML-on-GET CSRF discipline, view-state minimization with transient state, apex:inputField field-level-security binding, and half-adversarial test splits. Apex, SOQL, and sharing rules live in the sibling Tiger Style Apex and SOQL guides; LWC work belongs to the Tiger Style TypeScript guide.",
-    "version": "3430eb627c82",
-    "content_sha256": "3430eb627c827a7e72ac46fcc63fa4f6b68a22fb04a67f320e1500ef6ec9ca70",
+    "description": "Write or review Visualforce in the Owner's Tiger Style: safety-first Visualforce standard with explicit page contracts, a budgeted view state, and disciplined output encoding. Use when writing, regenerating, refactoring, reviewing, or debugging Visualforce pages, components, and email templates - especially pages exposed to guest users, PDF output, and pages coexisting with Lightning. Toolchain pairing: the Salesforce CLI (sf) for deploy and test, Salesforce Code Analyzer (PMD carries the VfUnescapeEl and VfCsrf security rules) for static checks, and visualforce_ls in the Owner's diver config. Covers context-correct escaping (HTMLENCODE, JSENCODE, JSINHTMLENCODE, URLENCODE), the escape=\"false\" hazard, no-DML-on-GET CSRF discipline, view-state minimization with transient state, apex:inputField field-level-security binding, and half-adversarial test splits. Apex, SOQL, and sharing rules live in the sibling Tiger Style Apex and SOQL guides; LWC work belongs to the Tiger Style TypeScript guide.",
+    "version": "59229eacd860",
+    "content_sha256": "59229eacd860ad6a89c3ce873fa6b707133f6e6c16b5f51509c32346b4fe791b",
     "token_cost": {
-      "body": 1880,
-      "references": 19832,
-      "total": 21712
+      "body": 1882,
+      "references": 19833,
+      "total": 21715
     },
     "verification": {
       "status": "well-formed",
@@ -39,6 +39,10 @@
       {
         "version": "3430eb627c827a7e72ac46fcc63fa4f6b68a22fb04a67f320e1500ef6ec9ca70",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "59229eacd860ad6a89c3ce873fa6b707133f6e6c16b5f51509c32346b4fe791b",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

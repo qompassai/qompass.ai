@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-soql",
     "dir_name": "local-tiger-style-soql",
     "home": "custom-skills",
-    "description": "Write or review SOQL queries in Matt's Tiger Style: safety-first Salesforce Object Query Language standard with declared result contracts, bounded rows, and disciplined bind-variable use. Use when writing, regenerating, refactoring, reviewing, or debugging SOQL - in Apex classes, dynamic queries, .soql files, or sf CLI scripts. Toolchain pairing: no standalone SOQL server exists in the estate - statement completion lives inside apex_ls (the Apex language server), and queries execute through the sf CLI and the org APIs. Covers contract-first query design (projection, cardinality, ordering), governor-limit budgets, selectivity and the Query Plan tool, SOQL injection defence, USER_MODE/SYSTEM_MODE discipline, relationship traversal, and half-adversarial test splits. Trigger keywords: SOQL injection, governor limits, selective query, dynamic SOQL, bind variable, relationship query, aggregate query, keyset pagination, USER_MODE.",
-    "version": "1d7caeccb690",
-    "content_sha256": "1d7caeccb690bc404a628de98a7b9d65aab3e679cabae31aa4244593059b593a",
+    "description": "Write or review SOQL queries in the Owner's Tiger Style: safety-first Salesforce Object Query Language standard with declared result contracts, bounded rows, and disciplined bind-variable use. Use when writing, regenerating, refactoring, reviewing, or debugging SOQL - in Apex classes, dynamic queries, .soql files, or sf CLI scripts. Toolchain pairing: no standalone SOQL server exists in the estate - statement completion lives inside apex_ls (the Apex language server), and queries execute through the sf CLI and the org APIs. Covers contract-first query design (projection, cardinality, ordering), governor-limit budgets, selectivity and the Query Plan tool, SOQL injection defence, USER_MODE/SYSTEM_MODE discipline, relationship traversal, and half-adversarial test splits. Trigger keywords: SOQL injection, governor limits, selective query, dynamic SOQL, bind variable, relationship query, aggregate query, keyset pagination, USER_MODE.",
+    "version": "2ba6982953da",
+    "content_sha256": "2ba6982953da1f35931427eef5471743c0bdc8cc7aff103188f215fc50f4450d",
     "token_cost": {
-      "body": 1695,
-      "references": 16646,
-      "total": 18341
+      "body": 1698,
+      "references": 16647,
+      "total": 18345
     },
     "verification": {
       "status": "well-formed",
@@ -39,6 +39,10 @@
       {
         "version": "1d7caeccb690bc404a628de98a7b9d65aab3e679cabae31aa4244593059b593a",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "2ba6982953da1f35931427eef5471743c0bdc8cc7aff103188f215fc50f4450d",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

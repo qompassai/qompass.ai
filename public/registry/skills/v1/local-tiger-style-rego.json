@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-rego",
     "dir_name": "local-tiger-style-rego",
     "home": "custom-skills",
-    "description": "Write or review Rego policies in Matt's Tiger Style: safety-first standard treating policies as pure, total decision functions with deny-by-default posture, bounded evaluation over untrusted input, and tests as part of the policy. Use when writing, regenerating, reviewing, or debugging Rego for Open Policy Agent (OPA), conftest, or admission control. Toolchain pairing: regal for LSP (Diver's LANG_TODO tracker names regal and rego; Regal ships the language server), opa fmt for formatting (Diver: formatters/opa_fmt), regal lint and opa check for linting (Diver also catalogues the conftest-based opa_checks Terraform-plan linter); no DAP is catalogued for Rego. Covers Rego v1 syntax (OPA 1.x), undefined versus false, partial rules and comprehensions, negation as failure, input/data contracts with JSON Schema, bundle discipline, and half-adversarial test splits. Trigger keywords: OPA, deny contains, undefined, partial rule, opa test, regal lint, bundle, admission control.",
-    "version": "8b5296af3387",
-    "content_sha256": "8b5296af338729227dd2054b6368f825757ff96996c5ff7315667a27ef082384",
+    "description": "Write or review Rego policies in the Owner's Tiger Style: safety-first standard treating policies as pure, total decision functions with deny-by-default posture, bounded evaluation over untrusted input, and tests as part of the policy. Use when writing, regenerating, reviewing, or debugging Rego for Open Policy Agent (OPA), conftest, or admission control. Toolchain pairing: regal for LSP (Diver's LANG_TODO tracker names regal and rego; Regal ships the language server), opa fmt for formatting (Diver: formatters/opa_fmt), regal lint and opa check for linting (Diver also catalogues the conftest-based opa_checks Terraform-plan linter); no DAP is catalogued for Rego. Covers Rego v1 syntax (OPA 1.x), undefined versus false, partial rules and comprehensions, negation as failure, input/data contracts with JSON Schema, bundle discipline, and half-adversarial test splits. Trigger keywords: OPA, deny contains, undefined, partial rule, opa test, regal lint, bundle, admission control.",
+    "version": "9a9350d934bb",
+    "content_sha256": "9a9350d934bb306eb827fbe129786cd03b9639b871e7ecde1c2f086bae369730",
     "token_cost": {
-      "body": 1257,
+      "body": 1259,
       "references": 11583,
-      "total": 12840
+      "total": 12842
     },
     "verification": {
       "status": "well-formed",
@@ -39,6 +39,10 @@
       {
         "version": "8b5296af338729227dd2054b6368f825757ff96996c5ff7315667a27ef082384",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "9a9350d934bb306eb827fbe129786cd03b9639b871e7ecde1c2f086bae369730",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

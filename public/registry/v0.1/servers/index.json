@@ -3,19 +3,28 @@
  "divergence": "Full index in one document; no cursor/limit pagination (DESIGN §3.3).",
  "snapshot": {
   "census_tool": "gunsmith",
-  "census_version": "0.3.0",
-  "generated_at": "2026-12-09T21:30:00Z",
-  "source_snapshot_id": "sha256:56ce996ab4431204d72227581cebb2b5c189b358352273c747895425b4ffd1f0"
+  "census_version": "0.5.0",
+  "generated_at": "2026-12-11T04:26:06Z",
+  "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
  },
  "servers": [
   {
    "name": "ai.qompass/bacchetta",
    "title": "Bacchetta",
    "description": "Remote device provisioning MCP: inventory, diagnostics, operator-gated installs, full iOS MDM.",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "server_json": "/registry/v0.1/servers/bacchetta/server.json",
    "entry": "/registry/v0.1/servers/bacchetta/entry.json",
    "versions": "/registry/v0.1/servers/bacchetta/versions"
+  },
+  {
+   "name": "ai.qompass/blender-gate",
+   "title": "Blender Gate",
+   "description": "Live Blender MCP: read tools, a single-writer session lock, and an audited default-deny execute_code gate under lane law.",
+   "version": "0.2.0",
+   "server_json": "/registry/v0.1/servers/blender-gate/server.json",
+   "entry": "/registry/v0.1/servers/blender-gate/entry.json",
+   "versions": "/registry/v0.1/servers/blender-gate/versions"
   },
   {
    "name": "ai.qompass/bloch",
@@ -30,10 +39,28 @@
    "name": "ai.qompass/broadside",
    "title": "Broadside",
    "description": "Deterministic build, verify, and deploy MCP for qompass.ai: signed JWKS, receipts, honeypot.",
-   "version": "1.0.0",
+   "version": "0.2.0",
    "server_json": "/registry/v0.1/servers/broadside/server.json",
    "entry": "/registry/v0.1/servers/broadside/entry.json",
    "versions": "/registry/v0.1/servers/broadside/versions"
+  },
+  {
+   "name": "ai.qompass/buccaneer",
+   "title": "Buccaneer",
+   "description": "Read-only HackerOne MCP server: public program/scope reads, disclosed-report search, and the account's own programs/reports behind credentials.",
+   "version": "0.1.0",
+   "server_json": "/registry/v0.1/servers/buccaneer/server.json",
+   "entry": "/registry/v0.1/servers/buccaneer/entry.json",
+   "versions": "/registry/v0.1/servers/buccaneer/versions"
+  },
+  {
+   "name": "ai.qompass/cartone",
+   "title": "Cartone",
+   "description": "Generation broker MCP: job queue and per-job cost ledger over image, video, and TTS routes.",
+   "version": "0.2.0",
+   "server_json": "/registry/v0.1/servers/cartone/server.json",
+   "entry": "/registry/v0.1/servers/cartone/entry.json",
+   "versions": "/registry/v0.1/servers/cartone/versions"
   },
   {
    "name": "ai.qompass/eigenstyle",
@@ -54,10 +81,19 @@
    "versions": "/registry/v0.1/servers/fathom/versions"
   },
   {
+   "name": "ai.qompass/ghost",
+   "title": null,
+   "description": "Control plane for the Ghost host: observe freely, act under the guard.",
+   "version": "0.1.0",
+   "server_json": "/registry/v0.1/servers/ghost/server.json",
+   "entry": "/registry/v0.1/servers/ghost/entry.json",
+   "versions": "/registry/v0.1/servers/ghost/versions"
+  },
+  {
    "name": "ai.qompass/gunsmith",
    "title": null,
    "description": "The fleet skill/agent-card manager: censuses the /opt fleet, verifies each member agent card against its live tools/list, regenerates cards from the live surface, and censuses skills.",
-   "version": "0.2.0",
+   "version": "0.5.0",
    "server_json": "/registry/v0.1/servers/gunsmith/server.json",
    "entry": "/registry/v0.1/servers/gunsmith/entry.json",
    "versions": "/registry/v0.1/servers/gunsmith/versions"
@@ -66,7 +102,7 @@
    "name": "ai.qompass/lumen",
    "title": "Lumen",
    "description": "Cross-media conversion engine: 2D art, 3D models and engine formats, deterministic over MCP.",
-   "version": "0.3.0",
+   "version": "0.4.0",
    "server_json": "/registry/v0.1/servers/lumen/server.json",
    "entry": "/registry/v0.1/servers/lumen/entry.json",
    "versions": "/registry/v0.1/servers/lumen/versions"
@@ -84,7 +120,7 @@
    "name": "ai.qompass/meister",
    "title": "Meister",
    "description": "Qompass SFW game maker MCP: authoring and project state for SFW games, with a live lane gate.",
-   "version": "0.5.0",
+   "version": "0.7.0",
    "server_json": "/registry/v0.1/servers/meister/server.json",
    "entry": "/registry/v0.1/servers/meister/entry.json",
    "versions": "/registry/v0.1/servers/meister/versions"
@@ -117,6 +153,15 @@
    "versions": "/registry/v0.1/servers/qonfig/versions"
   },
   {
+   "name": "ai.qompass/qudit",
+   "title": "Qudit",
+   "description": "MCP server for qudit, the Qompass AI PC/laptop builder: parts catalog and laptop repairability lookup, build-script validation against the compatibility engine, and build-sheet generation. The same binary serves an A2A face (a2a-serve) over loopback HTTP.",
+   "version": "0.1.0",
+   "server_json": "/registry/v0.1/servers/qudit/server.json",
+   "entry": "/registry/v0.1/servers/qudit/entry.json",
+   "versions": "/registry/v0.1/servers/qudit/versions"
+  },
+  {
    "name": "ai.qompass/qxet",
    "title": "Qxet",
    "description": "Content-addressed store for large binary artifacts: FastCDC chunking, SHA-256-addressed deduplicated chunks, hash-verified fail-closed reads. MCP server (modern era only, 2026-07-28) with an A2A face; the qxet CLI surface is preserved whole in qxet-cli.",
@@ -129,7 +174,7 @@
    "name": "ai.qompass/seahawk",
    "title": "Seahawk",
    "description": "Broker for Unreal Engine's built-in MCP server: token auth, execute default-deny, op log. Lab-only.",
-   "version": "1.2.0",
+   "version": "0.3.1",
    "server_json": "/registry/v0.1/servers/seahawk/server.json",
    "entry": "/registry/v0.1/servers/seahawk/entry.json",
    "versions": "/registry/v0.1/servers/seahawk/versions"
@@ -156,7 +201,7 @@
    "name": "ai.qompass/spina",
    "title": "Spina",
    "description": "Clean-room Spine skeleton/animation transcoder to the estate rig format and torogao-motion-clip/2. MCP server (modern era only, 2026-07-28) with an A2A face; the CLI surface (census/transcode/verify/oracle/selftest) is preserved whole.",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "server_json": "/registry/v0.1/servers/spina/server.json",
    "entry": "/registry/v0.1/servers/spina/entry.json",
    "versions": "/registry/v0.1/servers/spina/versions"
@@ -165,7 +210,7 @@
    "name": "ai.qompass/tackle",
    "title": "Tackle",
    "description": "Tackle - live game-editor broker as an MCP stdio server (U1 read core, U2 write core)",
-   "version": "0.4.1",
+   "version": "0.5.0",
    "server_json": "/registry/v0.1/servers/tackle/server.json",
    "entry": "/registry/v0.1/servers/tackle/entry.json",
    "versions": "/registry/v0.1/servers/tackle/versions"
@@ -173,8 +218,8 @@
   {
    "name": "ai.qompass/theodolite",
    "title": "Theodolite",
-   "description": "Headless LSP bridge MCP server: pinned language-server sessions as bounded read tools.",
-   "version": "0.3.0",
+   "description": "Headless LSP bridge MCP server: pinned language-server sessions as bounded read tools, plus an MCP Apps session + diagnostics board (ui://theodolite/session-board).",
+   "version": "0.4.0",
    "server_json": "/registry/v0.1/servers/theodolite/server.json",
    "entry": "/registry/v0.1/servers/theodolite/entry.json",
    "versions": "/registry/v0.1/servers/theodolite/versions"
@@ -187,6 +232,15 @@
    "server_json": "/registry/v0.1/servers/twilight/server.json",
    "entry": "/registry/v0.1/servers/twilight/entry.json",
    "versions": "/registry/v0.1/servers/twilight/versions"
+  },
+  {
+   "name": "ai.qompass/vongola",
+   "title": "Vongola",
+   "description": "Read-only operator instrumentation for the vongola TLS gateway.",
+   "version": "0.2.0",
+   "server_json": "/registry/v0.1/servers/vongola/server.json",
+   "entry": "/registry/v0.1/servers/vongola/entry.json",
+   "versions": "/registry/v0.1/servers/vongola/versions"
   }
  ]
 }

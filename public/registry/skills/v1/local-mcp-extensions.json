@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-mcp-extensions",
     "dir_name": "local-mcp-extensions",
     "home": "custom-skills",
     "description": "The umbrella discipline for the MCP extension domains that do not stand alone as skills: Server Cards (SEP-2127, experimental), Events in poll mode, the ext-auth shapes (Enterprise-Managed Authorization and OAuth Client Credentials with JWT-assertion shape, Stable 2026-07-28; experimental DPoP and Workload Identity Federation), MCPB packaging (.mcpb zip + manifest.json, server.type \"binary\" for estate Rust servers), and the experimental vocabulary notes (trust/action annotations converging with verification.tool_classes, interceptors SEP-2624, variants SEP-2053 track-only). Carries the family standing rule (adoption additive; conversion only after a recorded trial-and-compare) and the family map across local-mcp-apps, local-mcp-tasks and local-mcp-skills. Use when a lane meets one of these domains or rules whether a domain graduates to its own skill. Trigger keywords: MCP extensions, Server Card, SEP-2127, MCPB, ext-auth, tool annotations, interceptors, variants, events poll mode.",
-    "version": "8b9bb48422ef",
-    "content_sha256": "8b9bb48422efc5495f04e6b0f16c650a9503edeb8bd1e28b4e236261b72f7a5c",
+    "version": "808e6189218a",
+    "content_sha256": "808e6189218af6b6ebf10b3a78cba94c61bc1699e4873f6753119aa880d763af",
     "token_cost": {
-      "body": 2522,
+      "body": 2520,
       "references": 3094,
-      "total": 5616
+      "total": 5614
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "8b9bb48422efc5495f04e6b0f16c650a9503edeb8bd1e28b4e236261b72f7a5c",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "808e6189218af6b6ebf10b3a78cba94c61bc1699e4873f6753119aa880d763af",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

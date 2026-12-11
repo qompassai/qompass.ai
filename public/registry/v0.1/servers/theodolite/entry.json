@@ -3,43 +3,39 @@
  "slug": "theodolite",
  "snapshot": {
   "census_tool": "gunsmith",
-  "census_version": "0.3.0",
-  "generated_at": "2026-12-09T21:30:00Z",
-  "source_snapshot_id": "sha256:56ce996ab4431204d72227581cebb2b5c189b358352273c747895425b4ffd1f0"
+  "census_version": "0.5.0",
+  "generated_at": "2026-12-11T04:26:06Z",
+  "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
  },
  "currency": {
-  "installed": null,
+  "published": "0.4.0",
   "latest_released": "1.1.0",
-  "published": "0.3.0",
+  "installed": null,
   "status": "partial — installed not sourced (no live surface version report)"
  },
  "verification": {
   "card_verdict": "error",
-  "checked_at": "2026-12-09T21:30:00Z",
+  "tool_count": null,
+  "tool_count_basis": null,
+  "surface_tokens": null,
+  "checked_at": "2026-12-11T04:26:06Z",
   "checks": [
    {
-    "basis": "gunsmith card_verify: live probe failed — GUN-LIVE-FAILED: theodolite: spawn ~/.local/bin/theodolite: No such file or directory (os error 2) (spawn-failed)",
     "name": "card verdict (gunsmith card_verify)",
-    "result": "not-checked"
+    "result": "not-checked",
+    "basis": "gunsmith card_verify: live probe failed — GUN-LIVE-FAILED: theodolite: spawn ~/.local/bin/theodolite: No such file or directory (os error 2) (spawn-failed)"
    },
    {
-    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host",
     "name": "server.json validated",
-    "result": "not-checked"
+    "result": "not-checked",
+    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host"
    },
    {
-    "basis": "published 0.3.0 (server.json); latest_released 1.1.0 (crates.io); installed None (not sourced)",
     "name": "currency (D-646/D-1543)",
-    "result": "not-checked"
+    "result": "not-checked",
+    "basis": "published 0.4.0 (server.json); latest_released 1.1.0 (crates.io); installed None (not sourced)"
    }
-  ],
-  "surface_tokens": null,
-  "tool_classes": {
-   "reason": "GUN-LIVE-FAILED: theodolite: spawn ~/.local/bin/theodolite: No such file or directory (os error 2) (spawn-failed)",
-   "state": "unprobed"
-  },
-  "tool_count": null,
-  "tool_count_basis": null
+  ]
  },
  "install_state": "installed",
  "install": {
@@ -47,16 +43,16 @@
   "windows": "absent",
   "termux": {
    "identifier": "theodolite",
-   "version": "0.3.0",
-   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/mcp-installer/releases/download/v0.1.0/install-mcp-termux.sh -o \"$d/install-mcp-termux.sh\" && echo \"5080892ffba783a06025b2f09b838d87cac873df6e3de9905927bd4376e9739e  $d/install-mcp-termux.sh\" | sha256sum -c - && sh \"$d/install-mcp-termux.sh\" theodolite 0.3.0 theodolite"
+   "version": "0.4.0",
+   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/mcp-installer/releases/download/v0.1.0/install-mcp-termux.sh -o \"$d/install-mcp-termux.sh\" && echo \"5080892ffba783a06025b2f09b838d87cac873df6e3de9905927bd4376e9739e  $d/install-mcp-termux.sh\" | sha256sum -c - && sh \"$d/install-mcp-termux.sh\" theodolite 0.4.0 theodolite"
   },
   "asset_live": {
    "cargo": true
   },
   "linux_terminal": {
    "identifier": "theodolite",
-   "version": "0.3.0",
-   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/mcp-installer/releases/download/v0.1.0/install-mcp.sh -o \"$d/install-mcp.sh\" && echo \"0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c  $d/install-mcp.sh\" | sha256sum -c - && sh \"$d/install-mcp.sh\" cargo theodolite 0.3.0 theodolite"
+   "version": "0.4.0",
+   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/mcp-installer/releases/download/v0.1.0/install-mcp.sh -o \"$d/install-mcp.sh\" && echo \"0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c  $d/install-mcp.sh\" | sha256sum -c - && sh \"$d/install-mcp.sh\" cargo theodolite 0.4.0 theodolite"
   }
  },
  "published_official": false,
@@ -64,15 +60,19 @@
   {
    "version": "0.3.0",
    "snapshot_date": "2026-12-09T21:30:00Z"
+  },
+  {
+   "version": "0.4.0",
+   "snapshot_date": "2026-12-11T04:26:06Z"
   }
  ],
  "ratings": {
   "provenance": {
    "package_sha256": null,
-   "server_json_sha256": "c45b166c09e110958557eff7dd484776c8a7be03bf98736a76af79c0c13f3ad4",
+   "server_json_sha256": "2e49ee59ab77f0c5f0d6ead1885f9b8348d1b084e5619a953a1a9e08995211a9",
    "slsa_build_level": "L1",
    "basis": "provenance exists: build record + pinned hash of record (RATINGS.md §4.1)",
-   "checked_at": "2026-12-09T21:30:00Z"
+   "checked_at": "2026-12-11T04:26:06Z"
   }
  }
 }

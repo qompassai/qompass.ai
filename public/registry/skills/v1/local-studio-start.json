@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-studio-start",
     "dir_name": "local-studio-start",
     "home": "custom-skills",
     "description": "Detect where a game project stands in the studio pipeline and onboard it if it is not set up yet. Reads the project's pipeline catalog, resolved project config, gate registry, and state file, verifies the artifacts on disk against the catalog, and reports the current phase, what exists, what is missing, and the next step. Use when starting or resuming studio work on a game (\"where are we on Strobe\", \"start the studio workflow\", \"resume the game project\"), after a context reset or compaction, or before running any other studio skill on an unfamiliar project. Do NOT use for day-to-day story work on a project whose stage was detected this session.",
-    "version": "d38ab79bfc26",
-    "content_sha256": "d38ab79bfc26478b3f08f6a318c431a4f2c039fa24ad4a3796d7d71934257e16",
+    "version": "5e4ab4d9ee0e",
+    "content_sha256": "5e4ab4d9ee0ed17abb3cd2e97bdd5c0c0ac82765ece4272a2a00ced91a63ffc7",
     "token_cost": {
       "body": 950,
-      "references": 2020,
-      "total": 2970
+      "references": 2019,
+      "total": 2969
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "d38ab79bfc26478b3f08f6a318c431a4f2c039fa24ad4a3796d7d71934257e16",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "5e4ab4d9ee0ed17abb3cd2e97bdd5c0c0ac82765ece4272a2a00ced91a63ffc7",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

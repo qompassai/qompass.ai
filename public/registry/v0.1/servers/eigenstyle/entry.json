@@ -3,70 +3,39 @@
  "slug": "eigenstyle",
  "snapshot": {
   "census_tool": "gunsmith",
-  "census_version": "0.3.0",
-  "generated_at": "2026-12-09T21:30:00Z",
-  "source_snapshot_id": "sha256:56ce996ab4431204d72227581cebb2b5c189b358352273c747895425b4ffd1f0"
+  "census_version": "0.5.0",
+  "generated_at": "2026-12-11T04:26:06Z",
+  "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
  },
  "currency": {
-  "installed": "1.0.4",
-  "latest_released": null,
   "published": "1.0.4",
+  "latest_released": null,
+  "installed": "1.0.4",
   "status": "partial — latest_released not sourced (no cargo package)"
  },
  "verification": {
   "card_verdict": "agree",
-  "checked_at": "2026-12-09T21:30:00Z",
+  "tool_count": 6,
+  "tool_count_basis": "live tools/list via gunsmith surface_index (T0 census export)",
+  "surface_tokens": 599,
+  "checked_at": "2026-12-11T04:26:06Z",
   "checks": [
    {
-    "basis": "gunsmith card_verify against the member's live surface (T0 census export): agree",
     "name": "card verdict (gunsmith card_verify)",
-    "result": "pass"
+    "result": "pass",
+    "basis": "gunsmith card_verify against the member's live surface (T0 census export): agree"
    },
    {
-    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host",
     "name": "server.json validated",
-    "result": "not-checked"
+    "result": "not-checked",
+    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host"
    },
    {
-    "basis": "published 1.0.4 (server.json); latest_released None (crates.io); installed 1.0.4 (live surface server_version (gunsmith surface_index, T0 census export))",
     "name": "currency (D-646/D-1543)",
-    "result": "not-checked"
+    "result": "not-checked",
+    "basis": "published 1.0.4 (server.json); latest_released None (crates.io); installed 1.0.4 (live surface server_version (gunsmith surface_index, T0 census export))"
    }
-  ],
-  "surface_tokens": 583,
-  "tool_classes": [
-   {
-    "classes": [],
-    "tool": "check_draft"
-   },
-   {
-    "classes": [],
-    "tool": "get_exemplars"
-   },
-   {
-    "classes": [],
-    "tool": "get_profile"
-   },
-   {
-    "classes": [
-     {
-      "basis": "Ingests content from external references (URL / file path) into the model's context",
-      "class": "MCP06:2025"
-     }
-    ],
-    "tool": "ingest_sample"
-   },
-   {
-    "classes": [],
-    "tool": "list_corpus"
-   },
-   {
-    "classes": [],
-    "tool": "recompute_fingerprint"
-   }
-  ],
-  "tool_count": 6,
-  "tool_count_basis": "live tools/list via gunsmith surface_index (T0 census export)"
+  ]
  },
  "install_state": "installed",
  "install": {
@@ -85,10 +54,10 @@
  "ratings": {
   "provenance": {
    "package_sha256": "cee350f5a7db2b7e457313472fb8ca2e50f743759e77bf361d0651902036b116",
-   "server_json_sha256": "912d67bbd099c6264a0778b3f94ddb110a9de7dee7674368fd61bddc1c17ba00",
+   "server_json_sha256": "a68e68d38c4318ceb723412206f8028cec323e7cc1a792ed2729fa39b34721ec",
    "slsa_build_level": "L1",
    "basis": "provenance exists: build record + pinned hash of record (RATINGS.md §4.1)",
-   "checked_at": "2026-12-09T21:30:00Z"
+   "checked_at": "2026-12-11T04:26:06Z"
   }
  }
 }

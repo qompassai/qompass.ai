@@ -3,24 +3,27 @@
  "slug": "lupin",
  "snapshot": {
   "census_tool": "gunsmith",
-  "census_version": "0.3.0",
-  "generated_at": "2026-12-09T21:30:00Z",
-  "source_snapshot_id": "sha256:56ce996ab4431204d72227581cebb2b5c189b358352273c747895425b4ffd1f0"
+  "census_version": "0.5.0",
+  "generated_at": "2026-12-11T04:26:06Z",
+  "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
  },
  "currency": {
-  "installed": null,
-  "latest_released": "1.1.1",
   "published": "0.1.1",
-  "status": "partial — installed not sourced (no live surface version report)"
+  "latest_released": "1.1.1",
+  "installed": "0.1.1",
+  "status": "drift"
  },
  "verification": {
-  "card_verdict": "error",
-  "checked_at": "2026-12-09T21:30:00Z",
+  "card_verdict": "agree",
+  "tool_count": 6,
+  "tool_count_basis": "live tools/list via gunsmith surface_index (T0 census export)",
+  "surface_tokens": 333,
+  "checked_at": "2026-12-11T04:26:06Z",
   "checks": [
    {
-    "basis": "gunsmith card_verify: live probe failed — GUN-LIVE-FAILED: lupin: spawn ~/.local/share/pax/mcpb-stage-1.0/lupin/lupin: No such file or directory (os error 2) (spawn-failed)",
     "name": "card verdict (gunsmith card_verify)",
-    "result": "not-checked"
+    "result": "pass",
+    "basis": "gunsmith card_verify against the member's live surface (T0 census export): agree"
    },
    {
     "basis": "mcp-publisher validate against the live official Registry, 2026-11-14 (staging README)",
@@ -28,18 +31,11 @@
     "result": "pass"
    },
    {
-    "basis": "published 0.1.1 (server.json); latest_released 1.1.1 (crates.io); installed None (not sourced)",
     "name": "currency (D-646/D-1543)",
-    "result": "not-checked"
+    "result": "fail",
+    "basis": "published 0.1.1 (server.json); latest_released 1.1.1 (crates.io); installed 0.1.1 (live surface server_version (gunsmith surface_index, T0 census export))"
    }
-  ],
-  "surface_tokens": null,
-  "tool_classes": {
-   "reason": "GUN-LIVE-FAILED: lupin: spawn ~/.local/share/pax/mcpb-stage-1.0/lupin/lupin: No such file or directory (os error 2) (spawn-failed)",
-   "state": "unprobed"
-  },
-  "tool_count": null,
-  "tool_count_basis": null
+  ]
  },
  "install_state": "installed",
  "install": {
@@ -73,10 +69,10 @@
  "ratings": {
   "provenance": {
    "package_sha256": null,
-   "server_json_sha256": "4d6d7de44bd1efe9050d17fdeda7676cf6731ab60fd05b4a62da296f0ee31c04",
+   "server_json_sha256": "14ba65018f662eeae00d058c56a5db52efa592869709e822130803d99e64dd9c",
    "slsa_build_level": "L1",
    "basis": "provenance exists: build record + pinned hash of record (RATINGS.md §4.1)",
-   "checked_at": "2026-12-09T21:30:00Z"
+   "checked_at": "2026-12-11T04:26:06Z"
   }
  }
 }

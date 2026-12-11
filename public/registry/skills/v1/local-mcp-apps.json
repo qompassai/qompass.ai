@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-mcp-apps",
     "dir_name": "local-mcp-apps",
     "home": "custom-skills",
     "description": "Author MCP Apps surfaces (the io.modelcontextprotocol/ui extension, SEP-1865) on estate MCP servers, following the gunsmith pilot pattern of record: advertise the extension with mimeTypes [\"text/html;profile=mcp-app\"], enable resources, serve ONE ui:// surface per server rendered at read time from live data, link it from the backing tool's _meta.ui.resourceUri, keep the tool's text result byte-identical with or without the extension (structural degradation), CSP with no external origins and no host permissions, the modern-era guard fix for resources methods, and the two-session protocol proof as the acceptance gate. Reconciled 2026-12-09 against the primary sources (ext-apps Stable specification 2026-01-26 and the eleven sibling MCP repositories); see references/primary-sources.md. Use when adding, reviewing, or ruling fit for an Apps surface on any fleet MCP server, or when running a Phase-2 rollout lane. Trigger keywords: MCP Apps, SEP-1865, io.modelcontextprotocol/ui, ui://, mcp-app, census dashboard.",
-    "version": "dba822c9efdc",
-    "content_sha256": "dba822c9efdc8830e49f9fd99f10dbdf54f6597b2c3dc3ceb1f4c88318703bc0",
+    "version": "6df6266e296d",
+    "content_sha256": "6df6266e296d5ec82287a43cb02a2ce455e66cc670d0fd4bdeff2b22bb43f587",
     "token_cost": {
-      "body": 5657,
+      "body": 5655,
       "references": 7309,
-      "total": 12966
+      "total": 12964
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "dba822c9efdc8830e49f9fd99f10dbdf54f6597b2c3dc3ceb1f4c88318703bc0",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "6df6266e296d5ec82287a43cb02a2ce455e66cc670d0fd4bdeff2b22bb43f587",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

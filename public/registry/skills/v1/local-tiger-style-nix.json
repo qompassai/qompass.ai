@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-nix",
     "dir_name": "local-tiger-style-nix",
     "home": "custom-skills",
-    "description": "Write or review Nix expressions in Matt's Tiger Style: safety-first Nix standard with explicit contracts, assertions, bounded work, and disciplined ownership. Applies whenever Nix expressions are written, regenerated, refactored, reviewed, or debugged - from flake.nix and packages to NixOS and Home Manager modules and dev shells. Toolchain pairing: nil and nixd for LSP (diagnostics, completions), nixfmt for formatting (the RFC 166 official formatter), nix-debug-adapter for DAP debugging. Covers pure evaluation discipline, explicit inputs, pinned sources, and half-adversarial test splits. See references/TIGER_STYLE_NIX.md for the full guide.",
-    "version": "289ad19cac08",
-    "content_sha256": "289ad19cac082d2795db186bd90f6f453be5df5a5bc7b031797b99436e888737",
+    "description": "Write or review Nix expressions in the Owner's Tiger Style: safety-first Nix standard with explicit contracts, assertions, bounded work, and disciplined ownership. Applies whenever Nix expressions are written, regenerated, refactored, reviewed, or debugged - from flake.nix and packages to NixOS and Home Manager modules and dev shells. Toolchain pairing: nil and nixd for LSP (diagnostics, completions), nixfmt for formatting (the RFC 166 official formatter), nix-debug-adapter for DAP debugging. Covers pure evaluation discipline, explicit inputs, pinned sources, and half-adversarial test splits. See references/TIGER_STYLE_NIX.md for the full guide.",
+    "version": "e734fa8a6d61",
+    "content_sha256": "e734fa8a6d61ef97d943af8e9cec34b267adbb1a09d5eeed5c94e99c0153abc7",
     "token_cost": {
-      "body": 1619,
+      "body": 1622,
       "references": 8734,
-      "total": 10353
+      "total": 10356
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "289ad19cac082d2795db186bd90f6f453be5df5a5bc7b031797b99436e888737",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "e734fa8a6d61ef97d943af8e9cec34b267adbb1a09d5eeed5c94e99c0153abc7",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

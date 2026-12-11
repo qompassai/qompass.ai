@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-glsl",
     "dir_name": "local-tiger-style-glsl",
     "home": "custom-skills",
-    "description": "Write or review GLSL shaders (desktop GLSL 330/450/460 core and GLSL ES 3.0/3.1; all stages) in Matt's Tiger Style: safety-first standard with explicit stage-interface contracts, std140/std430 layout discipline, and bounded GPU work. Use when writing, regenerating, refactoring, reviewing, or debugging GLSL — especially the torogao-render3d toon model (painted face SDF, per-ID ramp, packed lightmap), lumen shaders, and static-only reading of studied-game shaders. Toolchain pairing: glsl_analyzer for LSP, clang-format for formatting, glslangValidator and glslc as compile gates, spirv-val on the SPIR-V output; no DAP is catalogued for GLSL in Diver. Covers the contract header (#version + extensions + stage interface up front), precision discipline (mediump traps, contraction variance), derivative use named per shader, frozen hashed shader builds, and half-adversarial test splits (compile matrix, negative shaders). Trigger keywords: glsl, glslangValidator, glslc, spirv-val, std140, #version, toon ramp.",
-    "version": "90741abb4057",
-    "content_sha256": "90741abb4057c06f0d38ba4ec2d5d4a653eb635ec980eded9f42aa4daa76db41",
+    "description": "Write or review GLSL shaders (desktop GLSL 330/450/460 core and GLSL ES 3.0/3.1; all stages) in the Owner's Tiger Style: safety-first standard with explicit stage-interface contracts, std140/std430 layout discipline, and bounded GPU work. Use when writing, regenerating, refactoring, reviewing, or debugging GLSL — especially the torogao-render3d toon model (painted face SDF, per-ID ramp, packed lightmap), lumen shaders, and static-only reading of studied-game shaders. Toolchain pairing: glsl_analyzer for LSP, clang-format for formatting, glslangValidator and glslc as compile gates, spirv-val on the SPIR-V output; no DAP is catalogued for GLSL in Diver. Covers the contract header (#version + extensions + stage interface up front), precision discipline (mediump traps, contraction variance), derivative use named per shader, frozen hashed shader builds, and half-adversarial test splits (compile matrix, negative shaders). Trigger keywords: glsl, glslangValidator, glslc, spirv-val, std140, #version, toon ramp.",
+    "version": "d594aecf1fc1",
+    "content_sha256": "d594aecf1fc19e4cbd609f581a3dcc149104ec295b2917730b47dec3bbb3e77d",
     "token_cost": {
-      "body": 1930,
+      "body": 1932,
       "references": 8973,
-      "total": 10903
+      "total": 10905
     },
     "verification": {
       "status": "well-formed",
@@ -39,6 +39,10 @@
       {
         "version": "90741abb4057c06f0d38ba4ec2d5d4a653eb635ec980eded9f42aa4daa76db41",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "d594aecf1fc19e4cbd609f581a3dcc149104ec295b2917730b47dec3bbb3e77d",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

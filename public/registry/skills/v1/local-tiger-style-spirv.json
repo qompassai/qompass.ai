@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-spirv",
     "dir_name": "local-tiger-style-spirv",
     "home": "custom-skills",
-    "description": "Write or review SPIR-V build pipelines in Matt's Tiger Style: safety-first standard treating SPIR-V as the estate's frozen shader interchange artefact between authoring languages and consumers. Use when writing, regenerating, refactoring, reviewing, or debugging shader build steps, .spv artefacts, or shader provenance records - especially the deterministic, hashed shader builds the scene-spec pipeline (D-1397) freezes. Toolchain pairing: glslangValidator / glslc as front ends, spirv-val as the hard validation gate, spirv-opt with a named ordered pass list, spirv-cross for cross-compilation and reflection, spirv-dis / spirv-as for inspection. Covers provenance manifests (source hash, compiler + version, flags, target env), capability/extension declaration, reflection-verified interfaces, pinned bounded optimization, byte-identical rebuilds, and half-adversarial module tests. Trigger keywords: SPIR-V, spirv, spirv-val, spirv-opt, spirv-cross, spirv-dis, glslangValidator, glslc, target env.",
-    "version": "e631e27c68d4",
-    "content_sha256": "e631e27c68d497000c66332b9aa4867a212d2ef95269a5e260eecc977e06d18e",
+    "description": "Write or review SPIR-V build pipelines in the Owner's Tiger Style: safety-first standard treating SPIR-V as the estate's frozen shader interchange artefact between authoring languages and consumers. Use when writing, regenerating, refactoring, reviewing, or debugging shader build steps, .spv artefacts, or shader provenance records - especially the deterministic, hashed shader builds the scene-spec pipeline (D-1397) freezes. Toolchain pairing: glslangValidator / glslc as front ends, spirv-val as the hard validation gate, spirv-opt with a named ordered pass list, spirv-cross for cross-compilation and reflection, spirv-dis / spirv-as for inspection. Covers provenance manifests (source hash, compiler + version, flags, target env), capability/extension declaration, reflection-verified interfaces, pinned bounded optimization, byte-identical rebuilds, and half-adversarial module tests. Trigger keywords: SPIR-V, spirv, spirv-val, spirv-opt, spirv-cross, spirv-dis, glslangValidator, glslc, target env.",
+    "version": "1db7db686643",
+    "content_sha256": "1db7db68664324405b61d5e441dbd724c4301813eaa55b7f8d9e40914c701166",
     "token_cost": {
-      "body": 1967,
+      "body": 1970,
       "references": 6185,
-      "total": 8152
+      "total": 8155
     },
     "verification": {
       "status": "well-formed",
@@ -39,6 +39,10 @@
       {
         "version": "e631e27c68d497000c66332b9aa4867a212d2ef95269a5e260eecc977e06d18e",
         "snapshot_date": "2026-12-11T02:25:00Z"
+      },
+      {
+        "version": "1db7db68664324405b61d5e441dbd724c4301813eaa55b7f8d9e40914c701166",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

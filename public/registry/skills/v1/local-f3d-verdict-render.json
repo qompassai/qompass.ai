@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-f3d-verdict-render",
     "dir_name": "local-f3d-verdict-render",
     "home": "custom-skills",
-    "description": "Render cheap, deterministic verdict-pack stills of a mesh with F3D (BSD-3-Clause, upstream binary, hash-pinned via the seat flake): named content-free camera presets (front, three-quarter, profiles, back, top), an 8-frame turntable set, and debug views (edges, normals-as-colour, normal glyphs, depth, armature) — headlessly, with every output PNG pixel-verified before it counts, because raw f3d can exit 0 having written nothing. Use when a torogao/lumen/meister mesh or rig needs a look-check, a verdict pack needs stills, or Matt wants a fast by-hand viewer for a GLB/glTF/FBX/OBJ/STL/USD asset. This is the cheap first-look rung only: it does NOT replace Blender or the A10.1/A10.2 gates, does no rig/weight/bend analysis, and edits or exports nothing.",
-    "version": "f4ea72325af6",
-    "content_sha256": "f4ea72325af6b056dacdcee3cea723083d2086cc34c70f0218091be8e6e32b72",
+    "description": "Render cheap, deterministic verdict-pack stills of a mesh with F3D (BSD-3-Clause, upstream binary, hash-pinned via the seat flake): named content-free camera presets (front, three-quarter, profiles, back, top), an 8-frame turntable set, and debug views (edges, normals-as-colour, normal glyphs, depth, armature) — headlessly, with every output PNG pixel-verified before it counts, because raw f3d can exit 0 having written nothing. Use when a torogao/lumen/meister mesh or rig needs a look-check, a verdict pack needs stills, or the Owner wants a fast by-hand viewer for a GLB/glTF/FBX/OBJ/STL/USD asset. This is the cheap first-look rung only: it does NOT replace Blender or the A10.1/A10.2 gates, does no rig/weight/bend analysis, and edits or exports nothing.",
+    "version": "196eccde1b02",
+    "content_sha256": "196eccde1b028c0f090e5f660afbbe54ed3f8ec8db461dbdee774478134767fb",
     "token_cost": {
-      "body": 2106,
+      "body": 2107,
       "references": 0,
-      "total": 2106
+      "total": 2107
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "f4ea72325af6b056dacdcee3cea723083d2086cc34c70f0218091be8e6e32b72",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "196eccde1b028c0f090e5f660afbbe54ed3f8ec8db461dbdee774478134767fb",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }

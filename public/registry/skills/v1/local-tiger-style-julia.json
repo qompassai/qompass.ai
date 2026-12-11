@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T02:25:00Z",
+    "generated_at": "2026-12-11T04:26:06Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
   },
   "entry": {
     "name": "local-tiger-style-julia",
     "dir_name": "local-tiger-style-julia",
     "home": "custom-skills",
-    "description": "Write or review Julia code in Matt's Tiger Style: safety-first Julia standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Julia - especially numerical code, data pipelines, and packages. Toolchain pairing: LanguageServer.jl for LSP (launched through the julia binary in Diver's config), JuliaFormatter.jl's jlfmt for formatting, no DAP adapter catalogued (DebugAdapter.jl is an opt-in candidate only). Covers contract-first design, type stability as the performance contract, multiple-dispatch discipline (no type piracy), nothing/missing/NaN three-way absence, bounds-checked indexing with axes, bounded tasks and channels, Project/Manifest and [compat] discipline, and half-adversarial test splits. Trigger keywords: Julia, type stability, multiple dispatch, @assert, @inbounds, missing, JuliaFormatter, LanguageServer, Pkg, compat. See references/TIGER_STYLE_JULIA.md for the full guide.",
-    "version": "d6b44e90122b",
-    "content_sha256": "d6b44e90122b1e85b3415aeccc96a15f954cb5d929b065357fa7795626e666ce",
+    "description": "Write or review Julia code in the Owner's Tiger Style: safety-first Julia standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Julia - especially numerical code, data pipelines, and packages. Toolchain pairing: LanguageServer.jl for LSP (launched through the julia binary in Diver's config), JuliaFormatter.jl's jlfmt for formatting, no DAP adapter catalogued (DebugAdapter.jl is an opt-in candidate only). Covers contract-first design, type stability as the performance contract, multiple-dispatch discipline (no type piracy), nothing/missing/NaN three-way absence, bounds-checked indexing with axes, bounded tasks and channels, Project/Manifest and [compat] discipline, and half-adversarial test splits. Trigger keywords: Julia, type stability, multiple dispatch, @assert, @inbounds, missing, JuliaFormatter, LanguageServer, Pkg, compat. See references/TIGER_STYLE_JULIA.md for the full guide.",
+    "version": "1c396cd28b93",
+    "content_sha256": "1c396cd28b93353b0dcb7a2ac5de6f32dc3605f35b2b4a237190e33ff7a706c7",
     "token_cost": {
-      "body": 1505,
-      "references": 12612,
-      "total": 14117
+      "body": 1508,
+      "references": 12613,
+      "total": 14121
     },
     "verification": {
       "status": "well-formed",
@@ -35,6 +35,10 @@
       {
         "version": "d6b44e90122b1e85b3415aeccc96a15f954cb5d929b065357fa7795626e666ce",
         "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "1c396cd28b93353b0dcb7a2ac5de6f32dc3605f35b2b4a237190e33ff7a706c7",
+        "snapshot_date": "2026-12-11T04:26:06Z"
       }
     ]
   }
