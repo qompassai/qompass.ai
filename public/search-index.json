@@ -342,6 +342,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-assetripper-rung (skill)",
+  "url": "/solutions/skills/local-assetripper-rung",
+  "summary": "Extract and census a held Unity title for clean-room remake work. Since 2026-12-02, the default extraction and census path is the estate-native bundle-native crate on primo; the AssetRipper rung (AssetRipper 2.0.0 binary, headless, web-API ",
+  "kind": "Skill"
+ },
+ {
   "title": "local-bacchetta (skill)",
   "url": "/solutions/skills/local-bacchetta",
   "summary": "Work on Bacchetta, Qompass AI's remote device provisioning MCP server (ai.qompass/bacchetta): device inventory and diagnostics across Android, Windows and iOS, package install/update and reboot only through the pure decide() operator-approv",
@@ -363,6 +369,12 @@
   "title": "local-brainstorming (skill)",
   "url": "/solutions/skills/local-brainstorming",
   "summary": "Elicit a design before building anything non-trivial — new features, components, tools, behaviour changes, or other general software and non-game work — by reading the project first, asking only the questions whose answers change what gets ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-bundle-native-reader (skill)",
+  "url": "/solutions/skills/local-bundle-native-reader",
+  "summary": "Read Unity asset bundles with the estate's clean-room Rust reader (bundle-native, D-1220; rung 2 D-1222): UnityFS container parsing, SerializedFile parsing, a deterministic census, TextAsset extraction, MonoBehaviour values via type trees, ",
   "kind": "Skill"
  },
  {
@@ -393,6 +405,12 @@
   "title": "local-companion-idle-animation (skill)",
   "url": "/solutions/skills/local-companion-idle-animation",
   "summary": "Generate and gate 12-frame idle animation strips for game companions: discipline-specific story arcs (fiber meter, tone test, Wi-Fi signal story, RJ45 crimp), the two-halves generation method, prop-persistence wording, strip splitting, GIF ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-constructed-adapter-toolbench (skill)",
+  "url": "/solutions/skills/local-constructed-adapter-toolbench",
+  "summary": "Build closed-form, zero-gradient adapters (the Qwen4 census's most reproducible artefact class): capture final hidden states from a locally served model, solve detector vectors by ridge regression and compose them with per-class token masks",
   "kind": "Skill"
  },
  {
@@ -486,6 +504,18 @@
   "kind": "Skill"
  },
  {
+  "title": "local-face-plausibility-gate (skill)",
+  "url": "/solutions/skills/local-face-plausibility-gate",
+  "summary": "Gate animated or rigged faces on anatomical possibility: a vision evaluator answers a five-item checklist — singularity, layer order, positional possibility, state possibility, temporal consistency — on crops taken from the FINAL encoded ar",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-face-state-measurement (skill)",
+  "url": "/solutions/skills/local-face-state-measurement",
+  "summary": "Measure and gate generated character faces deterministically: the face-state metric set (lid aperture per eye, iris centroid fx/fy, crossing displacement, heart-pupil mass/solidity, pupil-visibility grade, mouth and fluid census), the grid-",
+  "kind": "Skill"
+ },
+ {
   "title": "local-fathom (skill)",
   "url": "/solutions/skills/local-fathom",
   "summary": "Drive fathom, the estate's reverse-engineering MCP server, from its /opt install: profile-based tool surfaces (core 14 tools by default; apple/art/games/ghidra/js/managed/media/observe/web packs; full = 271 tools), the folded-in model-intak",
@@ -510,6 +540,36 @@
   "kind": "Skill"
  },
  {
+  "title": "local-firebase-ai-logic-basics (skill)",
+  "url": "/solutions/skills/local-firebase-ai-logic-basics",
+  "summary": "Integrates Firebase AI Logic (formerly Vertex AI for Firebase) into mobile and web apps (Android, iOS, Web, and Flutter) to call Gemini models from client code. Use when provisioning or initializing Firebase AI Logic, or adding Gemini featu",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-firebase-basics (skill)",
+  "url": "/solutions/skills/local-firebase-basics",
+  "summary": "Provides foundational Firebase CLI setup, CLI installation, version checks (`firebase-tools@latest --version`), CLI login (including --no-localhost), project creation, project selection (`firebase use`), and app config file downloads (`goog",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-firebase-firestore (skill)",
+  "url": "/solutions/skills/local-firebase-firestore",
+  "summary": "Sets up, manages, queries, and configures Cloud Firestore databases (Standard/Enterprise edition), including data modeling, security rules, indexes, and SDK integrations (Web, Admin, Python, iOS, Android, Flutter). Use when adding or migrat",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-firebase-security-rules-auditor (skill)",
+  "url": "/solutions/skills/local-firebase-security-rules-auditor",
+  "summary": "Audits Firebase (Firestore, Cloud Storage) security rules for vulnerabilities, privilege escalation, role bypasses, create vs update inconsistencies, resource exhaustion, type safety, size limits, and hasOnly ownership checks. Use when audi",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-firestore-rules-creation (skill)",
+  "url": "/solutions/skills/local-firestore-rules-creation",
+  "summary": "Designs, authors, refactors, and hardens production-grade Cloud Firestore Security Rules (firestore.rules). IMPORTANT: If subagent delegation AND the firestore-rules-author subagent are available in your environment, delegate authoring fire",
+  "kind": "Skill"
+ },
+ {
   "title": "local-flow-agent (skill)",
   "url": "/solutions/skills/local-flow-agent",
   "summary": "Work on phlow, Matt''s agent runtime (Rust workspace; legacy Python tree is history): bounded planner→coder→reviewer workflows with a shared safe runtime for CLI, TUI, MCP, and the A2A face, plus operator-approved checks. Use when editing p",
@@ -519,6 +579,12 @@
   "title": "local-game-feel-juice (skill)",
   "url": "/solutions/skills/local-game-feel-juice",
   "summary": "Add game-feel juice that makes 2D animation feel detailed and alive: the eight cheap techniques — anticipation, overshoot, particles, flash, shake, tumbling debris, hit-stop, warp streaks — layered over existing sprites in the 200 milliseco",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-game-intake (skill)",
+  "url": "/solutions/skills/local-game-intake",
+  "summary": "Intake studied games into the NTRanch RE tree on primo: hash-before-extract into one per-game directory per title, a manifest line per job, Downloads and bulk-directory sweeps classified fail-closed, hash-dedupe verdicts on re-homed pairs, ",
   "kind": "Skill"
  },
  {
@@ -588,9 +654,21 @@
   "kind": "Skill"
  },
  {
+  "title": "local-img-video-mesh-pipeline (skill)",
+  "url": "/solutions/skills/local-img-video-mesh-pipeline",
+  "summary": "Convert a locked design view, a TRELLIS.2 blockout, or video frames into a gated, animatable canonical GLB through torogao-meshfit: S0 fail-closed intake/freeze, per-part topology disposition, skeleton fitting by hash-bound anchor sets, wei",
+  "kind": "Skill"
+ },
+ {
   "title": "local-img2video-pipeline (skill)",
   "url": "/solutions/skills/local-img2video-pipeline",
   "summary": "Produce short anime-style clips the way Sky's \"Zucker Wars\" was made: styled stills first, image-to-video second, disciplined finishing third, across paid APIs, free tiers, and local models, with the provider chosen per shot instead of by h",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-improve-ui-motion (skill)",
+  "url": "/solutions/skills/local-improve-ui-motion",
+  "summary": "Read-only audit of UI motion on Slint surfaces (torogao apps, MoonDeep mobile, rig editor, workbench) that emits brief-grade execution plans. Modes: audit (fix what is badly built), find (places that do not animate but should, via the frequ",
   "kind": "Skill"
  },
  {
@@ -672,6 +750,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-manga-pages (skill)",
+  "url": "/solutions/skills/local-manga-pages",
+  "summary": "Produce manga/doujin pages with the estate's deterministic page pipeline — a structured page spec (JSON) drives panel-art generation (wai on primo; identity anchored on the admitted keeper — img2img from keeper crops for close-ups, identity",
+  "kind": "Skill"
+ },
+ {
   "title": "local-mate-ladder (skill)",
   "url": "/solutions/skills/local-mate-ladder",
   "summary": "Govern the stepwise promotion of the MATE automation (primo focus registry + deterministic shadow scorer) toward a local-model digest that eventually owns the reading/watch role: stage gates D0-D4, the failure taxonomy F1-F5, promotion/demo",
@@ -699,6 +783,12 @@
   "title": "local-mcp-extensions (skill)",
   "url": "/solutions/skills/local-mcp-extensions",
   "summary": "The umbrella discipline for the MCP extension domains that do not stand alone as skills: Server Cards (SEP-2127, experimental), Events in poll mode, the ext-auth shapes (Enterprise-Managed Authorization and OAuth Client Credentials with JWT",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-mcp-publish-verify (skill)",
+  "url": "/solutions/skills/local-mcp-publish-verify",
+  "summary": "Verify that every published surface of an estate MCP agrees on name and version before a release is called landed, covering crates, the MCP Registry, agent cards, server.json and the installed binary.",
   "kind": "Skill"
  },
  {
@@ -834,6 +924,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-primo-dispatch (skill)",
+  "url": "/solutions/skills/local-primo-dispatch",
+  "summary": "Dispatch one primo Claude worker at a time with preflight uptake, phase signalling, drift checks and checkpoint handover so chained build work does not die silently or burn the session limit.",
+  "kind": "Skill"
+ },
+ {
   "title": "local-public-apis-leads (skill)",
   "url": "/solutions/skills/local-public-apis-leads",
   "summary": "Amendment to the custom_connector_setup skill: when sourcing a service to connect, query the marcelscruz/public-apis index live (db/resources.json) as a lead source via scripts/public_apis_leads.py. Results are UNVERIFIED leads only — the i",
@@ -873,6 +969,12 @@
   "title": "local-repo-standard (skill)",
   "url": "/solutions/skills/local-repo-standard",
   "summary": "Apply the estate repo standard (adopted 2026-12-08): tiered per-repo file requirements — AGENTS.md and the Bloch .ai/ memory tree (base), server.json + .well-known/agent-card.json for MCP servers, the ACP agent/ tree kept separate, CITATION",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-review-ui-motion (skill)",
+  "url": "/solutions/skills/local-review-ui-motion",
+  "summary": "Block/Approve gate for application-UI motion in Slint: review .slint diffs (menus, panels, sheets, toasts, drawers, in torogao apps, MoonDeep mobile, the rig editor, the desktop workbench) against ten motion standards with exact Slint value",
   "kind": "Skill"
  },
  {
@@ -1098,9 +1200,21 @@
   "kind": "Skill"
  },
  {
+  "title": "local-tiger-style-apex (skill)",
+  "url": "/solutions/skills/local-tiger-style-apex",
+  "summary": "Write or review Salesforce Apex code in Matt's Tiger Style: safety-first Apex standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Apex -",
+  "kind": "Skill"
+ },
+ {
   "title": "local-tiger-style-aseprite (skill)",
   "url": "/solutions/skills/local-tiger-style-aseprite",
   "summary": "Drive Aseprite from the CLI and Lua in Matt's Tiger Style: headless batch exports, sprite-sheet pipelines, and scripted pixel work with explicit contracts, isolated runs, named deterministic converters, version guards, static-only RE rules,",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-astro (skill)",
+  "url": "/solutions/skills/local-tiger-style-astro",
+  "summary": "Write or review Astro code in Matt's Tiger Style: safety-first Astro standard with explicit contracts, bounded build work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Astro - especially co",
   "kind": "Skill"
  },
  {
@@ -1152,9 +1266,21 @@
   "kind": "Skill"
  },
  {
+  "title": "local-tiger-style-cuda (skill)",
+  "url": "/solutions/skills/local-tiger-style-cuda",
+  "summary": "Write or review CUDA C++ code in Matt's Tiger Style: safety-first CUDA standard with explicit kernel-launch contracts, bounded work, and disciplined host/device ownership. Use when writing, regenerating, refactoring, reviewing, or debugging",
+  "kind": "Skill"
+ },
+ {
   "title": "local-tiger-style-d (skill)",
   "url": "/solutions/skills/local-tiger-style-d",
   "summary": "DRAFT — Write or review D code in Matt's Tiger Style: safety-first D standard with explicit contracts, @safe discipline, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing D — especially dub/L",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-dockerfile (skill)",
+  "url": "/solutions/skills/local-tiger-style-dockerfile",
+  "summary": "Write or review Dockerfiles in Matt's Tiger Style: safety-first container build standard with digest-pinned inputs, multi-stage builds, and least-privilege runtime images. Use when writing, regenerating, refactoring, reviewing, or debugging",
   "kind": "Skill"
  },
  {
@@ -1164,9 +1290,27 @@
   "kind": "Skill"
  },
  {
+  "title": "local-tiger-style-ffmpeg (skill)",
+  "url": "/solutions/skills/local-tiger-style-ffmpeg",
+  "summary": "Drive ffmpeg/ffprobe media pipelines in Matt's Tiger Style: safety-first standard where every conversion is a deterministic converter with declared contracts, ffprobe evidence before and after, explicit quality settings, and hashes recorded",
+  "kind": "Skill"
+ },
+ {
   "title": "local-tiger-style-fish (skill)",
   "url": "/solutions/skills/local-tiger-style-fish",
   "summary": "Write or review fish shell code in Matt's Tiger Style: safety-first fish standard with explicit contracts, bounded work, and disciplined variable scope. Use when writing, regenerating, refactoring, reviewing, or debugging fish - especially ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-gdscript (skill)",
+  "url": "/solutions/skills/local-tiger-style-gdscript",
+  "summary": "Write or review GDScript code in Matt's Tiger Style: safety-first GDScript standard with explicit contracts, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging GDScript - especially",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-glsl (skill)",
+  "url": "/solutions/skills/local-tiger-style-glsl",
+  "summary": "Write or review GLSL shaders (desktop GLSL 330/450/460 core and GLSL ES 3.0/3.1; all stages) in Matt's Tiger Style: safety-first standard with explicit stage-interface contracts, std140/std430 layout discipline, and bounded GPU work. Use wh",
   "kind": "Skill"
  },
  {
@@ -1182,15 +1326,45 @@
   "kind": "Skill"
  },
  {
+  "title": "local-tiger-style-graphql (skill)",
+  "url": "/solutions/skills/local-tiger-style-graphql",
+  "summary": "Write or review GraphQL schemas and operations in Matt's Tiger Style: safety-first standard treating the schema as the contract (GraphQL specification, October 2021) with schema-first discipline, bounded execution, and deliberate nullabilit",
+  "kind": "Skill"
+ },
+ {
   "title": "local-tiger-style-groovy (skill)",
   "url": "/solutions/skills/local-tiger-style-groovy",
   "summary": "Write or review Groovy code in Matt's Tiger Style: safety-first Groovy standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Groovy - espe",
   "kind": "Skill"
  },
  {
+  "title": "local-tiger-style-hcl (skill)",
+  "url": "/solutions/skills/local-tiger-style-hcl",
+  "summary": "Write or review HCL configuration in Matt's Tiger Style: safety-first HCL2 standard with explicit contracts, validation blocks, bounded blast radius, and disciplined state ownership. Use when writing, regenerating, reviewing, or debugging H",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-hlsl (skill)",
+  "url": "/solutions/skills/local-tiger-style-hlsl",
+  "summary": "Write or review HLSL and ShaderLab for Unity URP in Matt's Tiger Style: safety-first shader authoring with the Properties block as the public contract, SRP Batcher compatibility as a compile-checked contract, bounded GPU work, and half/floa",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-html (skill)",
+  "url": "/solutions/skills/local-tiger-style-html",
+  "summary": "Write or review HTML documents in Matt's Tiger Style: safety-first HTML standard with explicit document contracts, validation as a gate, bounded document weight, and disciplined semantics. Use when writing, regenerating, refactoring, review",
+  "kind": "Skill"
+ },
+ {
   "title": "local-tiger-style-java (skill)",
   "url": "/solutions/skills/local-tiger-style-java",
   "summary": "Write or review Java code in Matt's Tiger Style: safety-first Java standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Java - especially",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-json (skill)",
+  "url": "/solutions/skills/local-tiger-style-json",
+  "summary": "Write or review JSON documents, schemas, and pipelines in Matt's Tiger Style: safety-first standard treating JSON as a contract format (RFC 8259, I-JSON profile) with schema-first discipline, bounded parsing, and deterministic emission. Use",
   "kind": "Skill"
  },
  {
@@ -1230,6 +1404,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-tiger-style-mdx (skill)",
+  "url": "/solutions/skills/local-tiger-style-mdx",
+  "summary": "Write or review MDX documents in Matt's Tiger Style: safety-first standard treating an .mdx file as code that renders - bounded ESM, contracted components, and prose that survives the parser. Use when writing, regenerating, reviewing, or de",
+  "kind": "Skill"
+ },
+ {
   "title": "local-tiger-style-mojo (skill)",
   "url": "/solutions/skills/local-tiger-style-mojo",
   "summary": "Write or review Mojo code in Matt's Tiger Style: safety-first Mojo standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing Mojo — especially numerical ",
@@ -1254,6 +1434,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-tiger-style-opengl (skill)",
+  "url": "/solutions/skills/local-tiger-style-opengl",
+  "summary": "Write or review OpenGL / OpenGL ES host code in Matt's Tiger Style: safety-first standard for GL 3.3/4.x core profile and GLES 3.x: context creation as an explicit contract, core-profile-only new code, KHR_debug callbacks as the wired error",
+  "kind": "Skill"
+ },
+ {
   "title": "local-tiger-style-php (skill)",
   "url": "/solutions/skills/local-tiger-style-php",
   "summary": "Write or review PHP code in Matt's Tiger Style: safety-first PHP standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging PHP - especially CL",
@@ -1266,6 +1452,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-tiger-style-proto (skill)",
+  "url": "/solutions/skills/local-tiger-style-proto",
+  "summary": "Write or review Protocol Buffers schemas in Matt's Tiger Style: safety-first standard treating .proto files as wire contracts with explicit presence semantics, reserved-number discipline, and bounded message shapes. Use when writing, regene",
+  "kind": "Skill"
+ },
+ {
   "title": "local-tiger-style-python (skill)",
   "url": "/solutions/skills/local-tiger-style-python",
   "summary": "Write or review Python code in Matt's Tiger Style: safety-first Python standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Python - espe",
@@ -1275,6 +1467,18 @@
   "title": "local-tiger-style-r (skill)",
   "url": "/solutions/skills/local-tiger-style-r",
   "summary": "Write or review R code in Matt's Tiger Style: safety-first R standard with explicit contracts, bounded vectorised work, and disciplined handling of NA, recycling, and lazy evaluation. Use when writing, regenerating, refactoring, reviewing, ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-rego (skill)",
+  "url": "/solutions/skills/local-tiger-style-rego",
+  "summary": "Write or review Rego policies in Matt's Tiger Style: safety-first standard treating policies as pure, total decision functions with deny-by-default posture, bounded evaluation over untrusted input, and tests as part of the policy. Use when ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-ron (skill)",
+  "url": "/solutions/skills/local-tiger-style-ron",
+  "summary": "Write or review RON (Rusty Object Notation) documents and their Rust loaders in Matt's Tiger Style: safety-first standard treating RON as a typed contract format for the Serde data model, with schema-first discipline, bounded parsing, and d",
   "kind": "Skill"
  },
  {
@@ -1296,9 +1500,45 @@
   "kind": "Skill"
  },
  {
+  "title": "local-tiger-style-slang (skill)",
+  "url": "/solutions/skills/local-tiger-style-slang",
+  "summary": "Write or review Slang shader code (the shader-slang language, .slang) in Matt's Tiger Style: safety-first standard with explicit capability contracts, bounded GPU work, and target-verified compilation. Use when writing, regenerating, refact",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-slint (skill)",
+  "url": "/solutions/skills/local-tiger-style-slint",
+  "summary": "Write or review Slint in Matt's Tiger Style: safety-first standard for the estate's one game face (Slint 1.19.1) with explicit contracts, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or de",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-soql (skill)",
+  "url": "/solutions/skills/local-tiger-style-soql",
+  "summary": "Write or review SOQL queries in Matt's Tiger Style: safety-first Salesforce Object Query Language standard with declared result contracts, bounded rows, and disciplined bind-variable use. Use when writing, regenerating, refactoring, reviewi",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-spirv (skill)",
+  "url": "/solutions/skills/local-tiger-style-spirv",
+  "summary": "Write or review SPIR-V build pipelines in Matt's Tiger Style: safety-first standard treating SPIR-V as the estate's frozen shader interchange artefact between authoring languages and consumers. Use when writing, regenerating, refactoring, r",
+  "kind": "Skill"
+ },
+ {
   "title": "local-tiger-style-sql (skill)",
   "url": "/solutions/skills/local-tiger-style-sql",
   "summary": "Write or review SQL in Matt's Tiger Style: safety-first SQL standard with explicit result contracts, constraints as the schema-level assertion system, bounded queries, and disciplined transaction and migration ownership. Use when writing, r",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-starlark (skill)",
+  "url": "/solutions/skills/local-tiger-style-starlark",
+  "summary": "Write or review Starlark (.bzl, BUILD, WORKSPACE, MODULE.bazel) in Matt's Tiger Style: safety-first standard for a deterministic, hermetic configuration language - explicit load graphs, bounded evaluation, and fail-fast contracts. Use when ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-swift (skill)",
+  "url": "/solutions/skills/local-tiger-style-swift",
+  "summary": "Write or review Swift code in Matt's Tiger Style: safety-first standard with explicit contracts, bounded work, and disciplined ownership - for Swift 6 with complete strict concurrency. Use when writing, regenerating, refactoring, reviewing,",
   "kind": "Skill"
  },
  {
@@ -1317,6 +1557,12 @@
   "title": "local-tiger-style-toml (skill)",
   "url": "/solutions/skills/local-tiger-style-toml",
   "summary": "Write or review TOML documents and the loaders that consume them in Matt's Tiger Style: safety-first standard treating TOML as a contract format (spec v1.0.0 baseline; v1.1.0 syntax only where every consumer is verified) with schema-first d",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-triton (skill)",
+  "url": "/solutions/skills/local-tiger-style-triton",
+  "summary": "Write or review Triton kernels in Matt's Tiger Style: safety-first Triton standard with explicit kernel contracts, bounded autotuning, and a PyTorch reference as the spec. Use when writing, regenerating, refactoring, reviewing, or debugging",
   "kind": "Skill"
  },
  {
@@ -1353,6 +1599,18 @@
   "title": "local-tiger-style-vim (skill)",
   "url": "/solutions/skills/local-tiger-style-vim",
   "summary": "Write or review Vim script in Matt's Tiger Style: safety-first standard for Vim 9 and legacy dialects with explicit contracts, bounded work, and disciplined side effects. Use when writing, regenerating, refactoring, reviewing, or debugging ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-vimdoc (skill)",
+  "url": "/solutions/skills/local-tiger-style-vimdoc",
+  "summary": "Write or review Vim help files (vimdoc) in Matt's Tiger Style: safety-first standard for plugin documentation with a verified tag graph, bounded width, and deterministic indexes. Use when writing, regenerating, reviewing, or debugging doc/*",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tiger-style-visualforce (skill)",
+  "url": "/solutions/skills/local-tiger-style-visualforce",
+  "summary": "Write or review Visualforce in Matt's Tiger Style: safety-first Visualforce standard with explicit page contracts, a budgeted view state, and disciplined output encoding. Use when writing, regenerating, refactoring, reviewing, or debugging ",
   "kind": "Skill"
  },
  {
@@ -1398,9 +1656,27 @@
   "kind": "Skill"
  },
  {
+  "title": "local-verify-current-state (skill)",
+  "url": "/solutions/skills/local-verify-current-state",
+  "summary": "Verify current state before deciding: check the remote tip, the local checkout, and the live machine or service directly, rather than trusting an implementer log, a finish-up record, or an earlier session note.",
+  "kind": "Skill"
+ },
+ {
   "title": "local-versemend (skill)",
   "url": "/solutions/skills/local-versemend",
   "summary": "Author and gate versemend, the fantasy RPG that teaches real Tiger Style Lua: the 14-domain curriculum, commission and inscription-repair authoring (planting the seam), guild-trial gate suites split half validation / half adversarial, the t",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-video-census (skill)",
+  "url": "/solutions/skills/local-video-census",
+  "summary": "Take a deterministic census of a video file before any audit, adaptation, or production planning that depends on what the video actually is: stream/format facts from ffprobe, a cut census (shot count, shot-length distribution, cuts per minu",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-video-corpus-acquisition (skill)",
+  "url": "/solutions/skills/local-video-corpus-acquisition",
+  "summary": "Acquire a video tutorial / technique corpus for reverse-engineering study: census a creator's live platform catalogue and its archive.org mirrors completely before downloading anything, dedupe the two surfaces into unique works on title + d",
   "kind": "Skill"
  },
  {
