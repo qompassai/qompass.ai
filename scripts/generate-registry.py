@@ -68,17 +68,18 @@ NAME_RE = re.compile(r"^ai\.qompass/[a-z0-9][a-z0-9._-]*$")
 KNOWN_REGISTRY_TYPES = {"mcpb", "cargo", "npm", "pypi", "nuget", "oci"}
 # --- Installer artefact (DESIGN §6, tranche TI) ---------------------
 # The terminal routes run the estate installer artefact:
-# qompassai/mcp-installer, a versioned, hash-pinned script of
-# record, fetched from its pinned release — never a floating ref.
-# The generated one-liner verifies the script's own SHA-256
-# against the hash baked in here before executing it, so an
-# unreleased or tampered pin fails closed at the fetch. Per-script
-# hashes are the release manifest of record (the installer repo's
-# RELEASES.md, tranche TI build). Publication state at TI build
-# time: the repo and its v0.1.0 release are local; creating the
-# GitHub repo and uploading the release assets are TI's landing
-# act (see the registry programme's TI-RECORD).
-INSTALLER_REPO = "qompassai/mcp-installer"
+# a versioned, hash-pinned script of record, fetched from its
+# pinned release — never a floating ref. The generated one-liner
+# verifies the script's own SHA-256 against the hash baked in
+# here before executing it, so an unreleased or tampered pin
+# fails closed at the fetch. Per-script hashes are the release
+# manifest of record (the artefact's RELEASES.md, tranche TI
+# build). Home: FOLDED into this repo (installer/) by Owner
+# ruling 2026-12-11 — the standalone qompassai/mcp-installer
+# repo planned at TI build time was never created, and the
+# v0.1.0 release is cut from this repo instead (see the
+# registry programme's TI-RECORD).
+INSTALLER_REPO = "qompassai/qompass.ai"
 INSTALLER_VERSION = "0.1.0"
 INSTALLER_BASE = (
     f"https://github.com/{INSTALLER_REPO}/releases/download/v{INSTALLER_VERSION}"

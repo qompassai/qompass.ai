@@ -137,7 +137,7 @@ def main() -> int:
         check("live bundle gains a terminal command (TI)", r.returncode == 0 and bool(cmd), r.stderr.strip()[:120])
         check(
             "bundle command runs the pinned installer with both hashes",
-            "qompassai/mcp-installer/releases/download/v0.1.0/install-mcp.sh" in cmd
+            "qompassai/qompass.ai/releases/download/v0.1.0/install-mcp.sh" in cmd
             and "0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c" in cmd
             and ("bundle bundled 2.0.0 " + bundle_pkg["identifier"] + " " + "a" * 64) in cmd,
             cmd[:160],

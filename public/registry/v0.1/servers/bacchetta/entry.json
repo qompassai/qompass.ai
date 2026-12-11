@@ -44,7 +44,7 @@
   "termux": {
    "identifier": "bacchetta",
    "version": "0.2.0",
-   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/mcp-installer/releases/download/v0.1.0/install-mcp-termux.sh -o \"$d/install-mcp-termux.sh\" && echo \"5080892ffba783a06025b2f09b838d87cac873df6e3de9905927bd4376e9739e  $d/install-mcp-termux.sh\" | sha256sum -c - && sh \"$d/install-mcp-termux.sh\" bacchetta 0.2.0 bacchetta"
+   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/qompass.ai/releases/download/v0.1.0/install-mcp-termux.sh -o \"$d/install-mcp-termux.sh\" && echo \"5080892ffba783a06025b2f09b838d87cac873df6e3de9905927bd4376e9739e  $d/install-mcp-termux.sh\" | sha256sum -c - && sh \"$d/install-mcp-termux.sh\" bacchetta 0.2.0 bacchetta"
   },
   "asset_live": {
    "cargo": true
@@ -52,7 +52,7 @@
   "linux_terminal": {
    "identifier": "bacchetta",
    "version": "0.2.0",
-   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/mcp-installer/releases/download/v0.1.0/install-mcp.sh -o \"$d/install-mcp.sh\" && echo \"0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c  $d/install-mcp.sh\" | sha256sum -c - && sh \"$d/install-mcp.sh\" cargo bacchetta 0.2.0 bacchetta"
+   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/qompass.ai/releases/download/v0.1.0/install-mcp.sh -o \"$d/install-mcp.sh\" && echo \"0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c  $d/install-mcp.sh\" | sha256sum -c - && sh \"$d/install-mcp.sh\" cargo bacchetta 0.2.0 bacchetta"
   }
  },
  "published_official": false,
