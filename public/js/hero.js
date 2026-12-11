@@ -647,13 +647,16 @@ if (canvas) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     if (w < 760) {
-      // Narrow: pull the camera back so the whole line fits the frame.
+      // Cell: the canvas is a grid cell beside/below the copy
+      // (style/main.css .hero); frame the whole line to fill it.
       factory.position.x = 0;
-      baseY = 0.3;
-      factory.scale.setScalar(0.72);
-      camera.position.set(0, 4.2, 9.6);
+      baseY = 0.1;
+      factory.scale.setScalar(0.92);
+      camera.position.set(0, 3.6, 8.5);
     } else {
-      factory.position.x = 0.85;
+      // Wide: the scene sits in its own grid cell beside the copy
+      // (style/main.css .hero), so no dodge offset is needed.
+      factory.position.x = 0;
       baseY = -0.1;
       factory.scale.setScalar(0.95);
       camera.position.set(0, 3.2, 6.6);

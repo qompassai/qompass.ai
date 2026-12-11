@@ -215,6 +215,8 @@ h3 {
 .hero {
   position: relative;
   overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(1.25rem, 1fr) minmax(0, 30rem) minmax(0, 42rem) minmax(1.25rem, 1fr);
   border-bottom: 1px solid var(--chart-line);
   background:
     linear-gradient(rgba(27, 42, 68, 0.35) 1px, transparent 1px),
@@ -222,16 +224,18 @@ h3 {
   background-size: 56px 56px;
 }
 #qompass-hero {
-  position: absolute;
-  inset: 0;
+  grid-column: 3;
+  grid-row: 1;
+  display: block;
   width: 100%;
   height: 100%;
+  min-height: 24rem;
 }
 .hero-copy {
-  position: relative;
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 6.5rem 1.25rem 5.5rem;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  padding: 4.5rem 1.5rem 4.5rem 0;
   pointer-events: none;
 }
 .hero-copy a {
@@ -267,6 +271,22 @@ h3 {
   gap: 0.9rem;
   flex-wrap: wrap;
   margin-top: 2rem;
+}
+@media (max-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 3.25rem 1.25rem 1.75rem;
+  }
+  #qompass-hero {
+    grid-column: 1;
+    grid-row: 2;
+    height: 20rem;
+    min-height: 0;
+  }
 }
 .cta {
   font-family: var(--font-display);
