@@ -1821,10 +1821,10 @@ a.download-box .download-state {
 }
 
 /* — Field Notes ——————————————————————————
-   The notes index, the notes' worked arithmetic, and the TIA-598
-   trainer. Fiber colors are classes that set --fiber (no inline
+   The notes index, the notes' worked arithmetic, and the
+   twelve-colour code. Fiber colors are classes that set --fiber (no inline
    styles); every swatch carries its color name in text beside it, so
-   nothing depends on telling colors apart. Trainer buttons are sized
+   nothing depends on telling colors apart. Drill buttons are sized
    for a thumb and need no hover: hover only adds emphasis. */
 .fs-notes {
   display: grid;
@@ -4169,5 +4169,182 @@ a.download-box .download-state {
   }
   .stepper {
     padding: 0.9rem 0.85rem 0.8rem;
+  }
+}
+
+/* ---- Field Notes 3D atlas (field-notes-3d.js) ----------------------
+   The stage is an enhancement layer over the ordinary sections in
+   .fn-atlas. Without the island (no JS, no WebGL, not yet hydrated)
+   nothing below applies and the page is the plain page. With it, the
+   island adds .fn3d-on to the atlas: every component section starts
+   collapsed and the selected one opens in place under the stage. */
+.fn3d-stage {
+  position: relative;
+  height: min(56vh, 30rem);
+  min-height: 19rem;
+  margin: 0 0 1.75rem;
+  border: 1px solid var(--chart-line);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background:
+    radial-gradient(600px 300px at 80% 0%, rgba(124, 92, 255, 0.14), transparent 60%),
+    radial-gradient(520px 320px at 10% 100%, rgba(91, 140, 255, 0.13), transparent 55%),
+    var(--chart);
+}
+.fn3d-stage[hidden] {
+  display: none;
+}
+#fn3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+#fn3d-canvas:active {
+  cursor: grabbing;
+}
+.fn3d-chips {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fn3d-chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  max-width: 11rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--brass-dim);
+  border-radius: 2rem;
+  background: rgba(4, 7, 15, 0.78);
+  color: var(--starlight);
+  font-family: var(--font-body);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.fn3d-chip:hover,
+.fn3d-chip:focus-visible {
+  border-color: var(--brass);
+  outline: none;
+}
+.fn3d-chip-on {
+  border-color: var(--brass);
+  background: rgba(201, 162, 39, 0.18);
+}
+.fn3d-chip-name {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.fn3d-chip-desc {
+  font-size: 0.7rem;
+  line-height: 1.25;
+  color: var(--fog);
+}
+.fn3d-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.8rem;
+  background: rgba(4, 7, 15, 0.72);
+  border-top: 1px solid var(--chart-line);
+}
+.fn3d-status {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--fog);
+}
+.fn3d-collapse {
+  flex: none;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--brass-dim);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--brass);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.fn3d-collapse:hover,
+.fn3d-collapse:focus-visible {
+  border-color: var(--brass);
+  outline: none;
+}
+.fn-atlas.fn3d-on > section[data-fn3d-node] {
+  display: none;
+}
+.fn-atlas.fn3d-on > section[data-fn3d-node].fn-open {
+  display: block;
+  animation: fn3d-open 0.35s ease;
+}
+@keyframes fn3d-open {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Glossary depth: with the atlas live, a term starts as its name; the
+   definition and equations unfold when the term is opened, when a
+   search query is active, or as before when the atlas is off. */
+.fn-atlas.fn3d-on .fn-glossary.fn3d-compact:not(.fn-terms-full) .fn-term > dd {
+  display: none;
+}
+.fn-atlas.fn3d-on .fn-glossary.fn3d-compact:not(.fn-terms-full) .fn-term.fn-term-open > dd {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fn-atlas.fn3d-on > section[data-fn3d-node].fn-open {
+    animation: none;
+  }
+  .fn3d-chip {
+    transition: none;
+  }
+}
+@media (max-width: 40rem) {
+  .fn3d-stage {
+    height: 62vh;
+    min-height: 22rem;
+  }
+  .fn3d-chip {
+    max-width: 8.5rem;
+    padding: 0.3rem 0.45rem;
+  }
+  .fn3d-chip-name {
+    font-size: 0.78rem;
+  }
+  .fn3d-chip-desc {
+    display: none;
+  }
+}
+
+/* Keep the stage and node sections clear of the fixed header when
+   scrolled to (island select + native hash jumps) — same offsets the
+   prose headings use. Without this the stage top slides under the
+   header and its node labels become untappable there. */
+.fn3d-stage,
+.fn-atlas > section[data-fn3d-node] {
+  scroll-margin-top: 5.5rem;
+}
+@media (max-width: 640px) {
+  .fn3d-stage,
+  .fn-atlas > section[data-fn3d-node] {
+    scroll-margin-top: 10rem;
   }
 }

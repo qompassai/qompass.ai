@@ -5,7 +5,6 @@ pub mod diagrams;
 pub mod fathom_doc;
 pub mod fathom_doc_data;
 pub mod fiber_timeline;
-pub mod fiber_trainer;
 pub mod field_glossary;
 pub mod field_service;
 pub mod flow;

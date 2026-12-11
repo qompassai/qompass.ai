@@ -1,21 +1,49 @@
-//! Field Notes — fiber notes from a working technician (`/field-notes`).
+//! Field Notes — the notebook of a deep tech explorer (`/field-notes`).
 //!
 //! Renamed from `/field-service` on 2026-10-13; the notes live under
-//! `/field-notes/notes/<slug>`. The landing also carries the US fiber
-//! timeline and the glossary; the telco-admin practice quizzes moved to
+//! `/field-notes/notes/<slug>`. The landing also carries the timeline
+//! and the glossary; the telco-admin practice quizzes moved to
 //! `/solutions/telco-admin-quizzes` on 2026-10-15.
 //!
 //! Every figure in a note is a typical or standard-reference value and
 //! says so on the page; standards are named, never quoted. Nothing here
-//! describes any employer's systems or procedures — only general trade
-//! knowledge from public standards.
+//! describes any employer's systems or procedures — only knowledge drawn
+//! from public sources and standards.
 //!
 //! Adding a note: write its component, add a [`NOTES`] entry (kept in
 //! alphabetical order by title), and add the match arm in
 //! [`FieldNoteDispatch`]. `scripts/prerender.sh` prerenders every note
 //! the index links, so the index is the one list to extend.
+use crate::field_notes_data::{equation_count, GLOSSARY};
 use crate::pages::fiber_timeline::FiberTimeline;
-use crate::pages::fiber_trainer::{fiber_name, swatch_class, FIBERS};
+/// The twelve TIA-598 position colors, in sequence order, with the
+/// CSS class suffix that paints each swatch. The twelve-colour code
+/// note renders its sequence from this table. (The table lived in the
+/// trainer page's module until that page was retired on 2026-12-09.)
+pub const FIBERS: [(&str, &str); 12] = [
+    ("Blue", "blue"),
+    ("Orange", "orange"),
+    ("Green", "green"),
+    ("Brown", "brown"),
+    ("Slate", "slate"),
+    ("White", "white"),
+    ("Red", "red"),
+    ("Black", "black"),
+    ("Yellow", "yellow"),
+    ("Violet", "violet"),
+    ("Rose", "rose"),
+    ("Aqua", "aqua"),
+];
+
+/// Color name for a zero-based position.
+pub fn fiber_name(position: usize) -> &'static str {
+    FIBERS.get(position).map_or("?", |fiber| fiber.0)
+}
+
+/// Swatch class for a zero-based position.
+pub fn swatch_class(position: usize) -> String {
+    format!("ft-swatch fiber-{}", FIBERS.get(position).map_or("unknown", |fiber| fiber.1))
+}
 use crate::pages::field_glossary::FieldGlossary;
 use leptos::prelude::*;
 use leptos_meta::Title;
@@ -33,7 +61,7 @@ const NOTES: &[NoteEntry] = &[
     NoteEntry {
         slug: "light-loss-budgets",
         title: "Light-loss budgets",
-        blurb: "dB math from zero, the budget equation, and a PON link worked end to end.",
+        blurb: "dB math from zero, the budget equation, and one link worked end to end.",
     },
     NoteEntry {
         slug: "reading-an-otdr-trace",
@@ -42,17 +70,14 @@ const NOTES: &[NoteEntry] = &[
     },
     NoteEntry {
         slug: "tia-598-color-code",
-        title: "TIA-598 color code",
-        blurb: "The twelve colors, how they name fibers and units, and why it all matters at the splice tray.",
+        title: "The twelve-colour code",
+        blurb: "How a twelve-colour sequence gives every strand and unit a name \u{2014} and why sequence is identity in a crowded cable.",
     },
 ];
 
-/// The public L&I record for the license, the same link the /about identity list uses.
-const LICENSE_URL: &str = "https://secure.lni.wa.gov/verify/Detail.aspx?UBI=&LIC=PORTEM*744M3&SAW=";
-
 /// Where Field Notes sits in the site's flow — Standards, then
 /// Analysis, then Field Notes, promoted into Research — with working
-/// links both ways. Shared by the landing and the trainer.
+/// links both ways. Shared by the landing and the notes.
 pub fn flow_block() -> impl IntoView {
     view! {
         <section class="study-section fn-flow">
@@ -83,51 +108,48 @@ pub fn FieldNotes() -> impl IntoView {
             <article class="project-article">
                 <header class="study-head">
                     <h1>"Field Notes"</h1>
-                    <p class="page-lede">"Learning fiber inside out, and teaching it forward."</p>
+                    <p class="page-lede">"Learning deep tech inside out, and teaching it forward."</p>
                 </header>
-                <section class="study-section">
-                    <p class="band-label">"WHY THIS PAGE"</p>
-                    <p>
-                        "I'm a working Field Service Technician and a Washington State Electrical "
-                        "Administrator, Telecommunications (09) specialty — L&I license "
-                        <a href=LICENSE_URL>"PORTEM*744M3"</a>
-                        ". Most of what I know about fiber I learned the hard way: on a ladder, at "
-                        "a splice tray, or staring at an OTDR trace that made no sense yet."
-                    </p>
-                    <p>
-                        "These notes are the explanations I wish someone had handed me on day one, "
-                        "written for the people doing the same work — Field Service Network "
-                        "Specialists, Field Service Network Technicians, and Field Service "
-                        "Technicians. Plain language first, then the mechanism underneath, then "
-                        "one worked example. Everything comes from public standards and general "
-                        "trade practice; every number is labeled for what it is."
-                    </p>
-                </section>
-                <section class="study-section" id="two-working-lives">
-                    <p class="band-label">"TWO WORKING LIVES"</p>
-                    <p>
-                        "Part of my working life happens at a desk. Quantum physics, AI, "
-                        "programming — I value that work, and I think it matters. But it lives in "
-                        "the abstract and in software. You can do it for a long time without "
-                        "touching anything you could hold in your hand."
-                    </p>
-                    <p>
-                        "The other part happens in the field, and fiber is the opposite. A "
-                        "fiber-optic network is tangible: glass in a buffer tube, a drop on a pole, "
-                        "a splice in a closure, light at an ONT. It is practical, and it actually "
-                        "connects people."
-                    </p>
-                    <p>
-                        "Neither half is the point on its own. The point is the combination: the "
-                        "big ideation that comes from inside work — from being an indoor cat — "
-                        "joined with the practical, hands-on knowledge that comes from every "
-                        "aspect of even the most basic residential install: the route the drop "
-                        "takes, the light that reaches the ONT, the wall it goes through, the "
-                        "person waiting on it."
-                    </p>
-                </section>
-                <section class="study-section">
+                <div class="fn3d-stage" id="fn3d-stage" hidden=true>
+                    <canvas id="fn3d-canvas" aria-hidden="true"></canvas>
+                    <div class="fn3d-chips" role="group" aria-label="Field Notes components">
+                        <button type="button" class="fn3d-chip" data-fn3d-select="notes" aria-pressed="false">
+                            <span class="fn3d-chip-name">"Field Notes"</span>
+                            <span class="fn3d-chip-desc">"Three notes, worked end to end"</span>
+                        </button>
+                        <button type="button" class="fn3d-chip" data-fn3d-select="research" aria-pressed="false">
+                            <span class="fn3d-chip-name">"Research"</span>
+                            <span class="fn3d-chip-desc">"Post-quantum crypto, agents, systems"</span>
+                        </button>
+                        <button type="button" class="fn3d-chip" data-fn3d-select="light-show" aria-pressed="false">
+                            <span class="fn3d-chip-name">"Light Show"</span>
+                            <span class="fn3d-chip-desc">"Route light, spend real dB"</span>
+                        </button>
+                        <button type="button" class="fn3d-chip" data-fn3d-select="timeline" aria-pressed="false">
+                            <span class="fn3d-chip-name">"Timeline"</span>
+                            <span class="fn3d-chip-desc">"The US, wired in glass, 1970\u{2013}2023"</span>
+                        </button>
+                        <button type="button" class="fn3d-chip" data-fn3d-select="glossary" aria-pressed="false">
+                            <span class="fn3d-chip-name">"Glossary"</span>
+                            <span class="fn3d-chip-desc">
+                                {format!("{} terms \u{b7} {} equations", GLOSSARY.len(), equation_count())}
+                            </span>
+                        </button>
+                    </div>
+                    <div class="fn3d-bar">
+                        <p class="fn3d-status" aria-live="polite"></p>
+                        <button type="button" class="fn3d-collapse" data-fn3d-collapse="true">
+                            "Collapse all"
+                        </button>
+                    </div>
+                </div>
+                <div class="fn-atlas" id="fn-atlas">
+                <section class="study-section" id="notes" data-fn3d-node="notes">
                     <p class="band-label">"FIELD NOTES"</p>
+                    <p>
+                        "Short, sourced write-ups from the notebook: each one a subject taken "
+                        "apart until it made sense, then written down so it stays learned."
+                    </p>
                     <div class="fs-notes">
                         {NOTES
                             .iter()
@@ -143,26 +165,28 @@ pub fn FieldNotes() -> impl IntoView {
                             .collect_view()}
                     </div>
                 </section>
-                <section class="study-section">
-                    <p class="band-label">"TIA-598 TRAINER"</p>
+                <section class="study-section" id="research" data-fn3d-node="research">
+                    <p class="band-label">"RESEARCH"</p>
                     <p>
-                        "The fiber color code is the alphabet of the splice tray, and like any "
-                        "alphabet it only gets fast with reps. The trainer drills it three ways — "
-                        "color to position, position to color, and the full sequence in order — "
-                        "with instant feedback and a score per round. Big buttons, built for a "
-                        "phone in a truck cab."
+                        "Field notes are where questions start. The research is where they get "
+                        "answered in the open: post-quantum cryptography, benchmarked key "
+                        "exchange by key exchange; agent runtimes and the protocols that let "
+                        "them work together; and the Odyssey programme — manuscripts on doing "
+                        "deep tech carefully. The record — publications, preprints, and "
+                        "benchmarks — lives on the research page."
                     </p>
                     <p class="study-link">
-                        <a href="/field-notes/trainer">"Open the trainer →"</a>
+                        <a href="/research">"See the research →"</a>
                     </p>
                 </section>
-                <section class="study-section">
+                <section class="study-section" id="light-show" data-fn3d-node="light-show">
                     <p class="band-label">"LIGHT SHOW"</p>
                     <p>
-                        "Light Show is a training artifact built by an FST: a puzzle game where "
-                        "you route light from the OLT to the customer's ONT and every splice, "
-                        "connector, and splitter costs real dB. If the light-loss budget note "
-                        "is the theory, Light Show is the practice round."
+                        "Light Show is a puzzle game I built to make one idea playable: light "
+                        "has a budget. Route it from source to destination and every hop costs "
+                        "signal, in honest decibels — spend too much and the far end goes dark. "
+                        "If the light-loss budgets note is the theory, Light Show is the "
+                        "practice round."
                     </p>
                     <p class="study-link">
                         <a href="/light-show">"See Light Show →"</a>
@@ -170,11 +194,12 @@ pub fn FieldNotes() -> impl IntoView {
                 </section>
                 <FiberTimeline />
                 <FieldGlossary />
+                </div>
                 <section class="study-section">
                     <p class="band-label">"LEARNING IN PUBLIC"</p>
                     <p>
-                        "I'm still studying — the standards, the test gear, and the field itself — "
-                        "and working through continuing education toward my next license renewal. "
+                        "I'm still studying — cryptography, agent systems, and the physics "
+                        "underneath both — and I work in the open. "
                         "When I learn something worth passing on, it lands here. When a note is "
                         "wrong, it gets corrected here, in the open; if you spot an error, "
                         <a href="/about#identity">"tell me"</a>
@@ -184,6 +209,7 @@ pub fn FieldNotes() -> impl IntoView {
                 {flow_block()}
             </article>
         </section>
+        <script type="module" src="/js/field-notes-3d.js"></script>
     }
 }
 
@@ -778,16 +804,6 @@ fn ColorCode() -> impl IntoView {
                 </code>
             </pre>
             <p>"Fiber 31 is the red fiber in the green tube."</p>
-        </section>
-        <section class="study-section">
-            <p class="band-label">"DRILL IT"</p>
-            <p>
-                "Knowing the sequence and recalling it instantly at the tray are two different "
-                "skills. The "
-                <a href="/field-notes/trainer">"TIA-598 trainer"</a>
-                " drills color to position, position to color, and the whole order, with a "
-                "score per round."
-            </p>
         </section>
         <section class="study-section">
             <p class="band-label">"SOURCES AND LIMITS"</p>

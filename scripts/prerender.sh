@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 BIN="target/release/qompass-ai"
 SITE="target/site"
 DIST="dist"
-ROUTES=("/" "/research" "/solutions" "/solutions/apps" "/solutions/mcp-servers" "/solutions/packages" "/solutions/mcp" "/solutions/skills" "/analysis" "/standards" "/about" "/privacy" "/legal" "/ontrack/privacy" "/light-show" "/light-show/testers" "/field-notes" "/field-notes/trainer")
+ROUTES=("/" "/research" "/solutions" "/solutions/apps" "/solutions/mcp-servers" "/solutions/packages" "/solutions/mcp" "/solutions/skills" "/analysis" "/standards" "/about" "/privacy" "/legal" "/ontrack/privacy" "/light-show" "/light-show/testers" "/field-notes")
 
 # Tiger Style full references: one quiet page per imported reference,
 # linked only from its chapter on /standards.

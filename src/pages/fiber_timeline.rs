@@ -634,8 +634,8 @@ pub fn TimelineNav() -> impl IntoView {
 #[component]
 pub fn FiberTimeline() -> impl IntoView {
     view! {
-        <section class="study-section fn-timeline" id="timeline">
-            <h2 class="band-label">"FIBER IN THE UNITED STATES — A TIMELINE"</h2>
+        <section class="study-section fn-timeline" id="timeline" data-fn3d-node="timeline">
+            <h2 class="band-label">"THE UNITED STATES, WIRED IN GLASS — A TIMELINE"</h2>
             <p>
                 "Fifty-odd years from a strand of Corning glass to a federal buildout: sixteen "
                 "milestones in five eras. Every date was checked against the sources each entry "

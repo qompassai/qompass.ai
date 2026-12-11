@@ -150,14 +150,14 @@ pub fn GlossarySearch(total: usize) -> impl IntoView {
 #[component]
 pub fn FieldGlossary() -> impl IntoView {
     view! {
-        <section class="study-section fn-glossary" id="glossary">
+        <section class="study-section fn-glossary" id="glossary" data-fn3d-node="glossary">
             <h2 class="band-label">"GLOSSARY"</h2>
             <p>
                 {format!(
                     concat!(
-                        "{} terms and {} equations from my own study notes — fiber and PON, ",
-                        "electrical theory for the telecom administrator exam, the NEC articles that ",
-                        "govern communications wiring, and the quantum physics I keep next to them. ",
+                        "{} terms and {} equations from my own study notes — optics and ",
+                        "networks, electrical theory, quantum physics, and the AI lexicon, ",
+                        "all kept in one place. ",
                         "Every equation has a legend: each symbol, and its unit where it has one.",
                     ),
                     GLOSSARY.len(),

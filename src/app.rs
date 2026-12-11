@@ -1,6 +1,5 @@
 use crate::pages::{
     about::About,
-    fiber_trainer::FiberTrainer,
     field_service::{FieldNoteDispatch, FieldNotes},
     home::Home,
     legal::Legal,
@@ -234,7 +233,6 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/light-show") view=LightShow />
                     <Route path=path!("/light-show/testers") view=LightShowTesters />
                     <Route path=path!("/field-notes") view=FieldNotes />
-                    <Route path=path!("/field-notes/trainer") view=FiberTrainer />
                     <Route path=path!("/field-notes/notes/:slug") view=FieldNoteDispatch />
                     <Route path=path!("/analysis") view=OnAi />
                     <Route path=path!("/standards") view=TigerStyle />
