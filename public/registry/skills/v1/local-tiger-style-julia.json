@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-tiger-style-julia",
+    "dir_name": "local-tiger-style-julia",
+    "home": "custom-skills",
+    "description": "Write or review Julia code in Matt's Tiger Style: safety-first Julia standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Julia - especially numerical code, data pipelines, and packages. Toolchain pairing: LanguageServer.jl for LSP (launched through the julia binary in Diver's config), JuliaFormatter.jl's jlfmt for formatting, no DAP adapter catalogued (DebugAdapter.jl is an opt-in candidate only). Covers contract-first design, type stability as the performance contract, multiple-dispatch discipline (no type piracy), nothing/missing/NaN three-way absence, bounds-checked indexing with axes, bounded tasks and channels, Project/Manifest and [compat] discipline, and half-adversarial test splits. Trigger keywords: Julia, type stability, multiple dispatch, @assert, @inbounds, missing, JuliaFormatter, LanguageServer, Pkg, compat. See references/TIGER_STYLE_JULIA.md for the full guide.",
+    "version": "d6b44e90122b",
+    "content_sha256": "d6b44e90122b1e85b3415aeccc96a15f954cb5d929b065357fa7795626e666ce",
+    "token_cost": {
+      "body": 1505,
+      "references": 12612,
+      "total": 14117
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "d6b44e90122b1e85b3415aeccc96a15f954cb5d929b065357fa7795626e666ce",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

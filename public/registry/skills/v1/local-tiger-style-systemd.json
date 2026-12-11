@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-tiger-style-systemd",
+    "dir_name": "local-tiger-style-systemd",
+    "home": "custom-skills",
+    "description": "Write or review systemd units in Matt's Tiger Style: safety-first standard for service, timer, and companion unit files with explicit contracts, bounded work, and disciplined ownership. Applies whenever units are written, regenerated, refactored, reviewed, or debugged - from user services and timers on the workstation to system services on servers. Toolchain pairing: systemd-analyze (verify + security) as the gate toolchain, systemd_ls for LSP (diagnostics, completions) in Neovim; no canonical formatter and no DAP adapter exist for unit files, and this guide says so rather than inventing one. Covers unit anatomy and dependency contracts, ExecStart honesty, restart budgets, the sandboxing checklist as measured by systemd-analyze security, resource bounds, journal logging discipline, timer correctness, and half-adversarial test splits. Trigger keywords: unit file, drop-in, daemon-reload, sandboxing, ProtectSystem, DynamicUser, OnCalendar. See references/TIGER_STYLE_SYSTEMD.md for the full guide.",
+    "version": "e82d7df3c4d0",
+    "content_sha256": "e82d7df3c4d0339c14677fc60d7984dd049217e8af75530aa98f37109e3ea75f",
+    "token_cost": {
+      "body": 2321,
+      "references": 19774,
+      "total": 22095
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "e82d7df3c4d0339c14677fc60d7984dd049217e8af75530aa98f37109e3ea75f",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

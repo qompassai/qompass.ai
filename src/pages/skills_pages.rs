@@ -92,9 +92,10 @@ pub fn SkillsIndex() -> impl IntoView {
                 <figcaption class="bench-note">
                     "Token cost is the estate counter (ceil(chars/4)) over the skill's "
                     "SKILL.md body plus its references inventory — what loading the "
-                    "skill costs a session. Verification is the census's structural "
-                    "check in this snapshot; it re-sources from gunsmith's skill "
-                    "census when the registry's census export lands."
+                    "skill costs a session. Verification is gunsmith's skill_verify "
+                    "verdict from the census export this registry is generated "
+                    "from; a skill whose card does not verify is withheld from "
+                    "the registry and named in the generation report."
                 </figcaption>
             </figure>
             <SnapshotNote />
@@ -167,7 +168,7 @@ fn SkillPage(entry: &'static SkillEntry) -> impl IntoView {
                                 })}
                             <tr>
                                 <td>"Content label"</td>
-                                <td>"sfw"</td>
+                                <td>{entry.content_label}</td>
                             </tr>
                             {(!entry.evidence_strength.is_empty())
                                 .then(|| {
@@ -175,6 +176,15 @@ fn SkillPage(entry: &'static SkillEntry) -> impl IntoView {
                                         <tr>
                                             <td>"Evidence — strength"</td>
                                             <td>{entry.evidence_strength}</td>
+                                        </tr>
+                                    }
+                                })}
+                            {(!entry.evidence_supporting_families.is_empty())
+                                .then(|| {
+                                    view! {
+                                        <tr>
+                                            <td>"Evidence — supporting families"</td>
+                                            <td>{entry.evidence_supporting_families}</td>
                                         </tr>
                                     }
                                 })}
@@ -195,6 +205,29 @@ fn SkillPage(entry: &'static SkillEntry) -> impl IntoView {
                     </table>
                 </div>
             </figure>
+            {(!entry.history.is_empty())
+                .then(|| {
+                    view! {
+                        <h2>"Version history"</h2>
+                        <ul>
+                            {entry
+                                .history
+                                .iter()
+                                .map(|rec| {
+                                    let version = rec.0;
+                                    let date = rec.1;
+                                    view! {
+                                        <li>
+                                            <code>{&version[..12]}</code>
+                                            " — first carried by the snapshot of "
+                                            {date}
+                                        </li>
+                                    }
+                                })
+                                .collect_view()}
+                        </ul>
+                    }
+                })}
             <p class="mcp-tools-note">
                 "Machine record: "
                 <a href=format!("/registry/skills/v1/{name}.json")>

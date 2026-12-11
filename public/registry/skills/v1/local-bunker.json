@@ -1,15 +1,15 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-10T05:28:24Z",
-    "census_tool": "generate-skill-registry.py 1 (local structural census; re-sources from the gunsmith census export when registry T2 lands)",
-    "census_version": "1",
-    "source_snapshot_id": "7158624e3ac4b8e28f5fc594585ceb7b9da9de1c17bde8dd5b5943d5c3548adc"
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
   },
   "entry": {
     "name": "local-bunker",
     "dir_name": "local-bunker",
-    "home": "workspace/custom-skills",
+    "home": "custom-skills",
     "description": "Work with bunker, the estate's Nix binary cache with post-quantum hybrid signing, from its landing state: the triple-sign law (Ed25519 compatibility arm, advertised hybrid Ed25519+ML-DSA identity, SPHINCS+ third arm), the classical_public_key rule for stock-Nix consumers, file-based key custody, and the /opt install (INSTALLED 2026-12-08: the four binaries from b21a678 plus bunker-mcp, 7 tools, from bb83388; an 8th tool, artifact_prune, is built and gated on its branch with its /opt refresh following). Use when a lane touches bunker caches, signing, custody, the bunker MCP face, or the /opt install. Trigger keywords: bunker, bunkerd, bunkeradm, bunker-proxy, triple-sign, classical_public_key, narinfo, hybrid signing, SPHINCS.",
     "version": "5cee1fcfa472",
     "content_sha256": "5cee1fcfa4728402db768c34189f6df25187188352da50d4160aa9892d098af9",
@@ -31,6 +31,11 @@
         "maturity": ""
       }
     },
-    "history": []
+    "history": [
+      {
+        "version": "5cee1fcfa4728402db768c34189f6df25187188352da50d4160aa9892d098af9",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
   }
 }

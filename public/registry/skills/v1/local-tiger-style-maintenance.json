@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-tiger-style-maintenance",
+    "dir_name": "local-tiger-style-maintenance",
+    "home": "custom-skills",
+    "description": "Maintain the fleet's 73 local-tiger-style-* guides with a recurring audit loop: a driver gathers each guide, live upstream/toolchain probes, and landed-practice evidence from AGENTS.md/MEMORY.md/TOOLS.md, then a capable LOCAL model served by rose on primo ONLY (rose-only serving rule — no cloud models, no llama-server, no external model APIs) reviews it. Mechanical drift (stale review dates, superseded validation evidence, dead tool names) is caught by the driver's checks and corrected with before/after listed; substantive doctrine changes are proposals for the Owner, never self-applied. Use when auditing, refreshing, or expanding a tiger-style guide, when a language/tool releases a new version, or when a tranche record must state whether the model step ran. The model step is a single named call site (rose_review) in the driver; if rose is unreachable the step is recorded NOT RUN with its cause — a model run is never fabricated.",
+    "version": "1ec320463b7d",
+    "content_sha256": "1ec320463b7dff62e18b3a9a22d423f6c70a3c2b751304f50bf3f037b3a42830",
+    "token_cost": {
+      "body": 1197,
+      "references": 0,
+      "total": 1197
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "1ec320463b7dff62e18b3a9a22d423f6c70a3c2b751304f50bf3f037b3a42830",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

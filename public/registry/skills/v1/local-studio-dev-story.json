@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-studio-dev-story",
+    "dir_name": "local-studio-dev-story",
+    "home": "custom-skills",
+    "description": "Execute one ready studio story end to end. Seats the role named in the story, works only inside that role's domain grant, runs validation (tests, build) before any review gate, and for visual stories captures run-and-observe evidence from the launched game before handoff. Use when the Owner says \"dev this story\", \"work story <id>\", or when running the production loop on a story whose story-ready verdict is on record. Do NOT use on a story that has not passed story-ready (route it to local-studio-create-stories or local-studio-gate-check), and do not close the story here — closure is local-studio-story-done.",
+    "version": "6ba972555962",
+    "content_sha256": "6ba972555962f41998198edf898dd12c5ce3b685b2832b7bde1c8b5fcb49448d",
+    "token_cost": {
+      "body": 1175,
+      "references": 0,
+      "total": 1175
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "6ba972555962f41998198edf898dd12c5ce3b685b2832b7bde1c8b5fcb49448d",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}

@@ -1,15 +1,15 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-10T05:28:24Z",
-    "census_tool": "generate-skill-registry.py 1 (local structural census; re-sources from the gunsmith census export when registry T2 lands)",
-    "census_version": "1",
-    "source_snapshot_id": "7158624e3ac4b8e28f5fc594585ceb7b9da9de1c17bde8dd5b5943d5c3548adc"
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
   },
   "entry": {
     "name": "local-slipway",
     "dir_name": "local-slipway",
-    "home": "workspace/custom-skills",
+    "home": "custom-skills",
     "description": "Operate slipway, the deterministic release MCP for the Owner's own Android apps: 15 tools in class order — read (slipway_status, toolchain, inspect, verify, release_check, certify, bundle_check), execute (build, install, device_open, device_verify, device_close, drive_app), consequential (sign, release) gated by the signed-authority chain, every action on the slipway.receipt log. Use when building, verifying, signing, or preparing a release of an estate Android app, or checking certification verdicts. Trigger keywords: slipway, release MCP, slipway_sign, slipway_release, certify, not_certified, receipt log, signed-authority.",
     "version": "45417b9bcd4c",
     "content_sha256": "45417b9bcd4c36e245a24d82d3878fcf5d2c8d09154d774885bc8274d85e1612",
@@ -31,6 +31,11 @@
         "maturity": "unrated"
       }
     },
-    "history": []
+    "history": [
+      {
+        "version": "45417b9bcd4c36e245a24d82d3878fcf5d2c8d09154d774885bc8274d85e1612",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
   }
 }

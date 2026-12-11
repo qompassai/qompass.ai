@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-10T05:28:24Z",
-    "census_tool": "generate-skill-registry.py 1 (local structural census; re-sources from the gunsmith census export when registry T2 lands)",
-    "census_version": "1",
-    "source_snapshot_id": "7158624e3ac4b8e28f5fc594585ceb7b9da9de1c17bde8dd5b5943d5c3548adc"
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
   },
   "entry": {
     "name": "local-fathom",
     "dir_name": "local-fathom",
-    "home": "workspace/custom-skills",
-    "description": "Drive fathom, the estate's reverse-engineering MCP server, from its /opt install: profile-based tool surfaces (core 10 tools by default; apple/art/games/ghidra/js/managed/media/observe/web packs; full = 261 tools), the folded-in model-intake gates (scan_gguf_artifact, scan_model_artifact), and the handshake discipline for its modern-era-only rmcp face. Use when a lane needs fathom's census, extraction, disassembly, or intake-scan tools, or needs to know which profile a surface lives in. Trigger keywords: fathom, fathom serve, --profile, scan_gguf_artifact, scan_model_artifact, tools/list census.",
-    "version": "260737b772e2",
-    "content_sha256": "260737b772e2a4a325ea6ead418aa2c722c93925f1468171d1b2ad4e958a6ad7",
+    "home": "custom-skills",
+    "description": "Drive fathom, the estate's reverse-engineering MCP server, from its /opt install: profile-based tool surfaces (core 14 tools by default; apple/art/games/ghidra/js/managed/media/observe/web packs; full = 271 tools), the folded-in model-intake gates (scan_gguf_artifact, scan_model_artifact), and the handshake discipline for its modern-era-only rmcp face. Use when a lane needs fathom's census, extraction, disassembly, or intake-scan tools, or needs to know which profile a surface lives in. Trigger keywords: fathom, fathom serve, --profile, scan_gguf_artifact, scan_model_artifact, tools/list census.",
+    "version": "9e07f446a3b6",
+    "content_sha256": "9e07f446a3b645f0f9db6fb06f5723697e02889fc44fcbdb3862ea3025452980",
     "token_cost": {
-      "body": 500,
+      "body": 728,
       "references": 0,
-      "total": 500
+      "total": 728
     },
     "verification": {
       "status": "well-formed",
@@ -31,6 +31,11 @@
         "maturity": ""
       }
     },
-    "history": []
+    "history": [
+      {
+        "version": "9e07f446a3b645f0f9db6fb06f5723697e02889fc44fcbdb3862ea3025452980",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
   }
 }

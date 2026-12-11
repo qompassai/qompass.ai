@@ -1,15 +1,15 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-10T05:28:24Z",
-    "census_tool": "generate-skill-registry.py 1 (local structural census; re-sources from the gunsmith census export when registry T2 lands)",
-    "census_version": "1",
-    "source_snapshot_id": "7158624e3ac4b8e28f5fc594585ceb7b9da9de1c17bde8dd5b5943d5c3548adc"
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
   },
   "entry": {
     "name": "local-crates-publish",
     "dir_name": "local-crates-publish",
-    "home": "workspace/custom-skills",
+    "home": "custom-skills",
     "description": "Publish an estate Rust crate to crates.io the way that actually shipped: cargo publish on primo, with the account token read only inside the primo shell from pass (crates.io/ntranch-token for the NTRanch account) into CARGO_REGISTRY_TOKEN in the same invocation, a name-availability Gate 0 with positive controls, tree re-confirmation against the live head (never a stale mirror), a dry-run before the real publish, and independent API read-back (crate record, sole-owner check, not-yanked). Use when publishing a crate to crates.io, preparing a first publish (name claim), or verifying what crates.io carries for an estate crate. Trigger keywords: crates.io publish, cargo publish, CARGO_REGISTRY_TOKEN, ntranch-token, dry-run publish, sole owner, name claim, duenna 0.1.1.",
     "version": "b320dba86774",
     "content_sha256": "b320dba86774c3ab8bbed15750498dc94bd05a16b72415f04d034ad7c6840183",
@@ -31,6 +31,11 @@
         "maturity": "unrated"
       }
     },
-    "history": []
+    "history": [
+      {
+        "version": "b320dba86774c3ab8bbed15750498dc94bd05a16b72415f04d034ad7c6840183",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
   }
 }

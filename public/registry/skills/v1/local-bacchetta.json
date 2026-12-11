@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-10T05:28:24Z",
-    "census_tool": "generate-skill-registry.py 1 (local structural census; re-sources from the gunsmith census export when registry T2 lands)",
-    "census_version": "1",
-    "source_snapshot_id": "7158624e3ac4b8e28f5fc594585ceb7b9da9de1c17bde8dd5b5943d5c3548adc"
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
   },
   "entry": {
     "name": "local-bacchetta",
     "dir_name": "local-bacchetta",
-    "home": "workspace/custom-skills",
+    "home": "custom-skills",
     "description": "Work on Bacchetta, Qompass AI's remote device provisioning MCP server (ai.qompass/bacchetta): device inventory and diagnostics across Android, Windows and iOS, package install/update and reboot only through the pure decide() operator-approval gate, and a real iOS MDM (check-in, command queue, SCEP identity, APNs push). Use when editing bacchetta code, docs or tests, adding a bacchetta_* tool, exercising the gate, checking STAGE0/STAGE1 fences, or syncing its version surfaces. Trigger keywords: bacchetta, ai.qompass/bacchetta, device provisioning, MDM, operator approval gate, BACCHETTA_HOME.",
     "version": "528d49163285",
     "content_sha256": "528d491632850e64ef86ff99fddc798f9c1f20b4028882ed4b8d3b727239bb74",
     "token_cost": {
-      "body": 783,
+      "body": 784,
       "references": 0,
-      "total": 783
+      "total": 784
     },
     "verification": {
       "status": "well-formed",
@@ -31,6 +31,11 @@
         "maturity": "provisional"
       }
     },
-    "history": []
+    "history": [
+      {
+        "version": "528d491632850e64ef86ff99fddc798f9c1f20b4028882ed4b8d3b727239bb74",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
   }
 }

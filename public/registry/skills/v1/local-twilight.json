@@ -1,15 +1,15 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-10T05:28:24Z",
-    "census_tool": "generate-skill-registry.py 1 (local structural census; re-sources from the gunsmith census export when registry T2 lands)",
-    "census_version": "1",
-    "source_snapshot_id": "7158624e3ac4b8e28f5fc594585ceb7b9da9de1c17bde8dd5b5943d5c3548adc"
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
   },
   "entry": {
     "name": "local-twilight",
     "dir_name": "local-twilight",
-    "home": "workspace/custom-skills",
+    "home": "custom-skills",
     "description": "Work on twilight, the local-engines front desk: a Rust MCP server that detects, catalogs and drives the local model engines on a machine (the 0.2.0 tracks surface: twilight_info, engine_detect, engine_health, model_census, track_plan, dataset_manifest_create, finetune_run, abliteration_run, job_status, job_list, artefact_list, artefact_verify — verified at the /opt install 2026-12-08). Use when editing twilight's checklist or progress record, planning the next Slice C stage gate, or working with the landed public tree. Trigger keywords: twilight, local engines, engine_detect, Slice C, stage gate, CHECKLIST.md.",
     "version": "6dc695dab6e1",
     "content_sha256": "6dc695dab6e1d668ae667527fa36d1c7ee929742e4da87a221d9294714d53e01",
@@ -31,6 +31,11 @@
         "maturity": ""
       }
     },
-    "history": []
+    "history": [
+      {
+        "version": "6dc695dab6e1d668ae667527fa36d1c7ee929742e4da87a221d9294714d53e01",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
   }
 }

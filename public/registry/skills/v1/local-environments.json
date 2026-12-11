@@ -1,15 +1,15 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-10T05:28:24Z",
-    "census_tool": "generate-skill-registry.py 1 (local structural census; re-sources from the gunsmith census export when registry T2 lands)",
-    "census_version": "1",
-    "source_snapshot_id": "7158624e3ac4b8e28f5fc594585ceb7b9da9de1c17bde8dd5b5943d5c3548adc"
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
   },
   "entry": {
     "name": "local-environments",
     "dir_name": "local-environments",
-    "home": "workspace/custom-skills",
+    "home": "custom-skills",
     "description": "Build game backgrounds/environments through Route E (env-plate/1): lock a palette + light + framing record first (env-lock/1), build the place as five scroll-factored depth bands, gate it hard on BG-UNIFY-1 (one palette and one light field over room, characters, and UI together, so the scene reads as one volume), add a deterministic ambient layer, freeze it as an environment-package/1 with a sha256 manifest, and hand it to a game shell under a fail-closed playback contract. Plate/band route only — no 3D set profile exists yet. Use when authoring, reviewing, or integrating a background, room, vista, world plate, or living backdrop for any estate game (MoonDeep, Niflheim, torogao, lumen). Trigger keywords: environment route, Route E, background plate, env-lock, environment package, unified light, BG-UNIFY-1, parallax bands, living backdrop.",
     "version": "22e0ed30741c",
     "content_sha256": "22e0ed30741c7e0443c4c5e7cc7beda95a1fa6a1ae97fda1b1127da7e7c065e2",
@@ -31,6 +31,11 @@
         "maturity": ""
       }
     },
-    "history": []
+    "history": [
+      {
+        "version": "22e0ed30741c7e0443c4c5e7cc7beda95a1fa6a1ae97fda1b1127da7e7c065e2",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
   }
 }

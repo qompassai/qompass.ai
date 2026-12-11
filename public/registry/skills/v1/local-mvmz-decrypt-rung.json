@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-10T21:26:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+  },
+  "entry": {
+    "name": "local-mvmz-decrypt-rung",
+    "dir_name": "local-mvmz-decrypt-rung",
+    "home": "custom-skills",
+    "description": "Decrypt RPG Maker MV/MZ encrypted images (.rpgmvp to PNG) with fathom under never-record discipline: the key is read from the title's own data/System.json (encryptionKey) at runtime, held in memory only, and never written to any log, manifest, error, fixture, or commit. The lane is the images half of the MV/MZ encrypted-media story; the audio half (.rpgmvo/.rpgmvm) predates it in audio_re.rs and shares one decrypt core. Commissioned by D-1651 (2026-11-16) to close audit item B-03 in the D-1563 remake programme. Trigger keywords: rpgmvp, rpg maker mv, rpg maker mz, mv/mz decrypt, encryptionKey, never-record, fake header, RPGMV, extract_rpgmaker_mv_images.",
+    "version": "34ff1363859f",
+    "content_sha256": "34ff1363859f9ffbfa262acce811d35ee48d7bea9a623e3302ab73fa2d5df302",
+    "token_cost": {
+      "body": 2004,
+      "references": 0,
+      "total": 2004
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "34ff1363859f9ffbfa262acce811d35ee48d7bea9a623e3302ab73fa2d5df302",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      }
+    ]
+  }
+}
