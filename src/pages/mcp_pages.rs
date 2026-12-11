@@ -27,6 +27,7 @@
 //! same record this file keeps.
 
 use crate::pages::compass_services::{mcp_display_name, McpServer, McpServers, MCP_SERVERS};
+use crate::pages::registry_data::{registry_entry, RegistryEntry, REGISTRY_GENERATED_AT, REGISTRY_SNAPSHOT_ID};
 use crate::pages::compliance_data::{compliance_for, status_word, ChecklistRow, CHECKLIST_ROWS};
 use crate::pages::fathom_doc::FathomDoc;
 use leptos::prelude::*;
@@ -1213,6 +1214,106 @@ fn ComplianceSection(slug: &'static str) -> impl IntoView {
     .into_any()
 }
 
+/// The registry section of a per-server page (registry tranche T1):
+/// the entry's snapshot facts — version, currency and card verdict
+/// displayed as the census found them (drift and disagreement are
+/// shown, never suppressed) — plus the §3.5 install surface: a
+/// platform's button or terminal command exists only where that
+/// platform's package of record exists with its hash and resolved
+/// at generation time. Servers the snapshot does not carry render
+/// no section at all.
+#[component]
+fn RegistrySection(entry: &'static RegistryEntry) -> impl IntoView {
+    let slug = entry.slug;
+    view! {
+        <h2>"Registry"</h2>
+        <p class="mcp-tools-note">
+            "Registry snapshot " {REGISTRY_SNAPSHOT_ID} " · generated " {REGISTRY_GENERATED_AT}
+            " · machine records: "
+            <a href=format!("/registry/v0.1/servers/{slug}/server.json")>"server.json (verbatim)"</a>
+            " · "
+            <a href=format!("/registry/v0.1/servers/{slug}/entry.json")>"entry.json"</a>
+            " · "
+            <a href=format!("/registry/v0.1/servers/{slug}/versions")>"versions"</a>
+        </p>
+        <figure class="bench mcp-facts">
+            <div class="bench-scroll">
+                <table class="bench-table">
+                    <tbody>
+                        <tr>
+                            <td>"Registry name"</td>
+                            <td>{entry.name}</td>
+                        </tr>
+                        <tr>
+                            <td>"Published version"</td>
+                            <td>{entry.version}</td>
+                        </tr>
+                        <tr>
+                            <td>"Currency"</td>
+                            <td>{entry.currency_status}</td>
+                        </tr>
+                        <tr>
+                            <td>"Card verdict"</td>
+                            <td>{entry.card_verdict.unwrap_or("Not checked")}</td>
+                        </tr>
+                        {entry
+                            .tool_count
+                            .map(|n| {
+                                view! {
+                                    <tr>
+                                        <td>"Tools"</td>
+                                        <td>{n}</td>
+                                    </tr>
+                                }
+                            })}
+                    </tbody>
+                </table>
+            </div>
+        </figure>
+        {entry
+            .linux_button_url
+            .map(|url| {
+                let sha = entry.linux_button_sha256.unwrap_or("");
+                view! {
+                    <h3>"Install — Linux bundle"</h3>
+                    <p>
+                        <a class="install-button" href=url>"Install (Linux .mcpb)"</a>
+                    </p>
+                    <p class="mcp-tools-note">
+                        "SHA-256 of record: " <code>{sha}</code>
+                        " — verify the download against this hash before opening the bundle."
+                    </p>
+                }
+            })}
+        {entry
+            .linux_command
+            .map(|cmd| {
+                view! {
+                    <h3>"Install — Linux terminal (cargo)"</h3>
+                    <pre class="mcp-config">
+                        <code>{cmd}</code>
+                    </pre>
+                }
+            })}
+        {entry
+            .termux_command
+            .map(|cmd| {
+                view! {
+                    <h3>"Install — Android (Termux, cargo)"</h3>
+                    <p class="mcp-tools-note">
+                        "Android support means Termux: a per-user, rootless terminal. "
+                        "There is no native app-client install for MCP servers, and no "
+                        "button on this page pretends otherwise. This route builds from "
+                        "source under the Termux prefix — heavyweight, and labelled as such."
+                    </p>
+                    <pre class="mcp-config">
+                        <code>{cmd}</code>
+                    </pre>
+                }
+            })}
+    }
+}
+
 /// One server's page: standing, config, and tools.
 #[component]
 fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoView {
@@ -1371,6 +1472,7 @@ fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoV
                     </figure>
                 }
             })}
+            {registry_entry(detail.slug).map(|entry| view! { <RegistrySection entry=entry /> })}
             <h2>"Connect"</h2>
             {detail
                 .launch
@@ -1588,6 +1690,13 @@ pub fn McpIndex() -> impl IntoView {
                 "has moved since."
             </p>
             <McpServers />
+            <p class="mcp-tools-note">
+                "Registry snapshot " {REGISTRY_SNAPSHOT_ID} " · generated " {REGISTRY_GENERATED_AT}
+                " · machine index: "
+                <a href="/registry/v0.1/servers/index.json">"/registry/v0.1/servers"</a>
+                " · change feed: "
+                <a href="/registry/changes.atom">"/registry/changes.atom"</a>
+            </p>
             <p>
                 "Each server's name links to its page: its standing, the exact client "
                 "config where a verified launch command exists — and plain words "

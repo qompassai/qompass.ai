@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "ai.qompass/generated-from": {
+        "date": "2026-12-09",
+        "generator": "spina card (in-tree generator, from live tools/list)",
+        "sourceCommit": "f5fcf534fd516821ac1792dabb8adbf7035b54ad"
+      },
+      "ai.qompass/identity": {
+        "about": "https://qompass.ai/about",
+        "contact": "mailto:map@qompass.ai",
+        "cratesIoMaintainer": "https://crates.io/users/PhaedrusFlow",
+        "githubMaintainer": "https://github.com/PhaedrusFlow",
+        "githubOrganization": "https://github.com/qompassai",
+        "mcpCatalog": "https://qompass.ai/solutions/mcp-servers/",
+        "orcid": "https://orcid.org/0000-0002-0302-4812",
+        "publisher": "Qompass AI",
+        "zenodoCommunity": "https://zenodo.org/communities/qompassai"
+      }
+    }
+  },
+  "description": "Clean-room Spine skeleton/animation transcoder to the estate rig format and torogao-motion-clip/2. MCP server (modern era only, 2026-07-28) with an A2A face; the CLI surface (census/transcode/verify/oracle/selftest) is preserved whole.",
+  "name": "ai.qompass/spina",
+  "packages": [
+    {
+      "identifier": "spina",
+      "registryType": "cargo",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/qompassai/spina"
+  },
+  "title": "Spina",
+  "version": "0.1.0",
+  "websiteUrl": "https://qompass.ai/solutions/mcp-servers/"
+}

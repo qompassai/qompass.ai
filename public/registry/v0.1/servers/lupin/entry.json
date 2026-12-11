@@ -1,0 +1,82 @@
+{
+ "name": "ai.qompass/lupin",
+ "slug": "lupin",
+ "snapshot": {
+  "census_tool": "gunsmith",
+  "census_version": "0.3.0",
+  "generated_at": "2026-12-09T21:30:00Z",
+  "source_snapshot_id": "sha256:56ce996ab4431204d72227581cebb2b5c189b358352273c747895425b4ffd1f0"
+ },
+ "currency": {
+  "installed": null,
+  "latest_released": "1.1.1",
+  "published": "0.1.1",
+  "status": "partial — installed not sourced (no live surface version report)"
+ },
+ "verification": {
+  "card_verdict": "error",
+  "checked_at": "2026-12-09T21:30:00Z",
+  "checks": [
+   {
+    "basis": "gunsmith card_verify: live probe failed — GUN-LIVE-FAILED: lupin: spawn ~/.local/share/pax/mcpb-stage-1.0/lupin/lupin: No such file or directory (os error 2) (spawn-failed)",
+    "name": "card verdict (gunsmith card_verify)",
+    "result": "not-checked"
+   },
+   {
+    "basis": "mcp-publisher validate against the live official Registry, 2026-11-14 (staging README)",
+    "name": "server.json validated (staging programme)",
+    "result": "pass"
+   },
+   {
+    "basis": "published 0.1.1 (server.json); latest_released 1.1.1 (crates.io); installed None (not sourced)",
+    "name": "currency (D-646/D-1543)",
+    "result": "not-checked"
+   }
+  ],
+  "surface_tokens": null,
+  "tool_classes": {
+   "reason": "GUN-LIVE-FAILED: lupin: spawn ~/.local/share/pax/mcpb-stage-1.0/lupin/lupin: No such file or directory (os error 2) (spawn-failed)",
+   "state": "unprobed"
+  },
+  "tool_count": null,
+  "tool_count_basis": null
+ },
+ "install_state": "installed",
+ "install": {
+  "linux": "absent",
+  "windows": "absent",
+  "termux": {
+   "identifier": "lupin-mcp",
+   "version": "0.1.1",
+   "command": "cargo install lupin-mcp --version 0.1.1 --root \"$PREFIX/local/qompass/mcp/lupin/0.1.1\""
+  },
+  "asset_live": {
+   "cargo": true
+  },
+  "linux_terminal": {
+   "identifier": "lupin-mcp",
+   "version": "0.1.1",
+   "command": "cargo install lupin-mcp --version 0.1.1 --root \"${XDG_DATA_HOME:-$HOME/.local/share}/qompass/mcp/lupin/0.1.1\""
+  }
+ },
+ "published_official": true,
+ "history": [
+  {
+   "version": "1.0.0",
+   "snapshot_date": "prior snapshot"
+  },
+  {
+   "version": "0.1.1",
+   "snapshot_date": "2026-12-09T21:30:00Z"
+  }
+ ],
+ "ratings": {
+  "provenance": {
+   "package_sha256": null,
+   "server_json_sha256": "7a0b680b47bef0b3a5b4cfb0b9246631e24b0ff938061aae5e16945c4ea092fe",
+   "slsa_build_level": "L1",
+   "basis": "provenance exists: build record + pinned hash of record (RATINGS.md §4.1)",
+   "checked_at": "2026-12-09T21:30:00Z"
+  }
+ }
+}
