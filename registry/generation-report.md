@@ -10,7 +10,7 @@
 
 - Namespace scope filter (ai.qompass/*): PASS for all entries.
 - server.json structural validation: PASS for all entries (mcp-publisher is not installed on this host; the staging programme's mcp-publisher validation is carried in each entry's checks).
-- Removal guard: PASS — removals named: vongola.
+- Removal guard: PASS — removals named: none.
 - Card verdict and currency do NOT gate appearance; they are displayed.
 - Census members withheld at snapshot build: 26 (named in the section below; §4.2 — failures are named, never silently dropped).
 
@@ -106,54 +106,43 @@
 - ai.qompass/twilight — linux terminal (cargo): withheld (no cargo package in server.json)
 - ai.qompass/twilight — termux terminal (cargo): withheld (no cargo package in server.json)
 
-Note: Bundle terminal route awaits the TI installer artefact (DESIGN §6 TI); only the cargo terminal route is generated in T1.
+## Installer artefact (§6 TI)
+
+Note: Terminal routes run the estate installer artefact (qompassai/mcp-installer v0.1.0, DESIGN §6 TI): each generated command fetches the pinned script from https://github.com/qompassai/mcp-installer/releases/download/v0.1.0, verifies its SHA-256 against the hash of record baked into the generator, and only then runs it. The v0.1.0 release upload is TI's landing act; until it is live the commands fail closed at the fetch.
+
+- Artefact: `qompassai/mcp-installer` v0.1.0 (fetch base `https://github.com/qompassai/mcp-installer/releases/download/v0.1.0`).
+- `install-mcp.sh` sha256 `0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c`
+- `install-mcp.ps1` sha256 `95bbedeaeb7eefe97066ce6f2ab629ab7fe274ee87576ac7dc26ed7728f06019`
+- `install-mcp-termux.sh` sha256 `5080892ffba783a06025b2f09b838d87cac873df6e3de9905927bd4376e9739e`
 
 ## Per-platform package matrix (§3.5)
 
-| Member | Linux bundle | Windows bundle | Linux terminal | Termux terminal |
-|---|---|---|---|---|
-| ai.qompass/bacchetta | — | — | command | command |
-| ai.qompass/bloch | — | — | command | command |
-| ai.qompass/broadside | — | — | — | — |
-| ai.qompass/eigenstyle | — | — | — | — |
-| ai.qompass/fathom | button | — | — | — |
-| ai.qompass/gunsmith | — | — | — | — |
-| ai.qompass/lumen | — | — | command | command |
-| ai.qompass/lupin | — | — | command | command |
-| ai.qompass/meister | — | — | — | — |
-| ai.qompass/phaedrus | button | — | — | — |
-| ai.qompass/phlow | — | — | command | command |
-| ai.qompass/qonfig | — | — | — | — |
-| ai.qompass/qxet | — | — | — | — |
-| ai.qompass/seahawk | — | — | command | command |
-| ai.qompass/sinfonia | — | — | — | — |
-| ai.qompass/slipway | — | — | command | command |
-| ai.qompass/spina | — | — | — | — |
-| ai.qompass/tackle | — | — | command | command |
-| ai.qompass/theodolite | — | — | command | command |
-| ai.qompass/twilight | — | — | — | — |
+| Member | Linux bundle | Windows bundle | Linux terminal | Windows terminal | Termux terminal |
+|---|---|---|---|---|---|
+| ai.qompass/bacchetta | — | — | command | — | command |
+| ai.qompass/bloch | — | — | command | — | command |
+| ai.qompass/broadside | — | — | — | — | — |
+| ai.qompass/eigenstyle | — | — | — | — | — |
+| ai.qompass/fathom | button | — | command | — | — |
+| ai.qompass/gunsmith | — | — | — | — | — |
+| ai.qompass/lumen | — | — | command | — | command |
+| ai.qompass/lupin | — | — | command | — | command |
+| ai.qompass/meister | — | — | — | — | — |
+| ai.qompass/phaedrus | button | — | command | — | — |
+| ai.qompass/phlow | — | — | command | — | command |
+| ai.qompass/qonfig | — | — | — | — | — |
+| ai.qompass/qxet | — | — | — | — | — |
+| ai.qompass/seahawk | — | — | command | — | command |
+| ai.qompass/sinfonia | — | — | — | — | — |
+| ai.qompass/slipway | — | — | command | — | command |
+| ai.qompass/spina | — | — | — | — | — |
+| ai.qompass/tackle | — | — | command | — | command |
+| ai.qompass/theodolite | — | — | command | — | command |
+| ai.qompass/twilight | — | — | — | — | — |
 
 ## Manifest-diff audit (A3)
 
-- ai.qompass/bacchetta: added — new entry in this snapshot
-- ai.qompass/bloch: version-bump, surface-change, package-change (flagged for human review) — 1.0.0 -> 0.5.0
-- ai.qompass/eigenstyle: added — new entry in this snapshot
-- ai.qompass/fathom: added — new entry in this snapshot
-- ai.qompass/gunsmith: added — new entry in this snapshot
-- ai.qompass/lumen: added — new entry in this snapshot
-- ai.qompass/lupin: version-bump, surface-change, package-change (flagged for human review) — 1.0.0 -> 0.1.1
-- ai.qompass/meister: added — new entry in this snapshot
-- ai.qompass/phaedrus: added — new entry in this snapshot
-- ai.qompass/phlow: added — new entry in this snapshot
-- ai.qompass/qonfig: added — new entry in this snapshot
-- ai.qompass/qxet: added — new entry in this snapshot
-- ai.qompass/seahawk: version-bump, surface-change, package-change (flagged for human review) — 1.0.0 -> 1.2.0
-- ai.qompass/sinfonia: added — new entry in this snapshot
-- ai.qompass/slipway: added — new entry in this snapshot
-- ai.qompass/spina: added — new entry in this snapshot
-- ai.qompass/tackle: added — new entry in this snapshot
-- ai.qompass/theodolite: added — new entry in this snapshot
-- ai.qompass/twilight: added — new entry in this snapshot
+- No entry-level changes vs the prior snapshot.
 
 ## Server Cards (ext-server-card, SEP-2127 shape)
 
@@ -180,4 +169,4 @@ Note: Bundle terminal route awaits the TI installer artefact (DESIGN §6 TI); on
 
 ## Change feed (A1)
 
-- /registry/changes.atom carries 28 entr(ies) for this snapshot.
+- /registry/changes.atom carries 0 entr(ies) for this snapshot.

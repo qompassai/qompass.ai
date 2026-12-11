@@ -66,10 +66,72 @@ ROOT = Path(__file__).resolve().parent.parent
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
 NAME_RE = re.compile(r"^ai\.qompass/[a-z0-9][a-z0-9._-]*$")
 KNOWN_REGISTRY_TYPES = {"mcpb", "cargo", "npm", "pypi", "nuget", "oci"}
-INSTALLER_NOTE = (
-    "Bundle terminal route awaits the TI installer artefact (DESIGN §6 TI); "
-    "only the cargo terminal route is generated in T1."
+# --- Installer artefact (DESIGN §6, tranche TI) ---------------------
+# The terminal routes run the estate installer artefact:
+# qompassai/mcp-installer, a versioned, hash-pinned script of
+# record, fetched from its pinned release — never a floating ref.
+# The generated one-liner verifies the script's own SHA-256
+# against the hash baked in here before executing it, so an
+# unreleased or tampered pin fails closed at the fetch. Per-script
+# hashes are the release manifest of record (the installer repo's
+# RELEASES.md, tranche TI build). Publication state at TI build
+# time: the repo and its v0.1.0 release are local; creating the
+# GitHub repo and uploading the release assets are TI's landing
+# act (see the registry programme's TI-RECORD).
+INSTALLER_REPO = "qompassai/mcp-installer"
+INSTALLER_VERSION = "0.1.0"
+INSTALLER_BASE = (
+    f"https://github.com/{INSTALLER_REPO}/releases/download/v{INSTALLER_VERSION}"
 )
+INSTALLER_SHA256 = {
+    "install-mcp.sh": "0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c",
+    "install-mcp.ps1": "95bbedeaeb7eefe97066ce6f2ab629ab7fe274ee87576ac7dc26ed7728f06019",
+    "install-mcp-termux.sh": "5080892ffba783a06025b2f09b838d87cac873df6e3de9905927bd4376e9739e",
+}
+INSTALLER_NOTE = (
+    f"Terminal routes run the estate installer artefact "
+    f"({INSTALLER_REPO} v{INSTALLER_VERSION}, DESIGN §6 TI): each "
+    f"generated command fetches the pinned script from "
+    f"{INSTALLER_BASE}, verifies its SHA-256 against the hash of "
+    f"record baked into the generator, and only then runs it. The "
+    f"v{INSTALLER_VERSION} release upload is TI's landing act; "
+    f"until it is live the commands fail closed at the fetch."
+)
+
+
+def posix_installer_cmd(script: str, invocation: str) -> str:
+    """One-command terminal route (POSIX form): fetch the pinned
+    installer, verify its hash, run it with the given invocation."""
+    sha = INSTALLER_SHA256[script]
+    return (
+        f'd=$(mktemp -d) && curl -fsSL {INSTALLER_BASE}/{script} -o "$d/{script}" '
+        f'&& echo "{sha}  $d/{script}" | sha256sum -c - '
+        f'&& sh "$d/{script}" {invocation}'
+    )
+
+
+def ps_installer_cmd(invocation: str) -> str:
+    """One-command terminal route (PowerShell form), same shape."""
+    script = "install-mcp.ps1"
+    sha = INSTALLER_SHA256[script]
+    return (
+        f'$d = Join-Path ([System.IO.Path]::GetTempPath()) '
+        f'("qompass-install-" + [guid]::NewGuid().ToString("N")); '
+        f'New-Item -ItemType Directory $d | Out-Null; '
+        f'Invoke-WebRequest "{INSTALLER_BASE}/{script}" -OutFile "$d\\{script}"; '
+        f'if ((Get-FileHash "$d\\{script}").Hash -ine "{sha}") '
+        f'{{ throw "installer SHA-256 mismatch - aborting" }}; '
+        f'& "$d\\{script}" {invocation}'
+    )
+
+
+def bundle_version(pkg: dict, doc_version: str) -> str:
+    """The bundle package's version of record: mcpb packages carry
+    no version field, so it is the release-tag segment of the
+    package identifier (…/download/v<version>/<asset>), falling
+    back to the server.json version."""
+    m = re.search(r"/download/v?([^/]+)/", pkg.get("identifier", ""))
+    return m.group(1) if m else doc_version
 
 
 def fail(msg: str) -> int:
@@ -160,6 +222,17 @@ def derive_install(entry, doc):
         install["linux"] = {"identifier": pkg["identifier"], "fileSha256": pkg["fileSha256"]}
         install["asset_live"]["linux"] = True
         buttons["linux"] = {"url": pkg["identifier"], "sha256": pkg["fileSha256"]}
+        bver = bundle_version(pkg, version)
+        bundle_cmd = posix_installer_cmd(
+            "install-mcp.sh",
+            f"bundle {slug} {bver} {pkg['identifier']} {pkg['fileSha256']}",
+        )
+        install["linux_bundle_terminal"] = {
+            "identifier": pkg["identifier"],
+            "version": bver,
+            "command": bundle_cmd,
+        }
+        buttons["linux_bundle_cmd"] = bundle_cmd
 
     # Windows bundle button — no fleet member carries one today (§3.5).
     pkg = mcpb("windows")
@@ -173,6 +246,17 @@ def derive_install(entry, doc):
         install["windows"] = {"identifier": pkg["identifier"], "fileSha256": pkg["fileSha256"]}
         install["asset_live"]["windows"] = True
         buttons["windows"] = {"url": pkg["identifier"], "sha256": pkg["fileSha256"]}
+        bver = bundle_version(pkg, version)
+        bundle_cmd = ps_installer_cmd(
+            f'-Name {slug} -Version {bver} '
+            f'-BundleUrl "{pkg["identifier"]}" -Sha256 "{pkg["fileSha256"]}"'
+        )
+        install["windows_bundle_terminal"] = {
+            "identifier": pkg["identifier"],
+            "version": bver,
+            "command": bundle_cmd,
+        }
+        buttons["windows_bundle_cmd"] = bundle_cmd
 
     # Cargo terminal route (Linux + Termux forms of the same command).
     cargo = next((p for p in packages if p.get("registryType") == "cargo"), None)
@@ -185,11 +269,18 @@ def derive_install(entry, doc):
     else:
         crate = cargo["identifier"]
         pinned = cargo.get("version", version)
-        linux_cmd = (
-            f'cargo install {crate} --version {pinned} '
-            f'--root "${{XDG_DATA_HOME:-$HOME/.local/share}}/qompass/mcp/{slug}/{pinned}"'
+        # §3.5: the terminal route runs the installer artefact,
+        # whose cargo mode performs the install through cargo's
+        # checksum-verified path plus the D-1543 version probe and
+        # prints the config snippet — none of which a bare
+        # `cargo install` line does. (T1 generated the bare form;
+        # TI supersedes it, as its INSTALLER_NOTE anticipated.)
+        linux_cmd = posix_installer_cmd(
+            "install-mcp.sh", f"cargo {slug} {pinned} {crate}"
         )
-        termux_cmd = f'cargo install {crate} --version {pinned} --root "$PREFIX/local/qompass/mcp/{slug}/{pinned}"'
+        termux_cmd = posix_installer_cmd(
+            "install-mcp-termux.sh", f"{slug} {pinned} {crate}"
+        )
         install["termux"] = {"identifier": crate, "version": pinned, "command": termux_cmd}
         install["linux_terminal"] = {"identifier": crate, "version": pinned, "command": linux_cmd}
         install["asset_live"]["cargo"] = True
@@ -289,7 +380,8 @@ def main() -> int:
                 entry["name"],
                 "button" if "linux" in buttons else "—",
                 "button" if "windows" in buttons else "—",
-                "command" if "linux_cmd" in buttons else "—",
+                "command" if ("linux_cmd" in buttons or "linux_bundle_cmd" in buttons) else "—",
+                "command" if "windows_bundle_cmd" in buttons else "—",
                 "command" if "termux_cmd" in buttons else "—",
             )
         )
@@ -395,7 +487,11 @@ def main() -> int:
             f"        tool_count: {'Some(%d)' % ver['tool_count'] if ver.get('tool_count') is not None else 'None'},\n"
             f"        linux_button_url: {rust_opt(buttons.get('linux', {}).get('url'))},\n"
             f"        linux_button_sha256: {rust_opt(buttons.get('linux', {}).get('sha256'))},\n"
+            f"        windows_button_url: {rust_opt(buttons.get('windows', {}).get('url'))},\n"
+            f"        windows_button_sha256: {rust_opt(buttons.get('windows', {}).get('sha256'))},\n"
             f"        linux_command: {rust_opt(buttons.get('linux_cmd'))},\n"
+            f"        linux_bundle_command: {rust_opt(buttons.get('linux_bundle_cmd'))},\n"
+            f"        windows_bundle_command: {rust_opt(buttons.get('windows_bundle_cmd'))},\n"
             f"        termux_command: {rust_opt(buttons.get('termux_cmd'))},\n"
             "    },"
         )
@@ -495,7 +591,11 @@ pub struct RegistryEntry {{
     pub tool_count: Option<u32>,
     pub linux_button_url: Option<&'static str>,
     pub linux_button_sha256: Option<&'static str>,
+    pub windows_button_url: Option<&'static str>,
+    pub windows_button_sha256: Option<&'static str>,
     pub linux_command: Option<&'static str>,
+    pub linux_bundle_command: Option<&'static str>,
+    pub windows_bundle_command: Option<&'static str>,
     pub termux_command: Option<&'static str>,
 }}
 
@@ -549,12 +649,21 @@ pub fn registry_entry(slug: &str) -> Option<&'static RegistryEntry> {{
         lines.append("- none")
     lines += [
         "",
+        "## Installer artefact (§6 TI)",
+        "",
         f"Note: {INSTALLER_NOTE}",
+        "",
+        f"- Artefact: `{INSTALLER_REPO}` v{INSTALLER_VERSION} "
+        f"(fetch base `{INSTALLER_BASE}`).",
+    ]
+    for script, sha in INSTALLER_SHA256.items():
+        lines.append(f"- `{script}` sha256 `{sha}`")
+    lines += [
         "",
         "## Per-platform package matrix (§3.5)",
         "",
-        "| Member | Linux bundle | Windows bundle | Linux terminal | Termux terminal |",
-        "|---|---|---|---|---|",
+        "| Member | Linux bundle | Windows bundle | Linux terminal | Windows terminal | Termux terminal |",
+        "|---|---|---|---|---|---|",
     ]
     for row in matrix:
         lines.append("| " + " | ".join(row) + " |")

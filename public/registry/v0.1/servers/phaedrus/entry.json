@@ -51,6 +51,11 @@
   "termux": "absent",
   "asset_live": {
    "linux": true
+  },
+  "linux_bundle_terminal": {
+   "identifier": "https://github.com/qompassai/phaedrus/releases/download/v1.0.0/phaedrus-mcp-1.0.0-linux-x64.mcpb",
+   "version": "1.0.0",
+   "command": "d=$(mktemp -d) && curl -fsSL https://github.com/qompassai/mcp-installer/releases/download/v0.1.0/install-mcp.sh -o \"$d/install-mcp.sh\" && echo \"0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c  $d/install-mcp.sh\" | sha256sum -c - && sh \"$d/install-mcp.sh\" bundle phaedrus 1.0.0 https://github.com/qompassai/phaedrus/releases/download/v1.0.0/phaedrus-mcp-1.0.0-linux-x64.mcpb 462ab57d3df3e1f4b4f06998c9899732398c4b97c9af544a064e0305c8b68509"
   }
  },
  "published_official": false,

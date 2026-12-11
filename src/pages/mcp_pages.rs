@@ -1220,8 +1220,10 @@ fn ComplianceSection(slug: &'static str) -> impl IntoView {
 /// shown, never suppressed) — plus the §3.5 install surface: a
 /// platform's button or terminal command exists only where that
 /// platform's package of record exists with its hash and resolved
-/// at generation time. Servers the snapshot does not carry render
-/// no section at all.
+/// at generation time. Terminal commands run the estate installer
+/// artefact (tranche TI): the pinned, hash-pinned
+/// qompassai/mcp-installer script, verified before it executes.
+/// Servers the snapshot does not carry render no section at all.
 #[component]
 fn RegistrySection(entry: &'static RegistryEntry) -> impl IntoView {
     let slug = entry.slug;
@@ -1283,6 +1285,55 @@ fn RegistrySection(entry: &'static RegistryEntry) -> impl IntoView {
                         "SHA-256 of record: " <code>{sha}</code>
                         " — verify the download against this hash before opening the bundle."
                     </p>
+                }
+            })}
+        {entry
+            .linux_bundle_command
+            .map(|cmd| {
+                view! {
+                    <h3>"Install — Linux terminal (bundle)"</h3>
+                    <p class="mcp-tools-note">
+                        "One command: it fetches the estate installer "
+                        "(qompassai/mcp-installer, pinned and hash-verified before it runs), "
+                        "and the installer verifies the bundle's SHA-256 before installing "
+                        "it under your per-user root. It prints the client configuration "
+                        "snippet — pasting it into your client is your act; nothing here "
+                        "writes into any client."
+                    </p>
+                    <pre class="mcp-config">
+                        <code>{cmd}</code>
+                    </pre>
+                }
+            })}
+        {entry
+            .windows_button_url
+            .map(|url| {
+                let sha = entry.windows_button_sha256.unwrap_or("");
+                view! {
+                    <h3>"Install — Windows bundle"</h3>
+                    <p>
+                        <a class="install-button" href=url>"Install (Windows .mcpb)"</a>
+                    </p>
+                    <p class="mcp-tools-note">
+                        "SHA-256 of record: " <code>{sha}</code>
+                        " — verify the download against this hash before opening the bundle."
+                    </p>
+                }
+            })}
+        {entry
+            .windows_bundle_command
+            .map(|cmd| {
+                view! {
+                    <h3>"Install — Windows terminal (bundle, PowerShell)"</h3>
+                    <p class="mcp-tools-note">
+                        "One command, same contract as the Linux route: the pinned "
+                        "installer is hash-verified before it runs, verifies the bundle's "
+                        "SHA-256 in turn, installs per-user under %LOCALAPPDATA%, and "
+                        "prints the configuration snippet for you to paste yourself."
+                    </p>
+                    <pre class="mcp-config">
+                        <code>{cmd}</code>
+                    </pre>
                 }
             })}
         {entry

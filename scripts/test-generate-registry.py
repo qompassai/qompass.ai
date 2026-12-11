@@ -8,7 +8,15 @@ Each planted case must fail (or pass) exactly as named:
      the removal is named with --allow-removal;
   4. a member WITH a remote endpoint gets a Server Card; a stdio
      member gets none;
-  5. the served server.json is byte-identical to the source raw.
+  5. the served server.json is byte-identical to the source raw;
+  6. (TI) a live bundle gains a terminal command running the
+     pinned installer artefact with both hashes of record, its
+     version derived from the release tag, carried in the data
+     module;
+  7. (TI) a dead bundle asset yields NO button and NO terminal
+     command (§4.2 — the gate is the same for both);
+  8. (TI) cargo terminal commands run the pinned installer
+     artefact, not a bare `cargo install`.
 
 Run: python3 scripts/test-generate-registry.py  (exit 0 = all pass)
 """
@@ -105,7 +113,85 @@ def main() -> int:
         served = (base / "bloch" / "server.json").read_bytes()
         check("served server.json is byte-identical", served == doc("ai.qompass/bloch").encode())
 
-    print(f"\n{5 - len(failures)}/5 gate proofs passed" if not failures else f"\nFAILURES: {failures}")
+    # --- TI proofs (DESIGN §6 TI): the terminal routes run the
+    # pinned installer artefact; the bundle terminal command is
+    # gated exactly like the button (§4.2). ---
+    bundle_pkg = {
+        "registryType": "mcpb",
+        "identifier": "https://github.com/qompassai/bundled/releases/download/v2.0.0/bundled-mcp-2.0.0-linux-x64.mcpb",
+        "fileSha256": "a" * 64,
+        "transport": {"type": "stdio"},
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        bundled = entry(
+            "ai.qompass/bundled",
+            "bundled",
+            doc("ai.qompass/bundled", packages=[bundle_pkg]),
+            asset_probes={"linux_bundle_live": True},
+        )
+        r = run(tmp, snap([bundled]))
+        base = Path(tmp) / "out" / "public" / "registry" / "v0.1" / "servers"
+        entry_doc = json.loads((base / "bundled" / "entry.json").read_text())
+        term = entry_doc["install"].get("linux_bundle_terminal", {})
+        cmd = term.get("command", "")
+        check("live bundle gains a terminal command (TI)", r.returncode == 0 and bool(cmd), r.stderr.strip()[:120])
+        check(
+            "bundle command runs the pinned installer with both hashes",
+            "qompassai/mcp-installer/releases/download/v0.1.0/install-mcp.sh" in cmd
+            and "0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c" in cmd
+            and ("bundle bundled 2.0.0 " + bundle_pkg["identifier"] + " " + "a" * 64) in cmd,
+            cmd[:160],
+        )
+        check("bundle terminal version derives from the release tag", term.get("version") == "2.0.0", str(term.get("version")))
+        data_rs = (Path(tmp) / "out" / "src" / "pages" / "registry_data.rs").read_text()
+        check("data module carries the bundle command", "linux_bundle_command: Some(" in data_rs)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        dead = entry(
+            "ai.qompass/bundled",
+            "bundled",
+            doc("ai.qompass/bundled", packages=[bundle_pkg]),
+            asset_probes={"linux_bundle_live": False},
+        )
+        r = run(tmp, snap([dead]))
+        base = Path(tmp) / "out" / "public" / "registry" / "v0.1" / "servers"
+        entry_doc = json.loads((base / "bundled" / "entry.json").read_text())
+        check(
+            "dead bundle asset: NO button and NO terminal command (§4.2)",
+            r.returncode == 0
+            and entry_doc["install"]["linux"] == "absent"
+            and "linux_bundle_terminal" not in entry_doc["install"],
+        )
+
+    with tempfile.TemporaryDirectory() as tmp:
+        cargo_pkg = {
+            "registryType": "cargo",
+            "identifier": "cargocrate",
+            "version": "3.1.4",
+            "transport": {"type": "stdio"},
+        }
+        cargod = entry(
+            "ai.qompass/cargod",
+            "cargod",
+            doc("ai.qompass/cargod", packages=[cargo_pkg]),
+            asset_probes={"cargo_resolves": True},
+        )
+        r = run(tmp, snap([cargod]))
+        base = Path(tmp) / "out" / "public" / "registry" / "v0.1" / "servers"
+        entry_doc = json.loads((base / "cargod" / "entry.json").read_text())
+        lcmd = entry_doc["install"]["linux_terminal"]["command"]
+        tcmd = entry_doc["install"]["termux"]["command"]
+        check(
+            "cargo commands run the pinned installer (not bare cargo install)",
+            r.returncode == 0
+            and "install-mcp.sh" in lcmd and "cargo cargod 3.1.4 cargocrate" in lcmd
+            and "install-mcp-termux.sh" in tcmd and "cargod 3.1.4 cargocrate" in tcmd
+            and not lcmd.startswith("cargo install"),
+            lcmd[:160],
+        )
+
+    total = 13
+    print(f"\n{total - len(failures)}/{total} gate proofs passed" if not failures else f"\nFAILURES: {failures}")
     return 1 if failures else 0
 
 
