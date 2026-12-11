@@ -8,10 +8,12 @@
 //! phone without a second, narrow variant.
 //!
 //! The server renders every era in full, so the page reads completely
-//! without JavaScript. Once hydrated, the era buttons, the previous /
-//! next buttons, and the arrow keys show one era at a time: the panels
-//! only gain `hidden` after the first client-side effect runs, so the
-//! server render and the hydrated render match.
+//! without JavaScript. The era panels are inert HTML rendered by the
+//! plain [`FiberTimeline`] component; the one island is the era nav
+//! ([`TimelineNav`]). Once it hydrates, the era buttons, the previous
+//! / next buttons, and the arrow keys show one era at a time: the
+//! panels only gain `hidden` after the first client-side effect runs,
+//! so the server render and the hydrated render match.
 use leptos::ev::KeyboardEvent;
 use leptos::prelude::*;
 
@@ -473,13 +475,21 @@ fn funding_diagram() -> AnyView {
     .into_any()
 }
 
-fn era_panel(index: usize, era: &'static Era, current: RwSignal<usize>, enhanced: RwSignal<bool>) -> impl IntoView {
+/// The nav's view of the eras — key, title, span — all the island
+/// needs to label its tabs and status line and to find each panel by
+/// id. The full era content (milestones, diagrams) stays on the
+/// server side in [`ERAS`]; a test below keeps the two in step.
+const ERA_NAV: [(&str, &str, &str); 5] = [
+    ("glass", "Glass that carries light", "1970–1980"),
+    ("long-haul", "The long haul", "1983–1988"),
+    ("many-colors", "Many colors on one strand", "1996"),
+    ("to-the-home", "Fiber to the home", "1998–2016"),
+    ("buildout", "Capacity, and public money", "2018–2023"),
+];
+
+fn era_panel(era: &'static Era) -> impl IntoView {
     view! {
-        <section
-            class="fn-era"
-            id=format!("era-{}", era.key)
-            hidden=move || enhanced.get() && current.get() != index
-        >
+        <section class="fn-era" id=format!("era-{}", era.key)>
             <h3 class="fn-era-title">
                 {era.title} " " <span class="fn-era-span">{era.span}</span>
             </h3>
@@ -522,14 +532,38 @@ fn era_panel(index: usize, era: &'static Era, current: RwSignal<usize>, enhanced
 
 /// Move the selected era by `delta`, clamped to the timeline.
 fn step(current: RwSignal<usize>, delta: isize) {
-    current.update(|i| *i = i.saturating_add_signed(delta).min(ERAS.len() - 1));
+    current.update(|i| *i = i.saturating_add_signed(delta).min(ERA_NAV.len() - 1));
 }
 
-#[component]
-pub fn FiberTimeline() -> impl IntoView {
+/// Show era `current` and hide the rest, by toggling `hidden` on the
+/// server-rendered panels. Runs only in the browser, from the nav
+/// island's effect; before it first runs every panel is visible, as
+/// the server sent them.
+#[cfg(feature = "hydrate")]
+fn show_era(current: usize) {
+    let document = leptos::leptos_dom::helpers::document();
+    for (i, (key, _, _)) in ERA_NAV.iter().enumerate() {
+        let Some(panel) = document.get_element_by_id(&format!("era-{key}")) else { continue };
+        if i == current {
+            let _ = panel.remove_attribute("hidden");
+        } else {
+            let _ = panel.set_attribute("hidden", "");
+        }
+    }
+}
+
+#[cfg(not(feature = "hydrate"))]
+fn show_era(_current: usize) {}
+
+/// The era nav: the timeline's one island. It renders no era content —
+/// it toggles `hidden` on the panels the server rendered and keeps
+/// the tabs, step buttons, and status line in step.
+#[island]
+pub fn TimelineNav() -> impl IntoView {
     let current = RwSignal::new(0_usize);
     let enhanced = RwSignal::new(false);
     Effect::new(move |_| enhanced.set(true));
+    Effect::new(move |_| show_era(current.get()));
     let on_key = move |ev: KeyboardEvent| match ev.key().as_str() {
         "ArrowRight" | "ArrowDown" => {
             ev.prevent_default();
@@ -545,14 +579,60 @@ pub fn FiberTimeline() -> impl IntoView {
         }
         "End" => {
             ev.prevent_default();
-            current.set(ERAS.len() - 1);
+            current.set(ERA_NAV.len() - 1);
         }
         _ => {}
     };
     let status = move || {
         let i = current.get();
-        ERAS.get(i).map(|era| format!("Era {} of {}: {}, {}", i + 1, ERAS.len(), era.title, era.span))
+        ERA_NAV.get(i).map(|(_, title, span)| format!("Era {} of {}: {}, {}", i + 1, ERA_NAV.len(), title, span))
     };
+    view! {
+        <div class="fn-era-nav" hidden=move || !enhanced.get() on:keydown=on_key>
+            <div class="fn-era-tabs" role="group" aria-label="Choose an era (arrow keys move between eras)">
+                {ERA_NAV
+                    .iter()
+                    .enumerate()
+                    .map(|(i, (key, _, span))| {
+                        view! {
+                            <button
+                                type="button"
+                                class="tl-filter"
+                                aria-pressed=move || (current.get() == i).to_string()
+                                aria-controls=format!("era-{key}")
+                                on:click=move |_| current.set(i)
+                            >
+                                {*span}
+                            </button>
+                        }
+                    })
+                    .collect_view()}
+            </div>
+            <div class="fn-era-step">
+                <button
+                    type="button"
+                    class="ft-next"
+                    disabled=move || current.get() == 0
+                    on:click=move |_| step(current, -1)
+                >
+                    "← Earlier"
+                </button>
+                <p class="fn-era-status" aria-live="polite">{status}</p>
+                <button
+                    type="button"
+                    class="ft-next"
+                    disabled=move || current.get() + 1 == ERA_NAV.len()
+                    on:click=move |_| step(current, 1)
+                >
+                    "Later →"
+                </button>
+            </div>
+        </div>
+    }
+}
+
+#[component]
+pub fn FiberTimeline() -> impl IntoView {
     view! {
         <section class="study-section fn-timeline" id="timeline">
             <h2 class="band-label">"FIBER IN THE UNITED STATES — A TIMELINE"</h2>
@@ -561,54 +641,23 @@ pub fn FiberTimeline() -> impl IntoView {
                 "milestones in five eras. Every date was checked against the sources each entry "
                 "links."
             </p>
-            <div class="fn-era-nav" hidden=move || !enhanced.get() on:keydown=on_key>
-                <div class="fn-era-tabs" role="group" aria-label="Choose an era (arrow keys move between eras)">
-                    {ERAS
-                        .iter()
-                        .enumerate()
-                        .map(|(i, era)| {
-                            view! {
-                                <button
-                                    type="button"
-                                    class="tl-filter"
-                                    aria-pressed=move || (current.get() == i).to_string()
-                                    aria-controls=format!("era-{}", era.key)
-                                    on:click=move |_| current.set(i)
-                                >
-                                    {era.span}
-                                </button>
-                            }
-                        })
-                        .collect_view()}
-                </div>
-                <div class="fn-era-step">
-                    <button
-                        type="button"
-                        class="ft-next"
-                        disabled=move || current.get() == 0
-                        on:click=move |_| step(current, -1)
-                    >
-                        "← Earlier"
-                    </button>
-                    <p class="fn-era-status" aria-live="polite">{status}</p>
-                    <button
-                        type="button"
-                        class="ft-next"
-                        disabled=move || current.get() + 1 == ERAS.len()
-                        on:click=move |_| step(current, 1)
-                    >
-                        "Later →"
-                    </button>
-                </div>
-            </div>
-            {ERAS.iter().enumerate().map(|(i, era)| era_panel(i, era, current, enhanced)).collect_view()}
+            <TimelineNav />
+            {ERAS.iter().map(era_panel).collect_view()}
         </section>
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{Era, ERAS};
+    use super::{Era, ERAS, ERA_NAV};
+
+    #[test]
+    fn era_nav_mirrors_eras() {
+        assert_eq!(ERA_NAV.len(), ERAS.len());
+        for (era, (key, title, span)) in ERAS.iter().zip(ERA_NAV.iter()) {
+            assert_eq!((era.key, era.title, era.span), (*key, *title, *span));
+        }
+    }
 
     #[test]
     fn sixteen_milestones_in_chronological_order() {

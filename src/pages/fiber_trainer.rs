@@ -1,9 +1,10 @@
 //! The TIA-598 color code trainer, `/field-notes/trainer`.
 //!
-//! A hydrated Leptos island in the same model as the home page's
-//! quick-start picker: the server renders the idle trainer (no round
-//! in progress), and once the WASM bundle hydrates, every tap is a
-//! signal update — nothing leaves the browser.
+//! The page chrome is a plain component; the drills are a Leptos
+//! island in the same model as the home page's quick-start picker:
+//! the server renders the idle trainer (no round in progress), and
+//! once the WASM bundle hydrates the island, every tap is a signal
+//! update — nothing leaves the browser.
 //!
 //! The drill logic lives in [`Drill`], plain Rust with no Leptos in
 //! it, so the rules are unit-tested without a browser. The view only
@@ -485,9 +486,40 @@ fn stage_view(drill: DrillSignal, state: Option<&Drill>) -> AnyView {
     )
 }
 
+/// The drill picker and the stage: the trainer page's one island.
+/// The server renders it idle (no round in progress); every tap
+/// after hydration is a signal update inside the island.
+#[island]
+pub fn TrainerDrills() -> impl IntoView {
+    let drill: DrillSignal = RwSignal::new(None);
+    view! {
+        <div class="ft-modes" role="group" aria-label="Choose a drill">
+            {MODES
+                .iter()
+                .map(|&(mode, name, hint)| {
+                    let active = move || drill.with(|s| s.as_ref().map(|d| d.mode)) == Some(mode);
+                    view! {
+                        <button
+                            type="button"
+                            class=move || if active() { "ft-mode is-active" } else { "ft-mode" }
+                            aria-pressed=move || active().to_string()
+                            on:click=move |_| restart(drill, mode)
+                        >
+                            <span class="ft-mode-name">{name}</span>
+                            <span class="ft-mode-hint">{hint}</span>
+                        </button>
+                    }
+                })
+                .collect_view()}
+        </div>
+        <div class="ft-stage" aria-live="polite">
+            {move || drill.with(|s| stage_view(drill, s.as_ref()))}
+        </div>
+    }
+}
+
 #[component]
 pub fn FiberTrainer() -> impl IntoView {
-    let drill: DrillSignal = RwSignal::new(None);
     view! {
         <Title text="TIA-598 Color Code Trainer - Qompass AI" />
         <section class="page">
@@ -501,32 +533,7 @@ pub fn FiberTrainer() -> impl IntoView {
                 </header>
                 <section class="study-section">
                     <p class="band-label">"PICK A DRILL"</p>
-                    <div class="ft-modes" role="group" aria-label="Choose a drill">
-                        {MODES
-                            .iter()
-                            .map(|&(mode, name, hint)| {
-                                let active = move || {
-                                    drill.with(|s| s.as_ref().map(|d| d.mode)) == Some(mode)
-                                };
-                                view! {
-                                    <button
-                                        type="button"
-                                        class=move || {
-                                            if active() { "ft-mode is-active" } else { "ft-mode" }
-                                        }
-                                        aria-pressed=move || active().to_string()
-                                        on:click=move |_| restart(drill, mode)
-                                    >
-                                        <span class="ft-mode-name">{name}</span>
-                                        <span class="ft-mode-hint">{hint}</span>
-                                    </button>
-                                }
-                            })
-                            .collect_view()}
-                    </div>
-                    <div class="ft-stage" aria-live="polite">
-                        {move || drill.with(|s| stage_view(drill, s.as_ref()))}
-                    </div>
+                    <TrainerDrills />
                 </section>
                 <section class="study-section">
                     <p class="band-label">"THE SEQUENCE"</p>

@@ -23,7 +23,7 @@
 /// compilation only; JavaScript eval stays forbidden.
 #[cfg(feature = "ssr")]
 const CONTENT_SECURITY_POLICY: &str = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' \
-    'sha256-ErLwLzrp0nVL4JLFLg4KRpX9lYoIOvcxQy36WvA5dGA=' \
+    'sha256-wPIO+TI8cXP4Sh8ke0MT/MJalUobgfA9G1qLB/rr89Q=' \
     'sha256-2e+rGxtst+bbxdLf6Dp32aL0uyPdikvr0awq53hVU58=' \
     'sha256-PEoA+SZ6ZbFCusLsUEMftpXvTp6Abhw9kvgQnCC8l3U=' \
     'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; \
