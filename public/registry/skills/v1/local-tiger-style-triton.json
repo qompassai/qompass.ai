@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-tiger-style-triton",
+    "dir_name": "local-tiger-style-triton",
+    "home": "custom-skills",
+    "description": "Write or review Triton kernels in Matt's Tiger Style: safety-first Triton standard with explicit kernel contracts, bounded autotuning, and a PyTorch reference as the spec. Use when writing, regenerating, refactoring, reviewing, or debugging Triton (@triton.jit) kernels — especially local AI work on primo (RTX 4070 Laptop 8 GB + RTX A6000 eGPU): rose serving support kernels and SFT/training utilities. Toolchain pairing: host Python follows the Python guide; there is no dedicated LSP or DAP for the Triton DSL itself. Covers constexpr block-size contracts, pointer-dtype and masking discipline, named grid bounds, frozen production configs (autotune-at-import in a serving path is a defect), tl.dot precision flags stated per kernel, float-atomic determinism fences, and half-adversarial shape/dtype tests. Trigger keywords: Triton, @triton.jit, tl.dot, tl.atomic_add, autotune, constexpr, BLOCK, num_warps, fused kernel.",
+    "version": "ce00c9d8f5b6",
+    "content_sha256": "ce00c9d8f5b6af6139677810c384acb83e2e944de76b34395cb0eef2690e6e5b",
+    "token_cost": {
+      "body": 2716,
+      "references": 9798,
+      "total": 12514
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "c932266627f6a37ab3c59c547ef7c9b97698a105ada1c5f104b5fd7590e8f687",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "ce00c9d8f5b6af6139677810c384acb83e2e944de76b34395cb0eef2690e6e5b",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

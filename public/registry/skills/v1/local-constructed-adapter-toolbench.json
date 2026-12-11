@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-constructed-adapter-toolbench",
+    "dir_name": "local-constructed-adapter-toolbench",
+    "home": "custom-skills",
+    "description": "Build closed-form, zero-gradient adapters (the Qwen4 census's most reproducible artefact class): capture final hidden states from a locally served model, solve detector vectors by ridge regression and compose them with per-class token masks into an lm_head LoRA; extract contrast (CAA diff-of-means) probe vectors with a permuted-label null shipped inside the artefact; construct FP64 Woodbury null-space rank-1 updates that steer one behaviour while preserving a named set. Every artefact banks with its construction record and is admitted only through a rebuild gate that re-runs the construction byte-identically. Zero-dependency Rust CLI (catb). Use when a behaviour looks linearly readable from hidden states (language/script steering, refusal measurement, feature probing) and a training run would be heavier, less reproducible machinery than the effect needs. Refusal-class probes are measurement only — no removal-class artefact is built. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
+    "version": "205620265e80",
+    "content_sha256": "205620265e804d7cbeef5425daecfa57caad8d2f78e7c3f85097bc4e6eefdd53",
+    "token_cost": {
+      "body": 2141,
+      "references": 0,
+      "total": 2141
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "fc96b2efe58691dd2ab2c8fdf64e017bf9d95f67e8337cdd411d21d9835375f4",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "205620265e804d7cbeef5425daecfa57caad8d2f78e7c3f85097bc4e6eefdd53",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-tiger-style-gdscript",
+    "dir_name": "local-tiger-style-gdscript",
+    "home": "custom-skills",
+    "description": "Write or review GDScript code in Matt's Tiger Style: safety-first GDScript standard with explicit contracts, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging GDScript - especially gameplay logic, tools, and data code in Godot 4 projects that must behave identically in the editor and in exported builds. Toolchain pairing: the Godot editor's built-in language server for LSP (TCP, port from GDScript_Port, default 6005), gdformat for formatting and gdlint for linting (both from the godot-gdscript-toolkit; neither is installed on the reference machine, so format/lint gates there are honestly absent), and the Godot editor's built-in DAP server (default port 6006) for debugging. Covers static-typing discipline, assert-is-debug-only validation, bounded frame work and loops, signal and scene-tree ownership, and half-adversarial test splits. Trigger keywords: GDScript, Godot 4, class_name, signals, _process, typed arrays, gdformat, queue_free.",
+    "version": "e5c9cde089cf",
+    "content_sha256": "e5c9cde089cf7e81da5a6aa0f4b8800b576a73508077eb442a08643a6f49aa33",
+    "token_cost": {
+      "body": 1438,
+      "references": 10290,
+      "total": 11728
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "independent",
+        "supporting-families": "2",
+        "maturity": "corroborated"
+      }
+    },
+    "history": [
+      {
+        "version": "8145be07d37d358ac42a4ec26ee73cb7d1dde36d1201b631362fcb5a7474e160",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "e5c9cde089cf7e81da5a6aa0f4b8800b576a73508077eb442a08643a6f49aa33",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

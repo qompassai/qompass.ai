@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-tiger-style-html",
+    "dir_name": "local-tiger-style-html",
+    "home": "custom-skills",
+    "description": "Write or review HTML documents in Matt's Tiger Style: safety-first HTML standard with explicit document contracts, validation as a gate, bounded document weight, and disciplined semantics. Use when writing, regenerating, refactoring, reviewing, or debugging HTML - especially hand-authored pages, templates that render to complete documents, and generated markup. Toolchain pairing: vscode-html-language-server (html_ls) for LSP, superhtml for strict spec validation, its LSP, and formatting, Firefox Debug Adapter; the Nu Html Checker (vnu) is the validation gate, with htmlhint and html-validate for accessibility lint. Covers contract-first document structure, landmarks and heading order, alt text as the null discipline of images, output encoding by context, CSP-compatible markup, forms as the state boundary, and half-adversarial test splits. Trigger keywords: doctype, landmarks, alt text, escaping, CSP, dialog, popover, form validation, semantic elements, target blank, iframe sandbox.",
+    "version": "43368e10aa98",
+    "content_sha256": "43368e10aa98de12342959ca4022aa0ba7a56583f82fc8e1f1d925ac014da2b0",
+    "token_cost": {
+      "body": 1513,
+      "references": 16772,
+      "total": 18285
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "bab202253084865941b7525d9b2fb861a1020eb97106a29ccd7124776a5c8665",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "43368e10aa98de12342959ca4022aa0ba7a56583f82fc8e1f1d925ac014da2b0",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

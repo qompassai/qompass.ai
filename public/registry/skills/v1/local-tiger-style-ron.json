@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-tiger-style-ron",
+    "dir_name": "local-tiger-style-ron",
+    "home": "custom-skills",
+    "description": "Write or review RON (Rusty Object Notation) documents and their Rust loaders in Matt's Tiger Style: safety-first standard treating RON as a typed contract format for the Serde data model, with schema-first discipline, bounded parsing, and deterministic emission. Use when writing, regenerating, reviewing, or debugging .ron configuration files, game/engine data, fixtures, or the Rust code that loads them. Toolchain pairing: ron-lsp for LSP (diagnostics, hover, completion); no formatter is catalogued in Diver for RON - canonical formatting is the ron crate's PrettyConfig output; no DAP - a data format has no debugger. Covers explicit struct names and field names over positional guessing, missing-vs-None-vs-default discipline, extension flags (implicit_some, unwrap_newtypes) as named contract decisions, duplicate-key and trailing-content rejection, bounded input sizes and nesting depth, and half-adversarial test splits. Trigger keywords: RON, Rusty Object Notation, ron crate, PrettyConfig, implicit_some.",
+    "version": "4c13c7342c9f",
+    "content_sha256": "4c13c7342c9f07820082addc8627967c2d403dbc787e477b10f513a939b88c6f",
+    "token_cost": {
+      "body": 1463,
+      "references": 10623,
+      "total": 12086
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "3b6553da92478fb2cf9f45424eaa5cc10fb1b2267c1662836d04279ad11dc88d",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "4c13c7342c9f07820082addc8627967c2d403dbc787e477b10f513a939b88c6f",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

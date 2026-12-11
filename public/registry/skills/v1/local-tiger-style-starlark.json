@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-tiger-style-starlark",
+    "dir_name": "local-tiger-style-starlark",
+    "home": "custom-skills",
+    "description": "Write or review Starlark (.bzl, BUILD, WORKSPACE, MODULE.bazel) in Matt's Tiger Style: safety-first standard for a deterministic, hermetic configuration language - explicit load graphs, bounded evaluation, and fail-fast contracts. Use when writing, regenerating, refactoring, reviewing, or debugging Starlark - especially Bazel build logic, macros, and rules. Toolchain pairing: bzl and starlark language servers (both catalogued in Diver) for LSP, buildifier for formatting and linting; no DAP applies - Starlark is an evaluation language, not a debuggable process. Covers spec-vs-Bazel dialect discipline (32-bit ints, no floats, no recursion), frozen globals and load-time mutation rules, fail() as the only error channel, depset/provider layering as Bazel API (not language), deterministic evaluation, and half-adversarial tests (buildifier lint-clean plus starlark-rust eval smoke with negative cases). Trigger keywords: buildifier, bazel, depset, fail(), load(), frozen, MODULE.bazel, .bzl macro, hermetic.",
+    "version": "fdd572e09e17",
+    "content_sha256": "fdd572e09e171a1cb43a60e81afff5d42203e7ba21db5d00b5d0e00d0ccac299",
+    "token_cost": {
+      "body": 1411,
+      "references": 10516,
+      "total": 11927
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "4f63e402470fc6b86b17fdd8484293454b73b43530388f349b3861fdda14a8c6",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "fdd572e09e171a1cb43a60e81afff5d42203e7ba21db5d00b5d0e00d0ccac299",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

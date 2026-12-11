@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-tiger-style-opengl",
+    "dir_name": "local-tiger-style-opengl",
+    "home": "custom-skills",
+    "description": "Write or review OpenGL / OpenGL ES host code in Matt's Tiger Style: safety-first standard for GL 3.3/4.x core profile and GLES 3.x: context creation as an explicit contract, core-profile-only new code, KHR_debug callbacks as the wired error channel, bind-to-modify discipline with named VAO/VBO ownership, per-frame draw-call and state-change budgets, no per-frame allocation in render loops. Use when writing, regenerating, refactoring, reviewing, or debugging OpenGL or GLES — especially legacy/interop paths, studied-game GL state reading under static-only RE rules, emulation-adjacent rendering, and tooling viewports where Vulkan/WGSL are overkill. Toolchain pairing: host code follows the C/C++ guides; GLSL sources follow the GLSL guide; frame debugging is RenderDoc and apitrace, both present on primo. Covers the when-NOT-to-choose-GL rule, driver-variance determinism limits, and half-adversarial test splits. Trigger keywords: opengl, gles, gl_core, khr_debug, bind-to-modify, apitrace, renderdoc.",
+    "version": "fe82d9b9f8e5",
+    "content_sha256": "fe82d9b9f8e5e3c086811f13f2dc450bebad240eb0882fa2848234678b036033",
+    "token_cost": {
+      "body": 1753,
+      "references": 6528,
+      "total": 8281
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "6567e29171053f3d1d8577f39c6860083a30cd51530a4c140575f906f8c5789a",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "fe82d9b9f8e5e3c086811f13f2dc450bebad240eb0882fa2848234678b036033",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-tiger-style-proto",
+    "dir_name": "local-tiger-style-proto",
+    "home": "custom-skills",
+    "description": "Write or review Protocol Buffers schemas in Matt's Tiger Style: safety-first standard treating .proto files as wire contracts with explicit presence semantics, reserved-number discipline, and bounded message shapes. Use when writing, regenerating, reviewing, or debugging .proto schemas, buf workspaces, or generated-code boundaries. Toolchain pairing: proto for LSP (per Diver's LANG_TODO tracker; server support for proto is young, so the compiler is the gate), buf format for formatting (clang-format also catalogued in Diver), buf lint and protolint for linting; no DAP - a schema language has no debugger. Covers proto3 house dialect with editions awareness, field-number allocation and reservation, implicit vs explicit presence, packed repeated fields, map and oneof discipline, breaking-change gates with buf breaking, and half-adversarial test splits. Trigger keywords: proto3, editions, field number, reserved, oneof, buf lint, buf breaking, protoc, wire compatibility.",
+    "version": "54a99fdd65eb",
+    "content_sha256": "54a99fdd65eb7aa0d2982e2e8857a0a628c84aa7496ea0204dc78d1484edc674",
+    "token_cost": {
+      "body": 1410,
+      "references": 12169,
+      "total": 13579
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "aeeee15108d87d98295b2884f3a3611ab6e03960fb60426c20c637e459d3c61a",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "54a99fdd65eb7aa0d2982e2e8857a0a628c84aa7496ea0204dc78d1484edc674",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-improve-ui-motion",
+    "dir_name": "local-improve-ui-motion",
+    "home": "custom-skills",
+    "description": "Read-only audit of UI motion on Slint surfaces (torogao apps, MoonDeep mobile, rig editor, workbench) that emits brief-grade execution plans. Modes: audit (fix what is badly built), find (places that do not animate but should, via the frequency/purpose/speed/function gate; mandatory rejected-candidates section), remove (motion that should not exist — decorative, redundant, high-frequency, OE-1b-violating — never executed by the audit), measure (the record→recheck loop: capture realised motion as frame bursts and contact sheets, rank defects by frame cost, tune constants, re-measure to closure). Trigger when Matt asks to \"audit the UI motion\", \"improve the animations in this app\", \"what should animate here\", \"make this feel better\", \"this feels over-animated / tone down the motion\", \"measure the running app's motion\", \"how does this actually animate\", or wants a roadmap of motion fixes across a Slint surface rather than a single-diff review (that gate is local-review-ui-motion).",
+    "version": "342c491cd99b",
+    "content_sha256": "342c491cd99bea834ed21343366cb414d0f60e12c9c915133a484b639fb4dca9",
+    "token_cost": {
+      "body": 5198,
+      "references": 7782,
+      "total": 12980
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "3bd712e1b06d07e9e6c415193c8bf997fc366fff1b72d8540256ada568b5fb50",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "342c491cd99bea834ed21343366cb414d0f60e12c9c915133a484b639fb4dca9",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

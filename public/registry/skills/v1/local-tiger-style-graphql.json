@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-tiger-style-graphql",
+    "dir_name": "local-tiger-style-graphql",
+    "home": "custom-skills",
+    "description": "Write or review GraphQL schemas and operations in Matt's Tiger Style: safety-first standard treating the schema as the contract (GraphQL specification, October 2021) with schema-first discipline, bounded execution, and deliberate nullability. Use when writing, regenerating, reviewing, or debugging GraphQL SDL, executable documents (queries, mutations, subscriptions), persisted operations, or client-generated types. Toolchain pairing: graphql-lsp (graphql-language-service-server) for LSP with .graphqlrc schema association, prettier for formatting; no DAP - a schema language has no debugger. Covers non-null-by-meaning nullability, bounded pagination with enforced page-size ceilings, depth and complexity limits at the server, input objects over argument sprawl, deprecation over deletion, error payloads as data, introspection policy, and half-adversarial test splits. Trigger keywords: SDL, schema, resolver, nullability, pagination, persisted query, introspection, federation, codegen, @deprecated.",
+    "version": "b4333997bf4b",
+    "content_sha256": "b4333997bf4bfd4c1aea94a3df6cd7f1ecca01771adb09b9080c2bcb27a944ba",
+    "token_cost": {
+      "body": 1324,
+      "references": 13881,
+      "total": 15205
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "50c7d3825a5a3dfd0d72138248d3c9258ecf7a9bdf0b455600b54f862060fb95",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "b4333997bf4bfd4c1aea94a3df6cd7f1ecca01771adb09b9080c2bcb27a944ba",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

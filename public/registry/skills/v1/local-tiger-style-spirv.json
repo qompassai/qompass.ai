@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-tiger-style-spirv",
+    "dir_name": "local-tiger-style-spirv",
+    "home": "custom-skills",
+    "description": "Write or review SPIR-V build pipelines in Matt's Tiger Style: safety-first standard treating SPIR-V as the estate's frozen shader interchange artefact between authoring languages and consumers. Use when writing, regenerating, refactoring, reviewing, or debugging shader build steps, .spv artefacts, or shader provenance records - especially the deterministic, hashed shader builds the scene-spec pipeline (D-1397) freezes. Toolchain pairing: glslangValidator / glslc as front ends, spirv-val as the hard validation gate, spirv-opt with a named ordered pass list, spirv-cross for cross-compilation and reflection, spirv-dis / spirv-as for inspection. Covers provenance manifests (source hash, compiler + version, flags, target env), capability/extension declaration, reflection-verified interfaces, pinned bounded optimization, byte-identical rebuilds, and half-adversarial module tests. Trigger keywords: SPIR-V, spirv, spirv-val, spirv-opt, spirv-cross, spirv-dis, glslangValidator, glslc, target env.",
+    "version": "e631e27c68d4",
+    "content_sha256": "e631e27c68d497000c66332b9aa4867a212d2ef95269a5e260eecc977e06d18e",
+    "token_cost": {
+      "body": 1967,
+      "references": 6185,
+      "total": 8152
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "67696abd3be37bbab0d7aeaae0d0547f0627d608096efea274c47b978949515c",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "e631e27c68d497000c66332b9aa4867a212d2ef95269a5e260eecc977e06d18e",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-review-ui-motion",
+    "dir_name": "local-review-ui-motion",
+    "home": "custom-skills",
+    "description": "Block/Approve gate for application-UI motion in Slint: review .slint diffs (menus, panels, sheets, toasts, drawers, in torogao apps, MoonDeep mobile, the rig editor, the desktop workbench) against ten motion standards with exact Slint values — frequency gate (never animate keyboard-initiated actions), sub-300ms duration budgets, strong ease-out cubic-bezier tokens, no ease-in on UI, no transform-scale from 0%, trigger-anchored transform-origin, interruptible animate blocks over Timer loops, render-only properties, reduced-motion honoured, OE-1b flicker safety. Also judges realised-motion evidence when supplied: frame-burst contact sheets compared against the motion the diff declares (realised duration, dropped frames, drift tails, luminance swings). Trigger when Matt asks to review UI animation, check a Slint transition or easing, gate motion in an app screen, or audit durations in a diff. NOT character animation — that is local-animate-a-character; NOT animated text — that is local-kinetic-ui.",
+    "version": "10413b68b164",
+    "content_sha256": "10413b68b164cd0ab5f3d9bea0f403ea75b7fea18231e740b2b188755fce75d9",
+    "token_cost": {
+      "body": 4874,
+      "references": 6765,
+      "total": 11639
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "8347bf175013a5cc83c099a61e5719e3d188878e01302f0a8619ec64b0b5a0b6",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "10413b68b164cd0ab5f3d9bea0f403ea75b7fea18231e740b2b188755fce75d9",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

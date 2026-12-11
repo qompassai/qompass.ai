@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-tiger-style-vimdoc",
+    "dir_name": "local-tiger-style-vimdoc",
+    "home": "custom-skills",
+    "description": "Write or review Vim help files (vimdoc) in Matt's Tiger Style: safety-first standard for plugin documentation with a verified tag graph, bounded width, and deterministic indexes. Use when writing, regenerating, reviewing, or debugging doc/*.txt help files, help tags, or plugin documentation for Vim or Neovim. Toolchain pairing: vimdoc-language-server for LSP (catalogued in Diver; binary not installed on the reference machine at verification time), :helptags in Vim/Neovim as the index gate; no formatter is catalogued for vimdoc - the 78-column format and the modeline discipline in this guide are the format. No DAP - a document format has no debugger. Covers tag grammar and namespacing, the link graph as an assertion system, section anatomy, code blocks, the tw=78 modeline footer, Neovim's strict vimdoc subset, and half-adversarial test splits (duplicate tags, dead links, width violations). Trigger keywords: vimdoc, help file, doc/*.txt, helptags, *tag*, |link|, ft=help.",
+    "version": "e2537ba7f047",
+    "content_sha256": "e2537ba7f0476063671cab755e50fd810cb472b53f65d3f4878ac515a7a3cc51",
+    "token_cost": {
+      "body": 1309,
+      "references": 8192,
+      "total": 9501
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "dbe9ec2f8b0e7cd6d748800cf164537ebd4940bf0909844c2a8f357c6eff3c22",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "e2537ba7f0476063671cab755e50fd810cb472b53f65d3f4878ac515a7a3cc51",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

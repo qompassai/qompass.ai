@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-tiger-style-hcl",
+    "dir_name": "local-tiger-style-hcl",
+    "home": "custom-skills",
+    "description": "Write or review HCL configuration in Matt's Tiger Style: safety-first HCL2 standard with explicit contracts, validation blocks, bounded blast radius, and disciplined state ownership. Use when writing, regenerating, reviewing, or debugging HCL - especially OpenTofu/Terraform modules, Nomad job specs, and Packer templates. Toolchain pairing: nomad-lsp for LSP over Nomad-flavoured HCL (terraform-ls is Diver's server for the terraform filetype), terraform fmt / tofu fmt for canonical formatting (hclfmt for plain .hcl files), tflint catalogued as the Terraform linter; no DAP - a configuration language has no debugger. Covers typed variables with validation as the contract, count vs for_each discipline, sensitive and ephemeral value handling, provider and module version pinning with lock files, plan-before-apply as the gate, and half-adversarial test splits. Trigger keywords: HCL, Terraform, OpenTofu, tofu, variable validation, for_each, state, backend, sensitive, provider lock.",
+    "version": "f50439eb4b24",
+    "content_sha256": "f50439eb4b244cfec17e1c042289ffa949adab48d33a176ff89b881b8e6f824c",
+    "token_cost": {
+      "body": 1235,
+      "references": 12625,
+      "total": 13860
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "011d7aec9fb84647a2c8c7b25e2e1a17e7c08217efe22ee16bd4d7c05bf899e3",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "f50439eb4b244cfec17e1c042289ffa949adab48d33a176ff89b881b8e6f824c",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

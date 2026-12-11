@@ -1,10 +1,10 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-10T21:26:00Z",
+    "generated_at": "2026-12-11T02:25:00Z",
     "census_tool": "gunsmith",
     "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:f46cdb137107648bc9ca9409a1c9881918f2e26d8e93c323e899dea43096c00f"
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
   },
   "entries": [
     {
@@ -96,10 +96,18 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-assetripper-rung",
+      "description": "Extract and census a held Unity title for clean-room remake work. Since 2026-12-02, the default extraction and census path is the estate-native bundle-native crate on primo; the AssetRipper rung (AssetRipper 2.0.0 binary, headless, web-API driven) is retained as the differential oracle (payloads of record, texture-codec differential). The rung produces a deterministic census of every bundle/SerializedFile object (per-collection, per-class, script identities resolved), a UnityProject primary-content export, and the spec-registered payloads. The asset-side complement to the native IL2CPP rung (D-1202): this rung reads serialized data; that one reads native code. Gated batch job under the primo heavy-compute policy, not an MCP tool. AssetRipper is GPL-3.0: tool use against RE material only, never linked into or shipped with estate code. Trigger keywords: assetripper, bundle-native, unity bundle census, hypnosis card tables, gdbox xml tables, unity asset export rung.",
+      "version": "4fa99a1ed0e9",
+      "content_sha256": "4fa99a1ed0e98593cd23b2d62a46e5cb0e52a375baf53566086dc801b280eda0",
+      "token_cost": 3249,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-bacchetta",
       "description": "Work on Bacchetta, Qompass AI's remote device provisioning MCP server (ai.qompass/bacchetta): device inventory and diagnostics across Android, Windows and iOS, package install/update and reboot only through the pure decide() operator-approval gate, and a real iOS MDM (check-in, command queue, SCEP identity, APNs push). Use when editing bacchetta code, docs or tests, adding a bacchetta_* tool, exercising the gate, checking STAGE0/STAGE1 fences, or syncing its version surfaces. Trigger keywords: bacchetta, ai.qompass/bacchetta, device provisioning, MDM, operator approval gate, BACCHETTA_HOME.",
-      "version": "528d49163285",
-      "content_sha256": "528d491632850e64ef86ff99fddc798f9c1f20b4028882ed4b8d3b727239bb74",
+      "version": "e02e3335abdc",
+      "content_sha256": "e02e3335abdcea94bd3c2fc9c8e3f8ea4f27e3e0d78b5213be27e59a790b29fe",
       "token_cost": 784,
       "verification": "well-formed"
     },
@@ -125,6 +133,14 @@
       "version": "d29e8146ee9c",
       "content_sha256": "d29e8146ee9ca50819d0a358b2f2bc6423521bcefb37dc907c7b9a9bd0ee47af",
       "token_cost": 4082,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-bundle-native-reader",
+      "description": "Read Unity asset bundles with the estate's clean-room Rust reader (bundle-native, D-1220; rung 2 D-1222): UnityFS container parsing, SerializedFile parsing, a deterministic census, TextAsset extraction, MonoBehaviour values via type trees, IL2CPP stripped-tree recovery (MonoScript identity joined to il2cpp-index field layouts, values decoded), and Mono serialized-values recovery (rung 3: field layouts synthesized from the shipped Managed assemblies' ECMA-335 metadata, values decoded) — proven on held titles. Since 2026-12-02 this crate is the estate's default Unity extraction and census path: mesh vertex-geometry export, and Cubism clip-curve export are landed on the rung 1–4 surface. Use when a Lane D title's serialized values are needed, when a bundle census is wanted, or when extending the reader. Trigger keywords: bundle-native, unityfs reader, serializedfile, monobehaviour values, il2cpp stripped tree recovery, monoscript join, mono serialized values, ecma-335 metadata layout, clip-export.",
+      "version": "fb9ead7f8bec",
+      "content_sha256": "fb9ead7f8becf092d1c901c7b2e98ddd855c0aac652b40d23a8767c91bd311ea",
+      "token_cost": 4016,
       "verification": "well-formed"
     },
     {
@@ -165,6 +181,14 @@
       "version": "2c6aa7700c41",
       "content_sha256": "2c6aa7700c4104ed5607264e5cd1856d3ab043eab4ce4ae7b2a00719d8ddcc00",
       "token_cost": 3153,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-constructed-adapter-toolbench",
+      "description": "Build closed-form, zero-gradient adapters (the Qwen4 census's most reproducible artefact class): capture final hidden states from a locally served model, solve detector vectors by ridge regression and compose them with per-class token masks into an lm_head LoRA; extract contrast (CAA diff-of-means) probe vectors with a permuted-label null shipped inside the artefact; construct FP64 Woodbury null-space rank-1 updates that steer one behaviour while preserving a named set. Every artefact banks with its construction record and is admitted only through a rebuild gate that re-runs the construction byte-identically. Zero-dependency Rust CLI (catb). Use when a behaviour looks linearly readable from hidden states (language/script steering, refusal measurement, feature probing) and a training run would be heavier, less reproducible machinery than the effect needs. Refusal-class probes are measurement only — no removal-class artefact is built. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
+      "version": "205620265e80",
+      "content_sha256": "205620265e804d7cbeef5425daecfa57caad8d2f78e7c3f85097bc4e6eefdd53",
+      "token_cost": 2141,
       "verification": "well-formed"
     },
     {
@@ -288,6 +312,22 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-face-plausibility-gate",
+      "description": "Gate animated or rigged faces on anatomical possibility: a vision evaluator answers a five-item checklist — singularity, layer order, positional possibility, state possibility, temporal consistency — on crops taken from the FINAL encoded artifact at viewing size and at ≥6x, including expression extremes and mid-transition frames. Catches the failures the Owner's eye catches instantly: eyelids floating above the eyes, ghost pupils — configurations no real lid/iris/sclera arrangement can produce. One impossibility fails the artifact outright, regardless of other scores. Complements local-face-state-measurement (where things are), the D-216 face-legibility gate, and the D-221 expected-vs-seen doctrine. Use before delivering any animated, rigged, or composited face — avatar rigs, idle strips, img2video output. Trigger keywords: plausibility, impossible eyes, superimposed, ghost eye, doubled pupil, lid above the eye, detached lid, face gate, pre-delivery.",
+      "version": "b112c1da3df3",
+      "content_sha256": "b112c1da3df3da7ff095b0ebb39c7e072f4736676914c5bcd423ada9dad261a0",
+      "token_cost": 4651,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-face-state-measurement",
+      "description": "Measure and gate generated character faces deterministically: the face-state metric set (lid aperture per eye, iris centroid fx/fy, crossing displacement, heart-pupil mass/solidity, pupil-visibility grade, mouth and fluid census), the grid-read manual method with automated-segmentation warning, the display-size small-read gate (wink test, pupil findability, set differentiation), the candidate selection protocol (measure all, reject by spec, name runner-up and swap condition), and the failure-mode diagnosis table mapping wrong reads to channel cause and recipe fix. The 3D method of record: panelbar / key-travel on the 56-key Fac_ panel. Companion to local-nsfw-face-states, which owns the state specs. Use when selecting keepers from a generation series, reviewing face candidates, or diagnosing why a face reads wrong. Trigger keywords: face measurement, aperture, iris centroid, heart mass, small read, 480px, wink test, candidate selection, face gate, panelbar, key travel, Fac_ panel, 3D face measurement.",
+      "version": "a51491ce0089",
+      "content_sha256": "a51491ce0089279d3dd6009f6b9af383bc5dc33fe250004daeb5b77a2e218ee9",
+      "token_cost": 2516,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-fathom",
       "description": "Drive fathom, the estate's reverse-engineering MCP server, from its /opt install: profile-based tool surfaces (core 14 tools by default; apple/art/games/ghidra/js/managed/media/observe/web packs; full = 271 tools), the folded-in model-intake gates (scan_gguf_artifact, scan_model_artifact), and the handshake discipline for its modern-era-only rmcp face. Use when a lane needs fathom's census, extraction, disassembly, or intake-scan tools, or needs to know which profile a surface lives in. Trigger keywords: fathom, fathom serve, --profile, scan_gguf_artifact, scan_model_artifact, tools/list census.",
       "version": "9e07f446a3b6",
@@ -320,6 +360,46 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-firebase-ai-logic-basics",
+      "description": "Integrates Firebase AI Logic (formerly Vertex AI for Firebase) into mobile and web apps (Android, iOS, Web, and Flutter) to call Gemini models from client code. Use when provisioning or initializing Firebase AI Logic, or adding Gemini features to an app: text generation, multimodal input, chat, streaming, structured output, hybrid on-device inference, App Check protection, or switching models with Remote Config.",
+      "version": "cc01d54d8242",
+      "content_sha256": "cc01d54d82427b0ccb0cc746ff5b4d393cba751e3471c5cdf83d83d20078f0a6",
+      "token_cost": 16192,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-firebase-basics",
+      "description": "Provides foundational Firebase CLI setup, CLI installation, version checks (`firebase-tools@latest --version`), CLI login (including --no-localhost), project creation, project selection (`firebase use`), and app config file downloads (`google-services.json`, `GoogleService-Info.plist`). Use ONLY for CLI login, project creation/switching, or downloading app config files. Don't use for Firebase Hosting deploy, Firestore, Auth, App Hosting, Data Connect, Crashlytics, or Remote Config.",
+      "version": "ae8c68583408",
+      "content_sha256": "ae8c68583408a215ed0746369399136a4c1bf1ae20dd0e0321a359b111787da9",
+      "token_cost": 15207,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-firebase-firestore",
+      "description": "Sets up, manages, queries, and configures Cloud Firestore databases (Standard/Enterprise edition), including data modeling, security rules, indexes, and SDK integrations (Web, Admin, Python, iOS, Android, Flutter). Use when adding or migrating app databases, creating/listing Firestore databases, defining data models/indexes, writing SDK queries, or integrating Firestore SDKs. For authoring or modifying Firestore Security Rules (firestore.rules), delegate to the firestore-rules-author subagent if subagent delegation is available, or use firestore-rules-creation otherwise. Don't use for Data Connect, BigQuery, or standalone Hosting, Auth, Storage/GCS, Crashlytics, or Functions tasks.",
+      "version": "73c95320f2ea",
+      "content_sha256": "73c95320f2ea6af5e159e18a31decb5f13f32a7831bfd885eb068f5e792283b5",
+      "token_cost": 18051,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-firebase-security-rules-auditor",
+      "description": "Audits Firebase (Firestore, Cloud Storage) security rules for vulnerabilities, privilege escalation, role bypasses, create vs update inconsistencies, resource exhaustion, type safety, size limits, and hasOnly ownership checks. Use when auditing/reviewing rules, running red-team rule assessments, or scoring against auditor checklists. Don't use for Firebase CLI (login, deploy), Auth, Crashlytics, Remote Config, or database queries.",
+      "version": "5544b5141e65",
+      "content_sha256": "5544b5141e6569a00c5f72db72687bf97e2051c7420b901ac42a1e387a1c3fd6",
+      "token_cost": 1045,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-firestore-rules-creation",
+      "description": "Designs, authors, refactors, and hardens production-grade Cloud Firestore Security Rules (firestore.rules). IMPORTANT: If subagent delegation AND the firestore-rules-author subagent are available in your environment, delegate authoring firestore.rules to the firestore-rules-author subagent. If subagent delegation is unavailable (e.g. not enabled in the IDE), firestore-rules-author is not installed, or you are running inside firestore-rules-author, follow this skill directly.",
+      "version": "e94bb2d51c48",
+      "content_sha256": "e94bb2d51c48a1deb5a67f985a2eed02237a216a6ca380d51104ece0f12b0436",
+      "token_cost": 7639,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-flow-agent",
       "description": "Work on phlow, Matt''s agent runtime (Rust workspace; legacy Python tree is history): bounded planner→coder→reviewer workflows with a shared safe runtime for CLI, TUI, MCP, and the A2A face, plus operator-approved checks. Use when editing phlow crates or its MCP surface (the seven flow_* tools), the legacy Python tree, or when debugging the flow↔rose MCP/editor link.",
       "version": "60e8dc178734",
@@ -333,6 +413,14 @@
       "version": "ce05e39441dc",
       "content_sha256": "ce05e39441dcaf24450ba93a27469d8e8aeea56f940b4e3f5ac5d3d8c8ebeaa2",
       "token_cost": 4707,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-game-intake",
+      "description": "Intake studied games into the NTRanch RE tree on primo: hash-before-extract into one per-game directory per title, a manifest line per job, Downloads and bulk-directory sweeps classified fail-closed, hash-dedupe verdicts on re-homed pairs, a two-layer engine census, version pairs flagged for mechanics diffing, and a mechanical pick for the follow-on extraction pilot. Reference material only: knowledge transfers, assets never ship. Use when new game archives or loose builds land in Downloads or an unknown bulk directory, when re-homing a title already in the tree, when censusing the RE tree by engine, or when reporting an intake pass. Trigger keywords: game intake, RE tree intake, downloads sweep, archive extraction pipeline, hash dedupe, engine census.",
+      "version": "9d69dddff183",
+      "content_sha256": "9d69dddff18370f87319ab21acecd4d40935f92468b9335bb219c56f31979c6b",
+      "token_cost": 2993,
       "verification": "well-formed"
     },
     {
@@ -386,9 +474,9 @@
     {
       "name": "local-gumroad-census-tools",
       "description": "Pure-Rust structural censuses for the three container formats the extraction programme meets in third-party/asset-pack material: .blend (incl. gzip-compressed), binary FBX (all field-width generations), and .unitypackage. Use when triaging a .blend, .fbx, or .unitypackage before deciding which extraction rung opens it — counts and structure only, no Blender, no FBX SDK, no Unity, payloads never parsed.",
-      "version": "9bdec06d7ad2",
-      "content_sha256": "9bdec06d7ad2e7daa634f51fb43bac80ef4c443985eb0469f4d73688fa011a6a",
-      "token_cost": 1060,
+      "version": "7322e3b41320",
+      "content_sha256": "7322e3b4132080d57a0bc21ed5a60f731617765255d3f456d6523519bcc4ab60",
+      "token_cost": 1227,
       "verification": "well-formed"
     },
     {
@@ -424,11 +512,27 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-img-video-mesh-pipeline",
+      "description": "Convert a locked design view, a TRELLIS.2 blockout, or video frames into a gated, animatable canonical GLB through torogao-meshfit: S0 fail-closed intake/freeze, per-part topology disposition, skeleton fitting by hash-bound anchor sets, weight transfer, canonical morph carry-over, and the gate battery (identity, Chamfer, bend battery, export census, twin-run).",
+      "version": "1267c5d67c84",
+      "content_sha256": "1267c5d67c84a6df8972548bd7a25118f66d442c7f6adcfeaf332957a9794ac2",
+      "token_cost": 6558,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-img2video-pipeline",
       "description": "Produce short anime-style clips the way Sky's \"Zucker Wars\" was made: styled stills first, image-to-video second, disciplined finishing third, across paid APIs, free tiers, and local models, with the provider chosen per shot instead of by habit.",
       "version": "7f13099c800c",
       "content_sha256": "7f13099c800cc59c8065404fa2067ac9119afa2b4d8c9c0cd1a4ed8c3bc574df",
       "token_cost": 8902,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-improve-ui-motion",
+      "description": "Read-only audit of UI motion on Slint surfaces (torogao apps, MoonDeep mobile, rig editor, workbench) that emits brief-grade execution plans. Modes: audit (fix what is badly built), find (places that do not animate but should, via the frequency/purpose/speed/function gate; mandatory rejected-candidates section), remove (motion that should not exist — decorative, redundant, high-frequency, OE-1b-violating — never executed by the audit), measure (the record→recheck loop: capture realised motion as frame bursts and contact sheets, rank defects by frame cost, tune constants, re-measure to closure). Trigger when Matt asks to \"audit the UI motion\", \"improve the animations in this app\", \"what should animate here\", \"make this feel better\", \"this feels over-animated / tone down the motion\", \"measure the running app's motion\", \"how does this actually animate\", or wants a roadmap of motion fixes across a Slint surface rather than a single-diff review (that gate is local-review-ui-motion).",
+      "version": "342c491cd99b",
+      "content_sha256": "342c491cd99bea834ed21343366cb414d0f60e12c9c915133a484b639fb4dca9",
+      "token_cost": 12980,
       "verification": "well-formed"
     },
     {
@@ -442,8 +546,8 @@
     {
       "name": "local-job-guards",
       "description": "Job guards for local-model work: the guard contract for any local-model job or queue dispatch, local-model staffing, and overnight runs on primo — heartbeat cadence into worker-watch, per-unit step and wall-clock budgets, the no-progress breaker (progress token unchanged across 3 checks), restart cap 2 from checkpoint, per-job timeboxes and queue hard stops, workdir disk caps, the endpoint circuit breaker (3 failed health checks), fail-closed trips with STATUS reasons, and checkpoint + idempotent resume. Codified from the proven night-20261116 queue (D-1667/D-1668/D-1669) with per-guard evidence verdicts; untested trip paths are labelled UNTESTED, never proven. Use whenever dispatching, staffing, briefing, or supervising a job that runs on local models (rose/phlow/gauntlet-style runners), a sequential overnight queue, or any long unattended local job.",
-      "version": "e8e06d9170ef",
-      "content_sha256": "e8e06d9170ef71f049d906f09c86484ec24180c385a0740f733380cf67ecc73a",
+      "version": "06daefc8eed9",
+      "content_sha256": "06daefc8eed9c24ca17569af8d0d3317b7a8d44533fce6a0082641bdeb122c00",
       "token_cost": 8185,
       "verification": "well-formed"
     },
@@ -458,9 +562,9 @@
     {
       "name": "local-kinetic-ui",
       "description": "Give interface text a pulse: typewriter dialogue with punctuation timing, RPG dialogue panels, installer-style progress bars with personality, glitch text, and text-to-particle disintegration. Trigger when Matt wants UI copy — dialogue, loading screens, announcements, subtitles — to feel like part of the animation, not pasted on top.",
-      "version": "f75c5df76ac4",
-      "content_sha256": "f75c5df76ac43c43793ae42bb6cad0bbe5d465eedfc0440b7aca71781959dd59",
-      "token_cost": 7068,
+      "version": "5c4f7e3417c7",
+      "content_sha256": "5c4f7e3417c75a4bdfa6aa54c5df5a58fd55c843e33999c7fd363671f88ca361",
+      "token_cost": 34496,
       "verification": "well-formed"
     },
     {
@@ -536,6 +640,14 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-manga-pages",
+      "description": "Produce manga/doujin pages with the estate's deterministic page pipeline — a structured page spec (JSON) drives panel-art generation (wai on primo; identity anchored on the admitted keeper — img2img from keeper crops for close-ups, identity-prompt + fixed seeds for wides) and a PIL composition engine (RTL/LTR layout, focal cover-crops, procedural screentone, balloons + lettering) that renders a finished page with no hand steps and byte-identical re-runs. Trigger when Matt asks for a manga page, doujin page, comic page, or a paginated sequence for an estate character.",
+      "version": "c3315d15912e",
+      "content_sha256": "c3315d15912e17f2459b6f29f3930c2f50a0cbde0dcc0bf6b24f881767c0dd1e",
+      "token_cost": 5057,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-mate-ladder",
       "description": "Govern the stepwise promotion of the MATE automation (primo focus registry + deterministic shadow scorer) toward a local-model digest that eventually owns the reading/watch role: stage gates D0-D4, the failure taxonomy F1-F5, promotion/demotion rules, and the remediation ladder (deterministic hooks first, then agent cards, then skills, retraining last). Use when assessing MATE shadow annotations, building or reviewing the local-model digest, responding to a mate-ladder-watch hook event, deciding a stage promotion/demotion, or routing a digest failure to its fix. Trigger keywords: MATE, shadow score, digest, graduation window, holder-inversion, stale break, focus registry.",
       "version": "1c28743ba35f",
@@ -576,6 +688,14 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-mcp-publish-verify",
+      "description": "Verify that every published surface of an estate MCP agrees on name and version before a release is called landed, covering crates, the MCP Registry, agent cards, server.json and the installed binary.",
+      "version": "afa5669a458a",
+      "content_sha256": "afa5669a458a6e4b9c0802a4cd0ba0dd38df59da40b6adb040612d6ac09cb3ae",
+      "token_cost": 2754,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-mcp-skills",
       "description": "Serve Agent Skills over MCP (the io.modelcontextprotocol/skills extension, SEP-2640, Final SEP at Beta lifecycle stage): skills as resources under skill:// URIs, enumeration via skills/list, fetch via skills/get, optional directory reads via resources/directory/read, per-file SHA-256 digests in sha256:{hex} form, verbatim-frontmatter manifest entries, and the identity rule that a served skill is identified by the pair server-identity + URI, never the URI alone. This is the authoring skill for the registry T2 serving build. Use when building, reviewing, or ruling fit for skills-serving on any fleet MCP server. Trigger keywords: Skills over MCP, SEP-2640, io.modelcontextprotocol/skills, skill://, skills/list, skills/get, serve skills, registry T2.",
       "version": "63b567b2410b",
@@ -610,8 +730,8 @@
     {
       "name": "local-meister",
       "description": "Work on Meister, the Qompass lane's SFW game-maker MCP server (ai.qompass/meister): project spine above lumen — scaffold, canon, authored content, media handoff, playtest and release handoff for SFW titles as structured game data with provenance, behind a decide()-class gate on canonical writes. Use when editing meister code, docs or tests, adding or changing a meister tool, checking its bundled canon-core parity, syncing its version surfaces (Cargo.toml / server.json / agent-card), or deciding whether a capability belongs in meister, lumen, phlow or slipway. Trigger keywords: meister, ai.qompass/meister, SFW game maker, project spine, canon gate, meister-console.",
-      "version": "3bdb746c8009",
-      "content_sha256": "3bdb746c8009ae26ef2b76d5d39a276ef2f6d3abd60fefc17a3505344c8e63fd",
+      "version": "6c013de2e4e7",
+      "content_sha256": "6c013de2e4e7c69271ac7d45b780899e69618097cd2966e490d73101d2b71d48",
       "token_cost": 1189,
       "verification": "well-formed"
     },
@@ -722,8 +842,8 @@
     {
       "name": "local-periscope",
       "description": "Work on Periscope, the MCP server that brokers to a real Neovim running the user's actual diver config (ai.qompass/periscope): MCP clients query the same language servers, formatter and linter registries and DAP tree the user edits with, in managed or attach mode, plus the MATE joint-attention board. Use when editing periscope code, docs or tests, adding a brokered tool, debugging the msgpack-RPC bridge or a managed/attach session, or syncing its version surfaces. Trigger keywords: periscope, ai.qompass/periscope, Neovim broker, managed mode, attach mode, attention board, MATE.",
-      "version": "f1682816d5ac",
-      "content_sha256": "f1682816d5ace90c4ad07a99ec216b3b81d4b0d84dfe53418194ec8972bb3e84",
+      "version": "358b9bfe4cca",
+      "content_sha256": "358b9bfe4ccae30a01b0ab246693fa221cdc8a4b93168e162d5a60dd60cf988f",
       "token_cost": 636,
       "verification": "well-formed"
     },
@@ -749,6 +869,14 @@
       "version": "032573354f19",
       "content_sha256": "032573354f192ab43a042186798fe36a58ee5641d717bd6ebda14f1464b0e3dc",
       "token_cost": 468,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-primo-dispatch",
+      "description": "Dispatch one primo Claude worker at a time with preflight uptake, phase signalling, drift checks and checkpoint handover so chained build work does not die silently or burn the session limit.",
+      "version": "69a3e46b18d3",
+      "content_sha256": "69a3e46b18d3f087c1c8a722e4f80ecf31abe3365f9a7dd7c26bfed1e8d6aaff",
+      "token_cost": 3341,
       "verification": "well-formed"
     },
     {
@@ -805,6 +933,14 @@
       "version": "f9542c457efa",
       "content_sha256": "f9542c457efa970b585cdcc3550eceb6794ada0009fcd14022006346005e5a9d",
       "token_cost": 1103,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-review-ui-motion",
+      "description": "Block/Approve gate for application-UI motion in Slint: review .slint diffs (menus, panels, sheets, toasts, drawers, in torogao apps, MoonDeep mobile, the rig editor, the desktop workbench) against ten motion standards with exact Slint values — frequency gate (never animate keyboard-initiated actions), sub-300ms duration budgets, strong ease-out cubic-bezier tokens, no ease-in on UI, no transform-scale from 0%, trigger-anchored transform-origin, interruptible animate blocks over Timer loops, render-only properties, reduced-motion honoured, OE-1b flicker safety. Also judges realised-motion evidence when supplied: frame-burst contact sheets compared against the motion the diff declares (realised duration, dropped frames, drift tails, luminance swings). Trigger when Matt asks to review UI animation, check a Slint transition or easing, gate motion in an app screen, or audit durations in a diff. NOT character animation — that is local-animate-a-character; NOT animated text — that is local-kinetic-ui.",
+      "version": "10413b68b164",
+      "content_sha256": "10413b68b164cd0ab5f3d9bea0f403ea75b7fea18231e740b2b188755fce75d9",
+      "token_cost": 11639,
       "verification": "well-formed"
     },
     {
@@ -954,8 +1090,8 @@
     {
       "name": "local-skill-trust",
       "description": "Record and use skill outcome evidence: verification-strength labels, maturity tiers with Wilson-interval trust, and outcome-ranked skill retrieval (D-1068, from the Zep Agent Skills adaptation pass). Use when finishing a task that used a skill (record the outcome), when choosing between candidate skills (re-rank by verified outcomes), when a learned skill is admitted or promoted (set its evidence block), or when auditing whether frontmatter maturity still matches the recorded evidence.",
-      "version": "88b12875ee66",
-      "content_sha256": "88b12875ee66de58feb4adaa9bfc62b915c89a3a8b9eaa37a899af404ff81ab5",
+      "version": "c210c498c9d6",
+      "content_sha256": "c210c498c9d6d7bf2a5e1c82577ec032061dae7245f4ca20370a3e9009082576",
       "token_cost": 10247,
       "verification": "well-formed"
     },
@@ -1104,11 +1240,27 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-tiger-style-apex",
+      "description": "Write or review Salesforce Apex code in Matt's Tiger Style: safety-first Apex standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Apex - especially triggers, bulk data services, integrations, and asynchronous processing. Toolchain pairing: apex_ls (the Jorje-based Apex Language Server) for LSP; apexfmt for formatting; Salesforce Code Analyzer v5 (PMD plus the SFGE graph engine for data-flow analysis) and lightning-flow-scanner, both driven through the sf CLI, for static analysis; the Salesforce Apex debugger adapters for DAP debugging. Covers governor-limit budgeting with headroom, bulkification as law, one-trigger-per-object handler architecture, user-mode CRUD/FLS enforcement and sharing discipline, and half-adversarial test splits. Trigger keywords: governor limits, bulkify, trigger handler, Queueable, Batchable, with sharing, USER_MODE, SOQL injection, Named Credentials, Test.startTest.",
+      "version": "dbc37deb0144",
+      "content_sha256": "dbc37deb0144c166d3af291be55e28ce7653cd1a5162318a84f5305544858b0e",
+      "token_cost": 21260,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-tiger-style-aseprite",
       "description": "Drive Aseprite from the CLI and Lua in Matt's Tiger Style: headless batch exports, sprite-sheet pipelines, and scripted pixel work with explicit contracts, isolated runs, named deterministic converters, version guards, static-only RE rules, and a documented LibreSprite divergence table. Use when working with .aseprite files, sprite sheets, frame exports, palettes, studied-game sprite assets, or the diver games/aseprite module. See references/TIGER_STYLE_ASEPRITE.md for the full guide and references/aseprite-cli.md and references/aseprite-scripting-api.md for the flag and API tables.",
       "version": "f5589c1ead54",
       "content_sha256": "f5589c1ead54ad66a663d724f0ed4a26eb28b02e3dc1a321d77e65ad2f2efa77",
       "token_cost": 24636,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-astro",
+      "description": "Write or review Astro code in Matt's Tiger Style: safety-first Astro standard with explicit contracts, bounded build work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Astro - especially content sites, docs, and hybrid apps where pages must ship zero JavaScript by default and every byte of client code is a deliberate island. Toolchain pairing: the Astro language server for LSP, prettierd/prettier for formatting with the project's prettier-plugin-astro (Prettier cannot parse .astro without it), and astro check as the type/diagnostics gate; no DAP is catalogued for Astro in Diver. Covers frontmatter contract discipline, content-collection schema validation, island and hydration budgets, request-state isolation in server endpoints, set:html injection discipline, and half-adversarial test splits. Trigger keywords: Astro, islands, content collections, frontmatter, getStaticPaths, astro check, prettier-plugin-astro, set:html.",
+      "version": "2091804ffdc2",
+      "content_sha256": "2091804ffdc210ea0fbabc59cf771839c4218fb17ee84ffcf1ec5e5218512cb8",
+      "token_cost": 11396,
       "verification": "well-formed"
     },
     {
@@ -1176,11 +1328,27 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-tiger-style-cuda",
+      "description": "Write or review CUDA C++ code in Matt's Tiger Style: safety-first CUDA standard with explicit kernel-launch contracts, bounded work, and disciplined host/device ownership. Use when writing, regenerating, refactoring, reviewing, or debugging CUDA — especially training and inference kernels on primo (RTX 4070 Laptop 8 GB + RTX A6000 eGPU), rose serving support kernels, and local SFT tooling. Toolchain pairing: nvcc (CUDA 13.5, /opt/cuda on primo), compute-sanitizer (racecheck / memcheck / synccheck / initcheck), cuda-gdb as the DAP-class debugger, clangd + clang-format + clang-tidy on the host side per the C++ guide. Covers launch contracts (grid/block bounds, shared-memory budget, stream ownership), error checking after every launch, arch targets pinned per build (sm_86 + sm_89), determinism rules for atomic reductions, and half-adversarial kernel tests. Trigger keywords: CUDA, nvcc, kernel, __global__, __syncthreads, atomics, occupancy, compute-sanitizer, sm_86, sm_89.",
+      "version": "77f6aacba941",
+      "content_sha256": "77f6aacba94141bd7862386abf66f2f6bf65a6de02ed61a1e3407daf05e35109",
+      "token_cost": 10425,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-tiger-style-d",
       "description": "DRAFT — Write or review D code in Matt's Tiger Style: safety-first D standard with explicit contracts, @safe discipline, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing D — especially dub/LDC projects and editor tooling code. See references/TIGER_STYLE_D.md for the full guide. DRAFT status: census facts verified 2026-10-26 (see the guide's toolchain section); the skill graduates when the primo per-file gates and a first full project pass land.",
       "version": "7d3fbe299290",
       "content_sha256": "7d3fbe299290531ebf960de936b2637fa95fe27b8bf96766c3fb543dd232564a",
       "token_cost": 3265,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-dockerfile",
+      "description": "Write or review Dockerfiles in Matt's Tiger Style: safety-first container build standard with digest-pinned inputs, multi-stage builds, and least-privilege runtime images. Use when writing, regenerating, refactoring, reviewing, or debugging Dockerfiles (Containerfiles) - especially images that ship, CI build definitions, and supply-chain-sensitive artifacts. Toolchain pairing: docker-language-server for LSP (BuildKit/Buildx linting, hover), hadolint as the lint gate, no dedicated formatter - style is convention enforced by hadolint and review. Covers digest pinning (never :latest), reproducibility, BuildKit secret and cache mounts, non-root numeric users, .dockerignore as a security boundary, and half-adversarial image testing (secret-leakage scans of history and layers, CVE gates with trivy/grype). Trigger keywords: Dockerfile, Containerfile, base image, digest pin, multi-stage, BuildKit, buildx, hadolint, layers, non-root, secret mount, dockerignore.",
+      "version": "6b7c715645ae",
+      "content_sha256": "6b7c715645ae5b123c7656258038917952f784ad926bc9db47d8956434651c9e",
+      "token_cost": 16232,
       "verification": "well-formed"
     },
     {
@@ -1192,11 +1360,35 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-tiger-style-ffmpeg",
+      "description": "Drive ffmpeg/ffprobe media pipelines in Matt's Tiger Style: safety-first standard where every conversion is a deterministic converter with declared contracts, ffprobe evidence before and after, explicit quality settings, and hashes recorded. Use when writing, regenerating, refactoring, or reviewing ffmpeg/ffprobe commands - especially study extractions (frame grids, contact sheets), GIF assembly from sprite strips, img2video finishing, and README media. Toolchain pairing: ffmpeg + ffprobe, wrapper scripts follow tiger-style-bash; no LSP, formatter, or DAP exists for ffmpeg command lines themselves. Covers converter contracts, determinism and its encoder limits, colour/range discipline, measurement honesty (scene/blackdetect thresholds stated with every claim), the audio silence rule, and half-adversarial testing. Trigger keywords: ffmpeg, ffprobe, transcode, frame extraction, contact sheet, palettegen, paletteuse, GIF assembly, loudnorm, blackdetect, stream copy, CRF, pix_fmt, converter contract.",
+      "version": "e040903a7d43",
+      "content_sha256": "e040903a7d435c64ee503337a3eaaf75126e463d40ef731affe9294c5bc3e1e9",
+      "token_cost": 19834,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-tiger-style-fish",
       "description": "Write or review fish shell code in Matt's Tiger Style: safety-first fish standard with explicit contracts, bounded work, and disciplined variable scope. Use when writing, regenerating, refactoring, reviewing, or debugging fish - especially kept scripts, functions, and config that must run non-interactively and fail loudly. Toolchain pairing: fish-lsp for LSP, fish_indent for formatting (ships with fish itself), and the native fish --no-execute parse check Diver wires as its fish linter; no DAP is catalogued for fish. Covers contract-first script design, list and scope discipline (local/global/universal), status-based error handling with $status and $pipestatus, quoting and expansion traps, bounded loops and reads, and half-adversarial test splits. Trigger keywords: fish shell, set -l, universal variables, fish_indent, string builtin, command substitution, $status. See references/TIGER_STYLE_FISH.md for the full guide.",
       "version": "1ea776366a99",
       "content_sha256": "1ea776366a99496ed97dfb0c802c4f13098314b7f3edcd15962568885bed9604",
       "token_cost": 11316,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-gdscript",
+      "description": "Write or review GDScript code in Matt's Tiger Style: safety-first GDScript standard with explicit contracts, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging GDScript - especially gameplay logic, tools, and data code in Godot 4 projects that must behave identically in the editor and in exported builds. Toolchain pairing: the Godot editor's built-in language server for LSP (TCP, port from GDScript_Port, default 6005), gdformat for formatting and gdlint for linting (both from the godot-gdscript-toolkit; neither is installed on the reference machine, so format/lint gates there are honestly absent), and the Godot editor's built-in DAP server (default port 6006) for debugging. Covers static-typing discipline, assert-is-debug-only validation, bounded frame work and loops, signal and scene-tree ownership, and half-adversarial test splits. Trigger keywords: GDScript, Godot 4, class_name, signals, _process, typed arrays, gdformat, queue_free.",
+      "version": "e5c9cde089cf",
+      "content_sha256": "e5c9cde089cf7e81da5a6aa0f4b8800b576a73508077eb442a08643a6f49aa33",
+      "token_cost": 11728,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-glsl",
+      "description": "Write or review GLSL shaders (desktop GLSL 330/450/460 core and GLSL ES 3.0/3.1; all stages) in Matt's Tiger Style: safety-first standard with explicit stage-interface contracts, std140/std430 layout discipline, and bounded GPU work. Use when writing, regenerating, refactoring, reviewing, or debugging GLSL — especially the torogao-render3d toon model (painted face SDF, per-ID ramp, packed lightmap), lumen shaders, and static-only reading of studied-game shaders. Toolchain pairing: glsl_analyzer for LSP, clang-format for formatting, glslangValidator and glslc as compile gates, spirv-val on the SPIR-V output; no DAP is catalogued for GLSL in Diver. Covers the contract header (#version + extensions + stage interface up front), precision discipline (mediump traps, contraction variance), derivative use named per shader, frozen hashed shader builds, and half-adversarial test splits (compile matrix, negative shaders). Trigger keywords: glsl, glslangValidator, glslc, spirv-val, std140, #version, toon ramp.",
+      "version": "90741abb4057",
+      "content_sha256": "90741abb4057c06f0d38ba4ec2d5d4a653eb635ec980eded9f42aa4daa76db41",
+      "token_cost": 10903,
       "verification": "well-formed"
     },
     {
@@ -1216,6 +1408,14 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-tiger-style-graphql",
+      "description": "Write or review GraphQL schemas and operations in Matt's Tiger Style: safety-first standard treating the schema as the contract (GraphQL specification, October 2021) with schema-first discipline, bounded execution, and deliberate nullability. Use when writing, regenerating, reviewing, or debugging GraphQL SDL, executable documents (queries, mutations, subscriptions), persisted operations, or client-generated types. Toolchain pairing: graphql-lsp (graphql-language-service-server) for LSP with .graphqlrc schema association, prettier for formatting; no DAP - a schema language has no debugger. Covers non-null-by-meaning nullability, bounded pagination with enforced page-size ceilings, depth and complexity limits at the server, input objects over argument sprawl, deprecation over deletion, error payloads as data, introspection policy, and half-adversarial test splits. Trigger keywords: SDL, schema, resolver, nullability, pagination, persisted query, introspection, federation, codegen, @deprecated.",
+      "version": "b4333997bf4b",
+      "content_sha256": "b4333997bf4bfd4c1aea94a3df6cd7f1ecca01771adb09b9080c2bcb27a944ba",
+      "token_cost": 15205,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-tiger-style-groovy",
       "description": "Write or review Groovy code in Matt's Tiger Style: safety-first Groovy standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Groovy - especially Gradle build logic, Jenkins shared libraries, and JVM services or scripts. Toolchain pairing: groovy language server (groovy-language-server, run as a Java jar) for LSP, no formatter catalogued in Diver for Groovy (npm-groovy-lint is catalogued as the linter, with an opt-in fix pass), no DAP adapter catalogued. Covers contract-first design with @CompileStatic as the default posture, def discipline, GString and truthiness traps, metaprogramming bans on production paths, GroovyShell evaluation security, bounded I/O and retries, and half-adversarial test splits. Trigger keywords: CompileStatic, def, GString, closure, Spock, Gradle, Jenkinsfile, metaclass, safe navigation, Elvis. See references/TIGER_STYLE_GROOVY.md for the full guide.",
       "version": "e45f1ef7bcb5",
@@ -1224,11 +1424,43 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-tiger-style-hcl",
+      "description": "Write or review HCL configuration in Matt's Tiger Style: safety-first HCL2 standard with explicit contracts, validation blocks, bounded blast radius, and disciplined state ownership. Use when writing, regenerating, reviewing, or debugging HCL - especially OpenTofu/Terraform modules, Nomad job specs, and Packer templates. Toolchain pairing: nomad-lsp for LSP over Nomad-flavoured HCL (terraform-ls is Diver's server for the terraform filetype), terraform fmt / tofu fmt for canonical formatting (hclfmt for plain .hcl files), tflint catalogued as the Terraform linter; no DAP - a configuration language has no debugger. Covers typed variables with validation as the contract, count vs for_each discipline, sensitive and ephemeral value handling, provider and module version pinning with lock files, plan-before-apply as the gate, and half-adversarial test splits. Trigger keywords: HCL, Terraform, OpenTofu, tofu, variable validation, for_each, state, backend, sensitive, provider lock.",
+      "version": "f50439eb4b24",
+      "content_sha256": "f50439eb4b244cfec17e1c042289ffa949adab48d33a176ff89b881b8e6f824c",
+      "token_cost": 13860,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-hlsl",
+      "description": "Write or review HLSL and ShaderLab for Unity URP in Matt's Tiger Style: safety-first shader authoring with the Properties block as the public contract, SRP Batcher compatibility as a compile-checked contract, bounded GPU work, and half/float precision discipline for toon ramps. Use when writing, regenerating, refactoring, reviewing, or debugging .shader / .hlsl / .cginc files, URP custom lighting or toon shaders, Shader Graph HLSL, or when reading studied Unity-game shaders (Live3D class) under static-only RE rules. This skill is shader authoring only: the Unity CLI and Editor batchmode belong to local-tiger-style-unity, which this skill cross-references and never duplicates. Toolchain pairing: HLSL compiles through Unity itself; clang-format for hlsl, but HLSL has no live LSP in Diver (shader-ls config disabled as outdated); RenderDoc is Diver's DAP module for the hlsl filetype. Trigger keywords: ShaderLab, HLSL, URP, SRP Batcher, UnityPerMaterial, CBUFFER, Shader Graph, toon ramp.",
+      "version": "958313f1f8f5",
+      "content_sha256": "958313f1f8f5132e1bc3b4d7123a85f15e42056a69e774df19f6cf7d7c6f5bb8",
+      "token_cost": 10715,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-html",
+      "description": "Write or review HTML documents in Matt's Tiger Style: safety-first HTML standard with explicit document contracts, validation as a gate, bounded document weight, and disciplined semantics. Use when writing, regenerating, refactoring, reviewing, or debugging HTML - especially hand-authored pages, templates that render to complete documents, and generated markup. Toolchain pairing: vscode-html-language-server (html_ls) for LSP, superhtml for strict spec validation, its LSP, and formatting, Firefox Debug Adapter; the Nu Html Checker (vnu) is the validation gate, with htmlhint and html-validate for accessibility lint. Covers contract-first document structure, landmarks and heading order, alt text as the null discipline of images, output encoding by context, CSP-compatible markup, forms as the state boundary, and half-adversarial test splits. Trigger keywords: doctype, landmarks, alt text, escaping, CSP, dialog, popover, form validation, semantic elements, target blank, iframe sandbox.",
+      "version": "43368e10aa98",
+      "content_sha256": "43368e10aa98de12342959ca4022aa0ba7a56583f82fc8e1f1d925ac014da2b0",
+      "token_cost": 18285,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-tiger-style-java",
       "description": "Write or review Java code in Matt's Tiger Style: safety-first Java standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Java - especially plain JVM services, CLI tools, and Android-adjacent library code. Toolchain pairing: jdtls (Eclipse JDT LS) for LSP (diagnostics, completions, code actions), google-java-format for formatting, java-debug (the JDT LS debug plugin) for DAP debugging. Covers contract-first design, null discipline with JSpecify annotations, checked/unchecked exception policy, bounded collections and executors, records and sealed types, virtual threads, and half-adversarial test splits. Trigger keywords: virtual threads, Optional, records, sealed classes, NullPointerException, equals/hashCode, Gradle wrapper, checked exceptions, JSpecify. See references/TIGER_STYLE_JAVA.md for the full guide.",
       "version": "bdcf11110766",
       "content_sha256": "bdcf111107664a587603786f79f8d9583b281a147761e1c7d0c1207de17f3621",
       "token_cost": 16746,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-json",
+      "description": "Write or review JSON documents, schemas, and pipelines in Matt's Tiger Style: safety-first standard treating JSON as a contract format (RFC 8259, I-JSON profile) with schema-first discipline, bounded parsing, and deterministic emission. Use when writing, regenerating, reviewing, or debugging JSON artifacts, JSON Schema, jq filters, NDJSON streams, config files, or lockfiles. Toolchain pairing: jsonls (vscode-json-language-server) for LSP with schema association, jq for terminal validation, canonicalization, and filters; no DAP - a data format has no debugger. Covers closed-object schemas on JSON Schema Draft 2020-12, missing-vs-null-vs-empty discipline, number precision limits (2^53, money as strings or minor units), duplicate-key rejection, JCS (RFC 8785) canonicalization for hashed or signed documents, parser-differential security, and half-adversarial test splits. Trigger keywords: JSON Schema, $schema, jq, canonical, JCS, NDJSON, JSONC, JSON5, duplicate keys, prototype pollution.",
+      "version": "acc19dd6c42a",
+      "content_sha256": "acc19dd6c42a4a3b82d3b741c3b67c9b449d4cbc417737915a4f43e9a887f3a8",
+      "token_cost": 14098,
       "verification": "well-formed"
     },
     {
@@ -1280,6 +1512,14 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-tiger-style-mdx",
+      "description": "Write or review MDX documents in Matt's Tiger Style: safety-first standard treating an .mdx file as code that renders - bounded ESM, contracted components, and prose that survives the parser. Use when writing, regenerating, reviewing, or debugging MDX for documentation sites, content pages, or component-driven articles. Toolchain pairing: mdxana for LSP (per Diver's LANG_TODO tracker - the MDX analyzer entry), prettier for formatting (Diver: prettierd then prettier), markdownlint-cli2 and rumdl for linting (Diver registers both for markdown.mdx; its alex linter carries an explicit MDX mode); no DAP - a document format has no debugger. Covers MDX 3 format discipline (blank-line interleaving, escapes, ESM placement), frontmatter as a plugin-owned contract, component contracts and prop bounds, the rule that MDX is code and never a safe container for untrusted text, and half-adversarial test splits. Trigger keywords: MDX, JSX, frontmatter, components prop, mdx-analyzer, remark, rehype, expression.",
+      "version": "e6b7e664e3e2",
+      "content_sha256": "e6b7e664e3e25186c3b8d25542296ca5a3c8db50f367bb77bea3b9df7bf88e33",
+      "token_cost": 12827,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-tiger-style-mojo",
       "description": "Write or review Mojo code in Matt's Tiger Style: safety-first Mojo standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing Mojo — especially numerical kernels, GPU/accelerator code, and Python-interop orchestration. See references/TIGER_STYLE_MOJO.md for the full guide.",
       "version": "4014ad5a230b",
@@ -1312,6 +1552,14 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-tiger-style-opengl",
+      "description": "Write or review OpenGL / OpenGL ES host code in Matt's Tiger Style: safety-first standard for GL 3.3/4.x core profile and GLES 3.x: context creation as an explicit contract, core-profile-only new code, KHR_debug callbacks as the wired error channel, bind-to-modify discipline with named VAO/VBO ownership, per-frame draw-call and state-change budgets, no per-frame allocation in render loops. Use when writing, regenerating, refactoring, reviewing, or debugging OpenGL or GLES — especially legacy/interop paths, studied-game GL state reading under static-only RE rules, emulation-adjacent rendering, and tooling viewports where Vulkan/WGSL are overkill. Toolchain pairing: host code follows the C/C++ guides; GLSL sources follow the GLSL guide; frame debugging is RenderDoc and apitrace, both present on primo. Covers the when-NOT-to-choose-GL rule, driver-variance determinism limits, and half-adversarial test splits. Trigger keywords: opengl, gles, gl_core, khr_debug, bind-to-modify, apitrace, renderdoc.",
+      "version": "fe82d9b9f8e5",
+      "content_sha256": "fe82d9b9f8e5e3c086811f13f2dc450bebad240eb0882fa2848234678b036033",
+      "token_cost": 8281,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-tiger-style-php",
       "description": "Write or review PHP code in Matt's Tiger Style: safety-first PHP standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging PHP - especially CLIs, services, and web backends. Toolchain pairing: intelephense for LSP (diagnostics, completions), php-cs-fixer or Pint for formatting, Xdebug + php-debug for DAP debugging, PHPStan 2.3 or Psalm 6.19 for static analysis (one per project, named with its level). Covers contract-first design, strict_types discipline, exception discipline, superglobal hygiene, bounded I/O and retries, and half-adversarial test splits. Trigger keywords: strict_types, PDO, prepared statements, unserialize, superglobals, fibers, composer, PSR-4, Xdebug. See references/TIGER_STYLE_PHP.md for the full guide.",
       "version": "5ff65e07a961",
@@ -1328,6 +1576,14 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-tiger-style-proto",
+      "description": "Write or review Protocol Buffers schemas in Matt's Tiger Style: safety-first standard treating .proto files as wire contracts with explicit presence semantics, reserved-number discipline, and bounded message shapes. Use when writing, regenerating, reviewing, or debugging .proto schemas, buf workspaces, or generated-code boundaries. Toolchain pairing: proto for LSP (per Diver's LANG_TODO tracker; server support for proto is young, so the compiler is the gate), buf format for formatting (clang-format also catalogued in Diver), buf lint and protolint for linting; no DAP - a schema language has no debugger. Covers proto3 house dialect with editions awareness, field-number allocation and reservation, implicit vs explicit presence, packed repeated fields, map and oneof discipline, breaking-change gates with buf breaking, and half-adversarial test splits. Trigger keywords: proto3, editions, field number, reserved, oneof, buf lint, buf breaking, protoc, wire compatibility.",
+      "version": "54a99fdd65eb",
+      "content_sha256": "54a99fdd65eb7aa0d2982e2e8857a0a628c84aa7496ea0204dc78d1484edc674",
+      "token_cost": 13579,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-tiger-style-python",
       "description": "Write or review Python code in Matt's Tiger Style: safety-first Python standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Python - especially scripts, CLIs, and services. Toolchain pairing: ruff for LSP (lint diagnostics, code actions), ruff-format for formatting, debugpy for DAP debugging. Covers contract-first design, typed signatures, exception discipline, bounded I/O and retries, and half-adversarial test splits. Trigger keywords: type hints, exception chaining, asyncio, import cycle, packaging, GIL. See references/TIGER_STYLE_PYTHON.md for the full guide.",
       "version": "384bacb050cd",
@@ -1341,6 +1597,22 @@
       "version": "8d62ec3ae9d7",
       "content_sha256": "8d62ec3ae9d7c5dcaec35d2b068231c84ec113a8781c6eb87eb8d61bdd3f0536",
       "token_cost": 13034,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-rego",
+      "description": "Write or review Rego policies in Matt's Tiger Style: safety-first standard treating policies as pure, total decision functions with deny-by-default posture, bounded evaluation over untrusted input, and tests as part of the policy. Use when writing, regenerating, reviewing, or debugging Rego for Open Policy Agent (OPA), conftest, or admission control. Toolchain pairing: regal for LSP (Diver's LANG_TODO tracker names regal and rego; Regal ships the language server), opa fmt for formatting (Diver: formatters/opa_fmt), regal lint and opa check for linting (Diver also catalogues the conftest-based opa_checks Terraform-plan linter); no DAP is catalogued for Rego. Covers Rego v1 syntax (OPA 1.x), undefined versus false, partial rules and comprehensions, negation as failure, input/data contracts with JSON Schema, bundle discipline, and half-adversarial test splits. Trigger keywords: OPA, deny contains, undefined, partial rule, opa test, regal lint, bundle, admission control.",
+      "version": "8b5296af3387",
+      "content_sha256": "8b5296af338729227dd2054b6368f825757ff96996c5ff7315667a27ef082384",
+      "token_cost": 12840,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-ron",
+      "description": "Write or review RON (Rusty Object Notation) documents and their Rust loaders in Matt's Tiger Style: safety-first standard treating RON as a typed contract format for the Serde data model, with schema-first discipline, bounded parsing, and deterministic emission. Use when writing, regenerating, reviewing, or debugging .ron configuration files, game/engine data, fixtures, or the Rust code that loads them. Toolchain pairing: ron-lsp for LSP (diagnostics, hover, completion); no formatter is catalogued in Diver for RON - canonical formatting is the ron crate's PrettyConfig output; no DAP - a data format has no debugger. Covers explicit struct names and field names over positional guessing, missing-vs-None-vs-default discipline, extension flags (implicit_some, unwrap_newtypes) as named contract decisions, duplicate-key and trailing-content rejection, bounded input sizes and nesting depth, and half-adversarial test splits. Trigger keywords: RON, Rusty Object Notation, ron crate, PrettyConfig, implicit_some.",
+      "version": "4c13c7342c9f",
+      "content_sha256": "4c13c7342c9f07820082addc8627967c2d403dbc787e477b10f513a939b88c6f",
+      "token_cost": 12086,
       "verification": "well-formed"
     },
     {
@@ -1368,11 +1640,59 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-tiger-style-slang",
+      "description": "Write or review Slang shader code (the shader-slang language, .slang) in Matt's Tiger Style: safety-first standard with explicit capability contracts, bounded GPU work, and target-verified compilation. Use when writing, regenerating, refactoring, reviewing, or debugging Slang shaders, shader libraries and slangc build steps - especially code that must also ship as GLSL/SPIR-V, HLSL, Metal, or WGSL. Toolchain pairing: slangd for LSP, clang-format for formatting, slangc for compilation; no DAP is configured for Slang - shader debugging is host-side and tool-specific. Covers capability declarations ([require]) as compile-checked contracts, entry-point and stage discipline, bounds-checked buffer access, derivative and wave-op determinism, autodiff (IDifferentiable) boundaries, __target_switch hygiene, and half-adversarial test splits (compile-matrix plus negative shaders). Trigger keywords: slangc, slangd, capability, [require], IDifferentiable, target_switch, SV_DispatchThreadID, numthreads.",
+      "version": "5d138f0121d8",
+      "content_sha256": "5d138f0121d8c42b7d20f5a7a62063c8a0b80dd8e5c3620f7348b2a12f336a16",
+      "token_cost": 12437,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-slint",
+      "description": "Write or review Slint in Matt's Tiger Style: safety-first standard for the estate's one game face (Slint 1.19.1) with explicit contracts, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging .slint files and their Rust hosts — app shells, game faces, editor surfaces (rig editor, workbench, lumen editors), menus, panels, and dialogs. Covers the exact version pin, component structure, property/state discipline (view state vs document state, host owns logic), globals for app-wide settings, the editor command-stack standard, software-renderer limits, and dual-usability (hand use plus surgical code drive). Motion values are NOT here: motion review is local-review-ui-motion (gate) and motion audit is local-improve-ui-motion — this skill owns Slint language/surface style only. Trigger keywords: Slint, .slint, component, AppWindow, slint-build, animate block, callback, global, software renderer, command stack editor.",
+      "version": "918149f4a63b",
+      "content_sha256": "918149f4a63b1db967e6e447b712360226d3c72c4a7d56aa3e084a0a91a87508",
+      "token_cost": 4110,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-soql",
+      "description": "Write or review SOQL queries in Matt's Tiger Style: safety-first Salesforce Object Query Language standard with declared result contracts, bounded rows, and disciplined bind-variable use. Use when writing, regenerating, refactoring, reviewing, or debugging SOQL - in Apex classes, dynamic queries, .soql files, or sf CLI scripts. Toolchain pairing: no standalone SOQL server exists in the estate - statement completion lives inside apex_ls (the Apex language server), and queries execute through the sf CLI and the org APIs. Covers contract-first query design (projection, cardinality, ordering), governor-limit budgets, selectivity and the Query Plan tool, SOQL injection defence, USER_MODE/SYSTEM_MODE discipline, relationship traversal, and half-adversarial test splits. Trigger keywords: SOQL injection, governor limits, selective query, dynamic SOQL, bind variable, relationship query, aggregate query, keyset pagination, USER_MODE.",
+      "version": "1d7caeccb690",
+      "content_sha256": "1d7caeccb690bc404a628de98a7b9d65aab3e679cabae31aa4244593059b593a",
+      "token_cost": 18341,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-spirv",
+      "description": "Write or review SPIR-V build pipelines in Matt's Tiger Style: safety-first standard treating SPIR-V as the estate's frozen shader interchange artefact between authoring languages and consumers. Use when writing, regenerating, refactoring, reviewing, or debugging shader build steps, .spv artefacts, or shader provenance records - especially the deterministic, hashed shader builds the scene-spec pipeline (D-1397) freezes. Toolchain pairing: glslangValidator / glslc as front ends, spirv-val as the hard validation gate, spirv-opt with a named ordered pass list, spirv-cross for cross-compilation and reflection, spirv-dis / spirv-as for inspection. Covers provenance manifests (source hash, compiler + version, flags, target env), capability/extension declaration, reflection-verified interfaces, pinned bounded optimization, byte-identical rebuilds, and half-adversarial module tests. Trigger keywords: SPIR-V, spirv, spirv-val, spirv-opt, spirv-cross, spirv-dis, glslangValidator, glslc, target env.",
+      "version": "e631e27c68d4",
+      "content_sha256": "e631e27c68d497000c66332b9aa4867a212d2ef95269a5e260eecc977e06d18e",
+      "token_cost": 8152,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-tiger-style-sql",
       "description": "Write or review SQL in Matt's Tiger Style: safety-first SQL standard with explicit result contracts, constraints as the schema-level assertion system, bounded queries, and disciplined transaction and migration ownership. Use when writing, regenerating, refactoring, reviewing, or debugging SQL - schema DDL, migrations, queries, and PL/pgSQL - with PostgreSQL as the house dialect. Toolchain pairing: postgres-language-server for LSP (schema-aware completion, EXPLAIN-backed type checking, safety linting), sqruff for linting and formatting (plus its connection-free LSP), psql for the terminal workflow. Covers contract-first query design, parameterization as the injection boundary, NULL three-valued-logic discipline, money-as-numeric typing, deterministic ordering, and half-adversarial test splits. Trigger keywords: migration, constraint, NULL, injection, EXPLAIN, transaction, index, upsert, search_path. See references/TIGER_STYLE_SQL.md for the full guide.",
       "version": "7d689d0cbf30",
       "content_sha256": "7d689d0cbf30b988b0ff57d1df0cc2f7fb9dd06de8f4cb3762c6fd8431461b08",
       "token_cost": 19091,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-starlark",
+      "description": "Write or review Starlark (.bzl, BUILD, WORKSPACE, MODULE.bazel) in Matt's Tiger Style: safety-first standard for a deterministic, hermetic configuration language - explicit load graphs, bounded evaluation, and fail-fast contracts. Use when writing, regenerating, refactoring, reviewing, or debugging Starlark - especially Bazel build logic, macros, and rules. Toolchain pairing: bzl and starlark language servers (both catalogued in Diver) for LSP, buildifier for formatting and linting; no DAP applies - Starlark is an evaluation language, not a debuggable process. Covers spec-vs-Bazel dialect discipline (32-bit ints, no floats, no recursion), frozen globals and load-time mutation rules, fail() as the only error channel, depset/provider layering as Bazel API (not language), deterministic evaluation, and half-adversarial tests (buildifier lint-clean plus starlark-rust eval smoke with negative cases). Trigger keywords: buildifier, bazel, depset, fail(), load(), frozen, MODULE.bazel, .bzl macro, hermetic.",
+      "version": "fdd572e09e17",
+      "content_sha256": "fdd572e09e171a1cb43a60e81afff5d42203e7ba21db5d00b5d0e00d0ccac299",
+      "token_cost": 11927,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-swift",
+      "description": "Write or review Swift code in Matt's Tiger Style: safety-first standard with explicit contracts, bounded work, and disciplined ownership - for Swift 6 with complete strict concurrency. Use when writing, regenerating, refactoring, reviewing, or debugging Swift - especially SwiftPM packages, command-line tools, Linux services, and library code that must be correct without an Objective-C runtime. Toolchain pairing: sourcekit-lsp for LSP, swift-format for formatting, lldb-dap for DAP debugging. Covers contract-first design, Optional discipline (no force-unwrap or force-try on production paths), typed throws, value semantics vs ARC class ownership, actors and Sendable boundaries, bounded async work (task groups with caps, cancellation), SwiftPM pinning (Package.resolved), swiftly toolchain pinning, and half-adversarial test splits. Trigger keywords: Sendable, actor, MainActor, typed throws, force unwrap, Package.swift, swiftly, sourcekit-lsp, swift-format, ARC.",
+      "version": "d2c7ff9363d9",
+      "content_sha256": "d2c7ff9363d9f77d3148b619d8895ccff5fe92b0ccf0795a73f610146c61fde0",
+      "token_cost": 12508,
       "verification": "well-formed"
     },
     {
@@ -1397,6 +1717,14 @@
       "version": "90630428cfdc",
       "content_sha256": "90630428cfdcbeaca6670e618619b10d6b5c2e8413a8da1f5a108dbb48c7311f",
       "token_cost": 12262,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-triton",
+      "description": "Write or review Triton kernels in Matt's Tiger Style: safety-first Triton standard with explicit kernel contracts, bounded autotuning, and a PyTorch reference as the spec. Use when writing, regenerating, refactoring, reviewing, or debugging Triton (@triton.jit) kernels — especially local AI work on primo (RTX 4070 Laptop 8 GB + RTX A6000 eGPU): rose serving support kernels and SFT/training utilities. Toolchain pairing: host Python follows the Python guide; there is no dedicated LSP or DAP for the Triton DSL itself. Covers constexpr block-size contracts, pointer-dtype and masking discipline, named grid bounds, frozen production configs (autotune-at-import in a serving path is a defect), tl.dot precision flags stated per kernel, float-atomic determinism fences, and half-adversarial shape/dtype tests. Trigger keywords: Triton, @triton.jit, tl.dot, tl.atomic_add, autotune, constexpr, BLOCK, num_warps, fused kernel.",
+      "version": "ce00c9d8f5b6",
+      "content_sha256": "ce00c9d8f5b6af6139677810c384acb83e2e944de76b34395cb0eef2690e6e5b",
+      "token_cost": 12514,
       "verification": "well-formed"
     },
     {
@@ -1445,6 +1773,22 @@
       "version": "0bcddb473920",
       "content_sha256": "0bcddb473920360515ef089f3e6ca35d218a54326ab0401ecdcf293ee71b6b8b",
       "token_cost": 12397,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-vimdoc",
+      "description": "Write or review Vim help files (vimdoc) in Matt's Tiger Style: safety-first standard for plugin documentation with a verified tag graph, bounded width, and deterministic indexes. Use when writing, regenerating, reviewing, or debugging doc/*.txt help files, help tags, or plugin documentation for Vim or Neovim. Toolchain pairing: vimdoc-language-server for LSP (catalogued in Diver; binary not installed on the reference machine at verification time), :helptags in Vim/Neovim as the index gate; no formatter is catalogued for vimdoc - the 78-column format and the modeline discipline in this guide are the format. No DAP - a document format has no debugger. Covers tag grammar and namespacing, the link graph as an assertion system, section anatomy, code blocks, the tw=78 modeline footer, Neovim's strict vimdoc subset, and half-adversarial test splits (duplicate tags, dead links, width violations). Trigger keywords: vimdoc, help file, doc/*.txt, helptags, *tag*, |link|, ft=help.",
+      "version": "e2537ba7f047",
+      "content_sha256": "e2537ba7f0476063671cab755e50fd810cb472b53f65d3f4878ac515a7a3cc51",
+      "token_cost": 9501,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-tiger-style-visualforce",
+      "description": "Write or review Visualforce in Matt's Tiger Style: safety-first Visualforce standard with explicit page contracts, a budgeted view state, and disciplined output encoding. Use when writing, regenerating, refactoring, reviewing, or debugging Visualforce pages, components, and email templates - especially pages exposed to guest users, PDF output, and pages coexisting with Lightning. Toolchain pairing: the Salesforce CLI (sf) for deploy and test, Salesforce Code Analyzer (PMD carries the VfUnescapeEl and VfCsrf security rules) for static checks, and visualforce_ls in Matt's diver config. Covers context-correct escaping (HTMLENCODE, JSENCODE, JSINHTMLENCODE, URLENCODE), the escape=\"false\" hazard, no-DML-on-GET CSRF discipline, view-state minimization with transient state, apex:inputField field-level-security binding, and half-adversarial test splits. Apex, SOQL, and sharing rules live in the sibling Tiger Style Apex and SOQL guides; LWC work belongs to the Tiger Style TypeScript guide.",
+      "version": "3430eb627c82",
+      "content_sha256": "3430eb627c827a7e72ac46fcc63fa4f6b68a22fb04a67f320e1500ef6ec9ca70",
+      "token_cost": 21712,
       "verification": "well-formed"
     },
     {
@@ -1504,11 +1848,35 @@
       "verification": "well-formed"
     },
     {
+      "name": "local-verify-current-state",
+      "description": "Verify current state before deciding: check the remote tip, the local checkout, and the live machine or service directly, rather than trusting an implementer log, a finish-up record, or an earlier session note.",
+      "version": "4ddc941844a0",
+      "content_sha256": "4ddc941844a0772c1864727984c39eddb56de7256727b295d7a4a6cf371903bc",
+      "token_cost": 1136,
+      "verification": "well-formed"
+    },
+    {
       "name": "local-versemend",
       "description": "Author and gate versemend, the fantasy RPG that teaches real Tiger Style Lua: the 14-domain curriculum, commission and inscription-repair authoring (planting the seam), guild-trial gate suites split half validation / half adversarial, the three-route interpreter determinism proof (in-process mlua, system Lua, LuaJIT strand via jitrunner), and the nine root gate scripts. Use when building a versemend domain, writing a level/repair/trial, running its gates or proofs, or packaging its Android build. Distinct from local-tiger-style-lua (which teaches the agent to write Lua; this skill teaches authoring a curriculum that teaches it). Trigger keywords: versemend, domain authoring, guild trial, inscription repair, strand-proof, selftest, stage1-gates, gate2.sh, jitrunner, Spellwright.",
       "version": "3a6ad25e2d21",
       "content_sha256": "3a6ad25e2d213feade29f7dec01c7ddb97a547a01ecd3931179ba795c6327760",
       "token_cost": 1583,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-video-census",
+      "description": "Take a deterministic census of a video file before any audit, adaptation, or production planning that depends on what the video actually is: stream/format facts from ffprobe, a cut census (shot count, shot-length distribution, cuts per minute), a cadence census (duplicate-frame ratio — full-cadence vs held-frame), active-area geometry over time (letterbox/pillarbox segments, black segments), an audio census (integrated LUFS, true peak, loudness range, silence map), and captioned evidence stills. Output is one structured census (JSON + Markdown): every number carries its method, anything unmeasurable is NOT MEASURED, never estimated. Fully local (ffmpeg/ffprobe + stdlib Python); nothing played aloud. Use when a video arrives for fathom-style audit (a reference video to learn from, a candidate for adaptation, a delivered cut to characterise), when a plan needs the reference's cut density / cadence / geometry / loudness, or when asked to census, characterise, or take the measure of a video file.",
+      "version": "03d1e21dd627",
+      "content_sha256": "03d1e21dd627ac071e8bcf6d39da9be878c6f9666e6302cdda6ca9a20ae58c04",
+      "token_cost": 2304,
+      "verification": "well-formed"
+    },
+    {
+      "name": "local-video-corpus-acquisition",
+      "description": "Acquire a video tutorial / technique corpus for reverse-engineering study: census a creator's live platform catalogue and its archive.org mirrors completely before downloading anything, dedupe the two surfaces into unique works on title + duration (never on platform id), classify scope by title-level evidence, route each work to its archive.org twin where one exists, choose one verified file per work from archive.org metadata, tier the set under a volume cap computed before any download, and verify every file by size + md5 + sha1 into a ledger. Born in the NTRanch lane (the Anime Nyan programme, 2026-11-02) but the method is lane-neutral corpus engineering and applies to any creator / platform pair. Use when building a video RE corpus, censusing a creator catalogue across platforms, or planning archive.org acquisition for a tutorial set. Trigger keywords: tutorial corpus acquisition, archive.org census, cross-platform dedupe, creator catalogue census, video RE corpus.",
+      "version": "a1eac71c7de8",
+      "content_sha256": "a1eac71c7de82ffd0f5ec9d3833b1e723d2184ad5fb60cf0a8fcced6af167598",
+      "token_cost": 2484,
       "verification": "well-formed"
     },
     {

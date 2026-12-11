@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-bundle-native-reader",
+    "dir_name": "local-bundle-native-reader",
+    "home": "custom-skills",
+    "description": "Read Unity asset bundles with the estate's clean-room Rust reader (bundle-native, D-1220; rung 2 D-1222): UnityFS container parsing, SerializedFile parsing, a deterministic census, TextAsset extraction, MonoBehaviour values via type trees, IL2CPP stripped-tree recovery (MonoScript identity joined to il2cpp-index field layouts, values decoded), and Mono serialized-values recovery (rung 3: field layouts synthesized from the shipped Managed assemblies' ECMA-335 metadata, values decoded) — proven on held titles. Since 2026-12-02 this crate is the estate's default Unity extraction and census path: mesh vertex-geometry export, and Cubism clip-curve export are landed on the rung 1–4 surface. Use when a Lane D title's serialized values are needed, when a bundle census is wanted, or when extending the reader. Trigger keywords: bundle-native, unityfs reader, serializedfile, monobehaviour values, il2cpp stripped tree recovery, monoscript join, mono serialized values, ecma-335 metadata layout, clip-export.",
+    "version": "fb9ead7f8bec",
+    "content_sha256": "fb9ead7f8becf092d1c901c7b2e98ddd855c0aac652b40d23a8767c91bd311ea",
+    "token_cost": {
+      "body": 4016,
+      "references": 0,
+      "total": 4016
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "independent",
+        "supporting-families": "8",
+        "maturity": "established"
+      }
+    },
+    "history": [
+      {
+        "version": "9ef7484735d6e7d33f25a9cf9394a96d4121ffa53d327398b5fb28ecc0b5c0bd",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "fb9ead7f8becf092d1c901c7b2e98ddd855c0aac652b40d23a8767c91bd311ea",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

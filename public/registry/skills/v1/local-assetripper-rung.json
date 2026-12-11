@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-assetripper-rung",
+    "dir_name": "local-assetripper-rung",
+    "home": "custom-skills",
+    "description": "Extract and census a held Unity title for clean-room remake work. Since 2026-12-02, the default extraction and census path is the estate-native bundle-native crate on primo; the AssetRipper rung (AssetRipper 2.0.0 binary, headless, web-API driven) is retained as the differential oracle (payloads of record, texture-codec differential). The rung produces a deterministic census of every bundle/SerializedFile object (per-collection, per-class, script identities resolved), a UnityProject primary-content export, and the spec-registered payloads. The asset-side complement to the native IL2CPP rung (D-1202): this rung reads serialized data; that one reads native code. Gated batch job under the primo heavy-compute policy, not an MCP tool. AssetRipper is GPL-3.0: tool use against RE material only, never linked into or shipped with estate code. Trigger keywords: assetripper, bundle-native, unity bundle census, hypnosis card tables, gdbox xml tables, unity asset export rung.",
+    "version": "4fa99a1ed0e9",
+    "content_sha256": "4fa99a1ed0e98593cd23b2d62a46e5cb0e52a375baf53566086dc801b280eda0",
+    "token_cost": {
+      "body": 3249,
+      "references": 0,
+      "total": 3249
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "independent",
+        "supporting-families": "3",
+        "maturity": "corroborated"
+      }
+    },
+    "history": [
+      {
+        "version": "f3a952b233e1ea1f750d4f8cf10bd68d1d0618b9153b765e8318523a652cb333",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "4fa99a1ed0e98593cd23b2d62a46e5cb0e52a375baf53566086dc801b280eda0",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

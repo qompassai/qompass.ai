@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-tiger-style-cuda",
+    "dir_name": "local-tiger-style-cuda",
+    "home": "custom-skills",
+    "description": "Write or review CUDA C++ code in Matt's Tiger Style: safety-first CUDA standard with explicit kernel-launch contracts, bounded work, and disciplined host/device ownership. Use when writing, regenerating, refactoring, reviewing, or debugging CUDA — especially training and inference kernels on primo (RTX 4070 Laptop 8 GB + RTX A6000 eGPU), rose serving support kernels, and local SFT tooling. Toolchain pairing: nvcc (CUDA 13.5, /opt/cuda on primo), compute-sanitizer (racecheck / memcheck / synccheck / initcheck), cuda-gdb as the DAP-class debugger, clangd + clang-format + clang-tidy on the host side per the C++ guide. Covers launch contracts (grid/block bounds, shared-memory budget, stream ownership), error checking after every launch, arch targets pinned per build (sm_86 + sm_89), determinism rules for atomic reductions, and half-adversarial kernel tests. Trigger keywords: CUDA, nvcc, kernel, __global__, __syncthreads, atomics, occupancy, compute-sanitizer, sm_86, sm_89.",
+    "version": "77f6aacba941",
+    "content_sha256": "77f6aacba94141bd7862386abf66f2f6bf65a6de02ed61a1e3407daf05e35109",
+    "token_cost": {
+      "body": 2503,
+      "references": 7922,
+      "total": 10425
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "22d005f63d9fe7152c8353eb6c9be739c09efddb426387b8fc7c09c04418c362",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "77f6aacba94141bd7862386abf66f2f6bf65a6de02ed61a1e3407daf05e35109",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

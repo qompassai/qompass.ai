@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-face-state-measurement",
+    "dir_name": "local-face-state-measurement",
+    "home": "custom-skills",
+    "description": "Measure and gate generated character faces deterministically: the face-state metric set (lid aperture per eye, iris centroid fx/fy, crossing displacement, heart-pupil mass/solidity, pupil-visibility grade, mouth and fluid census), the grid-read manual method with automated-segmentation warning, the display-size small-read gate (wink test, pupil findability, set differentiation), the candidate selection protocol (measure all, reject by spec, name runner-up and swap condition), and the failure-mode diagnosis table mapping wrong reads to channel cause and recipe fix. The 3D method of record: panelbar / key-travel on the 56-key Fac_ panel. Companion to local-nsfw-face-states, which owns the state specs. Use when selecting keepers from a generation series, reviewing face candidates, or diagnosing why a face reads wrong. Trigger keywords: face measurement, aperture, iris centroid, heart mass, small read, 480px, wink test, candidate selection, face gate, panelbar, key travel, Fac_ panel, 3D face measurement.",
+    "version": "a51491ce0089",
+    "content_sha256": "a51491ce0089279d3dd6009f6b9af383bc5dc33fe250004daeb5b77a2e218ee9",
+    "token_cost": {
+      "body": 2516,
+      "references": 0,
+      "total": 2516
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "a51491ce0089279d3dd6009f6b9af383bc5dc33fe250004daeb5b77a2e218ee9",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}

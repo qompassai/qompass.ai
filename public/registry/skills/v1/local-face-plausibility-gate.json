@@ -1,0 +1,45 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-11T02:25:00Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.5.0",
+    "source_snapshot_id": "sha256:ca0db01dfce071a474802670ff65756796d84730f76869ecf45874339f51d289"
+  },
+  "entry": {
+    "name": "local-face-plausibility-gate",
+    "dir_name": "local-face-plausibility-gate",
+    "home": "custom-skills",
+    "description": "Gate animated or rigged faces on anatomical possibility: a vision evaluator answers a five-item checklist — singularity, layer order, positional possibility, state possibility, temporal consistency — on crops taken from the FINAL encoded artifact at viewing size and at ≥6x, including expression extremes and mid-transition frames. Catches the failures the Owner's eye catches instantly: eyelids floating above the eyes, ghost pupils — configurations no real lid/iris/sclera arrangement can produce. One impossibility fails the artifact outright, regardless of other scores. Complements local-face-state-measurement (where things are), the D-216 face-legibility gate, and the D-221 expected-vs-seen doctrine. Use before delivering any animated, rigged, or composited face — avatar rigs, idle strips, img2video output. Trigger keywords: plausibility, impossible eyes, superimposed, ghost eye, doubled pupil, lid above the eye, detached lid, face gate, pre-delivery.",
+    "version": "b112c1da3df3",
+    "content_sha256": "b112c1da3df3da7ff095b0ebb39c7e072f4736676914c5bcd423ada9dad261a0",
+    "token_cost": {
+      "body": 4651,
+      "references": 0,
+      "total": 4651
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "e1ad9da445752264c413501c601dd28fa1d8fb8512dac2f0fe51b11b7ece6e30",
+        "snapshot_date": "2026-12-10T21:26:00Z"
+      },
+      {
+        "version": "b112c1da3df3da7ff095b0ebb39c7e072f4736676914c5bcd423ada9dad261a0",
+        "snapshot_date": "2026-12-11T02:25:00Z"
+      }
+    ]
+  }
+}
