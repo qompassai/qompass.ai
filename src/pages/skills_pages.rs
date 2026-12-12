@@ -1,17 +1,36 @@
-//! The Skills Registry — `/solutions/skills` and one page per
-//! skill at `/solutions/skills/<name>` (registry tranche T2's site
-//! half; DESIGN §3.2).
+//! The Skills Registry — `/solutions/skills` and its per-skill pages.
 //!
-//! The registry is a catalogue of record for the estate's skills:
-//! card metadata only — name, description, provenance, token cost,
-//! verification status, and the derived content hash that is the
-//! skill's version. Skill bodies are never republished here; the
-//! registry serves discovery, not the corpus. Data is generated
-//! from the census snapshot (`skill_registry_data`, by
-//! `scripts/generate-skill-registry.py`); the scope filter —
-//! SFW-labelled skills only — is applied at generation, and the
-//! exclusions are named in the generation report.
+//! Registry tranche T2's site half (DESIGN §3.2), with the card
+//! wall folded in as the index experience (2026-12-12, Owner
+//! ruling "Fold the additions into T2").
+//!
+//! The registry is a catalogue of record for the estate's skills.
+//! Two data layers, joined by name and never merged silently:
+//!
+//! - the census layer (`skill_registry_data`, generated from the
+//!   gunsmith census snapshot): card metadata of record — name,
+//!   description, provenance, token cost, verification status,
+//!   and the derived content hash that is the skill's version.
+//! - the card layer (`skill_card_data`, generated from the live
+//!   corpus): one card per skill whose SKILL.md carries
+//!   `content_label: sfw` — category, the method / outputs /
+//!   guardrails / use-case prose extracted from the skill's own
+//!   SKILL.md, and the gunsmith `skill_verify` verdict from the
+//!   skill-validation observe run, or the plain absence of one.
+//!
+//! The index is the card wall: every listed skill's card,
+//! server-rendered, with a plain-JS subtree owner
+//! (`public/js/skills-search.js`) filtering the rendered cards
+//! under the hydration-complete contract. The per-card motif is
+//! a small inline SVG whose motion is pure CSS, keyed by
+//! category. A listed skill the census has not reached carries
+//! a card page without census facts — the gap is stated on the
+//! page, never filled in.
 
+use crate::pages::skill_card_data::{
+    category_count, skill_card, verified_count, SkillCard, SKILL_CARDS, SKILL_CARD_EXCLUDED_COUNT,
+    SKILL_CATEGORIES,
+};
 use crate::pages::skill_registry_data::{
     skill_entry, SkillEntry, SKILL_ENTRIES, SKILL_EXCLUDED_COUNT, SKILL_GENERATED_AT, SKILL_SNAPSHOT_ID,
 };
@@ -32,11 +51,235 @@ fn SnapshotNote() -> impl IntoView {
     }
 }
 
-/// The skills index — `/solutions/skills`: every registered skill,
-/// with the reading rules stated once. The prerenderer scrapes
-/// this page's table for the per-skill routes.
+/// The animated motif for one category: a small SVG vignette of what
+/// the category's skills do. Motion lives in CSS; the per-skill
+/// `delay` (a generated hash of the slug) desynchronises neighbours.
+#[component]
+fn SkillMotif(category: &'static str, delay: &'static str) -> impl IntoView {
+    let style = format!("--motif-delay:{delay}");
+    let inner = match category {
+        "lang" => view! {
+            <rect class="m-line m-a" x="6" y="7" width="27" height="3" rx="1.5" />
+            <rect class="m-line m-b" x="6" y="15" width="19" height="3" rx="1.5" />
+            <rect class="m-line m-c" x="6" y="23" width="23" height="3" rx="1.5" />
+            <rect class="m-caret" x="35" y="6" width="2.5" height="20" rx="1" />
+        }
+        .into_any(),
+        "anim" => view! {
+            <path class="m-path" d="M6 29 Q 24 5 42 29" />
+            <circle class="m-key" cx="6" cy="29" r="2.6" />
+            <circle class="m-key" cx="42" cy="29" r="2.6" />
+            <circle class="m-dot" cx="6" cy="29" r="3.4" />
+        }
+        .into_any(),
+        "char" => view! {
+            <g class="m-wire">
+                <polygon points="24,4 41,18 24,32 7,18" />
+                <polyline points="7,18 24,18 41,18" />
+                <polyline points="24,4 24,32" />
+            </g>
+            <circle class="m-joint" cx="24" cy="18" r="2.6" />
+            <circle class="m-joint" cx="24" cy="4" r="2" />
+            <circle class="m-joint" cx="24" cy="32" r="2" />
+        }
+        .into_any(),
+        "game" => view! {
+            <rect class="m-track" x="6" y="14" width="36" height="5" rx="2.5" />
+            <rect class="m-fill" x="6" y="14" width="36" height="5" rx="2.5" />
+            <polygon
+                class="m-star"
+                points="24,22 25.8,26.2 30.4,26.6 27,29.4 28.1,33.9 24,31.4 19.9,33.9 21,29.4 17.6,26.6 22.2,26.2"
+            />
+        }
+        .into_any(),
+        "mcp" => view! {
+            <line class="m-link" x1="13" y1="25" x2="24" y2="10" />
+            <line class="m-link" x1="24" y1="10" x2="36" y2="25" />
+            <line class="m-link" x1="13" y1="25" x2="36" y2="25" />
+            <circle class="m-node m-a" cx="24" cy="10" r="3.6" />
+            <circle class="m-node m-b" cx="13" cy="25" r="3.6" />
+            <circle class="m-node m-c" cx="36" cy="25" r="3.6" />
+        }
+        .into_any(),
+        "re" => view! {
+            <circle class="m-ring m-a" cx="24" cy="18" r="6" />
+            <circle class="m-ring m-b" cx="24" cy="18" r="11" />
+            <circle class="m-ring m-c" cx="24" cy="18" r="16" />
+            <circle class="m-blip" cx="31" cy="11" r="2.4" />
+        }
+        .into_any(),
+        "media" => view! {
+            <rect class="m-bar m-a" x="8" y="12" width="4" height="12" rx="2" />
+            <rect class="m-bar m-b" x="16" y="12" width="4" height="12" rx="2" />
+            <rect class="m-bar m-c" x="24" y="12" width="4" height="12" rx="2" />
+            <rect class="m-bar m-d" x="32" y="12" width="4" height="12" rx="2" />
+            <rect class="m-bar m-e" x="40" y="12" width="4" height="12" rx="2" />
+        }
+        .into_any(),
+        "design" => view! {
+            <rect class="m-frame" x="7" y="6" width="22" height="24" rx="2" />
+            <rect class="m-slide" x="19" y="6" width="22" height="24" rx="2" />
+        }
+        .into_any(),
+        "verify" => view! {
+            <rect class="m-post" x="9" y="8" width="3" height="20" />
+            <rect class="m-post" x="36" y="8" width="3" height="20" />
+            <path class="m-check" d="M14 19 L 21.5 26 L 34 11" />
+        }
+        .into_any(),
+        "eng" => view! {
+            <circle class="m-gear" cx="24" cy="18" r="10" />
+            <circle class="m-hub" cx="24" cy="18" r="3.2" />
+            <circle class="m-orbit-dot" cx="24" cy="4" r="2.2" />
+        }
+        .into_any(),
+        _ => view! {
+            <rect class="m-line m-a" x="6" y="9" width="24" height="3" rx="1.5" />
+            <rect class="m-line m-b" x="6" y="17" width="18" height="3" rx="1.5" />
+            <circle class="m-lens" cx="33" cy="21" r="6.5" />
+            <line class="m-lens-arm" x1="37.5" y1="25.5" x2="42" y2="30" />
+        }
+        .into_any(),
+    };
+    view! {
+        <svg
+            class=format!("skill-motif motif-{category}")
+            viewBox="0 0 48 36"
+            style=style
+            aria-hidden="true"
+        >
+            {inner}
+        </svg>
+    }
+}
+
+/// The eval block: the gunsmith `skill_verify` verdict from the
+/// skill-validation observe run where one is recorded, or the
+/// plain absence of one. Numbers come only from the verify
+/// artefact — never from the skill's own prose.
+#[component]
+fn CardEval(card: &'static SkillCard) -> impl IntoView {
+    if card.eval_state == "verified" {
+        let badge_class = if card.eval_verdict == "well-formed" { "eval-badge eval-ok" } else { "eval-badge eval-bad" };
+        let resolved = if card.eval_unresolved == 0 {
+            "all resolved".to_string()
+        } else {
+            format!("{} unresolved", card.eval_unresolved)
+        };
+        view! {
+            <p class="skill-eval">
+                <span class=badge_class>"gunsmith verify · " {card.eval_verdict}</span>
+                <span class="eval-detail">
+                    "run " {card.eval_run} " · " {card.eval_issues} " issues · " {card.eval_tools}
+                    " tools referenced, " {resolved}
+                </span>
+            </p>
+        }
+        .into_any()
+    } else {
+        view! {
+            <p class="skill-eval">
+                <span class="eval-badge eval-none">"no eval recorded"</span>
+                <span class="eval-detail">"not yet through a gunsmith verify run"</span>
+            </p>
+        }
+        .into_any()
+    }
+}
+
+/// The card's prose fields: method, outputs, guardrails, and use
+/// cases, extracted from the skill's own SKILL.md by the
+/// generator. Shared by the index card, the census-backed skill
+/// page, and the card-only page.
+#[component]
+fn CardFields(card: &'static SkillCard) -> impl IntoView {
+    view! {
+        <dl class="skill-fields">
+            <div>
+                <dt>"Method"</dt>
+                <dd>{card.method}</dd>
+            </div>
+            <div>
+                <dt>"Outputs"</dt>
+                <dd>{card.outputs}</dd>
+            </div>
+            <div>
+                <dt>"Guardrails"</dt>
+                <dd>{card.guardrails}</dd>
+            </div>
+            <div>
+                <dt>"Use cases"</dt>
+                <dd>{card.use_cases}</dd>
+            </div>
+        </dl>
+    }
+}
+
+/// One card on the index wall. The census line appears only when
+/// the census layer carries the skill; a listed skill the census
+/// has not reached says so instead of wearing census numbers it
+/// has not earned.
+#[component]
+fn SkillCardView(card: &'static SkillCard) -> impl IntoView {
+    let census = skill_entry(card.name);
+    view! {
+        <article class="skill-card" data-cat=card.category data-search=card.search>
+            <header class="skill-card-head">
+                <SkillMotif category=card.category delay=card.delay />
+                <div class="skill-headings">
+                    <h3>{card.title}</h3>
+                    <p class="skill-name">
+                        <a href=format!("/solutions/skills/{}", card.name)>{card.name}</a>
+                    </p>
+                </div>
+                <span class="skill-cat">{card.category_name}</span>
+            </header>
+            <p class="skill-purpose">{card.purpose}</p>
+            <CardFields card=card />
+            <footer class="skill-card-foot">
+                <CardEval card=card />
+                {census.map_or_else(
+                    || {
+                        view! {
+                            <p class="skill-metrics">
+                                "not yet in the census snapshot — no census facts of record"
+                            </p>
+                        }
+                        .into_any()
+                    },
+                    |e| {
+                        view! {
+                            <p class="skill-metrics">
+                                "census: " {e.token_total} " tokens · verification " {e.status}
+                                " · version " {e.version}
+                            </p>
+                        }
+                        .into_any()
+                    },
+                )}
+                <p class="skill-metrics">
+                    "references " {card.refs} " · scripts " {card.scripts} " · SKILL.md body "
+                    {card.body_words} " words"
+                </p>
+            </footer>
+        </article>
+    }
+}
+
+/// The skills index — `/solutions/skills`: the card wall. Every
+/// listed skill's card, grouped by category, with the reading
+/// rules stated once. The prerenderer scrapes this page's card
+/// links for the per-skill routes.
 #[component]
 pub fn SkillsIndex() -> impl IntoView {
+    let total = SKILL_CARDS.len();
+    let verified = verified_count();
+    let eval_run = SKILL_CARDS
+        .iter()
+        .find(|c| c.eval_state == "verified")
+        .map_or("", |c| c.eval_run);
+    let census_count = SKILL_ENTRIES.len();
+    let uncensused = total - census_count;
     view! {
         <Title text="Skills Registry - Qompass AI" />
         <section class="page">
@@ -44,71 +287,135 @@ pub fn SkillsIndex() -> impl IntoView {
             <h1>"Skills Registry"</h1>
             <p class="page-lede">
                 "Every skill in the estate's SFW scope, as a catalogue of record: "
-                "what each skill is for, what it costs to load, and whether its "
-                "card verifies. The registry is generated from a census of the "
-                "skill trees — it publishes card metadata only, never a skill's "
-                "body. A skill's version is its content hash: a content change "
-                "is a version change, mechanically, and the hash on the card is "
-                "the hash of the tree it names. Skills outside the SFW scope do "
-                "not enter this registry; the filter is applied at generation "
-                "and every exclusion is named in the generation report ("
-                {SKILL_EXCLUDED_COUNT} " directories excluded in this snapshot)."
+                "what each skill is for, how it works, what it costs to load, and "
+                "whether its card verifies. A skill's version is its content "
+                "hash: a content change is a version change, mechanically, and "
+                "the hash on the card page is the hash of the tree it names. "
+                "Skills outside the SFW scope do not enter this registry; the "
+                "filter is applied at generation and every exclusion is named "
+                "in the generation report (" {SKILL_CARD_EXCLUDED_COUNT}
+                " directories excluded from the card layer, "
+                {SKILL_EXCLUDED_COUNT} " from the census snapshot)."
             </p>
-            <figure class="bench mcp-bench">
-                <figcaption class="bench-title">
-                    "Skills — the estate, with cost and verification"
-                </figcaption>
-                <div class="bench-scroll">
-                    <table class="bench-table">
-                        <thead>
-                            <tr>
-                                <th>"Skill"</th>
-                                <th>"Description"</th>
-                                <th>"Token cost"</th>
-                                <th>"Verification"</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {SKILL_ENTRIES
-                                .iter()
-                                .map(|e| {
-                                    view! {
-                                        <tr>
-                                            <td>
-                                                <a href=format!("/solutions/skills/{}", e.name)>
-                                                    {e.name}
-                                                </a>
-                                            </td>
-                                            <td>{e.description}</td>
-                                            <td>{e.token_total}</td>
-                                            <td>{e.status}</td>
-                                        </tr>
-                                    }
-                                })
-                                .collect_view()}
-                        </tbody>
-                    </table>
-                </div>
-                <figcaption class="bench-note">
-                    "Token cost is the estate counter (ceil(chars/4)) over the skill's "
-                    "SKILL.md body plus its references inventory — what loading the "
-                    "skill costs a session. Verification is gunsmith's skill_verify "
-                    "verdict from the census export this registry is generated "
-                    "from; a skill whose card does not verify is withheld from "
-                    "the registry and named in the generation report."
-                </figcaption>
-            </figure>
+            <div class="prose">
+                <p>
+                    "The wall below lists " {total} " skills — every skill whose "
+                    "SKILL.md carries " <span class="mono-inline">"content_label: sfw"</span>
+                    ". Each card's method, outputs, guardrails, and use cases are "
+                    "extracted from the skill's own SKILL.md by the generator — "
+                    "nothing here is hand-written per skill, so the registry "
+                    "cannot drift from the corpus it describes. A card's name "
+                    "links to its card page: provenance, the itemised token "
+                    "cost, and the full content hash."
+                </p>
+                <p>
+                    "The eval on each card is objective or absent. Where a card "
+                    "shows a verdict, it is the gunsmith "
+                    <span class="mono-inline">"skill_verify"</span> " result from the "
+                    "skill-validation observe run of " {eval_run} " — format, "
+                    "issues, and whether every tool the skill references "
+                    "resolves to a real server. " {verified} " of " {total}
+                    " listed skills carry a verdict; the rest say "
+                    <em>"no eval recorded"</em>
+                    " rather than wearing a number they have not earned. The "
+                    "census verification on each card page is a separate "
+                    "verdict, from the census export the registry snapshot "
+                    "was generated from; the two are never merged."
+                </p>
+                <p>
+                    "The census snapshot this registry speaks for carries "
+                    {census_count} " of the " {total} " listed skills. "
+                    {uncensused} " listed skills were written after the census "
+                    "ran: they carry a card, and a card page, but no census "
+                    "facts — no content hash, token cost, or census "
+                    "verification is shown for them until the census next "
+                    "reaches them. They are named in the generation report."
+                </p>
+            </div>
             <SnapshotNote />
-            <p>
-                "Each skill's name links to its card: its provenance, the "
-                "itemised token cost, and its full content hash."
-            </p>
+            <div class="skill-search-block">
+                <label class="skill-search-label" for="skill-search-input">
+                    "Search skills"
+                </label>
+                <input
+                    id="skill-search-input"
+                    class="skill-search-input"
+                    type="search"
+                    placeholder="Search by name, category, or use case…"
+                    autocomplete="off"
+                    aria-label="Search the skill registry"
+                />
+                <div class="reg-chips" role="group" aria-label="Filter by category">
+                    <button type="button" class="reg-chip is-active" data-cat="">
+                        "All categories"
+                    </button>
+                    {SKILL_CATEGORIES
+                        .iter()
+                        .filter(|(key, _)| category_count(key) > 0)
+                        .map(|(key, name)| {
+                            view! {
+                                <button type="button" class="reg-chip" data-cat=*key>
+                                    {*name} " " <span class="reg-chip-count">{category_count(key)}</span>
+                                </button>
+                            }
+                        })
+                        .collect_view()}
+                </div>
+                <p id="skill-search-count" class="skill-search-count" aria-live="polite">
+                    {total} " skills listed"
+                </p>
+                <p id="skill-search-empty" class="skill-search-empty" hidden=true>
+                    "No skill matches that bearing. Clear the search to see the full registry."
+                </p>
+            </div>
+            {SKILL_CATEGORIES
+                .iter()
+                .filter(|(key, _)| category_count(key) > 0)
+                .map(|(key, name)| {
+                    let cards = SKILL_CARDS
+                        .iter()
+                        .filter(|c| c.category == *key)
+                        .map(|c| view! { <SkillCardView card=c /> })
+                        .collect_view();
+                    view! {
+                        <section class="reg-group" data-group=*key>
+                            <h2 class="reg-group-title">
+                                {*name} <span class="reg-group-count">{category_count(key)}</span>
+                            </h2>
+                            <div class="skill-grid">{cards}</div>
+                        </section>
+                    }
+                })
+                .collect_view()}
         </section>
     }
 }
 
-/// One skill's card: provenance, cost itemisation, and the content
-/// hash — the frontmatter data, never the body (DESIGN §3.2).
+/// The card sections of a skill page: category, the prose fields,
+/// and the observe-run eval — shown under the census facts, the
+/// two layers kept visibly separate.
+#[component]
+fn CardSection(card: &'static SkillCard) -> impl IntoView {
+    view! {
+        <h2>"The skill's card"</h2>
+        <p>
+            "Category: " {card.category_name}
+            " — the lines below are extracted from the skill's own SKILL.md "
+            "by the generator; the eval is the skill-validation observe "
+            "run's verdict, separate from the census verification above."
+        </p>
+        <CardFields card=card />
+        <CardEval card=card />
+        <p class="skill-metrics">
+            "references " {card.refs} " · scripts " {card.scripts} " · SKILL.md body "
+            {card.body_words} " words"
+        </p>
+    }
+}
+
+/// One skill's census-backed page: provenance, cost itemisation,
+/// and the content hash — the frontmatter data of record
+/// (DESIGN §3.2) — plus the skill's card.
 #[component]
 fn SkillPage(entry: &'static SkillEntry) -> impl IntoView {
     let name = entry.name;
@@ -228,6 +535,7 @@ fn SkillPage(entry: &'static SkillEntry) -> impl IntoView {
                         </ul>
                     }
                 })}
+            {skill_card(name).map(|card| view! { <CardSection card=card /> })}
             <p class="mcp-tools-note">
                 "Machine record: "
                 <a href=format!("/registry/skills/v1/{name}.json")>
@@ -244,15 +552,49 @@ fn SkillPage(entry: &'static SkillEntry) -> impl IntoView {
     }
 }
 
-/// `/solutions/skills/:name` — the card for the named skill, or the
-/// off-chart page for a name the registry does not carry.
+/// A listed skill the census snapshot has not reached: its card,
+/// with the gap stated plainly. No census facts are shown — no
+/// content hash, token cost, or census verification exists for
+/// it yet, and none is invented.
+#[component]
+fn CardOnlyPage(card: &'static SkillCard) -> impl IntoView {
+    let name = card.name;
+    view! {
+        <Title text=format!("{name} - Skills Registry - Qompass AI") />
+        <section class="page mcp-page">
+            <p class="page-bearing">"CHART — THE FLEET / SKILLS REGISTRY"</p>
+            <h1>{name}</h1>
+            <p class="page-lede">{card.purpose}</p>
+            <p>
+                "This skill is listed on the estate's own classification — its "
+                "SKILL.md carries " <span class="mono-inline">"content_label: sfw"</span>
+                " — but the gunsmith census snapshot this registry speaks for "
+                "has not reached it yet: it was written after the census ran. "
+                "No census facts are shown for it — no content hash, token "
+                "cost, or census verification exists until the census next "
+                "runs, and none is invented here. Its card, extracted from "
+                "its own SKILL.md, is below."
+            </p>
+            <CardSection card=card />
+            <SnapshotNote />
+            <p>
+                <a href="/solutions/skills">"Back to the Skills Registry"</a>
+            </p>
+        </section>
+    }
+}
+
+/// `/solutions/skills/:name` — the census-backed page for the
+/// named skill, its card page if the census has not reached it,
+/// or the off-chart page for a name the registry does not carry.
 #[component]
 pub fn SkillDispatch() -> impl IntoView {
     let params = use_params_map();
     let name = params.with(|map| map.get("name")).unwrap_or_default();
-    match skill_entry(&name) {
-        Some(entry) => view! { <SkillPage entry=entry /> }.into_any(),
-        None => view! {
+    match (skill_entry(&name), skill_card(&name)) {
+        (Some(entry), _) => view! { <SkillPage entry=entry /> }.into_any(),
+        (None, Some(card)) => view! { <CardOnlyPage card=card /> }.into_any(),
+        (None, None) => view! {
             <section class="page">
                 <h1>"Off chart"</h1>
                 <p>"That bearing does not exist on this chart."</p>
@@ -287,5 +629,50 @@ mod tests {
             assert_eq!(skill_entry(e.name).map(|f| f.dir_name), Some(e.dir_name));
         }
         assert!(skill_entry("no-such-skill").is_none());
+    }
+
+    #[test]
+    fn card_layer_lists_the_sfw_corpus() {
+        // The folded card layer's population of record: every
+        // SFW-labelled skill in the corpus, generated — the
+        // counts are the generator's, checked here so a stale
+        // data module fails loudly rather than drifting.
+        assert_eq!(SKILL_CARDS.len(), 248);
+        assert_eq!(SKILL_CARD_EXCLUDED_COUNT, 59);
+        assert_eq!(verified_count(), 213);
+        assert_eq!(SKILL_CARDS.len() - verified_count(), 35);
+        let categorised: usize = SKILL_CATEGORIES.iter().map(|(key, _)| category_count(key)).sum();
+        assert_eq!(categorised, SKILL_CARDS.len());
+        for (i, c) in SKILL_CARDS.iter().enumerate() {
+            if i > 0 {
+                assert!(SKILL_CARDS[i - 1].name < c.name, "{}", c.name);
+            }
+            assert!(skill_card(c.name).is_some(), "{}", c.name);
+        }
+    }
+
+    #[test]
+    fn census_entries_all_carry_cards_and_the_gap_is_named() {
+        // Every census entry is also listed on the card layer;
+        // the listed skills without a census entry are exactly
+        // the five written after the census snapshot ran.
+        for e in SKILL_ENTRIES.iter() {
+            assert!(skill_card(e.name).is_some(), "{}", e.name);
+        }
+        let uncensused: Vec<&str> = SKILL_CARDS
+            .iter()
+            .filter(|c| skill_entry(c.name).is_none())
+            .map(|c| c.name)
+            .collect();
+        assert_eq!(
+            uncensused,
+            [
+                "local-clip-export",
+                "local-lane-action-audit",
+                "local-mcp-server-instructions",
+                "local-mcp-tool-annotations",
+                "local-springs-authoring",
+            ]
+        );
     }
 }

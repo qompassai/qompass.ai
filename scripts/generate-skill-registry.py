@@ -49,10 +49,31 @@ Gates (DESIGN §4.2, §6 T2):
 Everything is a pure function of the snapshot (plus the prior
 snapshot, when given): two runs over the same inputs are
 byte-identical.
+
+Card layer (folded in 2026-12-12, Owner ruling "Fold the
+additions into T2"): alongside the census outputs above, this
+generator also emits `src/pages/skill_card_data.rs` — the card
+wall data ported from the overnight registry build (its
+generator of the same name, ported here rather than
+reinvented). The card layer's population is the live skill
+corpus (~/workspace/custom-skills): a skill is listed iff its
+SKILL.md frontmatter carries `content_label: sfw`. Each card
+carries the category, method / outputs / guardrails / use-case
+prose extracted mechanically from the skill's own SKILL.md,
+census counts (references / scripts files, body words), and
+the gunsmith `skill_verify` verdict from the newest
+skill-validation observe run that carries one — or the plain
+absence of a verdict ("no eval recorded"); no verdict is ever
+synthesised. The two layers are reconciled by name in the
+generation report: a listed skill the census snapshot has not
+reached is named there, never silently merged.
 """
 
 import argparse
+import hashlib
 import json
+import os
+import re
 import sys
 from pathlib import Path
 
@@ -317,6 +338,535 @@ def emit_report(out_dir, envelope, derivation, entries, excluded,
     return path
 
 
+# ---------------------------------------------------------- card layer
+# Ported from the overnight registry build's generator (same
+# filename, 2026-12-11): the extraction logic — frontmatter
+# parsing, section picking, category classification, observe-run
+# eval join — is carried over as-is; only the outputs changed
+# (a Rust data module in T2's layout instead of content TOMLs).
+
+try:
+    import yaml
+except ImportError:  # pragma: no cover - hatch has PyYAML
+    yaml = None
+
+
+def card_parse_frontmatter(text):
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        return {}, text
+    raw = m.group(1)
+    body = text[m.end():]
+    if yaml is not None:
+        try:
+            data = yaml.safe_load(raw) or {}
+            return (data if isinstance(data, dict) else {}), body
+        except Exception:
+            pass
+    data = {}
+    for line in raw.splitlines():
+        mm = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
+        if mm:
+            data[mm.group(1)] = mm.group(2).strip().strip('"')
+    return data, body
+
+
+def card_clean_md(text):
+    """Flatten a markdown fragment to plain card prose."""
+    text = re.sub(r"```.*?```", " ", text, flags=re.S)          # fenced code
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)            # images
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)         # links -> text
+    text = re.sub(r"`([^`]*)`", r"\1", text)                     # inline code
+    text = re.sub(r"<[^>]+>", " ", text)                         # html tags
+    text = re.sub(r"^#{1,6}\s+", "", text, flags=re.M)           # headings
+    text = re.sub(r"[*_]{1,3}([^*_]+)[*_]{1,3}", r"\1", text)   # emphasis
+    text = re.sub(r"^\s*[-*+]\s+", "", text, flags=re.M)         # list bullets
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def card_truncate(text, budget):
+    if len(text) <= budget:
+        return text
+    cut = text[:budget]
+    for sep in (". ", "; ", " "):
+        idx = cut.rfind(sep)
+        if idx > budget * 0.5:
+            return cut[: idx + (1 if sep == ". " else 0)].rstrip() + ("…" if sep != ". " else "")
+    return cut.rstrip() + "…"
+
+
+def card_sections(body):
+    """Map normalised H2 titles to their raw section text."""
+    out = {}
+    parts = re.split(r"^##\s+", body, flags=re.M)
+    for part in parts[1:]:
+        title, _, rest = part.partition("\n")
+        key = re.sub(r"[^a-z0-9 ]", "", title.strip().lower()).strip()
+        key = re.sub(r"^\d+\s+", "", key)  # drop leading numbering
+        out.setdefault(key, rest)
+    return out
+
+
+def card_pick_section(secs, *names):
+    for name in names:
+        for key, val in secs.items():
+            if key == name or key.startswith(name):
+                return val
+    return None
+
+
+# --- categories ------------------------------------------------------------
+# A small, principled set. Classification is by ordered rules over the
+# skill name (then description keywords); OVERRIDES settles the cases
+# the rules cannot read. Both live here so the assignment is code of
+# record, re-runnable, and auditable.
+
+CARD_CATEGORIES = [
+    ("lang", "Language & Style Guides"),
+    ("anim", "Animation & Motion"),
+    ("char", "Characters, Rigging & 3D"),
+    ("game", "Game Production"),
+    ("mcp", "MCP & Agent Tooling"),
+    ("re", "Reverse Engineering & Extraction"),
+    ("media", "Media, Audio & Video"),
+    ("design", "Design & UX"),
+    ("verify", "Verification & Gates"),
+    ("eng", "Engineering & Infrastructure"),
+    ("research", "Research & Knowledge"),
+]
+CARD_CAT_NAME = dict(CARD_CATEGORIES)
+
+CARD_OVERRIDES = {
+    "api-and-interface-design": "eng",
+    "github-personal": "eng",
+    "luarocks": "eng",
+    "local-ache": "eng",
+    "local-bacchetta": "eng",
+    "local-boudoir-templates": "game",
+    "local-brainstorming": "research",
+    "local-cubism-inochi2d-authoring": "char",
+    "local-desperado": "game",
+    "local-doujin-corpus": "re",
+    "local-eigenstyle": "mcp",
+    "local-emissive-3d": "char",
+    "local-f3d-verdict-render": "verify",
+    "local-face-plausibility-gate": "verify",
+    "local-face-state-measurement": "verify",
+    "local-glass": "design",
+    "local-hotel-tales-grammar": "game",
+    "local-img-video-mesh-pipeline": "char",
+    "local-kinetic-ui": "anim",
+    "local-leptos": "eng",
+    "local-lumen": "game",
+    "local-lumen-sfw-pipes": "game",
+    "local-manga-pages": "media",
+    "local-md-table-format": "research",
+    "local-media-qa-gate": "verify",
+    "local-mesh-trial-repair-qa": "verify",
+    "local-midi-generation": "media",
+    "local-ontrack-publish": "eng",
+    "local-openverse-sourcing": "research",
+    "local-owner-voice": "media",
+    "local-polyhaven-sourcing": "research",
+    "local-qonfig": "eng",
+    "local-qxet": "eng",
+    "local-readonly-db-role": "eng",
+    "local-receiving-code-review": "eng",
+    "local-router-fingerprint": "verify",
+    "local-sculpt-first": "char",
+    "local-serve-preflight": "eng",
+    "local-skill-search": "mcp",
+    "local-skill-trust": "mcp",
+    "local-slipway": "eng",
+    "local-teach": "research",
+    "local-theodolite": "mcp",
+    "local-usability-audit": "design",
+    "local-video-reference-performance-transfer": "anim",
+    "local-vongola": "eng",
+    "local-wannier": "eng",
+    "local-weighted-mesh-puppet": "char",
+    "local-wgsl-bevy-shader": "char",
+    "local-writing-plans": "research",
+    "local-writing-skills": "mcp",
+    "local-ai-surface-ux-eval": "design",
+    "local-constructed-adapter-toolbench": "research",
+    "local-diver-docs": "eng",
+    "local-diver-lsp-config": "eng",
+    "local-moonwalk-debug": "mcp",
+    "local-muse-linkedin-learning": "research",
+    "local-nanolize-run": "eng",
+    "local-spina": "media",
+    "local-video-corpus-acquisition": "media",
+}
+
+CARD_RULES = [
+    ("lang", r"tiger-style-"),
+    ("re", r"fathom|rung|extract|intake|bundle-native|il2cpp|iostore|source-mdl|mvmz|assetripper|decrypt|gumroad|corpus"),
+    ("mcp", r"mcp|agent|flow-agent|phlow|bloch|lane|dispatch|guardrail|mate-ladder|job-guards|skill"),
+    ("anim", r"anim|motion|sprite|kinetic|cadence|cel|rotoscope|springs|spring-|pose|dream|ambient|section-tour|clip|frame|dialogue|cinematic|held|drawn|video"),
+    ("char", r"character|rig|blender|mesh|face|sculpt|groom|cubism|headhack|3d|cups|dimensional|portrait|art-direction|companion"),
+    ("game", r"game|level|studio|playtest|ardor|lumen|opentoonz|desperado|hotel-tales|boudoir"),
+    ("design", r"design|ux|ui|usability|glass|screen"),
+    ("verify", r"gate|verif|census|qa|measurement|audit|conformance|fingerprint|drift"),
+    ("media", r"media|audio|transcri|midi|manga|voice|chunked"),
+    ("eng", r"bunker|crates|fdroid|publish|git|repo|domain|serve|vongola|slipway|bacchetta|firebase|firestore|salesforce|sf-|agentscript|leptos|wannier|qonfig|qxet|ache"),
+    ("research", r"research|docs|sourcing|search|memory|teach|brainstorm|writing|public-apis|signal|knowledge|md-table"),
+]
+
+
+def card_classify(name, description):
+    if name in CARD_OVERRIDES:
+        return CARD_OVERRIDES[name]
+    low = name.lower()
+    for key, pattern in CARD_RULES:
+        if re.search(pattern, low):
+            return key
+    desc = description.lower()
+    for key, pattern in CARD_RULES:
+        if re.search(pattern, desc):
+            return key
+    return "research"
+
+
+def card_latest_verify(observe_dir):
+    """Newest observe run carrying verify JSON -> (run_label, {skill: data})."""
+    if not os.path.isdir(observe_dir):
+        return "", {}
+    for run in sorted(os.listdir(observe_dir), reverse=True):
+        path = os.path.join(observe_dir, run)
+        if not os.path.isdir(path):
+            continue
+        files = [f for f in os.listdir(path) if f.endswith(".verify.json")]
+        if not files:
+            continue
+        verdicts = {}
+        for f in files:
+            try:
+                with open(os.path.join(path, f), encoding="utf-8") as fh:
+                    data = json.load(fh)
+                verdicts[data.get("skill", f[: -len(".verify.json")])] = data
+            except Exception:
+                continue
+        label = f"{run[:4]}-{run[4:6]}-{run[6:8]}"
+        return label, verdicts
+    return "", {}
+
+
+def build_cards(corpus_dir, observe_dir):
+    """The card layer's census of the live corpus.
+
+    Returns (cards, excluded_named, totals): one card per skill
+    whose SKILL.md frontmatter carries `content_label: sfw`;
+    every other skill directory is in excluded_named with its
+    label class. Pure function of the corpus + observe runs.
+    """
+    eval_label, verdicts = card_latest_verify(observe_dir)
+    cards = []
+    excluded_named = []
+    excluded_counts = {"nsfw": 0, "nsfw-pure": 0, "unlabelled": 0, "other": 0}
+    total = 0
+    for dirname in sorted(os.listdir(corpus_dir)):
+        skill_md = os.path.join(corpus_dir, dirname, "SKILL.md")
+        if not os.path.isfile(skill_md):
+            continue
+        total += 1
+        with open(skill_md, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+        fm, body = card_parse_frontmatter(text)
+        label = str(fm.get("content_label", "")).strip()
+        name = str(fm.get("name", dirname)).strip()
+        if label != "sfw":
+            if label in ("nsfw", "nsfw-pure"):
+                excluded_counts[label] += 1
+                cls = label
+            elif not label:
+                excluded_counts["unlabelled"] += 1
+                cls = "unlabelled"
+            else:
+                excluded_counts["other"] += 1
+                cls = f"other ({label})"
+            excluded_named.append(
+                {"name": name, "dir_name": dirname, "class": cls})
+            continue
+        description = card_clean_md(str(fm.get("description", "")).strip())
+        h1 = re.search(r"^#\s+(.+)$", body, re.M)
+        title = card_clean_md(h1.group(1)) if h1 else name
+        secs = card_sections(body)
+
+        purpose_src = re.split(r"\b(Use when|Trigger when|Use for|Use if)\b", description)[0].strip()
+        purpose = card_truncate(purpose_src, 200) or "No purpose statement recorded."
+
+        use_match = re.search(r"\b(Use when|Trigger when|Use for|Use if)\b[:\s]*(.*)", description, re.S)
+        if use_match:
+            use_cases = card_truncate(use_match.group(2).strip(), 260)
+        else:
+            purpose_sec = card_pick_section(secs, "purpose")
+            use_cases = (
+                card_truncate(card_clean_md(purpose_sec), 260)
+                if purpose_sec
+                else "No use-case statement recorded in the skill."
+            )
+
+        method_sec = card_pick_section(
+            secs, "workflow", "procedure", "authoring procedure", "method", "technique inventory", "how it works"
+        )
+        method = (
+            card_truncate(card_clean_md(method_sec), 400)
+            if method_sec
+            else "No method section recorded in the skill."
+        )
+
+        outputs_sec = card_pick_section(secs, "output contract", "outputs", "deliverables", "output")
+        outputs = (
+            card_truncate(card_clean_md(outputs_sec), 300)
+            if outputs_sec
+            else "No output contract recorded in the skill."
+        )
+
+        guard_sec = card_pick_section(
+            secs, "operating rules", "boundaries", "failure behavior", "guardrails", "gates", "quality gates", "rules", "limits"
+        )
+        guardrails = (
+            card_truncate(card_clean_md(guard_sec), 300)
+            if guard_sec
+            else "No guardrails section recorded in the skill."
+        )
+
+        cat = card_classify(name, description)
+        v = verdicts.get(name) or verdicts.get(dirname)
+        if v:
+            eval_state = "verified"
+            verdict = str(v.get("verdict", ""))
+            issues = len(v.get("issues", []))
+            tools_ref = len(v.get("referenced_tools", []))
+            tools_unresolved = len(v.get("unresolved_candidates", []))
+        else:
+            eval_state, verdict, issues, tools_ref, tools_unresolved = "none", "", 0, 0, 0
+
+        def count_files(sub, _dirname=dirname):
+            root = os.path.join(corpus_dir, _dirname, sub)
+            if not os.path.isdir(root):
+                return 0
+            return sum(len(files) for _, _, files in os.walk(root))
+
+        digest = hashlib.sha1(dirname.encode()).hexdigest()
+        delay = f"{(int(digest[:4], 16) % 2400) / 1000:.2f}s"
+        search = " ".join([name, title, CARD_CAT_NAME[cat], purpose, use_cases]).lower()
+        cards.append(
+            {
+                "slug": dirname,
+                "name": name,
+                "title": title,
+                "purpose": purpose,
+                "category": cat,
+                "category_name": CARD_CAT_NAME[cat],
+                "method": method,
+                "outputs": outputs,
+                "guardrails": guardrails,
+                "use_cases": use_cases,
+                "search": search,
+                "eval_state": eval_state,
+                "eval_verdict": verdict,
+                "eval_issues": issues,
+                "eval_tools": tools_ref,
+                "eval_unresolved": tools_unresolved,
+                "eval_run": eval_label if eval_state == "verified" else "",
+                "refs": count_files("references"),
+                "scripts": count_files("scripts"),
+                "body_words": len(body.split()),
+                "delay": delay,
+            }
+        )
+    totals = {
+        "corpus_total": total,
+        "listed": len(cards),
+        "excluded": excluded_counts,
+        "eval_run": eval_label,
+        "eval_verified": sum(1 for c in cards if c["eval_state"] == "verified"),
+    }
+    return cards, excluded_named, totals
+
+
+CARD_STR_FIELDS = [
+    "slug", "name", "title", "purpose", "category", "category_name",
+    "method", "outputs", "guardrails", "use_cases", "search",
+    "eval_state", "eval_verdict", "eval_run", "delay",
+]
+CARD_INT_FIELDS = [
+    "eval_issues", "eval_tools", "eval_unresolved",
+    "refs", "scripts", "body_words",
+]
+
+
+def emit_card_rust(out_dir, cards, excluded_count):
+    lines = [
+        "//! GENERATED by scripts/generate-skill-registry.py — do not hand-edit.",
+        "//!",
+        "//! Source: the live skill corpus (~/workspace/custom-skills)",
+        "//! plus the gunsmith `skill_verify` artefacts of the",
+        "//! skill-validation observe runs. A wrong card is fixed at",
+        "//! its source of truth (the skill tree) and regenerated —",
+        "//! never edited here.",
+        "",
+        "/// Skill directories the card layer's scope filter excluded.",
+        "///",
+        "/// Each is named in the generation report.",
+        f"pub const SKILL_CARD_EXCLUDED_COUNT: usize = {excluded_count};",
+        "",
+        "/// One skill's card: the registry's presentation layer.",
+        "///",
+        "/// Category, the method / outputs / guardrails / use-case",
+        "/// prose extracted from the skill's own SKILL.md, corpus",
+        "/// census counts, and the observe-run eval verdict where",
+        "/// one exists (`eval_state` is \"none\" and the card prints",
+        "/// \"no eval recorded\" otherwise; no verdict is ever",
+        "/// synthesised). Census facts of record (content hash,",
+        "/// token cost, verification) live in",
+        "/// `skill_registry_data`, joined by `name`.",
+        "#[derive(Clone, Copy)]",
+        "pub struct SkillCard {",
+    ]
+    for f in CARD_STR_FIELDS:
+        lines.append(f"    pub {f}: &'static str,")
+    for f in CARD_INT_FIELDS:
+        lines.append(f"    pub {f}: u32,")
+    lines += [
+        "}",
+        "",
+        "/// The registry categories in display order, as (key, name)",
+        "/// pairs. The generator assigns every card one of these",
+        "/// keys; the index groups by them and the per-category",
+        "/// motif is keyed on them too.",
+        "pub static SKILL_CATEGORIES: &[(&str, &str)] = &[",
+    ]
+    for key, name in CARD_CATEGORIES:
+        lines.append(f"    (\"{key}\", \"{rust_escape(name)}\"),")
+    lines += [
+        "];",
+        "",
+        "/// Every listed skill's card, alphabetical by name —",
+        "/// generated from the corpus; the scope filter (only",
+        "/// `content_label: sfw` is listed) is applied at",
+        "/// generation and the exclusions are named in the report.",
+        f"pub const SKILL_CARDS: [SkillCard; {len(cards)}] = [",
+    ]
+    for c in sorted(cards, key=lambda c: c["name"]):
+        lines.append("    SkillCard {")
+        for f in CARD_STR_FIELDS:
+            lines.append(f"        {f}: \"{rust_escape(c[f])}\",")
+        for f in CARD_INT_FIELDS:
+            lines.append(f"        {f}: {c[f]},")
+        lines.append("    },")
+    lines += [
+        "];",
+        "",
+        "/// One card by skill name.",
+        "pub fn skill_card(name: &str) -> Option<&'static SkillCard> {",
+        "    SKILL_CARDS.iter().find(|c| c.name == name)",
+        "}",
+        "",
+        "/// How many cards belong to the category named `key`.",
+        "#[must_use]",
+        "pub fn category_count(key: &str) -> usize {",
+        "    SKILL_CARDS.iter().filter(|c| c.category == key).count()",
+        "}",
+        "",
+        "/// How many cards carry a gunsmith verify verdict.",
+        "#[must_use]",
+        "pub fn verified_count() -> usize {",
+        "    SKILL_CARDS.iter().filter(|c| c.eval_state == \"verified\").count()",
+        "}",
+        "",
+    ]
+    path = out_dir / "src" / "pages" / "skill_card_data.rs"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines), encoding="utf-8")
+    return path
+
+
+def append_card_report(out_dir, cards, excluded_named, totals,
+                       census_names, census_excluded_names):
+    """Append the card layer's sections to the generation report:
+    the listing rule's outcome, every exclusion named, the eval
+    coverage, and the by-name reconciliation against the census
+    layer — the two layers' difference is stated, never merged
+    silently."""
+    card_names = {c["name"] for c in cards}
+    not_censused = sorted(card_names - census_names)
+    card_excluded_names = {x["name"] for x in excluded_named}
+    only_card_excl = sorted(card_excluded_names - census_excluded_names)
+    only_census_excl = sorted(census_excluded_names - card_excluded_names)
+    by_cat = {}
+    for c in cards:
+        by_cat[c["category_name"]] = by_cat.get(c["category_name"], 0) + 1
+    lines = [
+        "",
+        "## Card layer (folded presentation layer, 2026-12-12)",
+        "",
+        "Population: the live skill corpus "
+        f"({totals['corpus_total']} skill directories with a "
+        "SKILL.md). Listing rule: a skill is listed iff its "
+        "SKILL.md frontmatter carries `content_label: sfw` — "
+        f"{totals['listed']} listed, "
+        f"{sum(totals['excluded'].values())} excluded "
+        f"({totals['excluded']['nsfw']} nsfw, "
+        f"{totals['excluded']['nsfw-pure']} nsfw-pure, "
+        f"{totals['excluded']['unlabelled']} unlabelled, "
+        f"{totals['excluded']['other']} other). Card fields are "
+        "derived mechanically from each skill's own SKILL.md "
+        "(frontmatter + named body sections) — never hand-written "
+        "per skill; a field whose source section does not exist "
+        "falls back to a plain \"not recorded\" sentence.",
+        "",
+        f"Eval coverage: the gunsmith `skill_verify` verdicts of "
+        f"the skill-validation observe run of {totals['eval_run']} "
+        f"— {totals['eval_verified']} of {totals['listed']} listed "
+        f"skills carry a verdict; the other "
+        f"{totals['listed'] - totals['eval_verified']} print \"no "
+        "eval recorded\". Verdicts are carried verbatim, including "
+        "a malformed verdict where the run recorded one.",
+        "",
+        "Categories: " + ", ".join(
+            f"{name} {by_cat[name]}" for _, name in CARD_CATEGORIES
+            if name in by_cat) + ".",
+        "",
+        "## Card-layer exclusions (named)",
+        "",
+    ]
+    if excluded_named:
+        for x in sorted(excluded_named, key=lambda x: x["name"]):
+            lines.append(f"- `{x['name']}` — content_label class: "
+                         f"{x['class']} (dir: {x['dir_name']})")
+    else:
+        lines.append("- None.")
+    lines += ["", "## Layer reconciliation (by name)", ""]
+    lines.append(
+        f"- Listed on the card layer but not in the census "
+        f"snapshot's entry list ({len(not_censused)}): "
+        + (", ".join(f"`{n}`" for n in not_censused) if not_censused
+           else "none")
+        + ". These carry a card (and a card page) but no census "
+        "facts of record — no content hash, token cost, or census "
+        "verification is shown for them until the census next "
+        "reaches them.")
+    lines.append(
+        f"- Excluded on the card layer but not in the census "
+        f"snapshot's excluded list ({len(only_card_excl)}): "
+        + (", ".join(f"`{n}`" for n in only_card_excl)
+           if only_card_excl else "none") + ".")
+    lines.append(
+        f"- Excluded in the census snapshot but not on the card "
+        f"layer ({len(only_census_excl)}): "
+        + (", ".join(f"`{n}`" for n in only_census_excl)
+           if only_census_excl else "none") + ".")
+    lines.append("")
+    path = out_dir / "registry" / "skills-generation-report.md"
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write("\n".join(lines))
+    return path
+
+
 # -------------------------------------------------------------- main
 
 def main():
@@ -331,6 +881,14 @@ def main():
                          "named (repeatable)")
     ap.add_argument("--out-dir", default=str(SITE_ROOT),
                     help="site tree root to write into")
+    ap.add_argument("--corpus", default=str(
+        Path.home() / "workspace" / "custom-skills"),
+        help="the live skill corpus the card layer reads")
+    ap.add_argument("--observe-runs", default=str(
+        Path.home() / "workspace" / "skill-validation-trigger-20261209"
+        / "runs"),
+        help="the skill-validation observe runs the card layer "
+             "takes its eval verdicts from")
     args = ap.parse_args()
 
     snapshot = json.loads(Path(args.snapshot).read_text())
@@ -433,10 +991,24 @@ def main():
     emit_json(out_dir, envelope, published)
     emit_report(out_dir, envelope, snapshot.get("derivation"),
                 published, excluded, withheld, removals, prior_note)
+
+    # Card layer: the folded presentation census of the live
+    # corpus, reconciled against this snapshot by name.
+    cards, card_excluded, card_totals = build_cards(
+        args.corpus, args.observe_runs)
+    emit_card_rust(out_dir, cards, len(card_excluded))
+    append_card_report(
+        out_dir, cards, card_excluded, card_totals,
+        {e["name"] for e in entries},
+        {x["name"] for x in excluded})
     print(f"generate-skill-registry: {len(published)} entries, "
           f"{len(excluded)} excluded, {len(withheld)} withheld, "
           f"{len(removals)} removed by naming, snapshot "
-          f"{envelope['source_snapshot_id']}")
+          f"{envelope['source_snapshot_id']}; card layer: "
+          f"{card_totals['listed']} listed, "
+          f"{sum(card_totals['excluded'].values())} excluded, "
+          f"{card_totals['eval_verified']} with eval verdicts "
+          f"(run {card_totals['eval_run']})")
     return 0
 
 
