@@ -26,7 +26,7 @@ From the snapshot, this generator emits:
 Gates (DESIGN §4.2, §6 T2):
 
 - **Scope:** an entry in the snapshot whose frontmatter
-  `content_label` is not `sfw` fails the build by name. (The
+  `metadata.content_label` is not `sfw` fails the build by name. (The
   adapter already excludes such skills into the snapshot's
   `excluded` list; an out-of-scope entry reaching the
   generator's entry list means the feed was planted or
@@ -57,7 +57,8 @@ wall data ported from the overnight registry build (its
 generator of the same name, ported here rather than
 reinvented). The card layer's population is the live skill
 corpus (~/workspace/custom-skills): a skill is listed iff its
-SKILL.md frontmatter carries `content_label: sfw`. Each card
+SKILL.md frontmatter carries `content_label: sfw` under
+`metadata:`. Each card
 carries the category, method / outputs / guardrails / use-case
 prose extracted mechanically from the skill's own SKILL.md,
 census counts (references / scripts files, body words), and
@@ -301,7 +302,7 @@ def emit_report(out_dir, envelope, derivation, entries, excluded,
         "in its local form; `token_cost` is the estate counter",
         "(ceil(chars/4)) over the SKILL.md body plus the",
         "`references/` inventory, itemised. Scope: only skills",
-        "whose frontmatter `content_label` is `sfw` enter the",
+        "whose frontmatter `metadata.content_label` is `sfw` enter the",
         "registry; the filter is applied by the adapter and every",
         "exclusion is named below. Malformed entries are withheld",
         "by this generator and named below (DESIGN §4.2).",
@@ -364,10 +365,20 @@ def card_parse_frontmatter(text):
         except Exception:
             pass
     data = {}
+    in_meta = False
     for line in raw.splitlines():
         mm = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
         if mm:
+            in_meta = mm.group(1) == "metadata" and not mm.group(2).strip()
             data[mm.group(1)] = mm.group(2).strip().strip('"')
+            if in_meta:
+                data["metadata"] = {}
+            continue
+        if in_meta:
+            cm = re.match(r"^\s+([A-Za-z0-9_-]+):\s*(.*)$", line)
+            if cm and isinstance(data.get("metadata"), dict):
+                data["metadata"][cm.group(1)] = \
+                    cm.group(2).strip().strip('"')
     return data, body
 
 
@@ -557,7 +568,8 @@ def build_cards(corpus_dir, observe_dir):
     """The card layer's census of the live corpus.
 
     Returns (cards, excluded_named, totals): one card per skill
-    whose SKILL.md frontmatter carries `content_label: sfw`;
+    whose SKILL.md frontmatter carries `content_label: sfw`
+    under `metadata:`;
     every other skill directory is in excluded_named with its
     label class. Pure function of the corpus + observe runs.
     """
@@ -574,7 +586,9 @@ def build_cards(corpus_dir, observe_dir):
         with open(skill_md, encoding="utf-8", errors="replace") as fh:
             text = fh.read()
         fm, body = card_parse_frontmatter(text)
-        label = str(fm.get("content_label", "")).strip()
+        meta = fm.get("metadata")
+        label = str(meta.get("content_label", "")
+                    if isinstance(meta, dict) else "").strip()
         name = str(fm.get("name", dirname)).strip()
         if label != "sfw":
             if label in ("nsfw", "nsfw-pure"):
@@ -747,7 +761,7 @@ def emit_card_rust(out_dir, cards, excluded_count):
         "",
         "/// Every listed skill's card, alphabetical by name —",
         "/// generated from the corpus; the scope filter (only",
-        "/// `content_label: sfw` is listed) is applied at",
+        "/// `metadata.content_label: sfw` is listed) is applied at",
         "/// generation and the exclusions are named in the report.",
         f"pub const SKILL_CARDS: [SkillCard; {len(cards)}] = [",
     ]
@@ -807,7 +821,8 @@ def append_card_report(out_dir, cards, excluded_named, totals,
         "Population: the live skill corpus "
         f"({totals['corpus_total']} skill directories with a "
         "SKILL.md). Listing rule: a skill is listed iff its "
-        "SKILL.md frontmatter carries `content_label: sfw` — "
+        "SKILL.md frontmatter carries `content_label: sfw` "
+        "under `metadata:` — "
         f"{totals['listed']} listed, "
         f"{sum(totals['excluded'].values())} excluded "
         f"({totals['excluded']['nsfw']} nsfw, "
@@ -836,7 +851,7 @@ def append_card_report(out_dir, cards, excluded_named, totals,
     ]
     if excluded_named:
         for x in sorted(excluded_named, key=lambda x: x["name"]):
-            lines.append(f"- `{x['name']}` — content_label class: "
+            lines.append(f"- `{x['name']}` — metadata.content_label class: "
                          f"{x['class']} (dir: {x['dir_name']})")
     else:
         lines.append("- None.")

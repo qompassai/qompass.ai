@@ -34,7 +34,8 @@ SKILL.md body plus the `references/` inventory, itemised).
 
 Scope (DESIGN §2.2, and the filter discipline the solutions
 pages established): only a skill whose frontmatter
-`content_label` is `sfw` enters the snapshot's entries. Every
+`metadata.content_label` is `sfw` enters the snapshot's
+entries. Every
 other censused skill is named in the snapshot's `excluded`
 list with its reason — none is dropped silently. Verification
 verdicts are carried verbatim from the export's `skill_verify`
@@ -119,9 +120,13 @@ def gunsmith_scalar(frontmatter, key):
 
 def parse_provenance(frontmatter):
     """The estate frontmatter fields the registry carries
-    (origin_lane, content_label, metadata.evidence) — a
-    YAML-subset read of top-level scalars plus the nested
-    evidence map, as the stand-in census read them."""
+    (metadata.origin_lane, metadata.content_label,
+    metadata.evidence) — a YAML-subset read of top-level
+    scalars plus the metadata map, as the stand-in census
+    read them. Since the 2026-12-12 frontmatter fold (audit
+    §11), origin_lane and content_label live under
+    `metadata:`; they are surfaced here under their bare
+    names so the snapshot's provenance shape is unchanged."""
     fields = {}
     evidence = {}
     section = None
@@ -141,10 +146,22 @@ def parse_provenance(frontmatter):
             elif key == "metadata":
                 section = "metadata"
             continue
-        if section == "metadata" and key == "evidence" and not rest:
-            section = "evidence"
+        if section == "metadata":
+            if key == "evidence" and not rest:
+                section = "evidence"
+                continue
+            if key in ("content_label", "origin_lane"):
+                fields[key] = rest.strip("\"'")
             continue
         if section == "evidence":
+            if indent <= 2:
+                # A metadata-level key following the evidence
+                # map (the fold appends its keys at the end of
+                # the metadata block).
+                section = "metadata"
+                if key in ("content_label", "origin_lane"):
+                    fields[key] = rest.strip("\"'")
+                continue
             evidence[key] = rest.strip("\"'")
     return fields, evidence
 
@@ -283,7 +300,8 @@ def main():
         label = fields.get("content_label")
         if label != "sfw":
             reason = (f"content_label: {label}" if label
-                      else "no content_label in frontmatter")
+                      else "no content_label under metadata: "
+                           "in frontmatter")
             excluded.append({"name": name,
                              "dir_name": census["dir_name"],
                              "home": census["home"],
