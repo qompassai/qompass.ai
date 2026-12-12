@@ -228,6 +228,7 @@ const ALL_ROUTES = [
   '/research',
   '/solutions',
   '/solutions/phlow',
+  '/solutions/skills',
   '/analysis',
   '/standards',
   '/standards/rust',

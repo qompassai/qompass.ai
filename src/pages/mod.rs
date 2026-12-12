@@ -23,6 +23,7 @@ pub mod projects;
 pub mod re_history;
 pub mod registry_data;
 pub mod research;
+pub mod skill_card_data;
 pub mod skill_registry_data;
 pub mod skills_pages;
 pub mod solution_groups;

@@ -4368,3 +4368,518 @@ a.download-box .download-state {
     scroll-margin-top: 10rem;
   }
 }
+
+/* ——— Skills Registry (/solutions/skills) — card wall folded into T2, 2026-12-12 ———
+   Cards are server-rendered; public/js/skills-search.js owns only the
+   filter state. The per-card motif is an inline SVG whose motion is
+   pure CSS, keyed by category class, desynchronised per skill by the
+   generated --motif-delay custom property. */
+
+.skill-search-block {
+  margin: 1.75rem 0 0.5rem;
+}
+
+.skill-search-label {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--starlight);
+  margin-bottom: 0.45rem;
+}
+
+.skill-search-input {
+  width: 100%;
+  max-width: 34rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--chart-line);
+  border-radius: 8px;
+  background: var(--chart);
+  color: var(--starlight);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.skill-search-input:focus {
+  outline: 2px solid var(--cherenkov);
+  outline-offset: 1px;
+}
+
+.reg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.reg-chip {
+  border: 1px solid var(--chart-line);
+  border-radius: 999px;
+  background: var(--chart);
+  color: var(--fog);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+}
+
+.reg-chip:hover {
+  color: var(--starlight);
+  border-color: var(--cherenkov);
+}
+
+.reg-chip.is-active {
+  color: var(--abyss);
+  background: var(--cherenkov);
+  border-color: var(--cherenkov);
+  font-weight: 600;
+}
+
+.reg-chip-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.skill-search-count {
+  color: var(--fog);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  margin: 0.8rem 0 0;
+}
+
+.skill-search-empty {
+  color: var(--brass);
+  margin: 0.6rem 0 0;
+}
+
+.reg-group {
+  margin-top: 2.25rem;
+}
+
+.reg-group-title {
+  font-family: var(--font-display);
+  color: var(--starlight);
+  border-bottom: 1px solid var(--chart-line);
+  padding-bottom: 0.4rem;
+}
+
+.reg-group-count {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--brass);
+  margin-left: 0.5rem;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.skill-card {
+  background: var(--chart-raise);
+  border: 1px solid var(--chart-line);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.skill-card[hidden],
+.reg-group[hidden] {
+  display: none;
+}
+
+.skill-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.skill-headings {
+  flex: 1;
+  min-width: 0;
+}
+
+.skill-headings h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--starlight);
+}
+
+.skill-name {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--fog);
+  overflow-wrap: anywhere;
+}
+
+.skill-cat {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--cherenkov-soft);
+  border: 1px solid var(--chart-line);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  white-space: nowrap;
+}
+
+.skill-purpose {
+  margin: 0;
+  color: var(--starlight);
+  font-size: 0.95rem;
+}
+
+.skill-fields {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.skill-fields dt {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.skill-fields dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.88rem;
+  color: var(--fog);
+}
+
+.skill-card-foot {
+  margin-top: auto;
+  border-top: 1px solid var(--chart-line);
+  padding-top: 0.55rem;
+}
+
+.skill-eval {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.eval-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid;
+}
+
+.eval-ok {
+  color: var(--brass);
+  border-color: var(--brass-dim);
+}
+
+.eval-bad {
+  color: #e06c5b;
+  border-color: #e06c5b;
+}
+
+.eval-none {
+  color: var(--fog);
+  border-color: var(--chart-line);
+}
+
+.eval-detail {
+  font-size: 0.8rem;
+  color: var(--fog);
+}
+
+.skill-metrics {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fog);
+}
+
+/* Motifs: one vignette per category. Shapes take fog for structure
+   and cherenkov/brass for the moving accent. */
+
+.skill-motif {
+  width: 48px;
+  height: 36px;
+  flex: none;
+}
+
+.skill-motif .m-line,
+.skill-motif .m-bar {
+  fill: var(--fog);
+}
+
+.skill-motif .m-caret,
+.skill-motif .m-dot,
+.skill-motif .m-fill,
+.skill-motif .m-blip {
+  fill: var(--cherenkov);
+}
+
+.skill-motif .m-path,
+.skill-motif .m-link,
+.skill-motif .m-ring,
+.skill-motif .m-check {
+  fill: none;
+  stroke: var(--fog);
+  stroke-width: 1.6;
+}
+
+.skill-motif .m-key {
+  fill: var(--fog);
+}
+
+.skill-motif .m-wire polygon,
+.skill-motif .m-wire polyline {
+  fill: none;
+  stroke: var(--fog);
+  stroke-width: 1.4;
+}
+
+.skill-motif .m-joint,
+.skill-motif .m-node,
+.skill-motif .m-hub {
+  fill: var(--cherenkov);
+}
+
+.skill-motif .m-track {
+  fill: var(--chart-line);
+}
+
+.skill-motif .m-star {
+  fill: var(--brass);
+}
+
+.skill-motif .m-ring {
+  stroke: var(--cherenkov);
+}
+
+.skill-motif .m-frame {
+  fill: none;
+  stroke: var(--fog);
+  stroke-width: 1.4;
+}
+
+.skill-motif .m-slide {
+  fill: color-mix(in srgb, var(--cherenkov) 30%, transparent);
+  stroke: var(--cherenkov);
+  stroke-width: 1.2;
+}
+
+.skill-motif .m-post {
+  fill: var(--fog);
+}
+
+.skill-motif .m-check {
+  stroke: var(--brass);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.skill-motif .m-gear {
+  fill: none;
+  stroke: var(--fog);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.skill-motif .m-orbit-dot {
+  fill: var(--brass);
+}
+
+.skill-motif .m-lens {
+  fill: color-mix(in srgb, var(--cherenkov) 25%, transparent);
+  stroke: var(--cherenkov);
+  stroke-width: 1.6;
+}
+
+.skill-motif .m-lens-arm {
+  stroke: var(--cherenkov);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@keyframes motif-type {
+  0%, 100% { transform: scaleX(0.55); }
+  50% { transform: scaleX(1); }
+}
+
+@keyframes motif-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.15; }
+}
+
+@keyframes motif-travel {
+  0% { offset-distance: 0%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes motif-turn {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.25); }
+}
+
+@keyframes motif-fill {
+  0% { transform: scaleX(0.05); }
+  70%, 100% { transform: scaleX(1); }
+}
+
+@keyframes motif-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.75; }
+}
+
+@keyframes motif-dash {
+  to { stroke-dashoffset: -14; }
+}
+
+@keyframes motif-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.35); opacity: 0.1; }
+}
+
+@keyframes motif-eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes motif-slide {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-7px); }
+}
+
+@keyframes motif-draw {
+  0% { stroke-dashoffset: 34; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes motif-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes motif-scan {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-9px, -5px); }
+}
+
+.skill-motif .m-line,
+.skill-motif .m-fill,
+.skill-motif .m-wire,
+.skill-motif .m-gear,
+.skill-motif .m-ring,
+.skill-motif .m-bar,
+.skill-motif .m-lens {
+  transform-box: fill-box;
+}
+
+.skill-motif .m-line {
+  transform-origin: left center;
+  animation: motif-type 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--motif-delay, 0s) * -1);
+}
+
+.skill-motif .m-line.m-b { animation-delay: calc(var(--motif-delay, 0s) * -1 - 0.5s); }
+.skill-motif .m-line.m-c { animation-delay: calc(var(--motif-delay, 0s) * -1 - 1s); }
+
+.skill-motif .m-caret {
+  animation: motif-blink 1.1s steps(1) infinite;
+}
+
+.motif-anim .m-dot {
+  offset-path: path("M6 29 Q 24 5 42 29");
+  animation: motif-travel 3.4s ease-in-out infinite;
+  animation-delay: calc(var(--motif-delay, 0s) * -1);
+}
+
+.motif-char .m-wire {
+  transform-origin: center;
+  animation: motif-turn 5s ease-in-out infinite;
+  animation-delay: calc(var(--motif-delay, 0s) * -1);
+}
+
+.motif-game .m-fill {
+  transform-origin: left center;
+  animation: motif-fill 3s ease-in-out infinite;
+  animation-delay: calc(var(--motif-delay, 0s) * -1);
+}
+
+.motif-game .m-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: motif-pulse 2.2s ease-in-out infinite;
+  animation-delay: calc(var(--motif-delay, 0s) * -1);
+}
+
+.motif-mcp .m-link {
+  stroke-dasharray: 4 3;
+  animation: motif-dash 1.2s linear infinite;
+}
+
+.motif-mcp .m-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: motif-pulse 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--motif-delay, 0s) * -1);
+}
+
+.motif-re .m-ring {
+  transform-origin: center;
+  animation: motif-ring 2.8s ease-out infinite;
+  animation-delay: calc(var(--motif-delay, 0s) * -1);
+}
+
+.motif-re .m-ring.m-b { animation-delay: calc(var(--motif-delay, 0s) * -1 - 0.7s); }
+.motif-re .m-ring.m-c { animation-delay: calc(var(--motif-delay, 0s) * -1 - 1.4s); }
+
+.motif-media .m-bar {
+  transform-origin: center bottom;
+  animation: motif-eq 1.5s ease-in-out infinite;
+  animation-delay: calc(var(--motif-delay, 0s) * -1);
+}
+
+.motif-media .m-bar.m-b { animation-delay: calc(var(--motif-delay, 0s) * -1 - 0.3s); }
+.motif-media .m-bar.m-c { animation-delay: calc(var(--motif-delay, 0s) * -1 - 0.6s); }
+.motif-media .m-bar.m-d { animation-delay: calc(var(--motif-delay, 0s) * -1 - 0.9s); }
+.motif-media .m-bar.m-e { animation-delay: calc(var(--motif-delay, 0s) * -1 - 1.2s); }
+
+.motif-design .m-slide {
+  animation: motif-slide 3.4s ease-in-out infinite;
+  animation-delay: calc(var(--motif-delay, 0s) * -1);
+}
+
+.motif-verify .m-check {
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+  animation: motif-draw 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--motif-delay, 0s) * -1);
+}
+
+.motif-eng .m-gear {
+  transform-origin: center;
+  animation: motif-spin 9s linear infinite;
+}
+
+.motif-research .m-lens,
+.motif-research .m-lens-arm {
+  animation: motif-scan 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--motif-delay, 0s) * -1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-motif * {
+    animation: none !important;
+  }
+}

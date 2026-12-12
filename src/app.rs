@@ -44,6 +44,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                 <App />
                 <script src="/js/stepper.js" defer=true></script>
                 <script src="/js/search.js" defer=true></script>
+                <script src="/js/skills-search.js" defer=true></script>
             </body>
         </html>
     }
