@@ -2,7 +2,7 @@
 # descriptions (first sentence) from ~/workspace/skills/tiger-style-*/ at
 # import time; the guides beside this file are copied verbatim (frontmatter
 # stripped). Aseprite has two reference documents, joined with a rule.
-# Eight chapters are disciplines, not languages (harness and mcp added
+# Nine chapters are disciplines, not languages (harness and mcp added
 # 2026-12-07; skills, agent-cards, models, adapters, memory, and gates
 # added the same day in the second tranche): harness (core extracted
 # verbatim from the Harness Programme's GUIDE.md, which is also its
@@ -11,6 +11,10 @@
 # the Aseprite pattern). The second-tranche chapters assemble their
 # cores and references from their skills and records of record the
 # same way; adapters is authored from its records at mechanism level.
+# agent-tooling (added 2026-12-13) is the exception to the verbatim
+# rule: it is authored for this page from the published Agent Skills
+# specification and the vendors' own documentation, because its
+# subject is the published standards themselves.
 
 [[language]]
 slug = "adapters"
@@ -22,6 +26,12 @@ has_reference = true
 slug = "agent-cards"
 name = "Agent Cards"
 scope = "Author and maintain A2A Agent Cards for the MCP fleet in Tiger Style: spec-valid against A2A v1.0, truthful about the server behind them, and held to the card-server join invariant by test."
+has_reference = true
+
+[[language]]
+slug = "agent-tooling"
+name = "Agent Tooling"
+scope = "Lay out agent tooling in Tiger Style: skills authored once in .agents/skills and linked for the tools that cannot read it, configuration kept in each tool's own documented home, and every default cited to the published specification or vendor documentation behind it."
 has_reference = true
 
 [[language]]

@@ -1,13 +1,13 @@
 //! "Standards" — the standing orders page, `/standards`.
 //!
 //! One editorial page: manifesto, lineage, principles, then all
-//! twenty-five guides as expandable chapters rendered from
+//! twenty-six guides as expandable chapters rendered from
 //! `crate::tiger_data` (Matt's own guides, verbatim), in two
-//! bands: first the eight for the disciplines that connect,
-//! judge, equip, describe, admit, remember, and allow the
-//! work — MCP servers, harnesses, skills, agent cards, models,
-//! adapters, memory, and authorization gates — then the
-//! seventeen for the languages. Full references
+//! bands: first the nine for the disciplines that connect,
+//! judge, equip, describe, admit, remember, allow, and place
+//! the work — MCP servers, harnesses, skills, agent cards,
+//! models, adapters, memory, authorization gates, and agent
+//! tooling — then the seventeen for the languages. Full references
 //! live on quiet per-guide pages linked only from their chapter —
 //! the chapter HTML plus the references would push this page
 //! far past a sane weight. No chapter needs JavaScript: `<details>`
@@ -121,6 +121,9 @@ fn icon_glyph(slug: &str) -> &'static str {
         }
         "zig" => {
             r#"<g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="m23.53 1.02-7.686 3.45h-7.06l-2.98 3.452h7.173L.47 22.98l7.681-3.607h7.065v-.002l2.978-3.45-7.148-.001 12.482-14.9zM0 4.47v14.901h1.883l2.98-3.45H3.451v-8h.942l2.824-3.45H0zm22.117 0-2.98 3.608h1.412v7.844h-.942l-2.98 3.45H24V4.47h-1.883z"/></g>"#
+        }
+        "agent-tooling" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><path d="M3 6.5a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linejoin="round"/><circle cx="8" cy="13.5" r="1.6" fill="#5FF2C0"/><circle cx="12" cy="13.5" r="1.6" fill="#5FF2C0"/><circle cx="16" cy="13.5" r="1.6" fill="#5FF2C0"/></g>"##
         }
         _ => r##"<circle cx="24" cy="24" r="4" fill="#9DBCFF"/>"##,
     }
@@ -252,6 +255,12 @@ fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
             ("Scala documentation", "https://docs.scala-lang.org/"),
             ("Scala 3 Book", "https://docs.scala-lang.org/scala3/book/introduction.html"),
         ],
+        "agent-tooling" => &[
+            ("Agent Skills specification", "https://agentskills.io/"),
+            ("Codex skills", "https://developers.openai.com/codex/skills"),
+            ("OpenCode skills", "https://opencode.ai/docs/skills"),
+            ("Claude Code sub-agents", "https://code.claude.com/docs/en/sub-agents"),
+        ],
         "skills" => &[("Agent Skills", "https://agentskills.io/")],
         "typescript" => {
             &[("TypeScript documentation", "https://www.typescriptlang.org/docs/"), ("Biome", "https://biomejs.dev/")]
@@ -266,15 +275,19 @@ fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
     }
 }
 
-/// The eight AI disciplines among the guides.
+/// The nine AI disciplines among the guides.
 ///
 /// MCP servers connect models to the world; harnesses judge
 /// the work; and skills, agent cards, models, adapters,
-/// memory, and authorization gates govern how the work is
-/// equipped, described, admitted, trained, remembered, and
-/// allowed. On the page they band first, ahead of the languages.
+/// memory, authorization gates, and agent tooling govern how
+/// the work is equipped, described, admitted, trained,
+/// remembered, allowed, and placed. On the page they band
+/// first, ahead of the languages.
 fn is_ai_guide(slug: &str) -> bool {
-    matches!(slug, "adapters" | "agent-cards" | "gates" | "harness" | "mcp" | "memory" | "models" | "skills")
+    matches!(
+        slug,
+        "adapters" | "agent-cards" | "agent-tooling" | "gates" | "harness" | "mcp" | "memory" | "models" | "skills"
+    )
 }
 
 /// One chapter card — badge, name, headline, and the guide body
@@ -512,10 +525,11 @@ pub fn TigerStyle() -> impl IntoView {
                     <h2 class="band-label">"THE ORDERS, FOR AI"</h2>
                 </summary>
                 <p class="on-ai-note">
-                    "Eight chapters — the disciplines that connect, judge, "
-                    "equip, describe, admit, remember, and allow the work: "
-                    "MCP servers, harnesses, skills, agent cards, models, "
-                    "adapters, memory, and authorization gates. Open one "
+                    "Nine chapters — the disciplines that connect, judge, "
+                    "equip, describe, admit, remember, allow, and place "
+                    "the work: MCP servers, harnesses, skills, agent "
+                    "cards, models, adapters, memory, authorization "
+                    "gates, and agent tooling. Open one "
                     "and read it here; the full reference behind each "
                     "chapter is one link further, on its own page."
                 </p>
