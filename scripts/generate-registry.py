@@ -52,6 +52,13 @@ Appearance gates (§4.2), enforced here, failing the build BY NAME:
     mcp-publisher validation is carried in the snapshot's checks;
   - a snapshot that would remove a previously published entry
     fails until the removal is named via --allow-removal <slug>.
+  - member_class (Owner ruling 2026-12-14): an entry may carry
+    member_class "gateway" plus a gateway block (transport,
+    endpoint, auth, backend member list). The generator fails a
+    gateway entry that carries no backend list, by name, and
+    passes member_class + gateway through to entry.json and the
+    index. A gateway's tool_count is its backends' fronted tools
+    (see the entry's tool_count_basis), never its own.
 
 Run from the repo root: python3 scripts/generate-registry.py
 """
@@ -351,6 +358,16 @@ def main() -> int:
         problems.extend(validate_server_json(entry))
     if problems:
         return fail("unvalidated server.json: " + "; ".join(problems))
+    for entry in entries:
+        mc = entry.get("member_class")
+        if mc is not None and mc not in ("direct", "gateway"):
+            return fail(
+                f"member class: entry '{entry.get('name')}' carries unknown member_class '{mc}'"
+            )
+        if mc == "gateway" and not (entry.get("gateway") or {}).get("backends"):
+            return fail(
+                f"member class: gateway entry '{entry.get('name')}' carries no gateway.backends list"
+            )
     removed = sorted(set(prior_entries) - {e["slug"] for e in entries})
     unnamed = [s for s in removed if s not in args.allow_removal]
     if unnamed:
@@ -441,6 +458,13 @@ def main() -> int:
             "install_state": entry.get("install_state"),
             "install": install,
             "published_official": entry.get("published_official"),
+            # member_class + gateway pass through when the snapshot
+            # carries them (gateway members, Owner ruling
+            # 2026-12-14): the entry describes the route — endpoint,
+            # auth, backend members — and never re-publishes the
+            # backends' tools as the gateway's own.
+            **({"member_class": entry["member_class"]} if entry.get("member_class") else {}),
+            **({"gateway": entry["gateway"]} if entry.get("gateway") else {}),
             "history": history,
             "ratings": {
                 "provenance": {
@@ -474,6 +498,7 @@ def main() -> int:
                 "server_json": f"/registry/v0.1/servers/{slug}/server.json",
                 "entry": f"/registry/v0.1/servers/{slug}/entry.json",
                 "versions": f"/registry/v0.1/servers/{slug}/versions",
+                **({"member_class": entry["member_class"]} if entry.get("member_class") else {}),
                 **({"server_card": f"/registry/v0.1/servers/{slug}/server-card.json"} if card else {}),
             }
         )
