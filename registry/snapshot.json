@@ -1068,8 +1068,8 @@
   {
    "name": "ai.qompass/sinfonia",
    "slug": "sinfonia",
-   "server_json_raw": "{\"$schema\":\"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\",\"_meta\":{\"io.modelcontextprotocol.registry/publisher-provided\":{\"ai.qompass/generated-from\":{\"date\":\"2026-12-08\",\"generator\":\"sinfonia-mcp lane generate_cards.py (2026-12-08)\",\"sourceCommit\":\"3d0f342aad99ae4f4458c891ccf87d30a72f00ea\"}}},\"description\":\"Sinfonia \\u2014 a symphony of GPUs. Contract core for the estate wireless GPU platform: device capabilities, the frame-return codec ladder, validated session requests, and deterministic host admission for API-remoted rendering (Mesa Venus/Zink), scoped CUDA shims, and NVENC/Quick Sync frame return.\",\"name\":\"ai.qompass/sinfonia\",\"repository\":{\"source\":\"github\",\"url\":\"https://github.com/qompassai/sinfonia\"},\"version\":\"0.2.0\"}\n",
-   "server_json_sha256": "099ac58fdd07504a78faee958da59e0731dfab2c38e1171512c03195da5f1829",
+   "server_json_raw": "{\"$schema\":\"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\",\"_meta\":{\"io.modelcontextprotocol.registry/publisher-provided\":{\"ai.qompass/generated-from\":{\"date\":\"2026-12-08\",\"generator\":\"sinfonia-mcp lane generate_cards.py (2026-12-08)\",\"sourceCommit\":\"3d0f342aad99ae4f4458c891ccf87d30a72f00ea\"},\"ai.qompass/sinfonia\":{\"agentCard\":\".well-known/agent-card.json\"}}},\"description\":\"Sinfonia \\u2014 a symphony of GPUs. Contract core for the estate wireless GPU platform: device capabilities, the frame-return codec ladder, validated session requests, and deterministic host admission for API-remoted rendering (Mesa Venus/Zink), scoped CUDA shims, and NVENC/Quick Sync frame return.\",\"name\":\"ai.qompass/sinfonia\",\"repository\":{\"source\":\"github\",\"url\":\"https://github.com/qompassai/sinfonia\"},\"version\":\"0.2.0\"}\n",
+   "server_json_sha256": "13653c3e175ab2982324eb20d3a7b62311a263294a369e1f034117116b6989d2",
    "currency": {
     "published": "0.2.0",
     "latest_released": null,
@@ -1077,16 +1077,16 @@
     "status": "partial — latest_released not sourced (no cargo package)"
    },
    "verification": {
-    "card_verdict": "disagree",
+    "card_verdict": "agree",
     "tool_count": 7,
     "tool_count_basis": "live tools/list via gunsmith surface_index (T0 census export)",
     "surface_tokens": 1274,
-    "checked_at": "2026-12-11T04:26:06Z",
+    "checked_at": "2026-12-14T15:58:53Z",
     "checks": [
      {
       "name": "card verdict (gunsmith card_verify)",
-      "result": "fail",
-      "basis": "gunsmith card_verify against the member's live surface (T0 census export): disagree (13 diff(s), named in the export)"
+      "result": "pass",
+      "basis": "gunsmith card_verify against the member live surface (registry-card-joins lane, 2026-12-14): agree - all 7 field diffs match (identity, versions, registryName, invocation, tool set of 7). The T0 census export disagree (13 diffs) predates the card regeneration by gunsmith 0.7.0 on 2026-12-12 (specs .bak chain of record); the diffs do not reproduce against the current card."
      },
      {
       "name": "server.json validated",
