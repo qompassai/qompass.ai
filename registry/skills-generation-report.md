@@ -6,7 +6,7 @@
 - Census export sha256: `5c4ec9aa3cc8ee466e88012cd5deaf5fdd39066344309d69e16f7f61b43daf3c`
 - Census export generated at: 2026-12-11T04:26:06Z
 - Adapter: build-skill-snapshot-from-export.py 1 — trees staged from primo (the census host), at the paths the census names; verbatim assertions held per skill (name, description byte length, issue lists).
-- Entries published: 276
+- Entries published: 295
 - Directories excluded by the SFW scope filter: 55
 - Entries withheld (not well-formed): 0
 - Prior entries removed by naming: 0
