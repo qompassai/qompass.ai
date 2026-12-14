@@ -701,7 +701,7 @@ pub const REGISTRY_ENTRIES: &[RegistryEntry] = &[
         name: "ai.qompass/sinfonia",
         version: "0.2.0",
         currency_status: "partial — latest_released not sourced (no cargo package)",
-        card_verdict: Some("disagree"),
+        card_verdict: Some("agree"),
         tool_count: Some(7),
         linux_button_url: None,
         linux_button_sha256: None,
