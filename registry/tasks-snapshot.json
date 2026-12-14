@@ -1,0 +1,3875 @@
+{
+  "format": "qompass-task-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-14T14:15:00Z",
+    "census_tool": "export-cron-tasks",
+    "census_version": "1",
+    "source_snapshot_id": "sha256:c7c9534013f2da462816e12522605a8f03793135ce2c537bd89bd2ec3cfb4c62"
+  },
+  "derivation": {
+    "adapter": "build-task-snapshot-from-export.py 1",
+    "export_format": "cron-task-census-export/1",
+    "export_sha256": "f2b6a9233eaa677647a7cc8aa8a595ad725b93cc63793afb6ff57a17ce8ae6f2",
+    "export_generated_at": "2026-12-14T14:15:00Z",
+    "definitions_read_from": "hatch (the census host), at the paths the census names",
+    "assertions": "file sha256 == censused content_sha256; frontmatter id and title == censused values; census issues == verify issues — per definition, by name"
+  },
+  "entries": [
+    {
+      "name": "a6000-return-watch__interval@15m",
+      "id": "a6000-return-watch",
+      "file_name": "a6000-return-watch__interval@15m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/a6000-return-watch__interval@15m.md",
+      "title": "A6000 return watch — fire the staged GPU queue when the enclosure reconnects",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-28T07:35:45",
+        "every": "15m"
+      },
+      "schedule_text": "interval every 15m from 2026-11-28T07:35:45 (America/Los_Angeles)",
+      "owner": "",
+      "version": "86321b004d97",
+      "content_sha256": "86321b004d97fa2485e9166771bbdf4f51057c59e0c38984acca5688016cf183",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "ache-lana-redispatch-20261128__runonce@2026-11-28T17:20:00",
+      "id": "ache-lana-redispatch-20261128",
+      "file_name": "ache-lana-redispatch-20261128__runonce@2026-11-28T17:20:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/ache-lana-redispatch-20261128__runonce@2026-11-28T17:20:00.md",
+      "title": "Ache × Lana build lane re-dispatch (17:20 usage reset)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-28T17:20:00"
+      },
+      "schedule_text": "runonce at 2026-11-28T17:20:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "42c099c6303a",
+      "content_sha256": "42c099c6303a3504b315a6cc80022eae4273ad49ab22ffcc87e9dbc765b28626",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "agentic-feature-tour__daily@10:51:00",
+      "id": "agentic-feature-tour",
+      "file_name": "agentic-feature-tour__daily@10:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/agentic-feature-tour__daily@10:51:00.md",
+      "title": null,
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "America/Los_Angeles",
+        "time": "10:51:00"
+      },
+      "schedule_text": "daily at 10:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "18744143351e",
+      "content_sha256": "18744143351e4264d68bcd84782f5033b0c4da319b0d7949ae85e2ffdcc89ab9",
+      "verification": {
+        "status": "well-formed",
+        "issues": [
+          "frontmatter carries no title"
+        ]
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "analysis-rename-dispatch__runonce@2026-10-13T23:20:00",
+      "id": "analysis-rename-dispatch",
+      "file_name": "analysis-rename-dispatch__runonce@2026-10-13T23:20:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/analysis-rename-dispatch__runonce@2026-10-13T23:20:00.md",
+      "title": "Dispatch Analysis rename + flow slice after session-limit reset",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-13T23:20:00"
+      },
+      "schedule_text": "runonce at 2026-10-13T23:20:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "30d686a1fddc",
+      "content_sha256": "30d686a1fddc8d816a03b6f9fb346171ffe48c18db625d1c447ea9aef60460cf",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "azoth-blender-rigging-watch__interval@30m",
+      "id": "azoth-blender-rigging-watch",
+      "file_name": "azoth-blender-rigging-watch__interval@30m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/azoth-blender-rigging-watch__interval@30m.md",
+      "title": "Azoth Blender rigging task — completion watch",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-26T19:14:32",
+        "every": "30m"
+      },
+      "schedule_text": "interval every 30m from 2026-10-26T19:14:32 (America/Los_Angeles)",
+      "owner": "",
+      "version": "8c44d41be349",
+      "content_sha256": "8c44d41be3491e982c948ffa8c6ee6e578f84764622fbb37c6be1b9e11bfa98d",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "broker-c6-contention-sweep__daily@07:46:42",
+      "id": "broker-c6-contention-sweep",
+      "file_name": "broker-c6-contention-sweep__daily@07:46:42.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/daily/broker-c6-contention-sweep__daily@07:46:42.md",
+      "title": "Broker C-6 contention summariser sweep (daily)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "America/Los_Angeles",
+        "time": "07:46:42"
+      },
+      "schedule_text": "daily at 07:46:42 (America/Los_Angeles)",
+      "owner": "",
+      "version": "9fec243f511d",
+      "content_sha256": "9fec243f511dbf5aa19b0768be67f6dfb988ba1a9774dca79747409f8d640a1b",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "class-c-drain-watch__interval@20m",
+      "id": "class-c-drain-watch",
+      "file_name": "class-c-drain-watch__interval@20m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/class-c-drain-watch__interval@20m.md",
+      "title": "Class-C relief on build drain",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-13T07:02:29",
+        "every": "20m"
+      },
+      "schedule_text": "interval every 20m from 2026-12-13T07:02:29 (America/Los_Angeles)",
+      "owner": "",
+      "version": "1cf73007e91f",
+      "content_sha256": "1cf73007e91fb7e0ed4802822cb17ce7c4bbfdf91da58e1c655716b67f29b3ac",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "claude-reset-lane-relaunch-20261124__runonce@2026-11-24T07:05:00",
+      "id": "claude-reset-lane-relaunch-20261124",
+      "file_name": "claude-reset-lane-relaunch-20261124__runonce@2026-11-24T07:05:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/claude-reset-lane-relaunch-20261124__runonce@2026-11-24T07:05:00.md",
+      "title": "Relaunch parked Claude lanes at the 07:00 PT reset",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-24T07:05:00"
+      },
+      "schedule_text": "runonce at 2026-11-24T07:05:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "eaa87dbab2a6",
+      "content_sha256": "eaa87dbab2a648fe2f5605e9d081dc7e58813a6bbec311bc424e8dbe41112a99",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "codex-fanout-20261126__runonce@2026-11-26T02:20:00",
+      "id": "codex-fanout-20261126",
+      "file_name": "codex-fanout-20261126__runonce@2026-11-26T02:20:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/codex-fanout-20261126__runonce@2026-11-26T02:20:00.md",
+      "title": "Codex fan-out: dispatch hermes-study + studies-trio on gpt-6.2-sol at the usage reset",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-26T02:20:00"
+      },
+      "schedule_text": "runonce at 2026-11-26T02:20:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "208c22ed9500",
+      "content_sha256": "208c22ed9500f5f90335aee6e24a1c89048b25b7b7cf443ab6076492ae3aa784",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "codify-job-guards-skill__runonce@2026-11-17T08:57:46",
+      "id": "codify-job-guards-skill",
+      "file_name": "codify-job-guards-skill__runonce@2026-11-17T08:57:46.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/codify-job-guards-skill__runonce@2026-11-17T08:57:46.md",
+      "title": "Codify the local-model job guards skill from tonight's run",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-17T08:57:46"
+      },
+      "schedule_text": "runonce at 2026-11-17T08:57:46 (America/Los_Angeles)",
+      "owner": "",
+      "version": "f991c3c62777",
+      "content_sha256": "f991c3c62777ff1e25e713a7a53541d48fe623adb4e63d0785f05fb499cd9c02",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "comfyui-adoption-watch__interval@20m",
+      "id": "comfyui-adoption-watch",
+      "file_name": "comfyui-adoption-watch__interval@20m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/comfyui-adoption-watch__interval@20m.md",
+      "title": "ComfyUI adoption watch — resume when the AUR package lands",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-20T18:31:22",
+        "every": "20m"
+      },
+      "schedule_text": "interval every 20m from 2026-10-20T18:31:22 (America/Los_Angeles)",
+      "owner": "",
+      "version": "b7e91443011a",
+      "content_sha256": "b7e91443011ae7eb9215379332bcd5d2c592958ec3590a41b20dcf7908048155",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "compass-fold-redispatch__runonce@2026-10-13T22:40:00",
+      "id": "compass-fold-redispatch",
+      "file_name": "compass-fold-redispatch__runonce@2026-10-13T22:40:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/compass-fold-redispatch__runonce@2026-10-13T22:40:00.md",
+      "title": "Re-dispatch /about compass fold (contact fold + identity ring, 24 identities)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-13T22:40:00"
+      },
+      "schedule_text": "runonce at 2026-10-13T22:40:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "1109c4ca0d18",
+      "content_sha256": "1109c4ca0d185a514bc8b133d1691a800d4117465b8ea22e6134200ff7ae1872",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "compass-services-dispatch__runonce@2026-10-13T23:50:00",
+      "id": "compass-services-dispatch",
+      "file_name": "compass-services-dispatch__runonce@2026-10-13T23:50:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/compass-services-dispatch__runonce@2026-10-13T23:50:00.md",
+      "title": "Dispatch animated-compass services slice (staged) after session-limit reset",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-13T23:50:00"
+      },
+      "schedule_text": "runonce at 2026-10-13T23:50:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "d275fd5e88a9",
+      "content_sha256": "d275fd5e88a9935aea49bec651ed0ae93317f8a2cfa05b898e006bce01ef9bb8",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "config-tooling-watch-weekly__weekly@Tue-09:15:16",
+      "id": "config-tooling-watch-weekly",
+      "file_name": "config-tooling-watch-weekly__weekly@Tue-09:15:16.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/weekly/config-tooling-watch-weekly__weekly@Tue-09:15:16.md",
+      "title": "Config/tooling conformance watch (weekly)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "weekly",
+        "timezone": "America/Los_Angeles",
+        "time": "09:15:16",
+        "dow": "Tue"
+      },
+      "schedule_text": "weekly on Tue at 09:15:16 (America/Los_Angeles)",
+      "owner": "",
+      "version": "5e8ade664a24",
+      "content_sha256": "5e8ade664a2459387f418b293664ba163da0077f07bbea1e000d94f00a70f131",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "crates-publish-resume-3__runonce@2026-10-28T19:51:00",
+      "id": "crates-publish-resume-3",
+      "file_name": "crates-publish-resume-3__runonce@2026-10-28T19:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/crates-publish-resume-3__runonce@2026-10-28T19:51:00.md",
+      "title": "Crates.io publish pass — paced resume (38 remaining)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-28T19:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-28T19:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "6b137f0504f1",
+      "content_sha256": "6b137f0504f15db2511b2b527a62575d49a001c1214d9f7471e389d713df7d0a",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "d909-capture-watcher-check__runonce@2026-11-04T16:51:00",
+      "id": "d909-capture-watcher-check",
+      "file_name": "d909-capture-watcher-check__runonce@2026-11-04T16:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/d909-capture-watcher-check__runonce@2026-11-04T16:51:00.md",
+      "title": "D-909 capture watcher check — re-arm if exhausted",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-04T16:51:00"
+      },
+      "schedule_text": "runonce at 2026-11-04T16:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "d23a69985eb0",
+      "content_sha256": "d23a69985eb010184df571e15f58d0097ca5222b648da5ad6ed49b7672b61984",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "darpa-sbir-topic-watch-20261202__runonce@2026-12-02T09:06:10",
+      "id": "darpa-sbir-topic-watch-20261202",
+      "file_name": "darpa-sbir-topic-watch-20261202__runonce@2026-12-02T09:06:10.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/darpa-sbir-topic-watch-20261202__runonce@2026-12-02T09:06:10.md",
+      "title": "DARPA/DoW 2027 SBIR topic watch — read Dec 2 topics",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-02T09:06:10"
+      },
+      "schedule_text": "runonce at 2026-12-02T09:06:10 (America/Los_Angeles)",
+      "owner": "",
+      "version": "3521cbbf5ca7",
+      "content_sha256": "3521cbbf5ca71be60d7b7056a8bf1d570a9d37cd56bb0cabcdcb255969635696",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "decision-queue-sweep__daily@15:29:26_user_current",
+      "id": "decision-queue-sweep",
+      "file_name": "decision-queue-sweep__daily@15:29:26_user_current.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/daily/decision-queue-sweep__daily@15:29:26_user_current.md",
+      "title": "Walkable-decisions sweep (OBSERVE MODE)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "@user.current",
+        "time": "15:29:26"
+      },
+      "schedule_text": "daily at 15:29:26 (@user.current)",
+      "owner": "",
+      "version": "43764b73c8d7",
+      "content_sha256": "43764b73c8d71f3c3058b0adbcc5048c498a6742c50bab1cd9af44d63912adcc",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "desperado-restyle-resume-watch__interval@20m",
+      "id": "desperado-restyle-resume-watch",
+      "file_name": "desperado-restyle-resume-watch__interval@20m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/desperado-restyle-resume-watch__interval@20m.md",
+      "title": "Desperado portrait restyle — resume when the A6000 frees",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-04T13:22:29",
+        "every": "20m"
+      },
+      "schedule_text": "interval every 20m from 2026-12-04T13:22:29 (America/Los_Angeles)",
+      "owner": "",
+      "version": "afa8c7843f1d",
+      "content_sha256": "afa8c7843f1db1ed5ba9f8fa5484cd866277127e5ebaf85985f2f4eefc4d4a25",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "distill-grpo-run-dispatch__runonce@2026-10-18T12:51:00",
+      "id": "distill-grpo-run-dispatch",
+      "file_name": "distill-grpo-run-dispatch__runonce@2026-10-18T12:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/distill-grpo-run-dispatch__runonce@2026-10-18T12:51:00.md",
+      "title": "Execute the three-arm distill/GRPO trial on primo when the queue clears",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T12:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T12:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "822ed4437aa5",
+      "content_sha256": "822ed4437aa5c4cea80021be3a70e29edcd92eb420e0347a8daaedb8a1f483c6",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "distill-grpo-run-dispatch__runonce@2026-10-18T13:55:00",
+      "id": "distill-grpo-run-dispatch",
+      "file_name": "distill-grpo-run-dispatch__runonce@2026-10-18T13:55:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/distill-grpo-run-dispatch__runonce@2026-10-18T13:55:00.md",
+      "title": "Execute the three-arm distill/GRPO trial on primo when the queue clears",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T13:55:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T13:55:00 (America/Los_Angeles)",
+      "owner": "goal:three-arm-distill-grpo-trial",
+      "version": "dab772758537",
+      "content_sha256": "dab772758537dd8401f6bf28912a694fe8fa8d6260bcf908fd91908771928fcb",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "fieldnotes-equations-redispatch__runonce@2026-10-13T22:51:00",
+      "id": "fieldnotes-equations-redispatch",
+      "file_name": "fieldnotes-equations-redispatch__runonce@2026-10-13T22:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/fieldnotes-equations-redispatch__runonce@2026-10-13T22:51:00.md",
+      "title": "Re-dispatch Field Notes equations pass after session-limit reset",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-13T22:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-13T22:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "19b79dd6df51",
+      "content_sha256": "19b79dd6df51e169f451e7db0b962364ef046471b6e54e63d3a063c9aabe6397",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "fieldnotes-expansion-dispatch__runonce@2026-10-14T00:50:00",
+      "id": "fieldnotes-expansion-dispatch",
+      "file_name": "fieldnotes-expansion-dispatch__runonce@2026-10-14T00:50:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/fieldnotes-expansion-dispatch__runonce@2026-10-14T00:50:00.md",
+      "title": "Dispatch Field Notes expansion (rename, timeline, thesis, glossary, quizzes)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-14T00:50:00"
+      },
+      "schedule_text": "runonce at 2026-10-14T00:50:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "14ce7e4a3983",
+      "content_sha256": "14ce7e4a3983e2515735ff18250d20ef29ff9cc688923c69c85d3e22fc1e8458",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "fieldsvc-ship-redispatch__runonce@2026-10-13T22:10:00",
+      "id": "fieldsvc-ship-redispatch",
+      "file_name": "fieldsvc-ship-redispatch__runonce@2026-10-13T22:10:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/fieldsvc-ship-redispatch__runonce@2026-10-13T22:10:00.md",
+      "title": "Re-fire Field Service slice 1 ship after session-limit reset",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-13T22:10:00"
+      },
+      "schedule_text": "runonce at 2026-10-13T22:10:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "a034a5466d01",
+      "content_sha256": "a034a5466d01b50784ed0882076529ed150061094f68874975606801b53b54f8",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "gemma-b-eval-morning__runonce@2026-11-25T07:20:49",
+      "id": "gemma-b-eval-morning",
+      "file_name": "gemma-b-eval-morning__runonce@2026-11-25T07:20:49.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/gemma-b-eval-morning__runonce@2026-11-25T07:20:49.md",
+      "title": "Gemma 4 Candidate B first eval — morning A6000 window",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-25T07:20:49"
+      },
+      "schedule_text": "runonce at 2026-11-25T07:20:49 (America/Los_Angeles)",
+      "owner": "",
+      "version": "e83ea3d7e407",
+      "content_sha256": "e83ea3d7e407dd82f5b3620259f029b59c987fc20d504a823b1f94ddbb3a32d4",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "gpgme-core-watch__daily@09:17:18_user_current",
+      "id": "gpgme-core-watch",
+      "file_name": "gpgme-core-watch__daily@09:17:18_user_current.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/gpgme-core-watch__daily@09:17:18_user_current.md",
+      "title": "GPGME 2.3.1 Arch core watch",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "@user.current",
+        "time": "09:17:18"
+      },
+      "schedule_text": "daily at 09:17:18 (@user.current)",
+      "owner": "",
+      "version": "d3be04e67d10",
+      "content_sha256": "d3be04e67d10f414512d77123b41522dfaca8800aacf8df0a9f754f0af2f37f4",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "gpu-sched-dispatch__runonce@2026-10-19T13:51:00",
+      "id": "gpu-sched-dispatch",
+      "file_name": "gpu-sched-dispatch__runonce@2026-10-19T13:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/gpu-sched-dispatch__runonce@2026-10-19T13:51:00.md",
+      "title": "Build soundings, the lightweight GPU scheduler (Rust lease daemon)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-19T13:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-19T13:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "20fc5183a319",
+      "content_sha256": "20fc5183a3195b76d5fd89d15294bd27e801cd4e9da9f146a1ed769588cde9d2",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "grok-mail-check__interval@30m",
+      "id": "grok-mail-check",
+      "file_name": "grok-mail-check__interval@30m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/grok-mail-check__interval@30m.md",
+      "title": "Grok mail check (overnight 2026-10-18)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T20:21:02",
+        "every": "30m"
+      },
+      "schedule_text": "interval every 30m from 2026-10-18T20:21:02 (America/Los_Angeles)",
+      "owner": "",
+      "version": "602d5a9bb707",
+      "content_sha256": "602d5a9bb707a7422c0e298cf981e3ad562e5d313019656379961c4944006bda",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "groundanything-eval-dispatch__runonce@2026-10-14T02:30:00",
+      "id": "groundanything-eval-dispatch",
+      "file_name": "groundanything-eval-dispatch__runonce@2026-10-14T02:30:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/groundanything-eval-dispatch__runonce@2026-10-14T02:30:00.md",
+      "title": "Dispatch GroundAnything eval worker (paper forensics + A6000 run + our-images eval)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-14T02:30:00"
+      },
+      "schedule_text": "runonce at 2026-10-14T02:30:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "89c64021d195",
+      "content_sha256": "89c64021d195d3719fd304a877523e2ad6e0555ea3b39713a680c3b6c2a69edf",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "heartbeat__interval@30m",
+      "id": "heartbeat",
+      "file_name": "heartbeat__interval@30m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/minutely/heartbeat__interval@30m.md",
+      "title": null,
+      "mode": "heartbeat",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "UTC",
+        "at": "2026-01-01T00:00:00",
+        "every": "30m"
+      },
+      "schedule_text": "interval every 30m from 2026-01-01T00:00:00 (UTC)",
+      "owner": "",
+      "version": "7cb474319fe8",
+      "content_sha256": "7cb474319fe867a08242ff7d8e19d55ef244b883d814e22ea8af0aeeaa9c7faf",
+      "verification": {
+        "status": "well-formed",
+        "issues": [
+          "frontmatter carries no title"
+        ]
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "hermes-steals-dispatch__runonce@2026-10-18T16:51:00",
+      "id": "hermes-steals-dispatch",
+      "file_name": "hermes-steals-dispatch__runonce@2026-10-18T16:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/hermes-steals-dispatch__runonce@2026-10-18T16:51:00.md",
+      "title": "Dispatch the Hermes-steals phlow program when primo's queue clears",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T16:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T16:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "feb5cbb696c2",
+      "content_sha256": "feb5cbb696c26ed611046856f701eed79e8bb5b258d0d831343df479e4b0fb23",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "hermes-steals-dispatch__runonce@2026-10-18T16:51:00.md.1792367544",
+      "id": "hermes-steals-dispatch",
+      "file_name": "hermes-steals-dispatch__runonce@2026-10-18T16:51:00.md.1792367544",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/hermes-steals-dispatch__runonce@2026-10-18T16:51:00.md.1792367544",
+      "title": "Dispatch the Hermes-steals phlow program when primo's queue clears",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T16:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T16:51:00 (America/Los_Angeles)",
+      "owner": "goal:hermes-v0-22-adaptations-for-phlow",
+      "version": "bed11bb8681e",
+      "content_sha256": "bed11bb8681efa1cf3a9e1b785f6598959e3952ee192aac342d3ece2ca9b4084",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "hf-aus2-pointer-commit-20261127__runonce@2026-11-27T01:52:00",
+      "id": "hf-aus2-pointer-commit-20261127",
+      "file_name": "hf-aus2-pointer-commit-20261127__runonce@2026-11-27T01:52:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/hf-aus2-pointer-commit-20261127__runonce@2026-11-27T01:52:00.md",
+      "title": "HF -aus2 pointer commit (post rate-limit)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-27T01:52:00"
+      },
+      "schedule_text": "runonce at 2026-11-27T01:52:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "91c28f86d635",
+      "content_sha256": "91c28f86d6352c59930d432975b112b63f67957cf3a95bfb27fba6ec9c898e5f",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "hf-cache-after-wan__interval@20m",
+      "id": "hf-cache-after-wan",
+      "file_name": "hf-cache-after-wan__interval@20m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/hf-cache-after-wan__interval@20m.md",
+      "title": "Delete held HF cache once the Wan batch finishes",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-30T09:02:29",
+        "every": "20m"
+      },
+      "schedule_text": "interval every 20m from 2026-11-30T09:02:29 (America/Los_Angeles)",
+      "owner": "",
+      "version": "c8e45f7721a7",
+      "content_sha256": "c8e45f7721a7f5ffcbbab7536ba757b058db1a44518cff2235350cfac33ed30f",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "hf-round5-pointer-commit-20261127__runonce@2026-11-27T02:12:00",
+      "id": "hf-round5-pointer-commit-20261127",
+      "file_name": "hf-round5-pointer-commit-20261127__runonce@2026-11-27T02:12:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/hf-round5-pointer-commit-20261127__runonce@2026-11-27T02:12:00.md",
+      "title": "HF round-5 pointer commit (429 retry)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-27T02:12:00"
+      },
+      "schedule_text": "runonce at 2026-11-27T02:12:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "9e7e26baf657",
+      "content_sha256": "9e7e26baf657993bc0c074524731ecb3910773c5f4ffc8a7b52c1575da11bb48",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "hf-sweep-after-unlock-20261111__interval@20m",
+      "id": "hf-sweep-after-unlock-20261111",
+      "file_name": "hf-sweep-after-unlock-20261111__interval@20m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/hf-sweep-after-unlock-20261111__interval@20m.md",
+      "title": "HF upload sweep — fires when primo GPG agent is warm",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-11T06:29:01",
+        "every": "20m"
+      },
+      "schedule_text": "interval every 20m from 2026-11-11T06:29:01 (America/Los_Angeles)",
+      "owner": "",
+      "version": "5e8b1d65e9fa",
+      "content_sha256": "5e8b1d65e9fa4598f40ef45b8e6c93e2b62114d6a0fd79b68ad9b590a6b881c7",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "home-pool-floor-guard__interval@5m",
+      "id": "home-pool-floor-guard",
+      "file_name": "home-pool-floor-guard__interval@5m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/home-pool-floor-guard__interval@5m.md",
+      "title": "Primo /home floor guard",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-13T09:22:11",
+        "every": "5m"
+      },
+      "schedule_text": "interval every 5m from 2026-12-13T09:22:11 (America/Los_Angeles)",
+      "owner": "",
+      "version": "c21f5f298489",
+      "content_sha256": "c21f5f29848942f831029ed02dd9d2dfa057f42bc89d6eea181c0ad42bc877f7",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "idea-build1-check__runonce@2026-10-18T22:10:00",
+      "id": "idea-build1-check",
+      "file_name": "idea-build1-check__runonce@2026-10-18T22:10:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/idea-build1-check__runonce@2026-10-18T22:10:00.md",
+      "title": "Check Idea Build 1 (rose phi-4 parser), verify gates, report",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T22:10:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T22:10:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "c24829a22602",
+      "content_sha256": "c24829a226023370f13ce23e0184f4a0570ad58fee2d4725e8790a9c7b192794",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "idea-builds-dispatch__runonce@2026-10-18T19:51:00",
+      "id": "idea-builds-dispatch",
+      "file_name": "idea-builds-dispatch__runonce@2026-10-18T19:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/idea-builds-dispatch__runonce@2026-10-18T19:51:00.md",
+      "title": "Work through the accepted idea builds on primo in order",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T19:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T19:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "0fdd4954f024",
+      "content_sha256": "0fdd4954f02417e104b0173d9d2f0d125210f4b7d2b9fe64f9888efaeb80ce16",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "idea-builds-dispatch__runonce@2026-10-18T22:51:00",
+      "id": "idea-builds-dispatch",
+      "file_name": "idea-builds-dispatch__runonce@2026-10-18T22:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/idea-builds-dispatch__runonce@2026-10-18T22:51:00.md",
+      "title": "Work through the accepted idea builds on primo in order",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T22:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T22:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "873d7f933c5d",
+      "content_sha256": "873d7f933c5d3c6ad6536e921ee147d01162ce3939d81d9f3d4b298c56ffe7d6",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "integfix-redispatch-20261125__runonce@2026-11-25T22:26:40",
+      "id": "integfix-redispatch-20261125",
+      "file_name": "integfix-redispatch-20261125__runonce@2026-11-25T22:26:40.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/integfix-redispatch-20261125__runonce@2026-11-25T22:26:40.md",
+      "title": "Re-dispatch Prima face-integration lane after usage-limit reset",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-25T22:26:40"
+      },
+      "schedule_text": "runonce at 2026-11-25T22:26:40 (America/Los_Angeles)",
+      "owner": "goal:solve-the-cross-medium-animation-pipeline",
+      "version": "9f2209c76c6d",
+      "content_sha256": "9f2209c76c6d12364bfd452e44146d96d8e2c9b09de41fbf8cd151f3a91e5c87",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "ipadapter-canary-weekly__weekly@Mon-10:04:42_user_current",
+      "id": "ipadapter-canary-weekly",
+      "file_name": "ipadapter-canary-weekly__weekly@Mon-10:04:42_user_current.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/weekly/ipadapter-canary-weekly__weekly@Mon-10:04:42_user_current.md",
+      "title": "IPAdapter canary (weekly)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "weekly",
+        "timezone": "@user.current",
+        "time": "10:04:42",
+        "dow": "Mon"
+      },
+      "schedule_text": "weekly on Mon at 10:04:42 (@user.current)",
+      "owner": "",
+      "version": "d5f77a381be0",
+      "content_sha256": "d5f77a381be00ab21b28a084eb1deb2ca614e1985f6f8db55560cd3414582a53",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "lane-a-scene-dispatch-watch__interval@10m",
+      "id": "lane-a-scene-dispatch-watch",
+      "file_name": "lane-a-scene-dispatch-watch__interval@10m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/lane-a-scene-dispatch-watch__interval@10m.md",
+      "title": "Lane A (lumen scene MVP) dispatch watch — fires when primo focus frees",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-12T15:31:09",
+        "every": "10m"
+      },
+      "schedule_text": "interval every 10m from 2026-11-12T15:31:09 (America/Los_Angeles)",
+      "owner": "goal:solve-the-cross-medium-animation-pipeline",
+      "version": "6584ffb64b89",
+      "content_sha256": "6584ffb64b8976938112b1123cf464e70aa9fa85aed614a00fd6b232fc260033",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "lane-quiet-watchdog__interval@15m",
+      "id": "lane-quiet-watchdog",
+      "file_name": "lane-quiet-watchdog__interval@15m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/minutely/lane-quiet-watchdog__interval@15m.md",
+      "title": "Quiet-lane watchdog (LIVE)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-11T12:05:45",
+        "every": "15m"
+      },
+      "schedule_text": "interval every 15m from 2026-12-11T12:05:45 (America/Los_Angeles)",
+      "owner": "",
+      "version": "2682d63c96ed",
+      "content_sha256": "2682d63c96ed7826418586608e4b726b03566edd51848f5be2f2f93a9f70352f",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "legacy-header-scan-report-2__runonce@2026-10-18T15:35:00",
+      "id": "legacy-header-scan-report-2",
+      "file_name": "legacy-header-scan-report-2__runonce@2026-10-18T15:35:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/legacy-header-scan-report-2__runonce@2026-10-18T15:35:00.md",
+      "title": "Collect legacy-header scan results (second check)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T15:35:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T15:35:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "64116c47b55d",
+      "content_sha256": "64116c47b55da3bbd1188df3b34e311521bd80b1174ca1abc0e818f797edf768",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "legacy-header-scan-report__runonce@2026-10-18T14:58:00",
+      "id": "legacy-header-scan-report",
+      "file_name": "legacy-header-scan-report__runonce@2026-10-18T14:58:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/legacy-header-scan-report__runonce@2026-10-18T14:58:00.md",
+      "title": "Deliver legacy-header scan results",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T14:58:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T14:58:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "9dee7b6384c5",
+      "content_sha256": "9dee7b6384c5de2bc0320afadb554f2da709549ee21b8a29c081e7cf629d0560",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "light-show-howto-dispatch__runonce@2026-10-14T01:30:00",
+      "id": "light-show-howto-dispatch",
+      "file_name": "light-show-howto-dispatch__runonce@2026-10-14T01:30:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/light-show-howto-dispatch__runonce@2026-10-14T01:30:00.md",
+      "title": "Dispatch /light-show educational how-to slice (interactive Android game guide)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-14T01:30:00"
+      },
+      "schedule_text": "runonce at 2026-10-14T01:30:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "c02f1ea25a98",
+      "content_sha256": "c02f1ea25a989ae9deed81c907137df2f50c9921b5cb8f96f20c0edc30033729",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "live2d-partf-watch__interval@1h",
+      "id": "live2d-partf-watch",
+      "file_name": "live2d-partf-watch__interval@1h.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/live2d-partf-watch__interval@1h.md",
+      "title": "Live2D Part F — fire when whisper transcripts land",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-28T08:57:47",
+        "every": "1h"
+      },
+      "schedule_text": "interval every 1h from 2026-11-28T08:57:47 (America/Los_Angeles)",
+      "owner": "",
+      "version": "163a28957cd0",
+      "content_sha256": "163a28957cd0180e987e3f0dd1354bb8c712831ce47c67164514b0e30cd19160",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "lumen-factory-v2-check__runonce@2026-10-18T09:51:00",
+      "id": "lumen-factory-v2-check",
+      "file_name": "lumen-factory-v2-check__runonce@2026-10-18T09:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/lumen-factory-v2-check__runonce@2026-10-18T09:51:00.md",
+      "title": "Check lumen factory projection v2 worker, verify gates, report",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T09:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T09:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "24f7e02f68c4",
+      "content_sha256": "24f7e02f68c46278ca760d3a316de801cf62f06be63598a626e5f25013e85e88",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "lumen-factory-v3-dispatch__runonce@2026-10-18T11:15:00",
+      "id": "lumen-factory-v3-dispatch",
+      "file_name": "lumen-factory-v3-dispatch__runonce@2026-10-18T11:15:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/lumen-factory-v3-dispatch__runonce@2026-10-18T11:15:00.md",
+      "title": "Dispatch lumen factory stage 3 (multiview ingest + identity record) when primo's queue clears",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T11:15:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T11:15:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "27df9ebc7165",
+      "content_sha256": "27df9ebc7165983f04c6a1489d009c881b2533cac2b7101402c080184a20a831",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "lumen-factory-v3-dispatch__runonce@2026-10-18T13:50:00",
+      "id": "lumen-factory-v3-dispatch",
+      "file_name": "lumen-factory-v3-dispatch__runonce@2026-10-18T13:50:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/lumen-factory-v3-dispatch__runonce@2026-10-18T13:50:00.md",
+      "title": "Dispatch lumen factory stage 3 (multiview ingest + identity record) when primo's queue clears",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T13:50:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T13:50:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "192eeb5e8cf3",
+      "content_sha256": "192eeb5e8cf3275df11484d4e16cdc7c77b3355c796ce611a92f1a48fd26f0b9",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "lumen-phase-b-redispatch__runonce@2026-10-01T17:15:00",
+      "id": "lumen-phase-b-redispatch",
+      "file_name": "lumen-phase-b-redispatch__runonce@2026-10-01T17:15:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/lumen-phase-b-redispatch__runonce@2026-10-01T17:15:00.md",
+      "title": "Re-dispatch Lumen Phase B workers after session-limit reset",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-01T17:15:00"
+      },
+      "schedule_text": "runonce at 2026-10-01T17:15:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "d5d5396673c9",
+      "content_sha256": "d5d5396673c93bf89baad6deace47452c27784f0ea40934a37ce885189a54550",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "mcp-conformance-loop__weekly@Wed-08:51:00",
+      "id": "mcp-conformance-loop",
+      "file_name": "mcp-conformance-loop__weekly@Wed-08:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/mcp-conformance-loop__weekly@Wed-08:51:00.md",
+      "title": "MCP conformance loop (estate servers, both environments)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "weekly",
+        "timezone": "America/Los_Angeles",
+        "time": "08:51:00",
+        "dow": "Wed"
+      },
+      "schedule_text": "weekly on Wed at 08:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "0fbafb7e0e4e",
+      "content_sha256": "0fbafb7e0e4e4e1f7fd841d96101d9d13938eadaf0627f8619ca9579cf63fa2d",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "memory-reverification__weekly@Wed-10:15:00",
+      "id": "memory-reverification",
+      "file_name": "memory-reverification__weekly@Wed-10:15:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/weekly/memory-reverification__weekly@Wed-10:15:00.md",
+      "title": "Weekly MEMORY.md re-verification pass (D-1032)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "weekly",
+        "timezone": "America/Los_Angeles",
+        "time": "10:15:00",
+        "dow": "Wed"
+      },
+      "schedule_text": "weekly on Wed at 10:15:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "8eccc54a4365",
+      "content_sha256": "8eccc54a43659c41d51520513d456c5bda846461f3291d7dbd6dc7ec325b5454",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "meshy-extraction-dispatch__runonce@2026-10-18T13:45:00",
+      "id": "meshy-extraction-dispatch",
+      "file_name": "meshy-extraction-dispatch__runonce@2026-10-18T13:45:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/meshy-extraction-dispatch__runonce@2026-10-18T13:45:00.md",
+      "title": "Run the Meshy tooling extraction (fathom-assisted adaptation map) when primo's queue clears",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T13:45:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T13:45:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "4d3942f42bba",
+      "content_sha256": "4d3942f42bba87174408b58ddde8796493f11995f95f39c853e0b59ec85ec671",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "moondl-freya-retry-20261122__runonce@2026-11-22T01:15:00",
+      "id": "moondl-freya-retry-20261122",
+      "file_name": "moondl-freya-retry-20261122__runonce@2026-11-22T01:15:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/moondl-freya-retry-20261122__runonce@2026-11-22T01:15:00.md",
+      "title": "MoonDL Freya v1.4.2 — one auto-retry attempt",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-22T01:15:00"
+      },
+      "schedule_text": "runonce at 2026-11-22T01:15:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "36646f7c4ac2",
+      "content_sha256": "36646f7c4ac231312c3a085d4ef8e48e101b6987d31877cd367a5addd97b42e2",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "mozilla-final-evening-check-20261120__runonce@2026-11-20T20:28:10",
+      "id": "mozilla-final-evening-check-20261120",
+      "file_name": "mozilla-final-evening-check-20261120__runonce@2026-11-20T20:28:10.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/mozilla-final-evening-check-20261120__runonce@2026-11-20T20:28:10.md",
+      "title": "Mozilla final-evening check — deadline tonight 23:59 PT",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-20T20:28:10"
+      },
+      "schedule_text": "runonce at 2026-11-20T20:28:10 (America/Los_Angeles)",
+      "owner": "goal:mozilla-application",
+      "version": "4fd58a4ee648",
+      "content_sha256": "4fd58a4ee64898e7bac268396692d404f4038c6c540fe4c00378f5bd8e1cd36a",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "muse-dash-morning-refresh__daily@07:00:00",
+      "id": "muse-dash-morning-refresh",
+      "file_name": "muse-dash-morning-refresh__daily@07:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/muse-dash-morning-refresh__daily@07:00:00.md",
+      "title": "Muse Dash morning refresh",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "America/Los_Angeles",
+        "time": "07:00:00"
+      },
+      "schedule_text": "daily at 07:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "183b6877bb99",
+      "content_sha256": "183b6877bb99fd01d4b7b35a314d0d6572648ed928ccd0bd4583991768e755a0",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "ncm-trial-check__runonce@2026-10-18T20:36:00",
+      "id": "ncm-trial-check",
+      "file_name": "ncm-trial-check__runonce@2026-10-18T20:36:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/ncm-trial-check__runonce@2026-10-18T20:36:00.md",
+      "title": "Check the Kintsugi NCM trial on primo, verify results, report verdict",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T20:36:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T20:36:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "c013d2a9a3ca",
+      "content_sha256": "c013d2a9a3cad963a837ab05593a4ca368a0c3aa1e6f1d753cc0ba0356bbc94f",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "ncm-trial-check__runonce@2026-10-18T22:50:00",
+      "id": "ncm-trial-check",
+      "file_name": "ncm-trial-check__runonce@2026-10-18T22:50:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/ncm-trial-check__runonce@2026-10-18T22:50:00.md",
+      "title": "Check the Kintsugi NCM trial on primo, verify results, report verdict",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T22:50:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T22:50:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "1754728a15e5",
+      "content_sha256": "1754728a15e58ed8e6371b9a05dd24da0c193c305855edd1cf60aec8b9937f93",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "ncm-trial-dispatch__runonce@2026-10-18T16:30:00",
+      "id": "ncm-trial-dispatch",
+      "file_name": "ncm-trial-dispatch__runonce@2026-10-18T16:30:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/ncm-trial-dispatch__runonce@2026-10-18T16:30:00.md",
+      "title": "Run the Kintsugi NCM replication trial on primo when the queue clears",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T16:30:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T16:30:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "56e8434e410e",
+      "content_sha256": "56e8434e410e5ee76c9ddb07d3b48c3fde935a91eb8a43889b1c1f1c94d65e40",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-current-skeleton__runonce@2026-10-16T05:15:00",
+      "id": "night-current-skeleton",
+      "file_name": "night-current-skeleton__runonce@2026-10-16T05:15:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/night-current-skeleton__runonce@2026-10-16T05:15:00.md",
+      "title": "Night: build Current rebuild skeleton (local only)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-16T05:15:00"
+      },
+      "schedule_text": "runonce at 2026-10-16T05:15:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "6f0df677a637",
+      "content_sha256": "6f0df677a63706fc5d338410d44a379ede8776790677cb7af3d82a42ffa8c9cb",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-disk-ladder-20261110__interval@15m",
+      "id": "night-disk-ladder-20261110",
+      "file_name": "night-disk-ladder-20261110__interval@15m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/night-disk-ladder-20261110__interval@15m.md",
+      "title": "Night disk ladder — F8 / Light-Show / Wan unlock watcher",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-10T20:42:21",
+        "every": "15m"
+      },
+      "schedule_text": "interval every 15m from 2026-11-10T20:42:21 (America/Los_Angeles)",
+      "owner": "",
+      "version": "b44658157d3d",
+      "content_sha256": "b44658157d3debc85efeeba9834a758328cfbe29f2c7f5a2b1081d03f5525012",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-fanout-wake-report-20261201__runonce@2026-12-01T08:00:00",
+      "id": "night-fanout-wake-report-20261201",
+      "file_name": "night-fanout-wake-report-20261201__runonce@2026-12-01T08:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/night-fanout-wake-report-20261201__runonce@2026-12-01T08:00:00.md",
+      "title": "Night fan-out wake report — 08:00 PT",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-01T08:00:00"
+      },
+      "schedule_text": "runonce at 2026-12-01T08:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "815b1ab256f0",
+      "content_sha256": "815b1ab256f07d6e760db6beb63ef51ad4618beab77f86c4d883cf9fb8bff05e",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-fanout-wake-report-20261201__runonce@2026-12-01T16:00:00",
+      "id": "night-fanout-wake-report-20261201",
+      "file_name": "night-fanout-wake-report-20261201__runonce@2026-12-01T16:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/night-fanout-wake-report-20261201__runonce@2026-12-01T16:00:00.md",
+      "title": "Night fan-out closing report — 16:00 PT (window extended)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-01T16:00:00"
+      },
+      "schedule_text": "runonce at 2026-12-01T16:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "23df786556f7",
+      "content_sha256": "23df786556f755741e27e67029999a1d50a697d6e11dcf5c351837da2f52b0f4",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-fanout-wake-report-20261201__runonce@2026-12-02T08:00:00",
+      "id": "night-fanout-wake-report-20261201",
+      "file_name": "night-fanout-wake-report-20261201__runonce@2026-12-02T08:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/night-fanout-wake-report-20261201__runonce@2026-12-02T08:00:00.md",
+      "title": "Night fan-out closing report — 08:00 PT Dec 2 (window extended)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-02T08:00:00"
+      },
+      "schedule_text": "runonce at 2026-12-02T08:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "13eeb1ebc503",
+      "content_sha256": "13eeb1ebc50385115ead8bfb2b9a83e80dba060103086a8afbb0a28594d07c06",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-fanout-wake-report-20261201__runonce@2026-12-02T19:00:00",
+      "id": "night-fanout-wake-report-20261201",
+      "file_name": "night-fanout-wake-report-20261201__runonce@2026-12-02T19:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/night-fanout-wake-report-20261201__runonce@2026-12-02T19:00:00.md",
+      "title": "Night fan-out closing report — 19:00 PT Dec 2 (window extended)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-02T19:00:00"
+      },
+      "schedule_text": "runonce at 2026-12-02T19:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "f5398bfc0b2f",
+      "content_sha256": "f5398bfc0b2f605e09cb100e167b78c2828d0ba7b923a1915913bba31b26c22a",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-fanout-wake-report-20261201__runonce@2026-12-03T19:00:00",
+      "id": "night-fanout-wake-report-20261201",
+      "file_name": "night-fanout-wake-report-20261201__runonce@2026-12-03T19:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/night-fanout-wake-report-20261201__runonce@2026-12-03T19:00:00.md",
+      "title": "Night fan-out closing report — 19:00 PT Dec 3 (window extended through tomorrow)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-03T19:00:00"
+      },
+      "schedule_text": "runonce at 2026-12-03T19:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "592997688f9b",
+      "content_sha256": "592997688f9b13c7ab15a423d0f7dc64cc254126b0751d33ed3e258eb84cd200",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-fanout-wake-report-20261201__runonce@2026-12-04T19:00:00",
+      "id": "night-fanout-wake-report-20261201",
+      "file_name": "night-fanout-wake-report-20261201__runonce@2026-12-04T19:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/night-fanout-wake-report-20261201__runonce@2026-12-04T19:00:00.md",
+      "title": "Night fan-out closing report — 19:00 PT Dec 4 (window extended to tomorrow 7pm)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-04T19:00:00"
+      },
+      "schedule_text": "runonce at 2026-12-04T19:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "fbb6d72f33d1",
+      "content_sha256": "fbb6d72f33d1a0124bd2f93dafbad6afce06fae1e91b0d2bb543e01472c96c03",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-fanout-wake-report-20261201__runonce@2026-12-05T19:00:00",
+      "id": "night-fanout-wake-report-20261201",
+      "file_name": "night-fanout-wake-report-20261201__runonce@2026-12-05T19:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/night-fanout-wake-report-20261201__runonce@2026-12-05T19:00:00.md",
+      "title": "Night fan-out closing report — 19:00 PT Dec 5 (window extended to tomorrow 7pm)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-05T19:00:00"
+      },
+      "schedule_text": "runonce at 2026-12-05T19:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "3bce0539f18d",
+      "content_sha256": "3bce0539f18d3a30309ee8a372fb33e41dedd3dd57917a49230129db334ea30d",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-fanout-wake-report-20261201__runonce@2026-12-06T20:00:00",
+      "id": "night-fanout-wake-report-20261201",
+      "file_name": "night-fanout-wake-report-20261201__runonce@2026-12-06T20:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/night-fanout-wake-report-20261201__runonce@2026-12-06T20:00:00.md",
+      "title": "Night fan-out closing report — 20:00 PT Dec 6 (window extended to tomorrow 8pm)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-06T20:00:00"
+      },
+      "schedule_text": "runonce at 2026-12-06T20:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "16486c20df3b",
+      "content_sha256": "16486c20df3bbba169a3b9bac03e1c5109ce88366e48dd6467e42626cf42d868",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-lane-queue-driver-20261125__interval@20m",
+      "id": "night-lane-queue-driver-20261125",
+      "file_name": "night-lane-queue-driver-20261125__interval@20m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/minutely/night-lane-queue-driver-20261125__interval@20m.md",
+      "title": "Night lane queue driver (2026-11-25)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-25T22:42:29",
+        "every": "20m"
+      },
+      "schedule_text": "interval every 20m from 2026-11-25T22:42:29 (America/Los_Angeles)",
+      "owner": "",
+      "version": "4664114124ae",
+      "content_sha256": "4664114124aedf65d34e17084e7766cfa73b78777af8069a585d25bb9b3d7496",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-model-battery-lora__runonce@2026-10-16T03:45:00",
+      "id": "night-model-battery-lora",
+      "file_name": "night-model-battery-lora__runonce@2026-10-16T03:45:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/night-model-battery-lora__runonce@2026-10-16T03:45:00.md",
+      "title": "Night: graduated local-model battery + one bounded LoRA pilot",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-16T03:45:00"
+      },
+      "schedule_text": "runonce at 2026-10-16T03:45:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "80ed9800e19c",
+      "content_sha256": "80ed9800e19c588c49d2aff3a539c5b910af3c3237d598952ef4505f8b5ae67f",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-phlow-serving__runonce@2026-10-16T02:00:00",
+      "id": "night-phlow-serving",
+      "file_name": "night-phlow-serving__runonce@2026-10-16T02:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/night-phlow-serving__runonce@2026-10-16T02:00:00.md",
+      "title": "Night: stand up loopback model serving (rose) + phlow coder wiring + loop smoke",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-16T02:00:00"
+      },
+      "schedule_text": "runonce at 2026-10-16T02:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "05d416a68c1c",
+      "content_sha256": "05d416a68c1c97c4649946295365a0db882c2da9519f045c1638f5a00a6f44c9",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-queue-20261122__interval@20m",
+      "id": "night-queue-20261122",
+      "file_name": "night-queue-20261122__interval@20m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/minutely/night-queue-20261122__interval@20m.md",
+      "title": "Night queue 2026-11-22 — favorites RE + NSFW rebuild lanes",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-22T21:02:29",
+        "every": "20m"
+      },
+      "schedule_text": "interval every 20m from 2026-11-22T21:02:29 (America/Los_Angeles)",
+      "owner": "",
+      "version": "786410315f9e",
+      "content_sha256": "786410315f9e96b4d3f089aee6c0ace70c7f4aeddbe28aa763563e85b8a7cfa0",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-queue-driver-reenable-20261126__runonce@2026-11-26T03:13:00",
+      "id": "night-queue-driver-reenable-20261126",
+      "file_name": "night-queue-driver-reenable-20261126__runonce@2026-11-26T03:13:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/night-queue-driver-reenable-20261126__runonce@2026-11-26T03:13:00.md",
+      "title": "Re-enable night queue driver after 5h reset",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-26T03:13:00"
+      },
+      "schedule_text": "runonce at 2026-11-26T03:13:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "43d07335c957",
+      "content_sha256": "43d07335c9578e8ef17045dfa795c91e25093572b238ceee073d5aa68e7d58e4",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-queue-driver-reenable-20261126b__runonce@2026-11-26T08:25:00",
+      "id": "night-queue-driver-reenable-20261126b",
+      "file_name": "night-queue-driver-reenable-20261126b__runonce@2026-11-26T08:25:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/night-queue-driver-reenable-20261126b__runonce@2026-11-26T08:25:00.md",
+      "title": "Re-enable night queue driver after 08:20 limit reset",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-26T08:25:00"
+      },
+      "schedule_text": "runonce at 2026-11-26T08:25:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "9b5ab29a333c",
+      "content_sha256": "9b5ab29a333c9be4b2785d1daa33f143ca855f59fde7fbcd4872197f60769d73",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-solutions-census__runonce@2026-10-15T23:10:00",
+      "id": "night-solutions-census",
+      "file_name": "night-solutions-census__runonce@2026-10-15T23:10:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/night-solutions-census__runonce@2026-10-15T23:10:00.md",
+      "title": "Night: census all qompass.ai solutions for Tiger Style + test coverage",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-15T23:10:00"
+      },
+      "schedule_text": "runonce at 2026-10-15T23:10:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "ece02845fd76",
+      "content_sha256": "ece02845fd76f602cb2bd9c6e263108b71c9b522007d280d0069976de9e09df4",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-solutions-tiger-wave1__runonce@2026-10-16T06:00:00",
+      "id": "night-solutions-tiger-wave1",
+      "file_name": "night-solutions-tiger-wave1__runonce@2026-10-16T06:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/night-solutions-tiger-wave1__runonce@2026-10-16T06:00:00.md",
+      "title": "Night: solutions Tiger Style + tests remediation wave 1",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-16T06:00:00"
+      },
+      "schedule_text": "runonce at 2026-10-16T06:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "6e6a0eb51284",
+      "content_sha256": "6e6a0eb512845c9a68e553cd973b5901f8151c46175b9cc5eab1d8f26c74b914",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "night-volta-landing__runonce@2026-10-15T23:35:00",
+      "id": "night-volta-landing",
+      "file_name": "night-volta-landing__runonce@2026-10-15T23:35:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/night-volta-landing__runonce@2026-10-15T23:35:00.md",
+      "title": "Night: land volta i18n cold-build cleanup to main",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-15T23:35:00"
+      },
+      "schedule_text": "runonce at 2026-10-15T23:35:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "6d55a497e226",
+      "content_sha256": "6d55a497e226010d2f63c2b16d4b03bf3145ba7552448759067a985f83b41195",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "ntranch-credential-watch__interval@30m",
+      "id": "ntranch-credential-watch",
+      "file_name": "ntranch-credential-watch__interval@30m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/ntranch-credential-watch__interval@30m.md",
+      "title": "NTRanch credential watch → execute ruled torogao stack + MoonDeep push",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-30T09:34:55",
+        "every": "30m"
+      },
+      "schedule_text": "interval every 30m from 2026-11-30T09:34:55 (America/Los_Angeles)",
+      "owner": "",
+      "version": "06fd1e3a1b4c",
+      "content_sha256": "06fd1e3a1b4cb35a8756e6a004264c92199d7a03f23b1321c190186f7bf4cc71",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "ntranch-game-repos-finish__runonce@2026-10-30T23:51:00",
+      "id": "ntranch-game-repos-finish",
+      "file_name": "ntranch-game-repos-finish__runonce@2026-10-30T23:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/ntranch-game-repos-finish__runonce@2026-10-30T23:51:00.md",
+      "title": "Finish the last 4 NTRanch game repos",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-30T23:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-30T23:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "14908a7921da",
+      "content_sha256": "14908a7921da619c250cb8b905b69e7cc5dcc754192fb833b64b380d52154135",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "ntranch-morning-rollup__daily@07:00:00",
+      "id": "ntranch-morning-rollup",
+      "file_name": "ntranch-morning-rollup__daily@07:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/daily/ntranch-morning-rollup__daily@07:00:00.md",
+      "title": "NTRanch morning rollup email",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "America/Los_Angeles",
+        "time": "07:00:00"
+      },
+      "schedule_text": "daily at 07:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "391830a3c37e",
+      "content_sha256": "391830a3c37e239724bbca69e249892a17d8d360dd45cc503ee1a5ca6e40e94d",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "ntranch-morning-rollup__daily@07:51:00",
+      "id": "ntranch-morning-rollup",
+      "file_name": "ntranch-morning-rollup__daily@07:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/ntranch-morning-rollup__daily@07:51:00.md",
+      "title": "NTRanch morning rollup email",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "America/Los_Angeles",
+        "time": "07:51:00"
+      },
+      "schedule_text": "daily at 07:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "b255d3e06871",
+      "content_sha256": "b255d3e0687190bb91762c0871e4826f0c2c627721d0be35870b46d9a446c541",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "openvas-monthly-scan__monthly@6-04:03:42_user_current",
+      "id": "openvas-monthly-scan",
+      "file_name": "openvas-monthly-scan__monthly@6-04:03:42_user_current.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/monthly/openvas-monthly-scan__monthly@6-04:03:42_user_current.md",
+      "title": "Monthly OpenVAS scan",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "monthly",
+        "timezone": "@user.current",
+        "time": "04:03:42",
+        "dom": "6"
+      },
+      "schedule_text": "monthly on day 6 at 04:03:42 (@user.current)",
+      "owner": "",
+      "version": "10a7fc6bcc8f",
+      "content_sha256": "10a7fc6bcc8f7c1071c4e359fb200f46f5a3c8c23228a11358ab06f23d7ac2fa",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "overnight-recovery-sweep__runonce@2026-10-14T03:20:00",
+      "id": "overnight-recovery-sweep",
+      "file_name": "overnight-recovery-sweep__runonce@2026-10-14T03:20:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/overnight-recovery-sweep__runonce@2026-10-14T03:20:00.md",
+      "title": "Overnight recovery sweep — re-dispatch primo workers killed by the 3:10am session limit",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-14T03:20:00"
+      },
+      "schedule_text": "runonce at 2026-10-14T03:20:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "0baf55c3e0fa",
+      "content_sha256": "0baf55c3e0fa80d778990210182aad66701f2dfab9151d29c7939b7dadbbe9b1",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "p5r-download-watch__interval@30m",
+      "id": "p5r-download-watch",
+      "file_name": "p5r-download-watch__interval@30m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/p5r-download-watch__interval@30m.md",
+      "title": "Persona 5 Royal download watch → fathom intake",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-03T15:03:33",
+        "every": "30m"
+      },
+      "schedule_text": "interval every 30m from 2026-11-03T15:03:33 (America/Los_Angeles)",
+      "owner": "",
+      "version": "a200328529b3",
+      "content_sha256": "a200328529b39334299cc7be669a843c4d376a6286158de2febade6a38412829",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "pacman-removal-check-20261126__runonce@2026-11-26T11:38:00",
+      "id": "pacman-removal-check-20261126",
+      "file_name": "pacman-removal-check-20261126__runonce@2026-11-26T11:38:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/pacman-removal-check-20261126__runonce@2026-11-26T11:38:00.md",
+      "title": "Check primo AUR removal progress",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-26T11:38:00"
+      },
+      "schedule_text": "runonce at 2026-11-26T11:38:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "be0cfcca3e21",
+      "content_sha256": "be0cfcca3e2162bc8f3e07b7a7b1145be5dc95e4e51e1365106468ec726f3676",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "pending-flags-scan__daily@06:45:00",
+      "id": "pending-flags-scan",
+      "file_name": "pending-flags-scan__daily@06:45:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/daily/pending-flags-scan__daily@06:45:00.md",
+      "title": "Daily pending-flag expiry scan (D-1031)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "America/Los_Angeles",
+        "time": "06:45:00"
+      },
+      "schedule_text": "daily at 06:45:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "9b57dc04a52e",
+      "content_sha256": "9b57dc04a52e8d4b811dd7c9f6cf40483bcc9e1e7002050cbc0ce9eeacef99b8",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "phlow-build-progress-reporter__interval@45m",
+      "id": "phlow-build-progress-reporter",
+      "file_name": "phlow-build-progress-reporter__interval@45m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/phlow-build-progress-reporter__interval@45m.md",
+      "title": "Phlow build-out 10% progress reporter",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-09-26T23:35:37",
+        "every": "45m"
+      },
+      "schedule_text": "interval every 45m from 2026-09-26T23:35:37 (America/Los_Angeles)",
+      "owner": "",
+      "version": "e21c48d59c84",
+      "content_sha256": "e21c48d59c84674284f34f5cf7951af0e8bc7348543f548a73a692dddeed603f",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "phlow-build-progress-reporter__interval@45m.md.1791344668",
+      "id": "phlow-build-progress-reporter",
+      "file_name": "phlow-build-progress-reporter__interval@45m.md.1791344668",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/phlow-build-progress-reporter__interval@45m.md.1791344668",
+      "title": "Phlow build-out 10% progress reporter",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-09-26T23:35:37",
+        "every": "45m"
+      },
+      "schedule_text": "interval every 45m from 2026-09-26T23:35:37 (America/Los_Angeles)",
+      "owner": "goal:phlow-build-out",
+      "version": "24fdc13dfbd5",
+      "content_sha256": "24fdc13dfbd505265bfff4a39a1302e971978f4964bf87896cecb25687a2286f",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "phlow-pg-loop-watchdog__interval@45m",
+      "id": "phlow-pg-loop-watchdog",
+      "file_name": "phlow-pg-loop-watchdog__interval@45m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/phlow-pg-loop-watchdog__interval@45m.md",
+      "title": "Proving-ground loop watchdog (overnight 2026-11-23)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-23T20:53:41",
+        "every": "45m"
+      },
+      "schedule_text": "interval every 45m from 2026-11-23T20:53:41 (America/Los_Angeles)",
+      "owner": "",
+      "version": "06886457ae68",
+      "content_sha256": "06886457ae68b078d654fe315a398e0e6f4fab6580c54b5d40467df3ebf17861",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "phlow-t47-overnight-watch__interval@20m",
+      "id": "phlow-t47-overnight-watch",
+      "file_name": "phlow-t47-overnight-watch__interval@20m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/phlow-t47-overnight-watch__interval@20m.md",
+      "title": "Phlow t47 overnight fix supervisor",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-09-28T20:10:47",
+        "every": "20m"
+      },
+      "schedule_text": "interval every 20m from 2026-09-28T20:10:47 (America/Los_Angeles)",
+      "owner": "goal:phlow-build-out",
+      "version": "0125ac51ae7d",
+      "content_sha256": "0125ac51ae7d1ab27bb7b2c19a82df105e3a45e2d923c0f498997e0a8dd9b59a",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "primo-claude-renewal-saturday-20261121__runonce@2026-11-21T09:44:10",
+      "id": "primo-claude-renewal-saturday-20261121",
+      "file_name": "primo-claude-renewal-saturday-20261121__runonce@2026-11-21T09:44:10.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/primo-claude-renewal-saturday-20261121__runonce@2026-11-21T09:44:10.md",
+      "title": "Primo Claude sign-in renewal — Saturday check",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-21T09:44:10"
+      },
+      "schedule_text": "runonce at 2026-11-21T09:44:10 (America/Los_Angeles)",
+      "owner": "goal:primo-claude-sign-in-renewal",
+      "version": "c323ed40e9c9",
+      "content_sha256": "c323ed40e9c9525bd27fa55bc177c9e4cf7050e86587e92c763e2ac5a22fb76a",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "primo-nix-store-gc__runonce@2026-11-17T04:18:00",
+      "id": "primo-nix-store-gc",
+      "file_name": "primo-nix-store-gc__runonce@2026-11-17T04:18:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/primo-nix-store-gc__runonce@2026-11-17T04:18:00.md",
+      "title": "Primo nix store GC (quiet window)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-17T04:18:00"
+      },
+      "schedule_text": "runonce at 2026-11-17T04:18:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "b128c249003c",
+      "content_sha256": "b128c249003c521e3f79af5a5aafe22968d8e50d94117ac1203da10c9e96d0b8",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "primo-orphan-report__weekly@Sun-09:51:00_user_current",
+      "id": "primo-orphan-report",
+      "file_name": "primo-orphan-report__weekly@Sun-09:51:00_user_current.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/primo-orphan-report__weekly@Sun-09:51:00_user_current.md",
+      "title": "Weekly primo orphan-process report",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "weekly",
+        "timezone": "@user.current",
+        "time": "09:51:00",
+        "dow": "Sun"
+      },
+      "schedule_text": "weekly on Sun at 09:51:00 (@user.current)",
+      "owner": "",
+      "version": "5bd49b72b9d8",
+      "content_sha256": "5bd49b72b9d8b3aff798e015e4b5f6caf55cf42ec0e2c4ed366b6b0c96f76a9b",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "primo-tunnel-heartbeat__interval@5m",
+      "id": "primo-tunnel-heartbeat",
+      "file_name": "primo-tunnel-heartbeat__interval@5m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/minutely/primo-tunnel-heartbeat__interval@5m.md",
+      "title": "Primo tunnel heartbeat",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-09-28T15:35:08",
+        "every": "5m"
+      },
+      "schedule_text": "interval every 5m from 2026-09-28T15:35:08 (America/Los_Angeles)",
+      "owner": "",
+      "version": "c45d21d8e837",
+      "content_sha256": "c45d21d8e837c5a71f66b0874dca9b5d86be0cab3111cf6a8e3f910c051e24a4",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "qompass-morning-rollup__daily@07:00:00",
+      "id": "qompass-morning-rollup",
+      "file_name": "qompass-morning-rollup__daily@07:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/daily/qompass-morning-rollup__daily@07:00:00.md",
+      "title": "Qompass morning rollup email",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "America/Los_Angeles",
+        "time": "07:00:00"
+      },
+      "schedule_text": "daily at 07:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "1074ccb13945",
+      "content_sha256": "1074ccb139451652a7db621b155df28fec74c12058de51f7782643964e6b9e9e",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "qompass-morning-rollup__daily@07:51:00",
+      "id": "qompass-morning-rollup",
+      "file_name": "qompass-morning-rollup__daily@07:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/qompass-morning-rollup__daily@07:51:00.md",
+      "title": "Qompass morning rollup email",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "America/Los_Angeles",
+        "time": "07:51:00"
+      },
+      "schedule_text": "daily at 07:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "69390db70e4f",
+      "content_sha256": "69390db70e4f557982fa27228929d93118b75c6ba5cb1e6756647aedd0ba0c38",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "ref-drift-sweep__weekly@Wed-09:51:00",
+      "id": "ref-drift-sweep",
+      "file_name": "ref-drift-sweep__weekly@Wed-09:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/weekly/ref-drift-sweep__weekly@Wed-09:51:00.md",
+      "title": "Weekly ref-drift sweep (D-1024)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "weekly",
+        "timezone": "America/Los_Angeles",
+        "time": "09:51:00",
+        "dow": "Wed"
+      },
+      "schedule_text": "weekly on Wed at 09:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "9ddc29078c24",
+      "content_sha256": "9ddc29078c240f0db3909169fab3931f07f207980fcd792dd5e58ffbff3cdfd3",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "regular-cleanup-observe__weekly@Sun-07:02:20_user_current",
+      "id": "regular-cleanup-observe",
+      "file_name": "regular-cleanup-observe__weekly@Sun-07:02:20_user_current.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/weekly/regular-cleanup-observe__weekly@Sun-07:02:20_user_current.md",
+      "title": "Weekly cleanup census (observe)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "weekly",
+        "timezone": "@user.current",
+        "time": "07:02:20",
+        "dow": "Sun"
+      },
+      "schedule_text": "weekly on Sun at 07:02:20 (@user.current)",
+      "owner": "",
+      "version": "00aeec676a67",
+      "content_sha256": "00aeec676a67aa077a57f8a74e875c11e95866bdca51d6fe16a199ff85d6cbdd",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "research-feed-scan__weekly@Tue,Fri-07:51:00",
+      "id": "research-feed-scan",
+      "file_name": "research-feed-scan__weekly@Tue,Fri-07:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/research-feed-scan__weekly@Tue,Fri-07:51:00.md",
+      "title": "Research feed scan (Phaedrus watchlist sweep)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "weekly",
+        "timezone": "America/Los_Angeles",
+        "time": "07:51:00",
+        "dow": "Tue, Fri"
+      },
+      "schedule_text": "weekly on Tue, Fri at 07:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "6f79b4f6854b",
+      "content_sha256": "6f79b4f6854b24cf17de972ac5af20f80fe505dfbf4ce4da03d0b73ca513ded5",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "resume5b-spaced-completion__interval@30m",
+      "id": "resume5b-spaced-completion",
+      "file_name": "resume5b-spaced-completion__interval@30m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/minutely/resume5b-spaced-completion__interval@30m.md",
+      "title": "Resume-5b spaced completion (final four crates)",
+      "mode": "task",
+      "enabled": false,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-01T17:18:00",
+        "every": "30m"
+      },
+      "schedule_text": "interval every 30m from 2026-11-01T17:18:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "024e59cf3e10",
+      "content_sha256": "024e59cf3e10e435f330535fccce69096124452a577438c3a36ccdbcfb852689",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "revenue-opportunity-scan__weekly@Mon,Thu-07:51:00_user_current",
+      "id": "revenue-opportunity-scan",
+      "file_name": "revenue-opportunity-scan__weekly@Mon,Thu-07:51:00_user_current.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/revenue-opportunity-scan__weekly@Mon,Thu-07:51:00_user_current.md",
+      "title": "Revenue opportunity scan (Qompass + NTRanch lanes)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "weekly",
+        "timezone": "@user.current",
+        "time": "07:51:00",
+        "dow": "Mon, Thu"
+      },
+      "schedule_text": "weekly on Mon, Thu at 07:51:00 (@user.current)",
+      "owner": "",
+      "version": "21e454bdd0b2",
+      "content_sha256": "21e454bdd0b24a327151ad565239d51646e8c7dae9703b2f657c0501dfc87e15",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "review-class-e-advisory-20261201__runonce@2026-12-01T10:04:34",
+      "id": "review-class-e-advisory-20261201",
+      "file_name": "review-class-e-advisory-20261201__runonce@2026-12-01T10:04:34.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/review-class-e-advisory-20261201__runonce@2026-12-01T10:04:34.md",
+      "title": "Review the Class E safety advisory",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-01T10:04:34"
+      },
+      "schedule_text": "runonce at 2026-12-01T10:04:34 (America/Los_Angeles)",
+      "owner": "",
+      "version": "2c2e4a9b056d",
+      "content_sha256": "2c2e4a9b056d5e3265f4fcc3011f1def697fcccb58a5b6dfc2b4617a203903b4",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "rollup-walk-today-20261111__runonce@2026-11-11T07:51:00",
+      "id": "rollup-walk-today-20261111",
+      "file_name": "rollup-walk-today-20261111__runonce@2026-11-11T07:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/rollup-walk-today-20261111__runonce@2026-11-11T07:51:00.md",
+      "title": "Extract today's (2026-11-11) rollup items into the decision walk",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-11T07:51:00"
+      },
+      "schedule_text": "runonce at 2026-11-11T07:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "712d84069265",
+      "content_sha256": "712d84069265f5003e21d22720c9a9d26e99cf3494cc6f53f5c3b3ce00a80b20",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "rose-serve-opt-repoint-quiet-restart__interval@20m",
+      "id": "rose-serve-opt-repoint-quiet-restart",
+      "file_name": "rose-serve-opt-repoint-quiet-restart__interval@20m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/rose-serve-opt-repoint-quiet-restart__interval@20m.md",
+      "title": "Rose-serve + rose-phlow /opt repoint at a quiet moment",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-08T22:22:29",
+        "every": "20m"
+      },
+      "schedule_text": "interval every 20m from 2026-12-08T22:22:29 (America/Los_Angeles)",
+      "owner": "",
+      "version": "9e4c91f3f78d",
+      "content_sha256": "9e4c91f3f78d8bd8145199a34ab1fe6dedcbf4de646d6e83b6ae290ef698dc0c",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "sau-download-watch__interval@20m",
+      "id": "sau-download-watch",
+      "file_name": "sau-download-watch__interval@20m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/sau-download-watch__interval@20m.md",
+      "title": "SAU download completion watch + census",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-10T17:02:29",
+        "every": "20m"
+      },
+      "schedule_text": "interval every 20m from 2026-12-10T17:02:29 (America/Los_Angeles)",
+      "owner": "",
+      "version": "a0df0cf40458",
+      "content_sha256": "a0df0cf404588701679233a58743d23ee54821c008fada0867b5e5815091e742",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "site-chain-rung1-soundings__runonce@2026-10-14T08:25:00",
+      "id": "site-chain-rung1-soundings",
+      "file_name": "site-chain-rung1-soundings__runonce@2026-10-14T08:25:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/site-chain-rung1-soundings__runonce@2026-10-14T08:25:00.md",
+      "title": "Site chain rung 1: dispatch Soundings solo (post-limit)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-14T08:25:00"
+      },
+      "schedule_text": "runonce at 2026-10-14T08:25:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "2683eab2d5b6",
+      "content_sha256": "2683eab2d5b6ddc942d06f01e32c05573b838e33a9ade53fa70acf3562a478c9",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "site-chain-rung2-expansion__runonce@2026-10-14T10:51:00",
+      "id": "site-chain-rung2-expansion",
+      "file_name": "site-chain-rung2-expansion__runonce@2026-10-14T10:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/site-chain-rung2-expansion__runonce@2026-10-14T10:51:00.md",
+      "title": "Site chain rung 2 — Field Notes expansion",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-14T10:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-14T10:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "11c6255f7ae2",
+      "content_sha256": "11c6255f7ae22657fee776446fb253bfff0ecb8384fa4e9d6ee7107ea1f3ff7e",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "site-chain-rung3-rename-retry2__runonce@2026-10-14T19:51:00",
+      "id": "site-chain-rung3-rename-retry2",
+      "file_name": "site-chain-rung3-rename-retry2__runonce@2026-10-14T19:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/site-chain-rung3-rename-retry2__runonce@2026-10-14T19:51:00.md",
+      "title": "Site chain rung 3 retry 2 — expansion recovery / Analysis rename",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-14T19:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-14T19:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "5ddb22722620",
+      "content_sha256": "5ddb227226201ae822173b72dd4ced0e9ecfdb1030789cfc255344555ee7505c",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "site-chain-rung3-rename-retry__runonce@2026-10-14T16:51:00",
+      "id": "site-chain-rung3-rename-retry",
+      "file_name": "site-chain-rung3-rename-retry__runonce@2026-10-14T16:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/site-chain-rung3-rename-retry__runonce@2026-10-14T16:51:00.md",
+      "title": "Site chain rung 3 retry — expansion recovery, then Analysis rename",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-14T16:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-14T16:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "0b7c1b7a677f",
+      "content_sha256": "0b7c1b7a677fb9deb9ac352d477bbf90e50e1182e7812f48ffe5f02441a145a9",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "site-chain-rung3-rename__runonce@2026-10-14T13:51:00",
+      "id": "site-chain-rung3-rename",
+      "file_name": "site-chain-rung3-rename__runonce@2026-10-14T13:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/site-chain-rung3-rename__runonce@2026-10-14T13:51:00.md",
+      "title": "Site chain rung 3 — Analysis rename dispatch",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-14T13:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-14T13:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "07f910e17e86",
+      "content_sha256": "07f910e17e86e4a899a034b4ab49aaf3af2c4c7566df35fd28a06bb223b8442f",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "site-middle-slices-redispatch__runonce@2026-10-13T22:35:00",
+      "id": "site-middle-slices-redispatch",
+      "file_name": "site-middle-slices-redispatch__runonce@2026-10-13T22:35:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/site-middle-slices-redispatch__runonce@2026-10-13T22:35:00.md",
+      "title": "Re-dispatch compass fold, Soundings, and Field Notes expansion after slice 1",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-13T22:35:00"
+      },
+      "schedule_text": "runonce at 2026-10-13T22:35:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "c33c351910dd",
+      "content_sha256": "c33c351910ddb068db65ac7084750662ff5ba5a616257a4cda0f24c6a1f7c29e",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "site-package-build-dispatch__runonce@2026-10-15T16:51:00",
+      "id": "site-package-build-dispatch",
+      "file_name": "site-package-build-dispatch__runonce@2026-10-15T16:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/site-package-build-dispatch__runonce@2026-10-15T16:51:00.md",
+      "title": "Site package build dispatch (gated on openchatcut-phase0)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-15T16:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-15T16:51:00 (America/Los_Angeles)",
+      "owner": "goal:qompass-ai-oracle-always-free-hosting",
+      "version": "ee9560d41eef",
+      "content_sha256": "ee9560d41eefa7382792c0045b3e2dc62e0502ebf76860e0e892ba77ec99e6bc",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "site-solutions-check__runonce@2026-10-18T11:18:00",
+      "id": "site-solutions-check",
+      "file_name": "site-solutions-check__runonce@2026-10-18T11:18:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/site-solutions-check__runonce@2026-10-18T11:18:00.md",
+      "title": "Check qompass.ai Moonwalk + benchmarks worker, verify, push/deploy if gates pass",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T11:18:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T11:18:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "e4cc6713e285",
+      "content_sha256": "e4cc6713e285829f2405daefefd890cd5598713dbe83381a06a0dc04d6c1a8d2",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "site-solutions-dispatch__runonce@2026-10-18T10:51:00",
+      "id": "site-solutions-dispatch",
+      "file_name": "site-solutions-dispatch__runonce@2026-10-18T10:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/site-solutions-dispatch__runonce@2026-10-18T10:51:00.md",
+      "title": "Dispatch qompass.ai Moonwalk + benchmarks program once primo focus frees",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T10:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T10:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "f538d5bbd192",
+      "content_sha256": "f538d5bbd192e6b8b76ec84c72af8cf35f779e7f39a8e4c34763d1274fa3daac",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "skill-two-pass-review__weekly@Sun-12:51:00_user_current",
+      "id": "skill-two-pass-review",
+      "file_name": "skill-two-pass-review__weekly@Sun-12:51:00_user_current.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/weekly/skill-two-pass-review__weekly@Sun-12:51:00_user_current.md",
+      "title": "Weekly skill two-pass review (D-1065/D-1068)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "weekly",
+        "timezone": "@user.current",
+        "time": "12:51:00",
+        "dow": "Sun"
+      },
+      "schedule_text": "weekly on Sun at 12:51:00 (@user.current)",
+      "owner": "",
+      "version": "2e22c0fadf3c",
+      "content_sha256": "2e22c0fadf3cdbae33355369cc57b3d21ee72512e6137638997aaf06091e2d29",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "skill-validation-observe__daily@05:04:11_user_current",
+      "id": "skill-validation-observe",
+      "file_name": "skill-validation-observe__daily@05:04:11_user_current.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/daily/skill-validation-observe__daily@05:04:11_user_current.md",
+      "title": "Skill-validation trigger (OBSERVE MODE)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "@user.current",
+        "time": "05:04:11"
+      },
+      "schedule_text": "daily at 05:04:11 (@user.current)",
+      "owner": "",
+      "version": "5f9481b64121",
+      "content_sha256": "5f9481b64121d9d9f7fe8d21d8b1c211b5e18251d066980f69d3d9d0146a9e42",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "soundings-redispatch__runonce@2026-10-14T00:15:00",
+      "id": "soundings-redispatch",
+      "file_name": "soundings-redispatch__runonce@2026-10-14T00:15:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/soundings-redispatch__runonce@2026-10-14T00:15:00.md",
+      "title": "Re-dispatch Soundings skills slice (/about) after compass fold",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-14T00:15:00"
+      },
+      "schedule_text": "runonce at 2026-10-14T00:15:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "394b73340e25",
+      "content_sha256": "394b73340e25e816210d53be16a2163164e703161c718825bc112ae51fa3f9a1",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "stage0-dispatch-watch__interval@15m",
+      "id": "stage0-dispatch-watch",
+      "file_name": "stage0-dispatch-watch__interval@15m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/stage0-dispatch-watch__interval@15m.md",
+      "title": "Dispatch Stage 0 probes when the primo focus frees",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-11-22T20:20:45",
+        "every": "15m"
+      },
+      "schedule_text": "interval every 15m from 2026-11-22T20:20:45 (America/Los_Angeles)",
+      "owner": "",
+      "version": "969961b2c0d2",
+      "content_sha256": "969961b2c0d2097a0521011c6da59fedab7ec4fb4a0501022c402638b507f132",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "strobe-trial-watch__interval@15m",
+      "id": "strobe-trial-watch",
+      "file_name": "strobe-trial-watch__interval@15m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/strobe-trial-watch__interval@15m.md",
+      "title": "Strobe three-agent trial watch",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-19T06:44:46",
+        "every": "15m"
+      },
+      "schedule_text": "interval every 15m from 2026-10-19T06:44:46 (America/Los_Angeles)",
+      "owner": "",
+      "version": "608b37ff8696",
+      "content_sha256": "608b37ff8696c4c9ca107c3725e057cc78536c114f4a597ff05501d889c3d84a",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "supersession-check__daily@06:30:00",
+      "id": "supersession-check",
+      "file_name": "supersession-check__daily@06:30:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/daily/supersession-check__daily@06:30:00.md",
+      "title": "Nightly supersession-propagation check (D-1025)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "America/Los_Angeles",
+        "time": "06:30:00"
+      },
+      "schedule_text": "daily at 06:30:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "1ef803e811c2",
+      "content_sha256": "1ef803e811c283561d1cfddb7500b9f2cdb0cf42f7eae1b60ba6671de5b27f5a",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "tackle-u0-dispatch__runonce@2026-10-21T09:51:00",
+      "id": "tackle-u0-dispatch",
+      "file_name": "tackle-u0-dispatch__runonce@2026-10-21T09:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/tackle-u0-dispatch__runonce@2026-10-21T09:51:00.md",
+      "title": "Tackle U0 spike dispatch (Wednesday window)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-21T09:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-21T09:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "f256d91cf81f",
+      "content_sha256": "f256d91cf81fa1a8c7f228f549fcdeafce04fff934a39176bf5e4deecf533de3",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "tp-proof-retest-1600__runonce@2026-10-18T16:00:00",
+      "id": "tp-proof-retest-1600",
+      "file_name": "tp-proof-retest-1600__runonce@2026-10-18T16:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/tp-proof-retest-1600__runonce@2026-10-18T16:00:00.md",
+      "title": "Retest the soundings trusted-publishing proof run once",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T16:00:00"
+      },
+      "schedule_text": "runonce at 2026-10-18T16:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "03174fb1042d",
+      "content_sha256": "03174fb1042d468a504fcbd2c167d539c680b9f16fe82651317ebe9aaa528896",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "trials-run-dispatch__runonce@2026-10-19T08:51:00",
+      "id": "trials-run-dispatch",
+      "file_name": "trials-run-dispatch__runonce@2026-10-19T08:51:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/trials-run-dispatch__runonce@2026-10-19T08:51:00.md",
+      "title": "Run the Kintsugi Trials 2–4 program (plus the assembly-line team run) on primo",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-19T08:51:00"
+      },
+      "schedule_text": "runonce at 2026-10-19T08:51:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "c195a1809e9a",
+      "content_sha256": "c195a1809e9aaac6f422986a0db731e0c9ef129fc3c1781533c1f07861c750e4",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "trials-run-dispatch__runonce@2026-10-19T19:30:00",
+      "id": "trials-run-dispatch",
+      "file_name": "trials-run-dispatch__runonce@2026-10-19T19:30:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/trials-run-dispatch__runonce@2026-10-19T19:30:00.md",
+      "title": "Run the Kintsugi Trials 2–4 program (plus the assembly-line team run) on primo",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-19T19:30:00"
+      },
+      "schedule_text": "runonce at 2026-10-19T19:30:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "c01c86f23bb2",
+      "content_sha256": "c01c86f23bb28a3793d1e7fa029e05eb64ea3d7dced9b1ac6b800910f933ff26",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "wan-h11-w9-harvest-watch-20261202__interval@30m",
+      "id": "wan-h11-w9-harvest-watch-20261202",
+      "file_name": "wan-h11-w9-harvest-watch-20261202__interval@30m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/wan-h11-w9-harvest-watch-20261202__interval@30m.md",
+      "title": "Overnight harvest watch — Wan §17 + W9 runner",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-02T00:34:55",
+        "every": "30m"
+      },
+      "schedule_text": "interval every 30m from 2026-12-02T00:34:55 (America/Los_Angeles)",
+      "owner": "",
+      "version": "5282e3ee3e5f",
+      "content_sha256": "5282e3ee3e5f7633697e2ee0e553825d8ad2b7142bc1d4b17c5b68e1f3e21ffb",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "warpbit-shard-watch__daily@10:28:47_user_current",
+      "id": "warpbit-shard-watch",
+      "file_name": "warpbit-shard-watch__daily@10:28:47_user_current.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/daily/warpbit-shard-watch__daily@10:28:47_user_current.md",
+      "title": "WarpBit T2.5 shard watch → trial",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "daily",
+        "timezone": "@user.current",
+        "time": "10:28:47"
+      },
+      "schedule_text": "daily at 10:28:47 (@user.current)",
+      "owner": "",
+      "version": "2a668d001cfe",
+      "content_sha256": "2a668d001cfed2a8fbcf7d85b5b763aa531221a854b1dd5f94df87726529eda7",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "weekly-spec-version-watch__weekly@Mon-09:51:00_user_current",
+      "id": "weekly-spec-version-watch",
+      "file_name": "weekly-spec-version-watch__weekly@Mon-09:51:00_user_current.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/weekly-spec-version-watch__weekly@Mon-09:51:00_user_current.md",
+      "title": "Weekly MCP/A2A spec version watch",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "weekly",
+        "timezone": "@user.current",
+        "time": "09:51:00",
+        "dow": "Mon"
+      },
+      "schedule_text": "weekly on Mon at 09:51:00 (@user.current)",
+      "owner": "",
+      "version": "65380bed8557",
+      "content_sha256": "65380bed855793d02ce01caf2cfc0e1bd7024e2dec2b562959bea43f9fd25927",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "weekly-spec-version-watch__weekly@Mon-09:51:00_user_current.md.1791344689",
+      "id": "weekly-spec-version-watch",
+      "file_name": "weekly-spec-version-watch__weekly@Mon-09:51:00_user_current.md.1791344689",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/weekly-spec-version-watch__weekly@Mon-09:51:00_user_current.md.1791344689",
+      "title": "Weekly MCP/A2A spec version watch",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "weekly",
+        "timezone": "@user.current",
+        "time": "09:51:00",
+        "dow": "Mon"
+      },
+      "schedule_text": "weekly on Mon at 09:51:00 (@user.current)",
+      "owner": "goal:mcp-and-a2a-protocol-updates-and-spec-watcher",
+      "version": "c38a312ab8ab",
+      "content_sha256": "c38a312ab8ab698cf9cabbe017e877ed59ef07ba9b75ea7e25da16322b23e310",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "worker-watch__interval@15m",
+      "id": "worker-watch",
+      "file_name": "worker-watch__interval@15m.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/minutely/worker-watch__interval@15m.md",
+      "title": "Primo worker watchdog",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "interval",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-18T19:48:34",
+        "every": "15m"
+      },
+      "schedule_text": "interval every 15m from 2026-10-18T19:48:34 (America/Los_Angeles)",
+      "owner": "",
+      "version": "94203a3e8b3d",
+      "content_sha256": "94203a3e8b3d472f10d91aa900805294eb5430842b2071a003bb33a80848c5eb",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "workshop-reminder-aiforce-amer__runonce@2026-10-07T06:30:00",
+      "id": "workshop-reminder-aiforce-amer",
+      "file_name": "workshop-reminder-aiforce-amer__runonce@2026-10-07T06:30:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/workshop-reminder-aiforce-amer__runonce@2026-10-07T06:30:00.md",
+      "title": "AIforce AMER workshop reminder (Wed 6:30am PDT)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-07T06:30:00"
+      },
+      "schedule_text": "runonce at 2026-10-07T06:30:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "d5ba658f5583",
+      "content_sha256": "d5ba658f5583095bf365c7e46c066fc6203b625285c3d1345a835b5c9fad21b9",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "workshop-reminder-aiforce-amer__runonce@2026-10-07T06:30:00.md.1791344672",
+      "id": "workshop-reminder-aiforce-amer",
+      "file_name": "workshop-reminder-aiforce-amer__runonce@2026-10-07T06:30:00.md.1791344672",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/workshop-reminder-aiforce-amer__runonce@2026-10-07T06:30:00.md.1791344672",
+      "title": "AIforce AMER workshop reminder (Wed 6:30am PDT)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-07T06:30:00"
+      },
+      "schedule_text": "runonce at 2026-10-07T06:30:00 (America/Los_Angeles)",
+      "owner": "goal:trailhead-agentblazer-2026",
+      "version": "3e06d690e5c8",
+      "content_sha256": "3e06d690e5c8a55b14d0166aa477fc2f3086248abda8fc9a0fc647c1e5af4137",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "workshop-reminder-aiforce-apac__runonce@2026-10-06T19:00:00",
+      "id": "workshop-reminder-aiforce-apac",
+      "file_name": "workshop-reminder-aiforce-apac__runonce@2026-10-06T19:00:00.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/_archive/workshop-reminder-aiforce-apac__runonce@2026-10-06T19:00:00.md",
+      "title": "AIforce APAC workshop reminder (Tue 7pm PDT)",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-10-06T19:00:00"
+      },
+      "schedule_text": "runonce at 2026-10-06T19:00:00 (America/Los_Angeles)",
+      "owner": "",
+      "version": "4db0db433980",
+      "content_sha256": "4db0db433980e530bea14a0423b63afa47f14be29ead40154788d39060afbcd9",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    },
+    {
+      "name": "zenodo-doi-repoll-20261202__runonce@2026-12-02T09:44:10",
+      "id": "zenodo-doi-repoll-20261202",
+      "file_name": "zenodo-doi-repoll-20261202__runonce@2026-12-02T09:44:10.md",
+      "home": "cron.d",
+      "source_path": "/home/hatch/workspace/cron.d/runonce/zenodo-doi-repoll-20261202__runonce@2026-12-02T09:44:10.md",
+      "title": "Zenodo DOI re-poll — the 12 blocked repos",
+      "mode": "task",
+      "enabled": true,
+      "schedule": {
+        "kind": "runonce",
+        "timezone": "America/Los_Angeles",
+        "at": "2026-12-02T09:44:10"
+      },
+      "schedule_text": "runonce at 2026-12-02T09:44:10 (America/Los_Angeles)",
+      "owner": "",
+      "version": "975e9293e347",
+      "content_sha256": "975e9293e347d7234127921188ebb3417f338e981a04a91e3bd4f78cbec9e8d0",
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "content_label": "sfw",
+        "label_source": "home-default"
+      },
+      "history": []
+    }
+  ],
+  "excluded": []
+}

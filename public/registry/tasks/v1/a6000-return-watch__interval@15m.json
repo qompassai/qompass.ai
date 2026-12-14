@@ -1,0 +1,43 @@
+{
+  "format": "qompass-task-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-14T14:15:00Z",
+    "census_tool": "export-cron-tasks",
+    "census_version": "1",
+    "source_snapshot_id": "sha256:c7c9534013f2da462816e12522605a8f03793135ce2c537bd89bd2ec3cfb4c62"
+  },
+  "entry": {
+    "name": "a6000-return-watch__interval@15m",
+    "id": "a6000-return-watch",
+    "file_name": "a6000-return-watch__interval@15m.md",
+    "home": "cron.d",
+    "source_path": "/home/hatch/workspace/cron.d/_archive/a6000-return-watch__interval@15m.md",
+    "title": "A6000 return watch — fire the staged GPU queue when the enclosure reconnects",
+    "mode": "task",
+    "enabled": true,
+    "schedule": {
+      "kind": "interval",
+      "timezone": "America/Los_Angeles",
+      "at": "2026-11-28T07:35:45",
+      "every": "15m"
+    },
+    "schedule_text": "interval every 15m from 2026-11-28T07:35:45 (America/Los_Angeles)",
+    "owner": "",
+    "version": "86321b004d97",
+    "content_sha256": "86321b004d97fa2485e9166771bbdf4f51057c59e0c38984acca5688016cf183",
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "content_label": "sfw",
+      "label_source": "home-default"
+    },
+    "history": [
+      {
+        "version": "86321b004d97fa2485e9166771bbdf4f51057c59e0c38984acca5688016cf183",
+        "snapshot_date": "2026-12-14T14:15:00Z"
+      }
+    ]
+  }
+}

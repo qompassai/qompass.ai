@@ -28,5 +28,6 @@ pub mod skill_registry_data;
 pub mod skills_pages;
 pub mod solution_groups;
 pub mod stepper;
+pub mod task_registry_data;
 pub mod telco_quizzes;
 pub mod tiger_style;

@@ -1,0 +1,43 @@
+{
+  "format": "qompass-task-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-14T14:15:00Z",
+    "census_tool": "export-cron-tasks",
+    "census_version": "1",
+    "source_snapshot_id": "sha256:c7c9534013f2da462816e12522605a8f03793135ce2c537bd89bd2ec3cfb4c62"
+  },
+  "entry": {
+    "name": "phlow-pg-loop-watchdog__interval@45m",
+    "id": "phlow-pg-loop-watchdog",
+    "file_name": "phlow-pg-loop-watchdog__interval@45m.md",
+    "home": "cron.d",
+    "source_path": "/home/hatch/workspace/cron.d/_archive/phlow-pg-loop-watchdog__interval@45m.md",
+    "title": "Proving-ground loop watchdog (overnight 2026-11-23)",
+    "mode": "task",
+    "enabled": true,
+    "schedule": {
+      "kind": "interval",
+      "timezone": "America/Los_Angeles",
+      "at": "2026-11-23T20:53:41",
+      "every": "45m"
+    },
+    "schedule_text": "interval every 45m from 2026-11-23T20:53:41 (America/Los_Angeles)",
+    "owner": "",
+    "version": "06886457ae68",
+    "content_sha256": "06886457ae68b078d654fe315a398e0e6f4fab6580c54b5d40467df3ebf17861",
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "content_label": "sfw",
+      "label_source": "home-default"
+    },
+    "history": [
+      {
+        "version": "06886457ae68b078d654fe315a398e0e6f4fab6580c54b5d40467df3ebf17861",
+        "snapshot_date": "2026-12-14T14:15:00Z"
+      }
+    ]
+  }
+}

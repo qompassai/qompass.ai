@@ -1,0 +1,43 @@
+{
+  "format": "qompass-task-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-14T14:15:00Z",
+    "census_tool": "export-cron-tasks",
+    "census_version": "1",
+    "source_snapshot_id": "sha256:c7c9534013f2da462816e12522605a8f03793135ce2c537bd89bd2ec3cfb4c62"
+  },
+  "entry": {
+    "name": "regular-cleanup-observe__weekly@Sun-07:02:20_user_current",
+    "id": "regular-cleanup-observe",
+    "file_name": "regular-cleanup-observe__weekly@Sun-07:02:20_user_current.md",
+    "home": "cron.d",
+    "source_path": "/home/hatch/workspace/cron.d/weekly/regular-cleanup-observe__weekly@Sun-07:02:20_user_current.md",
+    "title": "Weekly cleanup census (observe)",
+    "mode": "task",
+    "enabled": true,
+    "schedule": {
+      "kind": "weekly",
+      "timezone": "@user.current",
+      "time": "07:02:20",
+      "dow": "Sun"
+    },
+    "schedule_text": "weekly on Sun at 07:02:20 (@user.current)",
+    "owner": "",
+    "version": "00aeec676a67",
+    "content_sha256": "00aeec676a67aa077a57f8a74e875c11e95866bdca51d6fe16a199ff85d6cbdd",
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "content_label": "sfw",
+      "label_source": "home-default"
+    },
+    "history": [
+      {
+        "version": "00aeec676a67aa077a57f8a74e875c11e95866bdca51d6fe16a199ff85d6cbdd",
+        "snapshot_date": "2026-12-14T14:15:00Z"
+      }
+    ]
+  }
+}

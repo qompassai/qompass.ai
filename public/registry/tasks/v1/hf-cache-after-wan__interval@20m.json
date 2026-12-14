@@ -1,0 +1,43 @@
+{
+  "format": "qompass-task-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-14T14:15:00Z",
+    "census_tool": "export-cron-tasks",
+    "census_version": "1",
+    "source_snapshot_id": "sha256:c7c9534013f2da462816e12522605a8f03793135ce2c537bd89bd2ec3cfb4c62"
+  },
+  "entry": {
+    "name": "hf-cache-after-wan__interval@20m",
+    "id": "hf-cache-after-wan",
+    "file_name": "hf-cache-after-wan__interval@20m.md",
+    "home": "cron.d",
+    "source_path": "/home/hatch/workspace/cron.d/_archive/hf-cache-after-wan__interval@20m.md",
+    "title": "Delete held HF cache once the Wan batch finishes",
+    "mode": "task",
+    "enabled": true,
+    "schedule": {
+      "kind": "interval",
+      "timezone": "America/Los_Angeles",
+      "at": "2026-11-30T09:02:29",
+      "every": "20m"
+    },
+    "schedule_text": "interval every 20m from 2026-11-30T09:02:29 (America/Los_Angeles)",
+    "owner": "",
+    "version": "c8e45f7721a7",
+    "content_sha256": "c8e45f7721a7f5ffcbbab7536ba757b058db1a44518cff2235350cfac33ed30f",
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "content_label": "sfw",
+      "label_source": "home-default"
+    },
+    "history": [
+      {
+        "version": "c8e45f7721a7f5ffcbbab7536ba757b058db1a44518cff2235350cfac33ed30f",
+        "snapshot_date": "2026-12-14T14:15:00Z"
+      }
+    ]
+  }
+}

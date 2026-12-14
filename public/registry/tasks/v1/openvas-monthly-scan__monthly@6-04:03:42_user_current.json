@@ -1,0 +1,43 @@
+{
+  "format": "qompass-task-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-14T14:15:00Z",
+    "census_tool": "export-cron-tasks",
+    "census_version": "1",
+    "source_snapshot_id": "sha256:c7c9534013f2da462816e12522605a8f03793135ce2c537bd89bd2ec3cfb4c62"
+  },
+  "entry": {
+    "name": "openvas-monthly-scan__monthly@6-04:03:42_user_current",
+    "id": "openvas-monthly-scan",
+    "file_name": "openvas-monthly-scan__monthly@6-04:03:42_user_current.md",
+    "home": "cron.d",
+    "source_path": "/home/hatch/workspace/cron.d/monthly/openvas-monthly-scan__monthly@6-04:03:42_user_current.md",
+    "title": "Monthly OpenVAS scan",
+    "mode": "task",
+    "enabled": true,
+    "schedule": {
+      "kind": "monthly",
+      "timezone": "@user.current",
+      "time": "04:03:42",
+      "dom": "6"
+    },
+    "schedule_text": "monthly on day 6 at 04:03:42 (@user.current)",
+    "owner": "",
+    "version": "10a7fc6bcc8f",
+    "content_sha256": "10a7fc6bcc8f7c1071c4e359fb200f46f5a3c8c23228a11358ab06f23d7ac2fa",
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "content_label": "sfw",
+      "label_source": "home-default"
+    },
+    "history": [
+      {
+        "version": "10a7fc6bcc8f7c1071c4e359fb200f46f5a3c8c23228a11358ab06f23d7ac2fa",
+        "snapshot_date": "2026-12-14T14:15:00Z"
+      }
+    ]
+  }
+}
