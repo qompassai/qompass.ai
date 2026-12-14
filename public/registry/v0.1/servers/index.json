@@ -3,9 +3,9 @@
  "divergence": "Full index in one document; no cursor/limit pagination (DESIGN §3.3).",
  "snapshot": {
   "census_tool": "gunsmith",
-  "census_version": "0.5.0",
-  "generated_at": "2026-12-11T04:26:06Z",
-  "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+  "census_version": "0.7.0",
+  "generated_at": "2026-12-14T03:22:31Z",
+  "source_snapshot_id": "sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47"
  },
  "servers": [
   {
@@ -90,6 +90,15 @@
    "versions": "/registry/v0.1/servers/ghost/versions"
   },
   {
+   "name": "ai.qompass/glass-face",
+   "title": "Glass Face",
+   "description": "Fleet faces for Qompass AI Glass (the hbbs/hbbr rendezvous + relay server): MCP (modern era only, 2026-07-28), A2A, TUI and GUI over one observation core — server status, doctor probes, and a runtime render/compute capability report with the per-platform backend matrix.",
+   "version": "0.1.0",
+   "server_json": "/registry/v0.1/servers/glass-face/server.json",
+   "entry": "/registry/v0.1/servers/glass-face/entry.json",
+   "versions": "/registry/v0.1/servers/glass-face/versions"
+  },
+  {
    "name": "ai.qompass/gunsmith",
    "title": null,
    "description": "The fleet skill/agent-card manager: censuses the /opt fleet, verifies each member agent card against its live tools/list, regenerates cards from the live surface, and censuses skills.",
@@ -117,6 +126,15 @@
    "versions": "/registry/v0.1/servers/lupin/versions"
   },
   {
+   "name": "ai.qompass/maglia",
+   "title": "Maglia",
+   "description": "Maglia is the Qompass AI estate's own multi-node post-quantum VPN: kernel WireGuard data plane, Rosenpass hybrid Classic McEliece + ML-KEM-768 key plane, and an estate-built coordination plane (maglia-coord) that distributes keys and policy but never sees traffic. This identity enrolment is authored from the repo: maglia-coord is a coordination server, not an MCP stdio server; the card is a discovery record carrying the /opt invocation of record.",
+   "version": "0.1.0",
+   "server_json": "/registry/v0.1/servers/maglia/server.json",
+   "entry": "/registry/v0.1/servers/maglia/entry.json",
+   "versions": "/registry/v0.1/servers/maglia/versions"
+  },
+  {
    "name": "ai.qompass/meister",
    "title": "Meister",
    "description": "Qompass SFW game maker MCP: authoring and project state for SFW games, with a live lane gate.",
@@ -124,6 +142,24 @@
    "server_json": "/registry/v0.1/servers/meister/server.json",
    "entry": "/registry/v0.1/servers/meister/entry.json",
    "versions": "/registry/v0.1/servers/meister/versions"
+  },
+  {
+   "name": "ai.qompass/ontrack",
+   "title": "OnTrack",
+   "description": "OnTrack route optimization over MCP: parse stop lists, geocode stops, build distance matrices, optimize routes, and export route CSVs, with a live MCP Apps status board.",
+   "version": "0.2.0",
+   "server_json": "/registry/v0.1/servers/ontrack/server.json",
+   "entry": "/registry/v0.1/servers/ontrack/entry.json",
+   "versions": "/registry/v0.1/servers/ontrack/versions"
+  },
+  {
+   "name": "ai.qompass/periscope",
+   "title": "Periscope",
+   "description": "MCP broker into your live Neovim/diver config: LSP, formatters, linters, DAP, MATE attention.",
+   "version": "0.1.1",
+   "server_json": "/registry/v0.1/servers/periscope/server.json",
+   "entry": "/registry/v0.1/servers/periscope/entry.json",
+   "versions": "/registry/v0.1/servers/periscope/versions"
   },
   {
    "name": "ai.qompass/phaedrus",

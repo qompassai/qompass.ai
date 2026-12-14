@@ -1,0 +1,63 @@
+{
+ "name": "ai.qompass/ontrack",
+ "slug": "ontrack",
+ "snapshot": {
+  "census_tool": "gunsmith",
+  "census_version": "0.7.0",
+  "generated_at": "2026-12-14T03:22:31Z",
+  "source_snapshot_id": "sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47"
+ },
+ "currency": {
+  "published": "0.2.0",
+  "latest_released": null,
+  "installed": "0.2.0",
+  "status": "partial"
+ },
+ "verification": {
+  "card_verdict": "agree",
+  "tool_count": 6,
+  "tool_count_basis": "live tools/list via gunsmith surface_index (T0 census export)",
+  "surface_tokens": 2001,
+  "checked_at": "2026-12-14T03:22:31Z",
+  "checks": [
+   {
+    "name": "card verdict (gunsmith card_verify)",
+    "result": "pass",
+    "basis": "gunsmith card_verify against the member's live surface (T0 census export 2026-12-13): agree"
+   },
+   {
+    "name": "server.json validated",
+    "result": "not-checked",
+    "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host"
+   },
+   {
+    "name": "currency (D-646/D-1543)",
+    "result": "not-checked",
+    "basis": "published 0.2.0 (server.json); latest_released None (crates.io); installed 0.2.0 (live surface server_version (gunsmith surface_index, T0 census export 2026-12-13))"
+   }
+  ]
+ },
+ "install_state": "installed",
+ "install": {
+  "linux": "absent",
+  "windows": "absent",
+  "termux": "absent",
+  "asset_live": {}
+ },
+ "published_official": false,
+ "history": [
+  {
+   "version": "0.2.0",
+   "snapshot_date": "2026-12-14T03:22:31Z"
+  }
+ ],
+ "ratings": {
+  "provenance": {
+   "package_sha256": null,
+   "server_json_sha256": "d1a4cd55f9c02fedafdafbff73416fef7f384a0b61c8623cded5b5fb4195b853",
+   "slsa_build_level": "L1",
+   "basis": "provenance exists: build record + pinned hash of record (RATINGS.md §4.1)",
+   "checked_at": "2026-12-14T03:22:31Z"
+  }
+ }
+}
