@@ -1,0 +1,42 @@
+{
+  "format": "qompass-task-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-14T14:15:00Z",
+    "census_tool": "export-cron-tasks",
+    "census_version": "1",
+    "source_snapshot_id": "sha256:c7c9534013f2da462816e12522605a8f03793135ce2c537bd89bd2ec3cfb4c62"
+  },
+  "entry": {
+    "name": "skill-validation-observe__daily@05:04:11_user_current",
+    "id": "skill-validation-observe",
+    "file_name": "skill-validation-observe__daily@05:04:11_user_current.md",
+    "home": "cron.d",
+    "source_path": "/home/hatch/workspace/cron.d/daily/skill-validation-observe__daily@05:04:11_user_current.md",
+    "title": "Skill-validation trigger (OBSERVE MODE)",
+    "mode": "task",
+    "enabled": true,
+    "schedule": {
+      "kind": "daily",
+      "timezone": "@user.current",
+      "time": "05:04:11"
+    },
+    "schedule_text": "daily at 05:04:11 (@user.current)",
+    "owner": "",
+    "version": "5f9481b64121",
+    "content_sha256": "5f9481b64121d9d9f7fe8d21d8b1c211b5e18251d066980f69d3d9d0146a9e42",
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "content_label": "sfw",
+      "label_source": "home-default"
+    },
+    "history": [
+      {
+        "version": "5f9481b64121d9d9f7fe8d21d8b1c211b5e18251d066980f69d3d9d0146a9e42",
+        "snapshot_date": "2026-12-14T14:15:00Z"
+      }
+    ]
+  }
+}

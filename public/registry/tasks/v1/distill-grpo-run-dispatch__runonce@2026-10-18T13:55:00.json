@@ -1,0 +1,42 @@
+{
+  "format": "qompass-task-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-14T14:15:00Z",
+    "census_tool": "export-cron-tasks",
+    "census_version": "1",
+    "source_snapshot_id": "sha256:c7c9534013f2da462816e12522605a8f03793135ce2c537bd89bd2ec3cfb4c62"
+  },
+  "entry": {
+    "name": "distill-grpo-run-dispatch__runonce@2026-10-18T13:55:00",
+    "id": "distill-grpo-run-dispatch",
+    "file_name": "distill-grpo-run-dispatch__runonce@2026-10-18T13:55:00.md",
+    "home": "cron.d",
+    "source_path": "/home/hatch/workspace/cron.d/_archive/distill-grpo-run-dispatch__runonce@2026-10-18T13:55:00.md",
+    "title": "Execute the three-arm distill/GRPO trial on primo when the queue clears",
+    "mode": "task",
+    "enabled": true,
+    "schedule": {
+      "kind": "runonce",
+      "timezone": "America/Los_Angeles",
+      "at": "2026-10-18T13:55:00"
+    },
+    "schedule_text": "runonce at 2026-10-18T13:55:00 (America/Los_Angeles)",
+    "owner": "goal:three-arm-distill-grpo-trial",
+    "version": "dab772758537",
+    "content_sha256": "dab772758537dd8401f6bf28912a694fe8fa8d6260bcf908fd91908771928fcb",
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "content_label": "sfw",
+      "label_source": "home-default"
+    },
+    "history": [
+      {
+        "version": "dab772758537dd8401f6bf28912a694fe8fa8d6260bcf908fd91908771928fcb",
+        "snapshot_date": "2026-12-14T14:15:00Z"
+      }
+    ]
+  }
+}

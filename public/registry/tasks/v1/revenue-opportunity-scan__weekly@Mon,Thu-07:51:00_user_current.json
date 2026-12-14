@@ -1,0 +1,43 @@
+{
+  "format": "qompass-task-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-14T14:15:00Z",
+    "census_tool": "export-cron-tasks",
+    "census_version": "1",
+    "source_snapshot_id": "sha256:c7c9534013f2da462816e12522605a8f03793135ce2c537bd89bd2ec3cfb4c62"
+  },
+  "entry": {
+    "name": "revenue-opportunity-scan__weekly@Mon,Thu-07:51:00_user_current",
+    "id": "revenue-opportunity-scan",
+    "file_name": "revenue-opportunity-scan__weekly@Mon,Thu-07:51:00_user_current.md",
+    "home": "cron.d",
+    "source_path": "/home/hatch/workspace/cron.d/_archive/revenue-opportunity-scan__weekly@Mon,Thu-07:51:00_user_current.md",
+    "title": "Revenue opportunity scan (Qompass + NTRanch lanes)",
+    "mode": "task",
+    "enabled": true,
+    "schedule": {
+      "kind": "weekly",
+      "timezone": "@user.current",
+      "time": "07:51:00",
+      "dow": "Mon, Thu"
+    },
+    "schedule_text": "weekly on Mon, Thu at 07:51:00 (@user.current)",
+    "owner": "",
+    "version": "21e454bdd0b2",
+    "content_sha256": "21e454bdd0b24a327151ad565239d51646e8c7dae9703b2f657c0501dfc87e15",
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "content_label": "sfw",
+      "label_source": "home-default"
+    },
+    "history": [
+      {
+        "version": "21e454bdd0b24a327151ad565239d51646e8c7dae9703b2f657c0501dfc87e15",
+        "snapshot_date": "2026-12-14T14:15:00Z"
+      }
+    ]
+  }
+}

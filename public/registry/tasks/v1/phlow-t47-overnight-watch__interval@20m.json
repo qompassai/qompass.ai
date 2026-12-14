@@ -1,0 +1,43 @@
+{
+  "format": "qompass-task-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-14T14:15:00Z",
+    "census_tool": "export-cron-tasks",
+    "census_version": "1",
+    "source_snapshot_id": "sha256:c7c9534013f2da462816e12522605a8f03793135ce2c537bd89bd2ec3cfb4c62"
+  },
+  "entry": {
+    "name": "phlow-t47-overnight-watch__interval@20m",
+    "id": "phlow-t47-overnight-watch",
+    "file_name": "phlow-t47-overnight-watch__interval@20m.md",
+    "home": "cron.d",
+    "source_path": "/home/hatch/workspace/cron.d/_archive/phlow-t47-overnight-watch__interval@20m.md",
+    "title": "Phlow t47 overnight fix supervisor",
+    "mode": "task",
+    "enabled": true,
+    "schedule": {
+      "kind": "interval",
+      "timezone": "America/Los_Angeles",
+      "at": "2026-09-28T20:10:47",
+      "every": "20m"
+    },
+    "schedule_text": "interval every 20m from 2026-09-28T20:10:47 (America/Los_Angeles)",
+    "owner": "goal:phlow-build-out",
+    "version": "0125ac51ae7d",
+    "content_sha256": "0125ac51ae7d1ab27bb7b2c19a82df105e3a45e2d923c0f498997e0a8dd9b59a",
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "content_label": "sfw",
+      "label_source": "home-default"
+    },
+    "history": [
+      {
+        "version": "0125ac51ae7d1ab27bb7b2c19a82df105e3a45e2d923c0f498997e0a8dd9b59a",
+        "snapshot_date": "2026-12-14T14:15:00Z"
+      }
+    ]
+  }
+}

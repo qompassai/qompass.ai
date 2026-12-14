@@ -1,0 +1,43 @@
+{
+  "format": "qompass-task-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-14T14:15:00Z",
+    "census_tool": "export-cron-tasks",
+    "census_version": "1",
+    "source_snapshot_id": "sha256:c7c9534013f2da462816e12522605a8f03793135ce2c537bd89bd2ec3cfb4c62"
+  },
+  "entry": {
+    "name": "ipadapter-canary-weekly__weekly@Mon-10:04:42_user_current",
+    "id": "ipadapter-canary-weekly",
+    "file_name": "ipadapter-canary-weekly__weekly@Mon-10:04:42_user_current.md",
+    "home": "cron.d",
+    "source_path": "/home/hatch/workspace/cron.d/weekly/ipadapter-canary-weekly__weekly@Mon-10:04:42_user_current.md",
+    "title": "IPAdapter canary (weekly)",
+    "mode": "task",
+    "enabled": true,
+    "schedule": {
+      "kind": "weekly",
+      "timezone": "@user.current",
+      "time": "10:04:42",
+      "dow": "Mon"
+    },
+    "schedule_text": "weekly on Mon at 10:04:42 (@user.current)",
+    "owner": "",
+    "version": "d5f77a381be0",
+    "content_sha256": "d5f77a381be00ab21b28a084eb1deb2ca614e1985f6f8db55560cd3414582a53",
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "content_label": "sfw",
+      "label_source": "home-default"
+    },
+    "history": [
+      {
+        "version": "d5f77a381be00ab21b28a084eb1deb2ca614e1985f6f8db55560cd3414582a53",
+        "snapshot_date": "2026-12-14T14:15:00Z"
+      }
+    ]
+  }
+}

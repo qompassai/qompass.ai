@@ -1,0 +1,43 @@
+{
+  "format": "qompass-task-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-14T14:15:00Z",
+    "census_tool": "export-cron-tasks",
+    "census_version": "1",
+    "source_snapshot_id": "sha256:c7c9534013f2da462816e12522605a8f03793135ce2c537bd89bd2ec3cfb4c62"
+  },
+  "entry": {
+    "name": "grok-mail-check__interval@30m",
+    "id": "grok-mail-check",
+    "file_name": "grok-mail-check__interval@30m.md",
+    "home": "cron.d",
+    "source_path": "/home/hatch/workspace/cron.d/_archive/grok-mail-check__interval@30m.md",
+    "title": "Grok mail check (overnight 2026-10-18)",
+    "mode": "task",
+    "enabled": true,
+    "schedule": {
+      "kind": "interval",
+      "timezone": "America/Los_Angeles",
+      "at": "2026-10-18T20:21:02",
+      "every": "30m"
+    },
+    "schedule_text": "interval every 30m from 2026-10-18T20:21:02 (America/Los_Angeles)",
+    "owner": "",
+    "version": "602d5a9bb707",
+    "content_sha256": "602d5a9bb707a7422c0e298cf981e3ad562e5d313019656379961c4944006bda",
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "content_label": "sfw",
+      "label_source": "home-default"
+    },
+    "history": [
+      {
+        "version": "602d5a9bb707a7422c0e298cf981e3ad562e5d313019656379961c4944006bda",
+        "snapshot_date": "2026-12-14T14:15:00Z"
+      }
+    ]
+  }
+}
