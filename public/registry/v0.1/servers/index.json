@@ -189,6 +189,16 @@
    "versions": "/registry/v0.1/servers/phlow/versions"
   },
   {
+   "name": "ai.qompass/porta",
+   "title": null,
+   "description": "Remote MCP gateway in front of the estate fleet: fronts a configured, SFW-lane-only subset of fleet stdio servers behind one authenticated Streamable HTTP endpoint (legacy initialize-era north face, MCP 2026-07-28 era south face), with a per-tool allowlist gate and an append-only invocation journal.",
+   "version": "0.1.0",
+   "server_json": "/registry/v0.1/servers/porta/server.json",
+   "entry": "/registry/v0.1/servers/porta/entry.json",
+   "versions": "/registry/v0.1/servers/porta/versions",
+   "member_class": "gateway"
+  },
+  {
    "name": "ai.qompass/qonfig",
    "title": "Qonfig",
    "description": "Qonfig: dotfile manager — parse, validate, plan, and apply link/clean/create/shell configs (YAML, JSON, JSONC), with MCP + A2A faces and a 3D TUI.",

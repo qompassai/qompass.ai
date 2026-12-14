@@ -190,7 +190,52 @@ def main() -> int:
             lcmd[:160],
         )
 
-    total = 13
+    # --- gateway class (Owner ruling 2026-12-14): the class and
+    # its route block pass through to entry.json and the index; a
+    # gateway entry without a backend list fails BY NAME; a direct
+    # entry carries neither key anywhere. ---
+    with tempfile.TemporaryDirectory() as tmp:
+        gw = entry(
+            "ai.qompass/gateone",
+            "gateone",
+            doc("ai.qompass/gateone"),
+            member_class="gateway",
+            gateway={
+                "transport": "streamable-http",
+                "endpoint": "http://127.0.0.1:9999/mcp",
+                "auth": "OAuth 2.1 authorization-code + PKCE (S256)",
+                "backends": [{"member": "ai.qompass/bloch", "slug": "bloch", "exposed_read_tools": 3}],
+            },
+        )
+        r = run(tmp, snap([good, gw]))
+        base = Path(tmp) / "out" / "public" / "registry" / "v0.1" / "servers"
+        gdoc = json.loads((base / "gateone" / "entry.json").read_text()) if r.returncode == 0 else {}
+        check(
+            "gateway class + route block pass through to entry.json",
+            r.returncode == 0
+            and gdoc.get("member_class") == "gateway"
+            and gdoc.get("gateway", {}).get("backends", [{}])[0].get("slug") == "bloch",
+            r.stderr.strip()[:120],
+        )
+        idx = json.loads((base / "index.json").read_text()) if r.returncode == 0 else {"servers": []}
+        gidx = next((s for s in idx["servers"] if s["name"] == "ai.qompass/gateone"), {})
+        didx = next((s for s in idx["servers"] if s["name"] == "ai.qompass/bloch"), {})
+        check(
+            "index marks the gateway; the direct member stays unmarked",
+            gidx.get("member_class") == "gateway" and "member_class" not in didx,
+        )
+        bdoc = json.loads((base / "bloch" / "entry.json").read_text()) if r.returncode == 0 else {}
+        check(
+            "direct member entry.json carries no gateway keys",
+            "member_class" not in bdoc and "gateway" not in bdoc,
+        )
+
+    with tempfile.TemporaryDirectory() as tmp:
+        badgw = entry("ai.qompass/badgate", "badgate", doc("ai.qompass/badgate"), member_class="gateway")
+        r = run(tmp, snap([good, badgw]))
+        check("gateway without a backend list fails by name", r.returncode != 0 and "ai.qompass/badgate" in r.stderr, r.stderr.strip()[:120])
+
+    total = 17
     print(f"\n{total - len(failures)}/{total} gate proofs passed" if not failures else f"\nFAILURES: {failures}")
     return 1 if failures else 0
 

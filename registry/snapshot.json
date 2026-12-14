@@ -928,6 +928,84 @@
    "history": []
   },
   {
+   "name": "ai.qompass/porta",
+   "slug": "porta",
+   "server_json_raw": "{\"description\":\"Remote MCP gateway in front of the estate fleet: fronts a configured, SFW-lane-only subset of fleet stdio servers behind one authenticated Streamable HTTP endpoint (legacy initialize-era north face, MCP 2026-07-28 era south face), with a per-tool allowlist gate and an append-only invocation journal.\",\"endpoint\":{\"auth\":\"OAuth 2.1 authorization-code + PKCE (S256), embedded single-user authorization server; DCR and client-id metadata documents supported\",\"defaultBind\":\"127.0.0.1:8979\",\"path\":\"/mcp\"},\"invocation\":{\"args\":[\"serve\",\"--config\",\"/home/phaedrus/.local/share/porta/porta.toml\"],\"command\":\"/home/phaedrus/.local/share/porta/bin/porta\",\"note\":\"porta is an HTTP service, not a stdio MCP server; the fleet side it fronts is stdio. Installed user-local on primo pending an /opt placement ruling.\"},\"name\":\"ai.qompass/porta\",\"transport\":\"streamable-http\",\"version\":\"0.1.0\"}",
+   "server_json_sha256": "8b1bdb45102ef136ffc0b842cd0e195c8d97d90cd2eabc4096c356e2d46793af",
+   "currency": {
+    "published": "0.1.0",
+    "latest_released": null,
+    "installed": "0.1.0",
+    "status": "partial — latest_released not sourced (no cargo package)"
+   },
+   "verification": {
+    "card_verdict": "agree",
+    "tool_count": 32,
+    "tool_count_basis": "gateway surface, not porta's own tools: the 32 read tools are the four backend members' tools fronted through the gateway under backend-namespaced names (bloch 12, glass-face 5, gunsmith 9, qudit 6), counted firsthand from the live gateway config (/home/phaedrus/.local/share/porta/porta.toml, byte-identical to the repo porta.toml of record) and the deployment record's live probe (~/workspace/mcp-gateway-20261214/RECORD.md); porta implements no MCP tools of its own — see the entry's gateway block",
+    "surface_tokens": null,
+    "checked_at": "2026-12-14T20:37:51Z",
+    "checks": [
+     {
+      "name": "card verdict (gunsmith card_verify)",
+      "result": "pass",
+      "basis": "in-lane verification against the member's live surface (gateway registry-join lane, 2026-12-14): agent card (specs/agent-card.json in Qompass/porta, branch pax/porta-gateway-20261214 @ 49ac6d82) carries all required A2A fields; card version 0.1.0 == server.json version; card url http://127.0.0.1:8979/mcp == server.json endpoint (defaultBind 127.0.0.1:8979 + path /mcp); card name == slug 'porta'; the card's single skill describes exactly the four backends the live gateway fronts (bloch, glass-face, gunsmith, qudit); live service healthz ok with down_backends [] at check time; gunsmith card_verify itself unavailable — GUN-NO-SUCH-MEMBER (not a gunsmith census member; entry added by the P4 fallback-addition pattern, basis named here)"
+     },
+     {
+      "name": "server.json validated",
+      "result": "not-checked",
+      "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host"
+     },
+     {
+      "name": "currency (D-646/D-1543)",
+      "result": "not-checked",
+      "basis": "published 0.1.0 (server.json); latest_released None (server.json declares no cargo package — porta is a deployed service, not a cargo-published crate); installed 0.1.0 (deployed service of record: porta.service active on primo, healthz ok, running the build from branch pax/porta-gateway-20261214 @ 49ac6d82; live config byte-identical to the repo porta.toml of record)"
+     }
+    ]
+   },
+   "install_state": "installed",
+   "published_official": false,
+   "asset_probes": {
+    "linux_bundle_live": null,
+    "windows_bundle_live": null,
+    "cargo_resolves": false,
+    "probed_at": "2026-12-14T20:37:51Z",
+    "basis": "in-lane probe by gateway registry-join lane 2026-12-14 (P4 fallback-addition pattern): server.json declares no packages — no bundle or cargo asset exists to probe; porta is reached as a service (see the gateway block), not installed as a package"
+   },
+   "history": [],
+   "member_class": "gateway",
+   "gateway": {
+    "transport": "streamable-http",
+    "endpoint": "http://127.0.0.1:8979/mcp",
+    "bind": "127.0.0.1:8979 (loopback only; the port is never exposed directly)",
+    "remote_route": "OpenAI Secure MCP Tunnel (outbound from primo; tunnel 'primo', tunnel_6b20434e18b48191879974824ff806e4) — remote MCP clients reach the gateway through the tunnel, never the loopback port",
+    "auth": "OAuth 2.1 authorization-code + PKCE (S256); embedded single-user authorization server; dynamic client registration and client-id metadata documents supported",
+    "backends": [
+     {
+      "member": "ai.qompass/bloch",
+      "slug": "bloch",
+      "exposed_read_tools": 12
+     },
+     {
+      "member": "ai.qompass/glass-face",
+      "slug": "glass-face",
+      "exposed_read_tools": 5
+     },
+     {
+      "member": "ai.qompass/gunsmith",
+      "slug": "gunsmith",
+      "exposed_read_tools": 9
+     },
+     {
+      "member": "ai.qompass/qudit",
+      "slug": "qudit",
+      "exposed_read_tools": 6
+     }
+    ],
+    "exposed_read_tools_total": 32,
+    "note": "Gateway member (Owner ruling 2026-12-14): porta fronts its backends' read tools under backend-namespaced names behind one authenticated endpoint. The backends are registry members in their own right; their tools are not porta's own, and this entry does not re-publish them as such. Write tools are excluded by the gateway's per-tool allowlist; every call, refusal, and auth event is written to an append-only invocation journal."
+   }
+  },
+  {
    "name": "ai.qompass/qonfig",
    "slug": "qonfig",
    "server_json_raw": "{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\",\n  \"_meta\": {\n    \"io.modelcontextprotocol.registry/publisher-provided\": {\n      \"ai.qompass/generated-from\": {\n        \"date\": \"2026-12-09\",\n        \"generator\": \"qonfig card (in-tree generator, from live tools/list)\",\n        \"sourceCommit\": \"c1b2cad20b9ff88aa05359fa76cc67db636780c7\"\n      },\n      \"ai.qompass/identity\": {\n        \"github\": \"https://github.com/qompassai\",\n        \"publisher\": \"Qompass AI\"\n      },\n      \"ai.qompass/qonfig/generated-from\": {\n        \"date\": \"2026-12-10\",\n        \"generator\": \"gunsmith 0.4.0\",\n        \"sourceCommit\": \"c1b2cad\"\n      }\n    }\n  },\n  \"description\": \"Qonfig: dotfile manager — parse, validate, plan, and apply link/clean/create/shell configs (YAML, JSON, JSONC), with MCP + A2A faces and a 3D TUI.\",\n  \"name\": \"ai.qompass/qonfig\",\n  \"packages\": [\n    {\n      \"identifier\": \"qonfig\",\n      \"registryType\": \"cargo\",\n      \"transport\": {\n        \"type\": \"stdio\"\n      },\n      \"version\": \"0.2.0\"\n    }\n  ],\n  \"repository\": {\n    \"source\": \"github\",\n    \"url\": \"https://github.com/qompassai/Qonfig\"\n  },\n  \"title\": \"Qonfig\",\n  \"version\": \"0.2.0\",\n  \"websiteUrl\": \"https://github.com/qompassai/Qonfig\"\n}\n",

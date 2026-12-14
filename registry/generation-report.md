@@ -3,7 +3,7 @@
 - Snapshot id: `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47`
 - Generated at: 2026-12-14T03:22:31Z
 - Census tool: gunsmith 0.7.0
-- Entries published: 31
+- Entries published: 32
 
 ## Appearance gates (§4.2)
 
@@ -103,6 +103,10 @@
 - ai.qompass/phaedrus — termux terminal (cargo): withheld (no cargo package in server.json)
 - ai.qompass/phlow — linux bundle: withheld (no linux-x64 mcpb package in server.json)
 - ai.qompass/phlow — windows bundle: withheld (no windows-x64 mcpb package in server.json)
+- ai.qompass/porta — linux bundle: withheld (no linux-x64 mcpb package in server.json)
+- ai.qompass/porta — windows bundle: withheld (no windows-x64 mcpb package in server.json)
+- ai.qompass/porta — linux terminal (cargo): withheld (no cargo package in server.json)
+- ai.qompass/porta — termux terminal (cargo): withheld (no cargo package in server.json)
 - ai.qompass/qonfig — linux bundle: withheld (no linux-x64 mcpb package in server.json)
 - ai.qompass/qonfig — windows bundle: withheld (no windows-x64 mcpb package in server.json)
 - ai.qompass/qonfig — linux terminal (cargo): withheld (cargo identifier does not resolve at generation time)
@@ -171,6 +175,7 @@ Note: Terminal routes run the estate installer artefact (qompassai/qompass.ai v0
 | ai.qompass/periscope | — | — | command | — | command |
 | ai.qompass/phaedrus | button | — | command | — | — |
 | ai.qompass/phlow | — | — | command | — | command |
+| ai.qompass/porta | — | — | — | — | — |
 | ai.qompass/qonfig | — | — | — | — | — |
 | ai.qompass/qudit | — | — | — | — | — |
 | ai.qompass/qxet | — | — | — | — | — |
@@ -205,6 +210,7 @@ Note: Terminal routes run the estate installer artefact (qompassai/qompass.ai v0
 - ai.qompass/periscope: added — new entry in this snapshot
 - ai.qompass/phaedrus: added — new entry in this snapshot
 - ai.qompass/phlow: added — new entry in this snapshot
+- ai.qompass/porta: added — new entry in this snapshot
 - ai.qompass/qonfig: added — new entry in this snapshot
 - ai.qompass/qudit: added — new entry in this snapshot
 - ai.qompass/qxet: added — new entry in this snapshot
@@ -239,6 +245,7 @@ Note: Terminal routes run the estate installer artefact (qompassai/qompass.ai v0
 - ai.qompass/periscope: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/phaedrus: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/phlow: no card — no remote endpoint in server.json (stdio member) — no card generated
+- ai.qompass/porta: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/qonfig: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/qudit: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/qxet: no card — no remote endpoint in server.json (stdio member) — no card generated
@@ -253,4 +260,4 @@ Note: Terminal routes run the estate installer artefact (qompassai/qompass.ai v0
 
 ## Change feed (A1)
 
-- /registry/changes.atom carries 31 entr(ies) for this snapshot.
+- /registry/changes.atom carries 32 entr(ies) for this snapshot.
