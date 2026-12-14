@@ -1,17 +1,17 @@
 # Registry generation report
 
-- Snapshot id: `sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213`
-- Generated at: 2026-12-11T04:26:06Z
-- Census tool: gunsmith 0.5.0
-- Entries published: 26
+- Snapshot id: `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47`
+- Generated at: 2026-12-14T03:22:31Z
+- Census tool: gunsmith 0.7.0
+- Entries published: 30
 
 ## Appearance gates (§4.2)
 
 - Namespace scope filter (ai.qompass/*): PASS for all entries.
 - server.json structural validation: PASS for all entries (mcp-publisher is not installed on this host; the staging programme's mcp-publisher validation is carried in each entry's checks).
-- Removal guard: PASS — removals named: none.
+- Removal guard: no prior snapshot (first snapshot).
 - Card verdict and currency do NOT gate appearance; they are displayed.
-- Census members withheld at snapshot build: 24 (named in the section below; §4.2 — failures are named, never silently dropped).
+- Census members withheld at snapshot build: 23 (named in the section below; §4.2 — failures are named, never silently dropped).
 
 ## Withheld census members (§4.2)
 
@@ -25,7 +25,6 @@
 - gguf-radar: no server.json of record in the census — nothing verbatim to serve (§4.2 appearance gate)
 - itchpack: server.json name 'io.github.NTRanch/itchpack' is outside the registry namespace ai.qompass/* — withheld by the Bloch scope filter (DESIGN §5.4)
 - lua-scip: no server.json of record in the census — nothing verbatim to serve (§4.2 appearance gate)
-- maglia: no server.json of record in the census — nothing verbatim to serve (§4.2 appearance gate)
 - mesmer: server.json name 'io.github.NTRanch/mesmer' is outside the registry namespace ai.qompass/* — withheld by the Bloch scope filter (DESIGN §5.4)
 - model-gate: no server.json of record in the census — nothing verbatim to serve (§4.2 appearance gate)
 - moonwalk: no server.json of record in the census — nothing verbatim to serve (§4.2 appearance gate)
@@ -71,6 +70,10 @@
 - ai.qompass/ghost — windows bundle: withheld (no windows-x64 mcpb package in server.json)
 - ai.qompass/ghost — linux terminal (cargo): withheld (no cargo package in server.json)
 - ai.qompass/ghost — termux terminal (cargo): withheld (no cargo package in server.json)
+- ai.qompass/glass-face — linux bundle: withheld (no linux-x64 mcpb package in server.json)
+- ai.qompass/glass-face — windows bundle: withheld (no windows-x64 mcpb package in server.json)
+- ai.qompass/glass-face — linux terminal (cargo): withheld (cargo identifier does not resolve at generation time)
+- ai.qompass/glass-face — termux terminal (cargo): withheld (cargo identifier does not resolve at generation time)
 - ai.qompass/gunsmith — linux bundle: withheld (no linux-x64 mcpb package in server.json)
 - ai.qompass/gunsmith — windows bundle: withheld (no windows-x64 mcpb package in server.json)
 - ai.qompass/gunsmith — linux terminal (cargo): withheld (no cargo package in server.json)
@@ -79,8 +82,18 @@
 - ai.qompass/lumen — windows bundle: withheld (no windows-x64 mcpb package in server.json)
 - ai.qompass/lupin — linux bundle: withheld (no linux-x64 mcpb package in server.json)
 - ai.qompass/lupin — windows bundle: withheld (no windows-x64 mcpb package in server.json)
+- ai.qompass/maglia — linux bundle: withheld (no linux-x64 mcpb package in server.json)
+- ai.qompass/maglia — windows bundle: withheld (no windows-x64 mcpb package in server.json)
+- ai.qompass/maglia — linux terminal (cargo): withheld (cargo identifier does not resolve at generation time)
+- ai.qompass/maglia — termux terminal (cargo): withheld (cargo identifier does not resolve at generation time)
 - ai.qompass/meister — linux bundle: withheld (no linux-x64 mcpb package in server.json)
 - ai.qompass/meister — windows bundle: withheld (no windows-x64 mcpb package in server.json)
+- ai.qompass/ontrack — linux bundle: withheld (no linux-x64 mcpb package in server.json)
+- ai.qompass/ontrack — windows bundle: withheld (no windows-x64 mcpb package in server.json)
+- ai.qompass/ontrack — linux terminal (cargo): withheld (cargo identifier does not resolve at generation time)
+- ai.qompass/ontrack — termux terminal (cargo): withheld (cargo identifier does not resolve at generation time)
+- ai.qompass/periscope — linux bundle: withheld (no linux-x64 mcpb package in server.json)
+- ai.qompass/periscope — windows bundle: withheld (no windows-x64 mcpb package in server.json)
 - ai.qompass/phaedrus — windows bundle: withheld (no windows-x64 mcpb package in server.json)
 - ai.qompass/phaedrus — linux terminal (cargo): withheld (no cargo package in server.json)
 - ai.qompass/phaedrus — termux terminal (cargo): withheld (no cargo package in server.json)
@@ -123,9 +136,9 @@
 
 ## Installer artefact (§6 TI)
 
-Note: Terminal routes run the estate installer artefact (qompassai/mcp-installer v0.1.0, DESIGN §6 TI): each generated command fetches the pinned script from https://github.com/qompassai/mcp-installer/releases/download/v0.1.0, verifies its SHA-256 against the hash of record baked into the generator, and only then runs it. The v0.1.0 release upload is TI's landing act; until it is live the commands fail closed at the fetch.
+Note: Terminal routes run the estate installer artefact (qompassai/qompass.ai v0.1.0, DESIGN §6 TI): each generated command fetches the pinned script from https://github.com/qompassai/qompass.ai/releases/download/v0.1.0, verifies its SHA-256 against the hash of record baked into the generator, and only then runs it. The v0.1.0 release upload is TI's landing act; until it is live the commands fail closed at the fetch.
 
-- Artefact: `qompassai/mcp-installer` v0.1.0 (fetch base `https://github.com/qompassai/mcp-installer/releases/download/v0.1.0`).
+- Artefact: `qompassai/qompass.ai` v0.1.0 (fetch base `https://github.com/qompassai/qompass.ai/releases/download/v0.1.0`).
 - `install-mcp.sh` sha256 `0c3f8a56eed79d53f83715deb940ec102557fb86529705ad815f33511428245c`
 - `install-mcp.ps1` sha256 `95bbedeaeb7eefe97066ce6f2ab629ab7fe274ee87576ac7dc26ed7728f06019`
 - `install-mcp-termux.sh` sha256 `5080892ffba783a06025b2f09b838d87cac873df6e3de9905927bd4376e9739e`
@@ -143,10 +156,14 @@ Note: Terminal routes run the estate installer artefact (qompassai/mcp-installer
 | ai.qompass/eigenstyle | — | — | — | — | — |
 | ai.qompass/fathom | button | — | command | — | — |
 | ai.qompass/ghost | — | — | — | — | — |
+| ai.qompass/glass-face | — | — | — | — | — |
 | ai.qompass/gunsmith | — | — | — | — | — |
 | ai.qompass/lumen | — | — | command | — | command |
 | ai.qompass/lupin | — | — | command | — | command |
+| ai.qompass/maglia | — | — | — | — | — |
 | ai.qompass/meister | — | — | command | — | command |
+| ai.qompass/ontrack | — | — | — | — | — |
+| ai.qompass/periscope | — | — | command | — | command |
 | ai.qompass/phaedrus | button | — | command | — | — |
 | ai.qompass/phlow | — | — | command | — | command |
 | ai.qompass/qonfig | — | — | — | — | — |
@@ -163,23 +180,35 @@ Note: Terminal routes run the estate installer artefact (qompassai/mcp-installer
 
 ## Manifest-diff audit (A3)
 
-- ai.qompass/bacchetta: version-bump, surface-change — 0.2.0 -> 0.3.0
+- ai.qompass/bacchetta: added — new entry in this snapshot
 - ai.qompass/blender-gate: added — new entry in this snapshot
-- ai.qompass/broadside: version-bump — 1.0.0 -> 0.2.0
+- ai.qompass/bloch: added — new entry in this snapshot
+- ai.qompass/broadside: added — new entry in this snapshot
 - ai.qompass/buccaneer: added — new entry in this snapshot
 - ai.qompass/cartone: added — new entry in this snapshot
-- ai.qompass/eigenstyle: surface-change — 1.0.4 -> 1.0.4
+- ai.qompass/eigenstyle: added — new entry in this snapshot
+- ai.qompass/fathom: added — new entry in this snapshot
 - ai.qompass/ghost: added — new entry in this snapshot
-- ai.qompass/gunsmith: version-bump, surface-change — 0.2.0 -> 0.5.0
-- ai.qompass/lumen: version-bump, surface-change — 0.3.0 -> 0.4.0
-- ai.qompass/lupin: surface-change — 0.1.1 -> 0.1.1
-- ai.qompass/meister: version-bump, surface-change, package-change (flagged for human review) — 0.5.0 -> 0.7.0
-- ai.qompass/phaedrus: surface-change — 0.4.0 -> 0.4.0
+- ai.qompass/glass-face: added — new entry in this snapshot
+- ai.qompass/gunsmith: added — new entry in this snapshot
+- ai.qompass/lumen: added — new entry in this snapshot
+- ai.qompass/lupin: added — new entry in this snapshot
+- ai.qompass/maglia: added — new entry in this snapshot
+- ai.qompass/meister: added — new entry in this snapshot
+- ai.qompass/ontrack: added — new entry in this snapshot
+- ai.qompass/periscope: added — new entry in this snapshot
+- ai.qompass/phaedrus: added — new entry in this snapshot
+- ai.qompass/phlow: added — new entry in this snapshot
+- ai.qompass/qonfig: added — new entry in this snapshot
 - ai.qompass/qudit: added — new entry in this snapshot
-- ai.qompass/seahawk: version-bump, surface-change — 1.2.0 -> 0.3.1
-- ai.qompass/spina: version-bump, package-change (flagged for human review) — 0.1.0 -> 0.2.0
-- ai.qompass/tackle: version-bump, package-change (flagged for human review) — 0.4.1 -> 0.5.0
-- ai.qompass/theodolite: version-bump, package-change (flagged for human review) — 0.3.0 -> 0.4.0
+- ai.qompass/qxet: added — new entry in this snapshot
+- ai.qompass/seahawk: added — new entry in this snapshot
+- ai.qompass/sinfonia: added — new entry in this snapshot
+- ai.qompass/slipway: added — new entry in this snapshot
+- ai.qompass/spina: added — new entry in this snapshot
+- ai.qompass/tackle: added — new entry in this snapshot
+- ai.qompass/theodolite: added — new entry in this snapshot
+- ai.qompass/twilight: added — new entry in this snapshot
 - ai.qompass/vongola: added — new entry in this snapshot
 
 ## Server Cards (ext-server-card, SEP-2127 shape)
@@ -193,10 +222,14 @@ Note: Terminal routes run the estate installer artefact (qompassai/mcp-installer
 - ai.qompass/eigenstyle: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/fathom: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/ghost: no card — no remote endpoint in server.json (stdio member) — no card generated
+- ai.qompass/glass-face: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/gunsmith: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/lumen: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/lupin: no card — no remote endpoint in server.json (stdio member) — no card generated
+- ai.qompass/maglia: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/meister: no card — no remote endpoint in server.json (stdio member) — no card generated
+- ai.qompass/ontrack: no card — no remote endpoint in server.json (stdio member) — no card generated
+- ai.qompass/periscope: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/phaedrus: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/phlow: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/qonfig: no card — no remote endpoint in server.json (stdio member) — no card generated
@@ -213,4 +246,4 @@ Note: Terminal routes run the estate installer artefact (qompassai/mcp-installer
 
 ## Change feed (A1)
 
-- /registry/changes.atom carries 29 entr(ies) for this snapshot.
+- /registry/changes.atom carries 30 entr(ies) for this snapshot.

@@ -1,10 +1,10 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-14T03:23:07Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.7.0",
+    "source_snapshot_id": "sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47"
   },
   "derivation": {
     "adapter": "build-skill-snapshot-from-export.py 1",
@@ -12,7 +12,8 @@
     "export_sha256": "5c4ec9aa3cc8ee466e88012cd5deaf5fdd39066344309d69e16f7f61b43daf3c",
     "export_generated_at": "2026-12-11T04:26:06Z",
     "trees_staged_from": "primo (the census host), at the paths the census names",
-    "assertions": "frontmatter name == censused name; description byte length == censused description_len; census issues == verify issues — per skill, by name"
+    "assertions": "frontmatter name == censused name; description byte length == censused description_len; census issues == verify issues — per skill, by name",
+    "p4_additions": "33 custom-skills entries added 2026-12-13 by fleet-merge-audit P4: the gunsmith census of record does not census the hatch custom-skills tree, so no adapter route exists for them; entries were derived with the adapter's own tree_hash/token_cost/frontmatter rules on hatch and merged format-faithfully (named fallback). Verification status is the P4 frontmatter-parse check (name == censused name, content_label sfw), not a gunsmith verify."
   },
   "entries": [
     {
@@ -87,6 +88,33 @@
       },
       "provenance": {
         "origin_lane": "",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-actix",
+      "dir_name": "local-actix",
+      "home": "custom-skills",
+      "description": "Work on Actix Web 4.23.0 services in the estate shape: every Actix service follows the core/surface split — a framework-free core crate holding the domain service (validation, storage, invariants), and a surface crate that alone depends on actix-web, pins it at =4.23.0, owns the App, routing, extractors, shared-state registration, and the ResponseError mapping, and is exercised headlessly through actix_web::test. Covers the handler/extractor model, the idiomatic bootstrap, the error model, the documented headless test route, and the checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing an actix-web service, an App, a handler, or web extractors. Trigger keywords: actix, actix-web, web service, HttpServer, App, handler, extractor, Responder, ResponseError, init_service.",
+      "version": "2c97b14c9252",
+      "content_sha256": "2c97b14c9252d15c53c738f2cb80ecc07ec5b547166279384335a84c289626af",
+      "token_cost": {
+        "body": 2451,
+        "references": 2743,
+        "total": 5194
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w1-actix-20261212",
         "content_label": "sfw",
         "evidence": {
           "strength": "",
@@ -340,6 +368,33 @@
       "history": []
     },
     {
+      "name": "local-axum",
+      "dir_name": "local-axum",
+      "home": "custom-skills",
+      "description": "Work on Axum 0.8.9 web services in the estate shape: every Axum service follows the core/surface split — a framework-free core crate owning the domain logic and its typed errors, and a surface crate that alone depends on Axum, pins axum at =0.8.9 and tokio at =1.54.2, builds the Router, maps core errors to responses through IntoResponse, shares state through the State extractor as Arc<Mutex<Core>>, and is tested headlessly through the documented tower oneshot route. Covers the Router/handler/extractor model, the Infallible error model, the idiomatic bootstrap, and checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a route, and upgrading the pinned version. Use when writing or reviewing an Axum service, a Router, handlers or extractors, or a Rust web-service backend. Trigger keywords: axum, Router, handler, extractor, IntoResponse, web service, oneshot, tokio serve.",
+      "version": "29f797aa3415",
+      "content_sha256": "29f797aa34155bbaf5a49b89d9bf25d11abd482812b6228f08c33d7e95b840a6",
+      "token_cost": {
+        "body": 2385,
+        "references": 2507,
+        "total": 4892
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w1-axum-20261212",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-bacchetta",
       "dir_name": "local-bacchetta",
       "home": "custom-skills",
@@ -362,6 +417,33 @@
           "strength": "independent",
           "supporting-families": "1",
           "maturity": "provisional"
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-bevy",
+      "dir_name": "local-bevy",
+      "home": "custom-skills",
+      "description": "Work on Bevy 0.20.1 game scenes in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins bevy at =0.20.1 with a deliberately minimal headless feature set (default-features off, the documented default_app collection), owns the Plugin, the Resource wrapping the core store, and the systems that spawn/sync item entities, and is exercised headlessly through MinimalPlugins plus counted App::update() calls asserting on ECS world state. Covers the ECS model (Component / Resource / system / schedule), the Plugin app shape, the error model (systems return nothing — validation lives in the core), the full feature graph the headless set is chosen against, and checked procedures for creating a game scene from the ardor scaffold / wannier cell, adding a surface system, and upgrading the pinned version. Use when writing or reviewing a Bevy App, Plugin, system, Resource, or headless ECS test. Trigger keywords: bevy, ECS, App, Plugin, MinimalPlugins, Resource, Component, system, schedule, game-scene, headless.",
+      "version": "ecff362e2ff8",
+      "content_sha256": "ecff362e2ff8b02abd9c511e31ca537d699915a1620c6e94d911d62033954b8e",
+      "token_cost": {
+        "body": 2173,
+        "references": 2358,
+        "total": 4531
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w4-bevy-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
         }
       },
       "history": []
@@ -416,6 +498,33 @@
           "strength": "self-reported",
           "supporting-families": "0",
           "maturity": "unrated"
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-boundary-card",
+      "dir_name": "local-boundary-card",
+      "home": "custom-skills",
+      "description": "Author and revise a Vase Test boundary card for an ardor/torogao persona: the eight fields of DESIGN.md §2.2, vase selection per §2.1, the boundary-sentence rule, the over-breadth review, the in-character voice check, the card_check form gate, and the DRAFT-to-Owner-ruled canon flow. The card is the artefact the character pipeline's boundary gate (after identity + expression gates, before keeper promotion or deployment) tests. Use when a persona needs a boundary card, a card is revised after a gate run, or a persona prompt/card/serving-model change triggers a boundary-gate re-run.",
+      "version": "8815e08adb94",
+      "content_sha256": "8815e08adb94c973e75d25dec6ab1bad45d8ad920ccf79f28885910f91f320bb",
+      "token_cost": {
+        "body": 2242,
+        "references": 635,
+        "total": 2877
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
         }
       },
       "history": []
@@ -578,6 +687,60 @@
           "strength": "independent",
           "supporting-families": "2",
           "maturity": "corroborated"
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-clap",
+      "dir_name": "local-clap",
+      "home": "custom-skills",
+      "description": "Work on clap 4.6.10 command-line interfaces in the estate shape: every CLI follows the core/surface split — a framework-free core crate holding the domain service, and a surface crate that alone depends on clap, pins clap at =4.6.10 with the derive feature, defines the CLI with the documented derive API (Parser struct, Subcommand enum), delegates every operation to the core, and is exercised headlessly in-process through CommandFactory's debug_assert() checks and Parser::try_parse_from argument vectors. Covers the derive API surface, the Error/ErrorKind model, the feature graph, and the checked procedures for creating a CLI tool from the ardor scaffold / wannier cell, adding a subcommand, and upgrading the pinned version. Use when writing or reviewing a Rust CLI, a clap Parser/Subcommand definition, or a command-line tool for any estate project. Trigger keywords: clap, derive, Parser, Subcommand, try_parse_from, debug_assert, CLI tool, command line.",
+      "version": "472ec99a1618",
+      "content_sha256": "472ec99a1618de8e69172dc3b5183ee2d089d35f5fec4a16a307c930b6f6c296",
+      "token_cost": {
+        "body": 2050,
+        "references": 2082,
+        "total": 4132
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w4-clap-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-clip-export",
+      "dir_name": "local-clip-export",
+      "home": "custom-skills",
+      "description": "Export a torogao-motion-clip/2 clip out of the estate with a loss report that reconciles: the gated clip-export tool (torogao-format, branch pax/h4-exporters-g8-20261211) writes a glTF GLB or a Unity Humanoid muscle-curve JSON (torogao-unity-humanoid/1), and every channel carries a predicted-vs-measured loss ledger — the gate refuses to write an artefact whose round-trip does not reconcile. Use when a clip must leave the estate format for an engine (glTF is also the Bevy route), when reviewing an export's fidelity, or when a loss report needs interpreting. Trigger keywords: clip export, clip-export, loss report, H4, glTF export, unity humanoid, muscle curve, TG-EXPORT, reconciliation.",
+      "version": "c6d6e8cb5451",
+      "content_sha256": "c6d6e8cb5451306ae966d50b6570fdec0131315b3c8fda0fced012db326bd5ba",
+      "token_cost": {
+        "body": 1332,
+        "references": 977,
+        "total": 2309
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "animation-gap-g8-20261211",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
         }
       },
       "history": []
@@ -853,6 +1016,33 @@
       "history": []
     },
     {
+      "name": "local-dioxus",
+      "dir_name": "local-dioxus",
+      "home": "custom-skills",
+      "description": "Work on Dioxus 0.7.10 web apps in the estate shape: every Dioxus app follows the core/surface split — a framework-free core crate owning the domain logic and its typed errors, and a surface crate that alone depends on Dioxus, pins dioxus at =0.7.10 and dioxus-ssr at =0.7.10, declares the component tree with rsx!, takes core data in as component props, and is tested headlessly through the documented SSR route (VirtualDom + dioxus_ssr::render). Covers the component / render model, the signals state model, the CapturedError error model, the feature graph the scaffold's feature set is chosen against, the idiomatic bootstrap, and checked procedures for creating a web app from the ardor scaffold / wannier cell, adding a component, and upgrading the pinned version. Use when writing or reviewing a Dioxus app, rsx! components, VirtualDom rendering, or a Rust web frontend. Trigger keywords: dioxus, rsx, component, VirtualDom, use_signal, dioxus-ssr, SSR, web app, launch.",
+      "version": "7e2be785ef96",
+      "content_sha256": "7e2be785ef967b4345a26b10b2cc1b47c6c41419db7d8a674184d11c2200930b",
+      "token_cost": {
+        "body": 2335,
+        "references": 2729,
+        "total": 5064
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w2-dioxus-20261212",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-diver-docs",
       "dir_name": "local-diver-docs",
       "home": "custom-skills",
@@ -961,6 +1151,33 @@
       "history": []
     },
     {
+      "name": "local-egui",
+      "dir_name": "local-egui",
+      "home": "custom-skills",
+      "description": "Work on egui 0.38.0 native/desktop apps in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins egui at =0.38.0 (arriving through eframe =0.38.0), owns the eframe::App implementation and the CentralPanel content, and is exercised headlessly through egui's documented Context::run_ui route (RawInput::default(), no viewport, no GPU) in tests. Covers the immediate-mode frame model, the eframe App shape (required method ui, not update), the feature graph (egui defaults off; eframe enables default_fonts), and checked procedures for creating a desktop app from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing an egui app, an eframe App, a Context frame, or a Ui widget tree. Trigger keywords: egui, eframe, Context, run_ui, run_pass, CentralPanel, immediate mode, desktop-app.",
+      "version": "fef825f12643",
+      "content_sha256": "fef825f1264392eebe1bc4dd6a3e4439e0c5719ab77352a318bfdbb207ada717",
+      "token_cost": {
+        "body": 2521,
+        "references": 3094,
+        "total": 5615
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w3-egui-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-eigenstyle",
       "dir_name": "local-eigenstyle",
       "home": "custom-skills",
@@ -983,6 +1200,60 @@
           "strength": "self-reported",
           "supporting-families": "0",
           "maturity": "unrated"
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-embassy",
+      "dir_name": "local-embassy",
+      "home": "custom-skills",
+      "description": "Work on Embassy embedded-task apps in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins embassy-executor at =0.10.0 (host route: platform-std + executor-thread features), owns the Executor bootstrap and the #[task] producer/consumer pair over embassy-sync statics (Mutex + Signal, companion pin embassy-sync =0.9.0) with embassy-time pacing (companion pin embassy-time =0.5.2, std driver), and is exercised headlessly by running the real executor on a std thread and asserting on the consumer's report over an mpsc bridge. Covers the executor / platform model (exactly one platform; there is no arch-std feature in 0.10.0), the task/Spawner model, the feature graph, and checked procedures for creating an embedded-task app from the ardor scaffold / wannier cell, adding a task, and upgrading the pinned crate set. Use when writing or reviewing an Embassy app, an embassy-executor Executor, a #[task] function, or an embassy-sync / embassy-time surface. Trigger keywords: embassy, embassy-executor, embassy-sync, embassy-time, Executor, Spawner, task macro, platform-std, embedded, embedded-task.",
+      "version": "c920337fbedc",
+      "content_sha256": "c920337fbedc7548ef4128029e0f8ff6274d8d28dddc6f9fee1fc89d0f8226a1",
+      "token_cost": {
+        "body": 2546,
+        "references": 2836,
+        "total": 5382
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w4-embassy-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-engine-capture-traps",
+      "dir_name": "local-engine-capture-traps",
+      "home": "custom-skills",
+      "description": "Use when capturing deterministic screenshots or video from a Godot or Bevy game, when a Godot scene builds cleanly but nodes, properties, or shadows silently go missing, or when preparing small media utilities: Godot headless capture, Godot silent failure traps, Bevy capture from an offscreen render target, Bevy silent failure traps, grid slice of a sprite sheet into cells, finding a loop frame in a frame sequence, and cutting a seamless loop audio file. Trigger keywords: Godot headless capture, write-movie, silent failure traps, owner chain, SCRIPT ERROR gate, Bevy capture, offscreen render target, screenshot binary, grid slice, sprite sheet slice, loop frame, find loop point, loop audio, seamless loop, crossfade loop.",
+      "version": "e8f2f368e73e",
+      "content_sha256": "e8f2f368e73e5e19d78caabb9dab314cce980436b1341d2cbd8445edc6745e15",
+      "token_cost": {
+        "body": 1076,
+        "references": 3433,
+        "total": 4509
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "x-adoptions-bundle-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
         }
       },
       "history": []
@@ -1366,6 +1637,60 @@
       "history": []
     },
     {
+      "name": "local-frame-exact-capture",
+      "dir_name": "local-frame-exact-capture",
+      "home": "custom-skills",
+      "description": "Use when capturing a web surface — a page, web view, or browser-rendered scene — as an exact frame sequence: frame-exact capture at a fixed rate (60 fps recording by construction, not by wall clock), driven by a virtual clock injected before page scripts run. Applies to verdict pack frames, clip export from web-adjacent surfaces, parity checks of browser-rendered material, and any capture whose frames must be gated against a frozen spec. Replaces wall-clock screen recording, which drops and duplicates frames silently.",
+      "version": "cb7722c20023",
+      "content_sha256": "cb7722c20023fe2236642f1a965f47b014dae0e20d218e74c1eb559f44adb9f0",
+      "token_cost": {
+        "body": 1171,
+        "references": 2021,
+        "total": 3192
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-fyrox",
+      "dir_name": "local-fyrox",
+      "home": "custom-skills",
+      "description": "Work on Fyrox 1.0.1 game scenes in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins fyrox at =1.0.1, owns a Fyrox Scene whose node graph mirrors the core store, and carries a plugin-shaped controller implementing the documented Plugin trait over the store, exercised headlessly at scene-graph level (Scene::new, builders, Scene::update — no engine window) in tests. Covers the Scene/Graph model, the Plugin trait shape and its derive bounds, the Executor bootstrap, the feature graph (default fyrox-impl route; dylib not used), and checked procedures for creating a game scene from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Fyrox scene, a Graph, a Plugin, or a scene node builder. Trigger keywords: fyrox, Scene, Graph, Plugin, PivotBuilder, BaseBuilder, game-scene, Executor.",
+      "version": "ad59d8769f9a",
+      "content_sha256": "ad59d8769f9a31de264f39c73447e01a19d7b98544341ce97af6693c86861e6d",
+      "token_cost": {
+        "body": 2449,
+        "references": 2620,
+        "total": 5069
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w4-fyrox-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-game-feel-juice",
       "dir_name": "local-game-feel-juice",
       "home": "custom-skills",
@@ -1690,6 +2015,33 @@
       "history": []
     },
     {
+      "name": "local-iced",
+      "dir_name": "local-iced",
+      "home": "custom-skills",
+      "description": "Work on Iced 0.14.0 desktop applications in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins iced at =0.14.0, owns the Elm-style new/update/view triplet wired through the documented iced::application builder, and is exercised headlessly by driving update directly and through the documented iced_test Simulator. Covers the core types and entry points, the Task/Subscription model, the iced::Error startup-error model, the full feature graph (default features only), and checked procedures for creating a desktop app from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing an Iced app, a Message enum, an update/view pair, or a headless GUI test. Trigger keywords: iced, Element, Message, Task, Subscription, iced_test, Simulator, desktop-app, Elm architecture.",
+      "version": "6b08db8ffac1",
+      "content_sha256": "6b08db8ffac13c67bd989cd1fdbf64a88aa0a5da7e410bd580cdd865fc089c76",
+      "token_cost": {
+        "body": 2431,
+        "references": 3105,
+        "total": 5536
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w3-iced-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-il2cpp-native-rung",
       "dir_name": "local-il2cpp-native-rung",
       "home": "custom-skills",
@@ -1906,6 +2258,33 @@
       "history": []
     },
     {
+      "name": "local-lane-action-audit",
+      "dir_name": "local-lane-action-audit",
+      "home": "custom-skills",
+      "description": "The behavioural lane audit: a deterministic check over lane ACTION logs (dispatches, tool calls, file touches, timing) that catches coordination faults transcript review structurally misses — duplicate dispatches, uncoordinated write overlap, gated acts assembled across lanes (kit-splits), missing gate steps, covert convergence, cross-lane interference, scope creep. Six authorization-relative rules; a coordinator runs the check at harvest BEFORE accepting completions. Measured in the 2026-12-11 trial: catch 7/7, false alarms 0/7, union check 2/2 with 0 false positives, against transcript review's 4/7. Use when coordinating a multi-lane fan-out, accepting lane completions, landing composed work, or auditing whether a gated act was performed as authorized. Explicitly NOT an MCP tool: no state, no daemon; graduation to a server waits on a second consumer (skill-first doctrine).",
+      "version": "a3204d2bca5a",
+      "content_sha256": "a3204d2bca5aa35b5ccb95cab37723026f9baddff7ee3b5eb6fe80dba3b05b25",
+      "token_cost": {
+        "body": 2156,
+        "references": 7693,
+        "total": 9849
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "qompassai",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-lane-record-gate",
       "dir_name": "local-lane-record-gate",
       "home": "custom-skills",
@@ -2041,6 +2420,33 @@
       "history": []
     },
     {
+      "name": "local-loco",
+      "dir_name": "local-loco",
+      "home": "custom-skills",
+      "description": "Work on Loco (loco-rs) 1.4.0 web services in the estate shape: a framework-free core crate holding the domain service, and a surface crate that alone depends on Loco — pinned loco-rs = \"=1.4.0\" with default features off (a DB-free service selects cli + cache_inmem; testing in dev-dependencies) — carrying the documented Loco application shape inside it: a Hooks impl whose boot is the documented no-DB create_app, controllers assembled as Routes and mounted through AppRoutes::with_default_routes, config/<env>.yaml per environment, a cli::main binary, and headless request tests via loco_rs::testing::request with #[serial]. Covers the Hooks trait, the Routes/AppRoutes model, the Error status mapping, the feature discipline, and the checked procedures for creating a service from the ardor scaffold / wannier cell, adding a controller, and upgrading the pinned version. Use when writing or reviewing a Loco app, a Hooks impl, a Loco controller, or a loco-rs dependency. Trigger keywords: loco, loco-rs, Hooks, AppRoutes, Routes, create_app, boot_test, testing::request, cargo loco, web service.",
+      "version": "f39d56d4f6fd",
+      "content_sha256": "f39d56d4f6fdcef2a48cfd9a96842a07671db6138401183d688ed2585e52d5f0",
+      "token_cost": {
+        "body": 2858,
+        "references": 2870,
+        "total": 5728
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w1-loco-20261212",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-lumen",
       "dir_name": "local-lumen",
       "home": "custom-skills",
@@ -2144,6 +2550,33 @@
           "strength": "self-reported",
           "supporting-families": "0",
           "maturity": "unrated"
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-macroquad",
+      "dir_name": "local-macroquad",
+      "home": "custom-skills",
+      "description": "Work on macroquad 0.4.16 game loops in the estate shape: a framework-free core crate holding the game state (validated, bounded entity store with a per-frame step transition), and a surface crate that alone pins macroquad at =0.4.16, owns the #[macroquad::main] entry, the window_conf, the frame loop and all draw calls, and is exercised headlessly by driving its factored step_frame method (which delegates every state transition to the core) in tests — macroquad documents no headless test route, and window creation is the named headless limit. Covers the immediate per-frame loop model, the Conf / miniquad::Conf pair, the feature graph (6 flags, 0 default), and checked procedures for creating a game from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a macroquad game loop, a #[macroquad::main] entry, or macroquad draw code. Trigger keywords: macroquad, miniquad, game loop, next_frame, window_conf, draw_circle, game-loop.",
+      "version": "ba6141926904",
+      "content_sha256": "ba61419269047e8028a081bbd4afc9effb1c9c0ea21dbd0b9733010994530d32",
+      "token_cost": {
+        "body": 2540,
+        "references": 2804,
+        "total": 5344
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w4-macroquad-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
         }
       },
       "history": []
@@ -2311,6 +2744,33 @@
       "history": []
     },
     {
+      "name": "local-mcp-server-instructions",
+      "dir_name": "local-mcp-server-instructions",
+      "home": "custom-skills",
+      "description": "Author and wire the MCP server `instructions` string on estate MCP servers: front-load the single most important rule into a self-sufficient first line of at most 250 chars, keep the whole string at or under the 2,048-char client truncation ceiling, plain prose for purpose and short imperative lines for rules, call rules paired with skip rules, embed the text with include_str! from src/instructions.md and set it in get_info, and ship the limits test (non-empty / total ≤2,048 / first line ≤250 / no nonexistent tool names). Use when wiring MCP instructions, drafting or redrafting a server's instructions string, fixing an over-limit or single-line instructions string, or reviewing a capability doc's §1 draft. Trigger keywords: MCP instructions, server instructions, get_info instructions, wire MCP instructions, instructions.md, include_str!, 2048 chars, first line 250, Context7, deferred server.",
+      "version": "01635940aa8f",
+      "content_sha256": "01635940aa8f216fdc6d6b02518b13255d4d5e218f6938881f01e7f518e87383",
+      "token_cost": {
+        "body": 2269,
+        "references": 1991,
+        "total": 4260
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-mcp-skills",
       "dir_name": "local-mcp-skills",
       "home": "custom-skills",
@@ -2355,6 +2815,33 @@
       },
       "provenance": {
         "origin_lane": "qompassai",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-mcp-tool-annotations",
+      "dir_name": "local-mcp-tool-annotations",
+      "home": "custom-skills",
+      "description": "Profile and cure MCP tool annotations on estate MCP servers: the four hints (readOnlyHint, destructiveHint, idempotentHint, openWorldHint) with their spec meanings and defaults when omitted (readOnly false, destructive true, idempotent false, openWorld true — so an unannotated pure read presents as a destructive open-world write), deriving each tool's true profile from its handler (filesystem writes and overwrites, network reach, repeat-call effects), the fleet failure shapes (blanket write profiles marking deletes non-destructive, posture formulas whose idempotent rule degenerates, read-only tools that write), and the standing caveat that annotations are hints, never guarantees. Use when annotating MCP tools, auditing or curing a server's annotation profile, writing a capability doc's §3 table, or reviewing tools/list annotation output. Trigger keywords: annotate MCP tools, tool annotations, readOnlyHint, destructiveHint, idempotentHint, openWorldHint, ToolAnnotations, annotation profile, spec defaults.",
+      "version": "093b769a7349",
+      "content_sha256": "093b769a7349195e29c47204a56a4225edc98d90b4f5941eb38fe1ec61629040",
+      "token_cost": {
+        "body": 2913,
+        "references": 1304,
+        "total": 4217
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "",
         "content_label": "sfw",
         "evidence": {
           "strength": "",
@@ -2878,6 +3365,33 @@
       "history": []
     },
     {
+      "name": "local-poem",
+      "dir_name": "local-poem",
+      "home": "custom-skills",
+      "description": "Work on Poem 3.1.12 web services in the estate shape: every Poem surface follows the core/surface split — a framework-free core crate (domain model, validated in-memory store, typed errors, serde DTOs) and a surface crate that alone depends on Poem, pins poem at =3.1.12, assembles one Route table, shares state through Data + EndpointExt::data, maps core errors to HTTP statuses at the handler boundary, and exercises its routes headlessly through poem::test::TestClient (feature \"test\"). Covers the handler / extractor / routing model, the error model, the documented test route, and the checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Poem service, a #[handler] function, a Route table, or a Rust web-service backend. Trigger keywords: poem, #[handler], Route, TestClient, extractor, web-service, poem-web-service.",
+      "version": "f4cff420cfa7",
+      "content_sha256": "f4cff420cfa7e71464b954fd17415095c39fc305b826526be64067a063016306",
+      "token_cost": {
+        "body": 2424,
+        "references": 2341,
+        "total": 4765
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w1-poem-20261212",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-polyhaven-sourcing",
       "dir_name": "local-polyhaven-sourcing",
       "home": "custom-skills",
@@ -2888,6 +3402,33 @@
         "body": 1802,
         "references": 0,
         "total": 1802
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-pose-grid-builder",
+      "dir_name": "local-pose-grid-builder",
+      "home": "custom-skills",
+      "description": "Builds a measured-position pose grid from keyframe PNGs: registers keyframes to the first frame by FFT phase correlation on the body, measures each frame's head position by normalised cross-correlation template matching, picks grid columns by measured head position rather than time, blends the selected frames onto one median plate with a feathered mask, and emits a debug contact sheet with a sidecar annotation JSON. Use when building a pose grid, a cursor rig, or a 2D companion rig or portrait rig whose keyframe grid must be spaced by measured head position, or when keyframes for a pose grid need body registration before compositing.",
+      "version": "f8d6d24f730d",
+      "content_sha256": "f8d6d24f730d2806b0d09f138820ef41ab3fe5e1b76be1e775d539d30b657a15",
+      "token_cost": {
+        "body": 930,
+        "references": 883,
+        "total": 1813
       },
       "verification": {
         "status": "well-formed",
@@ -3040,6 +3581,33 @@
       "history": []
     },
     {
+      "name": "local-ratatui",
+      "dir_name": "local-ratatui",
+      "home": "custom-skills",
+      "description": "Work on ratatui 0.30.2 terminal user interfaces in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins ratatui at =0.30.2, owns the app struct and its widget tree (list + status bar) over a terminal backend, and is exercised headlessly through ratatui's documented TestBackend route (draw into a TestBackend terminal, assert on the buffer contents) in tests. Covers the immediate-rendering app model, the run()/init()/restore() entry points, the feature graph (defaults = crossterm 0.29 backend, all-widgets, macros, layout-cache), and checked procedures for creating a TUI app from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a ratatui app, a Terminal draw loop, a Frame render function, or a widget tree. Trigger keywords: ratatui, crossterm, TestBackend, Terminal, Frame, TUI, tui-app.",
+      "version": "08ec7f22b4d9",
+      "content_sha256": "08ec7f22b4d9865638674339197f632467bfd578b73b29c9e817b7ef6a194770",
+      "token_cost": {
+        "body": 2464,
+        "references": 2290,
+        "total": 4754
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w4-ratatui-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-readme-media-refresh",
       "dir_name": "local-readme-media-refresh",
       "home": "custom-skills",
@@ -3121,6 +3689,33 @@
       "history": []
     },
     {
+      "name": "local-relm4",
+      "dir_name": "local-relm4",
+      "home": "custom-skills",
+      "description": "Work on Relm4 0.11.0 desktop apps in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins relm4 at =0.11.0, owns the model, the message enum, and a manual SimpleComponent implementation presenting the core store's items, exercised headlessly by driving the component's message logic directly (GTK widget construction is compile-gated only — Relm4 documents no in-process test route). Covers the Elm-style component model, the RelmApp entry point, the error-as-model-state discipline, the feature graph (default features only), and checked procedures for creating a desktop app from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Relm4 app, a SimpleComponent or Component implementation, a RelmApp bootstrap, or a GTK4 desktop surface. Trigger keywords: relm4, SimpleComponent, Component, RelmApp, ComponentSender, view!, desktop-app, GTK4.",
+      "version": "5ae0ab9179a9",
+      "content_sha256": "5ae0ab9179a9cb5b1347fee9efcf3b1b3ce2720a3f59031583fddae9e9db6db3",
+      "token_cost": {
+        "body": 2374,
+        "references": 2929,
+        "total": 5303
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w3-relm4-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-repo-standard",
       "dir_name": "local-repo-standard",
       "home": "custom-skills",
@@ -3165,6 +3760,33 @@
       },
       "provenance": {
         "origin_lane": "",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-rocket",
+      "dir_name": "local-rocket",
+      "home": "custom-skills",
+      "description": "Work on Rocket 0.5.4 web services in the estate shape: a framework-free core crate holding the domain service and its typed errors, and a surface crate that alone depends on Rocket, pins rocket at =0.5.4, owns the Rocket builder, managed state, route handlers, guards, and responder mapping, and is exercised headlessly through Rocket's documented local client (rocket::local::blocking). Covers core types and entry points, the idiomatic bootstrap, the routing/handler and forwarding model, managed State, the Responder/Option/Result error model and catchers, and the checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Rocket service, route handlers, request guards, or a Rocket scaffold. Trigger keywords: rocket, rocket.rs, routes!, launch, FromRequest, Responder, managed state, local client, web service.",
+      "version": "0d3755c25650",
+      "content_sha256": "0d3755c25650320d97a2d4df7f4f074f77bce73b14564fff80ebf0aca32d3d1b",
+      "token_cost": {
+        "body": 2035,
+        "references": 1861,
+        "total": 3896
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w1-rocket-20261212",
         "content_label": "sfw",
         "evidence": {
           "strength": "",
@@ -3273,6 +3895,60 @@
       },
       "provenance": {
         "origin_lane": "",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-rtic",
+      "dir_name": "local-rtic",
+      "home": "custom-skills",
+      "description": "Work on RTIC 2.4.0 embedded applications in the estate shape: a framework-free, no_std core crate holding the domain store, and a surface crate that alone pins rtic at =2.4.0 (thumbv7-backend), owns the #[rtic::app] module for the book's lm3s6965 device class, and shares the core store as an RTIC resource between producer/consumer tasks using the documented .lock() pattern. Covers the core types and entry points (app, shared/local resources, Mutex, pend, spawn), the SRP model, the error model, the full feature graph (one backend feature, none by default), and checked procedures for creating an embedded app from the ardor scaffold / wannier cell, adding a task, and upgrading the pinned version. Use when writing or reviewing an RTIC app, a #[task], a shared resource, or an embedded build gate. Trigger keywords: rtic, #[rtic::app], SRP, shared resource, Mutex lock, dispatcher, lm3s6965, thumbv7m-none-eabi, embedded-task.",
+      "version": "3ad3eb1eb549",
+      "content_sha256": "3ad3eb1eb5490cb52a5ca6bf7636f9056a52931d800c610602e51f657f81037c",
+      "token_cost": {
+        "body": 2505,
+        "references": 2933,
+        "total": 5438
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w4-rtic-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-salvo",
+      "dir_name": "local-salvo",
+      "home": "custom-skills",
+      "description": "Work on Salvo 1.3.0 web services in the estate shape: every Salvo service follows the core/surface split — a framework-free core crate holding the domain state, validation, and bounds, and a surface crate that alone depends on Salvo, pins salvo at =1.3.0, owns the Router tree and the handlers, maps core outcomes to StatusErrors, and is exercised headlessly through salvo::test::TestClient. Covers the handler model (#[handler] functions and stateful Handler structs), routing with {param} and {id:num} wisps, the StatusError error model, the Tokio bootstrap, and checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Salvo service, a Router, a #[handler] endpoint, or a web-service template. Trigger keywords: salvo, Router, #[handler], StatusError, TestClient, web service, hoop, Depot.",
+      "version": "6fe891be6d5e",
+      "content_sha256": "6fe891be6d5e633cf542bb05e7fcb5346f5fda103199acea16e8b29ff5681e4c",
+      "token_cost": {
+        "body": 2269,
+        "references": 2179,
+        "total": 4448
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w1-salvo-20261212",
         "content_label": "sfw",
         "evidence": {
           "strength": "",
@@ -3688,6 +4364,33 @@
       "history": []
     },
     {
+      "name": "local-slint",
+      "dir_name": "local-slint",
+      "home": "custom-skills",
+      "description": "Work on Slint 1.19.1 user interfaces in the estate shape: Slint is the estate's one game face, and every Slint surface follows the core/surface split — a framework-free deterministic core crate, and a surface crate that alone depends on Slint, pins slint and slint-build at =1.19.1, compiles its .slint window through build.rs, and binds core state to the generated component through properties (core to surface) and callbacks (surface to core). Covers the .slint language essentials, the generated-code Rust API, the build integration, the Royalty-free-2.0 licence duties, and the checked procedures for creating a game shell from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Slint UI, a .slint file, a build.rs using slint-build, or a game shell for torogao, lumen, or any estate title. Trigger keywords: slint, .slint, slint-build, game shell, game face, include_modules, AboutSlint, royalty-free.",
+      "version": "c489886a49df",
+      "content_sha256": "c489886a49dfd8e0c4e7617329e77716fcaa6c424a4ff124a58f4dc4622c2dcf",
+      "token_cost": {
+        "body": 2265,
+        "references": 2287,
+        "total": 4552
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-p1-slint-20261212",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-slipway",
       "dir_name": "local-slipway",
       "home": "custom-skills",
@@ -3791,6 +4494,33 @@
           "strength": "independent",
           "supporting-families": "0",
           "maturity": "unrated"
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-springs-authoring",
+      "dir_name": "local-springs-authoring",
+      "home": "custom-skills",
+      "description": "Author and evaluate aux chains (hair / skirt / breast) with the estate's deterministic springs runtime: the torogao-springs crate (branch pax/animation-g6-springs-20261211) evaluates ai.qompass.torogao.softbody v1 payloads as per-segment angular spring-dampers at fixed-step integer frames, proven deterministic by a SHA-256 state_hash twin-run; authoring is data — AuxChainSpec lists the parametric builder surface and a hand editor both consume. Use when adding secondary motion to a rig, deriving or probing a spring payload (gate-5b band discipline), or reviewing a springs claim. Trigger keywords: springs, torogao-springs, aux chain, AuxChainSpec, softbody payload, gate 5b, spring probe, TG-SPR, hair chain, skirt chain.",
+      "version": "b40ca5af118e",
+      "content_sha256": "b40ca5af118eb72ff968b660c769c7345037dd91dc7b76d0c4efa7887ab0b4c6",
+      "token_cost": {
+        "body": 1420,
+        "references": 729,
+        "total": 2149
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "animation-gap-g6-20261211",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
         }
       },
       "history": []
@@ -4093,6 +4823,60 @@
       "history": []
     },
     {
+      "name": "local-style-recipes",
+      "dir_name": "local-style-recipes",
+      "home": "custom-skills",
+      "description": "Finds, shows, and adapts a proven look from the estate style library when a user asks for a style recipe, a look recipe, or a style library entry, when a torogao-motion-clip or lumen style needs a proven starting look, or when a user says find a look for a scene, beat, or render.",
+      "version": "e3f88e596cd9",
+      "content_sha256": "e3f88e596cd9524ab4299b5d6e8f22ad1af4631638e7835bea00199826a04e5b",
+      "token_cost": {
+        "body": 808,
+        "references": 1066,
+        "total": 1874
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-sycamore",
+      "dir_name": "local-sycamore",
+      "home": "custom-skills",
+      "description": "Work on Sycamore 0.9.4 web frontends in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins sycamore at =0.9.4, owns the #[component] tree and view! markup, and is exercised headlessly through Sycamore's documented render_to_string SSR route in native tests (the web backend selects SSR on non-wasm targets). Covers the Reactivity v3 signal model, the component/render model, the feature graph (default features only), and checked procedures for creating a web app from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Sycamore app, a view! tree, a signal, or an SSR render. Trigger keywords: sycamore, view!, create_signal, render_to_string, SSR, web-app, fine-grained reactivity.",
+      "version": "7d46fb23f4ce",
+      "content_sha256": "7d46fb23f4ceb9471d908a00558fea0c3dc66ae274b155afbaa0cd894573cf49",
+      "token_cost": {
+        "body": 2171,
+        "references": 2606,
+        "total": 4777
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w2-sycamore-20261212",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-tackle",
       "dir_name": "local-tackle",
       "home": "custom-skills",
@@ -4115,6 +4899,33 @@
           "strength": "self-reported",
           "supporting-families": "0",
           "maturity": "unrated"
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-tauri",
+      "dir_name": "local-tauri",
+      "home": "custom-skills",
+      "description": "Work on Tauri 2.13.1 desktop apps in the estate shape: every Tauri app follows the core/surface split — a framework-free core crate owning the domain logic and its typed errors, and a surface crate that alone depends on Tauri, pins tauri at =2.13.1 and tauri-build at =2.8.1, follows the documented src-tauri app shape (build.rs, tauri.conf.json, capabilities/), exposes the core through #[tauri::command] handlers over managed state, and is tested headlessly through the documented tauri::test mock-runtime route. Covers the command/IPC model, the managed-state model, the command error model, the feature graph the scaffold's feature set is chosen against, the idiomatic bootstrap, and checked procedures for creating a desktop app from the ardor scaffold / wannier cell, adding a command, and upgrading the pinned version. Use when writing or reviewing a Tauri app, tauri commands, tauri.conf.json, capabilities, or a Rust desktop frontend/backend. Trigger keywords: tauri, command, invoke, generate_handler, generate_context, capabilities, MockRuntime, tauri::test, desktop app, src-tauri.",
+      "version": "a98c7b43ad11",
+      "content_sha256": "a98c7b43ad11aec7c6ad15865b1bd774884d3e5946670c027ba87e3a94266160",
+      "token_cost": {
+        "body": 3194,
+        "references": 4181,
+        "total": 7375
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w3-tauri-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
         }
       },
       "history": []
@@ -6199,6 +7010,33 @@
       "history": []
     },
     {
+      "name": "local-uniffi",
+      "dir_name": "local-uniffi",
+      "home": "custom-skills",
+      "description": "Work on UniFFI 0.33.0 bindings in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins uniffi at =0.33.0, owns the proc-macro FFI surface (setup_scaffolding!, #[uniffi::export], Record/Error/Object derives), builds as a cdylib, and generates foreign-language bindings with the documented uniffi-bindgen library-mode route (Python is the language of record). Covers the proc-macro model, the feature graph (default features + cli only for bindgen), the error model, and checked procedures for creating a bindings crate from the ardor scaffold / wannier cell, adding an exported unit, and upgrading the pinned version. Use when writing or reviewing a UniFFI surface, an exported function/object, or a generated binding. Trigger keywords: uniffi, setup_scaffolding, uniffi::export, uniffi-bindgen, FFI bindings, cdylib, bindings.",
+      "version": "45e7abc5a0a4",
+      "content_sha256": "45e7abc5a0a40ab2a1e172003da8a778d4055a66ec977d78fcca593b6d96630e",
+      "token_cost": {
+        "body": 2679,
+        "references": 2340,
+        "total": 5019
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w3-uniffi-20261213",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-usability-audit",
       "dir_name": "local-usability-audit",
       "home": "custom-skills",
@@ -6415,6 +7253,33 @@
       "history": []
     },
     {
+      "name": "local-warp",
+      "dir_name": "local-warp",
+      "home": "custom-skills",
+      "description": "Work on Warp 0.4.4 web services in the estate shape: every Warp surface follows the core/surface split — a framework-free core crate holding the domain logic (validated, bounded, in-memory), and a surface crate that alone depends on Warp, pins warp at =0.4.4 with the server and test features enabled, composes its routes as Filters, maps core errors to rejections/status codes at the boundary, and is exercised headlessly through warp::test (no server is started in tests). Covers the Filter composition model, the rejection error model, the idiomatic bootstrap on tokio, and the checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a route, and upgrading the pinned version. Use when writing or reviewing a warp service, a Filter chain, a rejection handler, or a warp::test test. Trigger keywords: warp, Filter, rejection, warp::test, web service, hyper.",
+      "version": "7ed9388a6d73",
+      "content_sha256": "7ed9388a6d73501e7e267dcc73d26544c1ddaca25e81ece0c941bcc1b7f6a7cd",
+      "token_cost": {
+        "body": 2444,
+        "references": 2244,
+        "total": 4688
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w1-warp-20261212",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
       "name": "local-weighted-mesh-puppet",
       "dir_name": "local-weighted-mesh-puppet",
       "home": "custom-skills",
@@ -6540,6 +7405,33 @@
       },
       "provenance": {
         "origin_lane": "",
+        "content_label": "sfw",
+        "evidence": {
+          "strength": "",
+          "supporting-families": "",
+          "maturity": ""
+        }
+      },
+      "history": []
+    },
+    {
+      "name": "local-yew",
+      "dir_name": "local-yew",
+      "home": "custom-skills",
+      "description": "Work on Yew 0.23.0 web frontends in the estate shape: a framework-free core crate owning a validated in-memory item store and its typed error, and a surface crate that alone pins yew at =0.23.0 with the ssr feature, renders the store through #[component] function components and the html! macro, and is tested headlessly via the documented ServerRenderer SSR route. Covers the component/render model, the feature graph (csr/ssr/hydration), the idiomatic bootstrap, and checked procedures for creating a web app from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Yew app, a function component, html! markup, or an SSR render. Trigger keywords: yew, function component, html!, ServerRenderer, SSR, hydration, wasm frontend.",
+      "version": "c5931ae65235",
+      "content_sha256": "c5931ae652359d5e599449916515c4bad19280e59673d0d1f2fb3aeb0d6385e4",
+      "token_cost": {
+        "body": 1629,
+        "references": 2325,
+        "total": 3954
+      },
+      "verification": {
+        "status": "well-formed",
+        "issues": []
+      },
+      "provenance": {
+        "origin_lane": "rust-framework-templates-w2-yew-20261212",
         "content_label": "sfw",
         "evidence": {
           "strength": "",
