@@ -90,6 +90,30 @@
    "registry": null
   },
   {
+   "name": "ghost",
+   "role": "Ghost host control plane — observe freely, act under the guard",
+   "status": "In development",
+   "detail": "v0.1.0 · control plane for the Ghost host: observe freely, act under the guard (the server.json description) · the census card verdict is error — the card carries no invocation facts, so the live surface is unprobed · not yet on the MCP Registry.",
+   "href": "https://github.com/qompassai/ghost",
+   "registry": null
+  },
+  {
+   "name": "glass-face",
+   "role": "Fleet faces for Qompass AI Glass — server status, doctor probes, and a render/compute capability report",
+   "status": "In development",
+   "detail": "GitHub qompassai/glass · v0.1.0 · fleet faces for Qompass AI Glass (the hbbs/hbbr rendezvous + relay server): server status, doctor probes, and a runtime render/compute capability report with the per-platform backend matrix · MCP (modern era only, 2026-07-28), A2A, TUI and GUI over one observation core · not installed on the census host (install state dir-empty) · not yet on the MCP Registry.",
+   "href": "https://github.com/qompassai/glass",
+   "registry": null
+  },
+  {
+   "name": "gunsmith",
+   "role": "Fleet skill/agent-card manager — census, card verification, and card regeneration",
+   "status": "Live",
+   "detail": "GitHub qompassai/gunsmith · gunsmith 0.5.0 · the fleet skill/agent-card manager: censuses the /opt fleet, verifies each member agent card against its live tools/list, regenerates cards from the live surface, and censuses skills · 13 tools; card verdict agree in the census · not yet on the MCP Registry.",
+   "href": "https://github.com/qompassai/gunsmith",
+   "registry": null
+  },
+  {
    "name": "lumen",
    "role": "Deterministic conversion between 2D, 3D, and engine packages",
    "status": "Published",
@@ -106,12 +130,28 @@
    "registry": "https://registry.modelcontextprotocol.io/?q=lupin"
   },
   {
+   "name": "maglia",
+   "role": "Multi-node post-quantum VPN — WireGuard data plane, Rosenpass hybrid key plane, coordination plane",
+   "status": "Live",
+   "detail": "GitHub qompassai/maglia · v0.1.0 · the estate's own multi-node post-quantum VPN: kernel WireGuard data plane, Rosenpass hybrid Classic McEliece + ML-KEM-768 key plane, and an estate-built coordination plane (maglia-coord) that distributes keys and policy but never sees traffic · maglia-coord is a coordination server, not an MCP stdio server; this entry is a discovery record · not on the MCP Registry.",
+   "href": "https://github.com/qompassai/maglia",
+   "registry": null
+  },
+  {
    "name": "meister",
    "role": "SFW game maker — authoring and project state for SFW games",
    "status": "Published",
    "detail": "MCP Registry ai.qompass/meister 0.6.1 · authoring and project state for SFW games, with a live lane gate · 33 tools in the server's catalog table · rmcp, modern-era only.",
    "href": "https://github.com/qompassai/meister",
    "registry": "https://registry.modelcontextprotocol.io/?q=meister"
+  },
+  {
+   "name": "ontrack",
+   "role": "Route optimization — stop lists, geocoding, distance matrices, optimized routes, CSV export",
+   "status": "Live",
+   "detail": "GitHub qompassai/ontrack · 0.2.0 · route optimization over MCP: parse stop lists, geocode stops, build distance matrices, optimize routes, and export route CSVs, with a live MCP Apps status board · 6 tools; card verdict agree in the census · not yet on the MCP Registry.",
+   "href": "https://github.com/qompassai/ontrack",
+   "registry": null
   },
   {
    "name": "overrule",
@@ -154,6 +194,30 @@
    "registry": null
   },
   {
+   "name": "qonfig",
+   "role": "Dotfile manager — parse, validate, plan, and apply link/clean/create/shell configs",
+   "status": "In development",
+   "detail": "GitHub qompassai/Qonfig · 0.2.0 · dotfile manager — parse, validate, plan, and apply link/clean/create/shell configs (YAML, JSON, JSONC), with MCP + A2A faces and a 3D TUI · the census live probe failed (spawn qonfig: no such file), so the surface is unverified · not yet on the MCP Registry.",
+   "href": "https://github.com/qompassai/Qonfig",
+   "registry": null
+  },
+  {
+   "name": "qudit",
+   "role": "PC/laptop builder — parts catalog, repairability lookup, build-sheet generation",
+   "status": "Live",
+   "detail": "GitHub qompassai/qudit · 0.1.0 · parts catalog and laptop repairability lookup, build-script validation against the compatibility engine, and build-sheet generation; the same binary serves an A2A face (a2a-serve) over loopback HTTP · 6 tools; card verdict disagree in the census (7 diffs) · not yet on the MCP Registry.",
+   "href": "https://github.com/qompassai/qudit",
+   "registry": null
+  },
+  {
+   "name": "qxet",
+   "role": "Content-addressed store for large binary artifacts — FastCDC chunking, deduplicated, hash-verified",
+   "status": "In development",
+   "detail": "GitHub qompassai/qxet · 0.2.0 · content-addressed store for large binary artifacts: FastCDC chunking, SHA-256-addressed deduplicated chunks, hash-verified fail-closed reads · MCP server (modern era only, 2026-07-28) with an A2A face; the qxet CLI surface is preserved whole in qxet-cli · the census live probe failed (spawn qxet-serve: no such file), so the surface is unverified · not yet on the MCP Registry.",
+   "href": "https://github.com/qompassai/qxet",
+   "registry": null
+  },
+  {
    "name": "seahawk",
    "role": "Automation broker for engines and GUIs — Unreal and Blender today, curated surface, computer use",
    "status": "Published",
@@ -162,12 +226,28 @@
    "registry": "https://registry.modelcontextprotocol.io/?q=seahawk"
   },
   {
+   "name": "sinfonia",
+   "role": "Wireless GPU platform contract core — device capabilities, session requests, deterministic host admission",
+   "status": "Live",
+   "detail": "GitHub qompassai/sinfonia · 0.2.0 · a symphony of GPUs: contract core for the estate wireless GPU platform — device capabilities, the frame-return codec ladder, validated session requests, and deterministic host admission for API-remoted rendering (Mesa Venus/Zink), scoped CUDA shims, and NVENC/Quick Sync frame return · 7 tools; card verdict disagree in the census (13 diffs) · not yet on the MCP Registry.",
+   "href": "https://github.com/qompassai/sinfonia",
+   "registry": null
+  },
+  {
    "name": "slipway",
    "role": "Release certification — builds, bundles, and device verification",
    "status": "Published",
    "detail": "MCP Registry ai.qompass/slipway 1.1.1 · Android build, sign, verify, install, and release with measured certification gates · rmcp, modern-era only.",
    "href": "https://github.com/qompassai/slipway",
    "registry": "https://registry.modelcontextprotocol.io/?q=slipway"
+  },
+  {
+   "name": "spina",
+   "role": "Spine skeleton/animation transcoder to the estate rig format and torogao-motion-clip/2",
+   "status": "In development",
+   "detail": "GitHub qompassai/spina · 0.2.0 · clean-room Spine skeleton/animation transcoder to the estate rig format and torogao-motion-clip/2 · MCP server (modern era only, 2026-07-28) with an A2A face; the CLI surface (census/transcode/verify/oracle/selftest) is preserved whole · the census live probe failed (spawn spina: no such file), so the surface is unverified · not yet on the MCP Registry.",
+   "href": "https://github.com/qompassai/spina",
+   "registry": null
   },
   {
    "name": "tackle",
