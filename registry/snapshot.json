@@ -652,6 +652,52 @@
    "history": []
   },
   {
+   "name": "ai.qompass/maglia-mcp",
+   "slug": "maglia-mcp",
+   "server_json_raw": "{\"$schema\":\"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\",\"_meta\":{\"io.modelcontextprotocol.registry/publisher-provided\":{\"ai.qompass/identity\":{\"about\":\"https://qompass.ai/about\",\"contact\":\"mailto:map@qompass.ai\",\"cratesIoMaintainer\":\"https://crates.io/users/PhaedrusFlow\",\"githubMaintainer\":\"https://github.com/PhaedrusFlow\",\"githubOrganization\":\"https://github.com/qompassai\",\"gitlabMaintainer\":\"https://gitlab.com/PhaedrusFlow\",\"huggingFace\":\"https://huggingface.co/qompass\",\"mcpCatalog\":\"https://qompass.ai/solutions/mcp-servers/\",\"orcid\":\"https://orcid.org/0000-0002-0302-4812\",\"publisher\":\"Qompass AI\",\"zenodoCommunity\":\"https://zenodo.org/communities/qompassai\"},\"ai.qompass/maglia-mcp\":{\"agentCard\":\"crates/maglia-mcp/agent-card.json\"},\"ai.qompass/maglia-mcp/generated-from\":{\"date\":\"2026-12-14\",\"generator\":\"maglia deployment lane 2026-12-14 (wrapper authored with the standing maglia-coord deployment; Owner decision walk 2026-12-14)\",\"sourceCommit\":\"3d44772a72bf70faa750edb45c13ba745685b042\"}}},\"description\":\"Maglia MCP is the MCP stdio wrapper for maglia, the Qompass AI estate's post-quantum VPN coordination plane. maglia-coord is an HTTP coordination service, not an MCP server; this wrapper fronts its enrol and data listeners for MCP clients and holds no CA key. It serves six tools: the signed netmap and audit chain read exactly as served, presence/schedule/audit-alert recording, and enrolment — gated by single-use Owner approval artefacts bound to the device's public-key fingerprints, with the git-held policy pin enforced by the coordinator.\",\"name\":\"ai.qompass/maglia-mcp\",\"packages\":[{\"identifier\":\"maglia-mcp\",\"registryType\":\"cargo\",\"transport\":{\"type\":\"stdio\"},\"version\":\"0.1.0\"}],\"repository\":{\"source\":\"github\",\"url\":\"https://github.com/qompassai/maglia\"},\"title\":\"Maglia MCP\",\"version\":\"0.1.0\",\"websiteUrl\":\"https://github.com/qompassai/maglia\"}",
+   "server_json_sha256": "c16e80d4024fdac555af4272b5c0a0cd92ef7049c9e279ae1106e0217623fee9",
+   "currency": {
+    "published": "0.1.0",
+    "latest_released": null,
+    "installed": "0.1.0",
+    "status": "partial — latest_released not sourced (no cargo package record on crates.io)"
+   },
+   "verification": {
+    "card_verdict": "agree",
+    "tool_count": 6,
+    "tool_count_basis": "live tools/list via in-lane stdio probe of /opt/maglia/bin/maglia-mcp (registry update lane, 2026-12-14); gunsmith surface_index unavailable — not a gunsmith census member (card_verify: GUN-NO-SUCH-MEMBER)",
+    "surface_tokens": null,
+    "checked_at": "2026-12-14T20:02:28Z",
+    "checks": [
+     {
+      "name": "card verdict (gunsmith card_verify)",
+      "result": "pass",
+      "basis": "in-lane verification against the member's live surface (registry update lane, 2026-12-14): A2A schema validation PASS (official a2a.json; positive control exercised), join-invariant legs hold (card name == server.json title 'Maglia MCP'; card version 0.1.0 == server.json version; extension registryName == server.json name; exactly one interface; interface url == invocation.command /opt/maglia/bin/maglia-mcp; stateTransitionHistory absent), card tool list == live tools/list (6 tools); gunsmith card_verify itself unavailable — GUN-NO-SUCH-MEMBER (not a gunsmith census member; entry added by the P4 fallback-addition pattern, basis named here)"
+     },
+     {
+      "name": "server.json validated",
+      "result": "not-checked",
+      "basis": "structural validation is enforced by the registry generator as a build gate (DESIGN §4.2); mcp-publisher is not installed on this host"
+     },
+     {
+      "name": "currency (D-646/D-1543)",
+      "result": "not-checked",
+      "basis": "published 0.1.0 (server.json); latest_released None (crates.io — crate 'maglia-mcp' does not exist); installed 0.1.0 (live surface version report, in-lane stdio probe 2026-12-14)"
+     }
+    ]
+   },
+   "install_state": "installed",
+   "published_official": false,
+   "asset_probes": {
+    "linux_bundle_live": null,
+    "windows_bundle_live": null,
+    "cargo_resolves": false,
+    "probed_at": "2026-12-14T20:02:28Z",
+    "basis": "live HTTPS probe by registry update lane 2026-12-14 (P4 fallback-addition pattern): crates.io API reports crate `maglia-mcp` does not exist"
+   },
+   "history": []
+  },
+  {
    "name": "ai.qompass/meister",
    "slug": "meister",
    "server_json_raw": "{\n  \"$schema\": \"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json\",\n  \"_meta\": {\n    \"io.modelcontextprotocol.registry/publisher-provided\": {\n      \"ai.qompass/identity\": {\n        \"about\": \"https://qompass.ai/about\",\n        \"contact\": \"mailto:map@qompass.ai\",\n        \"githubOrganization\": \"https://github.com/qompassai\",\n        \"mcpCatalog\": \"https://qompass.ai/solutions/mcp-servers/\",\n        \"publisher\": \"Qompass AI\"\n      },\n      \"ai.qompass/meister\": {\n        \"agentCard\": \".well-known/agent-card.json\",\n        \"packages\": \"cargo package entry added at 0.6.0 publication: identifier `meister` on crates.io, stdio transport.\"\n      }\n    }\n  },\n  \"description\": \"Qompass SFW game maker MCP: authoring and project state for SFW games, with a live lane gate.\",\n  \"name\": \"ai.qompass/meister\",\n  \"repository\": {\n    \"source\": \"github\",\n    \"url\": \"https://github.com/qompassai/meister\"\n  },\n  \"title\": \"Meister\",\n  \"version\": \"0.7.0\",\n  \"websiteUrl\": \"https://qompass.ai/solutions/meister/\",\n  \"packages\": [\n    {\n      \"registryType\": \"cargo\",\n      \"identifier\": \"meister\",\n      \"version\": \"0.7.0\",\n      \"transport\": {\n        \"type\": \"stdio\"\n      }\n    }\n  ]\n}\n",

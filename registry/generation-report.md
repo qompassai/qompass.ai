@@ -3,7 +3,7 @@
 - Snapshot id: `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47`
 - Generated at: 2026-12-14T03:22:31Z
 - Census tool: gunsmith 0.7.0
-- Entries published: 30
+- Entries published: 31
 
 ## Appearance gates (§4.2)
 
@@ -86,6 +86,10 @@
 - ai.qompass/maglia — windows bundle: withheld (no windows-x64 mcpb package in server.json)
 - ai.qompass/maglia — linux terminal (cargo): withheld (cargo identifier does not resolve at generation time)
 - ai.qompass/maglia — termux terminal (cargo): withheld (cargo identifier does not resolve at generation time)
+- ai.qompass/maglia-mcp — linux bundle: withheld (no linux-x64 mcpb package in server.json)
+- ai.qompass/maglia-mcp — windows bundle: withheld (no windows-x64 mcpb package in server.json)
+- ai.qompass/maglia-mcp — linux terminal (cargo): withheld (cargo identifier does not resolve at generation time)
+- ai.qompass/maglia-mcp — termux terminal (cargo): withheld (cargo identifier does not resolve at generation time)
 - ai.qompass/meister — linux bundle: withheld (no linux-x64 mcpb package in server.json)
 - ai.qompass/meister — windows bundle: withheld (no windows-x64 mcpb package in server.json)
 - ai.qompass/ontrack — linux bundle: withheld (no linux-x64 mcpb package in server.json)
@@ -161,6 +165,7 @@ Note: Terminal routes run the estate installer artefact (qompassai/qompass.ai v0
 | ai.qompass/lumen | — | — | command | — | command |
 | ai.qompass/lupin | — | — | command | — | command |
 | ai.qompass/maglia | — | — | — | — | — |
+| ai.qompass/maglia-mcp | — | — | — | — | — |
 | ai.qompass/meister | — | — | command | — | command |
 | ai.qompass/ontrack | — | — | — | — | — |
 | ai.qompass/periscope | — | — | command | — | command |
@@ -194,6 +199,7 @@ Note: Terminal routes run the estate installer artefact (qompassai/qompass.ai v0
 - ai.qompass/lumen: added — new entry in this snapshot
 - ai.qompass/lupin: added — new entry in this snapshot
 - ai.qompass/maglia: added — new entry in this snapshot
+- ai.qompass/maglia-mcp: added — new entry in this snapshot
 - ai.qompass/meister: added — new entry in this snapshot
 - ai.qompass/ontrack: added — new entry in this snapshot
 - ai.qompass/periscope: added — new entry in this snapshot
@@ -227,6 +233,7 @@ Note: Terminal routes run the estate installer artefact (qompassai/qompass.ai v0
 - ai.qompass/lumen: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/lupin: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/maglia: no card — no remote endpoint in server.json (stdio member) — no card generated
+- ai.qompass/maglia-mcp: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/meister: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/ontrack: no card — no remote endpoint in server.json (stdio member) — no card generated
 - ai.qompass/periscope: no card — no remote endpoint in server.json (stdio member) — no card generated
@@ -246,4 +253,4 @@ Note: Terminal routes run the estate installer artefact (qompassai/qompass.ai v0
 
 ## Change feed (A1)
 
-- /registry/changes.atom carries 30 entr(ies) for this snapshot.
+- /registry/changes.atom carries 31 entr(ies) for this snapshot.

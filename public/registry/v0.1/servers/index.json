@@ -135,6 +135,15 @@
    "versions": "/registry/v0.1/servers/maglia/versions"
   },
   {
+   "name": "ai.qompass/maglia-mcp",
+   "title": "Maglia MCP",
+   "description": "Maglia MCP is the MCP stdio wrapper for maglia, the Qompass AI estate's post-quantum VPN coordination plane. maglia-coord is an HTTP coordination service, not an MCP server; this wrapper fronts its enrol and data listeners for MCP clients and holds no CA key. It serves six tools: the signed netmap and audit chain read exactly as served, presence/schedule/audit-alert recording, and enrolment — gated by single-use Owner approval artefacts bound to the device's public-key fingerprints, with the git-held policy pin enforced by the coordinator.",
+   "version": "0.1.0",
+   "server_json": "/registry/v0.1/servers/maglia-mcp/server.json",
+   "entry": "/registry/v0.1/servers/maglia-mcp/entry.json",
+   "versions": "/registry/v0.1/servers/maglia-mcp/versions"
+  },
+  {
    "name": "ai.qompass/meister",
    "title": "Meister",
    "description": "Qompass SFW game maker MCP: authoring and project state for SFW games, with a live lane gate.",
