@@ -54,6 +54,7 @@ bin-features = ["ssr"]
 end2end-cmd = "npx playwright test"
 end2end-dir = "end2end"
 lib-features = ["hydrate"]
+lib-profile-release = "wasm-release"
 output-name = "qompass-ai"
 reload-port = 3001
 site-addr = "127.0.0.1:3000"
@@ -62,8 +63,17 @@ site-root = "target/site"
 style-file = "style/main.css"
 
 [profile.release]
-lto = "fat"
+opt-level = 3
+
+# Book split (Leptos, *Optimizing WASM Binary Size*, item 2): the WASM
+# lib builds under the size profile below, wired via lib-profile-release
+# in [package.metadata.leptos]; the server binary keeps the speed
+# profile above.
+[profile.wasm-release]
+inherits = "release"
 opt-level = "z"
+lto = true
+codegen-units = 1
 
 [build-dependencies]
 ammonia = "4"
