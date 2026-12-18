@@ -1,20 +1,16 @@
 use crate::pages::{
     about::About,
+    fiber_trainer::FiberTrainer,
     field_service::{FieldNoteDispatch, FieldNotes},
     home::Home,
     legal::Legal,
     light_show::{LightShow, LightShowTesters},
-    manuscript::ManuscriptDispatch,
-    mcp_pages::{McpDispatch, McpIndex},
     on_ai::OnAi,
     ontrack_privacy::OnTrackPrivacy,
     privacy::Privacy,
     project::ProjectDispatch,
     projects::Projects,
-    re_history::ReHistory,
     research::Research,
-    skills_pages::{SkillDispatch, SkillsIndex},
-    solution_groups::{AppsPage, McpServersPage, PackagesPage},
     tiger_style::{TigerStyle, TigerStyleDispatch},
 };
 use leptos::prelude::*;
@@ -37,14 +33,11 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                 />
                 <Stylesheet id="leptos" href="/pkg/qompass-ai.css" />
                 <AutoReload options=options.clone() />
-                <HydrationScripts options islands=true />
+                <HydrationScripts options />
                 <MetaTags />
             </head>
             <body>
                 <App />
-                <script src="/js/stepper.js" defer=true></script>
-                <script src="/js/search.js" defer=true></script>
-                <script src="/js/skills-search.js" defer=true></script>
             </body>
         </html>
     }
@@ -71,41 +64,12 @@ fn Header() -> impl IntoView {
                 </A>
                 <nav class="site-nav" aria-label="Primary">
                     <A href="/research">"Research"</A>
-                    <details class="nav-drop">
-                        <summary class="nav-drop-summary">"Solutions"</summary>
-                        <div class="nav-menu">
-                            <A href="/solutions">"All Solutions"</A>
-                            <A href="/solutions/apps">"Apps"</A>
-                            <A href="/solutions/mcp-servers">"MCP Registry"</A>
-                            <A href="/solutions/skills">"Skills Registry"</A>
-                            <A href="/solutions/packages">"Packages"</A>
-                        </div>
-                    </details>
+                    <A href="/solutions">"Solutions"</A>
                     <A href="/standards">"Standards"</A>
                     <A href="/analysis">"Analysis"</A>
                     <A href="/field-notes">"Field Notes"</A>
                     <A href="/about">"About"</A>
                 </nav>
-                <div class="site-search">
-                    <label class="site-search-label" for="site-search-input">"Search"</label>
-                    <input
-                        id="site-search-input"
-                        class="site-search-input"
-                        type="search"
-                        placeholder="Search solutions, packages, pages…"
-                        autocomplete="off"
-                        role="combobox"
-                        aria-expanded="false"
-                        aria-controls="site-search-results"
-                        aria-label="Search this site"
-                    />
-                    <ul
-                        id="site-search-results"
-                        class="site-search-results"
-                        role="listbox"
-                        hidden=true
-                    ></ul>
-                </div>
             </div>
         </header>
     }
@@ -228,24 +192,16 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/ontrack/privacy") view=OnTrackPrivacy />
                     <Route path=path!("/legal") view=Legal />
                     <Route path=path!("/solutions") view=Projects />
-                    <Route path=path!("/solutions/apps") view=AppsPage />
-                    <Route path=path!("/solutions/mcp-servers") view=McpServersPage />
-                    <Route path=path!("/solutions/packages") view=PackagesPage />
                     <Route path=path!("/light-show") view=LightShow />
                     <Route path=path!("/light-show/testers") view=LightShowTesters />
                     <Route path=path!("/field-notes") view=FieldNotes />
+                    <Route path=path!("/field-notes/trainer") view=FiberTrainer />
                     <Route path=path!("/field-notes/notes/:slug") view=FieldNoteDispatch />
                     <Route path=path!("/analysis") view=OnAi />
                     <Route path=path!("/standards") view=TigerStyle />
                     <Route path=path!("/standards/:slug") view=TigerStyleDispatch />
-                    <Route path=path!("/solutions/mcp") view=McpIndex />
-                    <Route path=path!("/solutions/skills") view=SkillsIndex />
-                    <Route path=path!("/solutions/skills/:name") view=SkillDispatch />
-                    <Route path=path!("/solutions/mcp/fathom/re-history") view=ReHistory />
-                    <Route path=path!("/solutions/mcp/:name") view=McpDispatch />
                     <Route path=path!("/solutions/:slug") view=ProjectDispatch />
                     <Route path=path!("/research") view=Research />
-                    <Route path=path!("/research/:slug") view=ManuscriptDispatch />
                 </Routes>
             </main>
             <Footer />

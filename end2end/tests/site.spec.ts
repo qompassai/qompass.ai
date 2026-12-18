@@ -41,32 +41,10 @@ test('home page loads with zero page errors and zero console errors', async ({ p
 
 test('solutions index links exactly the ready study pages', async ({ page }) => {
   await page.goto('/solutions');
-  // The designed .study-link set, in render order (src/pages/projects.rs):
-  // each fleet entry renders a StudyLink when a ready study page exists
-  // for its slug (content/projects/*.toml flagged ready — only phlow),
-  // else a GuideLink when a ready app guide exists and no study page
-  // claims the route (content/apps/*.toml flagged ready — vongola,
-  // volta, bunker, ghost, diver, light-show; phlow's guide is shadowed
-  // by its study page, fathom has neither). The light-show entry also
-  // carries the hardcoded "Visit the game →" link. Asserting the exact
-  // ordered href+text set fails if a designed link goes missing or
-  // changes target, or an undesigned one appears.
-  const expectedLinks: Array<[string, string]> = [
-    ['/solutions/vongola', 'How it works →'],
-    ['/solutions/volta', 'How it works →'],
-    ['/solutions/bunker', 'How it works →'],
-    ['/solutions/ghost', 'How it works →'],
-    ['/solutions/diver', 'How it works →'],
-    ['/solutions/phlow', 'Read the study →'],
-    ['/solutions/light-show', 'How it works →'],
-    ['/light-show', 'Visit the game →'],
-  ];
   const links = page.locator('.study-link a');
-  await expect(links).toHaveCount(expectedLinks.length);
-  for (const [index, [href, text]] of expectedLinks.entries()) {
-    await expect(links.nth(index)).toHaveAttribute('href', href);
-    await expect(links.nth(index)).toHaveText(text);
-  }
+  await expect(links).toHaveCount(2);
+  await expect(links.first()).toHaveAttribute('href', '/solutions/phlow');
+  await expect(links.nth(1)).toHaveAttribute('href', '/light-show');
   // Download boxes: four platforms per project. Projects with a real
   // binary URL recorded in content/downloads.toml render as links;
   // the rest stay disabled "Coming soon" spans.
@@ -213,22 +191,11 @@ test('about page closes with the Phaedrus coda', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-// Prerender redirect stubs (scripts/prerender.sh write_redirect)
-// exist only as files in dist/: the dev server has no route for them,
-// while production serves the stub with the same edge headers as every
-// other response. Stub addresses in ALL_ROUTES are therefore fetched
-// from the dist server (end2end/serve-dist.mjs, started by
-// playwright.config.ts) and asserted identically to the dev-server
-// routes — same status, same full header set.
-const DIST_URL = process.env.DIST_URL ?? 'http://127.0.0.1:3002';
-const STUB_ROUTES = new Set(['/contact']);
-
 const ALL_ROUTES = [
   '/',
   '/research',
   '/solutions',
   '/solutions/phlow',
-  '/solutions/skills',
   '/analysis',
   '/standards',
   '/standards/rust',
@@ -240,7 +207,7 @@ const ALL_ROUTES = [
 
 test('security headers are set on every route', async ({ request }) => {
   for (const route of ALL_ROUTES) {
-    const res = await request.get(STUB_ROUTES.has(route) ? `${DIST_URL}${route}` : route);
+    const res = await request.get(route);
     expect(res.status(), route).toBe(200);
     const h = res.headers();
     expect(h['strict-transport-security'], route).toContain('max-age=31536000');
@@ -301,12 +268,12 @@ test('no CSP violations on any route, including interactions', async ({ page }) 
   };
 
   await sweep('/', async () => {
-    // The workflow line is hydration-driven: it goes live only once
-    // the WASM bundle has instantiated and hydrated under the CSP,
-    // and choosing the served-skills stop then moves the readout well.
-    await page.waitForSelector('.wf.is-live', { timeout: 30_000 });
-    await page.getByRole('button', { name: /Stage 3 of 5: SKILLS OVER MCP/ }).click();
-    await expect(page.locator('.wf-well-mark')).toHaveText('03 · SKILLS OVER MCP');
+    // Quickstart is hydration-driven: the active chip moving proves the
+    // WASM bundle instantiated and hydrated under the CSP.
+    const chips = page.locator('.qs-chip');
+    await chips.nth(1).click();
+    await expect(chips.nth(1)).toHaveClass(/qs-chip-active/);
+    await page.locator('.qs-copy').click();
     await expect(page.locator('#qompass-hero')).toBeAttached();
   });
   await sweep('/research', async () => {
@@ -383,7 +350,7 @@ test('KaTeX renders hostile equation source inertly (trust: false)', async ({ pa
   expect(verdict).toBe('inert');
 });
 
-test('standards page renders the standing orders with 34 chapters', async ({ page }) => {
+test('standards page renders the standing orders with 17 chapters', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
   page.on('console', (message) => {
@@ -394,7 +361,7 @@ test('standards page renders the standing orders with 34 chapters', async ({ pag
   await page.goto('/standards');
   await expect(page.getByRole('heading', { name: 'Standards' })).toBeVisible();
   await expect(page.locator('.ts-subhead')).toHaveText('The orders the work is done under.');
-  await expect(page.locator('.ts-chapter')).toHaveCount(34);
+  await expect(page.locator('.ts-chapter')).toHaveCount(17);
   // A chapter expands in place (native details, no JS needed).
   const rust = page.locator('#chapter-rust');
   await expect(rust.locator('.ts-guide')).toBeHidden();
@@ -483,18 +450,14 @@ test('every flow link resolves to a live page', async ({ page, request }) => {
 });
 
 test('/on-ai is a noindex meta-refresh onto /analysis, and nothing says On AI', async ({ page, request }) => {
-  // The /on-ai stub is a prerender artefact (scripts/prerender.sh):
-  // it exists only in dist/, so the stub assertions run against the
-  // dist server; the refresh lands on dist's /analysis, and the
-  // "nothing says On AI" sweep below stays on the dev server.
-  const res = await request.get(`${DIST_URL}/on-ai`);
+  const res = await request.get('/on-ai');
   expect(res.status()).toBe(200);
   const body = await res.text();
   expect(body).toContain('<meta http-equiv="refresh" content="0; url=/analysis" />');
   expect(body).toContain('<link rel="canonical" href="https://qompass.ai/analysis" />');
   expect(body).toContain('<meta name="robots" content="noindex" />');
   expect(body).not.toContain('On AI');
-  await page.goto(`${DIST_URL}/on-ai`);
+  await page.goto('/on-ai');
   await expect(page).toHaveURL(/\/analysis\/?$/);
   await expect(page.getByRole('heading', { name: 'Analysis', exact: true })).toBeVisible();
   for (const route of ['/', '/analysis', '/standards', '/field-notes', '/research']) {
@@ -529,160 +492,4 @@ test('the flow pulse honors reduced motion; the static diagram stands alone', as
     }
     await context.close();
   }
-});
-
-const HOWTO_TITLES = [
-  'Design the learning before the game',
-  'Build it on your desk first',
-  'Shape it for Android',
-  'Sign it, and guard the key',
-  'Open the Play Console and claim the package name',
-  'Write the store listing',
-  'Clear the policy gauntlet',
-  'Run the testing tracks',
-  'Ship beyond Play',
-  'Ship, listen, and iterate',
-];
-
-test('light-show how-to: all ten steps read in order with JavaScript off', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto('/light-show');
-  const howto = page.locator('#how-to');
-  await expect(howto.getByRole('heading', { name: 'How to build an educational game for Android' })).toBeVisible();
-  await expect(howto.locator('.howto-title')).toHaveText(HOWTO_TITLES);
-  // Every panel open: practice, worked example, and checklist visible.
-  const panels = howto.locator('.howto-panel');
-  await expect(panels).toHaveCount(10);
-  for (let i = 0; i < 10; i++) {
-    await expect(panels.nth(i)).toBeVisible();
-    await expect(panels.nth(i).locator('.howto-example')).toBeVisible();
-    await expect(panels.nth(i).locator('.howto-checks')).toBeVisible();
-  }
-  // The enhancement-only controls stay out of the way.
-  await expect(howto.locator('.howto-tally')).toBeHidden();
-  await expect(howto.locator('.howto-nav').first()).toBeHidden();
-  // The how-to sits below the tester call to action, which is untouched.
-  const order = await page.evaluate(() => {
-    const cta = document.querySelector('a[href="/light-show/testers"]');
-    const section = document.getElementById('how-to');
-    return cta && section ? cta.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING : 0;
-  });
-  expect(order).toBeTruthy();
-  await context.close();
-});
-
-test('light-show how-to: accordion, prev/next, and the tally work once hydrated', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
-  });
-  await page.goto('/light-show');
-  const howto = page.locator('#how-to.is-enhanced');
-  await expect(howto).toBeAttached();
-  const panels = howto.locator('.howto-panel');
-  const toggles = howto.locator('.howto-toggle');
-  const tally = howto.locator('.howto-tally');
-  await expect(panels.nth(0)).toBeVisible();
-  for (let i = 1; i < 10; i++) await expect(panels.nth(i)).toBeHidden();
-  await expect(toggles.nth(0)).toHaveAttribute('aria-expanded', 'true');
-  await expect(tally).toHaveText('0 of 10 steps complete');
-
-  // Tick every box of step 1: the step completes and the tally moves.
-  const boxes = panels.nth(0).locator('input[type="checkbox"]');
-  const count = await boxes.count();
-  for (let i = 0; i < count; i++) await boxes.nth(i).check();
-  await expect(tally).toHaveText('1 of 10 steps complete');
-  await expect(howto.locator('.howto-step').nth(0)).toHaveClass(/is-done/);
-
-  // Next moves to step 2 and puts focus on its header.
-  await panels.nth(0).getByRole('button', { name: 'Next step →' }).click();
-  await expect(panels.nth(1)).toBeVisible();
-  await expect(panels.nth(0)).toBeHidden();
-  await expect(toggles.nth(1)).toBeFocused();
-  await expect(toggles.nth(1)).toHaveAttribute('aria-expanded', 'true');
-  await expect(toggles.nth(0)).toHaveAttribute('aria-expanded', 'false');
-
-  // Keyboard: Enter on the step-10 header opens it alone.
-  await toggles.nth(9).focus();
-  await page.keyboard.press('Enter');
-  await expect(panels.nth(9)).toBeVisible();
-  await expect(panels.nth(1)).toBeHidden();
-  await expect(panels.nth(9).getByRole('button', { name: 'Next step →' })).toHaveCount(0);
-  await panels.nth(9).getByRole('button', { name: '← Previous step' }).click();
-  await expect(panels.nth(8)).toBeVisible();
-  expect(errors).toEqual([]);
-});
-
-// — adversarial —
-
-test('light-show how-to: unticking undoes a step; partial ticks never count', async ({ page }) => {
-  await page.goto('/light-show');
-  const howto = page.locator('#how-to.is-enhanced');
-  await expect(howto).toBeAttached();
-  const tally = howto.locator('.howto-tally');
-  const first = howto.locator('.howto-panel').nth(0).locator('input[type="checkbox"]');
-  const count = await first.count();
-  for (let i = 0; i < count; i++) await first.nth(i).check();
-  await expect(tally).toHaveText('1 of 10 steps complete');
-  await first.nth(0).uncheck();
-  await expect(tally).toHaveText('0 of 10 steps complete');
-  // One box in each of steps 2 and 3: still nothing complete.
-  for (const step of [1, 2]) {
-    await howto.locator('.howto-toggle').nth(step).click();
-    await howto.locator('.howto-panel').nth(step).locator('input[type="checkbox"]').first().check();
-  }
-  await expect(tally).toHaveText('0 of 10 steps complete');
-  // Closing the open step leaves every panel closed, and ticks survive.
-  await howto.locator('.howto-toggle').nth(2).click();
-  await expect(howto.locator('.howto-panel:visible')).toHaveCount(0);
-  await howto.locator('.howto-toggle').nth(1).click();
-  await expect(howto.locator('.howto-panel').nth(1).locator('input[type="checkbox"]').first()).toBeChecked();
-});
-
-test('light-show how-to: ticking transmits and stores nothing', async ({ page }) => {
-  await page.goto('/light-show');
-  const howto = page.locator('#how-to.is-enhanced');
-  await expect(howto).toBeAttached();
-  await page.waitForLoadState('networkidle');
-  const requests: string[] = [];
-  page.on('request', (request) => requests.push(request.url()));
-  const boxes = howto.locator('.howto-panel').nth(0).locator('input[type="checkbox"]');
-  const count = await boxes.count();
-  for (let i = 0; i < count; i++) await boxes.nth(i).check();
-  await howto.getByRole('button', { name: 'Next step →' }).first().click();
-  await expect(howto.locator('.howto-tally')).toHaveText('1 of 10 steps complete');
-  await page.waitForTimeout(500);
-  expect(requests).toEqual([]);
-  const stored = await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]);
-  expect(stored).toEqual([0, 0, '']);
-  // A reload starts the walk over: nothing persisted.
-  await page.reload();
-  await expect(page.locator('#how-to.is-enhanced .howto-tally')).toHaveText('0 of 10 steps complete');
-});
-
-test('light-show how-to: fits a 390px phone with nothing past the edge', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/light-show');
-  const howto = page.locator('#how-to.is-enhanced');
-  await expect(howto).toBeAttached();
-  // Open every step in turn; no element or text run in the how-to may
-  // reach past the viewport (scrollWidth catches unbroken text too).
-  for (let i = 0; i < 10; i++) {
-    await howto.locator('.howto-toggle').nth(i).click();
-    const offenders = await page.evaluate(() => {
-      const width = document.documentElement.clientWidth;
-      return Array.from(document.querySelectorAll('#how-to *'))
-        .filter((el) => {
-          const rect = el.getBoundingClientRect();
-          return rect.width > 0 && (rect.right > width + 0.5 || rect.left < -0.5 || (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1));
-        })
-        .map((el) => `${el.tagName.toLowerCase()}.${el.className}`);
-    });
-    expect(offenders, `step ${i + 1}`).toEqual([]);
-  }
-  // Move buttons stay thumb-sized.
-  const prev = await howto.locator('.howto-panel').nth(9).getByRole('button', { name: '← Previous step' }).boundingBox();
-  expect(prev?.height ?? 0).toBeGreaterThanOrEqual(44);
 });

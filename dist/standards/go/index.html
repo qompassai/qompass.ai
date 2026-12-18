@@ -1,0 +1,607 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Qompass AI - navigating deep tech's murky waters. Post-quantum systems, agent runtimes, and deep-tech research."><!><link rel="modulepreload" href="/pkg/qompass-ai.js" crossorigin="sZzOjAbRkfkuAN155Q-p5g"><link rel="preload" href="/pkg/qompass-ai.wasm" as="fetch" type="application/wasm" crossorigin="sZzOjAbRkfkuAN155Q-p5g"><script type="module" nonce="sZzOjAbRkfkuAN155Q-p5g">(function (root, pkg_path, output_name, wasm_output_name) {
+	import(`${root}/${pkg_path}/${output_name}.js`)
+		.then(mod => {
+			mod.default({module_or_path: `${root}/${pkg_path}/${wasm_output_name}.wasm`}).then(() => {
+				mod.hydrate();
+			});
+		})
+})
+("", "pkg", "qompass-ai", "qompass-ai");</script><!--HEAD--><link id="leptos" rel="stylesheet" href="/pkg/qompass-ai.css"><title>Go Tiger Style reference - Qompass AI</title></head><body><header class="site-header"><div class="header-inner"><a href="/" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" class="brand-mark"><circle cx="24" cy="24" r="21" class="mark-ring"></circle><circle cx="24" cy="24" r="13.5" class="mark-orbit"></circle><polygon points="24,4 27,21 24,24 21,21" class="mark-north"></polygon><polygon points="44,24 27,27 24,24 27,21" class="mark-point"></polygon><polygon points="24,44 21,27 24,24 27,27" class="mark-point"></polygon><polygon points="4,24 21,21 24,24 21,27" class="mark-point"></polygon><circle cx="24" cy="24" r="2.4" class="mark-core"></circle></svg><span class="brand-word">QOMPASS <span class="brand-ai">AI</span></span></a><nav aria-label="Primary" class="site-nav"><a href="/research">Research</a><a href="/solutions">Solutions</a><a href="/standards" aria-current="page">Standards</a><a href="/analysis">Analysis</a><a href="/field-notes">Field Notes</a><a href="/about">About</a></nav></div></header><main><section class="page tiger-page"><p class="page-bearing">STANDING ORDERS — FULL REFERENCE</p><h1>Go — the full reference</h1><p class="ts-back"><a href="/standards">← The standing orders</a></p><div class="ts-guide">
+<h1>Tiger Style for Go</h1>
+<blockquote>
+<p><strong>Safety first. Performance second. Developer experience third.</strong></p>
+</blockquote>
+<p><strong>Guide version:</strong> 1.0<br>
+<strong>Primary target:</strong> Go 1.24+; module and toolchain versions recorded explicitly<br>
+<strong>Line-width review target:</strong> 100 columns, subject to the language formatter<br>
+<strong>Ordinary function review threshold:</strong> 70 physical source lines<br>
+<strong>Platform emphasis:</strong> Arch Linux; portable core with explicit OS adapters</p>
+<p>This guide follows the structure of your Lua guide while adapting contracts,
+errors, numbers, ownership, concurrency, tooling, and examples to Go.
+It remains usable as plain Markdown; the rich-documentation sections are
+optional and contain no required remote assets or executable scripts.</p>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#1-the-tiger-style-contract" rel="noopener noreferrer">The Tiger Style Contract</a></li>
+<li><a href="#2-language-and-runtime-assumptions" rel="noopener noreferrer">Language and Runtime Assumptions</a></li>
+<li><a href="#3-file-and-module-layout" rel="noopener noreferrer">File and Module Layout</a></li>
+<li><a href="#4-assertions-preconditions-and-postconditions" rel="noopener noreferrer">Assertions, Preconditions, and Postconditions</a></li>
+<li><a href="#5-bound-everything" rel="noopener noreferrer">Bound Everything</a></li>
+<li><a href="#6-control-flow" rel="noopener noreferrer">Control Flow</a></li>
+<li><a href="#7-error-handling" rel="noopener noreferrer">Error Handling</a></li>
+<li><a href="#8-absence-false-and-defaults" rel="noopener noreferrer">Absence, False, and Defaults</a></li>
+<li><a href="#9-numbers-counts-and-units" rel="noopener noreferrer">Numbers, Counts, and Units</a></li>
+<li><a href="#10-collections-and-data-shapes" rel="noopener noreferrer">Collections and Data Shapes</a></li>
+<li><a href="#11-state-and-mutation" rel="noopener noreferrer">State and Mutation</a></li>
+<li><a href="#12-function-design" rel="noopener noreferrer">Function Design</a></li>
+<li><a href="#13-scope" rel="noopener noreferrer">Scope</a></li>
+<li><a href="#14-resource-lifetime" rel="noopener noreferrer">Resource Lifetime</a></li>
+<li><a href="#15-memory-and-allocation" rel="noopener noreferrer">Memory and Allocation</a></li>
+<li><a href="#16-performance" rel="noopener noreferrer">Performance</a></li>
+<li><a href="#17-determinism" rel="noopener noreferrer">Determinism</a></li>
+<li><a href="#18-security" rel="noopener noreferrer">Security</a></li>
+<li><a href="#19-filesystem-safety" rel="noopener noreferrer">Filesystem Safety</a></li>
+<li><a href="#20-processes-and-shells" rel="noopener noreferrer">Processes and Shells</a></li>
+<li><a href="#21-concurrency-and-async-work" rel="noopener noreferrer">Concurrency and Async Work</a></li>
+<li><a href="#22-naming" rel="noopener noreferrer">Naming</a></li>
+<li><a href="#23-formatting" rel="noopener noreferrer">Formatting</a></li>
+<li><a href="#24-comments-and-documentation" rel="noopener noreferrer">Comments and Documentation</a></li>
+<li><a href="#25-dependencies" rel="noopener noreferrer">Dependencies</a></li>
+<li><a href="#26-language-specific-engineering" rel="noopener noreferrer">Language-Specific Engineering</a></li>
+<li><a href="#27-arch-linux-development" rel="noopener noreferrer">Arch Linux Development</a></li>
+<li><a href="#28-testing" rel="noopener noreferrer">Testing</a></li>
+<li><a href="#29-review-checklist" rel="noopener noreferrer">Review Checklist</a></li>
+<li><a href="#30-anti-patterns" rel="noopener noreferrer">Anti-Patterns</a></li>
+<li><a href="#31-reference-module" rel="noopener noreferrer">Reference Module</a></li>
+<li><a href="#32-images" rel="noopener noreferrer">Images</a></li>
+<li><a href="#33-html" rel="noopener noreferrer">HTML</a></li>
+<li><a href="#34-css" rel="noopener noreferrer">CSS</a></li>
+<li><a href="#35-svg-diagrams" rel="noopener noreferrer">SVG Diagrams</a></li>
+<li><a href="#36-video" rel="noopener noreferrer">Video</a></li>
+<li><a href="#37-javascript-in-documentation" rel="noopener noreferrer">JavaScript in Documentation</a></li>
+<li><a href="#38-mathematics-and-resource-models" rel="noopener noreferrer">Mathematics and Resource Models</a></li>
+<li><a href="#39-renderer-compatibility" rel="noopener noreferrer">Renderer Compatibility</a></li>
+<li><a href="#40-suggested-repository-layout" rel="noopener noreferrer">Suggested Repository Layout</a></li>
+<li><a href="#41-sources" rel="noopener noreferrer">Sources</a></li>
+</ol>
+<hr>
+<h2>1. The Tiger Style Contract</h2>
+<p>This is an independent language adaptation of the engineering philosophy in
+TigerBeetle's Tiger Style and the supplied <strong>Tiger Style for Lua, version 1.0</strong>.
+It is not an official TigerBeetle standard. The hierarchy is a project policy:</p>
+<ol>
+<li>Preserve correctness, invariants, resource bounds, and authority boundaries.</li>
+<li>Make resource use predictable and optimize measured costs.</li>
+<li>Make the implementation easy to read, review, test, and maintain.</li>
+</ol>
+<p>The implementation should reveal permitted inputs, failure outcomes, maximum
+work, mutable state, resource owners, and success postconditions. A compiler
+check is useful evidence, not a replacement for a runtime trust boundary.</p>
+<p><strong>MUST</strong> marks a safety requirement of this guide. <strong>SHOULD</strong> marks a default
+that may be changed with a documented reason. Language facts and project policy
+are deliberately separate. The 70-line function threshold and 100-column target
+are review aids; never damage idiomatic formatter output to satisfy a metric.</p>
+<p>At each public operation, record: <strong>input → validation → bounded computation →
+validated change → commit → cleanup</strong>. State precisely whether failure leaves
+state unchanged, partially updated, or requiring recovery.</p>
+<hr>
+<h2>2. Language and Runtime Assumptions</h2>
+<p>Declare the module's Go version, toolchain selection policy, GOOS/GOARCH, and
+whether cgo is required. Go 1.24 is this guide's minimum for traversal-resistant
+<code>os.Root</code> APIs; the reference algorithm itself needs no new OS APIs. A module's
+language version and a selected compiler version are related but distinct.
+Do not assume 64-bit <code>int</code>, goroutine scheduling order, or that cross-compilation
+means the result has been tested on the target. [G1, G2]</p>
+<hr>
+<h2>3. File and Module Layout</h2>
+<p>Keep packages cohesive and importable without starting background work. Use
+<code>cmd/&lt;program&gt;</code> for an executable and <code>internal/</code> for implementation boundaries.
+Group constants, types, constructors/validators, operations, and tests clearly.
+Avoid <code>init()</code> for network connections, hidden goroutines, or implicit global
+configuration. Prefer explicit construction with dependencies passed in.</p>
+<hr>
+<h2>4. Assertions, Preconditions, and Postconditions</h2>
+<p>Go has no built-in assertion statement. Use tests and explicit invariant checks;
+reserve <code>panic</code> for broken programmer contracts or irrecoverable internal state.
+Return an <code>error</code> for invalid requests, timeout, missing files, and exhaustion.
+Do not use <code>recover</code> to pretend a partially completed operation succeeded.
+Compile-time interface checks are useful, but do not validate external data.</p>
+<hr>
+<h2>5. Bound Everything</h2>
+<p>A count bound alone is not a complete resource budget. Bound item count,
+individual item size, nesting depth, cumulative bytes, concurrent work, waiting
+work, elapsed time, and retry amplification separately.</p>
+<table><thead><tr><th>Resource</th><th>Example policy</th><th>Exhaustion behavior</th></tr></thead><tbody>
+<tr><td>Input bytes</td><td>1 MiB before decoding</td><td>Reject before allocation grows further.</td></tr>
+<tr><td>Collection items</td><td>1,024</td><td>Return a capacity error.</td></tr>
+<tr><td>Nesting depth</td><td>32</td><td>Reject the structure.</td></tr>
+<tr><td>Active jobs</td><td>8</td><td>Admit to a bounded queue or reject.</td></tr>
+<tr><td>Queue entries</td><td>64</td><td>Apply backpressure; do not silently drop work.</td></tr>
+<tr><td>Attempts</td><td>3 total, within one deadline</td><td>Return the final classified failure.</td></tr>
+<tr><td>Captured output</td><td>256 KiB per stream</td><td>Stop capture and terminate or drain by policy.</td></tr>
+</tbody></table>
+<p>These values are examples, not universal defaults. Derive actual limits from
+workload and deployment budgets. Streaming, lazy evaluation, and asynchronous
+APIs do not automatically bound total consumption. Reject compressed data based
+on both compressed and expanded sizes. A long-lived service can have an open-ended
+lifetime while each iteration and its owned work remain bounded.</p>
+<p>Retries MUST require an idempotent operation or an idempotency mechanism.
+Use a shared deadline, bounded backoff, and an injected random source for jitter;
+never multiply independent retry policies invisibly across layers.</p>
+<hr>
+<h2>6. Control Flow</h2>
+<p>Use short error branches and the idiomatic early <code>return</code>. Keep switch cases
+explicit and validate unknown enum-like values: a named integer type can still
+hold other integers. Do not start a goroutine inside every iteration without
+bounded admission. Prefer an iterative parser for deep external structures and
+make all recursion budgets explicit.</p>
+<hr>
+<h2>7. Error Handling</h2>
+<p>Return <code>(value, error)</code> consistently; wrap with <code>%w</code> when callers should inspect
+a cause using <code>errors.Is</code> or <code>errors.As</code>. Do not compare human-readable messages.
+Document partial results and whether they are usable on error. Handle <code>Close</code>
+errors where writes or protocol completion can fail. A typed nil pointer stored
+in an <code>error</code> interface is not a nil interface. [G1]</p>
+<p>Avoid logging and returning the same error at every layer; choose a reporting
+owner and keep secrets out of wrapped context.</p>
+<hr>
+<h2>8. Absence, False, and Defaults</h2>
+<p>Document zero-value behavior. A nil slice, an empty slice, a nil map, and a
+missing key are distinct in relevant operations and encoders. A nil map can be
+read but cannot be assigned into. Use comma-ok lookup to distinguish absence
+from a present zero value. Use <code>*bool</code> or an explicit optional type when omitted
+and false need different meanings. A nil channel blocks send/receive forever;
+use that behavior only deliberately.</p>
+<hr>
+<h2>9. Numbers, Counts, and Units</h2>
+<p>Use <code>time.Duration</code> for durations and explicit units at serialization boundaries.
+Use fixed-width integers for wire fields, and <code>int</code> where an API requires lengths.
+Go arithmetic does not automatically return overflow errors. Check arithmetic
+before allocation or conversion; a cast is not validation. Prefer subtraction
+against remaining capacity over a potentially overflowing sum. Validate JSON
+number conversion rather than accepting an accidental <code>float64</code> approximation.</p>
+<hr>
+<h2>10. Collections and Data Shapes</h2>
+<p>Slices share backing arrays; passing a slice does not copy its elements. <code>append</code>
+may reuse or replace that storage, so document aliasing and ownership. Maps need
+synchronization for concurrent mutation/access. Bound both capacity and element
+payloads. Prefer typed structs over <code>map[string]any</code> for known schemas, while
+still validating decoded fields and rejecting unsupported variants.</p>
+<hr>
+<h2>11. State and Mutation</h2>
+<p>Confine state to one goroutine or protect it with a mutex/atomic protocol.
+Sending a pointer through a channel does not automatically transfer exclusive
+ownership; define who may mutate it after send. Commit derived results only if
+the request generation is still current. Keep configuration immutable after
+construction, or synchronize replacement of a complete configuration snapshot.</p>
+<hr>
+<h2>12. Function Design</h2>
+<p>Pass <code>context.Context</code> as the first parameter when an operation participates in
+cancellation/deadlines; do not store request contexts in long-lived structs.
+Take the narrowest useful interface at the consumer boundary. Avoid interfaces
+whose only purpose is to mirror a concrete type's every method. Use an options
+struct for complex construction and make zero values deliberate.</p>
+<hr>
+<h2>13. Scope</h2>
+<p>Keep variables near their use, and watch <code>:=</code> shadowing of an outer <code>err</code> or
+resource. Language-version changes to loop variables do not fix aliasing of
+pointers to shared objects. Pass captured task data explicitly where it clarifies
+ownership. Keep locks scoped tightly and avoid invoking unknown callbacks while
+holding a lock.</p>
+<hr>
+<h2>14. Resource Lifetime</h2>
+<p>After checking acquisition succeeded, register cleanup with <code>defer</code>. A defer
+inside a large loop runs at function return, not each iteration; use a small
+per-item function or explicit close. Do not copy a value containing a used mutex.
+An owner must close owned channels once; receivers should not close a producer's
+channel. <code>os.Exit</code> skips deferred cleanup, so return to the outer entry point
+when cleanup is required.</p>
+<hr>
+<h2>15. Memory and Allocation</h2>
+<p>Garbage collection does not bound queues or prevent goroutine leaks. Cap worker
+counts, channels, maps, response bodies, and buffer pools. A small subslice can
+retain a large backing allocation; clone a small retained result when justified.
+<code>sync.Pool</code> is a reuse optimization, not durable storage or a capacity guarantee.
+Check requested sizes before <code>make</code> and avoid retaining full request objects.</p>
+<hr>
+<h2>16. Performance</h2>
+<p>Profile with benchmarks, <code>pprof</code>, and allocation counts. Measure contention,
+queueing, and tail latency before rewriting a loop. Reuse buffers only when
+ownership and reset semantics are explicit. Avoid unbounded <code>io.ReadAll</code>; a
+limited reader plus a maximum-plus-one check can distinguish accepted input
+from truncation. Transport decompression needs its own expanded-byte budget.</p>
+<hr>
+<h2>17. Determinism</h2>
+<p>Map iteration order is not specified. Sort keys before canonical output instead
+of treating a particular encoder's current behavior as a universal rule. Inject
+clock and randomness interfaces for deterministic tests. Do not rely on goroutine
+completion order; assign sequence numbers or collect into stable indices.
+Use cryptographic randomness for security-sensitive values.</p>
+<hr>
+<h2>18. Security</h2>
+<p>Treat cgo, <code>unsafe</code>, reflection that bypasses intended contracts, plugins,
+external executables, and build directives as trust boundaries. Avoid publishing
+pprof/debug endpoints on an untrusted interface. Limit HTTP headers/bodies, set
+server/client timeouts, verify TLS normally, and protect against SSRF when URLs
+are supplied by callers. The race detector finds exercised races; it is not a
+proof that the program is race-free.</p>
+<hr>
+<h2>19. Filesystem Safety</h2>
+<p>Path normalization is not authorization. Reject embedded NUL where an API may
+truncate strings; define absolute/relative path, symlink, hard-link, and file-type
+policy. A <code>startsWith(root)</code> check is not containment. Under hostile concurrent
+filesystem changes, resolve relative to a trusted directory handle and use
+appropriate OS constraints, such as Linux <code>openat2</code> resolution flags where
+available; a <code>realpath</code> check followed by a separate open can race.</p>
+<p>Create sensitive files exclusively with restrictive permissions. For replacement,
+write a temporary file in the destination directory, check write/flush/close
+errors, then rename. Atomic replacement is not the same as crash durability;
+when required, sync the file and containing directory using the platform API.
+Preserve or intentionally change permissions and ownership. Never recursively
+remove an unvalidated path supplied by another process.
+On Go 1.24+, consider <code>os.OpenRoot</code> and its supported descriptor-relative methods
+for traversal-resistant access. <code>os.DirFS</code> alone does not confine symlink targets.
+<code>os.Root</code> still does not sandbox device files, <code>/proc</code>, or mount boundaries;
+choose an appropriate trusted root and file-type policy. Check the exact methods
+available in your selected Go version. [G2]</p>
+<hr>
+<h2>20. Processes and Shells</h2>
+<p>An argv API prevents shell parsing, not option injection or execution of an
+untrusted program. Choose the executable from trusted configuration; use <code>--</code>
+only where that tool documents it. Give cwd and environment an explicit policy.
+Consume stdout and stderr concurrently where necessary to avoid pipe deadlock,
+cap retained bytes, and distinguish exit status, signal, timeout, and launch
+failure. A nonempty stderr stream is not by itself a failed exit.</p>
+<p>A timeout MUST have a cleanup owner: stop the process, escalate by policy, drain
+or close pipes, and reap/join it. Killing one process does not necessarily stop
+its descendants. Treat POSIX process groups and Windows process ownership as
+separate platform implementations.
+Use <code>exec.CommandContext</code> with separate arguments. A context's default process
+cancellation is not a guarantee that descendants are killed or that pipe copying
+finishes immediately. Review <code>Cmd.Cancel</code> and <code>WaitDelay</code> for the chosen contract.
+Use a bounded writer instead of unlimited <code>Output</code>/<code>CombinedOutput</code> on hostile
+output, and always finish the command lifecycle with <code>Wait</code>. [G3]</p>
+<hr>
+<h2>21. Concurrency and Async Work</h2>
+<p>Contexts signal cancellation; they do not forcibly terminate arbitrary goroutines.
+Every worker needs a shutdown path and an owner that waits for completion.
+Bound work before launching goroutines, not only after they have started.
+Pair channel operations with cancellation where a peer can disappear, and close
+channels according to the sender-ownership rule.</p>
+<p>Use mutexes, channels, or well-defined atomics to establish happens-before
+relationships. A data race on a slice/interface header can be particularly
+serious; do not dismiss it because Go is garbage-collected. [G4]</p>
+<hr>
+<h2>22. Naming</h2>
+<p>Follow Go conventions: <code>MixedCaps</code>, short package names, and no underscores in
+ordinary identifiers. Exported identifiers start uppercase. Use <code>requestCount</code>
+and <code>payloadSizeBytes</code>; represent duration units in <code>time.Duration</code> internally.
+Use standard initialisms consistently, such as <code>HTTPClient</code> and <code>userID</code>.
+Short receiver names are idiomatic when their meaning stays obvious.</p>
+<hr>
+<h2>23. Formatting</h2>
+<p><code>gofmt</code> is authoritative, including its tabs. Do not force four spaces or a hard
+100-column wrap onto Go output. Keep conceptual lines readable through function
+and expression design. Use one reviewed import organizer if needed; formatting
+must not unexpectedly rewrite APIs. Keep generated files distinguishable and
+regenerate them from reviewed sources instead of hand-editing them.</p>
+<hr>
+<h2>24. Comments and Documentation</h2>
+<p>Write Go doc comments on exported symbols. State cancellation, concurrency,
+ownership, and zero-value guarantees. Document who closes channels and resources.
+Examples should show checked errors and cleanup. Do not use a comment to promise
+thread safety that depends on callers guessing an unstated lock discipline.</p>
+<hr>
+<h2>25. Dependencies</h2>
+<p>Commit <code>go.mod</code> and <code>go.sum</code>; review replacements and toolchain directives.
+Checksums verify resolved content, not suitability. Set proxy/private-module
+policy intentionally to avoid leaking private module paths. Pin development
+tools and audit <code>go generate</code> commands, which can execute arbitrary tools.
+Review cgo dependencies and their native ABI separately from Go modules.</p>
+<hr>
+<h2>26. Language-Specific Engineering</h2>
+<p>A Go review should explicitly inspect slice aliasing, interface nils, channel
+ownership, goroutine shutdown, error wrapping, and lock copying. Favor a small
+bounded worker model over an elaborate concurrency abstraction. A function
+returning on context cancellation may still owe cleanup; define when the caller
+can safely release buffers used by the operation.</p>
+<hr>
+<h2>27. Arch Linux Development</h2>
+<p>Use a supported Arch installation and a coherent full-system update; avoid
+partial upgrades. Prefer distribution packages where they meet the declared
+toolchain contract. Pin project versions separately when Arch's rolling version
+moves beyond that contract. Review AUR <code>PKGBUILD</code>, sources, checksums, and hooks.
+Build as an ordinary user; never use <code>sudo</code> for project package managers.</p>
+<p>Keep configuration, caches, state, and temporary runtime files in their proper
+XDG locations when writing user applications. Honor explicit overrides; avoid
+assuming the current directory is trusted. Do not put credentials in a repo,
+build cache, environment dump, or command line. The commands below are validation
+recipes, not automatic installation scripts. Run project build code only after
+reviewing the repository and its dependencies.</p>
+<pre><code>go version
+gofmt -w examples/bounded_sum.go
+GOTOOLCHAIN=local go run examples/bounded_sum.go
+# In a reviewed module:
+go vet ./...
+go test ./...
+go test -race ./...
+go test -bench=. -benchmem ./...
+</code></pre>
+<p>Use <code>GOTOOLCHAIN=local</code> when CI must fail rather than automatically obtain a
+new compiler. Race builds require a supported platform/toolchain configuration.</p>
+<hr>
+<h2>28. Testing</h2>
+<p>Use table-driven boundary tests and Go fuzz targets for parsers. Test malformed
+input, cancellation before and during work, full queues, closed channels, blocked
+peers, partial I/O, and shutdown joins. Run race tests on exercised concurrent
+paths. Do not depend on sleeps for deterministic ordering: use synchronization
+or a controlled clock. Keep fuzz input size bounded before expensive decoding.</p>
+<hr>
+<h2>29. Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+The compiler/runtime, platform, and supported build modes are explicit.</li>
+<li><input disabled="" type="checkbox">
+External bytes are bounded before decoding and shape validation.</li>
+<li><input disabled="" type="checkbox">
+Assertions diagnose bugs; external rejection survives release settings.</li>
+<li><input disabled="" type="checkbox">
+Numeric domain, units, conversion, and overflow policy are documented.</li>
+<li><input disabled="" type="checkbox">
+Collections have both count and byte budgets.</li>
+<li><input disabled="" type="checkbox">
+Ownership and borrowing are clear on success and every failure path.</li>
+<li><input disabled="" type="checkbox">
+State is committed only after validation, or partial mutation is documented.</li>
+<li><input disabled="" type="checkbox">
+Cancellation stops or joins owned work; a timeout is not mistaken for cleanup.</li>
+<li><input disabled="" type="checkbox">
+Stale asynchronous results cannot mutate a newer generation of state.</li>
+<li><input disabled="" type="checkbox">
+Paths use a stated symlink and race policy; string prefixes are not containment.</li>
+<li><input disabled="" type="checkbox">
+Processes have explicit argv, cwd, environment, deadlines, and output bounds.</li>
+<li><input disabled="" type="checkbox">
+Secrets are absent from logs, command arguments, build outputs, and fixtures.</li>
+<li><input disabled="" type="checkbox">
+Dependencies and build hooks have been reviewed and versions recorded.</li>
+<li><input disabled="" type="checkbox">
+Ordering, clocks, locale, and randomness are explicit where reproducibility matters.</li>
+<li><input disabled="" type="checkbox">
+Boundary, exhaustion, cleanup, and production-mode behavior are tested.</li>
+<li><input disabled="" type="checkbox">
+Ordinary functions are reviewed near 70 lines; formatting uses one tool.</li>
+<li><input disabled="" type="checkbox">
+Exceptions to this guide name an owner, reason, evidence, and review date.</li>
+</ul>
+<hr>
+<h2>30. Anti-Patterns</h2>
+<table><thead><tr><th>Avoid</th><th>Prefer</th></tr></thead><tbody>
+<tr><td>Goroutine per unbounded input item</td><td>Bounded workers and admission.</td></tr>
+<tr><td>Defer thousands of closes in one loop</td><td>Per-iteration ownership.</td></tr>
+<tr><td>A typed nil <code>error</code> value</td><td>An actual nil interface on success.</td></tr>
+<tr><td>Shared map writes without synchronization</td><td>One owner or a locking protocol.</td></tr>
+<tr><td><code>panic</code> for malformed external data</td><td>A meaningful error return.</td></tr>
+<tr><td><code>os.DirFS</code> called a filesystem sandbox</td><td>A stated root and OS access policy.</td></tr>
+</tbody></table>
+<hr>
+<h2>31. Reference Module</h2>
+<p>The reference computes a total from at most <strong>1,024 nonnegative integers</strong>,
+with a maximum total of <strong>1,000,000</strong>. It validates count first, then visits
+elements in order, returning the first element/budget error encountered. It
+uses <code>value &gt; maximum - total</code> before addition. The input remains unchanged;
+no partial successful result is published. A caller must not mutate borrowed
+input concurrently. The decoded container already exists: upstream byte parsing
+needs its own byte, allocation, and depth limits.</p>
+<p>Time is O(n) with n &lt;= 1,024 for the admitted arithmetic loop. Auxiliary
+accumulator state is constant-sized; runtime representation, input storage,
+validation overhead, and the bundled test fixtures are separate costs.</p>
+<p>Complete source: <a href="examples/bounded_sum.go" rel="noopener noreferrer">examples/bounded_sum.go</a>. Run instructions and actual validation
+results are in the collection README and VALIDATION.md. This is a deliberately
+small reference for arithmetic/contracts, not a claim to implement the file,
+process, or async policies described elsewhere.</p>
+<pre><code>package main
+
+import (
+	"errors"
+	"fmt"
+)
+
+const itemCountMax = 1024
+const totalMax int64 = 1_000_000
+
+var (
+	errTooManyItems  = errors.New("item count exceeds limit")
+	errInvalidItem   = errors.New("expected a nonnegative integer")
+	errTotalExceeded = errors.New("total exceeds limit")
+)
+
+// boundedSum borrows input, which must not be mutated concurrently.
+// It allocates no result buffer and returns no partial result on failure.
+func boundedSum(input []int64) (int64, error) {
+	if len(input) &gt; itemCountMax {
+		return 0, errTooManyItems
+	}
+	var total int64
+	for _, value := range input {
+		if value &lt; 0 {
+			return 0, errInvalidItem
+		}
+		if value &gt; totalMax-total {
+			return 0, errTotalExceeded
+		}
+		total += value
+	}
+	return total, nil
+}
+
+func main() {
+	cases := []struct {
+		input []int64
+		want  int64
+		err   error
+	}{
+		{nil, 0, nil},
+		{[]int64{1}, 1, nil},
+		{[]int64{999_999, 1}, totalMax, nil},
+		{make([]int64, itemCountMax), 0, nil},
+		{make([]int64, itemCountMax+1), 0, errTooManyItems},
+		{[]int64{-1}, 0, errInvalidItem},
+		{[]int64{1_000_001}, 0, errTotalExceeded},
+		{[]int64{totalMax, 1}, 0, errTotalExceeded},
+		{[]int64{1&lt;&lt;63 - 1}, 0, errTotalExceeded},
+	}
+	for i, tc := range cases {
+		got, err := boundedSum(tc.input)
+		if got != tc.want || !errors.Is(err, tc.err) {
+			panic(fmt.Sprintf("case %d: got (%d, %v)", i, got, err))
+		}
+	}
+	fmt.Printf("Go: %d cases passed\n", len(cases))
+}
+</code></pre>
+<hr>
+<h2>32. Images</h2>
+<p>Use images only when they explain a relationship better than text. Give each
+image descriptive alternative text and ship the asset in the same repository.
+Prefer a static SVG for precise diagrams and WebP/PNG for screenshots. Strip
+private metadata and credentials from screenshots before publication.</p>
+<p>A linked image must exist. This guide does not contain placeholder image links;
+the optional image syntax below is a template for a future real asset:</p>
+<pre><code>![Owned resources and their cleanup paths](assets/resource-lifetime.svg)
+</code></pre>
+<p>Keep the contract available as prose so an image failure cannot hide a rule.</p>
+<hr>
+<h2>33. HTML</h2>
+<p>Use semantic Markdown first. Native disclosure widgets provide a useful
+progressive enhancement without scripts:</p>
+<details>
+<summary><strong>Failure contract</strong></summary>
+<p>A failure result identifies whether the operation committed state. Resource
+cleanup has one owner, and cleanup errors follow a documented reporting policy.</p>
+</details>
+<p>Do not embed unsanitized user HTML. A trusted documentation renderer is a separate
+execution environment from the application being documented.</p>
+<hr>
+<h2>34. CSS</h2>
+<p>Styling must not carry meaning that disappears when CSS is removed. Use a local
+stylesheet in a controlled documentation site; GitHub-style renderers may strip
+it. Maintain readable contrast, keyboard focus visibility, and a printable view.</p>
+<pre><code>.tiger-note {
+    border-inline-start: 0.25rem solid #087ea4;
+    padding-inline-start: 1rem;
+}
+@media print {
+    .tiger-interactive { display: none; }
+}
+</code></pre>
+<p>This is an illustrative stylesheet, not active content required by this guide.
+Avoid remote fonts, trackers, and styles merely to present a coding standard.</p>
+<hr>
+<h2>35. SVG Diagrams</h2>
+<p>For architecture drawings, use static SVG with a title, description, explicit
+view box, and no scripts or external resource loads. Treat an untrusted SVG as
+active document content until sanitized. Store actual assets alongside the guide.</p>
+<p>The ownership diagram should show the resource's creator, current owner,
+transfer point, and success/error/cancellation cleanup paths. A straight sequence
+of labels is better expressed in prose than a large decorative diagram.</p>
+<hr>
+<h2>36. Video</h2>
+<p>Videos can demonstrate debugging or a formatter workflow; they must not be the
+only source of a rule. Provide a transcript or accompanying steps, playback
+controls, captions where practical, and a link fallback. Do not autoplay.</p>
+<p>The following is a template, not a claim that media files are bundled:</p>
+<pre><code>&lt;video controls preload="none"&gt;
+  &lt;source src="assets/debugging.webm" type="video/webm"&gt;
+  &lt;a href="assets/debugging.webm"&gt;Open the debugging demonstration&lt;/a&gt;
+&lt;/video&gt;
+</code></pre>
+<p>Verify the files exist before enabling this markup in a published page.</p>
+<hr>
+<h2>37. JavaScript in Documentation</h2>
+<p>Documentation does not require JavaScript. Prefer <code>&lt;details&gt;</code> for disclosure
+and plain links for navigation. If a trusted site adds interactivity, keep scripts
+local, apply an appropriate Content Security Policy, and validate DOM lookups.
+Insert untrusted text using <code>textContent</code>, not <code>innerHTML</code>; avoid inline event
+handlers and dynamic evaluation. The full standard must remain readable with
+scripts disabled. No executable scripts are embedded in this guide.</p>
+<hr>
+<h2>38. Mathematics and Resource Models</h2>
+<p>Use mathematics to state a checkable contract, with a prose fallback.
+For a zero-based slice of <code>length</code> elements, a range starting at <code>offset</code> and
+containing <code>count</code> elements is valid when:</p>
+<p>$$
+0 \leq offset \leq length,\qquad 0 \leq count \leq length-offset.
+$$</p>
+<p>Check <code>offset &lt;= length</code> before subtracting. This avoids an overflowing
+<code>offset + count</code> test and allows an empty range at the end.</p>
+<p>For admission control with at most $J$ active jobs and $Q$ queued jobs:</p>
+<p>$$
+M_{retained} \leq M_{base} + J M_{job,max} + Q M_{queued,max} + M_{cache,max}.
+$$</p>
+<p>Count parser expansion, allocator overhead, stacks, and runtime overhead in
+real budgets; this model only covers the categories explicitly included.
+For a measured latency budget, distinguish queue wait, I/O, compute, and commit.
+No equation here is a hard-real-time guarantee.</p>
+<hr>
+<h2>39. Renderer Compatibility</h2>
+<table><thead><tr><th>Feature</th><th>Plain Markdown reader</th><th>GitHub-style host</th><th>Controlled docs site</th></tr></thead><tbody>
+<tr><td>Text, tables, fenced code</td><td>Text remains useful</td><td>Supported with GFM tables</td><td>Supported</td></tr>
+<tr><td>Relative links/images</td><td>Host-dependent</td><td>Supported when assets exist</td><td>Supported</td></tr>
+<tr><td><code>&lt;details&gt;</code></td><td>May display markup</td><td>Usually supported</td><td>Supported</td></tr>
+<tr><td>SVG, video</td><td>Link/text fallback</td><td>Sanitized or restricted</td><td>Policy-dependent</td></tr>
+<tr><td>CSS and JavaScript</td><td>Not needed</td><td>Often removed</td><td>Optional, trusted only</td></tr>
+<tr><td>Mathematics</td><td>Source remains readable</td><td>Host extension</td><td>Math renderer needed</td></tr>
+</tbody></table>
+<p>The shared contract and language examples remain understandable without rich
+rendering. No renderer is instructed to enable untrusted scripts. Internal table
+of contents links follow ordinary GitHub heading anchors.</p>
+<hr>
+<h2>40. Suggested Repository Layout</h2>
+<p>A minimal repository can place this guide at <code>docs/TIGER_STYLE_GO.md</code>,
+production code in its language-appropriate source directory, and boundary tests
+alongside that code. Keep development-tool configuration, dependency pins, and
+CI checks under version control. Optional real media belongs in <code>docs/assets/</code>.</p>
+<p>In this downloadable collection, the guide is at the archive root and its
+reference source is <code>examples/bounded_sum.go</code>. Relative links work when the archive is extracted
+as a whole. No image/video files are required. Treat the example as a teaching
+module and adapt its file/package layout before adding it to a production repo.</p>
+<p>Keep generated binaries, caches, virtual environments, credentials, and test
+scratch directories out of version control. Record tool versions in CI logs,
+with environment values redacted.</p>
+<hr>
+<h2>41. Sources</h2>
+<p>The supplied <strong>TIGER_STYLE_LUA(8).md</strong>, version 1.0, supplies the document
+structure and engineering priorities. Its language-specific rules are adapted,
+not mechanically renamed. Primary conceptual source:
+<a href="https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md" rel="noopener noreferrer">TigerBeetle Tiger Style</a>.</p>
+<p>Language/tool references (reviewed 2026-09-23; use documentation matching your
+pinned version):</p>
+<ul>
+<li><strong>[G1]</strong> <a href="https://go.dev/ref/spec" rel="noopener noreferrer">Go specification</a></li>
+<li><strong>[G2]</strong> <a href="https://go.dev/blog/osroot" rel="noopener noreferrer">Go traversal-resistant file APIs</a></li>
+<li><strong>[G3]</strong> <a href="https://pkg.go.dev/os/exec" rel="noopener noreferrer">Go os/exec package</a></li>
+<li><strong>[G4]</strong> <a href="https://go.dev/ref/mem" rel="noopener noreferrer">Go memory model</a></li>
+<li><strong>[G5]</strong> <a href="https://go.dev/ref/mod" rel="noopener noreferrer">Go module reference</a></li>
+<li><strong>[G6]</strong> <a href="https://go.dev/doc/effective_go" rel="noopener noreferrer">Effective Go and formatting</a></li>
+</ul>
+<p>The numeric limits, naming choices, function-size review threshold, and example
+API are this guide's policy choices, not claims that the language specification
+mandates them. Toolchain validation scope is recorded in <a href="VALIDATION.md" rel="noopener noreferrer">VALIDATION.md</a>.</p>
+<hr>
+<h1>Compact Tiger Style Go Card</h1>
+<details>
+<summary><strong>Open the condensed rules</strong></summary>
+<p><strong>Safety:</strong> validate at trust boundaries; distinguish absence and failure; bound
+work and storage; expose units; make ownership explicit; preserve invariants
+through errors and cancellation; keep privileged operations narrow.</p>
+<p><strong>Performance:</strong> model capacities first; batch expensive work; profile realistic
+loads; account for allocation and retention; keep hot paths simple and defined.</p>
+<p><strong>Developer experience:</strong> follow Go's conventions and one pinned formatter;
+keep contracts visible; use precise types without confusing them with runtime
+validation; test boundaries and cleanup; document justified exceptions.</p>
+</details>
+<p><strong>Final rule:</strong> a reviewer should be able to identify the program's limits,
+invariants, state transitions, resource owners, failure behavior, and external
+capabilities without reverse-engineering hidden conventions.</p>
+</div><p class="ts-back"><a href="/standards">← The standing orders</a></p></section></main><footer class="site-footer"><div class="footer-inner"><p class="footer-line">© 2026 Qompass AI. All rights reserved.</p><p class="footer-social"><a class="social-link" href="https://orcid.org/0000-0002-0302-4812" rel="me" aria-label="ORCID"><svg class="social-icon icon-orcid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a class="social-link" href="https://github.com/qompassai" rel="me" aria-label="GitHub"><svg class="social-icon icon-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a class="social-link" href="https://huggingface.co/qompass" rel="me" aria-label="Hugging Face"><svg class="social-icon icon-huggingface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"></path></svg></a><a class="social-link" href="https://www.youtube.com/@QompassAI" rel="me" aria-label="YouTube"><svg class="social-icon icon-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a class="social-link" href="https://opencollective.com/qompassai" rel="me" aria-label="Open Collective"><svg class="social-icon icon-opencollective" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"></path></svg></a></p><p class="footer-note"><a href="/about#identity">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/legal">Legal</a></p></div></footer></body></html><script nonce="sZzOjAbRkfkuAN155Q-p5g">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="sZzOjAbRkfkuAN155Q-p5g">__INCOMPLETE_CHUNKS=[];</script>

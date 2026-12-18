@@ -1,0 +1,1536 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Qompass AI - navigating deep tech's murky waters. Post-quantum systems, agent runtimes, and deep-tech research."><!><link rel="modulepreload" href="/pkg/qompass-ai.js" crossorigin="2Sflf705zoNlzFvnGqXlFQ"><link rel="preload" href="/pkg/qompass-ai.wasm" as="fetch" type="application/wasm" crossorigin="2Sflf705zoNlzFvnGqXlFQ"><script type="module" nonce="2Sflf705zoNlzFvnGqXlFQ">(function (root, pkg_path, output_name, wasm_output_name) {
+	import(`${root}/${pkg_path}/${output_name}.js`)
+		.then(mod => {
+			mod.default({module_or_path: `${root}/${pkg_path}/${wasm_output_name}.wasm`}).then(() => {
+				mod.hydrate();
+			});
+		})
+})
+("", "pkg", "qompass-ai", "qompass-ai");</script><!--HEAD--><link id="leptos" rel="stylesheet" href="/pkg/qompass-ai.css"><title>Lua Tiger Style reference - Qompass AI</title></head><body><header class="site-header"><div class="header-inner"><a href="/" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" class="brand-mark"><circle cx="24" cy="24" r="21" class="mark-ring"></circle><circle cx="24" cy="24" r="13.5" class="mark-orbit"></circle><polygon points="24,4 27,21 24,24 21,21" class="mark-north"></polygon><polygon points="44,24 27,27 24,24 27,21" class="mark-point"></polygon><polygon points="24,44 21,27 24,24 27,27" class="mark-point"></polygon><polygon points="4,24 21,21 24,24 21,27" class="mark-point"></polygon><circle cx="24" cy="24" r="2.4" class="mark-core"></circle></svg><span class="brand-word">QOMPASS <span class="brand-ai">AI</span></span></a><nav aria-label="Primary" class="site-nav"><a href="/research">Research</a><a href="/solutions">Solutions</a><a href="/standards" aria-current="page">Standards</a><a href="/analysis">Analysis</a><a href="/field-notes">Field Notes</a><a href="/about">About</a></nav></div></header><main><section class="page tiger-page"><p class="page-bearing">STANDING ORDERS — FULL REFERENCE</p><h1>Lua — the full reference</h1><p class="ts-back"><a href="/standards">← The standing orders</a></p><div class="ts-guide">
+
+<h1>Tiger Style for Lua</h1>
+<blockquote>
+<p><strong>Safety first. Performance second. Developer experience third.</strong></p>
+</blockquote>
+<p><strong>Version:</strong> 1.0<br>
+<strong>Primary targets:</strong> Lua 5.4+, LuaJIT, Neovim Lua, embedded Lua<br>
+<strong>Recommended maximum line width:</strong> 100 columns<br>
+<strong>Recommended ordinary function review threshold:</strong> 70 lines</p>
+<div>
+<p>This guide applies Tiger Style engineering ideas to Lua without pretending that
+Lua is Zig. Lua is dynamically typed, garbage-collected, highly embeddable, and
+intentionally permissive. Tiger Style Lua therefore emphasizes explicit runtime
+contracts, bounded work, narrow data shapes, disciplined resource ownership,
+predictable mutation, direct process APIs, deterministic behavior, and testing
+at boundaries.</p>
+</div>
+<div>
+  <div><strong>1. Safety</strong><br><span>Correctness, invariants, bounds, ownership.</span></div>
+  <div><strong>2. Performance</strong><br><span>Predictable resource use, batching, measured hot paths.</span></div>
+  <div><strong>3. Developer Experience</strong><br><span>Clarity, reviewability, maintainability, tooling.</span></div>
+</div>
+<hr>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#1-the-tiger-style-contract" rel="noopener noreferrer">The Tiger Style Contract</a></li>
+<li><a href="#2-lua-runtime-assumptions" rel="noopener noreferrer">Lua Runtime Assumptions</a></li>
+<li><a href="#3-file-and-module-layout" rel="noopener noreferrer">File and Module Layout</a></li>
+<li><a href="#4-assertions-preconditions-and-postconditions" rel="noopener noreferrer">Assertions, Preconditions, and Postconditions</a></li>
+<li><a href="#5-bound-everything" rel="noopener noreferrer">Bound Everything</a></li>
+<li><a href="#6-control-flow" rel="noopener noreferrer">Control Flow</a></li>
+<li><a href="#7-error-handling" rel="noopener noreferrer">Error Handling</a></li>
+<li><a href="#8-nil-false-and-defaults" rel="noopener noreferrer">Nil, False, and Defaults</a></li>
+<li><a href="#9-numbers-integers-counts-and-units" rel="noopener noreferrer">Numbers, Integers, Counts, and Units</a></li>
+<li><a href="#10-tables" rel="noopener noreferrer">Tables</a></li>
+<li><a href="#11-state-and-mutation" rel="noopener noreferrer">State and Mutation</a></li>
+<li><a href="#12-function-design" rel="noopener noreferrer">Function Design</a></li>
+<li><a href="#13-scope" rel="noopener noreferrer">Scope</a></li>
+<li><a href="#14-resource-lifetime" rel="noopener noreferrer">Resource Lifetime</a></li>
+<li><a href="#15-memory-and-allocation" rel="noopener noreferrer">Memory and Allocation</a></li>
+<li><a href="#16-performance" rel="noopener noreferrer">Performance</a></li>
+<li><a href="#17-determinism" rel="noopener noreferrer">Determinism</a></li>
+<li><a href="#18-security" rel="noopener noreferrer">Security</a></li>
+<li><a href="#19-filesystem-safety" rel="noopener noreferrer">Filesystem Safety</a></li>
+<li><a href="#20-processes-and-shells" rel="noopener noreferrer">Processes and Shells</a></li>
+<li><a href="#21-coroutines-and-async-work" rel="noopener noreferrer">Coroutines and Async Work</a></li>
+<li><a href="#22-naming" rel="noopener noreferrer">Naming</a></li>
+<li><a href="#23-formatting" rel="noopener noreferrer">Formatting</a></li>
+<li><a href="#24-comments-and-documentation" rel="noopener noreferrer">Comments and Documentation</a></li>
+<li><a href="#25-dependencies" rel="noopener noreferrer">Dependencies</a></li>
+<li><a href="#26-neovim-lua" rel="noopener noreferrer">Neovim Lua</a></li>
+<li><a href="#27-arch-linux-development" rel="noopener noreferrer">Arch Linux Development</a></li>
+<li><a href="#28-testing" rel="noopener noreferrer">Testing</a></li>
+<li><a href="#29-review-checklist" rel="noopener noreferrer">Review Checklist</a></li>
+<li><a href="#30-anti-patterns" rel="noopener noreferrer">Anti-Patterns</a></li>
+<li><a href="#31-reference-module" rel="noopener noreferrer">Reference Module</a></li>
+<li><a href="#32-images" rel="noopener noreferrer">Images</a></li>
+<li><a href="#33-html" rel="noopener noreferrer">HTML</a></li>
+<li><a href="#34-css" rel="noopener noreferrer">CSS</a></li>
+<li><a href="#35-svg-diagrams" rel="noopener noreferrer">SVG Diagrams</a></li>
+<li><a href="#36-video" rel="noopener noreferrer">Video</a></li>
+<li><a href="#37-javascript" rel="noopener noreferrer">JavaScript</a></li>
+<li><a href="#38-latex-and-mathematics" rel="noopener noreferrer">LaTeX and Mathematics</a></li>
+<li><a href="#39-renderer-compatibility" rel="noopener noreferrer">Renderer Compatibility</a></li>
+<li><a href="#40-suggested-repository-layout" rel="noopener noreferrer">Suggested Repository Layout</a></li>
+<li><a href="#41-sources" rel="noopener noreferrer">Sources</a></li>
+</ol>
+<hr>
+<h2>1. The Tiger Style Contract</h2>
+<p>Tiger Style is not merely formatting. It is a hierarchy of engineering
+priorities.</p>
+<p>[
+\boxed{\text{Safety} ;&gt;; \text{Performance} ;&gt;; \text{Developer Experience}}
+]</p>
+<p>When goals conflict:</p>
+<ol>
+<li>Do not sacrifice an invariant for convenience.</li>
+<li>Do not permit unbounded behavior for a small performance improvement.</li>
+<li>Do not hide failure merely to make an API look simpler.</li>
+<li>Do not optimize code whose correctness model is unclear.</li>
+<li>Do not add abstraction when explicit code is safer to audit.</li>
+</ol>
+<h3>The working principle</h3>
+<blockquote>
+<p>Make invalid states hard to construct, easy to detect, and impossible to
+silently preserve.</p>
+</blockquote>
+<h3>A Tiger Style Lua function should make these questions easy to answer</h3>
+<ul>
+<li>What inputs are permitted?</li>
+<li>What inputs are rejected?</li>
+<li>What is the maximum amount of work?</li>
+<li>What state may change?</li>
+<li>Who owns each resource?</li>
+<li>What happens on failure?</li>
+<li>Which postconditions must be true when the function returns?</li>
+<li>Can asynchronous state become stale?</li>
+<li>Is output deterministic?</li>
+<li>What external capability does this code invoke?</li>
+</ul>
+<hr>
+<h2>2. Lua Runtime Assumptions</h2>
+<p>Lua implementations differ.</p>
+<p>Do not write a module that silently assumes one of these unless the project
+declares it:</p>
+<ul>
+<li>Lua 5.1</li>
+<li>Lua 5.2</li>
+<li>Lua 5.3</li>
+<li>Lua 5.4+</li>
+<li>LuaJIT</li>
+<li>Neovim's Lua environment</li>
+<li>OpenResty</li>
+<li>an embedded Lua runtime</li>
+</ul>
+<pre><code>local M = {}
+
+M.runtime = {
+    lua_version = _VERSION,
+    has_jit = type(jit) == "table",
+    has_neovim = type(vim) == "table",
+}
+
+return M
+</code></pre>
+<h3>Runtime-sensitive areas</h3>
+<ul>
+<li>integer representation;</li>
+<li>bit operations;</li>
+<li><code>utf8</code>;</li>
+<li><code>table.unpack</code> versus <code>unpack</code>;</li>
+<li><code>load()</code> signatures;</li>
+<li>garbage-collector behavior;</li>
+<li>LuaJIT FFI;</li>
+<li>filesystem/process APIs supplied by the host;</li>
+<li>coroutine scheduling;</li>
+<li>C-module ABI compatibility.</li>
+</ul>
+<p>Tiger Style rule:</p>
+<blockquote>
+<p>Put runtime-specific behavior behind a small, explicit boundary.</p>
+</blockquote>
+<hr>
+<h2>3. File and Module Layout</h2>
+<p>A Lua module should read top-to-bottom.</p>
+<p>Recommended order:</p>
+<ol>
+<li>header and purpose;</li>
+<li>standard/host API aliases;</li>
+<li>module table;</li>
+<li>constants;</li>
+<li>LuaCATS types;</li>
+<li>validation helpers;</li>
+<li>private leaf helpers;</li>
+<li>orchestration functions;</li>
+<li><code>setup()</code> when required;</li>
+<li><code>return M</code>.</li>
+</ol>
+<pre><code>-- /project/lua/tiger/example.lua
+local api = vim.api
+local fs = vim.fs
+
+local M = {}
+
+local ITEM_COUNT_MAX = 4096
+
+---@class TigerOptions
+---@field root string
+---@field item_count_max integer?
+
+local function validate_options(options)
+    assert(type(options) == "table")
+    assert(type(options.root) == "string")
+end
+
+local function collect_items(options)
+    -- Leaf implementation.
+end
+
+function M.run(options)
+    validate_options(options)
+
+    return collect_items(options)
+end
+
+return M
+</code></pre>
+<h3>Avoid import clutter</h3>
+<p>Alias frequently used APIs only when it improves clarity:</p>
+<pre><code>local api = vim.api
+local fn = vim.fn
+local fs = vim.fs
+local uv = vim.uv
+</code></pre>
+<p>Do not alias everything merely to save characters.</p>
+<hr>
+<h2>4. Assertions, Preconditions, and Postconditions</h2>
+<p>Assertions are executable design documentation.</p>
+<p>Use assertions for programmer errors and violated internal invariants.</p>
+<p>Use normal error returns for expected operating failures.</p>
+<h3>Good assertion targets</h3>
+<ul>
+<li>type assumptions;</li>
+<li>index bounds;</li>
+<li>count bounds;</li>
+<li>state-machine state;</li>
+<li>internal ownership assumptions;</li>
+<li>postconditions;</li>
+<li>impossible branches.</li>
+</ul>
+<pre><code>local function copy_slice(values, first_index, item_count)
+    assert(type(values) == "table")
+    assert(type(first_index) == "number")
+    assert(type(item_count) == "number")
+    assert(first_index % 1 == 0)
+    assert(item_count % 1 == 0)
+    assert(first_index &gt;= 1)
+    assert(item_count &gt;= 0)
+
+    local final_index = first_index + item_count - 1
+
+    if item_count &gt; 0 then
+        assert(final_index &lt;= #values)
+    end
+
+    local result = {}
+
+    for offset = 0, item_count - 1 do
+        result[#result + 1] = values[first_index + offset]
+    end
+
+    assert(#result == item_count)
+
+    return result
+end
+</code></pre>
+<h3>Split compound assertions</h3>
+<p>Prefer:</p>
+<pre><code>assert(index &gt;= 1)
+assert(index &lt;= count)
+</code></pre>
+<p>over:</p>
+<pre><code>assert(index &gt;= 1 and index &lt;= count)
+</code></pre>
+<p>The first form identifies the violated invariant more precisely.</p>
+<h3>Do not misuse assertions for external input</h3>
+<p>Bad:</p>
+<pre><code>assert(user_path ~= "")
+</code></pre>
+<p>Better:</p>
+<pre><code>if type(user_path) ~= "string" then
+    return nil, "path must be a string"
+end
+
+if user_path == "" then
+    return nil, "path must not be empty"
+end
+</code></pre>
+<hr>
+<h2>5. Bound Everything</h2>
+<p>Every system has finite resources.</p>
+<p>Encode those limits deliberately.</p>
+<h3>Bound</h3>
+<ul>
+<li>loops;</li>
+<li>retries;</li>
+<li>recursion;</li>
+<li>queues;</li>
+<li>caches;</li>
+<li>diagnostics;</li>
+<li>files;</li>
+<li>captured stdout/stderr;</li>
+<li>request bodies;</li>
+<li>concurrent jobs;</li>
+<li>timers;</li>
+<li>pending callbacks;</li>
+<li>nested parsing depth;</li>
+<li>history;</li>
+<li>log retention.</li>
+</ul>
+<pre><code>local RETRY_COUNT_MAX = 4
+
+local function run_with_retry(operation)
+    assert(type(operation) == "function")
+
+    for attempt = 1, RETRY_COUNT_MAX do
+        local ok, result = operation(attempt)
+
+        if ok then
+            return result, nil
+        end
+
+        if attempt == RETRY_COUNT_MAX then
+            return nil, "retry budget exhausted"
+        end
+    end
+
+    error("unreachable")
+end
+</code></pre>
+<h3>Explicit infinite loops</h3>
+<p>If a process genuinely runs forever, the lifecycle still needs a bound or an
+external termination invariant.</p>
+<pre><code>while service.running do
+    assert(service.generation == generation)
+
+    service_step(service)
+end
+</code></pre>
+<p>Do not write an unexplained:</p>
+<pre><code>while true do
+end
+</code></pre>
+<hr>
+<h2>6. Control Flow</h2>
+<p>Prefer control flow that can be verified locally.</p>
+<h3>Rules</h3>
+<ul>
+<li>push <code>if</code> decisions upward;</li>
+<li>push <code>for</code> loops downward;</li>
+<li>keep leaf loops branch-light;</li>
+<li>avoid clever short-circuit side effects;</li>
+<li>avoid recursion for attacker-controlled/deep structures;</li>
+<li>prefer positive conditions;</li>
+<li>make impossible states explicit.</li>
+</ul>
+<pre><code>local function process_input(config, input)
+    validate_config(config)
+    validate_input(input)
+
+    if input.kind == "file" then
+        return process_file(config, input)
+    end
+
+    if input.kind == "buffer" then
+        return process_buffer(config, input)
+    end
+
+    return nil, "unsupported input kind"
+end
+</code></pre>
+<h3>Do not use boolean operators as statement syntax</h3>
+<p>Avoid:</p>
+<pre><code>ready and start()
+</code></pre>
+<p>Prefer:</p>
+<pre><code>if ready then
+    start()
+end
+</code></pre>
+<hr>
+<h2>7. Error Handling</h2>
+<p>Every fallible operation must have a deliberate failure path.</p>
+<h3>Simple leaf convention</h3>
+<pre><code>return value, nil
+</code></pre>
+<p>or:</p>
+<pre><code>return nil, "descriptive error"
+</code></pre>
+<h3>Never silently discard <code>pcall</code></h3>
+<p>Bad:</p>
+<pre><code>pcall(do_work)
+</code></pre>
+<p>Better:</p>
+<pre><code>local ok, result = pcall(do_work)
+
+if not ok then
+    return nil, "do_work failed: " .. tostring(result)
+end
+
+return result, nil
+</code></pre>
+<h3>Preserve context</h3>
+<p>A good error describes the failed operation, not merely the low-level symptom.</p>
+<pre><code>local file, open_error = io.open(path, "rb")
+
+if file == nil then
+    return nil, "failed to open configuration: " .. tostring(open_error)
+end
+</code></pre>
+<hr>
+<h2>8. Nil, False, and Defaults</h2>
+<p><code>nil</code> and <code>false</code> are both falsey.</p>
+<p>That makes this dangerous when <code>false</code> is a valid setting:</p>
+<pre><code>local enabled = options.enabled or true
+</code></pre>
+<p>Use:</p>
+<pre><code>local enabled
+
+if options.enabled == nil then
+    enabled = true
+else
+    enabled = options.enabled
+end
+</code></pre>
+<h3>Give <code>nil</code> one documented meaning</h3>
+<p>Do not let <code>nil</code> ambiguously mean all of:</p>
+<ul>
+<li>absent;</li>
+<li>unknown;</li>
+<li>disabled;</li>
+<li>error;</li>
+<li>default;</li>
+<li>not initialized.</li>
+</ul>
+<p>Use a richer state representation when multiple meanings are required.</p>
+<hr>
+<h2>9. Numbers, Integers, Counts, and Units</h2>
+<p>The runtime may use the same numeric type for semantically different values.</p>
+<p>Your code should not.</p>
+<h3>Distinguish</h3>
+<ul>
+<li><code>item_index</code></li>
+<li><code>item_count</code></li>
+<li><code>buffer_size_bytes</code></li>
+<li><code>offset_bytes</code></li>
+<li><code>capacity</code></li>
+<li><code>timeout_ms</code></li>
+<li><code>retry_count</code></li>
+<li><code>generation_id</code></li>
+</ul>
+<pre><code>local function is_integer(value)
+    if type(value) ~= "number" then
+        return false
+    end
+
+    if value ~= value then
+        return false
+    end
+
+    if value == math.huge or value == -math.huge then
+        return false
+    end
+
+    return value % 1 == 0
+end
+</code></pre>
+<h3>Name units last</h3>
+<p>Prefer:</p>
+<pre><code>timeout_ms
+timeout_ms_max
+payload_size_bytes
+cache_size_bytes_max
+</code></pre>
+<p>over ambiguous names such as:</p>
+<pre><code>timeout
+size
+max
+len
+</code></pre>
+<hr>
+<h2>10. Tables</h2>
+<p>Lua tables are arrays, maps, records, sets, objects, and namespaces.</p>
+<p>That flexibility needs discipline.</p>
+<h3>Rules</h3>
+<ul>
+<li>do not mix array/map semantics accidentally;</li>
+<li>do not rely on <code>#table</code> for sparse arrays;</li>
+<li>do not rely on <code>pairs()</code> ordering;</li>
+<li>avoid fields that change type over time;</li>
+<li>prefer constructors;</li>
+<li>keep table invariants documented;</li>
+<li>use metatables only when the semantic gain is substantial.</li>
+</ul>
+<pre><code>local function new_queue(capacity)
+    assert(type(capacity) == "number")
+    assert(capacity % 1 == 0)
+    assert(capacity &gt; 0)
+
+    return {
+        capacity = capacity,
+        count = 0,
+        first_index = 1,
+        values = {},
+    }
+end
+</code></pre>
+<h3>Deterministic map traversal</h3>
+<pre><code>local function sorted_keys(values)
+    local keys = {}
+
+    for key in pairs(values) do
+        keys[#keys + 1] = key
+    end
+
+    table.sort(keys)
+
+    return keys
+end
+</code></pre>
+<hr>
+<h2>11. State and Mutation</h2>
+<p>Mutable state should have a clear owner.</p>
+<h3>Prefer this model</h3>
+<pre><code>input
+  │
+  ▼
+validate
+  │
+  ▼
+control function
+  │
+  ├────&gt; pure/bounded leaf work
+  │
+  ▼
+validate delta
+  │
+  ▼
+single commit point
+</code></pre>
+<h3>Rules</h3>
+<ul>
+<li>mutate at a small number of obvious points;</li>
+<li>separate computation from mutation;</li>
+<li>document valid state transitions;</li>
+<li>copy caller-owned configuration if later mutation is possible;</li>
+<li>avoid shared module state as a hidden message bus;</li>
+<li>avoid implicitly coupled globals.</li>
+</ul>
+<hr>
+<h2>12. Function Design</h2>
+<p>Ordinary functions should be small enough to understand without scrolling
+through multiple conceptual phases.</p>
+<h3>Recommended threshold</h3>
+<p>[
+L_{\text{function}} \le 70
+]</p>
+<p>where (L_{\text{function}}) is the function's physical source-line count.</p>
+<p>This is a review threshold, not an excuse to fragment cohesive logic into dozens
+of trivial functions.</p>
+<h3>Prefer named option tables</h3>
+<p>Risky:</p>
+<pre><code>copy_range(source, target, 10, 20, true, false)
+</code></pre>
+<p>Better:</p>
+<pre><code>copy_range({
+    source = source,
+    target = target,
+    first_index = 10,
+    item_count = 20,
+    overwrite = true,
+    preserve_metadata = false,
+})
+</code></pre>
+<hr>
+<h2>13. Scope</h2>
+<p>Make variable lifetime visually obvious.</p>
+<pre><code>for index = 1, #items do
+    local item = items[index]
+    assert(item ~= nil)
+
+    local normalized = normalize_item(item)
+    emit(normalized)
+end
+</code></pre>
+<h3>Rules</h3>
+<ul>
+<li>declare locals near first use;</li>
+<li>compute derived values near consumption;</li>
+<li>do not carry mutable derived values across async boundaries;</li>
+<li>minimize closure captures;</li>
+<li>avoid shadowing when it harms reviewability.</li>
+</ul>
+<hr>
+<h2>14. Resource Lifetime</h2>
+<p>Every resource should have one clear owner.</p>
+<p>Examples:</p>
+<ul>
+<li>files;</li>
+<li>sockets;</li>
+<li><code>vim.uv</code> handles;</li>
+<li>subprocesses;</li>
+<li>timers;</li>
+<li>temporary directories;</li>
+<li>temporary files;</li>
+<li>FFI allocations;</li>
+<li>registrations/autocmds with lifecycle semantics.</li>
+</ul>
+<pre><code>local file, open_error = io.open(path, "rb")
+
+if file == nil then
+    return nil, open_error
+end
+
+local data, read_error = file:read("*a")
+file:close()
+
+if data == nil then
+    return nil, read_error
+end
+
+return data, nil
+</code></pre>
+<h3>Prefer idempotent teardown</h3>
+<pre><code>local function close_handle(state)
+    if state.handle == nil then
+        return
+    end
+
+    if not state.handle:is_closing() then
+        state.handle:close()
+    end
+
+    state.handle = nil
+end
+</code></pre>
+<hr>
+<h2>15. Memory and Allocation</h2>
+<p>Lua is garbage-collected, so the original static-allocation idea cannot be
+translated literally.</p>
+<p>Translate the intent:</p>
+<blockquote>
+<p>Memory use should be predictable, bounded, and visible.</p>
+</blockquote>
+<h3>Rules</h3>
+<ul>
+<li>cap caches;</li>
+<li>cap histories;</li>
+<li>cap queues;</li>
+<li>remove references to large finished objects;</li>
+<li>avoid accidental closure retention;</li>
+<li>avoid repeated giant table copies;</li>
+<li>avoid repeated giant string concatenation;</li>
+<li>treat LuaJIT FFI allocations as manual resources;</li>
+<li>do not force GC in hot paths without measurements.</li>
+</ul>
+<p>For large string generation:</p>
+<pre><code>local fragments = {}
+
+for index = 1, #items do
+    fragments[index] = render_item(items[index])
+end
+
+local output = table.concat(fragments, "\n")
+</code></pre>
+<hr>
+<h2>16. Performance</h2>
+<p>Performance starts with design.</p>
+<h3>Consider</h3>
+<h1>[
+T_{\text{total}}</h1>
+<p>T_{\text{network}}
++
+T_{\text{disk}}
++
+T_{\text{memory}}
++
+T_{\text{cpu}}
++
+T_{\text{coordination}}
+]</p>
+<p>The largest meaningful term deserves attention first.</p>
+<h3>Rules</h3>
+<ul>
+<li>batch system calls;</li>
+<li>batch RPC;</li>
+<li>batch diagnostics;</li>
+<li>batch redraw work;</li>
+<li>avoid repeated filesystem probing;</li>
+<li>separate control plane from data plane;</li>
+<li>make hot loops simple;</li>
+<li>avoid unnecessary allocations in measured hot loops;</li>
+<li>profile after implementation;</li>
+<li>do not postpone basic capacity/resource modeling until profiling.</li>
+</ul>
+<hr>
+<h2>17. Determinism</h2>
+<p>Determinism improves testing, reproducibility, and debugging.</p>
+<h3>Rules</h3>
+<ul>
+<li>sort map keys before serialization;</li>
+<li>never rely on <code>pairs()</code> order;</li>
+<li>normalize platform-sensitive output;</li>
+<li>pass explicit options;</li>
+<li>seed pseudo-random tests;</li>
+<li>make locale/timezone assumptions explicit;</li>
+<li>pin external tool behavior when output parsing depends on versions.</li>
+</ul>
+<pre><code>local function stable_pairs(values)
+    local keys = sorted_keys(values)
+    local index = 0
+
+    return function()
+        index = index + 1
+
+        local key = keys[index]
+
+        if key == nil then
+            return nil
+        end
+
+        return key, values[key]
+    end
+end
+</code></pre>
+<hr>
+<h2>18. Security</h2>
+<p>Lua can invoke highly privileged capabilities.</p>
+<p>Treat these as security boundaries:</p>
+<ul>
+<li><code>os.execute</code>;</li>
+<li><code>io.popen</code>;</li>
+<li><code>load</code>;</li>
+<li><code>loadfile</code>;</li>
+<li><code>dofile</code>;</li>
+<li><code>require</code> from writable/untrusted search paths;</li>
+<li><code>package.loadlib</code>;</li>
+<li>LuaJIT FFI;</li>
+<li>Neovim <code>vim.system</code>;</li>
+<li>filesystem writes;</li>
+<li>shell command construction;</li>
+<li>dynamic plugin loading.</li>
+</ul>
+<h3>Never concatenate untrusted values into a shell command</h3>
+<p>Bad:</p>
+<pre><code>os.execute("git status -- " .. user_path)
+</code></pre>
+<p>Good in Neovim:</p>
+<pre><code>local result = vim.system({
+    "git",
+    "status",
+    "--porcelain=v1",
+    "--",
+    user_path,
+}, {
+    text = true,
+}):wait()
+
+if result.code ~= 0 then
+    return nil, result.stderr
+end
+
+return result.stdout, nil
+</code></pre>
+<h3>Capability rule</h3>
+<p>Untrusted Lua should not receive arbitrary access to:</p>
+<pre><code>os
+io
+debug
+package
+ffi
+vim.system
+vim.uv
+</code></pre>
+<p>An empty environment passed to <code>load()</code> is <strong>not</strong> a complete security sandbox.</p>
+<hr>
+<h2>19. Filesystem Safety</h2>
+<p>Validate filesystem paths before privileged use.</p>
+<pre><code>local function validate_path(path)
+    if type(path) ~= "string" then
+        return nil, "path must be a string"
+    end
+
+    if path == "" then
+        return nil, "path must not be empty"
+    end
+
+    if path:find("%z") ~= nil then
+        return nil, "path contains NUL"
+    end
+
+    return true, nil
+end
+</code></pre>
+<h3>Rules</h3>
+<ul>
+<li>normalize paths before policy checks;</li>
+<li>define symlink behavior;</li>
+<li>do not implement containment with naive string prefixes;</li>
+<li>use controlled temporary directories;</li>
+<li>prefer write-temp + atomic rename for important file replacement;</li>
+<li>avoid overwriting sensitive files accidentally;</li>
+<li>use exclusive creation where appropriate.</li>
+</ul>
+<hr>
+<h2>20. Processes and Shells</h2>
+<p>Prefer direct process execution.</p>
+<h3>Good model</h3>
+<pre><code>vim.system({
+    "clang-tidy",
+    "--quiet",
+    "--",
+    filename,
+}, {
+    cwd = root,
+    text = true,
+})
+</code></pre>
+<h3>Process checklist</h3>
+<ul>
+<li>executable is explicit;</li>
+<li>each argv element is separate;</li>
+<li>user path is behind <code>--</code> if supported;</li>
+<li>cwd is explicit;</li>
+<li>timeout is defined where hangs matter;</li>
+<li>output is bounded where possible;</li>
+<li>exit code is checked;</li>
+<li>signal is checked where exposed;</li>
+<li>stderr is not mistaken for failure by itself;</li>
+<li>machine-readable output is preferred.</li>
+</ul>
+<hr>
+<h2>21. Coroutines and Async Work</h2>
+<p>A precondition can become false after a yield or callback delay.</p>
+<p>Use generation tokens.</p>
+<pre><code>local generation = 0
+
+local function refresh()
+    generation = generation + 1
+
+    local request_generation = generation
+
+    start_async(function(result)
+        if request_generation ~= generation then
+            return
+        end
+
+        apply_result(result)
+    end)
+end
+</code></pre>
+<h3>Async rules</h3>
+<ul>
+<li>bound outstanding work;</li>
+<li>reject stale callbacks;</li>
+<li>cancel owned work during teardown;</li>
+<li>revalidate buffers/windows/files after asynchronous delay;</li>
+<li>minimize callback captures;</li>
+<li>avoid mutation of deleted Neovim resources.</li>
+</ul>
+<hr>
+<h2>22. Naming</h2>
+<p>Use <code>snake_case</code>.</p>
+<p>Prefer domain language over abbreviations.</p>
+<h3>Good</h3>
+<pre><code>request_count
+diagnostic_count
+buffer_size_bytes
+timeout_ms_max
+retry_count
+generation_id
+source_path
+target_path
+</code></pre>
+<h3>Avoid</h3>
+<pre><code>n
+sz
+tm
+x
+tmp2
+data2
+stuff
+obj
+</code></pre>
+<p>Short names are acceptable for tiny conventional local roles such as a compact
+loop index, but the surrounding code must remain obvious.</p>
+<hr>
+<h2>23. Formatting</h2>
+<p>Recommended:</p>
+<ul>
+<li>4-space indentation;</li>
+<li>maximum 100 columns;</li>
+<li>one statement per line;</li>
+<li>trailing commas in multiline structures;</li>
+<li>blank lines between conceptual phases;</li>
+<li>deterministic formatter output.</li>
+</ul>
+<p>Example <code>stylua.toml</code>:</p>
+<pre><code>column_width = 100
+indent_type = "Spaces"
+indent_width = 4
+line_endings = "Unix"
+quote_style = "AutoPreferSingle"
+call_parentheses = "Always"
+</code></pre>
+<h3>Formatting invariant</h3>
+<p>[
+C_{\text{line}} \le 100
+]</p>
+<p>for ordinary source lines.</p>
+<hr>
+<h2>24. Comments and Documentation</h2>
+<p>Comments explain <strong>why</strong>, <strong>how</strong>, constraints, and invariants.</p>
+<p>Bad:</p>
+<pre><code>-- Increment count.
+count = count + 1
+</code></pre>
+<p>Better:</p>
+<pre><code>-- Increment only after insertion succeeds so count remains a committed-item count.
+count = count + 1
+</code></pre>
+<h3>LuaCATS</h3>
+<p>Use structured annotations where supported:</p>
+<pre><code>---@class TigerConfig
+---@field root string
+---@field timeout_ms integer
+---@field notify boolean
+
+---@param config TigerConfig
+---@return boolean? ok
+---@return string? error
+local function validate_config(config)
+    -- ...
+end
+</code></pre>
+<hr>
+<h2>25. Dependencies</h2>
+<p>Every dependency increases:</p>
+<ul>
+<li>supply-chain surface;</li>
+<li>compatibility surface;</li>
+<li>startup work;</li>
+<li>installation complexity;</li>
+<li>update burden;</li>
+<li>transitive risk.</li>
+</ul>
+<h3>Add a dependency only when it earns its cost</h3>
+<p>Prefer:</p>
+<ol>
+<li>Lua standard library;</li>
+<li>trusted host APIs;</li>
+<li>small audited internal code;</li>
+<li>mature external dependency.</li>
+</ol>
+<p>Pin versions or commits when reproducibility matters.</p>
+<p>Do not download executable dependencies at runtime in trusted paths unless that
+behavior is explicitly part of the product's security design.</p>
+<hr>
+<h2>26. Neovim Lua</h2>
+<p>For modern Neovim configurations:</p>
+<ul>
+<li>prefer <code>vim.api</code>;</li>
+<li>prefer <code>vim.fs</code>;</li>
+<li>prefer <code>vim.system</code>;</li>
+<li>prefer <code>vim.uv</code>;</li>
+<li>avoid deprecated APIs;</li>
+<li>keep <code>setup()</code> idempotent;</li>
+<li>group autocmds;</li>
+<li>clear/recreate owned groups intentionally;</li>
+<li>validate asynchronous buffer/window handles.</li>
+</ul>
+<pre><code>local group = vim.api.nvim_create_augroup("TigerLua", {
+    clear = true,
+})
+
+vim.api.nvim_create_autocmd("BufWritePost", {
+    group = group,
+    pattern = "*.lua",
+    callback = function(event)
+        assert(type(event) == "table")
+        assert(type(event.buf) == "number")
+
+        if not vim.api.nvim_buf_is_valid(event.buf) then
+            return
+        end
+
+        validate_buffer(event.buf)
+    end,
+})
+</code></pre>
+<h3>Module rule</h3>
+<p><code>require("module")</code> should preferably load definitions rather than unexpectedly
+perform large global side effects.</p>
+<hr>
+<h2>27. Arch Linux Development</h2>
+<p>For an Arch Linux development environment:</p>
+<pre><code>stylua --check .
+luacheck .
+lua tests/run.lua
+</code></pre>
+<h3>Rules</h3>
+<ul>
+<li>use <code>pacman</code> for system packages when suitable;</li>
+<li>review AUR <code>PKGBUILD</code> files for security-sensitive tooling;</li>
+<li>never run project language package managers with <code>sudo</code>;</li>
+<li>do not build ordinary project dependencies as root;</li>
+<li>keep repository tooling reproducible;</li>
+<li>prefer argv-safe direct invocation over shell pipelines in application code.</li>
+</ul>
+<hr>
+<h2>28. Testing</h2>
+<p>Test boundaries before happy-path permutations.</p>
+<p>For a maximum (M), test:</p>
+<p>[
+{0,;1,;M-1,;M,;M+1}
+]</p>
+<p>when those values are meaningful.</p>
+<h3>Test</h3>
+<ul>
+<li>zero;</li>
+<li>one;</li>
+<li>maximum;</li>
+<li>maximum plus one;</li>
+<li><code>nil</code>;</li>
+<li><code>false</code>;</li>
+<li>malformed input;</li>
+<li>cancellation;</li>
+<li>retry exhaustion;</li>
+<li>stale callbacks;</li>
+<li>cleanup after failure;</li>
+<li>invalid state transitions;</li>
+<li>deterministic ordering;</li>
+<li>partial external output.</li>
+</ul>
+<pre><code>local function test_capacity_boundary()
+    local queue = new_queue(2)
+
+    assert(queue_push(queue, "a"))
+    assert(queue_push(queue, "b"))
+
+    local ok, push_error = queue_push(queue, "c")
+
+    assert(ok == nil)
+    assert(push_error == "queue capacity exhausted")
+    assert(queue.count == 2)
+end
+</code></pre>
+<hr>
+<h2>29. Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+Safety outranks performance and developer convenience.</li>
+<li><input disabled="" type="checkbox">
+External input is validated before privileged use.</li>
+<li><input disabled="" type="checkbox">
+Internal invariants use meaningful assertions.</li>
+<li><input disabled="" type="checkbox">
+Loops over externally influenced data are bounded.</li>
+<li><input disabled="" type="checkbox">
+Retries have a maximum.</li>
+<li><input disabled="" type="checkbox">
+Queues/caches/histories have capacity limits.</li>
+<li><input disabled="" type="checkbox">
+<code>nil</code> and <code>false</code> semantics are deliberate.</li>
+<li><input disabled="" type="checkbox">
+Index/count/size/unit semantics are explicit.</li>
+<li><input disabled="" type="checkbox">
+Every resource has one clear owner.</li>
+<li><input disabled="" type="checkbox">
+Cleanup paths exist for failure.</li>
+<li><input disabled="" type="checkbox">
+Errors are not discarded.</li>
+<li><input disabled="" type="checkbox">
+Shell command strings do not contain interpolated untrusted input.</li>
+<li><input disabled="" type="checkbox">
+External commands use argv arrays where possible.</li>
+<li><input disabled="" type="checkbox">
+State mutation is centralized.</li>
+<li><input disabled="" type="checkbox">
+Async callbacks reject stale results.</li>
+<li><input disabled="" type="checkbox">
+Output is deterministic where persistence/testing requires it.</li>
+<li><input disabled="" type="checkbox">
+Dependencies are justified.</li>
+<li><input disabled="" type="checkbox">
+Ordinary functions stay near or below 70 lines.</li>
+<li><input disabled="" type="checkbox">
+Ordinary lines stay at or below 100 columns.</li>
+<li><input disabled="" type="checkbox">
+Comments explain intent rather than syntax.</li>
+<li><input disabled="" type="checkbox">
+Tests cover boundaries and failure cleanup.</li>
+</ul>
+<hr>
+<h2>30. Anti-Patterns</h2>
+<pre><code>-- Hidden global mutation.
+state = state or {}
+
+-- Shell injection surface.
+os.execute("tool " .. user_input)
+
+-- Swallowed failure.
+pcall(do_work)
+
+-- Unbounded retry.
+while true do
+    if try_again() then
+        break
+    end
+end
+
+-- False is accidentally replaced by true.
+local enabled = options.enabled or true
+
+-- Sparse-table length assumption.
+local count = #possibly_sparse
+
+-- Untrusted code execution.
+local chunk = load(user_text)
+chunk()
+</code></pre>
+<hr>
+<h2>31. Reference Module</h2>
+<pre><code>local M = {}
+
+local ITEM_COUNT_MAX = 1024
+
+local function validate_items(items)
+    if type(items) ~= "table" then
+        return nil, "items must be a table"
+    end
+
+    if #items &gt; ITEM_COUNT_MAX then
+        return nil, "item limit exceeded"
+    end
+
+    return true, nil
+end
+
+local function transform_items(items)
+    assert(type(items) == "table")
+    assert(#items &lt;= ITEM_COUNT_MAX)
+
+    local transformed = {}
+
+    for index = 1, #items do
+        local item = items[index]
+
+        assert(type(item) == "string")
+
+        transformed[index] = string.upper(item)
+    end
+
+    assert(#transformed == #items)
+
+    return transformed
+end
+
+function M.run(items)
+    local valid, validation_error = validate_items(items)
+
+    if not valid then
+        return nil, validation_error
+    end
+
+    return transform_items(items), nil
+end
+
+return M
+</code></pre>
+<hr>
+<h1>Multimedia and Rich Markdown</h1>
+<p>The following sections make this file useful as both a coding standard and a
+rendering test document.</p>
+<hr>
+<h2>32. Images</h2>
+<h3>Standard Markdown image</h3>
+<pre><code>![Tiger Style Lua architecture](assets/tiger-style-lua.webp)
+</code></pre>
+<p>The examples in this section are templates, not included media: this
+collection bundles no image or video files, so the rendered forms are
+omitted rather than pointed at assets that do not exist.</p>
+<h3>HTML image with explicit dimensions</h3>
+<pre><code>&lt;img
+  src="assets/tiger-style-lua.webp"
+  alt="Tiger Style Lua architecture"
+  width="960"
+  loading="lazy"
+  decoding="async"&gt;
+</code></pre>
+<h3>Responsive <code>&lt;picture&gt;</code></h3>
+<pre><code>&lt;picture&gt;
+  &lt;source srcset="assets/tiger-style-lua.avif" type="image/avif"&gt;
+  &lt;source srcset="assets/tiger-style-lua.webp" type="image/webp"&gt;
+  &lt;img
+    src="assets/tiger-style-lua.png"
+    alt="Tiger Style Lua architecture"
+    loading="lazy"&gt;
+&lt;/picture&gt;
+</code></pre>
+<hr>
+<h2>33. HTML</h2>
+<p>Markdown can contain raw HTML when the renderer permits it.</p>
+<pre><code>&lt;details&gt;
+  &lt;summary&gt;Tiger Style invariant&lt;/summary&gt;
+
+  A successful operation must leave state internally consistent.
+&lt;/details&gt;
+</code></pre>
+<details>
+  <summary><strong>Tiger Style invariant</strong></summary>
+<p>A successful operation must leave state internally consistent.</p>
+</details>
+<h3>HTML table</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Priority</th>
+      <th>Question</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Safety</td>
+      <td>Can this state become invalid or unbounded?</td>
+    </tr>
+    <tr>
+      <td>Performance</td>
+      <td>What resource dominates the workload?</td>
+    </tr>
+    <tr>
+      <td>Developer Experience</td>
+      <td>Can a reviewer understand the contract quickly?</td>
+    </tr>
+  </tbody>
+</table>
+<hr>
+<h2>34. CSS</h2>
+<p>This Markdown document already contains a <code>&lt;style&gt;</code> block near its top.</p>
+<p>A renderer that allows raw CSS can use classes such as:</p>
+<pre><code>&lt;div class="tiger-card"&gt;
+  Styled content.
+&lt;/div&gt;
+</code></pre>
+<div>
+<strong>Tiger Style:</strong> styling is progressive enhancement. The underlying
+documentation must remain understandable if custom CSS is stripped.
+</div>
+<h3>Security rule for documentation CSS</h3>
+<p>Do not depend on remote CSS from an untrusted origin merely to make technical
+documentation readable.</p>
+<p>Documentation should remain semantically useful without styling.</p>
+<hr>
+<h2>35. SVG Diagrams</h2>
+<p>Inline SVG is useful for diagrams because it is:</p>
+<ul>
+<li>vector-based;</li>
+<li>text-searchable;</li>
+<li>resolution-independent;</li>
+<li>embeddable directly in Markdown/HTML;</li>
+<li>script-free when used carefully.</li>
+</ul>
+<h3>Tiger Style priority diagram</h3>
+<p></p>
+  Tiger Style priority order
+  
+  
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<h3>State flow diagram</h3>
+<p></p>
+  Tiger Style Lua state flow
+  
+  
+  
+  
+
+<h3>External SVG image</h3>
+<pre><code>![State flow](assets/state-flow.svg)
+</code></pre>
+<hr>
+<h2>36. Video</h2>
+<p>Markdown has no universal native video syntax, so use HTML5.</p>
+<pre><code>&lt;video
+  controls
+  preload="metadata"
+  width="960"
+  poster="assets/tiger-style-demo-poster.webp"&gt;
+  &lt;source src="assets/tiger-style-demo.webm" type="video/webm"&gt;
+  &lt;source src="assets/tiger-style-demo.mp4" type="video/mp4"&gt;
+  Your renderer cannot play this video.
+&lt;/video&gt;
+</code></pre>
+<h3>Recommended video policy</h3>
+<ul>
+<li>default to <code>controls</code>;</li>
+<li>default to <code>preload="metadata"</code>;</li>
+<li>do not autoplay documentation videos;</li>
+<li>provide WebM and MP4 when broad browser compatibility matters;</li>
+<li>include a poster image;</li>
+<li>include explanatory text next to the video;</li>
+<li>never make video the only place where important documentation exists.</li>
+</ul>
+<h3>Optional direct link fallback</h3>
+<pre><code>[Open the Tiger Style demo video](assets/tiger-style-demo.webm)
+</code></pre>
+<hr>
+<h2>37. JavaScript</h2>
+<div>
+<p><strong>Important:</strong> GitHub and many secure Markdown renderers remove or disable
+<code>&lt;script&gt;</code> elements. JavaScript in documentation should therefore be optional
+progressive enhancement, never a requirement for understanding the guide.</p>
+</div>
+<p>A trusted local renderer that permits scripts can use:</p>
+<pre><code>&lt;button id="tiger-toggle"&gt;Toggle Tiger Style note&lt;/button&gt;
+
+&lt;div id="tiger-js-note"&gt;
+  JavaScript is optional. The documentation remains readable without it.
+&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  "use strict";
+
+  const button = document.getElementById("tiger-toggle");
+  const note = document.getElementById("tiger-js-note");
+
+  if (!(button instanceof HTMLButtonElement)) {
+    return;
+  }
+
+  if (!(note instanceof HTMLElement)) {
+    return;
+  }
+
+  button.addEventListener("click", () =&gt; {
+    note.hidden = !note.hidden;
+  });
+})();
+&lt;/script&gt;
+</code></pre>
+<div>
+  <button type="button">Toggle Tiger Style note</button>
+  <div>
+    JavaScript is optional. The documentation remains readable without it.
+  </div>
+</div>
+
+<h3>JavaScript documentation rules</h3>
+<ol>
+<li>Do not load arbitrary third-party scripts.</li>
+<li>Prefer no JavaScript when native HTML solves the problem.</li>
+<li>Use <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> for disclosure widgets.</li>
+<li>Keep JavaScript isolated from the content model.</li>
+<li>Validate queried DOM elements before use.</li>
+<li>Avoid inline event attributes such as <code>onclick="..."</code>.</li>
+<li>Use event listeners.</li>
+<li>Do not insert untrusted strings with <code>innerHTML</code>.</li>
+<li>Prefer <code>textContent</code> for text.</li>
+<li>Keep documentation useful when scripting is disabled.</li>
+</ol>
+<hr>
+<h2>38. LaTeX and Mathematics</h2>
+<p>Many Markdown environments support LaTeX-style mathematics.</p>
+<h3>Inline math</h3>
+<p>Tiger Style priorities may be represented as
+(S &gt; P &gt; D), where (S) is safety, (P) performance, and (D) developer
+experience.</p>
+<h3>Display math</h3>
+<p>[
+\text{Priority}(S) &gt; \text{Priority}(P) &gt; \text{Priority}(D)
+]</p>
+<h3>Capacity invariant</h3>
+<p>For a bounded queue:</p>
+<p>[
+0 \leq q_{\text{count}} \leq q_{\text{capacity}}
+]</p>
+<p>A push operation is permitted only when:</p>
+<p>[
+q_{\text{count}} &lt; q_{\text{capacity}}
+]</p>
+<p>After a successful push:</p>
+<p>[
+q'<em>{\text{count}} = q</em>{\text{count}} + 1
+]</p>
+<h3>Slice invariant</h3>
+<p>For Lua's conventional one-based indexing:</p>
+<p>[
+1 \leq i_{\text{first}}
+]</p>
+<p>[
+0 \leq n_{\text{items}}
+]</p>
+<p>For a non-empty slice:</p>
+<p>[
+i_{\text{first}} + n_{\text{items}} - 1 \leq n_{\text{array}}
+]</p>
+<h3>Performance model</h3>
+<h1>[
+T_{\text{request}}</h1>
+<p>T_{\text{queue}}
++
+T_{\text{I/O}}
++
+T_{\text{compute}}
++
+T_{\text{serialization}}
+]</p>
+<h3>Bounded memory model</h3>
+<p>[
+M_{\text{retained}}
+\leq
+M_{\text{cache,max}}
++
+M_{\text{queue,max}}
++
+M_{\text{active,max}}
+]</p>
+<p>The point is not mathematical decoration. The equations make invariants and
+capacity assumptions explicit.</p>
+<hr>
+<h2>39. Renderer Compatibility</h2>
+<p>No single Markdown engine supports every rich feature identically.</p>
+<table><thead><tr><th>Feature</th><th>Plain Markdown</th><th>GitHub/GFM</th><th>Trusted HTML-capable renderer</th></tr></thead><tbody>
+<tr><td>Headings/lists/code</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Markdown images</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Raw HTML</td><td>Renderer-dependent</td><td>Limited/sanitized</td><td>Usually</td></tr>
+<tr><td><code>&lt;details&gt;</code></td><td>No</td><td>Yes</td><td>Usually</td></tr>
+<tr><td>Inline SVG</td><td>Renderer-dependent</td><td>Sanitized/limited</td><td>Usually</td></tr>
+<tr><td>HTML5 <code>&lt;video&gt;</code></td><td>No</td><td>Limited</td><td>Usually</td></tr>
+<tr><td><code>&lt;style&gt;</code></td><td>No</td><td>Sanitized/removed</td><td>Usually</td></tr>
+<tr><td><code>&lt;script&gt;</code></td><td>No</td><td>Removed</td><td>Optional</td></tr>
+<tr><td>LaTeX math</td><td>Extension</td><td>Supported contexts</td><td>Math extension/MathJax/KaTeX</td></tr>
+<tr><td>Mermaid</td><td>Extension</td><td>Supported by some hosts</td><td>Plugin-dependent</td></tr>
+</tbody></table>
+<h3>Best portability strategy</h3>
+<p>Use this hierarchy:</p>
+<ol>
+<li>semantic Markdown;</li>
+<li>standard links and images;</li>
+<li>accessible HTML;</li>
+<li>inline SVG;</li>
+<li>CSS as progressive enhancement;</li>
+<li>video with a link fallback;</li>
+<li>JavaScript only for optional behavior.</li>
+</ol>
+<hr>
+<h2>40. Suggested Repository Layout</h2>
+<pre><code>docs/
+├── TIGER_STYLE_LUA.md
+└── assets/
+    ├── tiger-style-lua.avif
+    ├── tiger-style-lua.webp
+    ├── tiger-style-lua.png
+    ├── state-flow.svg
+    ├── tiger-style-demo-poster.webp
+    ├── tiger-style-demo.webm
+    └── tiger-style-demo.mp4
+</code></pre>
+<h3>Arch Linux media conversion examples</h3>
+<p>Image:</p>
+<pre><code>magick input.png -strip -quality 82 docs/assets/tiger-style-lua.webp
+</code></pre>
+<p>Video:</p>
+<pre><code>ffmpeg \
+  -i input.mkv \
+  -map_metadata -1 \
+  -c:v libvpx-vp9 \
+  -crf 31 \
+  -b:v 0 \
+  -c:a libopus \
+  docs/assets/tiger-style-demo.webm
+</code></pre>
+<p>MP4 fallback:</p>
+<pre><code>ffmpeg \
+  -i input.mkv \
+  -map_metadata -1 \
+  -c:v libx264 \
+  -crf 22 \
+  -preset medium \
+  -pix_fmt yuv420p \
+  -c:a aac \
+  -movflags +faststart \
+  docs/assets/tiger-style-demo.mp4
+</code></pre>
+<p>Poster:</p>
+<pre><code>ffmpeg \
+  -ss 00:00:01 \
+  -i docs/assets/tiger-style-demo.mp4 \
+  -frames:v 1 \
+  docs/assets/tiger-style-demo-poster.webp
+</code></pre>
+<hr>
+<h2>41. Sources</h2>
+<p>Primary conceptual source:</p>
+<ul>
+<li>TigerBeetle, <strong>Tiger Style</strong><br>
+<a href="https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md" rel="noopener noreferrer">https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md</a></li>
+</ul>
+<p>Lua language reference:</p>
+<ul>
+<li>Lua Reference Manuals<br>
+<a href="https://www.lua.org/manual/" rel="noopener noreferrer">https://www.lua.org/manual/</a></li>
+</ul>
+<p>Neovim API reference:</p>
+<ul>
+<li>Neovim Documentation<br>
+<a href="https://neovim.io/doc/" rel="noopener noreferrer">https://neovim.io/doc/</a></li>
+</ul>
+<hr>
+<h1>Compact Tiger Style Lua Card</h1>
+<details>
+<summary><strong>Open the condensed rules</strong></summary>
+<h3>Safety</h3>
+<ul>
+<li>Assert internal invariants.</li>
+<li>Validate external input.</li>
+<li>Bound loops, retries, queues, caches, and files.</li>
+<li>Keep resource ownership explicit.</li>
+<li>Centralize mutation.</li>
+<li>Reject stale asynchronous results.</li>
+<li>Never interpolate untrusted input into shell commands.</li>
+<li>Treat dynamic code loading and FFI as privileged.</li>
+</ul>
+<h3>Performance</h3>
+<ul>
+<li>Design resource use before optimizing.</li>
+<li>Batch expensive work.</li>
+<li>Keep hot loops simple.</li>
+<li>Avoid unnecessary allocation in measured hot paths.</li>
+<li>Prefer deterministic, predictable algorithms.</li>
+<li>Measure the dominant resource.</li>
+</ul>
+<h3>Developer Experience</h3>
+<ul>
+<li>Use consistent names.</li>
+<li>Use 4-space indentation.</li>
+<li>Keep lines at or below 100 columns.</li>
+<li>Keep ordinary functions near or below 70 lines.</li>
+<li>Use LuaCATS annotations where useful.</li>
+<li>Keep modules top-down and explicit.</li>
+<li>Make comments explain why.</li>
+<li>Keep documentation readable without CSS or JavaScript.</li>
+</ul>
+</details>
+<hr>
+<div>
+<h2>Final Rule</h2>
+<p>A Tiger Style Lua codebase should make correctness visible.</p>
+<p>The reader should be able to identify the program's limits, invariants, state
+transitions, resource owners, failure behavior, and privileged operations
+without reconstructing them from hidden conventions.</p>
+</div>
+</div><p class="ts-back"><a href="/standards">← The standing orders</a></p></section></main><footer class="site-footer"><div class="footer-inner"><p class="footer-line">© 2026 Qompass AI. All rights reserved.</p><p class="footer-social"><a class="social-link" href="https://orcid.org/0000-0002-0302-4812" rel="me" aria-label="ORCID"><svg class="social-icon icon-orcid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a class="social-link" href="https://github.com/qompassai" rel="me" aria-label="GitHub"><svg class="social-icon icon-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a class="social-link" href="https://huggingface.co/qompass" rel="me" aria-label="Hugging Face"><svg class="social-icon icon-huggingface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"></path></svg></a><a class="social-link" href="https://www.youtube.com/@QompassAI" rel="me" aria-label="YouTube"><svg class="social-icon icon-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a class="social-link" href="https://opencollective.com/qompassai" rel="me" aria-label="Open Collective"><svg class="social-icon icon-opencollective" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"></path></svg></a></p><p class="footer-note"><a href="/about#identity">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/legal">Legal</a></p></div></footer></body></html><script nonce="2Sflf705zoNlzFvnGqXlFQ">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="2Sflf705zoNlzFvnGqXlFQ">__INCOMPLETE_CHUNKS=[];</script>

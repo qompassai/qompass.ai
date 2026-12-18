@@ -165,58 +165,11 @@ h3 {
 .site-nav a[aria-current="page"] {
   color: var(--brass);
 }
-.nav-drop {
-  position: relative;
-}
-.nav-drop-summary {
-  color: var(--fog);
-  cursor: pointer;
-  list-style: none;
-}
-.nav-drop-summary::-webkit-details-marker {
-  display: none;
-}
-.nav-drop-summary::after {
-  content: "▾";
-  color: var(--brass);
-  font-size: 0.72em;
-  margin-left: 0.35em;
-}
-.nav-drop-summary:hover,
-.nav-drop[open] .nav-drop-summary {
-  color: var(--brass);
-}
-.nav-menu {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-radius: 4px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-  display: grid;
-  gap: 0.15rem;
-  min-width: 11.5rem;
-  padding: 0.55rem;
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.55rem);
-  z-index: 20;
-}
-.nav-menu a {
-  border-radius: 3px;
-  padding: 0.42rem 0.6rem;
-  white-space: nowrap;
-}
-.nav-menu a:hover,
-.nav-menu a[aria-current="page"] {
-  background: var(--chart-raise);
-  color: var(--brass);
-}
 
 /* — Hero ————————————————————————————————— */
 .hero {
   position: relative;
   overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(1.25rem, 1fr) minmax(0, 30rem) minmax(0, 42rem) minmax(1.25rem, 1fr);
   border-bottom: 1px solid var(--chart-line);
   background:
     linear-gradient(rgba(27, 42, 68, 0.35) 1px, transparent 1px),
@@ -224,18 +177,16 @@ h3 {
   background-size: 56px 56px;
 }
 #qompass-hero {
-  grid-column: 3;
-  grid-row: 1;
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: 24rem;
 }
 .hero-copy {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-  padding: 4.5rem 1.5rem 4.5rem 0;
+  position: relative;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 6.5rem 1.25rem 5.5rem;
   pointer-events: none;
 }
 .hero-copy a {
@@ -271,22 +222,6 @@ h3 {
   gap: 0.9rem;
   flex-wrap: wrap;
   margin-top: 2rem;
-}
-@media (max-width: 48rem) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .hero-copy {
-    grid-column: 1;
-    grid-row: 1;
-    padding: 3.25rem 1.25rem 1.75rem;
-  }
-  #qompass-hero {
-    grid-column: 1;
-    grid-row: 2;
-    height: 20rem;
-    min-height: 0;
-  }
 }
 .cta {
   font-family: var(--font-display);
@@ -324,7 +259,8 @@ h3 {
 
 /* — Content bands ———————————————————————— */
 .pillars,
-.workflow-band,
+.services-band,
+.quickstart,
 .proof-band,
 .invitation,
 .page {
@@ -361,673 +297,222 @@ h3 {
   max-width: 62ch;
 }
 
-/* — How an agent works ———————————————————— */
-/* The corrected drawing: a harness frame around one line, an MCP
-   layer under the working stretch, and adapters drawn at their
-   seams — never as stations. Static by default: the frame, every
-   stop a card, the layer a panel, every caption in place, readable
-   with JavaScript off. Hydration with motion allowed adds .is-live:
-   the stops take their places on the line (skills as one step with
-   two doors — the local door on the line, the served door on a
-   rail dipping into the layer), a packet travels, the active
-   stop's caption moves to the well, and the captions in place are
-   clipped to a text-only presence. The frame's caption, the
-   layer's badges and note, and the seam panels stay printed in
-   both forms: they are labels on the drawing, not stops on it.
-   The packet's position is written to --wf-pos / --wf-top /
-   --wf-off and never read back. Glides live only in the
-   prefers-reduced-motion: no-preference block at the end of this
-   group. */
-.wf-intro {
-  color: var(--fog);
-  font-size: 1.05rem;
-  max-width: 62ch;
-}
-/* The frame: the harness, drawn as the border the whole line
-   runs inside. */
-.wf-frame {
-  border: 1px solid var(--chart-line);
-  border-radius: 4px;
-  border-top: 2px solid var(--brass);
-  margin-top: 1.8rem;
-  padding: 1.3rem 1.3rem 1.5rem;
-}
-.wf-frame-head {
-  align-items: flex-start;
-  display: flex;
-  gap: 1.1rem;
-}
-.wf-frame-chip {
-  border: 1px solid var(--brass-dim);
-  border-radius: 3px;
-  color: var(--brass);
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.22em;
-  padding: 0.32rem 0.6rem;
-}
-.wf-frame-caption {
-  color: var(--fog);
-  margin: 0;
-  max-width: 68ch;
-}
-/* The labelled insets — the adapter placements. One mark line,
-   one small diagram, one caption, in the frame (on the model)
-   and below it (the editor's seams, the shared core's faces). */
-.wf-inset-mark {
-  color: var(--cherenkov);
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  margin-bottom: 0.55rem;
-}
-.wf-inset-caption {
-  color: var(--fog);
-  font-size: 0.95rem;
-  margin: 0;
-  max-width: 68ch;
-}
-.wf-model {
-  border: 1px dashed var(--chart-line);
-  border-radius: 4px;
-  margin-top: 1.2rem;
-  padding: 1rem 1.2rem;
-}
-.wf-model-diagram {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 0.7rem;
-}
-.wf-model-box {
-  border: 1px solid var(--brass-dim);
-  border-radius: 3px;
-  color: var(--starlight);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  padding: 0.45rem 0.8rem;
-}
-.wf-plus {
-  color: var(--brass);
-}
-.wf-lora-chip {
-  background: rgba(91, 140, 255, 0.14);
-  border: 1px solid var(--cherenkov);
-  border-radius: 3px;
-  color: var(--starlight);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  padding: 0.45rem 0.8rem;
-}
-.wf-stations {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.wf-line,
-.wf-rails,
-.wf-packet,
-.wf-well {
-  display: none;
-}
-.wf:not(.is-live) .wf-track {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-  margin-top: 1.6rem;
-}
-.wf:not(.is-live) .wf-stations {
+/* — Cardinal services —————————————————————— */
+/* The bearing compass over its plain directory. Static by default at
+   000°; hydration owns the bearing and writes --cs-turn, nothing reads
+   the angle back. Glides live only in the prefers-reduced-motion:
+   no-preference block at the end of this group. */
+.cs-layout {
+  align-items: start;
   display: grid;
-  gap: 1.2rem;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  order: 1;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 1.4rem;
 }
-.wf:not(.is-live) .wf-band {
-  order: 2;
-}
-.wf:not(.is-live) .wf-station {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-top: 2px solid var(--brass-dim);
-  border-radius: 4px;
-  padding: 1.1rem 1.2rem;
-}
-.wf-node {
-  align-items: center;
-  appearance: none;
-  background: none;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
-  display: flex;
-  font: inherit;
-  gap: 0.7rem;
-  padding: 0;
-  text-align: left;
-}
-.wf-node:focus-visible {
-  border-radius: 2px;
-  outline: 2px solid var(--cherenkov);
-  outline-offset: 3px;
-}
-.wf-node-dot {
-  align-items: center;
-  border: 1.5px solid var(--brass-dim);
-  border-radius: 50%;
-  color: var(--brass);
-  display: flex;
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  height: 2.1rem;
-  justify-content: center;
-  width: 2.1rem;
-}
-.wf-node-name {
-  color: var(--starlight);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.18em;
-}
-.wf-node-tag {
-  border: 1px solid var(--cherenkov);
-  border-radius: 2px;
-  color: var(--cherenkov);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.14em;
-  padding: 0.12rem 0.35rem;
-}
-.wf-station.is-active .wf-node-dot {
-  border-color: var(--brass);
-  box-shadow: 0 0 12px rgba(201, 162, 39, 0.35);
-}
-.wf-station.is-active .wf-node-name {
-  color: var(--brass);
-}
-.wf-station.is-done .wf-node-dot {
-  background: rgba(201, 162, 39, 0.12);
-}
-.wf-copy {
-  margin-top: 0.8rem;
-}
-.wf-copy-title {
-  font-size: 1.05rem;
-  margin: 0 0 0.35rem;
-}
-.wf-copy-text {
-  color: var(--fog);
-  font-size: 0.95rem;
-  margin: 0;
-}
-/* The layer, static form: a panel under the stops carrying its
-   badges, the server boxes, and the adapter note. */
-.wf-band {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-radius: 4px;
-  padding: 1.1rem 1.2rem;
-}
-.wf-band-top {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.2rem;
-  justify-content: space-between;
-}
-.wf-band-chip {
-  border: 1px solid var(--brass-dim);
-  border-radius: 3px;
-  color: var(--brass);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  height: fit-content;
-  letter-spacing: 0.22em;
-  padding: 0.32rem 0.6rem;
-}
-.wf-ext {
-  max-width: 42ch;
-}
-.wf-ext-mark {
-  color: var(--cherenkov);
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-}
-.wf-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  list-style: none;
-  margin: 0.45rem 0;
-  padding: 0;
-}
-.wf-badges li {
-  border: 1px solid var(--chart-line);
-  border-radius: 2px;
-  color: var(--starlight);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  padding: 0.15rem 0.45rem;
-}
-.wf-ext-caption {
-  color: var(--fog);
-  font-size: 0.88rem;
-  margin: 0;
-}
-.wf-band-foot {
-  margin-top: 1.1rem;
-}
-.wf-servers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-}
-.wf-server {
-  background: var(--abyss);
-  border: 1px solid var(--chart-line);
-  border-radius: 3px;
+.cs-housing {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.6rem 0.8rem;
-}
-.wf-server-name {
-  color: var(--starlight);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-}
-.wf-server-sub {
-  color: var(--fog);
-  font-size: 0.8rem;
-}
-.wf-server-adapter {
-  border-top: 1px dashed var(--brass-dim);
-  color: var(--brass);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  margin-top: 0.35rem;
-  padding-top: 0.35rem;
-}
-.wf-band-note {
-  color: var(--fog);
-  font-size: 0.9rem;
-  margin: 0.9rem 0 0;
-  max-width: 72ch;
-}
-.wf-note-mark {
-  color: var(--cherenkov);
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  margin-bottom: 0.3rem;
-}
-/* The seams below the frame. */
-.wf-seams {
-  display: grid;
-  gap: 1.2rem;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  margin-top: 1.2rem;
-}
-.wf-seam {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-radius: 4px;
-  padding: 1.1rem 1.2rem;
-}
-.wf-seam-flow {
-  margin-bottom: 0.7rem;
-}
-.wf-seam-flow--editor {
-  display: flex;
-  gap: 0.9rem;
-}
-.wf-seam-front {
   align-items: center;
-  border: 1px solid var(--brass-dim);
-  border-radius: 3px;
-  color: var(--starlight);
-  display: flex;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  padding: 0.5rem 0.8rem;
 }
-.wf-seam-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  justify-content: center;
-}
-.wf-seam-row {
-  align-items: center;
-  color: var(--fog);
-  display: flex;
-  font-size: 0.92rem;
-  gap: 0.6rem;
-  margin: 0;
-}
-.wf-proto {
-  border: 1px solid var(--cherenkov);
-  border-radius: 2px;
-  color: var(--starlight);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  padding: 0.1rem 0.4rem;
-}
-.wf-faces {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.wf-face {
-  border: 1px solid var(--cherenkov);
-  border-radius: 2px;
-  color: var(--starlight);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  padding: 0.2rem 0.5rem;
-}
-.wf-core-box {
-  background: rgba(201, 162, 39, 0.07);
-  border: 1px solid var(--brass-dim);
-  border-radius: 3px;
-  color: var(--starlight);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.18em;
-  margin-top: 0.5rem;
-  padding: 0.55rem;
-  text-align: center;
-}
-.wf-binding {
-  color: var(--fog);
-  font-size: 0.92rem;
-  margin: 2rem auto 0;
-  max-width: 62ch;
-  text-align: center;
-}
-/* The live drawing: stops placed on the line at their --wf-x,
-   the served door on its rail inside the layer, the packet
-   riding both axes. The layer is a region across the working
-   stretch; its foot (servers + note) is pinned to its floor so
-   the drop line from the servers stop lands on the boxes. */
-.wf.is-live .wf-track {
-  height: 27rem;
-  margin-top: 1.6rem;
+.cs-instrument {
+  aspect-ratio: 1;
+  cursor: grab;
   position: relative;
+  touch-action: none;
+  user-select: none;
+  width: min(82vw, 30rem);
 }
-.wf.is-live .wf-rails {
+.cs-instrument.is-dragging {
+  cursor: grabbing;
+}
+.cs-dial {
   display: block;
   height: 100%;
   inset: 0;
-  pointer-events: none;
+  overflow: visible;
   position: absolute;
   width: 100%;
 }
-.wf-rails path {
-  fill: none;
-  stroke: var(--chart-line);
+.cs-card {
+  transform: rotate(var(--cs-turn, 0deg));
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+.cs-rim {
+  fill: var(--chart);
+  stroke: var(--brass-dim);
   stroke-width: 2;
-  vector-effect: non-scaling-stroke;
 }
-.wf-rails-phone {
-  display: none;
+.cs-inner {
+  fill: var(--abyss);
+  stroke: var(--brass-dim);
+  stroke-width: 1;
 }
-.wf.is-live .wf-line {
-  background: var(--chart-line);
-  display: block;
-  height: 2px;
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 1.05rem;
+.cs-fine {
+  stroke: var(--chart-line);
+  stroke-width: 1.5;
 }
-.wf.is-live .wf-line-fill {
-  background: var(--brass);
-  height: 100%;
-  left: 0;
-  position: absolute;
-  top: 0;
-  width: var(--wf-pos, 7%);
+.cs-minor {
+  stroke: var(--fog);
+  stroke-width: 1.5;
 }
-.wf.is-live .wf-packet {
-  background: var(--cherenkov-soft);
-  border-radius: 50%;
-  box-shadow: 0 0 14px 3px rgba(91, 140, 255, 0.55);
-  display: block;
-  height: 13px;
-  left: var(--wf-pos, 7%);
-  position: absolute;
-  top: var(--wf-top, 1.05rem);
-  transform: translate(-50%, -50%);
-  width: 13px;
+.cs-major {
+  stroke: var(--brass);
+  stroke-width: 3;
 }
-.wf.is-live .wf-band {
-  background: rgba(10, 18, 32, 0.5);
-  bottom: 0;
-  left: 15%;
-  position: absolute;
-  right: 2%;
-  top: 5.2rem;
+.cs-service-name {
+  fill: var(--fog);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  text-anchor: middle;
 }
-.wf.is-live .wf-ext {
-  max-width: 58%;
+.cs-tick {
+  cursor: pointer;
 }
-.wf.is-live .wf-band-note {
-  font-size: 0.82rem;
-  max-width: none;
+.cs-tick:focus-visible {
+  outline: none;
 }
-.wf.is-live .wf-server {
-  padding-bottom: 0.45rem;
-  padding-top: 0.45rem;
+.cs-hit {
+  fill: transparent;
 }
-.wf.is-live .wf-ext-caption {
-  font-size: 0.82rem;
+.cs-tick:focus-visible .cs-hit {
+  stroke: var(--cherenkov);
+  stroke-width: 2;
 }
-.wf.is-live .wf-band-foot {
-  bottom: 0.9rem;
-  left: 1rem;
-  margin-top: 0;
-  position: absolute;
-  right: 1rem;
+.cs-wind {
+  dominant-baseline: central;
+  fill: var(--fog);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  text-anchor: middle;
 }
-.wf.is-live .wf-stations {
-  display: block;
-  inset: 0;
-  position: absolute;
+.cs-wind.is-cardinal {
+  fill: var(--starlight);
+  font-size: 32px;
+  font-weight: 600;
 }
-.wf.is-live .wf-station {
-  display: flex;
-  justify-content: center;
-  left: var(--wf-x);
-  position: absolute;
-  top: 0;
-  transform: translateX(-50%);
-  width: 9rem;
+.cs-tick:hover .cs-wind,
+.cs-tick.is-heading .cs-wind {
+  fill: var(--brass);
 }
-.wf.is-live .wf-station:first-child {
-  transform: translateX(-30%);
+.cs-lubber {
+  fill: var(--brass);
+  stroke: var(--brass);
+  stroke-width: 2;
 }
-.wf.is-live .wf-station:last-child {
-  transform: translateX(-70%);
-}
-.wf.is-live .wf-station--served {
-  top: 6.55rem;
-}
-.wf.is-live .wf-node {
+.cs-hub {
   align-items: center;
+  border-radius: 50%;
+  display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  text-align: center;
-}
-.wf.is-live .wf-node-dot {
-  background: var(--chart);
-  position: relative;
-  z-index: 1;
-}
-.wf.is-live .wf-node-name {
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-}
-.wf.is-live .wf-copy {
-  clip-path: inset(50%);
-  height: 1px;
-  margin: 0;
-  overflow: hidden;
+  height: 44%;
+  justify-content: center;
+  left: 50%;
   position: absolute;
-  white-space: nowrap;
-  width: 1px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44%;
 }
-.wf.is-live .wf-well {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-radius: 4px;
-  border-top: 2px solid var(--brass);
-  display: block;
-  margin-top: 1.6rem;
-  min-height: 9.5rem;
-  padding: 1.3rem 1.4rem;
+.cs-hub:focus-visible {
+  outline: 2px solid var(--cherenkov);
+  outline-offset: 2px;
 }
-.wf-well-mark {
+.cs-hub-label {
   color: var(--brass);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.66rem;
   letter-spacing: 0.22em;
-  margin: 0;
 }
-.wf-well-title {
+.cs-hub-value {
+  color: var(--starlight);
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 4.2vw, 1.45rem);
+  white-space: nowrap;
+}
+.cs-plate {
+  border: 1px solid var(--brass-dim);
+  border-radius: 2px;
+  color: var(--brass-dim);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  margin: 1rem 0 0;
+  max-width: 100%;
+  padding: 0.3rem 0.7rem;
+  text-align: center;
+}
+.cs-r-bearing {
+  color: var(--brass);
+  font-family: var(--font-mono);
   font-size: 1.25rem;
-  margin: 0.45rem 0 0.5rem;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.9rem;
 }
-.wf-well-copy {
-  color: var(--fog);
+.cs-r-group {
+  background: rgba(14, 25, 48, calc(0.35 + 0.65 * var(--cs-share, 1)));
+  border: 1px solid var(--chart-line);
+  border-left: 3px solid var(--brass-dim);
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  padding: 1rem 1.1rem;
+}
+.cs-r-group.is-primary {
+  border-left-color: var(--brass);
+}
+.cs-r-head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
   margin: 0;
-  max-width: 62ch;
 }
-/* Phone widths: the line turns vertical and travels the top
-   40rem; the served door branches to the right on its rail; the
-   layer panel sits below the line's run, full width, its
-   contents stacked (server boxes name-only at this width).
-   Station tops and the packet's travel are scaled by 40/80 so
-   the stops stay inside the line's zone, and the packet rides
-   with its cross-axis rest in --wf-off. */
-@media (max-width: 48rem) {
-  .wf-frame {
-    padding: 1rem;
-  }
-  .wf-frame-head {
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-  .wf-rails-wide {
-    display: none;
-  }
-  .wf-rails-phone {
-    display: block;
-  }
-  .wf.is-live .wf-track {
-    height: 80rem;
-  }
-  .wf.is-live .wf-rails {
-    height: 40rem;
-  }
-  .wf.is-live .wf-line {
-    bottom: auto;
-    height: 40rem;
-    left: 1.05rem;
-    right: auto;
-    top: 0;
-    width: 2px;
-  }
-  .wf.is-live .wf-line-fill {
-    height: var(--wf-pos, 7%);
-    width: 100%;
-  }
-  .wf.is-live .wf-packet {
-    left: var(--wf-off, 1.05rem);
-    top: calc(var(--wf-pos, 7%) * 0.5);
-  }
-  .wf.is-live .wf-band {
-    bottom: 0;
-    left: 0;
-    right: 0;
-    top: 41rem;
-  }
-  .wf.is-live .wf-band-top {
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-  .wf.is-live .wf-band-foot {
-    margin-top: 1rem;
-    position: static;
-  }
-  .wf.is-live .wf-station {
-    justify-content: flex-start;
-    left: 0;
-    top: calc(var(--wf-x) * 0.5);
-    transform: translateY(-50%);
-    width: auto;
-  }
-  .wf.is-live .wf-station:first-child,
-  .wf.is-live .wf-station:last-child {
-    transform: translateY(-50%);
-  }
-  .wf.is-live .wf-station--served {
-    left: 38%;
-    top: calc(var(--wf-x) * 0.5);
-  }
-  .wf.is-live .wf-server-sub {
-    display: none;
-  }
-  .wf.is-live .wf-band-note {
-    font-size: 0.8rem;
-  }
-  .wf.is-live .wf-node {
-    flex-direction: row;
-    text-align: left;
-  }
-  .wf.is-live .wf-server {
-    flex: 1 1 30%;
-  }
+.cs-r-name {
+  font-family: var(--font-display);
+  font-size: calc(1rem + 0.4rem * var(--cs-share, 1));
+  font-weight: 600;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .wf.is-live .wf-line-fill {
-    transition: width 0.8s ease, height 0.8s ease;
-  }
-  .wf.is-live .wf-packet {
-    transition: left 0.8s ease, top 0.8s ease;
-  }
-  .wf-node-dot {
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  }
+.cs-r-share {
+  color: var(--cherenkov-soft);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  margin-left: auto;
 }
-
-/* The cardinal directory on /solutions (CardinalCards): the plain
-   list the fleet is published as, kept from the compass group. */
+.cs-r-bar {
+  background: var(--chart-line);
+  display: block;
+  height: 3px;
+  margin: 0.5rem 0 0.6rem;
+}
+.cs-r-bar span {
+  background: var(--brass);
+  display: block;
+  height: 100%;
+}
+.cs-r-brief,
 .cs-group p {
   color: var(--fog);
 }
-.cs-version {
-  color: var(--brass-dim);
+.cs-r-brief {
+  font-size: 0.95rem;
+  margin: 0;
+}
+.cs-status {
+  color: var(--fog);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   margin-left: 0.35rem;
   white-space: nowrap;
 }
-.cs-version::before {
+.cs-status::before {
   content: "· ";
+}
+.cs-binding {
+  color: var(--fog);
+  font-size: 0.92rem;
+  margin: 2rem auto 0;
+  max-width: 62ch;
+  text-align: center;
 }
 .cs-directory {
   border-top: 1px solid var(--chart-line);
@@ -1047,10 +532,29 @@ h3 {
 .cs-group h2 {
   font-size: 1.3rem;
   margin: 0.55rem 0 0.6rem;
-  text-align: center;
-  text-transform: capitalize;
 }
-
+@media (max-width: 48rem) {
+  .cs-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 30rem) {
+  .cs-plate {
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs-card {
+    transition: transform 0.2s ease-out;
+  }
+  .cs-instrument.is-sweeping .cs-card {
+    transition: transform 0.167s linear;
+  }
+  .cs-instrument.is-dragging .cs-card {
+    transition: none;
+  }
+}
 .service-links {
   list-style: none;
   padding: 0;
@@ -1060,6 +564,92 @@ h3 {
   gap: 0.35rem 1rem;
   font-family: var(--font-mono);
   font-size: 0.85rem;
+}
+
+/* — Quick start ———————————————————————————— */
+.quickstart {
+  border-top: 1px solid var(--chart-line);
+}
+.qs-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.4rem;
+}
+.qs-chip {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 0.95rem;
+  background: var(--chart);
+  color: var(--fog);
+  border: 1px solid var(--chart-line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.qs-chip:hover {
+  color: var(--starlight);
+  border-color: var(--brass-dim);
+}
+.qs-chip-active {
+  color: var(--brass);
+  border-color: var(--brass);
+  background: var(--chart-raise);
+}
+.qs-detail {
+  background: var(--chart-raise);
+  border: 1px solid var(--chart-line);
+  border-top: 2px solid var(--brass);
+  border-radius: 4px;
+  padding: 1.4rem 1.5rem;
+}
+.qs-name {
+  font-size: 1.5rem;
+  margin: 0.4rem 0 0.5rem;
+}
+.qs-blurb {
+  color: var(--fog);
+  max-width: 62ch;
+  margin: 0.3rem 0 0;
+}
+.qs-command {
+  display: flex;
+  gap: 0.7rem;
+  align-items: stretch;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+.qs-code {
+  flex: 1 1 320px;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  background: var(--abyss);
+  border: 1px solid var(--chart-line);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--starlight);
+}
+.qs-copy {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 0.6rem 1.1rem;
+  background: transparent;
+  color: var(--brass);
+  border: 1px solid var(--brass-dim);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.qs-copy:hover {
+  border-color: var(--brass);
+  color: var(--starlight);
+}
+.qs-link {
+  margin: 1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
 }
 
 /* — Proof band ————————————————————————————— */
@@ -1149,10 +739,6 @@ h3 {
 .entry h2 {
   margin: 0.4rem 0 0.5rem;
   font-size: 1.35rem;
-  text-align: center;
-}
-.solutions-page .entry h2 {
-  text-transform: capitalize;
 }
 .entry p {
   color: var(--fog);
@@ -1240,126 +826,6 @@ h3 {
 .research-page .record-list {
   margin-inline: auto;
   max-width: 46rem;
-}
-
-/* — Research Rolodex: the strip breaks out of the column ——— */
-.rolodex-controls {
-  margin-top: 1.4rem;
-}
-.rolodex-search {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-radius: 4px;
-  color: var(--starlight);
-  font: inherit;
-  padding: 0.6rem 0.8rem;
-  width: 100%;
-}
-.rolodex-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  justify-content: center;
-  margin-top: 0.8rem;
-}
-.rolodex-chip {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-radius: 999px;
-  color: var(--fog);
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  padding: 0.45rem 0.85rem;
-  text-transform: uppercase;
-}
-.rolodex-chip.is-active {
-  border-color: var(--brass);
-  color: var(--brass);
-}
-.rolodex-count {
-  margin-top: 0.7rem;
-  min-height: 1.1em;
-}
-.rolodex-strip-wrap {
-  margin-top: 1.2rem;
-}
-.rolodex-strip {
-  display: flex;
-  gap: 1rem;
-  margin-inline: calc(50% - 50vw);
-  overflow-x: auto;
-  padding: 0.2rem max(1rem, calc(50vw - 27rem)) 0.9rem;
-  scroll-snap-type: x mandatory;
-  width: 100vw;
-}
-.rolodex-card {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-left: 2px solid var(--cherenkov);
-  border-radius: 4px;
-  flex: 0 0 min(85vw, 22rem);
-  padding: 1.1rem 1.25rem;
-  scroll-snap-align: start;
-  text-align: left;
-}
-.rolodex-card h3 {
-  font-size: 1.08rem;
-  line-height: 1.35;
-  margin: 0.35rem 0 0.4rem;
-}
-.rolodex-card p {
-  color: var(--fog);
-  margin: 0.3rem 0;
-}
-.rolodex-authors {
-  font-size: 0.92rem;
-}
-.rolodex-keywords {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.6rem !important;
-}
-.rolodex-keyword {
-  border: 1px solid var(--chart-line);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 0.15rem 0.55rem;
-}
-.rolodex-pointer {
-  border-top: 1px solid var(--chart-line);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  margin-top: 0.7rem !important;
-  padding-top: 0.6rem;
-}
-.rolodex-id {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-}
-.rolodex-nav-row {
-  display: flex;
-  gap: 0.6rem;
-  justify-content: center;
-  margin-top: 0.4rem;
-}
-.rolodex-nav {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-radius: 4px;
-  color: var(--starlight);
-  cursor: pointer;
-  font-size: 1.05rem;
-  min-height: 2.75rem;
-  min-width: 3.25rem;
-}
-@media (prefers-reduced-motion: reduce) {
-  .rolodex-strip {
-    scroll-behavior: auto;
-  }
 }
 .entry-mark {
   display: block;
@@ -1552,180 +1018,6 @@ a.download-box .download-state {
   color: var(--fog);
   font-size: 0.92rem;
 }
-.mcp-bench .bench-title {
-  text-align: center;
-  text-transform: capitalize;
-}
-.mcp-bench .bench-table th {
-  letter-spacing: normal;
-  text-align: center;
-  text-transform: capitalize;
-}
-
-/* — MCP server pages (/solutions/mcp/<name>) — */
-.mcp-page h1 {
-  text-align: center;
-  text-transform: capitalize;
-}
-.mcp-page h2 {
-  margin-top: 2rem;
-}
-.mcp-facts td:first-child {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  width: 7.5rem;
-}
-.mcp-config {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-left: 2px solid var(--cherenkov);
-  border-radius: 4px;
-  font-size: 0.86rem;
-  line-height: 1.55;
-  overflow-x: auto;
-  padding: 1rem 1.2rem;
-}
-.mcp-tools-note {
-  color: var(--fog);
-  font-size: 0.92rem;
-}
-.mcp-stage {
-  margin: 1.2rem 0;
-}
-.mcp-stage summary {
-  color: var(--brass);
-  cursor: pointer;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  margin-bottom: 0.6rem;
-}
-.tool-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.5rem;
-  list-style: none;
-  margin: 0.4rem 0 1.1rem;
-  padding: 0;
-}
-.tool-chips li {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-radius: 999px;
-  font-size: 0.8rem;
-  padding: 0.15rem 0.6rem;
-}
-.mcp-back {
-  margin-top: 2.4rem;
-}
-
-/* — RE toolchain history (/solutions/mcp/fathom/re-history) — */
-.re-sounding {
-  display: block;
-  height: 3.2rem;
-  margin: 0.5rem auto 1.5rem;
-  max-width: 38rem;
-  width: 100%;
-}
-.re-sounding polyline {
-  stroke: var(--cherenkov);
-  stroke-width: 1.5;
-}
-.re-lane-title {
-  text-align: center;
-  text-transform: capitalize;
-}
-.re-lane-tag {
-  color: var(--fog);
-  margin-top: -0.4rem;
-  text-align: center;
-}
-.re-timeline {
-  border-left: 2px solid var(--chart-line);
-  list-style: none;
-  margin: 1.6rem 0 2.2rem 0.4rem;
-  padding: 0 0 0 1.4rem;
-}
-.re-entry {
-  margin: 0 0 1.7rem;
-  position: relative;
-}
-.re-entry::before {
-  background: var(--brass);
-  border-radius: 50%;
-  content: "";
-  height: 0.55rem;
-  left: -1.72rem;
-  position: absolute;
-  top: 0.35rem;
-  width: 0.55rem;
-}
-.re-year {
-  color: var(--brass);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.1em;
-}
-.re-entry h3 {
-  margin: 0.15rem 0 0.3rem;
-}
-.re-entry p {
-  color: var(--fog);
-  margin: 0;
-}
-.re-cite {
-  font-size: 0.85em;
-}
-.re-panel {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-top: 2px solid var(--brass);
-  border-radius: 4px;
-  margin: 0 0 2.2rem;
-  padding: 1.2rem 1.4rem;
-}
-.re-panel h2 {
-  margin-top: 0;
-  text-align: center;
-}
-.re-panel li {
-  color: var(--fog);
-  margin: 0.4rem 0;
-}
-.re-cite-line {
-  color: var(--fog);
-  font-size: 0.88rem;
-}
-.re-close {
-  margin-top: 2rem;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .re-entry {
-    animation: re-rise 0.7s ease-out both;
-    animation-delay: var(--re-delay, 0ms);
-  }
-  .re-sounding polyline {
-    animation: re-trace 2.4s ease-in-out both;
-    stroke-dasharray: 1400;
-    stroke-dashoffset: 1400;
-  }
-  @keyframes re-rise {
-    from {
-      opacity: 0;
-      transform: translateY(0.8rem);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @keyframes re-trace {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-}
 .bench-note {
   margin-top: 0.6rem;
 }
@@ -1746,74 +1038,6 @@ a.download-box .download-state {
   font-size: 0.92rem;
   margin-top: 0.8rem;
   text-align: center;
-}
-.flow-diagram {
-  margin: 1.6rem auto 0;
-  max-width: 44rem;
-}
-.flow-steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.flow-step {
-  align-items: flex-start;
-  display: flex;
-  gap: 0.9rem;
-  padding: 0 0 1.35rem;
-  position: relative;
-}
-.flow-step::before {
-  background: var(--chart-line);
-  bottom: 0;
-  content: "";
-  left: 15px;
-  position: absolute;
-  top: 34px;
-  width: 2px;
-}
-.flow-step:last-child {
-  padding-bottom: 0.2rem;
-}
-.flow-step:last-child::before {
-  display: none;
-}
-.flow-step::after {
-  background: var(--brass);
-  border-radius: 50%;
-  content: "";
-  height: 7px;
-  left: 12.5px;
-  opacity: 0;
-  position: absolute;
-  top: 34px;
-  width: 7px;
-  z-index: 1;
-}
-.flow-node {
-  align-items: center;
-  background: var(--chart);
-  border: 1.5px solid var(--cherenkov);
-  border-radius: 50%;
-  color: var(--cherenkov);
-  display: inline-flex;
-  flex: 0 0 auto;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  height: 32px;
-  justify-content: center;
-  width: 32px;
-  z-index: 1;
-}
-.flow-text {
-  color: var(--starlight);
-  line-height: 1.55;
-  padding-top: 0.28rem;
-}
-.guide-table code {
-  color: var(--cherenkov-soft);
-  font-family: var(--font-mono);
-  font-size: 0.86em;
 }
 .gfx-panel {
   fill: var(--chart);
@@ -1857,60 +1081,6 @@ a.download-box .download-state {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.1em;
-}
-.gfx-dash {
-  stroke-dasharray: 4 3;
-}
-.gfx-hot {
-  fill: var(--chart-raise);
-  stroke: var(--cherenkov);
-}
-.gfx-chip {
-  fill: var(--chart-raise);
-  stroke: var(--chart-line);
-}
-.gfx-fill-brass {
-  fill: var(--brass);
-}
-.gfx-fill-cyan {
-  fill: var(--cherenkov);
-}
-.gfx-fill-fog {
-  fill: var(--fog);
-}
-.math-figure {
-  margin: 2.2rem auto 0;
-  max-width: 48rem;
-}
-.eq-define {
-  color: var(--fog);
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-.visual-media img,
-.visual-media video {
-  border: 1px solid var(--chart-line);
-  border-radius: 4px;
-  display: block;
-  height: auto;
-  margin: 0 auto;
-  max-width: 100%;
-}
-.ref-list {
-  color: var(--starlight);
-  line-height: 1.55;
-  padding-left: 1.4rem;
-}
-.ref-list li {
-  margin-bottom: 0.7rem;
-}
-.ref-list a {
-  color: var(--brass);
-}
-.ref-note {
-  color: var(--fog);
-  display: block;
-  font-size: 0.92rem;
 }
 .interactive-slot {
   background: var(--chart);
@@ -2171,155 +1341,11 @@ a.download-box .download-state {
   text-align: center;
 }
 
-/* The how-to: ten steps, every one open and in order without
-   JavaScript. Once hydrated (.is-enhanced) the step headers become
-   accordion buttons and the prev/next row and the tally appear. The
-   worked example is the brass-ruled block; a hard requirement is the
-   blue-ruled one. No motion at all, so nothing to reduce. */
-.howto-heading {
-  font-size: 1.6rem;
-  margin: 0.4rem 0 0.8rem;
-  text-align: center;
-}
-.howto-tally {
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  letter-spacing: 0.06em;
-  text-align: center;
-}
-.study-section p.howto-tally {
-  color: var(--brass);
-}
-.howto-steps {
-  list-style: none;
-  margin: 1.4rem 0 0;
-  padding: 0;
-}
-.howto-step {
-  border-top: 1px solid var(--chart-line);
-}
-.howto-step:last-child {
-  border-bottom: 1px solid var(--chart-line);
-}
-.howto-head {
-  font-size: inherit;
-  margin: 0;
-}
-.howto-toggle {
-  background: none;
-  border: 0;
-  color: var(--starlight);
-  cursor: default;
-  display: block;
-  font: inherit;
-  padding: 1rem 0.2rem;
-  text-align: left;
-  width: 100%;
-}
-.howto.is-enhanced .howto-toggle {
-  cursor: pointer;
-}
-.howto-toggle:focus-visible,
-.howto-move:focus-visible,
-.howto-check input:focus-visible {
-  outline: 2px solid var(--cherenkov);
-  outline-offset: 2px;
-}
-.howto-toggle .entry-kind {
-  display: block;
-}
-.howto-title {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-top: 0.25rem;
-}
-.howto-step.is-done .howto-title {
-  color: var(--cherenkov-soft);
-}
-.howto-panel {
-  padding: 0 0.2rem 1.4rem;
-}
-.howto-example,
-.howto-req {
-  background: var(--chart-raise);
-  border: 1px solid var(--chart-line);
-  border-left: 3px solid var(--brass);
-  border-radius: 4px;
-  margin: 1.1rem 0;
-  padding: 0.8rem 1rem;
-}
-.howto-req {
-  border-left-color: var(--cherenkov);
-}
-.howto-example p:first-of-type,
-.howto-req .entry-kind {
-  margin-top: 0;
-}
-.howto-req .entry-kind {
-  color: var(--cherenkov-soft);
-}
-.howto-req .feature-list {
-  margin-bottom: 0;
-}
-.howto-checks {
-  border: 1px solid var(--chart-line);
-  border-radius: 4px;
-  margin: 1.2rem 0 0;
-  padding: 0.6rem 1rem 0.8rem;
-}
-.howto-checks legend {
-  color: var(--brass);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  padding: 0 0.4rem;
-}
-.howto-check {
-  align-items: flex-start;
-  color: var(--fog);
-  display: flex;
-  gap: 0.6rem;
-  margin-top: 0.55rem;
-}
-.howto-check input {
-  accent-color: var(--cherenkov);
-  flex: none;
-  height: 1.15rem;
-  margin: 0.15rem 0 0;
-  width: 1.15rem;
-}
-.howto-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  justify-content: space-between;
-  margin-top: 1.1rem;
-}
-.howto-nav[hidden] {
-  display: none;
-}
-.howto-move {
-  background: var(--chart-raise);
-  border: 1px solid var(--brass-dim);
-  border-radius: 4px;
-  color: var(--brass);
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.9rem;
-}
-.howto-move:last-child {
-  margin-left: auto;
-}
-
 /* — Field Notes ——————————————————————————
-   The notes index, the notes' worked arithmetic, and the
-   twelve-colour code. Fiber colors are classes that set --fiber (no inline
+   The notes index, the notes' worked arithmetic, and the TIA-598
+   trainer. Fiber colors are classes that set --fiber (no inline
    styles); every swatch carries its color name in text beside it, so
-   nothing depends on telling colors apart. Drill buttons are sized
+   nothing depends on telling colors apart. Trainer buttons are sized
    for a thumb and need no hover: hover only adds emphasis. */
 .fs-notes {
   display: grid;
@@ -2818,57 +1844,14 @@ a.download-box .download-state {
   font-size: 0.82rem;
   margin: 0.4rem 0 0;
 }
-/* Answer keys: encrypted per set, opened by /js/answer-keys.js. */
-.ak-panel {
-  border-top: 1px solid var(--chart-line);
-  margin-top: 1.2rem;
-  padding-top: 0.9rem;
-}
-.study-section .ak-title {
-  color: var(--starlight);
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  margin: 0;
-}
-.study-section .ak-count,
-.study-section .ak-note {
-  color: var(--fog);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  margin: 0.3rem 0 0;
-}
-.ak-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 0.7rem;
-}
-.ak-input {
-  background: var(--chart);
-  border: 1px solid var(--chart-line);
-  border-radius: 4px;
-  color: var(--starlight);
-  flex: 1 1 14rem;
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-}
-.ak-input:focus {
-  border-color: var(--brass-dim);
-}
-.study-section .ak-error {
-  color: #e0607a;
+.fn-quiz-key summary,
+.fn-key-answer summary {
+  color: var(--cherenkov-soft);
+  cursor: pointer;
   font-family: var(--font-mono);
   font-size: 0.88rem;
-  margin: 0.5rem 0 0;
-}
-.ak-correct {
-  color: var(--cherenkov-soft);
-}
-.study-section .ak-answer,
-.study-section .ak-expl {
-  margin: 0.4rem 0 0;
+  min-height: 2.75rem;
+  padding: 0.6rem 0;
 }
 .fn-key-list {
   padding-left: 1.6rem;
@@ -3162,51 +2145,6 @@ a.download-box .download-state {
   border-radius: 4px;
   margin: 0 auto 0.7rem;
   max-width: 54rem;
-}
-/* — Standards bands: each band is a collapsible section with a
-   centred heading; its cards fill the width in a responsive grid
-   that falls back to one column on narrow screens. — */
-.ts-band {
-  margin: 0 0 1.4rem;
-}
-.ts-band-summary {
-  cursor: pointer;
-  list-style: none;
-  padding: 0.3rem 0 0.1rem;
-  text-align: center;
-}
-.ts-band-summary::-webkit-details-marker {
-  display: none;
-}
-.ts-band-summary .band-label {
-  margin: 0;
-}
-.ts-band-summary::after {
-  color: var(--brass);
-  content: "▾";
-  display: block;
-  font-size: 0.8rem;
-  line-height: 1.4;
-}
-.ts-band[open ] > .ts-band-summary::after {
-  transform: rotate(180deg);
-}
-.ts-band .on-ai-note {
-  margin-inline: auto;
-  max-width: 46rem;
-  text-align: center;
-}
-.ts-band-grid {
-  align-items: start;
-  display: grid;
-  gap: 0.9rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
-  margin-top: 1rem;
-}
-.ts-band-grid > .ts-chapter {
-  margin: 0;
-  max-width: none;
-  width: 100%;
 }
 .ts-summary {
   align-items: center;
@@ -3706,38 +2644,6 @@ a.download-box .download-state {
     100% {
       opacity: 0;
       transform: translateX(32px);
-    }
-  }
-  .flow-step::after {
-    animation: flow-travel 3.6s ease-in-out infinite;
-  }
-  .flow-step:nth-child(2)::after {
-    animation-delay: 0.5s;
-  }
-  .flow-step:nth-child(3)::after {
-    animation-delay: 1s;
-  }
-  .flow-step:nth-child(4)::after {
-    animation-delay: 1.5s;
-  }
-  .flow-step:nth-child(5)::after {
-    animation-delay: 2s;
-  }
-  .flow-step:nth-child(6)::after {
-    animation-delay: 2.5s;
-  }
-  @keyframes flow-travel {
-    0% {
-      opacity: 0;
-      transform: translateY(0);
-    }
-    18% {
-      opacity: 1;
-    }
-    70%,
-    100% {
-      opacity: 0;
-      transform: translateY(26px);
     }
   }
   @keyframes gfx-decide {
@@ -4434,927 +3340,5 @@ a.download-box .download-state {
   .ring-card {
     transform: rotate(var(--ring-turn, 0deg));
     transition: transform 1.6s cubic-bezier(0.45, 0.05, 0.25, 1);
-  }
-}
-
-/* Vertical pulse travel for concept diagrams (Phase: visuals pass).
-   Same discipline as every other motion on the site: transform and
-   opacity only, and only when the visitor has not asked for reduced
-   motion. */
-@media (prefers-reduced-motion: no-preference) {
-  .gfx-pulse-y {
-    animation: gfx-travel-y 6s ease-in-out infinite;
-  }
-  @keyframes gfx-travel-y {
-    0% {
-      opacity: 0;
-      transform: translateY(0);
-    }
-    10% {
-      opacity: 1;
-    }
-    32%,
-    100% {
-      opacity: 0;
-      transform: translateY(32px);
-    }
-  }
-}
-
-/* — Global search (Fleet 1.0, 2026-10-31) ————————————————————
-   Top-right of the header on every page. Static-index search:
-   /js/search.js fetches /search-index.json once, on first use. */
-.site-search {
-  position: relative;
-  margin-left: auto;
-  min-width: 220px;
-}
-.site-search-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-.site-search-input {
-  width: 100%;
-  box-sizing: border-box;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--brass-dim);
-  border-radius: 6px;
-  color: var(--starlight);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  padding: 0.42rem 0.6rem;
-}
-.site-search-input:focus {
-  outline: 2px solid var(--cherenkov);
-  outline-offset: 1px;
-}
-.site-search-results {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.4rem);
-  width: min(380px, 92vw);
-  max-height: 60vh;
-  overflow-y: auto;
-  margin: 0;
-  padding: 0.3rem;
-  list-style: none;
-  background: #060b18;
-  border: 1px solid var(--brass-dim);
-  border-radius: 8px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-  z-index: 40;
-}
-.site-search-results li a {
-  display: block;
-  padding: 0.45rem 0.55rem;
-  border-radius: 5px;
-  color: var(--fog);
-  text-decoration: none;
-}
-.site-search-results li.is-active a,
-.site-search-results li a:hover {
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--starlight);
-}
-.search-result-title {
-  display: inline-block;
-  font-weight: 600;
-  color: var(--starlight);
-}
-.search-result-kind {
-  display: inline-block;
-  margin-left: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--brass);
-}
-.search-result-summary {
-  display: block;
-  font-size: 0.78rem;
-  margin-top: 0.15rem;
-}
-
-/* — Stepper explainer (Fleet 1.0, 2026-10-31) ————————————————
-   One component on every solution page. Panels stack in a grid so
-   the stage height follows the tallest panel; the active panel is
-   opaque and in place, the rest are transparent and shifted. The
-   transition is CSS-only (no JS animation loop) and lives in the
-   no-preference block, so reduced-motion visitors get an instant
-   swap. */
-.stepper {
-  margin: 2rem 0;
-  padding: 1.1rem 1.2rem 1rem;
-  border: 1px solid var(--brass-dim);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
-}
-.stepper:focus {
-  outline: 2px solid var(--cherenkov);
-  outline-offset: 2px;
-}
-.stepper-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.stepper-head h2 {
-  margin: 0;
-  font-size: 1.05rem;
-  letter-spacing: 0.04em;
-}
-.stepper-count {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--brass);
-  white-space: nowrap;
-}
-.stepper-stage {
-  display: grid;
-  margin-top: 0.6rem;
-}
-.stepper-panel {
-  grid-area: 1 / 1;
-  opacity: 0;
-  transform: translateX(14px);
-  pointer-events: none;
-}
-.stepper-panel.is-active {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .stepper-panel {
-    transition: opacity 0.35s ease, transform 0.35s ease;
-  }
-}
-.stepper-title {
-  margin: 0.2rem 0 0.4rem;
-  color: var(--cherenkov);
-  font-size: 0.98rem;
-}
-.stepper-body {
-  margin: 0;
-}
-.stepper-markers {
-  display: flex;
-  gap: 0.45rem;
-  margin: 0.9rem 0 0.6rem;
-  padding: 0;
-  list-style: none;
-}
-.stepper-marker {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  border: 1px solid var(--brass-dim);
-  background: transparent;
-  color: var(--fog);
-  font-family: var(--font-mono);
-  cursor: pointer;
-}
-.stepper-marker.is-active {
-  border-color: var(--cherenkov);
-  color: var(--starlight);
-  background: rgba(255, 255, 255, 0.08);
-}
-.stepper-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-.stepper-prev,
-.stepper-next {
-  border: 1px solid var(--brass-dim);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--fog);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  padding: 0.35rem 0.6rem;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.stepper-prev:disabled,
-.stepper-next:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-.stepper-range {
-  flex: 1;
-  accent-color: var(--cherenkov);
-}
-.stepper-hint {
-  margin: 0.55rem 0 0;
-  font-size: 0.78rem;
-  color: var(--fog);
-}
-@media (max-width: 560px) {
-  .site-search {
-    order: 3;
-    flex: 1 1 100%;
-    min-width: 0;
-  }
-  .stepper {
-    padding: 0.9rem 0.85rem 0.8rem;
-  }
-}
-
-/* ---- Field Notes 3D atlas (field-notes-3d.js) ----------------------
-   The stage is an enhancement layer over the ordinary sections in
-   .fn-atlas. Without the island (no JS, no WebGL, not yet hydrated)
-   nothing below applies and the page is the plain page. With it, the
-   island adds .fn3d-on to the atlas: every component section starts
-   collapsed and the selected one opens in place under the stage. */
-.fn3d-stage {
-  position: relative;
-  height: min(56vh, 30rem);
-  min-height: 19rem;
-  margin: 0 0 1.75rem;
-  border: 1px solid var(--chart-line);
-  border-radius: 0.75rem;
-  overflow: hidden;
-  background:
-    radial-gradient(600px 300px at 80% 0%, rgba(124, 92, 255, 0.14), transparent 60%),
-    radial-gradient(520px 320px at 10% 100%, rgba(91, 140, 255, 0.13), transparent 55%),
-    var(--chart);
-}
-.fn3d-stage[hidden] {
-  display: none;
-}
-#fn3d-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: pan-y;
-  cursor: grab;
-}
-#fn3d-canvas:active {
-  cursor: grabbing;
-}
-.fn3d-chips {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.fn3d-chip {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.1rem;
-  max-width: 11rem;
-  padding: 0.35rem 0.6rem;
-  border: 1px solid var(--brass-dim);
-  border-radius: 2rem;
-  background: rgba(4, 7, 15, 0.78);
-  color: var(--starlight);
-  font-family: var(--font-body);
-  text-align: center;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-.fn3d-chip:hover,
-.fn3d-chip:focus-visible {
-  border-color: var(--brass);
-  outline: none;
-}
-.fn3d-chip-on {
-  border-color: var(--brass);
-  background: rgba(201, 162, 39, 0.18);
-}
-.fn3d-chip-name {
-  font-family: var(--font-display);
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-.fn3d-chip-desc {
-  font-size: 0.7rem;
-  line-height: 1.25;
-  color: var(--fog);
-}
-.fn3d-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.45rem 0.8rem;
-  background: rgba(4, 7, 15, 0.72);
-  border-top: 1px solid var(--chart-line);
-}
-.fn3d-status {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--fog);
-}
-.fn3d-collapse {
-  flex: none;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--brass-dim);
-  border-radius: 2rem;
-  background: transparent;
-  color: var(--brass);
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  cursor: pointer;
-}
-.fn3d-collapse:hover,
-.fn3d-collapse:focus-visible {
-  border-color: var(--brass);
-  outline: none;
-}
-.fn-atlas.fn3d-on > section[data-fn3d-node] {
-  display: none;
-}
-.fn-atlas.fn3d-on > section[data-fn3d-node].fn-open {
-  display: block;
-  animation: fn3d-open 0.35s ease;
-}
-@keyframes fn3d-open {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-/* Glossary depth: with the atlas live, a term starts as its name; the
-   definition and equations unfold when the term is opened, when a
-   search query is active, or as before when the atlas is off. */
-.fn-atlas.fn3d-on .fn-glossary.fn3d-compact:not(.fn-terms-full) .fn-term > dd {
-  display: none;
-}
-.fn-atlas.fn3d-on .fn-glossary.fn3d-compact:not(.fn-terms-full) .fn-term.fn-term-open > dd {
-  display: block;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fn-atlas.fn3d-on > section[data-fn3d-node].fn-open {
-    animation: none;
-  }
-  .fn3d-chip {
-    transition: none;
-  }
-}
-@media (max-width: 40rem) {
-  .fn3d-stage {
-    height: 62vh;
-    min-height: 22rem;
-  }
-  .fn3d-chip {
-    max-width: 8.5rem;
-    padding: 0.3rem 0.45rem;
-  }
-  .fn3d-chip-name {
-    font-size: 0.78rem;
-  }
-  .fn3d-chip-desc {
-    display: none;
-  }
-}
-
-/* Keep the stage and node sections clear of the fixed header when
-   scrolled to (island select + native hash jumps) — same offsets the
-   prose headings use. Without this the stage top slides under the
-   header and its node labels become untappable there. */
-.fn3d-stage,
-.fn-atlas > section[data-fn3d-node] {
-  scroll-margin-top: 5.5rem;
-}
-@media (max-width: 640px) {
-  .fn3d-stage,
-  .fn-atlas > section[data-fn3d-node] {
-    scroll-margin-top: 10rem;
-  }
-}
-
-/* ——— Skills Registry (/solutions/skills) — card wall folded into T2, 2026-12-12 ———
-   Cards are server-rendered; public/js/skills-search.js owns only the
-   filter state. The per-card motif is an inline SVG whose motion is
-   pure CSS, keyed by category class, desynchronised per skill by the
-   generated --motif-delay custom property. */
-
-.skill-search-block {
-  margin: 1.75rem 0 0.5rem;
-}
-
-.skill-search-label {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--starlight);
-  margin-bottom: 0.45rem;
-}
-
-.skill-search-input {
-  width: 100%;
-  max-width: 34rem;
-  padding: 0.6rem 0.8rem;
-  border: 1px solid var(--chart-line);
-  border-radius: 8px;
-  background: var(--chart);
-  color: var(--starlight);
-  font-family: var(--font-body);
-  font-size: 1rem;
-}
-
-.skill-search-input:focus {
-  outline: 2px solid var(--cherenkov);
-  outline-offset: 1px;
-}
-
-.reg-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.8rem;
-}
-
-.reg-chip {
-  border: 1px solid var(--chart-line);
-  border-radius: 999px;
-  background: var(--chart);
-  color: var(--fog);
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  padding: 0.3rem 0.75rem;
-  cursor: pointer;
-}
-
-.reg-chip:hover {
-  color: var(--starlight);
-  border-color: var(--cherenkov);
-}
-
-.reg-chip.is-active {
-  color: var(--abyss);
-  background: var(--cherenkov);
-  border-color: var(--cherenkov);
-  font-weight: 600;
-}
-
-.reg-chip-count {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  opacity: 0.8;
-}
-
-.skill-search-count {
-  color: var(--fog);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  margin: 0.8rem 0 0;
-}
-
-.skill-search-empty {
-  color: var(--brass);
-  margin: 0.6rem 0 0;
-}
-
-.reg-group {
-  margin-top: 2.25rem;
-}
-
-.reg-group-title {
-  font-family: var(--font-display);
-  color: var(--starlight);
-  border-bottom: 1px solid var(--chart-line);
-  padding-bottom: 0.4rem;
-}
-
-.reg-group-count {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--brass);
-  margin-left: 0.5rem;
-}
-
-.skill-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.skill-card {
-  background: var(--chart-raise);
-  border: 1px solid var(--chart-line);
-  border-radius: 10px;
-  padding: 1rem 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.skill-card[hidden],
-.reg-group[hidden] {
-  display: none;
-}
-
-.skill-card-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-}
-
-.skill-headings {
-  flex: 1;
-  min-width: 0;
-}
-
-.skill-headings h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  color: var(--starlight);
-}
-
-.skill-name {
-  margin: 0.15rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--fog);
-  overflow-wrap: anywhere;
-}
-
-.skill-cat {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--cherenkov-soft);
-  border: 1px solid var(--chart-line);
-  border-radius: 999px;
-  padding: 0.15rem 0.55rem;
-  white-space: nowrap;
-}
-
-.skill-purpose {
-  margin: 0;
-  color: var(--starlight);
-  font-size: 0.95rem;
-}
-
-.skill-fields {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.skill-fields dt {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brass);
-}
-
-.skill-fields dd {
-  margin: 0.1rem 0 0;
-  font-size: 0.88rem;
-  color: var(--fog);
-}
-
-.skill-card-foot {
-  margin-top: auto;
-  border-top: 1px solid var(--chart-line);
-  padding-top: 0.55rem;
-}
-
-.skill-eval {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.45rem;
-}
-
-.eval-badge {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  border-radius: 6px;
-  padding: 0.15rem 0.5rem;
-  border: 1px solid;
-}
-
-.eval-ok {
-  color: var(--brass);
-  border-color: var(--brass-dim);
-}
-
-.eval-bad {
-  color: #e06c5b;
-  border-color: #e06c5b;
-}
-
-.eval-none {
-  color: var(--fog);
-  border-color: var(--chart-line);
-}
-
-.eval-detail {
-  font-size: 0.8rem;
-  color: var(--fog);
-}
-
-.skill-metrics {
-  margin: 0.35rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--fog);
-}
-
-/* Motifs: one vignette per category. Shapes take fog for structure
-   and cherenkov/brass for the moving accent. */
-
-.skill-motif {
-  width: 48px;
-  height: 36px;
-  flex: none;
-}
-
-.skill-motif .m-line,
-.skill-motif .m-bar {
-  fill: var(--fog);
-}
-
-.skill-motif .m-caret,
-.skill-motif .m-dot,
-.skill-motif .m-fill,
-.skill-motif .m-blip {
-  fill: var(--cherenkov);
-}
-
-.skill-motif .m-path,
-.skill-motif .m-link,
-.skill-motif .m-ring,
-.skill-motif .m-check {
-  fill: none;
-  stroke: var(--fog);
-  stroke-width: 1.6;
-}
-
-.skill-motif .m-key {
-  fill: var(--fog);
-}
-
-.skill-motif .m-wire polygon,
-.skill-motif .m-wire polyline {
-  fill: none;
-  stroke: var(--fog);
-  stroke-width: 1.4;
-}
-
-.skill-motif .m-joint,
-.skill-motif .m-node,
-.skill-motif .m-hub {
-  fill: var(--cherenkov);
-}
-
-.skill-motif .m-track {
-  fill: var(--chart-line);
-}
-
-.skill-motif .m-star {
-  fill: var(--brass);
-}
-
-.skill-motif .m-ring {
-  stroke: var(--cherenkov);
-}
-
-.skill-motif .m-frame {
-  fill: none;
-  stroke: var(--fog);
-  stroke-width: 1.4;
-}
-
-.skill-motif .m-slide {
-  fill: color-mix(in srgb, var(--cherenkov) 30%, transparent);
-  stroke: var(--cherenkov);
-  stroke-width: 1.2;
-}
-
-.skill-motif .m-post {
-  fill: var(--fog);
-}
-
-.skill-motif .m-check {
-  stroke: var(--brass);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.skill-motif .m-gear {
-  fill: none;
-  stroke: var(--fog);
-  stroke-width: 2;
-  stroke-dasharray: 4 3;
-}
-
-.skill-motif .m-orbit-dot {
-  fill: var(--brass);
-}
-
-.skill-motif .m-lens {
-  fill: color-mix(in srgb, var(--cherenkov) 25%, transparent);
-  stroke: var(--cherenkov);
-  stroke-width: 1.6;
-}
-
-.skill-motif .m-lens-arm {
-  stroke: var(--cherenkov);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-@keyframes motif-type {
-  0%, 100% { transform: scaleX(0.55); }
-  50% { transform: scaleX(1); }
-}
-
-@keyframes motif-blink {
-  0%, 55% { opacity: 1; }
-  56%, 100% { opacity: 0.15; }
-}
-
-@keyframes motif-travel {
-  0% { offset-distance: 0%; opacity: 0; }
-  12% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { offset-distance: 100%; opacity: 0; }
-}
-
-@keyframes motif-turn {
-  0%, 100% { transform: scaleX(1); }
-  50% { transform: scaleX(0.25); }
-}
-
-@keyframes motif-fill {
-  0% { transform: scaleX(0.05); }
-  70%, 100% { transform: scaleX(1); }
-}
-
-@keyframes motif-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.25); opacity: 0.75; }
-}
-
-@keyframes motif-dash {
-  to { stroke-dashoffset: -14; }
-}
-
-@keyframes motif-ring {
-  0% { transform: scale(0.6); opacity: 0.9; }
-  100% { transform: scale(1.35); opacity: 0.1; }
-}
-
-@keyframes motif-eq {
-  0%, 100% { transform: scaleY(0.35); }
-  50% { transform: scaleY(1); }
-}
-
-@keyframes motif-slide {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-7px); }
-}
-
-@keyframes motif-draw {
-  0% { stroke-dashoffset: 34; }
-  55%, 100% { stroke-dashoffset: 0; }
-}
-
-@keyframes motif-spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes motif-scan {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-9px, -5px); }
-}
-
-.skill-motif .m-line,
-.skill-motif .m-fill,
-.skill-motif .m-wire,
-.skill-motif .m-gear,
-.skill-motif .m-ring,
-.skill-motif .m-bar,
-.skill-motif .m-lens {
-  transform-box: fill-box;
-}
-
-.skill-motif .m-line {
-  transform-origin: left center;
-  animation: motif-type 3.2s ease-in-out infinite;
-  animation-delay: calc(var(--motif-delay, 0s) * -1);
-}
-
-.skill-motif .m-line.m-b { animation-delay: calc(var(--motif-delay, 0s) * -1 - 0.5s); }
-.skill-motif .m-line.m-c { animation-delay: calc(var(--motif-delay, 0s) * -1 - 1s); }
-
-.skill-motif .m-caret {
-  animation: motif-blink 1.1s steps(1) infinite;
-}
-
-.motif-anim .m-dot {
-  offset-path: path("M6 29 Q 24 5 42 29");
-  animation: motif-travel 3.4s ease-in-out infinite;
-  animation-delay: calc(var(--motif-delay, 0s) * -1);
-}
-
-.motif-char .m-wire {
-  transform-origin: center;
-  animation: motif-turn 5s ease-in-out infinite;
-  animation-delay: calc(var(--motif-delay, 0s) * -1);
-}
-
-.motif-game .m-fill {
-  transform-origin: left center;
-  animation: motif-fill 3s ease-in-out infinite;
-  animation-delay: calc(var(--motif-delay, 0s) * -1);
-}
-
-.motif-game .m-star {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: motif-pulse 2.2s ease-in-out infinite;
-  animation-delay: calc(var(--motif-delay, 0s) * -1);
-}
-
-.motif-mcp .m-link {
-  stroke-dasharray: 4 3;
-  animation: motif-dash 1.2s linear infinite;
-}
-
-.motif-mcp .m-node {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: motif-pulse 2.6s ease-in-out infinite;
-  animation-delay: calc(var(--motif-delay, 0s) * -1);
-}
-
-.motif-re .m-ring {
-  transform-origin: center;
-  animation: motif-ring 2.8s ease-out infinite;
-  animation-delay: calc(var(--motif-delay, 0s) * -1);
-}
-
-.motif-re .m-ring.m-b { animation-delay: calc(var(--motif-delay, 0s) * -1 - 0.7s); }
-.motif-re .m-ring.m-c { animation-delay: calc(var(--motif-delay, 0s) * -1 - 1.4s); }
-
-.motif-media .m-bar {
-  transform-origin: center bottom;
-  animation: motif-eq 1.5s ease-in-out infinite;
-  animation-delay: calc(var(--motif-delay, 0s) * -1);
-}
-
-.motif-media .m-bar.m-b { animation-delay: calc(var(--motif-delay, 0s) * -1 - 0.3s); }
-.motif-media .m-bar.m-c { animation-delay: calc(var(--motif-delay, 0s) * -1 - 0.6s); }
-.motif-media .m-bar.m-d { animation-delay: calc(var(--motif-delay, 0s) * -1 - 0.9s); }
-.motif-media .m-bar.m-e { animation-delay: calc(var(--motif-delay, 0s) * -1 - 1.2s); }
-
-.motif-design .m-slide {
-  animation: motif-slide 3.4s ease-in-out infinite;
-  animation-delay: calc(var(--motif-delay, 0s) * -1);
-}
-
-.motif-verify .m-check {
-  stroke-dasharray: 34;
-  stroke-dashoffset: 34;
-  animation: motif-draw 2.8s ease-in-out infinite;
-  animation-delay: calc(var(--motif-delay, 0s) * -1);
-}
-
-.motif-eng .m-gear {
-  transform-origin: center;
-  animation: motif-spin 9s linear infinite;
-}
-
-.motif-research .m-lens,
-.motif-research .m-lens-arm {
-  animation: motif-scan 3.6s ease-in-out infinite;
-  animation-delay: calc(var(--motif-delay, 0s) * -1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skill-motif * {
-    animation: none !important;
   }
 }

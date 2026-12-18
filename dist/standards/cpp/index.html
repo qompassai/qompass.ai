@@ -1,0 +1,616 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Qompass AI - navigating deep tech's murky waters. Post-quantum systems, agent runtimes, and deep-tech research."><!><link rel="modulepreload" href="/pkg/qompass-ai.js" crossorigin="3BtLpM8R3jRGv_gEZXmpPQ"><link rel="preload" href="/pkg/qompass-ai.wasm" as="fetch" type="application/wasm" crossorigin="3BtLpM8R3jRGv_gEZXmpPQ"><script type="module" nonce="3BtLpM8R3jRGv_gEZXmpPQ">(function (root, pkg_path, output_name, wasm_output_name) {
+	import(`${root}/${pkg_path}/${output_name}.js`)
+		.then(mod => {
+			mod.default({module_or_path: `${root}/${pkg_path}/${wasm_output_name}.wasm`}).then(() => {
+				mod.hydrate();
+			});
+		})
+})
+("", "pkg", "qompass-ai", "qompass-ai");</script><!--HEAD--><link id="leptos" rel="stylesheet" href="/pkg/qompass-ai.css"><title>C++ Tiger Style reference - Qompass AI</title></head><body><header class="site-header"><div class="header-inner"><a href="/" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" class="brand-mark"><circle cx="24" cy="24" r="21" class="mark-ring"></circle><circle cx="24" cy="24" r="13.5" class="mark-orbit"></circle><polygon points="24,4 27,21 24,24 21,21" class="mark-north"></polygon><polygon points="44,24 27,27 24,24 27,21" class="mark-point"></polygon><polygon points="24,44 21,27 24,24 27,27" class="mark-point"></polygon><polygon points="4,24 21,21 24,24 21,27" class="mark-point"></polygon><circle cx="24" cy="24" r="2.4" class="mark-core"></circle></svg><span class="brand-word">QOMPASS <span class="brand-ai">AI</span></span></a><nav aria-label="Primary" class="site-nav"><a href="/research">Research</a><a href="/solutions">Solutions</a><a href="/standards" aria-current="page">Standards</a><a href="/analysis">Analysis</a><a href="/field-notes">Field Notes</a><a href="/about">About</a></nav></div></header><main><section class="page tiger-page"><p class="page-bearing">STANDING ORDERS — FULL REFERENCE</p><h1>C++ — the full reference</h1><p class="ts-back"><a href="/standards">← The standing orders</a></p><div class="ts-guide">
+<h1>Tiger Style for C++</h1>
+<blockquote>
+<p><strong>Safety first. Performance second. Developer experience third.</strong></p>
+</blockquote>
+<p><strong>Guide version:</strong> 1.0<br>
+<strong>Primary target:</strong> C++23 reference profile; C++20 projects need an explicit expected alternative<br>
+<strong>Line-width review target:</strong> 100 columns, subject to the language formatter<br>
+<strong>Ordinary function review threshold:</strong> 70 physical source lines<br>
+<strong>Platform emphasis:</strong> Arch Linux; portable core with explicit OS adapters</p>
+<p>This guide follows the structure of your Lua guide while adapting contracts,
+errors, numbers, ownership, concurrency, tooling, and examples to C++.
+It remains usable as plain Markdown; the rich-documentation sections are
+optional and contain no required remote assets or executable scripts.</p>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#1-the-tiger-style-contract" rel="noopener noreferrer">The Tiger Style Contract</a></li>
+<li><a href="#2-language-and-runtime-assumptions" rel="noopener noreferrer">Language and Runtime Assumptions</a></li>
+<li><a href="#3-file-and-module-layout" rel="noopener noreferrer">File and Module Layout</a></li>
+<li><a href="#4-assertions-preconditions-and-postconditions" rel="noopener noreferrer">Assertions, Preconditions, and Postconditions</a></li>
+<li><a href="#5-bound-everything" rel="noopener noreferrer">Bound Everything</a></li>
+<li><a href="#6-control-flow" rel="noopener noreferrer">Control Flow</a></li>
+<li><a href="#7-error-handling" rel="noopener noreferrer">Error Handling</a></li>
+<li><a href="#8-absence-false-and-defaults" rel="noopener noreferrer">Absence, False, and Defaults</a></li>
+<li><a href="#9-numbers-counts-and-units" rel="noopener noreferrer">Numbers, Counts, and Units</a></li>
+<li><a href="#10-collections-and-data-shapes" rel="noopener noreferrer">Collections and Data Shapes</a></li>
+<li><a href="#11-state-and-mutation" rel="noopener noreferrer">State and Mutation</a></li>
+<li><a href="#12-function-design" rel="noopener noreferrer">Function Design</a></li>
+<li><a href="#13-scope" rel="noopener noreferrer">Scope</a></li>
+<li><a href="#14-resource-lifetime" rel="noopener noreferrer">Resource Lifetime</a></li>
+<li><a href="#15-memory-and-allocation" rel="noopener noreferrer">Memory and Allocation</a></li>
+<li><a href="#16-performance" rel="noopener noreferrer">Performance</a></li>
+<li><a href="#17-determinism" rel="noopener noreferrer">Determinism</a></li>
+<li><a href="#18-security" rel="noopener noreferrer">Security</a></li>
+<li><a href="#19-filesystem-safety" rel="noopener noreferrer">Filesystem Safety</a></li>
+<li><a href="#20-processes-and-shells" rel="noopener noreferrer">Processes and Shells</a></li>
+<li><a href="#21-concurrency-and-async-work" rel="noopener noreferrer">Concurrency and Async Work</a></li>
+<li><a href="#22-naming" rel="noopener noreferrer">Naming</a></li>
+<li><a href="#23-formatting" rel="noopener noreferrer">Formatting</a></li>
+<li><a href="#24-comments-and-documentation" rel="noopener noreferrer">Comments and Documentation</a></li>
+<li><a href="#25-dependencies" rel="noopener noreferrer">Dependencies</a></li>
+<li><a href="#26-language-specific-engineering" rel="noopener noreferrer">Language-Specific Engineering</a></li>
+<li><a href="#27-arch-linux-development" rel="noopener noreferrer">Arch Linux Development</a></li>
+<li><a href="#28-testing" rel="noopener noreferrer">Testing</a></li>
+<li><a href="#29-review-checklist" rel="noopener noreferrer">Review Checklist</a></li>
+<li><a href="#30-anti-patterns" rel="noopener noreferrer">Anti-Patterns</a></li>
+<li><a href="#31-reference-module" rel="noopener noreferrer">Reference Module</a></li>
+<li><a href="#32-images" rel="noopener noreferrer">Images</a></li>
+<li><a href="#33-html" rel="noopener noreferrer">HTML</a></li>
+<li><a href="#34-css" rel="noopener noreferrer">CSS</a></li>
+<li><a href="#35-svg-diagrams" rel="noopener noreferrer">SVG Diagrams</a></li>
+<li><a href="#36-video" rel="noopener noreferrer">Video</a></li>
+<li><a href="#37-javascript-in-documentation" rel="noopener noreferrer">JavaScript in Documentation</a></li>
+<li><a href="#38-mathematics-and-resource-models" rel="noopener noreferrer">Mathematics and Resource Models</a></li>
+<li><a href="#39-renderer-compatibility" rel="noopener noreferrer">Renderer Compatibility</a></li>
+<li><a href="#40-suggested-repository-layout" rel="noopener noreferrer">Suggested Repository Layout</a></li>
+<li><a href="#41-sources" rel="noopener noreferrer">Sources</a></li>
+</ol>
+<hr>
+<h2>1. The Tiger Style Contract</h2>
+<p>This is an independent language adaptation of the engineering philosophy in
+TigerBeetle's Tiger Style and the supplied <strong>Tiger Style for Lua, version 1.0</strong>.
+It is not an official TigerBeetle standard. The hierarchy is a project policy:</p>
+<ol>
+<li>Preserve correctness, invariants, resource bounds, and authority boundaries.</li>
+<li>Make resource use predictable and optimize measured costs.</li>
+<li>Make the implementation easy to read, review, test, and maintain.</li>
+</ol>
+<p>The implementation should reveal permitted inputs, failure outcomes, maximum
+work, mutable state, resource owners, and success postconditions. A compiler
+check is useful evidence, not a replacement for a runtime trust boundary.</p>
+<p><strong>MUST</strong> marks a safety requirement of this guide. <strong>SHOULD</strong> marks a default
+that may be changed with a documented reason. Language facts and project policy
+are deliberately separate. The 70-line function threshold and 100-column target
+are review aids; never damage idiomatic formatter output to satisfy a metric.</p>
+<p>At each public operation, record: <strong>input → validation → bounded computation →
+validated change → commit → cleanup</strong>. State precisely whether failure leaves
+state unchanged, partially updated, or requiring recovery.</p>
+<hr>
+<h2>2. Language and Runtime Assumptions</h2>
+<p>Declare language standard, compiler, standard library, ABI, exception policy,
+and target platform. This guide's reference uses C++23 <code>std::expected</code>; a C++20
+project must select a reviewed alternative result type rather than assuming that
+header exists. Do not describe C++26 proposals/features as C++23 guarantees.
+Compiler support and standard-library support are separate checks. Keep C/POSIX
+adapters and compiler extensions visibly isolated.</p>
+<hr>
+<h2>3. File and Module Layout</h2>
+<p>Use small namespaces and self-contained public headers with narrow exports.
+Place domain types and contracts before private implementation helpers. Avoid
+surprising global initialization and destruction dependencies. Headers should
+not import broad namespaces into their consumers. Modules may be useful, but
+must match the project's actual compiler/build support instead of being assumed.</p>
+<hr>
+<h2>4. Assertions, Preconditions, and Postconditions</h2>
+<p>Use <code>static_assert</code> for compile-time constraints and <code>assert</code> for internal
+invariants, understanding that <code>NDEBUG</code> can remove the latter. Validate external
+input explicitly in every configuration. Avoid side effects inside assertions.
+A C++23 <code>std::span</code> describes a borrowed range; indexing is not a universal checked
+access guarantee. Prove indices before access rather than treating a view type
+as runtime bounds enforcement.</p>
+<hr>
+<h2>5. Bound Everything</h2>
+<p>A count bound alone is not a complete resource budget. Bound item count,
+individual item size, nesting depth, cumulative bytes, concurrent work, waiting
+work, elapsed time, and retry amplification separately.</p>
+<table><thead><tr><th>Resource</th><th>Example policy</th><th>Exhaustion behavior</th></tr></thead><tbody>
+<tr><td>Input bytes</td><td>1 MiB before decoding</td><td>Reject before allocation grows further.</td></tr>
+<tr><td>Collection items</td><td>1,024</td><td>Return a capacity error.</td></tr>
+<tr><td>Nesting depth</td><td>32</td><td>Reject the structure.</td></tr>
+<tr><td>Active jobs</td><td>8</td><td>Admit to a bounded queue or reject.</td></tr>
+<tr><td>Queue entries</td><td>64</td><td>Apply backpressure; do not silently drop work.</td></tr>
+<tr><td>Attempts</td><td>3 total, within one deadline</td><td>Return the final classified failure.</td></tr>
+<tr><td>Captured output</td><td>256 KiB per stream</td><td>Stop capture and terminate or drain by policy.</td></tr>
+</tbody></table>
+<p>These values are examples, not universal defaults. Derive actual limits from
+workload and deployment budgets. Streaming, lazy evaluation, and asynchronous
+APIs do not automatically bound total consumption. Reject compressed data based
+on both compressed and expanded sizes. A long-lived service can have an open-ended
+lifetime while each iteration and its owned work remain bounded.</p>
+<p>Retries MUST require an idempotent operation or an idempotency mechanism.
+Use a shared deadline, bounded backoff, and an injected random source for jitter;
+never multiply independent retry policies invisibly across layers.</p>
+<hr>
+<h2>6. Control Flow</h2>
+<p>Use exhaustive handling of valid domain alternatives through enums/variants.
+Keep parser loops bounded and avoid recursive ownership graphs without a depth
+policy. Prefer named steps to dense template/algorithm expressions when the
+failure or allocation order matters. A range pipeline can borrow dangling data
+or defer work; review the lifetime and evaluation contract of each stage.</p>
+<hr>
+<h2>7. Error Handling</h2>
+<p>Choose an exception policy and typed expected-error policy per subsystem.
+<code>std::expected&lt;T, E&gt;</code> can represent routine domain failure, but does not make the
+operations used to produce it nonthrowing. Check state before accessing its value
+or error. [X1] Document exception guarantees: unchanged state, valid but changed
+state, or explicit partial effects. Never allow an exception to cross a C ABI
+boundary; translate it at the boundary.</p>
+<hr>
+<h2>8. Absence, False, and Defaults</h2>
+<p>Use <code>std::optional</code> for absence, <code>std::expected</code> for failure, and variants for
+multiple meaningful states. Do not use a null pointer or magic integer to carry
+several unrelated meanings. A moved-from object is valid but its value is
+specified only by that type's contract; do not assume every moved-from object is
+empty. <code>operator[]</code> on a map can insert a default value; use <code>find</code> when merely
+checking presence.</p>
+<hr>
+<h2>9. Numbers, Counts, and Units</h2>
+<p>Use exact domain types and <code>std::chrono</code> durations. Signed integer overflow is
+undefined behavior; unsigned wrapping is not automatically a safe capacity policy.
+Check before conversion and before arithmetic. Avoid narrowing through C-style
+casts, and do not silently convert a negative count to <code>size_t</code>. Use checked
+remaining-capacity arithmetic for sizes. Validate finite floating-point values
+and define whether exact decimal or integer arithmetic is required.</p>
+<hr>
+<h2>10. Collections and Data Shapes</h2>
+<p>Prefer standard containers and explicit views with documented ownership.
+<code>std::string_view</code> and <code>std::span</code> borrow; they do not extend lifetime. Know the
+invalidation rules for container growth, erase, moves, and rehashing. Use <code>at</code>
+where exception-based checked access fits, or explicitly guard indices.
+Avoid <code>vector&lt;bool&gt;</code> when ordinary element-reference semantics matter. Bound
+both element count and the bytes owned by each element.</p>
+<hr>
+<h2>11. State and Mutation</h2>
+<p>Keep state transitions local and publish complete valid objects. Prefer value
+semantics where the copy/move costs and invariants are clear. <code>const</code> access does
+not establish deep immutability or prevent races through other aliases. For
+multi-step mutation, use a temporary plus commit/swap when that actually provides
+the promised guarantee, including allocator and swap exception behavior.</p>
+<hr>
+<h2>12. Function Design</h2>
+<p>Use narrow interfaces, explicit result types, and domain options instead of
+boolean flag lists. Accept views for borrowed input only when the caller's
+lifetime obligation is clear. Do not return references to temporaries or local
+variables. Constrain templates where it documents a real requirement; avoid
+metaprogramming that makes basic control flow or error ownership opaque.</p>
+<hr>
+<h2>13. Scope</h2>
+<p>Keep locks, views, and temporary owners in the smallest useful scope. A lambda
+capturing <code>this</code> does not keep the object alive. Avoid reference captures when
+work can escape the call. Shared ownership is a specific design decision, not a
+blanket fix for lifetime errors; define whether callbacks hold a strong owner,
+a weak observer, or a joined lexical task.</p>
+<hr>
+<h2>14. Resource Lifetime</h2>
+<p>Use RAII and the Rule of Zero where possible. Prefer <code>unique_ptr</code> for exclusive
+heap ownership; use <code>shared_ptr</code> only for genuine shared ownership and break
+cycles deliberately. Destructors must not let exceptions escape. A file or
+transaction whose completion can fail needs an explicit checked finish/commit
+operation before nonthrowing cleanup. RAII preserves lifetime; it does not
+necessarily report write durability or transactional success. [X2]</p>
+<hr>
+<h2>15. Memory and Allocation</h2>
+<p>Bound container growth and allocation size before <code>reserve</code>, resize, or parsing.
+<code>reserve</code> does not initialize elements or change size. Treat <code>bad_alloc</code> according
+to the application's declared policy. <code>std::pmr</code> can expose allocator control,
+but every value must outlive neither its memory resource nor its backing storage.
+An arena reduces individual frees while potentially retaining all transient
+allocations. Avoid manual <code>new</code>/<code>delete</code> in ordinary application ownership.</p>
+<hr>
+<h2>16. Performance</h2>
+<p>Measure before selecting custom allocators, small-buffer optimizations, move
+tricks, or lock-free containers. Account for cache locality, allocation, copies,
+I/O, and tail latency. Do not replace defined behavior with aliasing or lifetime
+UB to win a benchmark. <code>std::move</code> is a cast enabling move semantics, not proof
+that a cheap move occurs. Keep numerical optimization flags within the declared
+floating-point contract.</p>
+<hr>
+<h2>17. Determinism</h2>
+<p>Do not serialize raw object representation: padding, vptrs, pointer values,
+ABI, and endianness are not a portable format. Unordered container iteration
+must not define canonical output. Inject clocks/randomness in tests and define
+locale/text encodings. Use a reviewed cryptographic random source for secrets;
+<code>std::random_device</code> has implementation-dependent properties, so audit the
+security requirement rather than inferring it from the name.</p>
+<hr>
+<h2>18. Security</h2>
+<p>Review reinterpretation, C-style casts, raw pointers, FFI, format strings,
+serialization, dynamic loading, and build plugins as trust boundaries. Prefer
+standard/library facilities with explicit bounds. Avoid constructing views from
+invalid pointer/length pairs. Use compiler warnings, sanitizers, and static
+analysis together; none makes a hostile plugin safe inside your process.</p>
+<hr>
+<h2>19. Filesystem Safety</h2>
+<p>Path normalization is not authorization. Reject embedded NUL where an API may
+truncate strings; define absolute/relative path, symlink, hard-link, and file-type
+policy. A <code>startsWith(root)</code> check is not containment. Under hostile concurrent
+filesystem changes, resolve relative to a trusted directory handle and use
+appropriate OS constraints, such as Linux <code>openat2</code> resolution flags where
+available; a <code>realpath</code> check followed by a separate open can race.</p>
+<p>Create sensitive files exclusively with restrictive permissions. For replacement,
+write a temporary file in the destination directory, check write/flush/close
+errors, then rename. Atomic replacement is not the same as crash durability;
+when required, sync the file and containing directory using the platform API.
+Preserve or intentionally change permissions and ownership. Never recursively
+remove an unvalidated path supplied by another process.
+<code>std::filesystem</code> is useful for paths and ordinary filesystem operations, but
+is not by itself a race-resistant confinement API. Use error-code overloads or
+exceptions according to a consistent policy. For a hostile-directory boundary,
+use a narrow reviewed POSIX/Linux adapter with descriptor-relative resolution.
+Do not promise transactional replacement merely because a high-level rename
+succeeded; define metadata and durability requirements.</p>
+<hr>
+<h2>20. Processes and Shells</h2>
+<p>An argv API prevents shell parsing, not option injection or execution of an
+untrusted program. Choose the executable from trusted configuration; use <code>--</code>
+only where that tool documents it. Give cwd and environment an explicit policy.
+Consume stdout and stderr concurrently where necessary to avoid pipe deadlock,
+cap retained bytes, and distinguish exit status, signal, timeout, and launch
+failure. A nonempty stderr stream is not by itself a failed exit.</p>
+<p>A timeout MUST have a cleanup owner: stop the process, escalate by policy, drain
+or close pipes, and reap/join it. Killing one process does not necessarily stop
+its descendants. Treat POSIX process groups and Windows process ownership as
+separate platform implementations.
+C++23 has no standard general-purpose child-process API. On Arch use a reviewed
+POSIX adapter around <code>posix_spawn</code>/<code>execve</code>, or a justified process library.
+RAII wrappers should own descriptors and reap children, while explicit operations
+report launch/wait/termination failures. Avoid <code>std::system</code> for external inputs,
+and do not confuse a C++ string builder with safe shell quoting.</p>
+<hr>
+<h2>21. Concurrency and Async Work</h2>
+<p>Prefer owned threads such as <code>std::jthread</code> when its lifecycle fits, with an
+explicit stop-token protocol. Stop requests are cooperative; a destructor join
+can block forever if the task ignores stopping or waits on uninterruptible I/O.
+Keep task count and queue size bounded and design wakeup/join behavior first.
+Data races are undefined behavior; <code>volatile</code> does not synchronize.</p>
+<p>Do not confuse <code>std::async</code> futures or coroutines with a structured cancellation
+runtime. A coroutine frame can outlive referenced objects and needs a clear owner.</p>
+<hr>
+<h2>22. Naming</h2>
+<p>Use one project convention consistently; this profile uses <code>snake_case</code> for
+functions/variables, <code>PascalCase</code> for domain types, and descriptive constants.
+Preserve standard-library spelling when naming interoperable concepts. Avoid
+implementation-reserved identifiers, unnecessary abbreviations, and prefixes
+that hide ownership semantics. Use <code>payload_size_bytes</code> and chrono duration
+types to expose units.</p>
+<hr>
+<h2>23. Formatting</h2>
+<p>Use a pinned clang-format style with four spaces and a 100-column target.
+Let formatting express existing structure; do not combine unrelated statements
+to reduce line count. Keep includes organized and public headers self-contained.</p>
+<pre><code>BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+UseTab: Never
+</code></pre>
+<p>Run semantic rewrites separately from formatting so reviewers can see behavior
+changes. Generated and vendored files need an explicit formatting policy.</p>
+<hr>
+<h2>24. Comments and Documentation</h2>
+<p>Document view lifetimes, ownership transfer, thread safety, invalidation,
+exception guarantees, and complexity/resource bounds. A <code>noexcept</code> annotation
+must be justified across all called operations; termination on a missed throw is
+observable behavior. Comments should explain why a cast or manual lifetime step
+is valid. Make examples compile in the declared language/library profile.</p>
+<hr>
+<h2>25. Dependencies</h2>
+<p>Pin dependencies and review CMake, Meson, compiler, generator, and package-manager
+hooks as executable code. Avoid automatic network fetching during a reproducible
+build unless explicitly designed and integrity-checked. Review ABI boundaries,
+standard library selection, exception/RTTI compatibility, and native transitive
+dependencies. Use established libraries for subtle parsers and cryptography.</p>
+<hr>
+<h2>26. Language-Specific Engineering</h2>
+<p>Make ownership visible in types without pretending types prove all lifetime
+relationships. Inspect borrowed views, iterator invalidation, captured references,
+move behavior, exception safety, and allocator-resource lifetime. Prefer Rule of
+Zero designs and small ADTs over inheritance used only for code reuse. Keep
+experimental language features out of the baseline until toolchain and library
+support are pinned and tested.</p>
+<hr>
+<h2>27. Arch Linux Development</h2>
+<p>Use a supported Arch installation and a coherent full-system update; avoid
+partial upgrades. Prefer distribution packages where they meet the declared
+toolchain contract. Pin project versions separately when Arch's rolling version
+moves beyond that contract. Review AUR <code>PKGBUILD</code>, sources, checksums, and hooks.
+Build as an ordinary user; never use <code>sudo</code> for project package managers.</p>
+<p>Keep configuration, caches, state, and temporary runtime files in their proper
+XDG locations when writing user applications. Honor explicit overrides; avoid
+assuming the current directory is trusted. Do not put credentials in a repo,
+build cache, environment dump, or command line. The commands below are validation
+recipes, not automatic installation scripts. Run project build code only after
+reviewing the repository and its dependencies.</p>
+<pre><code>c++ --version
+mkdir -p build
+c++ -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow \
+  -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer \
+  examples/bounded_sum.cpp -o build/bounded-sum-cpp
+./build/bounded-sum-cpp
+c++ -std=c++23 -Wall -Wextra -Wpedantic -O2 -DNDEBUG \
+  examples/bounded_sum.cpp -o build/bounded-sum-cpp-release
+./build/bounded-sum-cpp-release
+</code></pre>
+<p>Use a separate supported ThreadSanitizer build for concurrency. Respect Arch's
+reviewed packaging hardening policy without assuming flags transfer unchanged
+between GCC and Clang or between standard libraries.</p>
+<hr>
+<h2>28. Testing</h2>
+<p>Test expected-error alternatives, empty and maximum views, invalid lifetime
+scenarios through sanitizers, allocation/constructor failure, output preservation,
+and exception guarantees. Test move and iterator invalidation assumptions where
+used. Exercise cancellation and destructor joins with controlled dependencies.
+Run release tests with <code>NDEBUG</code> and keep test checks active independently of
+<code>assert</code>. Sanitizers and fuzzing supplement ownership review; they do not replace it.</p>
+<hr>
+<h2>29. Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+The compiler/runtime, platform, and supported build modes are explicit.</li>
+<li><input disabled="" type="checkbox">
+External bytes are bounded before decoding and shape validation.</li>
+<li><input disabled="" type="checkbox">
+Assertions diagnose bugs; external rejection survives release settings.</li>
+<li><input disabled="" type="checkbox">
+Numeric domain, units, conversion, and overflow policy are documented.</li>
+<li><input disabled="" type="checkbox">
+Collections have both count and byte budgets.</li>
+<li><input disabled="" type="checkbox">
+Ownership and borrowing are clear on success and every failure path.</li>
+<li><input disabled="" type="checkbox">
+State is committed only after validation, or partial mutation is documented.</li>
+<li><input disabled="" type="checkbox">
+Cancellation stops or joins owned work; a timeout is not mistaken for cleanup.</li>
+<li><input disabled="" type="checkbox">
+Stale asynchronous results cannot mutate a newer generation of state.</li>
+<li><input disabled="" type="checkbox">
+Paths use a stated symlink and race policy; string prefixes are not containment.</li>
+<li><input disabled="" type="checkbox">
+Processes have explicit argv, cwd, environment, deadlines, and output bounds.</li>
+<li><input disabled="" type="checkbox">
+Secrets are absent from logs, command arguments, build outputs, and fixtures.</li>
+<li><input disabled="" type="checkbox">
+Dependencies and build hooks have been reviewed and versions recorded.</li>
+<li><input disabled="" type="checkbox">
+Ordering, clocks, locale, and randomness are explicit where reproducibility matters.</li>
+<li><input disabled="" type="checkbox">
+Boundary, exhaustion, cleanup, and production-mode behavior are tested.</li>
+<li><input disabled="" type="checkbox">
+Ordinary functions are reviewed near 70 lines; formatting uses one tool.</li>
+<li><input disabled="" type="checkbox">
+Exceptions to this guide name an owner, reason, evidence, and review date.</li>
+</ul>
+<hr>
+<h2>30. Anti-Patterns</h2>
+<table><thead><tr><th>Avoid</th><th>Prefer</th></tr></thead><tbody>
+<tr><td>Escaping <code>string_view</code> into a destroyed string</td><td>An owned string or a proven borrow.</td></tr>
+<tr><td>Shared ownership everywhere</td><td>One explicit owner when possible.</td></tr>
+<tr><td><code>reserve(n)</code> followed by indexing past size</td><td>Construct/resize valid elements first.</td></tr>
+<tr><td>Throwing destructor or unchecked flush</td><td>Explicit fallible finish, nonthrowing cleanup.</td></tr>
+<tr><td><code>jthread</code> assumed to forcibly cancel work</td><td>A cooperative stop and wakeup protocol.</td></tr>
+<tr><td>Casts used to bypass a domain invariant</td><td>A checked constructor/conversion.</td></tr>
+</tbody></table>
+<hr>
+<h2>31. Reference Module</h2>
+<p>The reference computes a total from at most <strong>1,024 nonnegative integers</strong>,
+with a maximum total of <strong>1,000,000</strong>. It validates count first, then visits
+elements in order, returning the first element/budget error encountered. It
+uses <code>value &gt; maximum - total</code> before addition. The input remains unchanged;
+no partial successful result is published. A caller must not mutate borrowed
+input concurrently. The decoded container already exists: upstream byte parsing
+needs its own byte, allocation, and depth limits.</p>
+<p>Time is O(n) with n &lt;= 1,024 for the admitted arithmetic loop. Auxiliary
+accumulator state is constant-sized; runtime representation, input storage,
+validation overhead, and the bundled test fixtures are separate costs.</p>
+<p>Complete source: <a href="examples/bounded_sum.cpp" rel="noopener noreferrer">examples/bounded_sum.cpp</a>. Run instructions and actual validation
+results are in the collection README and VALIDATION.md. This is a deliberately
+small reference for arithmetic/contracts, not a claim to implement the file,
+process, or async policies described elsewhere.</p>
+<pre><code>#include &lt;array&gt;
+#include &lt;cstdint&gt;
+#include &lt;expected&gt;
+#include &lt;iostream&gt;
+#include &lt;limits&gt;
+#include &lt;span&gt;
+
+constexpr std::size_t item_count_max = 1024;
+constexpr std::int64_t total_max = 1'000'000;
+enum class SumError { too_many_items, invalid_item, total_exceeded };
+
+// Borrows a valid live span for this call. No allocation, mutation, or retention.
+[[nodiscard]] std::expected&lt;std::int64_t, SumError&gt;
+bounded_sum(std::span&lt;const std::int64_t&gt; input) {
+    if (input.size() &gt; item_count_max) return std::unexpected(SumError::too_many_items);
+    std::int64_t total = 0;
+    for (const auto value : input) {
+        if (value &lt; 0) return std::unexpected(SumError::invalid_item);
+        if (value &gt; total_max - total) return std::unexpected(SumError::total_exceeded);
+        total += value;
+    }
+    return total;
+}
+
+int main() {
+    const std::array&lt;std::int64_t, 1&gt; one{1};
+    const std::array&lt;std::int64_t, 2&gt; exact{999'999, 1};
+    const std::array&lt;std::int64_t, 1&gt; negative{-1};
+    const std::array&lt;std::int64_t, 1&gt; large{1'000'001};
+    const std::array&lt;std::int64_t, 2&gt; overflow{total_max, 1};
+    const std::array&lt;std::int64_t, 1&gt; huge{std::numeric_limits&lt;std::int64_t&gt;::max()};
+    const std::array&lt;std::int64_t, item_count_max&gt; zeros{};
+    const std::array&lt;std::int64_t, item_count_max + 1&gt; too_many{};
+    struct Case {
+        std::span&lt;const std::int64_t&gt; input;
+        std::expected&lt;std::int64_t, SumError&gt; expected;
+    };
+    const std::array&lt;Case, 9&gt; cases{{
+        {{}, 0},
+        {one, 1},
+        {exact, total_max},
+        {zeros, 0},
+        {too_many, std::unexpected(SumError::too_many_items)},
+        {negative, std::unexpected(SumError::invalid_item)},
+        {large, std::unexpected(SumError::total_exceeded)},
+        {overflow, std::unexpected(SumError::total_exceeded)},
+        {huge, std::unexpected(SumError::total_exceeded)},
+    }};
+    for (const auto&amp; item : cases) {
+        if (bounded_sum(item.input) != item.expected) return 1;
+    }
+    std::cout &lt;&lt; "C++: " &lt;&lt; cases.size() &lt;&lt; " cases passed\n";
+    return 0;
+}
+</code></pre>
+<hr>
+<h2>32. Images</h2>
+<p>Use images only when they explain a relationship better than text. Give each
+image descriptive alternative text and ship the asset in the same repository.
+Prefer a static SVG for precise diagrams and WebP/PNG for screenshots. Strip
+private metadata and credentials from screenshots before publication.</p>
+<p>A linked image must exist. This guide does not contain placeholder image links;
+the optional image syntax below is a template for a future real asset:</p>
+<pre><code>![Owned resources and their cleanup paths](assets/resource-lifetime.svg)
+</code></pre>
+<p>Keep the contract available as prose so an image failure cannot hide a rule.</p>
+<hr>
+<h2>33. HTML</h2>
+<p>Use semantic Markdown first. Native disclosure widgets provide a useful
+progressive enhancement without scripts:</p>
+<details>
+<summary><strong>Failure contract</strong></summary>
+<p>A failure result identifies whether the operation committed state. Resource
+cleanup has one owner, and cleanup errors follow a documented reporting policy.</p>
+</details>
+<p>Do not embed unsanitized user HTML. A trusted documentation renderer is a separate
+execution environment from the application being documented.</p>
+<hr>
+<h2>34. CSS</h2>
+<p>Styling must not carry meaning that disappears when CSS is removed. Use a local
+stylesheet in a controlled documentation site; GitHub-style renderers may strip
+it. Maintain readable contrast, keyboard focus visibility, and a printable view.</p>
+<pre><code>.tiger-note {
+    border-inline-start: 0.25rem solid #087ea4;
+    padding-inline-start: 1rem;
+}
+@media print {
+    .tiger-interactive { display: none; }
+}
+</code></pre>
+<p>This is an illustrative stylesheet, not active content required by this guide.
+Avoid remote fonts, trackers, and styles merely to present a coding standard.</p>
+<hr>
+<h2>35. SVG Diagrams</h2>
+<p>For architecture drawings, use static SVG with a title, description, explicit
+view box, and no scripts or external resource loads. Treat an untrusted SVG as
+active document content until sanitized. Store actual assets alongside the guide.</p>
+<p>The ownership diagram should show the resource's creator, current owner,
+transfer point, and success/error/cancellation cleanup paths. A straight sequence
+of labels is better expressed in prose than a large decorative diagram.</p>
+<hr>
+<h2>36. Video</h2>
+<p>Videos can demonstrate debugging or a formatter workflow; they must not be the
+only source of a rule. Provide a transcript or accompanying steps, playback
+controls, captions where practical, and a link fallback. Do not autoplay.</p>
+<p>The following is a template, not a claim that media files are bundled:</p>
+<pre><code>&lt;video controls preload="none"&gt;
+  &lt;source src="assets/debugging.webm" type="video/webm"&gt;
+  &lt;a href="assets/debugging.webm"&gt;Open the debugging demonstration&lt;/a&gt;
+&lt;/video&gt;
+</code></pre>
+<p>Verify the files exist before enabling this markup in a published page.</p>
+<hr>
+<h2>37. JavaScript in Documentation</h2>
+<p>Documentation does not require JavaScript. Prefer <code>&lt;details&gt;</code> for disclosure
+and plain links for navigation. If a trusted site adds interactivity, keep scripts
+local, apply an appropriate Content Security Policy, and validate DOM lookups.
+Insert untrusted text using <code>textContent</code>, not <code>innerHTML</code>; avoid inline event
+handlers and dynamic evaluation. The full standard must remain readable with
+scripts disabled. No executable scripts are embedded in this guide.</p>
+<hr>
+<h2>38. Mathematics and Resource Models</h2>
+<p>Use mathematics to state a checkable contract, with a prose fallback.
+For a zero-based slice of <code>length</code> elements, a range starting at <code>offset</code> and
+containing <code>count</code> elements is valid when:</p>
+<p>$$
+0 \leq offset \leq length,\qquad 0 \leq count \leq length-offset.
+$$</p>
+<p>Check <code>offset &lt;= length</code> before subtracting. This avoids an overflowing
+<code>offset + count</code> test and allows an empty range at the end.</p>
+<p>For admission control with at most $J$ active jobs and $Q$ queued jobs:</p>
+<p>$$
+M_{retained} \leq M_{base} + J M_{job,max} + Q M_{queued,max} + M_{cache,max}.
+$$</p>
+<p>Count parser expansion, allocator overhead, stacks, and runtime overhead in
+real budgets; this model only covers the categories explicitly included.
+For a measured latency budget, distinguish queue wait, I/O, compute, and commit.
+No equation here is a hard-real-time guarantee.</p>
+<hr>
+<h2>39. Renderer Compatibility</h2>
+<table><thead><tr><th>Feature</th><th>Plain Markdown reader</th><th>GitHub-style host</th><th>Controlled docs site</th></tr></thead><tbody>
+<tr><td>Text, tables, fenced code</td><td>Text remains useful</td><td>Supported with GFM tables</td><td>Supported</td></tr>
+<tr><td>Relative links/images</td><td>Host-dependent</td><td>Supported when assets exist</td><td>Supported</td></tr>
+<tr><td><code>&lt;details&gt;</code></td><td>May display markup</td><td>Usually supported</td><td>Supported</td></tr>
+<tr><td>SVG, video</td><td>Link/text fallback</td><td>Sanitized or restricted</td><td>Policy-dependent</td></tr>
+<tr><td>CSS and JavaScript</td><td>Not needed</td><td>Often removed</td><td>Optional, trusted only</td></tr>
+<tr><td>Mathematics</td><td>Source remains readable</td><td>Host extension</td><td>Math renderer needed</td></tr>
+</tbody></table>
+<p>The shared contract and language examples remain understandable without rich
+rendering. No renderer is instructed to enable untrusted scripts. Internal table
+of contents links follow ordinary GitHub heading anchors.</p>
+<hr>
+<h2>40. Suggested Repository Layout</h2>
+<p>A minimal repository can place this guide at <code>docs/TIGER_STYLE_CPP.md</code>,
+production code in its language-appropriate source directory, and boundary tests
+alongside that code. Keep development-tool configuration, dependency pins, and
+CI checks under version control. Optional real media belongs in <code>docs/assets/</code>.</p>
+<p>In this downloadable collection, the guide is at the archive root and its
+reference source is <code>examples/bounded_sum.cpp</code>. Relative links work when the archive is extracted
+as a whole. No image/video files are required. Treat the example as a teaching
+module and adapt its file/package layout before adding it to a production repo.</p>
+<p>Keep generated binaries, caches, virtual environments, credentials, and test
+scratch directories out of version control. Record tool versions in CI logs,
+with environment values redacted.</p>
+<hr>
+<h2>41. Sources</h2>
+<p>The supplied <strong>TIGER_STYLE_LUA(8).md</strong>, version 1.0, supplies the document
+structure and engineering priorities. Its language-specific rules are adapted,
+not mechanically renamed. Primary conceptual source:
+<a href="https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md" rel="noopener noreferrer">TigerBeetle Tiger Style</a>.</p>
+<p>Language/tool references (reviewed 2026-09-23; use documentation matching your
+pinned version):</p>
+<ul>
+<li><strong>[X1]</strong> <a href="https://eel.is/c++draft/expected" rel="noopener noreferrer">C++ draft expected specification</a></li>
+<li><strong>[X2]</strong> <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" rel="noopener noreferrer">C++ Core Guidelines: resource and ownership guidance</a></li>
+<li><strong>[X3]</strong> <a href="https://eel.is/c++draft/views.span" rel="noopener noreferrer">C++ draft span specification</a></li>
+<li><strong>[X4]</strong> <a href="https://eel.is/c++draft/thread" rel="noopener noreferrer">C++ draft stop tokens and jthread</a></li>
+<li><strong>[X5]</strong> <a href="https://clang.llvm.org/docs/AddressSanitizer.html" rel="noopener noreferrer">Clang AddressSanitizer</a></li>
+<li><strong>[X6]</strong> <a href="https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html" rel="noopener noreferrer">GCC instrumentation and hardening</a></li>
+</ul>
+<p>The numeric limits, naming choices, function-size review threshold, and example
+API are this guide's policy choices, not claims that the language specification
+mandates them. Toolchain validation scope is recorded in <a href="VALIDATION.md" rel="noopener noreferrer">VALIDATION.md</a>.</p>
+<hr>
+<h1>Compact Tiger Style C++ Card</h1>
+<details>
+<summary><strong>Open the condensed rules</strong></summary>
+<p><strong>Safety:</strong> validate at trust boundaries; distinguish absence and failure; bound
+work and storage; expose units; make ownership explicit; preserve invariants
+through errors and cancellation; keep privileged operations narrow.</p>
+<p><strong>Performance:</strong> model capacities first; batch expensive work; profile realistic
+loads; account for allocation and retention; keep hot paths simple and defined.</p>
+<p><strong>Developer experience:</strong> follow C++'s conventions and one pinned formatter;
+keep contracts visible; use precise types without confusing them with runtime
+validation; test boundaries and cleanup; document justified exceptions.</p>
+</details>
+<p><strong>Final rule:</strong> a reviewer should be able to identify the program's limits,
+invariants, state transitions, resource owners, failure behavior, and external
+capabilities without reverse-engineering hidden conventions.</p>
+</div><p class="ts-back"><a href="/standards">← The standing orders</a></p></section></main><footer class="site-footer"><div class="footer-inner"><p class="footer-line">© 2026 Qompass AI. All rights reserved.</p><p class="footer-social"><a class="social-link" href="https://orcid.org/0000-0002-0302-4812" rel="me" aria-label="ORCID"><svg class="social-icon icon-orcid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a class="social-link" href="https://github.com/qompassai" rel="me" aria-label="GitHub"><svg class="social-icon icon-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a class="social-link" href="https://huggingface.co/qompass" rel="me" aria-label="Hugging Face"><svg class="social-icon icon-huggingface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"></path></svg></a><a class="social-link" href="https://www.youtube.com/@QompassAI" rel="me" aria-label="YouTube"><svg class="social-icon icon-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a class="social-link" href="https://opencollective.com/qompassai" rel="me" aria-label="Open Collective"><svg class="social-icon icon-opencollective" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"></path></svg></a></p><p class="footer-note"><a href="/about#identity">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/legal">Legal</a></p></div></footer></body></html><script nonce="3BtLpM8R3jRGv_gEZXmpPQ">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="3BtLpM8R3jRGv_gEZXmpPQ">__INCOMPLETE_CHUNKS=[];</script>

@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Qompass AI - navigating deep tech's murky waters. Post-quantum systems, agent runtimes, and deep-tech research."><!><link rel="modulepreload" href="/pkg/qompass-ai.js" crossorigin="fKirn2JdCphjcKGVxLWZ-Q"><link rel="preload" href="/pkg/qompass-ai.wasm" as="fetch" type="application/wasm" crossorigin="fKirn2JdCphjcKGVxLWZ-Q"><script type="module" nonce="fKirn2JdCphjcKGVxLWZ-Q">(function (root, pkg_path, output_name, wasm_output_name) {
+	import(`${root}/${pkg_path}/${output_name}.js`)
+		.then(mod => {
+			mod.default({module_or_path: `${root}/${pkg_path}/${wasm_output_name}.wasm`}).then(() => {
+				mod.hydrate();
+			});
+		})
+})
+("", "pkg", "qompass-ai", "qompass-ai");</script><!--HEAD--><link id="leptos" rel="stylesheet" href="/pkg/qompass-ai.css"><title>Rust Tiger Style reference - Qompass AI</title></head><body><header class="site-header"><div class="header-inner"><a href="/" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" class="brand-mark"><circle cx="24" cy="24" r="21" class="mark-ring"></circle><circle cx="24" cy="24" r="13.5" class="mark-orbit"></circle><polygon points="24,4 27,21 24,24 21,21" class="mark-north"></polygon><polygon points="44,24 27,27 24,24 27,21" class="mark-point"></polygon><polygon points="24,44 21,27 24,24 27,27" class="mark-point"></polygon><polygon points="4,24 21,21 24,24 21,27" class="mark-point"></polygon><circle cx="24" cy="24" r="2.4" class="mark-core"></circle></svg><span class="brand-word">QOMPASS <span class="brand-ai">AI</span></span></a><nav aria-label="Primary" class="site-nav"><a href="/research">Research</a><a href="/solutions">Solutions</a><a href="/standards" aria-current="page">Standards</a><a href="/analysis">Analysis</a><a href="/field-notes">Field Notes</a><a href="/about">About</a></nav></div></header><main><section class="page tiger-page"><p class="page-bearing">STANDING ORDERS — FULL REFERENCE</p><h1>Rust — the full reference</h1><p class="ts-back"><a href="/standards">← The standing orders</a></p><div class="ts-guide">
+<h1>Tiger Style for Rust</h1>
+<p><strong>Safety &gt; performance &gt; developer experience.</strong></p>
+<p>A practical coding standard for Rust services, command-line tools, libraries, and editor
+helpers on Arch Linux. This is an independent interpretation of
+<a href="https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md" rel="noopener noreferrer">TigerBeetle's Tiger Style</a>,
+not an official TigerBeetle or Rust document.</p>
+<table><thead><tr><th>Policy</th><th>Baseline</th></tr></thead><tbody>
+<tr><td>Edition</td><td>Rust 2024</td></tr>
+<tr><td>Project toolchain</td><td>An exact, reviewed nightly date; preserve Diver's existing policy</td></tr>
+<tr><td>Examples</td><td>Stable language features unless explicitly marked otherwise</td></tr>
+<tr><td>Formatting</td><td><code>rustfmt</code>, four spaces, 100-column target</td></tr>
+<tr><td>Function size</td><td>Review ordinary functions above 70 physical lines</td></tr>
+<tr><td>Primary platform</td><td>Arch Linux; portability claims require target-specific checks</td></tr>
+<tr><td>Document reviewed</td><td>2026-09-20</td></tr>
+</tbody></table>
+<p>The nightly policy does not require unstable features. The complete reference module below
+uses stable Rust and was tested separately from the user's configuration. Validation details
+are recorded at the end.</p>
+<h2>Contents</h2>
+<ul>
+<li><a href="#1-engineering-contract" rel="noopener noreferrer">1. Engineering contract</a></li>
+<li><a href="#2-toolchain-and-build-trust" rel="noopener noreferrer">2. Toolchain and build trust</a></li>
+<li><a href="#3-structure-and-naming" rel="noopener noreferrer">3. Structure and naming</a></li>
+<li><a href="#4-types-and-state" rel="noopener noreferrer">4. Types and state</a></li>
+<li><a href="#5-contracts-and-errors" rel="noopener noreferrer">5. Contracts and errors</a></li>
+<li><a href="#6-bounds-and-arithmetic" rel="noopener noreferrer">6. Bounds and arithmetic</a></li>
+<li><a href="#7-ownership-and-memory" rel="noopener noreferrer">7. Ownership and memory</a></li>
+<li><a href="#8-control-flow-and-concurrency" rel="noopener noreferrer">8. Control flow and concurrency</a></li>
+<li><a href="#9-unsafe-code-and-foreign-interfaces" rel="noopener noreferrer">9. Unsafe code and foreign interfaces</a></li>
+<li><a href="#10-operating-system-boundaries" rel="noopener noreferrer">10. Operating-system boundaries</a></li>
+<li><a href="#11-performance-and-reproducibility" rel="noopener noreferrer">11. Performance and reproducibility</a></li>
+<li><a href="#12-tests-and-review-gates" rel="noopener noreferrer">12. Tests and review gates</a></li>
+<li><a href="#13-complete-reference-module" rel="noopener noreferrer">13. Complete reference module</a></li>
+<li><a href="#14-neovim-integration" rel="noopener noreferrer">14. Neovim integration</a></li>
+<li><a href="#15-documentation-and-media" rel="noopener noreferrer">15. Documentation and media</a></li>
+<li><a href="#16-review-card-and-validation" rel="noopener noreferrer">16. Review card and validation</a></li>
+</ul>
+<h2>1. Engineering contract</h2>
+<p>Correctness comes before speed. Speed comes before convenience when the tradeoff is real.
+Measure that tradeoff; do not use the priority order to justify speculative complexity.</p>
+<p>Every substantial operation must identify:</p>
+<ol>
+<li>Accepted inputs, rejected inputs, and the trust boundary.</li>
+<li>Maximum work, memory, output, and elapsed time.</li>
+<li>The owner of every allocation, handle, task, and subprocess.</li>
+<li>The point at which externally visible state changes.</li>
+<li>Failure behavior, cancellation behavior, and cleanup obligations.</li>
+<li>The evidence supporting the result: tests, measurements, or a written invariant.</li>
+</ol>
+<p>Safe Rust is a foundation. It does not enforce authorization, bounded queues, appropriate
+retry policies, secrecy of logs, or application-level state transitions. Treat these as
+explicit design obligations.</p>
+<p>Use this rule for exceptions: name the rule, explain the need, bound the resulting risk,
+and record a test or review condition. An exception belongs near the affected code or in
+its design record. Blanket waivers are difficult to maintain.</p>
+<p>Prefer a direct implementation that a reviewer can reason about. Do not ban iterators,
+traits, heap allocation, or generics merely because they are abstractions. Require them to
+make ownership, cost, and failure clearer.</p>
+<h2>2. Toolchain and build trust</h2>
+<p>Pin a toolchain in the Rust project's root, not in the Neovim configuration solely because
+this guide lives there. This is a template: replace the date before using it.</p>
+<pre><code># rust-toolchain.toml — TEMPLATE; choose a tested date.
+[toolchain]
+channel = "nightly-YYYY-MM-DD"
+profile = "minimal"
+components = ["rustfmt", "clippy", "rust-src"]
+</code></pre>
+<p>An environment override can change the selected toolchain. Record <code>rustup show active-toolchain</code>,
+<code>rustc --version --verbose</code>, and <code>cargo --version</code> when diagnosing discrepancies between
+terminal, editor, and CI. See the official
+<a href="https://rust-lang.github.io/rustup/overrides.html" rel="noopener noreferrer">rustup override rules</a>.</p>
+<p>Every unstable feature needs a specific benefit, an owner, a validation path, and a removal
+condition. Do not copy obsolete feature gates into new code. For example, let chains are
+stable in Rust 1.88 and require edition 2024; they do not need a nightly feature gate on that
+baseline. See the <a href="https://doc.rust-lang.org/edition-guide/rust-2024/let-chains.html" rel="noopener noreferrer">edition guide</a>.</p>
+<p>Commit application and workspace lockfiles. Keep a reviewed lockfile for reproducible
+library development too, while remembering that downstream library users resolve their own
+dependency graph. Review registry changes, Git revisions, features, licenses, and native
+build dependencies. A lockfile pins resolution; it does not certify a dependency as safe.</p>
+<p>Build scripts and procedural macros are executable code. Opening an unfamiliar repository
+must not silently authorize its builds, macro expansion, tests, or debugger launch. Apply
+the same workspace trust decision in the editor and the terminal.</p>
+<p>On Arch Linux, keep project compiler versions separate from rolling system updates. Record
+linker, target, libc assumptions, and relevant native libraries. Use ordinary user privileges
+for builds. Review AUR build instructions before executing them; package availability is
+not a trust guarantee. Never solve a build permission problem with a privileged Cargo run.</p>
+<p>For projects that want release overflow checks, make the policy explicit:</p>
+<pre><code># Cargo.toml — merge with the existing profile; do not overwrite other settings.
+[profile.release]
+overflow-checks = true
+</code></pre>
+<p>Cargo's development and release defaults differ. This setting is defense in depth; checked
+operations still express recoverable overflow at input boundaries. Choose panic behavior
+separately: aborting can bypass destructors. See
+<a href="https://doc.rust-lang.org/cargo/reference/profiles.html" rel="noopener noreferrer">Cargo profiles</a>.</p>
+<h2>3. Structure and naming</h2>
+<p>Use <code>snake_case</code> for modules, functions, fields, and locals; <code>UpperCamelCase</code> for types and
+traits; <code>SCREAMING_SNAKE_CASE</code> for constants. Names carry domain meaning and units:
+<code>output_bytes_max</code>, <code>deadline</code>, <code>retry_count</code>, <code>queue_capacity</code>, <code>elapsed_ms</code>.</p>
+<p>Prefer named structs and enums to ambiguous tuples and boolean arguments. A call such as
+<code>open_cache(path, true, false)</code> hides policy. Use an options type with named fields when the
+choices are independently meaningful.</p>
+<p>Keep visibility narrow: private first, then <code>pub(crate)</code>, then <code>pub</code> when a real external API
+requires it. Put the public contract before private machinery. Split modules around state
+ownership and domain responsibilities, not an arbitrary line count.</p>
+<p>Use <code>rustfmt</code> as the mechanical authority. Keep comments about intent, proof, and tradeoffs;
+remove comments that simply narrate syntax. Review ordinary functions over 70 physical
+lines. Split at meaningful contracts, not into one-use helpers that obscure a single proof.</p>
+<p>Use explicit imports. Avoid wildcard imports in production modules. Prefer a local type
+annotation where inference hides an important width, ownership conversion, or error type.
+Do not annotate every obvious local merely to make the file longer.</p>
+<p>A small reviewed <code>rustfmt.toml</code> can establish the shared baseline:</p>
+<pre><code>edition = "2024"
+max_width = 100
+hard_tabs = false
+tab_spaces = 4
+</code></pre>
+<p>Treat compiler and Clippy warnings as actionable. Suppress a particular lint only at the
+smallest applicable scope, with a reason. Do not enable every pedantic lint indiscriminately
+and then silence the resulting noise globally.</p>
+<h2>4. Types and state</h2>
+<p>Represent distinct concepts with distinct types when confusing them could violate a
+contract: byte offsets versus element counts, authenticated identity versus user-supplied
+identity, validated configuration versus raw configuration.</p>
+<p>Use enums for mutually exclusive states. Avoid combinations such as <code>started</code>, <code>finished</code>,
+<code>failed</code>, and <code>cancelled</code> booleans that can contradict one another. Exhaustive matching makes
+new states visible to existing code.</p>
+<p>Keep fields private when their relationship is an invariant. Expose constructors that
+validate and methods that preserve that relationship. Deserialization is another constructor;
+it must not bypass validation by populating supposedly validated fields directly.</p>
+<p>Prefer <code>Option&lt;T&gt;</code> for legitimate absence and <code>Result&lt;T, E&gt;</code> for failure. Avoid magic values
+such as <code>-1</code>, empty paths, or an all-zero identifier unless the protocol explicitly assigns
+that meaning. Do not convert failure into an empty collection and report success.</p>
+<p>A state transition follows <strong>validate → prepare → commit → observe</strong>. Validate before mutation;
+prepare fallible resources before publishing new state. If rollback is impossible, document
+partial progress and return enough information for the caller to recover safely.</p>
+<pre><code>stateDiagram-v2
+    [*] --&gt; Validating
+    Validating --&gt; Rejected: invalid input
+    Validating --&gt; Preparing: contract satisfied
+    Preparing --&gt; Rejected: preparation failed
+    Preparing --&gt; Committed: publish once
+    Rejected --&gt; [*]
+    Committed --&gt; [*]
+</code></pre>
+<p>Text equivalent: rejected validation or preparation leaves the published state unchanged;
+only successful preparation reaches the commit point.</p>
+<h2>5. Contracts and errors</h2>
+<p>Validate external input with ordinary control flow and return a meaningful error. Assert
+facts that a correct implementation has already established. An attacker supplying malformed
+input is not an internal invariant failure.</p>
+<table><thead><tr><th>Situation</th><th>Preferred response</th></tr></thead><tbody>
+<tr><td>Invalid user input, protocol data, or configuration</td><td>A typed error with bounded context</td></tr>
+<tr><td>Expected missing value</td><td><code>Option</code>, or a domain error if absence violates the request</td></tr>
+<tr><td>Corrupt internal relationship</td><td><code>assert!</code> or an explicit invariant failure</td></tr>
+<tr><td>Expensive redundant development check</td><td><code>debug_assert!</code></td></tr>
+<tr><td>Unavailable optional tool</td><td>Explicit unavailable status; no fabricated success</td></tr>
+</tbody></table>
+<p><code>assert!</code> remains active in release builds; <code>debug_assert!</code> normally does not. Neither should
+replace a recoverable input check. Never put required mutation inside an assertion expression.
+See <a href="https://doc.rust-lang.org/std/macro.assert.html" rel="noopener noreferrer">Rust's assertion documentation</a>.</p>
+<p>Library errors should be structured enough for callers to decide what to do. Preserve the
+cause when adding context. Human-readable text is for people, not a stable parsing protocol.
+Keep sensitive paths, credentials, and payloads out of default messages.</p>
+<p>Use <code>?</code> to propagate failure where the caller owns recovery. Match explicitly when a failure
+changes cleanup, retry policy, or state. Do not silently discard <code>Result</code> with <code>let _ =</code> unless
+the operation is intentionally best-effort and its loss is recorded or justified.</p>
+<p>Avoid <code>unwrap()</code> and <code>expect()</code> on external data, I/O, lock acquisition, and subprocess results.
+An <code>expect()</code> for a proven internal property needs that proof nearby. Tests may use these
+methods to make failures immediate and readable.</p>
+<p>Panic is not ordinary error handling. Do not use <code>catch_unwind</code> as general recovery from
+corrupted state. Destructors must not depend on successfully reporting fallible business
+operations; provide explicit <code>finish</code>, <code>flush</code>, or <code>close</code> behavior where the result matters.</p>
+<h2>6. Bounds and arithmetic</h2>
+<p>Name resource limits with units. Choose values from the actual workload and operational
+budget; the reference module's limits are examples, not universal defaults.</p>
+<table><thead><tr><th>Resource</th><th>Required contract</th></tr></thead><tbody>
+<tr><td>Input</td><td>Maximum bytes, records, nesting depth, and decoded expansion</td></tr>
+<tr><td>Work</td><td>Maximum iterations, retries, and fan-out per request</td></tr>
+<tr><td>Memory</td><td>Live objects, aggregate bytes, and temporary duplication</td></tr>
+<tr><td>Output</td><td>Captured bytes and diagnostic count, including truncation behavior</td></tr>
+<tr><td>Time</td><td>Deadline and the behavior when cancellation is not immediate</td></tr>
+<tr><td>Concurrency</td><td>Queue capacity, active workers, and admission policy</td></tr>
+</tbody></table>
+<p>Use fixed-width integers for wire and disk formats. Use <code>usize</code> for native indexing after
+checked conversion. Avoid unchecked <code>as</code> casts for externally supplied sizes. Use <code>TryFrom</code>
+when conversion can fail, and propagate the failure.</p>
+<p>Use checked arithmetic for sizes, offsets, deadlines, and allocation products. Validate an
+index range without first computing a possibly overflowing end:</p>
+<pre><code>// Standalone helper; returning None means an invalid or unrepresentable range.
+fn checked_end(offset: usize, count: usize, length: usize) -&gt; Option&lt;usize&gt; {
+    let remaining = length.checked_sub(offset)?;
+    if count &gt; remaining {
+        return None;
+    }
+    offset.checked_add(count)
+}
+</code></pre>
+<p>Saturating arithmetic is appropriate only when saturation is the specified result. Wrapping
+arithmetic belongs in algorithms and protocols that explicitly require modular arithmetic.
+Do not turn overflow into a smaller accepted allocation.</p>
+<p>For floating-point input, decide whether infinities, NaNs, signed zero, denormals, and loss of
+precision are allowed. Test those decisions. A tolerance must have units and a reason; a
+large arbitrary epsilon can hide an algorithmic error.</p>
+<p>Bound aggregate memory, not only individual objects. For workers that each retain one input
+and one output, a planning upper bound is:</p>
+<p>$$
+M_{total} \le M_{shared} + W(M_{input,max} + M_{output,max} + M_{scratch,max}).
+$$</p>
+<p>This is a budget model, not an allocator measurement. Include queue storage, allocator
+rounding, thread stacks, duplicated buffers, and subprocesses in the deployed budget.</p>
+<h2>7. Ownership and memory</h2>
+<p>Borrow for inspection; take ownership when retaining or transferring a resource is part of
+the contract. Prefer <code>&amp;str</code>, <code>&amp;[T]</code>, and narrow domain references over a larger container when
+only a view is needed. Choose lifetimes that describe real ownership, not merely satisfy the
+compiler through leaked memory or unnecessary reference counting.</p>
+<p>Treat <code>.clone()</code> as an explicit cost and semantic decision. Cloning an <code>Arc</code> is different
+from cloning a large buffer. Document expensive copies and include their peak memory in the
+budget. Shared ownership does not replace a shutdown protocol.</p>
+<p>A <code>Vec</code> capacity is reserved storage, not a maximum length. Reject excessive growth before
+pushing or extending. Use <code>try_reserve</code> where allocation failure should become a recoverable
+error, but keep an independent logical cap. Reservation can exceed the requested amount.
+See the <a href="https://doc.rust-lang.org/std/vec/struct.Vec.html" rel="noopener noreferrer">Vec API</a>.</p>
+<p>Fixed arrays can simplify bounded storage, but large arrays may exhaust a thread stack or
+produce expensive moves. Review the size and allocation location. Do not turn a small fixed
+buffer example into a megabyte-scale stack object without measurement.</p>
+<p>Use RAII for ordinary resources. Name the owner of cleanup explicitly when work escapes a
+scope through a task, callback, reference-counted object, or subprocess. Do not depend on
+process exit to close long-lived resources during normal operation.</p>
+<p>Keep allocation outside tight loops when practical. Reuse buffers with explicit reset
+semantics. Clearing a buffer does not promise secure erasure of its previous contents; secret
+handling requires a separately reviewed memory and lifetime policy.</p>
+<h2>8. Control flow and concurrency</h2>
+<p>Prefer early returns and shallow branches. Loops need a finite input bound, an explicit
+iteration budget, or a service lifecycle with bounded batches and cancellation. Use an
+explicit stack with a depth cap instead of recursion in production paths under this policy.</p>
+<p>A service loop may be intentionally long-lived. Each turn must still bound work and yield
+control. Record when new work is rejected, delayed, or dropped. Never disguise dropped work
+as successful completion.</p>
+<p>Use bounded queues. Define behavior for a full queue: reject, block until a deadline, or
+replace obsolete work. A queue of pointers can still retain an unbounded payload unless
+admission counts the referenced bytes.</p>
+<p>For locks, document the protected invariant and any lock ordering. Minimize critical
+sections. Do not hold a blocking mutex across an <code>.await</code>. Choose poisoning recovery only
+when the protected state can be revalidated; do not blindly call <code>into_inner()</code> everywhere.</p>
+<p>Async cancellation is runtime- and operation-specific. Dropping a future does not guarantee
+that already-started external work has stopped. Own task handles, drain or abort according
+to a documented policy, and observe completion. Spawned blocking work and child processes
+need their own termination design.</p>
+<p>Use a generation token for work whose result can become stale. Capture the input identity,
+version, and options when starting. Before publishing, check the token and the current
+object's validity. Cancellation saves resources; a freshness check protects correctness.</p>
+<p>Retries require a retryable error class, bounded attempts, a total deadline, and an
+idempotency argument. Retries after a possibly successful write can duplicate effects.</p>
+<h2>9. Unsafe code and foreign interfaces</h2>
+<p>Default to safe Rust. For a crate that requires no unsafe code, a crate-level policy is:</p>
+<pre><code>#![forbid(unsafe_code)]
+</code></pre>
+<p>A crate that genuinely needs unsafe code cannot use that prohibition for the same code.
+Instead, isolate the boundary, require review, and consider
+<code>#![deny(unsafe_op_in_unsafe_fn)]</code> to keep unsafe operations visibly scoped.</p>
+<p>Every unsafe operation needs a local safety explanation covering applicable obligations:
+valid allocation, provenance, alignment, initialized elements, bounds, aliasing, lifetime,
+thread access, and the corresponding foreign API contract. "The caller knows" is insufficient
+unless that obligation is part of an explicit public safety contract.</p>
+<p>An unsafe block does not permit undefined behavior. The reference defines the obligations;
+review assumptions whenever representation or ownership changes. See
+<a href="https://doc.rust-lang.org/reference/behavior-considered-undefined.html" rel="noopener noreferrer">behavior considered undefined</a>.</p>
+<p>For FFI, define ABI, representation, encoding, nullability, length units, ownership transfer,
+and the allocator responsible for release. Keep callbacks alive for exactly the promised
+period. Do not allow unwinding across a boundary that does not support it. Translate errors
+at the boundary using the agreed foreign representation.</p>
+<p>Avoid exposing safe wrappers that accept pointers or lengths without proving the invariants
+required by their internal unsafe code. Add adversarial tests to the wrapper, not only happy
+path tests to the foreign routine.</p>
+<p>Use Miri where supported to exercise unsafe assumptions. It detects problems on executed
+paths; it is not a proof of soundness and does not model every foreign interaction.
+See <a href="https://github.com/rust-lang/miri" rel="noopener noreferrer">Miri's supported checks and limitations</a>.</p>
+<h2>10. Operating-system boundaries</h2>
+<h3>Paths and files</h3>
+<p>Treat a path as a request, not authorization. String prefix checks do not establish directory
+containment. Canonicalization alone cannot eliminate races with concurrent filesystem
+changes. Sensitive operations need a reviewed handle-based traversal/open policy and a
+clear symlink policy.</p>
+<p>Keep configuration, persistent state, and cache distinct. Respect configured XDG locations
+and validate environment-derived paths. Use restrictive permissions when creating secrets;
+changing permissions afterward leaves a possible exposure interval.</p>
+<p>Write important updates through a temporary file in the destination filesystem, then rename
+at the commit point. Atomic visibility and crash durability are different requirements:
+flush/sync the file and parent directory as required by the filesystem and durability
+contract. Handle failures without reporting that persistence succeeded.</p>
+<p>Use libraries with secure temporary-file creation rather than guessing a filename and then
+opening it. Bound directory traversal, archive extraction, decompression, and file reads.
+Reject archive entries that escape the authorized destination.</p>
+<h3>Processes</h3>
+<p>Pass an executable and separate argument values with <code>std::process::Command</code>. On Linux this
+does not invoke a shell implicitly. Keep the executable choice, working directory, and
+environment explicit; arguments can still trigger the target program's own dangerous
+options. See <a href="https://doc.rust-lang.org/std/process/struct.Command.html" rel="noopener noreferrer">Command</a>.</p>
+<p>A process supervisor must bound stdout and stderr while draining both, enforce a deadline,
+handle cancellation, terminate according to policy, and reap the child. Do not use unbounded
+<code>output()</code> capture for an untrusted tool. Killing only a parent may leave descendants alive.
+Dropping <code>Child</code> does not automatically kill or wait for it; see
+<a href="https://doc.rust-lang.org/std/process/struct.Child.html" rel="noopener noreferrer">Child lifecycle</a>.</p>
+<p>Sandboxing is an operational layer around the process, not a replacement for these limits.
+Grant only the required filesystem, environment, network, and device access. A read-only
+host filesystem mount still exposes readable secrets. Test denied-access failures and keep
+sandbox mode visible to the user.</p>
+<h3>Network and credentials</h3>
+<p>Set connection, read/write, and overall operation budgets. Bound redirects and response
+expansion. Use an established TLS implementation with verification enabled. Check application
+authorization independently of successful transport authentication.</p>
+<p>Never log tokens or full credential-bearing URLs. Avoid secrets in command-line arguments,
+which may be observable by other local processes. Define how credentials are loaded, scoped,
+rotated, and released; do not invent a home-grown cryptographic scheme.</p>
+<h2>11. Performance and reproducibility</h2>
+<p>Establish correct behavior before tuning. Measure representative distributions, including
+large valid inputs and rejected inputs. Report latency percentiles, throughput, allocations,
+and peak memory when they matter. Record compiler, target CPU, flags, dataset, and warmup.</p>
+<p>Optimize the dominant cost. Prefer fewer allocations, better locality, and less duplicated
+work before unsafe tricks. Do not assume a manual loop outperforms an iterator, or a generic
+implementation always beats dynamic dispatch; inspect and measure the actual workload.</p>
+<p>Bound specialization and code size. Many generic instantiations can increase compile time,
+binary size, and instruction-cache pressure. Public abstraction boundaries should pay for
+the complexity they impose on downstream users.</p>
+<p>Determinism is a contract where it matters: stable diagnostics, sorted serialized keys,
+repeatable tests, and explicit seeds. Do not depend on hash-map iteration order. Parallel
+floating-point reductions may change rounding; document the permitted numerical variation.</p>
+<p>Avoid universal <code>target-cpu=native</code> in distributed binaries. It ties generated instructions
+to the build host. Choose an explicit deployment baseline or reviewed runtime dispatch and
+test on the least capable supported machine.</p>
+<h2>12. Tests and review gates</h2>
+<p>Test contracts, not the incidental line-by-line implementation. Include zero, one, exact
+limit, limit plus one, invalid conversion, overflow, cancellation, stale completion, and
+failure before the commit point. Assert that rejected mutations leave state unchanged.</p>
+<p>Use property tests for invariants across many inputs and fuzz parsers/unsafe wrappers when
+the input space warrants it. Keep generated work bounded and record reproducing seeds.
+Separate hermetic unit tests from tests requiring network, credentials, hardware, or services.</p>
+<p>Typical gates for a reviewed Cargo workspace:</p>
+<pre><code>cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+cargo test --workspace --release --locked
+</code></pre>
+<p>These commands exercise the default feature selection. Test the supported feature matrix
+explicitly; <code>--all-features</code> is appropriate only when those features are compatible. Audit
+what builds and tests execute before running them in an untrusted checkout. Clippy's command
+behavior is documented in the <a href="https://doc.rust-lang.org/cargo/commands/cargo-clippy.html" rel="noopener noreferrer">Cargo manual</a>.</p>
+<p>If the pinned nightly provides Miri and the test scope supports it, add <code>cargo miri test</code> as
+a separate gate. Do not install a different moving nightly silently just to make that gate
+available. Missing support is a recorded limitation.</p>
+<p>A passing formatter is not a passing compiler. A passing compiler is not a runtime test.
+A passing unit suite does not establish whole-program security or portability. Report each
+kind of evidence accurately.</p>
+<h2>13. Complete reference module</h2>
+<p>Save this fence as <code>bounded_bytes.rs</code>. It demonstrates private invariants, bounded copying,
+recoverable rejection, and failure without mutation. It does not allocate on the heap or use
+unsafe code. Large <code>N</code> still needs a stack and object-size review.</p>
+<p>The invariant is <code>len &lt;= N</code>; append first proves <code>input.len() &lt;= N - len</code>. Only then is the
+new end formed and the public length committed. Clearing changes logical length; it does
+not erase previous bytes.</p>
+<pre><code>#![forbid(unsafe_code)]
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CapacityExceeded {
+    pub remaining: usize,
+    pub requested: usize,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct BoundedBytes&lt;const N: usize&gt; {
+    bytes: [u8; N],
+    len: usize,
+}
+
+impl&lt;const N: usize&gt; BoundedBytes&lt;N&gt; {
+    pub const fn new() -&gt; Self {
+        Self {
+            bytes: [0; N],
+            len: 0,
+        }
+    }
+
+    pub fn as_slice(&amp;self) -&gt; &amp;[u8] {
+        &amp;self.bytes[..self.len]
+    }
+
+    pub fn remaining(&amp;self) -&gt; usize {
+        assert!(self.len &lt;= N, "length must fit the backing array");
+        N - self.len
+    }
+
+    pub fn try_extend(&amp;mut self, input: &amp;[u8]) -&gt; Result&lt;(), CapacityExceeded&gt; {
+        let remaining = self.remaining();
+        if input.len() &gt; remaining {
+            return Err(CapacityExceeded {
+                remaining,
+                requested: input.len(),
+            });
+        }
+
+        // input.len() &lt;= N - len proves this addition and slice are valid.
+        let end = self.len + input.len();
+        self.bytes[self.len..end].copy_from_slice(input);
+        self.len = end;
+        Ok(())
+    }
+
+    pub fn clear(&amp;mut self) {
+        self.len = 0;
+    }
+}
+
+impl&lt;const N: usize&gt; Default for BoundedBytes&lt;N&gt; {
+    fn default() -&gt; Self {
+        Self::new()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{BoundedBytes, CapacityExceeded};
+
+    #[test]
+    fn empty_append_preserves_empty_buffer() {
+        let mut buffer = BoundedBytes::&lt;4&gt;::new();
+        assert_eq!(buffer.try_extend(b""), Ok(()));
+        assert_eq!(buffer.as_slice(), b"");
+        assert_eq!(buffer.remaining(), 4);
+    }
+
+    #[test]
+    fn exact_capacity_is_accepted() {
+        let mut buffer = BoundedBytes::&lt;4&gt;::new();
+        assert_eq!(buffer.try_extend(b"ab"), Ok(()));
+        assert_eq!(buffer.try_extend(b"cd"), Ok(()));
+        assert_eq!(buffer.as_slice(), b"abcd");
+        assert_eq!(buffer.remaining(), 0);
+    }
+
+    #[test]
+    fn rejection_preserves_the_entire_buffer() {
+        let mut buffer = BoundedBytes::&lt;4&gt;::new();
+        buffer.try_extend(b"ab").unwrap();
+        let before = BoundedBytes {
+            bytes: buffer.bytes,
+            len: buffer.len,
+        };
+        assert_eq!(
+            buffer.try_extend(b"cde"),
+            Err(CapacityExceeded {
+                remaining: 2,
+                requested: 3,
+            }),
+        );
+        assert_eq!(buffer, before);
+    }
+
+    #[test]
+    fn zero_capacity_accepts_only_empty_input() {
+        let mut buffer = BoundedBytes::&lt;0&gt;::new();
+        assert_eq!(buffer.try_extend(b""), Ok(()));
+        assert_eq!(
+            buffer.try_extend(b"x"),
+            Err(CapacityExceeded {
+                remaining: 0,
+                requested: 1,
+            }),
+        );
+        assert_eq!(buffer.as_slice(), b"");
+    }
+
+    #[test]
+    fn clear_allows_reuse() {
+        let mut buffer = BoundedBytes::&lt;4&gt;::new();
+        buffer.try_extend(b"abcd").unwrap();
+        buffer.clear();
+        assert_eq!(buffer.as_slice(), b"");
+        assert_eq!(buffer.try_extend(b"x"), Ok(()));
+        assert_eq!(buffer.as_slice(), b"x");
+    }
+
+    #[test]
+    fn empty_append_is_valid_when_full() {
+        let mut buffer = BoundedBytes::&lt;1&gt;::new();
+        buffer.try_extend(b"x").unwrap();
+        assert_eq!(buffer.try_extend(b""), Ok(()));
+        assert_eq!(buffer.as_slice(), b"x");
+    }
+}
+</code></pre>
+<p>Standalone checks, after saving the fence:</p>
+<pre><code>rustc --edition=2024 --deny warnings --test bounded_bytes.rs -o bounded_bytes_tests
+./bounded_bytes_tests
+rustc --edition=2024 --deny warnings -O --test bounded_bytes.rs -o bounded_bytes_tests_release
+./bounded_bytes_tests_release
+</code></pre>
+<p>The error's fields are public because they are informational; callers cannot mutate the
+buffer through them. A production library may add <code>Display</code> and <code>Error</code> implementations to
+integrate with its error policy. No generic error framework is necessary for this example.</p>
+<h2>14. Neovim integration</h2>
+<p>Place this document at <code>lua/config/lang/TIGER_STYLE_RUST.md</code> in Diver. Markdown is
+reference material; do not <code>require()</code> it from <code>init.lua</code>. Your Rust language configuration,
+LSP definitions, lint runner, and formatter remain their own Lua modules.</p>
+<p>Use the project's selected toolchain consistently for rust-analyzer, Cargo checks, formatting,
+and debugging. Compare the editor's environment with the terminal before changing diagnostics
+to conceal a mismatch. Keep one owner for format-on-save and avoid duplicate check runners.</p>
+<p>Make project execution deliberate: workspace trust gates builds, tests, procedural macros,
+external tools, and debugging. Read-only browsing and editing should remain possible before
+trust. Expensive checks should be cancellable and must not block editor callbacks.</p>
+<p>When a Rust helper feeds Neovim diagnostics, use a versioned output schema and bounded
+records. Specify byte versus character positions and zero- versus one-based indexing. Carry
+buffer identity and input version through the request, and reject stale results before
+publishing them. These are integration contracts, not guarantees supplied by Rust's types.</p>
+<h2>15. Documentation and media</h2>
+<p>Keep the core guide readable as plain Markdown. Use a table for comparisons, Mermaid for
+state/ownership relationships, and math only where it clarifies a bound. Every diagram needs
+a textual equivalent. Code fences must identify their language and whether they are complete,
+fragments, or templates.</p>
+<p>Use relative, repository-owned images with meaningful alt text after adding the actual asset.
+The following is a template, not an included image:</p>
+<pre><code>![Buffer ownership before and after commit](./assets/rust-buffer-ownership.svg)
+</code></pre>
+<p>For a trusted renderer that supports HTML video, provide controls and a fallback link. Add
+the media files before inserting this template into a rendered document:</p>
+<pre><code>&lt;video controls preload="metadata" aria-label="Bounded buffer walkthrough"&gt;
+  &lt;source src="./assets/rust-buffer-demo.mp4" type="video/mp4"&gt;
+  &lt;a href="./assets/rust-buffer-demo.mp4"&gt;Open the walkthrough video&lt;/a&gt;
+&lt;/video&gt;
+</code></pre>
+<p>SVG, custom CSS, JavaScript, video, and math support depend on the renderer. Keep active HTML
+and scripts disabled for untrusted documentation. Never require JavaScript to read a safety
+contract. If an interactive local page is useful, maintain it as a separate reviewed asset
+with a static explanation in the Markdown.</p>
+<h2>16. Review card and validation</h2>
+<p>Before merging:</p>
+<ul>
+<li><input disabled="" type="checkbox">
+Inputs are validated before allocation, indexing, and mutation.</li>
+<li><input disabled="" type="checkbox">
+Types distinguish domain concepts and make invalid states difficult to construct.</li>
+<li><input disabled="" type="checkbox">
+Work, queues, memory, output, retries, and time have explicit budgets.</li>
+<li><input disabled="" type="checkbox">
+Arithmetic and conversions preserve sizes and protocol meanings.</li>
+<li><input disabled="" type="checkbox">
+Errors preserve failure; assertions enforce established invariants.</li>
+<li><input disabled="" type="checkbox">
+Every resource has an owner and a cleanup/shutdown path.</li>
+<li><input disabled="" type="checkbox">
+Cancellation cannot publish obsolete results or duplicate effects silently.</li>
+<li><input disabled="" type="checkbox">
+Unsafe/FFI contracts are local, reviewed, and tested where possible.</li>
+<li><input disabled="" type="checkbox">
+Logs and subprocess environments expose no unnecessary secrets.</li>
+<li><input disabled="" type="checkbox">
+Toolchain and dependency changes receive execution-trust review.</li>
+<li><input disabled="" type="checkbox">
+Boundary tests and the actual supported target/feature matrix are recorded.</li>
+<li><input disabled="" type="checkbox">
+Performance claims include measurements and their environment.</li>
+</ul>
+<p><strong>Validation record:</strong> the complete <code>BoundedBytes</code> module was extracted from this document
+and compiled with Rust 1.90.0, edition 2024, with warnings denied. Its six tests passed both
+without optimization and with <code>-O</code>. The <code>checked_end</code> helper was separately exercised at
+zero, exact bounds, invalid bounds, and <code>usize::MAX</code>. These checks establish only the stated
+example behavior. The user's pinned nightly, Cargo workspace, Clippy, Miri, Arch runtime,
+and Neovim integration were not executed for this documentation task.</p>
+<p><strong>Maintenance:</strong> review this guide whenever the pinned toolchain, deployment target, foreign
+interfaces, trust model, or supported feature matrix changes. Keep the rule and the evidence
+together. Remove obsolete workarounds when their underlying constraint disappears.</p>
+</div><p class="ts-back"><a href="/standards">← The standing orders</a></p></section></main><footer class="site-footer"><div class="footer-inner"><p class="footer-line">© 2026 Qompass AI. All rights reserved.</p><p class="footer-social"><a class="social-link" href="https://orcid.org/0000-0002-0302-4812" rel="me" aria-label="ORCID"><svg class="social-icon icon-orcid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a class="social-link" href="https://github.com/qompassai" rel="me" aria-label="GitHub"><svg class="social-icon icon-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a class="social-link" href="https://huggingface.co/qompass" rel="me" aria-label="Hugging Face"><svg class="social-icon icon-huggingface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"></path></svg></a><a class="social-link" href="https://www.youtube.com/@QompassAI" rel="me" aria-label="YouTube"><svg class="social-icon icon-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a class="social-link" href="https://opencollective.com/qompassai" rel="me" aria-label="Open Collective"><svg class="social-icon icon-opencollective" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"></path></svg></a></p><p class="footer-note"><a href="/about#identity">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/legal">Legal</a></p></div></footer></body></html><script nonce="fKirn2JdCphjcKGVxLWZ-Q">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="fKirn2JdCphjcKGVxLWZ-Q">__INCOMPLETE_CHUNKS=[];</script>

@@ -1,0 +1,648 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Qompass AI - navigating deep tech's murky waters. Post-quantum systems, agent runtimes, and deep-tech research."><!><link rel="modulepreload" href="/pkg/qompass-ai.js" crossorigin="TgliiWRS4FEZq9ilyhrWug"><link rel="preload" href="/pkg/qompass-ai.wasm" as="fetch" type="application/wasm" crossorigin="TgliiWRS4FEZq9ilyhrWug"><script type="module" nonce="TgliiWRS4FEZq9ilyhrWug">(function (root, pkg_path, output_name, wasm_output_name) {
+	import(`${root}/${pkg_path}/${output_name}.js`)
+		.then(mod => {
+			mod.default({module_or_path: `${root}/${pkg_path}/${wasm_output_name}.wasm`}).then(() => {
+				mod.hydrate();
+			});
+		})
+})
+("", "pkg", "qompass-ai", "qompass-ai");</script><!--HEAD--><link id="leptos" rel="stylesheet" href="/pkg/qompass-ai.css"><title>PHP Tiger Style reference - Qompass AI</title></head><body><header class="site-header"><div class="header-inner"><a href="/" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" class="brand-mark"><circle cx="24" cy="24" r="21" class="mark-ring"></circle><circle cx="24" cy="24" r="13.5" class="mark-orbit"></circle><polygon points="24,4 27,21 24,24 21,21" class="mark-north"></polygon><polygon points="44,24 27,27 24,24 27,21" class="mark-point"></polygon><polygon points="24,44 21,27 24,24 27,27" class="mark-point"></polygon><polygon points="4,24 21,21 24,24 21,27" class="mark-point"></polygon><circle cx="24" cy="24" r="2.4" class="mark-core"></circle></svg><span class="brand-word">QOMPASS <span class="brand-ai">AI</span></span></a><nav aria-label="Primary" class="site-nav"><a href="/research">Research</a><a href="/solutions">Solutions</a><a href="/standards" aria-current="page">Standards</a><a href="/analysis">Analysis</a><a href="/field-notes">Field Notes</a><a href="/about">About</a></nav></div></header><main><section class="page tiger-page"><p class="page-bearing">STANDING ORDERS — FULL REFERENCE</p><h1>PHP — the full reference</h1><p class="ts-back"><a href="/standards">← The standing orders</a></p><div class="ts-guide"><h1>Tiger Style for PHP</h1>
+<p>An independent language adaptation of the engineering philosophy in
+TigerBeetle's Tiger Style and the supplied <strong>Tiger Style for Lua, version 1.0</strong>.
+It is not an official TigerBeetle standard. The hierarchy is a project policy:</p>
+<ol>
+<li>Preserve correctness, invariants, resource bounds, and authority boundaries.</li>
+<li>Make resource use predictable and optimize measured costs.</li>
+<li>Make the implementation easy to read, review, test, and maintain.</li>
+</ol>
+<p>PHP's history is a long list of footguns that became features: loose
+comparison, silent type coercion, <code>unserialize</code> object injection,
+superglobals as ambient authority. Modern PHP (8.3+) has the tools to write
+safe code — strict types, readonly properties, enums, fibers, real static
+analysis. This guide assumes you use all of them, because the language's
+defaults will not save you.</p>
+<p><strong>MUST</strong> marks a safety requirement of this guide. <strong>SHOULD</strong> marks a default
+that may be changed with a documented reason. The 70-line method threshold
+and 120-column target are review aids; never damage formatter output to
+satisfy a metric.</p>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#1-the-tiger-style-contract" rel="noopener noreferrer">The Tiger Style Contract</a></li>
+<li><a href="#2-language-and-runtime-assumptions" rel="noopener noreferrer">Language and Runtime Assumptions</a></li>
+<li><a href="#3-strict-types-every-file" rel="noopener noreferrer">Strict Types, Every File</a></li>
+<li><a href="#4-file-and-project-layout" rel="noopener noreferrer">File and Project Layout</a></li>
+<li><a href="#5-assertions-preconditions-and-postconditions" rel="noopener noreferrer">Assertions, Preconditions, and Postconditions</a></li>
+<li><a href="#6-bound-everything" rel="noopener noreferrer">Bound Everything</a></li>
+<li><a href="#7-control-flow" rel="noopener noreferrer">Control Flow</a></li>
+<li><a href="#8-strict-comparison" rel="noopener noreferrer">Strict Comparison</a></li>
+<li><a href="#9-error-handling" rel="noopener noreferrer">Error Handling</a></li>
+<li><a href="#10-absence-false-and-defaults" rel="noopener noreferrer">Absence, False, and Defaults</a></li>
+<li><a href="#11-types-and-declarations" rel="noopener noreferrer">Types and Declarations</a></li>
+<li><a href="#12-superglobals-are-untrusted-input" rel="noopener noreferrer">Superglobals Are Untrusted Input</a></li>
+<li><a href="#13-state-and-mutation" rel="noopener noreferrer">State and Mutation</a></li>
+<li><a href="#14-resource-lifetime" rel="noopener noreferrer">Resource Lifetime</a></li>
+<li><a href="#15-database-access" rel="noopener noreferrer">Database Access</a></li>
+<li><a href="#16-serialization" rel="noopener noreferrer">Serialization</a></li>
+<li><a href="#17-filesystem-safety" rel="noopener noreferrer">Filesystem Safety</a></li>
+<li><a href="#18-processes-and-shells" rel="noopener noreferrer">Processes and Shells</a></li>
+<li><a href="#19-networking-and-https" rel="noopener noreferrer">Networking and HTTP</a></li>
+<li><a href="#20-concurrency-fibers" rel="noopener noreferrer">Concurrency: Fibers</a></li>
+<li><a href="#21-determinism" rel="noopener noreferrer">Determinism</a></li>
+<li><a href="#22-security" rel="noopener noreferrer">Security</a></li>
+<li><a href="#23-naming" rel="noopener noreferrer">Naming</a></li>
+<li><a href="#24-formatting" rel="noopener noreferrer">Formatting</a></li>
+<li><a href="#25-comments-and-documentation" rel="noopener noreferrer">Comments and Documentation</a></li>
+<li><a href="#26-dependencies" rel="noopener noreferrer">Dependencies</a></li>
+<li><a href="#27-language-specific-engineering" rel="noopener noreferrer">Language-Specific Engineering</a></li>
+<li><a href="#28-testing" rel="noopener noreferrer">Testing</a></li>
+<li><a href="#29-debugging" rel="noopener noreferrer">Debugging</a></li>
+<li><a href="#30-review-checklist" rel="noopener noreferrer">Review Checklist</a></li>
+<li><a href="#31-anti-patterns" rel="noopener noreferrer">Anti-Patterns</a></li>
+<li><a href="#32-reference-class" rel="noopener noreferrer">Reference Class</a></li>
+</ol>
+<hr>
+<h2>1. The Tiger Style Contract</h2>
+<p>At each public operation, record: <strong>input → validation → bounded computation
+→ validated change → commit → cleanup</strong>. State precisely whether failure
+leaves state unchanged, partially updated, or requiring recovery.</p>
+<p>PHP blurs validation and coercion: without <code>strict_types</code>, passing <code>"123abc"</code>
+to an <code>int</code> parameter silently becomes <code>123</code>. The contract is meaningless if
+the runtime rewrites inputs before validation sees them — hence §3 is
+non-negotiable.</p>
+<p>A PHPStan level-max (or Psalm strict) clean run is useful evidence, not a
+replacement for runtime validation of untrusted input. [P1]</p>
+<hr>
+<h2>2. Language and Runtime Assumptions</h2>
+<p>Declare the PHP version, SAPI, and platform. The reference targets <strong>PHP
+8.3+</strong> (typed class constants, <code>json_validate</code>, dynamic class constant
+fetch); 8.4's property hooks and asymmetric visibility are allowed where
+they clarify the contract. Minimum minor version goes in <code>composer.json</code>:</p>
+<pre><code>"require": { "php": "&gt;=8.3" }
+</code></pre>
+<p>Never assume the SAPI: CLI, FPM, RoadRunner/FrankenPHP workers, and embedded
+SAPIs have different lifetime and concurrency semantics. The shared-nothing
+request model holds for CLI-one-shot and FPM, and does <strong>not</strong> hold for
+long-running workers — put SAPI-specific behavior behind an explicit
+boundary (§13). Do not assume opcache, JIT, or a particular <code>php.ini</code>
+(<code>zend.assertions</code>, <code>memory_limit</code>, <code>max_execution_time</code>) — assert what
+matters at startup or document the requirement. [P2]</p>
+<hr>
+<h2>3. Strict Types, Every File</h2>
+<p>Every PHP file opens with:</p>
+<pre><code>&lt;?php
+
+declare(strict_types=1);
+</code></pre>
+<p>No exceptions. Without it, scalar type declarations coerce: <code>"1e3"</code> becomes
+<code>1000</code>, <code>"abc"</code> becomes <code>0</code> with a warning, <code>true</code> becomes <code>1</code>. That is not
+a type system; it is a suggestion box.</p>
+<p><code>strict_types</code> is per-file, not per-project — a single missing declaration
+reopens the hole. Enforce with a CI check (grep the opening lines) or a
+PHP-CS-Fixer rule. Note it affects only <em>calls made from that file</em>:
+parameters are checked strictly when the <em>calling</em> file declares strict
+types. Library code cannot protect itself from a sloppy caller — validate
+at the boundary anyway (§5). [P3]</p>
+<hr>
+<h2>4. File and Project Layout</h2>
+<p>PSR-4 autoloading via Composer. Layout:</p>
+<pre><code>src/
+  Domain/
+    Exception/
+    ValueObject/
+  Infrastructure/
+bin/            # CLI entry points (thin: parse args, call application)
+tests/
+composer.json
+phpstan.neon / psalm.xml
+.php-cs-fixer.php
+</code></pre>
+<p>Including a file MUST NOT execute behavior: no top-level <code>session_start()</code>,
+no connection opening, no output. Entry points (<code>bin/</code>, <code>public/index.php</code>)
+are thin — parse input, build the application, run, format output.</p>
+<p>One class per file, filename matches class name. Keep <code>composer.json</code>
+scripts as the project's command vocabulary (<code>composer test</code>,
+<code>composer analyse</code>, <code>composer fix</code>). [P4]</p>
+<hr>
+<h2>5. Assertions, Preconditions, and Postconditions</h2>
+<p><code>assert()</code> is controlled by <code>zend.assertions</code>: with <code>-1</code> (production
+recommendation) assertions are <strong>not even compiled</strong>. Never use <code>assert()</code>
+for external validation or authorization — it may not exist at runtime.</p>
+<pre><code>// Invariant: programmer error if violated. May vanish in production.
+assert($count &gt;= 0);
+
+// External input: always an explicit throw. Survives zend.assertions=-1.
+if ($count &lt; 0) {
+    throw new InvalidInputException("count must be &gt;= 0, got {$count}");
+}
+</code></pre>
+<p>Prefer small validators with precise postconditions over annotations plus
+unchecked casts. A validator returns a validated value object or throws —
+callers never re-check. [P5]</p>
+<hr>
+<h2>6. Bound Everything</h2>
+<p>A count bound alone is not a complete resource budget. Bound item count,
+individual item size, nesting depth, cumulative bytes, elapsed time, and
+retry amplification separately.</p>
+<table><thead><tr><th>Resource</th><th>Example policy</th><th>Exhaustion behavior</th></tr></thead><tbody>
+<tr><td>Input bytes</td><td>1 MiB before decoding</td><td>Reject before allocation grows.</td></tr>
+<tr><td>JSON depth</td><td>32 (<code>json_decode</code> <code>$depth</code>)</td><td>Reject the structure.</td></tr>
+<tr><td>Collection items</td><td>1,024</td><td>Return a capacity error.</td></tr>
+<tr><td>DB rows fetched</td><td><code>LIMIT</code> + cursor</td><td>Page, never load-all.</td></tr>
+<tr><td>Attempts</td><td>3 total, one shared deadline</td><td>Return the final classified failure.</td></tr>
+<tr><td>Captured output</td><td>256 KiB per stream</td><td>Stop capture, terminate or drain.</td></tr>
+<tr><td>Upload size</td><td><code>upload_max_filesize</code> + app check</td><td>Reject at the boundary.</td></tr>
+</tbody></table>
+<p>PHP-specific: <code>memory_limit</code> is a backstop, not a budget — enforce
+application-level bounds first. <code>max_input_vars</code> (default 1000) silently
+truncates oversized forms; treat truncation as a validation signal, not a
+silent default. Streaming (<code>fopen</code> + chunked reads) does not automatically
+bound total consumption — bound the total.</p>
+<p>Retries MUST require an idempotent operation or an idempotency mechanism.
+One shared deadline, bounded backoff, injected jitter source. [P6]</p>
+<hr>
+<h2>7. Control Flow</h2>
+<p>Early returns/throws for invalid cases; ordinary loops for stateful work.
+<code>match</code> over long <code>if</code>/<code>elseif</code> chains for dispatch — it is exhaustive and
+strict by default.</p>
+<p>Avoid truthiness shortcuts when <code>0</code>, <code>""</code>, <code>"0"</code>, or <code>false</code> are meaningful
+domain values (§8, §10). Bound recursion or use an explicit stack.
+Generators (<code>yield</code>) for bounded streaming over large datasets — but a
+generator does not bound the <em>consumer</em>; bound both ends.</p>
+<hr>
+<h2>8. Strict Comparison</h2>
+<p>PHP's <code>==</code> performs type juggling. Memorize the horrors, then never use it
+at a trust boundary:</p>
+<pre><code>"0"   == false   // true
+"1e3" == 1000    // true
+"abc" == 0       // true (PHP &lt; 8; still true for "" == 0 patterns)
+0     == "foo"   // true (PHP &lt; 8)
+</code></pre>
+<p><strong>Rule: <code>===</code> and <code>!==</code> everywhere a decision depends on the value.</strong>
+<code>==</code> is banned at trust boundaries and SHOULD be banned project-wide
+(enforce with a fixer rule or code review).</p>
+<p><code>switch</code> uses loose comparison — prefer <code>match</code> (strict). <code>in_array()</code>
+defaults to loose: always pass <code>true</code> as the third argument.
+<code>array_search()</code> likewise. Sorting with <code>SORT_REGULAR</code> juggles types;
+choose the sort flag deliberately. [P7]</p>
+<hr>
+<h2>9. Error Handling</h2>
+<p>Use domain exception classes consistently per boundary. Catch only failures
+the layer can interpret. Chain context:</p>
+<pre><code>try {
+    $repo-&gt;save($order);
+} catch (PDOException $e) {
+    throw new OrderPersistenceException("save failed for order {$id}", 0, $e);
+}
+</code></pre>
+<p>Rules:</p>
+<ul>
+<li>Never use <code>@</code> error suppression. A silenced failure is a hidden
+failure; convert errors to exceptions with a global handler instead.</li>
+<li>Do not catch <code>Throwable</code> casually: <code>Error</code> (type errors, assertion
+failures) usually indicates a programmer bug — let it propagate unless
+the layer is a deliberate bulkhead.</li>
+<li>A broad <code>catch</code> at a service boundary still needs logging, cleanup, and
+a defined failure response. Never leak secrets or stack internals in
+user-facing messages.</li>
+<li>Return a stable shape for similar errors (a result object or a
+documented exception hierarchy), not ad-hoc <code>false</code>/<code>null</code> mixes.</li>
+<li><code>set_error_handler</code> + <code>set_exception_handler</code> at entry points: no
+silent warnings, no HTML error pages leaking paths.</li>
+</ul>
+<hr>
+<h2>10. Absence, False, and Defaults</h2>
+<p>PHP has four falsy-adjacent values that are NOT interchangeable: <code>null</code>,
+<code>false</code>, <code>0</code>/<code>0.0</code>, <code>""</code>/<code>"0"</code>, <code>[]</code>. <code>empty()</code> conflates all of them —
+<strong>never use <code>empty()</code> to test for absence.</strong></p>
+<pre><code>// Wrong: rejects 0, "0", false — all potentially valid.
+if (empty($input)) { throw ...; }
+
+// Right: absence is null, decide deliberately about the rest.
+if ($input === null) { throw ...; }
+</code></pre>
+<ul>
+<li><code>??</code> (null coalescing) is the deliberate default operator:
+<code>$limit = $input['limit'] ?? self::DEFAULT_LIMIT;</code></li>
+<li><code>?:</code> (Elvis) conflates falsy — avoid unless falsy-collapse is the
+documented intent.</li>
+<li>Nullable types <code>?T</code> mean "T or null", not "argument may be omitted" —
+use a sentinel or a separate overload for omitted-vs-null.</li>
+<li><code>isset()</code> returns false for null values; <code>array_key_exists()</code> is the
+precise presence test.</li>
+<li>Never use <code>null</code> to mean two different things in one API. [P8]</li>
+</ul>
+<hr>
+<h2>11. Types and Declarations</h2>
+<p>Type everything: properties, parameters, returns. Prefer:</p>
+<ul>
+<li><code>readonly</code> properties (8.1+) where mutation is not part of the
+contract; <code>readonly class</code> (8.2+) for pure value objects.</li>
+<li>Backed enums over string constants: <code>enum Status: string</code>.</li>
+<li><code>final</code> classes by default; inheritance is opt-in with a documented
+extension contract.</li>
+<li>Intersection types and <code>never</code>/<code>noreturn</code> where they express the
+contract (<code>never</code> for <code>die</code>-equivalents).</li>
+<li>No <code>mixed</code> to silence the analyzer. If the type is genuinely unknown,
+validate and narrow at the boundary, then carry a precise type.</li>
+</ul>
+<p>Docblocks carry what the type system cannot: units, array shapes
+(<code>array{status: string, count: int}</code>), thrown exceptions, ownership.</p>
+<p>Variance: respect LSP — a subclass accepting <em>less</em> or returning <em>more</em>
+breaks callers. The analyzer checks this; listen to it. [P9]</p>
+<hr>
+<h2>12. Superglobals Are Untrusted Input</h2>
+<p><code>$_GET</code>, <code>$_POST</code>, <code>$_COOKIE</code>, <code>$_FILES</code>, <code>$_SERVER</code>, <code>$_ENV</code> are
+attacker-controlled bytes. Rules:</p>
+<ol>
+<li>Read them <strong>once</strong>, at the outermost boundary, into a validated
+request object. Business logic never touches a superglobal.</li>
+<li><code>filter_input()</code> / <code>filter_var()</code> for the mechanical layer; domain
+validators for the semantic layer.</li>
+<li><code>$_FILES</code> entries need: error code check (<code>UPLOAD_ERR_OK</code>),
+<code>is_uploaded_file()</code>, size bound, MIME sniffing (not the client-sent
+type), and a server-chosen destination name — never the client
+filename.</li>
+<li><code>$_SERVER['HTTP_*']</code> headers are user input. <code>REQUEST_URI</code>,
+<code>PATH_INFO</code>, <code>PHP_SELF</code> need parsing, not trust.</li>
+<li><code>register_globals</code> is long dead; <code>extract($_GET)</code> resurrects its
+ghost — banned.</li>
+</ol>
+<pre><code>// Boundary: once, validated, then never touch $_GET again.
+$page = filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT, [
+    'options' =&gt; ['default' =&gt; 1, 'min_range' =&gt; 1, 'max_range' =&gt; 10_000],
+]);
+</code></pre>
+<hr>
+<h2>13. State and Mutation</h2>
+<ul>
+<li>No mutable globals. No static properties holding request data.</li>
+<li><strong>Long-running workers break shared-nothing</strong>: RoadRunner,
+FrankenPHP worker mode, and ReactPHP/Swoole keep the process alive
+across requests. Static caches, singletons with request state, and
+open handles MUST be reset per request or proven request-scoped.
+Construct per request; share only immutable services.</li>
+<li>Dependency injection over service location. Constructor injection;
+promoted properties for brevity.</li>
+<li>Prefer immutable value objects (<code>readonly class</code>) for domain data;
+mutation happens through explicit methods that return new instances
+or through a clearly-owned aggregate.</li>
+<li>Sessions: regenerate ID on privilege change; set <code>cookie_httponly</code>,
+<code>cookie_secure</code>, <code>cookie_samesite</code>; never store more than a
+reference in the session.</li>
+</ul>
+<hr>
+<h2>14. Resource Lifetime</h2>
+<p>One clear owner per handle, lock, transaction, process. <code>try/finally</code>
+for cleanup; acquire late, release early:</p>
+<pre><code>$handle = fopen($path, 'rb') ?: throw new IoException("open failed: {$path}");
+try {
+    // bounded work
+} finally {
+    fclose($handle);
+}
+</code></pre>
+<ul>
+<li>DB transactions: begin late, commit/rollback explicitly, never leave
+a transaction open across unbounded work.</li>
+<li>Locks (<code>flock</code>): always with a timeout strategy; never hold across
+network calls.</li>
+<li>Never rely on destructors (<code>__destruct</code>) for timely release —
+circular references and shutdown ordering make them unreliable.</li>
+<li>Generators holding resources: the consumer MUST close them
+(<code>$gen-&gt;close()</code> in <code>finally</code>) or resources leak until GC.</li>
+</ul>
+<hr>
+<h2>15. Database Access</h2>
+<p>PDO with <strong>real</strong> prepared statements:</p>
+<pre><code>$pdo-&gt;setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
+$pdo-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$pdo-&gt;setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+</code></pre>
+<ul>
+<li>Never interpolate values into SQL. Ever. Not "just this once."</li>
+<li>Identifiers (table/column names) cannot be parameterized — allowlist
+them against a fixed set.</li>
+<li><code>LIMIT</code>/<code>OFFSET</code> values are integers: cast and bound them.</li>
+<li>Fetch with cursors for large result sets; never <code>fetchAll()</code> on an
+unbounded query.</li>
+<li>Transactions: explicit begin/commit/rollback; retry only on
+serialization failures with idempotent bodies.</li>
+<li>Error mode MUST be exceptions — silent <code>false</code> returns are the
+<code>@</code>-suppression of databases.</li>
+</ul>
+<hr>
+<h2>16. Serialization</h2>
+<ul>
+<li><strong>Never <code>unserialize()</code> untrusted bytes.</strong> Object injection leads to
+RCE via gadget chains. Prefer JSON with schema validation.</li>
+<li>If <code>unserialize</code> is unavoidable (legacy session data): pass
+<code>['allowed_classes' =&gt; false]</code> or an explicit allowlist, and treat
+the result as untrusted.</li>
+<li><code>json_decode</code>: always check <code>json_last_error()</code> or use
+<code>JSON_THROW_ON_ERROR</code>; bound <code>$depth</code>; decode to arrays or validated
+DTOs, not <code>stdClass</code> graphs you navigate blindly.</li>
+<li><code>serialize()</code> output is PHP-specific — never a wire format.</li>
+<li>Signing: <code>hash_hmac('sha256', $data, $key)</code> with <code>hash_equals()</code> for
+comparison (never <code>===</code> on secrets — timing).</li>
+</ul>
+<hr>
+<h2>17. Filesystem Safety</h2>
+<ul>
+<li><code>mkdir</code> recursive before writing; check readability/writability.</li>
+<li>Never build include paths from user input (LFI). Autoload via
+Composer; allowlist any dynamic class resolution.</li>
+<li>Uploads: server-chosen names, outside the web root or with execution
+disabled, MIME-sniffed.</li>
+<li><code>realpath()</code> + prefix check before operating on user-influenced paths
+(directory traversal).</li>
+<li>Temporary files: <code>tempnam()</code> + immediate <code>unlink</code>-after-open or
+<code>sys_get_temp_dir()</code> with random names; never predictable names.</li>
+<li>File locks for read-modify-write cycles; atomic writes via
+temp-file-then-<code>rename()</code>.</li>
+</ul>
+<hr>
+<h2>18. Processes and Shells</h2>
+<p>Every subprocess gets explicit argv, cwd, env, deadline, output bounds.
+Prefer <code>proc_open</code> with an argv array over <code>exec()</code>/<code>shell_exec()</code> with
+a string — the string form invokes a shell.</p>
+<pre><code>$descriptors = [0 =&gt; ['pipe', 'r'], 1 =&gt; ['pipe', 'w'], 2 =&gt; ['pipe', 'w']];
+$process = proc_open($argv, $descriptors, $pipes, $cwd, $env);
+</code></pre>
+<ul>
+<li>If a shell string is unavoidable: <code>escapeshellarg()</code> every value,
+never the whole command.</li>
+<li>Timeouts: <code>stream_select()</code> with a deadline; kill (<code>proc_terminate</code>)
+on expiry; <code>proc_close</code> to reap. Distinguish exit status, signal,
+timeout, launch failure.</li>
+<li>Bound captured output (read in chunks with a total cap).</li>
+<li>Never pass user input as the command name.</li>
+</ul>
+<hr>
+<h2>19. Networking and HTTP</h2>
+<ul>
+<li>cURL: <code>CURLOPT_TIMEOUT</code>/<code>CURLOPT_CONNECTTIMEOUT</code> always;
+<code>CURLOPT_PROTOCOLS</code> pinned to HTTPS; <code>CURLOPT_SSL_VERIFYPEER</code> never
+disabled; <code>CURLOPT_FOLLOWLOCATION</code> with <code>CURLOPT_MAXREDIRS</code> bounded.</li>
+<li>Verify response status codes explicitly; a 200 with an error body is
+still an error — parse the body contract.</li>
+<li>Bound response bodies (<code>CURLOPT_MAXFILESIZE</code> or streaming reads).</li>
+<li>Retries: idempotent methods only (or idempotency keys), bounded,
+with backoff and jitter.</li>
+<li>Secrets in <code>Authorization</code> headers, never in URLs.</li>
+<li>SSRF: validate and resolve URLs against an allowlist; never fetch a
+user-supplied URL without constraining the destination (no
+<code>169.254.169.254</code>, no intranet).</li>
+</ul>
+<hr>
+<h2>20. Concurrency: Fibers</h2>
+<p>Fibers (8.1+) are <strong>cooperative</strong>, not parallel: only one fiber runs at a
+time, switching at explicit <code>Fiber::suspend()</code> points.</p>
+<ul>
+<li>Never assume ordering across fibers without explicit coordination.</li>
+<li>Bound fiber counts; each fiber has its own stack (memory cost).</li>
+<li>Shared state between fibers needs the same discipline as threads for
+the interleaving points — re-check state after every suspension.</li>
+<li>For true parallelism: processes (<code>proc_open</code>, <code>pcntl_fork</code> in CLI)
+or a queue/worker architecture. <code>pcntl</code> is unavailable in FPM —
+another SAPI boundary (§2).</li>
+<li>Async I/O libraries (Revolt, Amphp) are event loops, not threads;
+blocking calls stall the loop — use their non-blocking APIs.</li>
+</ul>
+<hr>
+<h2>21. Determinism</h2>
+<ul>
+<li>Sort canonical keys before serializing/hashing (<code>ksort</code> recursively
+for signature payloads).</li>
+<li>Never let array insertion order define a wire format unless the
+format specifies ordering.</li>
+<li>Inject clocks (<code>ClockInterface</code>) and randomness; <code>random_bytes()</code> /
+<code>random_int()</code> for security-sensitive values (never <code>rand()</code>/<code>mt_rand()</code>
+for tokens).</li>
+<li><code>DateTimeImmutable</code> over <code>DateTime</code>; explicit timezones, never the
+default; UTC for storage.</li>
+</ul>
+<hr>
+<h2>22. Security</h2>
+<ul>
+<li>Passwords: <code>password_hash()</code> (bcrypt/argon2 via <code>PASSWORD_DEFAULT</code>),
+<code>password_verify()</code>, <code>password_needs_rehash()</code>. Nothing else.</li>
+<li>XSS: <code>htmlspecialchars($v, ENT_QUOTES | ENT_HTML5, 'UTF-8')</code> on every
+untrusted value entering HTML. Context-aware escaping for JS/URL/CSS
+contexts — one escaper does not fit all.</li>
+<li>CSRF: per-session tokens on state-changing requests; <code>SameSite=Lax</code>
+minimum on session cookies.</li>
+<li>SQLi: §15. Command injection: §18. LFI: §17. Object injection: §16.
+SSRF: §19. Header injection: never put untrusted values in headers
+without stripping CR/LF.</li>
+<li><code>open_basedir</code> is not a security boundary. Neither is a WAF. Validate
+in the application.</li>
+<li>Log security events (auth failures, validation rejections at trust
+boundaries, checksum mismatches) without logging secrets.</li>
+<li>Keep <code>display_errors=Off</code> in production; errors go to logs, never to
+responses.</li>
+</ul>
+<hr>
+<h2>23. Naming</h2>
+<ul>
+<li><code>camelCase</code> methods and variables, <code>PascalCase</code> classes/interfaces/
+enums/traits, <code>UPPER_SNAKE_CASE</code> constants.</li>
+<li>Units in names: <code>$timeoutSecs</code>, <code>$maxBytes</code>, <code>$retryCount</code>.</li>
+<li>Booleans read as predicates: <code>$isActive</code>, <code>$hasPermission</code>.</li>
+<li>Interfaces: no <code>Interface</code> suffix unless the codebase convention
+demands it — prefer capability names (<code>LoggerInterface</code> is fine where
+PSR sets the precedent).</li>
+<li>Avoid abbreviations except industry-standard (<code>$url</code>, <code>$id</code>).</li>
+</ul>
+<hr>
+<h2>24. Formatting</h2>
+<p>One formatter: <strong>php-cs-fixer</strong> with PSR-12 (or Laravel Pint, which is a
+php-cs-fixer preset runner — pick one per project, never both in
+sequence). 4-space indent, 120 columns. Stable import ordering
+(<code>ordered_imports</code>). Pin the version in <code>composer.json</code>
+(<code>--dev</code>) and run it in CI; fail on diffs.</p>
+<hr>
+<h2>25. Comments and Documentation</h2>
+<p>Comments explain <strong>why</strong>, not what. Docblocks carry the public contract:</p>
+<pre><code>/**
+ * Parse and validate a page cursor.
+ *
+ * @param array{page?: mixed} $input Raw query parameters.
+ * @return int Validated page number, 1-based.
+ * @throws InvalidInputException If page is missing, non-integer, or out of range.
+ */
+function parsePage(array $input): int
+</code></pre>
+<p>Array shapes (<code>array{...}</code>), units, ownership, and thrown exceptions belong
+in the docblock. Keep <code>@throws</code> accurate — the analyzer and the reader
+both rely on it.</p>
+<hr>
+<h2>26. Dependencies</h2>
+<ul>
+<li><code>composer.json</code>: exact PHP requirement, sorted packages, no
+abandoned packages (<code>composer outdated --direct</code> in CI).</li>
+<li>Audit: <code>composer audit</code> in CI. A known CVE in a dependency is a
+build failure, not a backlog item.</li>
+<li>Lock file committed; <code>composer install --no-dev --optimize-autoloader</code>
+in production; <code>--no-scripts</code> unless scripts are reviewed.</li>
+<li>Each dependency is supply-chain surface: prefer well-maintained,
+scoped packages; avoid <code>*</code> version constraints.</li>
+<li>Platform check: <code>"platform-check": true</code> (default) so the wrong PHP
+fails fast instead of failing weirdly.</li>
+</ul>
+<hr>
+<h2>27. Language-Specific Engineering</h2>
+<ul>
+<li><strong>OPcache</strong>: enable in production (<code>opcache.enable=1</code>,
+<code>validate_timestamps=0</code> with a deploy-time restart); preloading for
+large codebases. Never develop against a stale cache — know which
+mode you are in.</li>
+<li><strong>JIT</strong> (<code>opcache.jit</code>): measure before enabling; it helps CPU-bound
+code and does nothing for I/O-bound request handlers.</li>
+<li><strong>Attributes</strong> over docblock annotations for machine-read metadata
+(routes, validation rules) — they are real syntax, refactorable and
+analyzable.</li>
+<li><strong>Enums</strong> for every closed set; backed enums at trust boundaries
+(<code>Status::tryFrom($input)</code> validates in one call).</li>
+<li><strong>Fibers</strong> for cooperative concurrency (§20); <strong>parallel</strong> extension
+only where the deployment guarantees it.</li>
+<li><strong>FFI</strong>: powerful and dangerous — treat like <code>eval</code> for review
+purposes; bound and sandbox.</li>
+</ul>
+<hr>
+<h2>28. Testing</h2>
+<ul>
+<li><strong>PHPUnit</strong> (or Pest, which runs on PHPUnit) for unit/integration
+tests. Half the tests SHOULD be adversarial: malformed input,
+boundary values, empty input, oversized input, wrong types under
+<code>strict_types</code>, concurrent double-submit, expired tokens.</li>
+<li>Test the contract, not the implementation: public behavior, thrown
+exceptions, boundary values.</li>
+<li>Static analysis (PHPStan max / Psalm strictest) and the fixer run in
+CI before tests — a dirty analysis gate fails the build.</li>
+<li>Hermetic tests: in-memory SQLite or testcontainers, never the real
+database; clock injection for time-dependent tests; no network.</li>
+<li>Mutation testing (Infection) on critical paths where the budget
+allows — it catches tests that pass without asserting.</li>
+</ul>
+<hr>
+<h2>29. Debugging</h2>
+<ul>
+<li>Xdebug: step debugging via the php-debug adapter (diver's
+<code>lua/dap/php</code>); <code>xdebug_break()</code> for hard breakpoints.</li>
+<li><code>var_dump</code> is a last resort; structured logging
+(PSR-3, Monolog) with context arrays is the durable form.</li>
+<li>Reproduce in a container matching production (same PHP minor,
+same <code>php.ini</code>, same opcache mode) before declaring fixed.</li>
+<li>Profile with Xdebug or Blackfire — never optimize on intuition.</li>
+</ul>
+<hr>
+<h2>30. Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+<code>declare(strict_types=1);</code> in every file; all properties,
+parameters, returns typed; no <code>mixed</code> escapes.</li>
+<li><input disabled="" type="checkbox">
+External input validated by explicit throw; <code>assert()</code> only for
+invariants (valid with <code>zend.assertions=-1</code>).</li>
+<li><input disabled="" type="checkbox">
+<code>===</code> at trust boundaries; no <code>==</code>, no <code>empty()</code> for absence;
+<code>in_array</code>/<code>array_search</code> strict; <code>match</code> over <code>switch</code>.</li>
+<li><input disabled="" type="checkbox">
+<code>null</code> vs <code>false</code>/<code>0</code>/<code>""</code> semantics deliberate; <code>??</code> for
+defaults.</li>
+<li><input disabled="" type="checkbox">
+Superglobals read once at the boundary into a validated object.</li>
+<li><input disabled="" type="checkbox">
+All input sizes, loops, retries, output captures bounded by named
+constants.</li>
+<li><input disabled="" type="checkbox">
+PDO real prepares; identifiers allowlisted; no SQL interpolation.</li>
+<li><input disabled="" type="checkbox">
+No <code>unserialize</code>/<code>eval</code> on untrusted data; <code>allowed_classes</code>
+where unavoidable.</li>
+<li><input disabled="" type="checkbox">
+Subprocesses use argv form with timeout, output bounds, cleanup.</li>
+<li><input disabled="" type="checkbox">
+Every resource has one owner; <code>try/finally</code> cleanup on failure
+paths.</li>
+<li><input disabled="" type="checkbox">
+Passwords via <code>password_hash</code>; output escaped contextually;
+CSRF tokens on mutations.</li>
+<li><input disabled="" type="checkbox">
+Deterministic output where persisted, signed, or tested.</li>
+<li><input disabled="" type="checkbox">
+Methods ≤ ~70 lines, lines ≤ 120 cols, one formatter
+(php-cs-fixer PSR-12 or Pint); PHPStan max / Psalm strict clean.</li>
+</ul>
+<hr>
+<h2>31. Anti-Patterns</h2>
+<table><thead><tr><th>Pattern</th><th>Why it fails</th><th>Do this instead</th></tr></thead><tbody>
+<tr><td>Missing <code>strict_types</code></td><td>Silent coercion rewrites inputs</td><td>Declare it in every file</td></tr>
+<tr><td><code>==</code> at a boundary</td><td>Type juggling (<code>"0" == false</code>)</td><td><code>===</code> / <code>!==</code></td></tr>
+<tr><td><code>empty($x)</code> for absence</td><td>Conflates null/false/0/""</td><td><code>$x === null</code></td></tr>
+<tr><td><code>@$unsafe</code></td><td>Silences failures</td><td>Exception handler</td></tr>
+<tr><td><code>unserialize($user)</code></td><td>Object injection → RCE</td><td>JSON + schema validation</td></tr>
+<tr><td><code>"SELECT ... $id"</code></td><td>SQL injection</td><td>PDO real prepared statements</td></tr>
+<tr><td><code>extract($_GET)</code></td><td>Variable poisoning</td><td>Validated request object</td></tr>
+<tr><td><code>include $page . '.php'</code></td><td>LFI</td><td>Allowlisted routing</td></tr>
+<tr><td><code>shell_exec("cmd $in")</code></td><td>Command injection</td><td>argv array + <code>escapeshellarg</code></td></tr>
+<tr><td><code>md5($pw)</code> / <code>sha1($pw)</code></td><td>Broken/fast hashes</td><td><code>password_hash()</code></td></tr>
+<tr><td><code>rand()</code> for tokens</td><td>Predictable</td><td><code>random_bytes()</code></td></tr>
+<tr><td>Mutable static cache in worker</td><td>Cross-request leaks</td><td>Per-request construction</td></tr>
+</tbody></table>
+<hr>
+<h2>32. Reference Class</h2>
+<pre><code>&lt;?php
+
+declare(strict_types=1);
+
+namespace Qompass\Example;
+
+use InvalidArgumentException;
+
+/**
+ * Bounded, validated page cursor for paginated listings.
+ */
+final readonly class PageCursor
+{
+    private const int MIN_PAGE = 1;
+    private const int MAX_PAGE = 10_000;
+    private const int DEFAULT_PAGE = 1;
+
+    public function __construct(
+        public int $page,
+    ) {
+        if ($page &lt; self::MIN_PAGE || $page &gt; self::MAX_PAGE) {
+            throw new InvalidArgumentException(
+                sprintf('page must be %d..%d, got %d', self::MIN_PAGE, self::MAX_PAGE, $page),
+            );
+        }
+    }
+
+    /**
+     * Build from raw query parameters. The single boundary for this value.
+     *
+     * @param array{page?: mixed} $input
+     * @throws InvalidArgumentException If page is present but not a valid integer.
+     */
+    public static function fromInput(array $input): self
+    {
+        $raw = $input['page'] ?? self::DEFAULT_PAGE;
+        if (!is_int($raw)) {
+            throw new InvalidArgumentException('page must be an integer');
+        }
+
+        return new self($raw);
+    }
+
+    public function offset(int $perPage): int
+    {
+        if ($perPage &lt; 1 || $perPage &gt; 100) {
+            throw new InvalidArgumentException('perPage must be 1..100');
+        }
+
+        return ($this-&gt;page - 1) * $perPage;
+    }
+}
+</code></pre>
+</div><p class="ts-back"><a href="/standards">← The standing orders</a></p></section></main><footer class="site-footer"><div class="footer-inner"><p class="footer-line">© 2026 Qompass AI. All rights reserved.</p><p class="footer-social"><a class="social-link" href="https://orcid.org/0000-0002-0302-4812" rel="me" aria-label="ORCID"><svg class="social-icon icon-orcid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a class="social-link" href="https://github.com/qompassai" rel="me" aria-label="GitHub"><svg class="social-icon icon-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a class="social-link" href="https://huggingface.co/qompass" rel="me" aria-label="Hugging Face"><svg class="social-icon icon-huggingface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"></path></svg></a><a class="social-link" href="https://www.youtube.com/@QompassAI" rel="me" aria-label="YouTube"><svg class="social-icon icon-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a class="social-link" href="https://opencollective.com/qompassai" rel="me" aria-label="Open Collective"><svg class="social-icon icon-opencollective" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"></path></svg></a></p><p class="footer-note"><a href="/about#identity">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/legal">Legal</a></p></div></footer></body></html><script nonce="TgliiWRS4FEZq9ilyhrWug">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="TgliiWRS4FEZq9ilyhrWug">__INCOMPLETE_CHUNKS=[];</script>

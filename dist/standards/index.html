@@ -1,0 +1,1888 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Qompass AI - navigating deep tech's murky waters. Post-quantum systems, agent runtimes, and deep-tech research."><!><link rel="modulepreload" href="/pkg/qompass-ai.js" crossorigin="3G0hdM_2lOSpUY-z4-4r3A"><link rel="preload" href="/pkg/qompass-ai.wasm" as="fetch" type="application/wasm" crossorigin="3G0hdM_2lOSpUY-z4-4r3A"><script type="module" nonce="3G0hdM_2lOSpUY-z4-4r3A">(function (root, pkg_path, output_name, wasm_output_name) {
+	import(`${root}/${pkg_path}/${output_name}.js`)
+		.then(mod => {
+			mod.default({module_or_path: `${root}/${pkg_path}/${wasm_output_name}.wasm`}).then(() => {
+				mod.hydrate();
+			});
+		})
+})
+("", "pkg", "qompass-ai", "qompass-ai");</script><!--HEAD--><link id="leptos" rel="stylesheet" href="/pkg/qompass-ai.css"><title>Standards - Qompass AI</title></head><body><header class="site-header"><div class="header-inner"><a href="/" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" class="brand-mark"><circle cx="24" cy="24" r="21" class="mark-ring"></circle><circle cx="24" cy="24" r="13.5" class="mark-orbit"></circle><polygon points="24,4 27,21 24,24 21,21" class="mark-north"></polygon><polygon points="44,24 27,27 24,24 27,21" class="mark-point"></polygon><polygon points="24,44 21,27 24,24 27,27" class="mark-point"></polygon><polygon points="4,24 21,21 24,24 21,27" class="mark-point"></polygon><circle cx="24" cy="24" r="2.4" class="mark-core"></circle></svg><span class="brand-word">QOMPASS <span class="brand-ai">AI</span></span></a><nav aria-label="Primary" class="site-nav"><a href="/research">Research</a><a href="/solutions">Solutions</a><a href="/standards" aria-current="page">Standards</a><a href="/analysis">Analysis</a><a href="/field-notes">Field Notes</a><a href="/about">About</a></nav></div></header><main><section class="page tiger-page"><p class="page-bearing">Step One — Set</p><h1>Standards</h1><p class="ts-subhead">The orders the work is done under.</p><p class="page-lede">Tiger Style is Qompass AI's standing orders for code. Safety first, everything bounded, nothing hidden — in every language we ship.</p><p>These standards come first. They are the terms under which work is judged: how claims are weighed in <a href="/analysis">Analysis</a>, what counts as a result worth recording in <a href="/field-notes">Field Notes</a>, and what may stand. When promoted <a href="/research">Research</a> lands, it returns here — and these standards are revised.</p><h2 class="band-label">RESPECT WHERE DUE</h2><p>This standard descends from <a href="https://tigerstyle.dev/" rel="external">TigerStyle</a>, the coding standard written for TigerBeetle — a database that cannot afford to be wrong — and, behind it, NASA JPL's <a href="https://spinroot.com/gerard/pdf/P10.pdf" rel="external">Power of Ten</a>, Gerard J. Holzmann's rules for developing safety-critical code. It is adapted here with respect, and the debt is stated plainly.</p><p>What Qompass takes from both: determinism over cleverness — explicit limits, bounded work, deterministic interfaces. A program should verify itself while it runs, and shut down rather than run wrong. And doing it right the first time, because production rarely grants a second draft.</p><h2 class="band-label">THE ORDERS THEMSELVES</h2><div class="ts-principle"><h3 class="study-subhead">Safety, then performance, then convenience</h3><p>The priority order, always. When the three compete — and they compete daily — safety wins outright, performance is argued with measurements, and developer experience takes what is left.</p><svg class="ts-diagram" viewBox="0 0 560 108" role="img" aria-label="Priority bars: safety full width, performance narrower, developer experience narrowest"><rect class="gfx-panel" x="0" y="0" width="470" height="26"></rect><rect class="gfx-bar-top" x="0" y="0" width="470" height="26"></rect><rect class="gfx-panel" x="0" y="41" width="340" height="26"></rect><rect class="gfx-bar" x="0" y="41" width="340" height="26"></rect><rect class="gfx-panel" x="0" y="82" width="220" height="26"></rect><rect x="0" y="82" width="220" height="26" fill="var(--violet)"></rect><text class="gfx-text" x="482" y="18">SAFETY</text><text class="gfx-text" x="352" y="59">PERFORMANCE</text><text class="gfx-text" x="232" y="100">DEVELOPER EXPERIENCE</text></svg><blockquote class="ts-quote"><p>Priority order, always: Safety &gt; Performance &gt; Developer Experience.</p><cite>— the Rust guide, below</cite></blockquote></div><div class="ts-principle"><h3 class="study-subhead">Contracts first</h3><p>Every substantial operation answers, before it is written: accepted and rejected inputs, the trust boundary, the maximum work, memory, output, and time, the owner of every allocation and handle, and what failure and cancellation do. If the contract cannot be stated, the operation is not understood yet — and is not written yet.</p><svg class="ts-diagram" viewBox="0 0 560 92" role="img" aria-label="A contract box with four labeled ports: inputs, bounds, owner, failure"><rect class="gfx-panel" x="180" y="16" width="200" height="60"></rect><text class="gfx-text" x="280" y="51" text-anchor="middle">OPERATION</text><text class="gfx-note" x="60" y="51">INPUTS →</text><text class="gfx-note" x="436" y="30">→ BOUNDS</text><text class="gfx-note" x="436" y="51">→ OWNER</text><text class="gfx-note" x="436" y="72">→ FAILURE</text></svg></div><div class="ts-principle"><h3 class="study-subhead">Bound everything</h3><p>Limits are named constants carrying units — output_bytes_max, retry_count, queue_capacity, deadline — and index ranges are validated with checked arithmetic before an end is computed. A bound that lives only in someone's head is not a bound.</p><svg class="ts-diagram" viewBox="0 0 560 76" role="img" aria-label="A capacity bar stopped by a brass MAX marker before the end"><rect class="gfx-panel" x="0" y="28" width="470" height="20"></rect><rect class="gfx-bar" x="0" y="28" width="330" height="20"></rect><line x1="446" y1="14" x2="446" y2="62" stroke="var(--brass)" stroke-width="2"></line><text class="gfx-text" x="482" y="44">MAX</text><text class="gfx-note" x="0" y="70">work grows to the limit — and stops there, by construction</text></svg><blockquote class="ts-quote"><p>No unbounded loops, retries, queues, or growth.</p><cite>— the Rust guide, below</cite></blockquote></div><div class="ts-principle"><h3 class="study-subhead">Errors are data; assertions are law</h3><p>Invalid input, configuration, or protocol data gets a typed error with bounded context; the caller owns recovery. A corrupt internal invariant gets an assertion — the program verifies itself while it runs and stops rather than run wrong. Nothing unwraps external data, and no required mutation hides inside an assertion.</p><svg class="ts-diagram" viewBox="0 0 560 96" role="img" aria-label="A fork: bad input returns as a typed error; a broken invariant halts the program"><text class="gfx-note" x="0" y="30">bad input ───→ typed error ───→ caller recovers</text><text class="gfx-note" x="0" y="66">broken invariant ───→ assertion ───→ halt, loudly</text><line x1="0" y1="80" x2="470" y2="80" stroke="var(--chart-line)"></line></svg></div><div class="ts-principle"><h3 class="study-subhead">Paired tools</h3><p>No guide ships alone. Each names its toolchain — language server, formatter, linter, debugger — so the standard is enforced by machines, not taste. The pairing is in every chapter below: rust-analyzer, clippy, and rustfmt for Rust; zls and zig fmt for Zig; shellcheck and shfmt for Bash.</p><div class="ts-tools"><span class="ts-tool">LSP — see the contract</span><span class="ts-tool">FORMAT — one shape</span><span class="ts-tool">LINT — zero warnings</span><span class="ts-tool">DEBUG — inspect, don't guess</span></div></div><h2 class="band-label">THE ORDERS, BY LANGUAGE</h2><p class="on-ai-note">Seventeen chapters — the operational core of each language's guide, verbatim. Open one and read it here; the full reference behind each chapter is one link further, on its own page.</p><svg class="ts-defs" aria-hidden="true"><defs><linearGradient id="ts-icon-grad" x1="13" y1="13" x2="35" y2="35" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5FF2C0"></stop><stop offset=".5" stop-color="#5B8CFF"></stop><stop offset="1" stop-color="#7C5CFF"></stop></linearGradient></defs></svg><details id="chapter-aseprite" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M4.006 0v1.6h15.988V0zm15.988 1.6v1.6h1.6V1.6zm1.6 1.6v14.4h-1.6v1.6H4.006v-1.6h-1.6V3.2H.809v17.6h1.599v1.6h1.599V24h15.988v-1.6h1.6v-1.6h1.598V3.2zm-19.187 0h1.599V1.6h-1.6zm4.796 3.2v6.4h1.6V6.4zm7.995 0v6.4h1.599V6.4z"/></g></svg><span class="ts-lang">Aseprite</span><span class="ts-headline">Safety-first Aseprite — headless CLI and Lua pipelines with explicit contracts, version guards, and every flag verified against official docs.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style Aseprite</h1>
+<blockquote>
+<p><strong>Prerequisite:</strong> <code>tiger-style-lua</code> (sibling skill at <code>../tiger-style-lua/SKILL.md</code>) — apply it
+first to every Lua script this skill produces or reviews, including Lua
+embedded in generated Aseprite scripts.</p>
+</blockquote>
+<h2>Purpose</h2>
+<p>Automate Aseprite the way its docs describe it: the CLI for exports and
+introspection, Lua scripts for pixel-level work, always in batch mode for
+headless pipelines. Safety order, always: <strong>Safety &gt; Performance &gt;
+Developer Experience.</strong> Every flag and API member used here was verified
+against the official docs on 2026-09-27; anything the docs do not say is
+marked unverified. <code>references/aseprite-cli.md</code> and
+<code>references/aseprite-scripting-api.md</code> hold the complete verified tables —
+this file is the operational core.</p>
+<p>Official sources:</p>
+<ul>
+<li>CLI: <a href="https://www.aseprite.org/docs/cli/" rel="noopener noreferrer">https://www.aseprite.org/docs/cli/</a></li>
+<li>Scripting overview: <a href="https://www.aseprite.org/docs/scripting/" rel="noopener noreferrer">https://www.aseprite.org/docs/scripting/</a></li>
+<li>API index: <a href="https://www.aseprite.org/api/" rel="noopener noreferrer">https://www.aseprite.org/api/</a></li>
+<li>API changes (version guards): <a href="https://aseprite.com/api/Changes" rel="noopener noreferrer">https://aseprite.com/api/Changes</a></li>
+<li>LibreSprite scripting API: <a href="https://github.com/libresprite/libresprite/blob/HEAD/SCRIPTING.md" rel="noopener noreferrer">https://github.com/libresprite/libresprite/blob/HEAD/SCRIPTING.md</a></li>
+</ul>
+<h2>Workflow</h2>
+<ol>
+<li>Detect the binary and probe it. Never assume <code>aseprite</code> is installed,
+on PATH, or the right version.</li>
+<li>Prefer direct CLI flags when they cover the job (<code>--save-as</code>, <code>--sheet</code>,
+<code>--tag</code>, <code>--split-layers</code>, <code>--scale</code>); reach for <code>--script</code> only when
+pixel-level logic is required.</li>
+<li>Run everything in batch mode (<code>-b</code>). Guard every script with the batch
+contract below.</li>
+<li>Write generated Lua to a temp file, invoke with an argv array, enforce a
+bounded timeout, check the exit code, clean up the temp file.</li>
+<li>Version-guard every API feature younger than the minimum supported
+Aseprite with <code>app.apiVersion</code>. Never use a deprecated alias.</li>
+<li>Treat LibreSprite as a different product: consult the divergence table in
+<code>references/aseprite-scripting-api.md</code> before running any Aseprite-1.3
+script or flag against it.</li>
+</ol>
+<h2>Operating Rules</h2>
+<h3>Binary detection and probing</h3>
+<ul>
+<li>Search, in order: <code>ASEPRITE_BIN</code>, then <code>NVIM_ASEPRITE_BIN</code> (diver
+convention), then executable candidates on PATH. Record which one won and
+report it.</li>
+<li>Probe with an argv array, never a shell string:
+<code>{ bin, '--version' }</code>. Bound stdout (a few KB) and time (10 s).</li>
+<li>Parse the version from stdout; compare with <code>Version</code> semantics. Require
+Aseprite ≥ 1.3 for any feature listed as v1.3+ in the references, and
+LibreSprite ≥ 1.1 only for the LibreSprite-safe subset.</li>
+<li>If no binary is found, stop and say so. Do not download Aseprite silently;
+a download needs explicit approval and a checksum/signature note.</li>
+</ul>
+<h3>CLI invocation contract</h3>
+<ul>
+<li>Always an argv array (one element per argument), never an interpolated
+shell string. Paths with spaces stay single elements.</li>
+<li>Always <code>-b</code> (batch) for automation. GUI launches need explicit approval.</li>
+<li><strong>Option order matters.</strong> Selection/export options (<code>--tag</code>,
+<code>--frame-range</code>, <code>--layer</code>, <code>--ignore-layer</code>, <code>--all-layers</code>,
+<code>--split-layers</code>, <code>--split-tags</code>, <code>--split-slices</code>) apply to the next
+sprite opened on the command line: place them <strong>before</strong> the <code>.aseprite</code>
+file. <code>--script-param name=value</code> goes before <code>--script script.lua</code>.
+<code>--scale</code> affects sprites opened <strong>before</strong> the option.</li>
+<li>Bound every run: an explicit timeout (default 120 s for exports; longer
+only with a named reason) and bounded stdout/stderr capture.</li>
+<li>Exit-code contract: <code>0</code> means success. Any non-zero exit, or a Lua error
+printed to stderr, means the run failed — even if some output files
+exist. Verify expected output files exist after a <code>0</code> exit before
+reporting success.</li>
+<li><code>--sheet</code> <strong>overwrites</strong> its output file. <code>--data ""</code> prints sheet JSON to
+stdout. <code>--save-as frame001.png</code> writes a numbered PNG sequence.</li>
+<li>Temp-file hygiene: generated scripts go to a temp file with a distinctive
+suffix (e.g. <code>_diver_bgremove.lua</code>), and are removed after the run whether
+it succeeds or fails.</li>
+<li>Do not pass <code>--version</code>-unverified flags. The full verified flag table is
+in <code>references/aseprite-cli.md</code>; notably <code>--split-grid</code> and
+<code>--export-tileset</code> require v1.3-beta21+, and fractional <code>--scale</code> factors
+are <strong>unverified</strong> (the docs show integer examples only).</li>
+</ul>
+<h3>Lua script contract (batch mode)</h3>
+<p>Every script run via <code>-b --script</code> must satisfy all of these:</p>
+<ol>
+<li><strong>No UI, ever.</strong> <code>app.isUIAvailable</code> is <code>false</code> in batch mode.
+<code>Dialog()</code> returns <code>nil</code> there (since v1.2.35). Do not call <code>Dialog</code>,
+<code>app.alert</code>, or <code>app.tip</code> — report status with <code>print()</code> to stdout and
+failures with <code>error()</code> or <code>os.exit(1)</code> (non-zero exit is the failure
+signal).</li>
+<li><strong>Input through <code>app.params</code>.</strong> CLI <code>--script-param name=value</code> pairs
+arrive as strings in <code>app.params</code>. Validate and coerce every param at
+the top of the script; fail loudly on missing/invalid values.</li>
+<li><strong><code>app.sprite</code> can be <code>nil</code>.</strong> Check it before touching it. When the CLI
+opens the input file (<code>-b input.aseprite --script s.lua</code>), that sprite
+becomes active — but never assume it.</li>
+<li><strong>Color mode first.</strong> Pixel math with <code>app.pixelColor.rgbaR/G/B/A</code>
+assumes RGBA. Read <code>sprite.colorMode</code> and compare against
+<code>ColorMode.RGB</code> before interpreting pixels; indexed images hold palette
+indices, not channel bytes. RGB components are <strong>not</strong> premultiplied by
+alpha.</li>
+<li><strong>Transactions for edits.</strong> Wrap document mutations in
+<code>app.transaction([label], function() ... end)</code> — it groups undo and
+rolls back the whole change on error. Since v1.3.16, property changes
+outside a transaction do not generate undo steps, so edits that must be
+undoable (or atomic) belong inside one.</li>
+<li><strong>No destructive action without confirmation.</strong> <code>sprite:close()</code> does
+not prompt; <code>saveAs()</code> marks the document saved and retargets it.
+Scripts that must not disturb the open document use <code>saveCopyAs()</code>.
+In interactive contexts, confirm before overwriting user files; in batch
+pipelines the explicit output path in the invocation is the
+confirmation — and it must be named, never defaulted to the input path.</li>
+<li><strong>Version guards.</strong> Use <code>app.apiVersion</code> (number; <code>nil</code> on the very first
+scripting builds) for API features, and <code>app.version</code> (a <code>Version</code>
+object) for app behavior. The per-version feature table is in
+<code>references/aseprite-scripting-api.md</code>. Never use a deprecated alias
+(<code>app.activeSprite</code>, <code>app.activeLayer</code>, <code>app.activeFrame</code>,
+<code>app.activeCel</code>, <code>app.activeImage</code>, <code>app.activeTag</code>, <code>app.activeTool</code>,
+<code>app.activeBrush</code>, <code>putPixel</code>/<code>putImage</code>/<code>putSprite</code>).</li>
+<li><strong>Stdlib limits.</strong> Aseprite embeds Lua 5.3 libraries; <code>os.exit</code> and
+<code>os.tmpname</code> are unavailable, and <code>os.execute</code>/<code>io.open</code> may ask the
+user for permission — avoid them in batch scripts.</li>
+<li><strong>Deterministic pixel work.</strong> For raw pixels prefer <code>Image:pixels()</code>
+iteration and the clone→modify→<code>cel.image = img</code> pattern (the image
+setter is the documented single-undoable-action replacement) over
+<code>app.useTool</code>, which depends on thin batch-mode editor state.</li>
+</ol>
+<h3>LibreSprite boundary</h3>
+<p>LibreSprite 1.1 is <strong>not</strong> API-compatible with Aseprite 1.3 scripts:</p>
+<ul>
+<li>Different <code>app</code> surface: <code>app.activeSprite</code>/<code>app.activeLayerNumber</code>/
+<code>app.activeImage</code>/<code>app.activeFrameNumber</code> (the names Aseprite deprecated),
+<code>app.createDialog()</code> instead of <code>Dialog()</code>, <code>app.version</code> returns a
+<strong>string</strong>, and there is no documented <code>app.apiVersion</code>, <code>app.params</code>,
+or <code>app.isUIAvailable</code>.</li>
+<li>Different <code>Image</code>: only <code>getPixel</code>/<code>putPixel</code>, <code>getImageData</code>/
+<code>putImageData</code>, <code>getPNGData</code>, <code>clear(color)</code> — no <code>pixels()</code> iterator,
+no <code>drawPixel</code>, <code>saveAs</code>, <code>resize</code>, <code>flip</code>, or <code>shrinkBounds</code>.</li>
+<li>Different <code>Sprite</code>: <code>saveAs(fileName, asCopy)</code>, <code>commit()</code>,
+<code>layer(n)</code> (0-indexed from bottom), no <code>saveCopyAs</code>, no transactions
+named as such.</li>
+<li>No <code>--script-param</code> in its scripting docs. CLI batch/script support
+(<code>-b</code>, <code>--script</code>) is corroborated by third-party source reading, not
+official LibreSprite docs — verify with <code>libresprite --help</code> on the real
+binary before relying on it.</li>
+</ul>
+<p>Write a compat shim (feature-detect, never version-sniff LibreSprite) when
+one pipeline must serve both, or keep two scripts. The full divergence
+table is in <code>references/aseprite-scripting-api.md</code>.</p>
+<h3>Diver wiring (games/aseprite)</h3>
+<ul>
+<li>Binary lookup: <code>ASEPRITE_BIN</code>, <code>NVIM_ASEPRITE_BIN</code>, then PATH candidates
+(<code>autil.find_binary()</code>).</li>
+<li>Established export argv shapes: <code>-b &lt;sprite&gt; --sheet &lt;png&gt; --data &lt;json&gt; --format json-array</code>; <code>--save-as</code> for PNG sequences, GIF, and
+palette output; <code>--sheet-type packed|rows|columns|horizontal|vertical</code>.</li>
+<li>The AI import pipeline generates a background-keying Lua script run as
+<code>{ bin, '-b', input, '--script', script_path }</code>. Known gaps to fix when
+touching it: the generated script calls <code>app.alert()</code> on a nil sprite
+(invalid in batch mode — replace with <code>print</code> + non-zero exit) and
+assumes RGBA pixels without checking <code>sprite.colorMode</code>. Palette
+quantization is manual on the Aseprite path (ImageMagick fallback does
+keying + quantize + point filter, bounded at 64 files / 16 MB / 120 s).</li>
+<li>Default config: 128 px frames, background-key options, palette size,
+auto-open behavior, <code>scale_via_cli</code>. Fractional <code>--scale</code> is unverified —
+keep integer factors until the docs say otherwise.</li>
+</ul>
+<h2>Review checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+Binary detected and version probed; the winning path is reported.</li>
+<li><input disabled="" type="checkbox">
+Every CLI flag is in <code>references/aseprite-cli.md</code> (or verified in the
+docs for the probed version).</li>
+<li><input disabled="" type="checkbox">
+argv arrays everywhere; bounded timeout and output; exit code
+checked; output files verified after exit 0.</li>
+<li><input disabled="" type="checkbox">
+Options ordered correctly (selection filters before the input file;
+<code>--script-param</code> before <code>--script</code>).</li>
+<li><input disabled="" type="checkbox">
+Script has no UI calls in batch mode; input via <code>app.params</code>,
+validated; status via <code>print</code>, failure via non-zero exit.</li>
+<li><input disabled="" type="checkbox">
+<code>app.sprite</code> nil-checked; <code>colorMode</code> checked before pixel math.</li>
+<li><input disabled="" type="checkbox">
+Mutations inside <code>app.transaction</code>; <code>saveCopyAs</code> used where the open
+document must be undisturbed.</li>
+<li><input disabled="" type="checkbox">
+<code>app.apiVersion</code> guards on every post-1.3-beta API feature; no
+deprecated aliases.</li>
+<li><input disabled="" type="checkbox">
+LibreSprite divergence consulted if the target might be LibreSprite.</li>
+<li><input disabled="" type="checkbox">
+Temp scripts removed after the run, success or failure.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://www.aseprite.org/" rel="external">Aseprite</a><span class="ts-ref-sep"> · </span><a href="https://www.aseprite.org/docs/cli/" rel="external">Aseprite CLI docs</a><span class="ts-ref-sep"> · </span><a href="https://www.aseprite.org/docs/scripting/" rel="external">Aseprite scripting docs</a><!></p></div><p class="ts-ref-link"><a href="/standards/aseprite">Read the full Aseprite reference →</a></p></details><details id="chapter-bash" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M21.038,4.9l-7.577-4.498C13.009,0.134,12.505,0,12,0c-0.505,0-1.009,0.134-1.462,0.403L2.961,4.9 C2.057,5.437,1.5,6.429,1.5,7.503v8.995c0,1.073,0.557,2.066,1.462,2.603l7.577,4.497C10.991,23.866,11.495,24,12,24 c0.505,0,1.009-0.134,1.461-0.402l7.577-4.497c0.904-0.537,1.462-1.529,1.462-2.603V7.503C22.5,6.429,21.943,5.437,21.038,4.9z M15.17,18.946l0.013,0.646c0.001,0.078-0.05,0.167-0.111,0.198l-0.383,0.22c-0.061,0.031-0.111-0.007-0.112-0.085L14.57,19.29 c-0.328,0.136-0.66,0.169-0.872,0.084c-0.04-0.016-0.057-0.075-0.041-0.142l0.139-0.584c0.011-0.046,0.036-0.092,0.069-0.121 c0.012-0.011,0.024-0.02,0.036-0.026c0.022-0.011,0.043-0.014,0.062-0.006c0.229,0.077,0.521,0.041,0.802-0.101 c0.357-0.181,0.596-0.545,0.592-0.907c-0.003-0.328-0.181-0.465-0.613-0.468c-0.55,0.001-1.064-0.107-1.072-0.917 c-0.007-0.667,0.34-1.361,0.889-1.8l-0.007-0.652c-0.001-0.08,0.048-0.168,0.111-0.2l0.37-0.236 c0.061-0.031,0.111,0.007,0.112,0.087l0.006,0.653c0.273-0.109,0.511-0.138,0.726-0.088c0.047,0.012,0.067,0.076,0.048,0.151 l-0.144,0.578c-0.011,0.044-0.036,0.088-0.065,0.116c-0.012,0.012-0.025,0.021-0.038,0.028c-0.019,0.01-0.038,0.013-0.057,0.009 c-0.098-0.022-0.332-0.073-0.699,0.113c-0.385,0.195-0.52,0.53-0.517,0.778c0.003,0.297,0.155,0.387,0.681,0.396 c0.7,0.012,1.003,0.318,1.01,1.023C16.105,17.747,15.736,18.491,15.17,18.946z M19.143,17.859c0,0.06-0.008,0.116-0.058,0.145 l-1.916,1.164c-0.05,0.029-0.09,0.004-0.09-0.056v-0.494c0-0.06,0.037-0.093,0.087-0.122l1.887-1.129 c0.05-0.029,0.09-0.004,0.09,0.056V17.859z M20.459,6.797l-7.168,4.427c-0.894,0.523-1.553,1.109-1.553,2.187v8.833 c0,0.645,0.26,1.063,0.66,1.184c-0.131,0.023-0.264,0.039-0.398,0.039c-0.42,0-0.833-0.114-1.197-0.33L3.226,18.64 c-0.741-0.44-1.201-1.261-1.201-2.142V7.503c0-0.881,0.46-1.702,1.201-2.142l7.577-4.498c0.363-0.216,0.777-0.33,1.197-0.33 c0.419,0,0.833,0.114,1.197,0.33l7.577,4.498c0.624,0.371,1.046,1.013,1.164,1.732C21.686,6.557,21.12,6.411,20.459,6.797z"/></g></svg><span class="ts-lang">Bash</span><span class="ts-headline">Safety-first Bash — strict mode, every expansion quoted, bounds on every loop and retry, and exit statuses checked, never assumed.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style Bash</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to Bash scripts. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/bash" rel="noopener noreferrer">references/TIGER_STYLE_BASH.md</a>; this
+file is the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Declare the interpreter and version up front: <code>#!/usr/bin/env bash</code>
+plus a runtime version guard (<code>BASH_VERSINFO</code>). Never write bashisms
+in a <code>#!/bin/sh</code> script — pick one and be honest about it.</li>
+<li>Open every script with the strict-mode header (see below). Lay out
+top-to-bottom: header comment (purpose, usage, exit codes), strict
+mode, constants, helpers, <code>main()</code> with <code>"$@"</code>, and the
+<code>main "$@"</code> invocation guard.</li>
+<li>Quote every expansion: <code>"$var"</code>, <code>"${arr[@]}"</code>, <code>"$(cmd)"</code>. An
+unquoted expansion is a bug until proven otherwise.</li>
+<li>Bound everything with named <code>UPPER_SNAKE_CASE</code> constants: timeouts,
+retry counts, bytes read, loop iterations.</li>
+<li>Review against the checklist below before calling the script done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Strict mode, honestly.</strong> <code>set -euo pipefail</code> is the starting point,
+not a safety proof: <code>-e</code> does not fire inside <code>if</code> conditions,
+<code>&amp;&amp;</code>/<code>||</code> lists, or the last command of a pipeline's context in some
+versions. Check the exit status of anything that matters explicitly.
+<code>set -u</code> turns unset variables into errors — initialize or default
+(<code>${VAR:-default}</code>) deliberately.</li>
+<li><strong>Contracts first.</strong> Every function answers: permitted inputs,
+rejected inputs, max work, what state changes, exit codes, failure
+behavior. A function communicates status via its return code and data
+via stdout — never mix the two.</li>
+<li><strong>Quoting.</strong> <code>"$var"</code> always. <code>"${arr[@]}"</code> for arrays, never
+<code>$arr</code> or <code>${arr[*]}</code> unquoted. <code>read -r</code> always (raw backslashes).
+<code>IFS=</code> prefix when reading whole lines. Never <code>for x in $(cmd)</code> —
+use <code>while IFS= read -r</code> loops or <code>mapfile</code>.</li>
+<li><strong>No <code>eval</code>.</strong> No <code>eval</code>, no <code>source</code> on computed paths, no
+<code>curl | bash</code>. If a value must become code, that is a design failure —
+restructure. Verify checksums/signatures on downloaded artifacts
+before executing them.</li>
+<li><strong>Temp files:</strong> <code>mktemp</code> only, never predictable <code>/tmp</code> names (symlink
+attacks). Register cleanup with <code>trap 'rm -rf "$TMPDIR"' EXIT</code> at
+creation time. One trap per concern; append, don't overwrite.</li>
+<li><strong>Globbing:</strong> never parse <code>ls</code>. Set <code>nullglob</code>/<code>failglob</code> deliberately
+and document the choice. Quote globs you mean literally.</li>
+<li><strong>Errors:</strong> a <code>die()</code> helper (<code>printf ... &gt;&amp;2; exit 1</code>) for fatal
+errors. Distinguish exit codes: 0 success, 1 general error, 2 usage
+error. Log to stderr; data to stdout. Never swallow a failure with
+<code>|| true</code> unless you can state what you are ignoring and why.</li>
+<li><strong>Pipelines:</strong> <code>pipefail</code> so a mid-pipe failure is not masked by the
+last command's success. Capture pipeline status explicitly when the
+stages have different failure meanings (<code>PIPESTATUS</code>).</li>
+<li><strong>Bound everything.</strong> <code>timeout</code> on network/subprocess calls, <code>head -c</code>
+on unbounded reads, <code>read -t</code> on interactive input, <code>--max-count</code> on
+searches. No unbounded <code>find /</code> or recursive globs without depth
+limits.</li>
+<li><strong>Filesystem:</strong> <code>mkdir -p</code> before writing; check with <code>-e</code>/<code>-f</code>/<code>-d</code>
+before acting on paths from outside. Use <code>--</code> to end option parsing
+before user-supplied paths (<code>rm -- "$f"</code>). Never <code>rm -rf</code> an
+unvalidated variable — assert it is non-empty and under an expected
+prefix first.</li>
+<li><strong>Environment:</strong> treat the environment as untrusted input. <code>PATH</code>
+manipulation must be explicit and logged. Never trust <code>CDPATH</code>,
+<code>IFS</code>, or <code>LD_PRELOAD</code> across a privilege boundary.</li>
+<li><strong>Portability:</strong> if the script must run on macOS/BSD too, avoid GNU-only
+flags or gate them behind <code>uname</code> checks. Document the supported
+platforms in the header.</li>
+<li><strong>Functions:</strong> <code>local</code> for every function variable. Functions stay near
+or below 70 lines. One purpose per function; helpers prefixed
+consistently.</li>
+<li><strong>Formatting:</strong> <code>shfmt -i 4 -ci</code> (4-space indent). One formatter, no
+hand-formatting fights. shellcheck must report zero warnings —
+suppressions (<code># shellcheck disable=</code>) require a comment explaining
+why the warning is wrong, not just noisy.</li>
+<li><strong>Testing:</strong> bats for behavior tests; test the failure paths, not just
+the happy path (half-adversarial). Test with <code>shellcheck</code> clean as a
+gate.</li>
+<li><strong>Comments explain why</strong>, not what. Header carries the contract:
+purpose, usage, arguments, exit codes, side effects, required tools.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>Bash you produce must: open with <code>#!/usr/bin/env bash</code> and the
+strict-mode header, quote every expansion, use <code>local</code> in all functions,
+create temp files only via <code>mktemp</code> with <code>trap</code> cleanup, never <code>eval</code> or
+pipe curl to bash, bound all reads/loops/retries/timeouts with named
+constants, separate data (stdout) from diagnostics (stderr), pass
+<code>shellcheck</code> with zero warnings and <code>shfmt</code> clean, and pass the review
+checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+<code>#!/usr/bin/env bash</code>, version guard, strict-mode header present.</li>
+<li><input disabled="" type="checkbox">
+Every expansion quoted; <code>read -r</code>; no <code>for x in $(...)</code>.</li>
+<li><input disabled="" type="checkbox">
+No <code>eval</code>, no <code>source</code> on computed paths, no <code>curl | bash</code>.</li>
+<li><input disabled="" type="checkbox">
+Temp files via <code>mktemp</code> with <code>trap</code> cleanup registered at
+creation.</li>
+<li><input disabled="" type="checkbox">
+Exit codes documented and deliberate; <code>die()</code> for fatal errors;
+no unexplained <code>|| true</code>.</li>
+<li><input disabled="" type="checkbox">
+<code>pipefail</code> set; <code>PIPESTATUS</code> checked where stage failures differ.</li>
+<li><input disabled="" type="checkbox">
+All reads, loops, retries, timeouts bounded by named constants.</li>
+<li><input disabled="" type="checkbox">
+<code>rm -rf</code> targets validated non-empty and under expected prefix;
+<code>--</code> before user paths.</li>
+<li><input disabled="" type="checkbox">
+Functions use <code>local</code>; ≤ ~70 lines; single purpose.</li>
+<li><input disabled="" type="checkbox">
+<code>shellcheck</code> zero warnings; <code>shfmt</code> clean; bats tests cover
+failure paths.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://www.gnu.org/software/bash/manual/html_node/index.html" rel="external">Bash manual</a><span class="ts-ref-sep"> · </span><a href="https://www.shellcheck.net/" rel="external">ShellCheck</a><!></p></div><p class="ts-ref-link"><a href="/standards/bash">Read the full Bash reference →</a></p></details><details id="chapter-c" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z"/></g></svg><span class="ts-lang">C</span><span class="ts-headline">Safety-first C — explicit contracts, checked bounds, and disciplined manual ownership, hardened against overflow and use-after-free.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style C</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to C code. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/c" rel="noopener noreferrer">references/TIGER_STYLE_C.md</a>; this file is
+the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Declare the contract up front: C standard (C17; gate C23 features on a
+feature check, not a compiler flag), compiler versions, data model, target
+arch, libc, and required POSIX/Linux APIs. Isolate platform adapters from
+portable domain code.</li>
+<li>Lay the module out: small public header for types/contracts, one
+implementation file for <code>static</code> private helpers. Include guards,
+self-contained headers, explicit standard includes, one clear public
+API prefix. No surprising mutable global state from headers.</li>
+<li>Validate external input with a documented status enum plus output
+parameters; assert internal invariants with <code>assert()</code>/<code>_Static_assert</code>
+(one invariant per assert). Never validate only inside <code>assert</code> —
+<code>NDEBUG</code> strips it, and external checks must survive release builds.</li>
+<li>Bound everything with named <code>*_MAX</code> constants: loops, retries, queues,
+sizes, nesting depth, cumulative bytes. Check size multiplication
+(<code>count &lt;= SIZE_MAX / size</code>) before allocating.</li>
+<li>Compile with strict warnings (<code>-Wall -Wextra -Wpedantic -Wconversion -Wshadow</code>), run under ASan/UBSan, test again with <code>-DNDEBUG</code>, then
+review against the checklist below.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every function answers: permitted inputs, rejected
+inputs, max work, what state changes, who owns each resource, failure
+behavior, whether <code>(NULL, 0)</code> is valid, and whether outputs stay unchanged
+on failure.</li>
+<li><strong>Assertions are for invariants</strong>, never for external input. <code>_Static_assert</code>
+for compile-time representation constraints; <code>assert()</code> for runtime
+invariants. Never acquire resources, validate, or mutate state only inside
+them.</li>
+<li><strong>Errors are status enums, not prose.</strong> Prefer leaving outputs unchanged
+until success. Capture <code>errno</code> right after the failing call, before cleanup
+can clobber it; distinguish library status from OS <code>errno</code>. Handle partial
+reads/writes, EOF, interruption — and never blindly retry <code>close</code> after
+<code>EINTR</code> on Linux (the descriptor may already be released and reused).</li>
+<li><strong>Bound everything.</strong> No unexplained <code>while (1)</code>, no unbounded retry, no
+unbounded growth, no VLAs for external sizes. Retries require an idempotent
+operation, a shared deadline, and bounded backoff.</li>
+<li><strong>Control flow:</strong> straightforward branches, bounded loops, exhaustive
+handling of accepted states. A <code>goto</code> cleanup label is <em>acceptable</em>
+(local labels, monotonic ownership) when it beats duplicated cleanup.
+No recursion over attacker-controlled depth; no macros that hide control
+flow or evaluate arguments twice.</li>
+<li><strong>Absence discipline:</strong> a null pointer, an empty valid span, a missing
+optional value, and an invalid argument are four different things. State
+the <code>(NULL, 0)</code> policy per API. Never call a memory function with null
+unless its contract permits it; <code>memset</code> is not type-aware
+zero-initialization.</li>
+<li><strong>Names are <code>snake_case</code> functions/fields, <code>UPPER_SNAKE_CASE</code> macros</strong>,
+units last: <code>input_count</code>, <code>output_capacity_bytes</code>. One public prefix;
+never use reserved identifiers (leading <code>_</code>+uppercase, <code>__</code>). Prefer
+explicit structs/enums over opaque typedef ownership tricks.</li>
+<li><strong>Formatting:</strong> 4-space indent, max 100 columns, one statement per line,
+braces for multi-step control flow. Pinned clang-format:
+<code>BasedOnStyle: LLVM</code>, <code>IndentWidth: 4</code>, <code>ColumnLimit: 100</code>,
+<code>UseTab: Never</code>. Never reformat vendored code.</li>
+<li><strong>Functions:</strong> ordinary functions stay near or below 70 lines. Signatures
+carry explicit buffers, capacities, statuses, and ownership. No positional
+flag piles; document aliasing/overlap policy per API.</li>
+<li><strong>Ownership:</strong> one owner per mutable buffer, fd, and handle. One cleanup
+path per acquisition sequence, released in reverse order; record ownership
+immediately after acquisition. Never return a pointer into automatic
+storage or retain a borrowed pointer past its owner's release. Freeing one
+owner pointer does not invalidate aliases — clear the owner and document it.
+Teardown must document how it detects already-released state.</li>
+<li><strong>Security:</strong> fixed format strings for untrusted text; bounds-check every
+copy (<code>strncpy</code> is not a safe <code>strcpy</code>); cast non-EOF bytes to
+<code>unsigned char</code> for ctype functions. Treat pointer arithmetic, casts, FFI,
+format strings, dynamic loading, and shell/process boundaries as review
+points. Use argv form; never <code>system()</code>/<code>popen()</code> for externally
+influenced commands. Treat sanitizer findings as real defects until
+disproved.</li>
+<li><strong>Determinism:</strong> no uninitialized bytes or struct padding to hashes, logs,
+or the wire; explicit byte encodings and stable ordering; fix locale and
+encoding assumptions for parsing; <code>rand()</code> is not a security primitive.</li>
+<li><strong>Comments explain why</strong> and state contracts: pointer validity, size
+units, overlap, thread safety, error outcomes, output mutation, ownership
+transfer, and whether an interface is ISO C, POSIX, or Linux-specific.</li>
+<li><strong>Concurrency:</strong> documented pthread/C11-atomic protocol; <code>volatile</code> is
+not synchronization; data races are UB. Signal handlers must be
+async-signal-safe; define shutdown, wakeup, cancellation, join, and
+buffer lifetime before workers start.</li>
+<li><strong>Numbers:</strong> <code>size_t</code> for object sizes, fixed-width types for protocol
+fields, correct format macros. Signed overflow is UB; unsigned wrap is
+defined but rarely the right size policy. Decode endianness explicitly —
+never cast packet bytes to structs. Never serialize raw struct bytes as a
+portable wire format.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>C you produce must: compile cleanly under strict warnings for the
+declared standard, document contracts in public headers, return status enums
+on expected failures with outputs unchanged, assert its invariants, bound all
+loops/retries/sizes, pass clean under ASan/UBSan <strong>and</strong> with <code>-DNDEBUG</code>,
+stay within 100 columns and ~70 lines per function, and pass the review
+checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+External input validated with status returns in every build; invariants asserted, never validation-inside-<code>assert</code>.</li>
+<li><input disabled="" type="checkbox">
+All loops/retries/sizes/depths bounded by named constants; size arithmetic checked before allocation.</li>
+<li><input disabled="" type="checkbox">
+Every allocation result checked; <code>realloc</code> via a temporary; <code>(NULL, 0)</code> policy stated per API.</li>
+<li><input disabled="" type="checkbox">
+Null/empty/missing/invalid distinguished; no null passed to memory functions unless the contract permits.</li>
+<li><input disabled="" type="checkbox">
+Every resource has one owner; one cleanup path covers all failure paths; no pointer into automatic storage escapes.</li>
+<li><input disabled="" type="checkbox">
+No <code>system()</code>/<code>popen()</code> or shell interpolation for external input; fixed format strings; argv form used.</li>
+<li><input disabled="" type="checkbox">
+No uninitialized bytes or padding reach hashes/logs/wire; encoding and locale assumptions explicit.</li>
+<li><input disabled="" type="checkbox">
+Integer edges, partial I/O, interrupted syscalls, and allocation failure tested; sanitizers clean; tests pass under <code>-DNDEBUG</code>.</li>
+<li><input disabled="" type="checkbox">
+Functions ≤ ~70 lines, lines ≤ 100 cols, clang-format clean, comments explain why and state contracts.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://en.cppreference.com/w/c" rel="external">C reference (cppreference)</a><span class="ts-ref-sep"> · </span><a href="https://clangd.llvm.org/" rel="external">clangd</a><!></p></div><p class="ts-ref-link"><a href="/standards/c">Read the full C reference →</a></p></details><details id="chapter-cpp" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></g></svg><span class="ts-lang">C++</span><span class="ts-headline">Safety-first C++ — C++23 with contracts first, std::expected for validation, Rule-of-Zero RAII ownership, and one explicit exception policy.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style C++</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to C++. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/cpp" rel="noopener noreferrer">references/TIGER_STYLE_CPP.md</a>; this file is
+the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Declare the profile up front: language standard (C++23 reference;
+C++20 needs an explicit expected-result alternative), compiler, standard
+library, exception policy, and target platform.</li>
+<li>Lay the module out top-to-bottom: purpose comment, narrow public header
+with domain types and contracts first, private implementation helpers,
+Rule-of-Zero value types where possible.</li>
+<li>Validate external input with <code>std::expected&lt;T, E&gt;</code>; assert internal
+invariants with <code>static_assert</code> (compile-time) and <code>assert()</code> (runtime —
+remember <code>NDEBUG</code> removes it).</li>
+<li>Bound everything with named <code>constexpr</code> constants: item counts, byte
+sizes, nesting depth, retries, queues, captured output.</li>
+<li>Review against the checklist below before calling the code done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every public operation answers: permitted inputs,
+rejected inputs, max work, what state changes, who owns each resource,
+failure behavior (unchanged / valid-but-changed / partial — documented).</li>
+<li><strong>Errors:</strong> one exception policy plus one typed expected-error policy per
+subsystem. <code>std::expected&lt;T, E&gt;</code> carries routine domain failure — check
+state before touching value or error. Never let an exception cross a C
+ABI boundary; translate it there.</li>
+<li><strong>Assertions are for programmer errors</strong>, never for external input. No
+side effects inside assertions. A <code>std::span</code> is a borrow, not a bounds
+check — prove indices before access.</li>
+<li><strong>Bound everything.</strong> No unexplained <code>while (true)</code>, no unbounded retry,
+no unbounded growth. Retries require an idempotent op and a shared
+deadline; name the budgets (<code>item_count_max</code>, <code>input_bytes_max</code>).</li>
+<li><strong>Ownership:</strong> RAII and the Rule of Zero. <code>unique_ptr</code> for exclusive heap
+ownership; <code>shared_ptr</code> only for genuine shared ownership, cycles broken
+deliberately. Destructors are nonthrowing. Fallible completion (flush,
+commit) gets an explicit checked finish <em>before</em> cleanup.</li>
+<li><strong>Views borrow, never own.</strong> <code>std::string_view</code> / <code>std::span</code> do not extend
+lifetime; keep them in the smallest useful scope; never return references
+to temporaries or locals. Capturing <code>this</code> in a lambda keeps nothing alive.</li>
+<li><strong>Numbers:</strong> signed overflow is UB; unsigned wrapping is not a capacity
+policy. Check before conversion and arithmetic (<code>value &gt; total_max - total</code>
+before <code>+=</code>). No C-style casts, no silent negative-to-<code>size_t</code> conversion.</li>
+<li><strong>Absence:</strong> <code>std::optional</code> for absence, <code>std::expected</code> for failure —
+never a null pointer or magic integer carrying several meanings. Moved-from
+objects are valid but unspecified; don't assume "empty".</li>
+<li><strong>Names:</strong> <code>snake_case</code> for functions/variables, <code>PascalCase</code> for domain
+types, units last: <code>payload_size_bytes</code>, <code>timeout</code> as <code>std::chrono</code>
+durations. No <code>n</code>, <code>tmp2</code>, reserved identifiers, or ownership-hiding prefixes.</li>
+<li><strong>Formatting:</strong> pinned clang-format — <code>BasedOnStyle: LLVM</code>,
+<code>IndentWidth: 4</code>, <code>ColumnLimit: 100</code>, <code>UseTab: Never</code>. Includes organized,
+headers self-contained; run semantic rewrites separately from formatting.</li>
+<li><strong>Functions:</strong> ordinary functions stay near or below 70 lines. Narrow
+interfaces, explicit result types, domain option structs over boolean flag
+lists.</li>
+<li><strong>Concurrency:</strong> prefer <code>std::jthread</code> with an explicit stop-token
+protocol — stopping is cooperative, not forced. Data races are UB;
+<code>volatile</code> does not synchronize. Coroutine frames need a clear owner.</li>
+<li><strong>Security:</strong> treat reinterpretation, raw pointers, C casts, format
+strings, and dynamic loading as trust boundaries. Build with warnings
+plus ASan/UBSan (<code>-Wall -Wextra -Wpedantic -fsanitize=address,undefined</code>).</li>
+<li><strong>Determinism:</strong> never serialize raw object representation (padding,
+vptrs, endianness); unordered-container iteration must not define
+canonical output; inject clocks/randomness in tests.</li>
+<li><strong>Comments explain why</strong> (lifetimes, why a cast is valid, exception
+guarantees, complexity bounds), not what. A <code>noexcept</code> must be justified
+across every called operation.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>C++ you produce must: compile cleanly under the declared profile,
+carry documented contracts on public operations, assert its invariants,
+return <code>std::expected</code> on expected failures, bound all loops/retries/queues,
+give every resource one RAII owner with failure-path teardown, stay within
+100 columns and ~70 lines per function, and pass the review checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+External input validated before use; internal invariants asserted; release (<code>NDEBUG</code>) behavior tested separately.</li>
+<li><input disabled="" type="checkbox">
+All loops/retries/queues/allocations bounded by named <code>constexpr</code> constants.</li>
+<li><input disabled="" type="checkbox">
+Ownership explicit on success and every failure path; no <code>new</code>/<code>delete</code>, no dangling views or captures.</li>
+<li><input disabled="" type="checkbox">
+<code>std::expected</code> checked before value/error access; exception guarantees documented; no throw across C ABI.</li>
+<li><input disabled="" type="checkbox">
+Arithmetic checked before conversion/overflow; units explicit in names and types.</li>
+<li><input disabled="" type="checkbox">
+No shell construction from untrusted input; argv form used; no <code>std::system</code> on external inputs.</li>
+<li><input disabled="" type="checkbox">
+Functions ≤ ~70 lines, lines ≤ 100 cols, clang-format clean, comments explain intent.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://en.cppreference.com/w/cpp" rel="external">C++ reference (cppreference)</a><span class="ts-ref-sep"> · </span><a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" rel="external">C++ Core Guidelines</a><!></p></div><p class="ts-ref-link"><a href="/standards/cpp">Read the full C++ reference →</a></p></details><details id="chapter-go" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(12.75,12.59) scale(0.9375)"><path fill="url(#ts-icon-grad)" d="M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.285.244 1.905-.07.923-.48 1.425-1.228 1.484-2.233z"/></g></svg><span class="ts-lang">Go</span><span class="ts-headline">Safety-first Go — errors as values, panic reserved for broken contracts, and goroutines, queues, and retries bounded by named limits.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style Go</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to Go code. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/go" rel="noopener noreferrer">references/TIGER_STYLE_GO.md</a>; this file is
+the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Record the module's Go/toolchain version, GOOS/GOARCH, and cgo policy;
+never assume 64-bit <code>int</code>, scheduling order, or tested cross-compiles.</li>
+<li>Lay the package out top-to-bottom: header/purpose, constants, types,
+constructors/validators, operations, tests. Use <code>cmd/&lt;program&gt;</code> for
+executables, <code>internal/</code> for implementation boundaries; avoid <code>init()</code>
+side effects.</li>
+<li>Validate external input with explicit error returns; reserve <code>panic</code>
+for broken programmer contracts and irrecoverable internal state.</li>
+<li>Bound everything with named <code>Max</code> constants: input bytes, items, nesting
+depth, workers, queue entries, retries, output capture.</li>
+<li>Review against the checklist below before calling the code done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every function answers: permitted inputs, rejected
+inputs, max work, what state changes, who owns each resource, failure
+behavior. Public operations follow input → validation → bounded
+computation → validated change → commit → cleanup.</li>
+<li><strong>Errors are values.</strong> Return <code>(value, error)</code> consistently; wrap with
+<code>%w</code> for <code>errors.Is</code>/<code>errors.As</code>; never compare message strings. Handle
+<code>Close</code> errors where writes can fail. A typed nil in an <code>error</code>
+interface is not nil. Never <code>panic</code> on malformed external data.</li>
+<li><strong>Bound everything.</strong> No goroutine per unbounded input item — use bounded
+workers with admission. No unbounded retry; retries need idempotence, a
+shared deadline, bounded backoff. No unbounded <code>io.ReadAll</code>.</li>
+<li><strong>Concurrency:</strong> contexts signal cancellation, they don't kill goroutines
+— every worker needs a shutdown path and an owner that waits. Sender
+closes owned channels exactly once. One goroutine owns shared state, or
+guard it with a mutex/atomic protocol. Define who may mutate a pointer
+after it crosses a channel.</li>
+<li><strong>Resources:</strong> <code>defer</code> cleanup after checking acquisition succeeded;
+never <code>defer</code> in a large loop (per-item function instead). <code>os.Exit</code>
+skips deferred cleanup — return to the entry point. Never copy a used
+mutex.</li>
+<li><strong>Zero values and absence:</strong> document zero-value behavior. Nil slice,
+empty slice, nil map, missing key are distinct; use comma-ok lookups.
+Use <code>*bool</code> when omitted vs <code>false</code> differ.</li>
+<li><strong>Names are <code>MixedCaps</code>, units last:</strong> <code>requestCount</code>,
+<code>payloadSizeBytes</code>; durations as <code>time.Duration</code> internally. No
+underscores in ordinary identifiers; exported names start uppercase;
+standard initialisms (<code>HTTPClient</code>, <code>userID</code>); short receiver names.</li>
+<li><strong>Formatting:</strong> <code>gofmt</code> is authoritative, including its tabs. Never force
+spaces or a hard 100-column wrap onto gofmt output; keep lines readable
+through function design.</li>
+<li><strong>Functions:</strong> ordinary functions stay near or below 70 lines. Pass
+<code>context.Context</code> first for cancellable operations; never store request
+contexts in long-lived structs. Narrowest useful interface at the
+consumer boundary; options struct for complex construction.</li>
+<li><strong>State and mutation:</strong> validate, do bounded leaf work, commit at one
+obvious point; stale async results must not mutate a newer generation.
+Slices alias their backing arrays — document ownership on send/return.
+Config is immutable after construction.</li>
+<li><strong>Determinism:</strong> sort map keys before canonical output; never rely on
+goroutine completion order or <code>int</code> width.</li>
+<li><strong>Security:</strong> treat <code>unsafe</code>, cgo, reflection, plugins, and build
+directives as trust boundaries. Bound HTTP headers/bodies, set timeouts,
+verify TLS. The race detector is not proof of race-freedom.</li>
+<li><strong>Comments explain why</strong>, not what. Doc comments on exported symbols
+stating cancellation, concurrency, ownership, zero-value guarantees.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>Go you produce must: build under the recorded toolchain, return
+<code>(zero, err)</code> on expected failures with wrapped sentinel errors, verify
+internal invariants with explicit checks, bound all input/workers/queues/
+retries, pass <code>go vet</code> and <code>go test -race</code>, stay gofmt-clean with
+functions near ~70 lines, and pass the review checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+External input validated before use; invariants checked, <code>panic</code>
+only for programmer-contract violations.</li>
+<li><input disabled="" type="checkbox">
+All bytes/items/workers/queues/retries bounded by named constants.</li>
+<li><input disabled="" type="checkbox">
+Errors wrapped with <code>%w</code>; no message-string comparison; <code>Close</code>
+errors handled; no typed-nil <code>error</code>.</li>
+<li><input disabled="" type="checkbox">
+Every goroutine has a shutdown path and a waiting owner; channel
+ownership and close responsibility explicit.</li>
+<li><input disabled="" type="checkbox">
+Contexts passed as first param, never stored in long-lived structs.</li>
+<li><input disabled="" type="checkbox">
+Zero-value/nil-slice/nil-map/comma-ok semantics deliberate.</li>
+<li><input disabled="" type="checkbox">
+Slice aliasing and ownership documented at boundaries.</li>
+<li><input disabled="" type="checkbox">
+Deterministic output: sorted keys, no scheduling-order reliance.</li>
+<li><input disabled="" type="checkbox">
+Secrets out of errors/logs; privileged ops (unsafe/cgo/exec)
+narrowly scoped.</li>
+<li><input disabled="" type="checkbox">
+Functions ≤ ~70 lines, gofmt-clean, comments explain intent.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://go.dev/doc/" rel="external">Go documentation</a><span class="ts-ref-sep"> · </span><a href="https://go.dev/doc/effective_go" rel="external">Effective Go</a><!></p></div><p class="ts-ref-link"><a href="/standards/go">Read the full Go reference →</a></p></details><details id="chapter-kotlin" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M24 24H0V0h24L12 12Z"/></g></svg><span class="ts-lang">Kotlin</span><span class="ts-headline">Safety-first Kotlin — contracts that name threading and lifecycle, sealed result types for expected failures, and budgeted resources.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style Kotlin</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to Kotlin code. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/kotlin" rel="noopener noreferrer">references/TIGER_STYLE_KOTLIN.md</a>; this file
+is the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Define the target as OS + CPU + runtime/ABI + SDK + dependencies +
+packaging — never just an architecture name. Check the Kotlin and
+Compose support tables for the exact release; neither table proves
+support for every dependency.</li>
+<li>Lay the module out top-to-bottom: purpose, public contract (types,
+entry points, threading and lifecycle expectations), then private
+machinery.</li>
+<li>Validate external input before allocating expensive resources or
+publishing state. Use assertions for internal facts, normal error
+paths (sealed result types) for expected external failures.</li>
+<li>Encode resource budgets as named configuration with units.</li>
+<li>Review against the checklist below before calling the code done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Each substantial operation identifies its accepted
+input, maximum work, owner, commit point, failure mode, cancellation
+behavior, and evidence.</li>
+<li><strong>A type-safe language is not a secure application.</strong> Null-safety does
+not cover authorization, deadlines, queue admission, or secret
+handling — those remain application responsibilities, reviewed
+explicitly.</li>
+<li><strong>Bound everything.</strong> No unbounded loops, retries, queues, collection
+growth, or coroutine fan-out. Name limits with units
+(<code>input_bytes_max</code>, <code>retry_count</code>, <code>queue_capacity</code>, <code>deadline</code>).
+Reject invalid input before expensive allocation or state publication.</li>
+<li><strong>Idioms welcome when their cost and lifetime are clear.</strong> Sealed
+hierarchies, extension functions, collection operations, and
+coroutines are fine — but do not mechanically translate Rust ownership
+syntax or Lua naming into Kotlin. Write Kotlin as Kotlin.</li>
+<li><strong>Coroutines need structured concurrency.</strong> Every scope has an owner
+and a cancellation policy; cancellation is cooperative, prompt, and
+cannot publish partial effects. No <code>GlobalScope</code> for work the app
+owns. Document dispatcher choices and what blocks where.</li>
+<li><strong>Lifecycle discipline (Android).</strong> No work outlives its owner:
+activities, fragments, and view-models release subscriptions, jobs,
+and listeners. Configuration changes and process death are expected
+events with tested behavior, not edge cases.</li>
+<li><strong>Multiplatform honesty.</strong> Android, iOS, JVM, and JS are separate
+lanes with separate evidence. Kotlin/Wasm and Compose web are beta —
+say so when used. <code>linuxArm64</code> is a Tier 2 target but Linux ARM64 is
+not a supported host for producing final native binaries: build on a
+supported host, run on the board. Apple final binaries require macOS.
+Real-device tests for mobile lanes; simulators alone prove little.</li>
+<li><strong>Exceptions live next to the affected code:</strong> the rule, reason,
+affected targets, owner, remaining bound, and test or removal
+condition. A blanket exception for a whole application is not an
+engineering argument.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>Kotlin you produce must: compile on the pinned toolchain with
+warnings treated as errors, carry KDoc on public items stating contract
+and bounds, use sealed result types (not exceptions) for expected
+failures, assert internal invariants, bound all work/queues/retries/
+coroutines, keep lifecycle and cancellation explicit, record the target
+matrix evidence, and pass the review checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+External input validated before expensive allocation or state publication.</li>
+<li><input disabled="" type="checkbox">
+Null-safety not mistaken for authorization, deadline, or secret-handling review.</li>
+<li><input disabled="" type="checkbox">
+Work, queues, collection growth, retries, coroutines, and time have explicit budgets.</li>
+<li><input disabled="" type="checkbox">
+Coroutine scopes owned; cancellation cooperative, prompt, and side-effect safe.</li>
+<li><input disabled="" type="checkbox">
+Android lifecycle: no leaked subscriptions, jobs, or listeners; config change and process death tested.</li>
+<li><input disabled="" type="checkbox">
+Multiplatform target recorded as OS+CPU+runtime/ABI+SDK+packaging with evidence; beta lanes labeled.</li>
+<li><input disabled="" type="checkbox">
+Errors preserve failure and cause; assertions enforce established invariants.</li>
+<li><input disabled="" type="checkbox">
+Secrets never in logs, bundles, or checked-in config.</li>
+<li><input disabled="" type="checkbox">
+Dependency and toolchain changes received execution-trust review.</li>
+<li><input disabled="" type="checkbox">
+Performance claims include measurements and their environment.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://kotlinlang.org/docs/home.html" rel="external">Kotlin documentation</a><span class="ts-ref-sep"> · </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/" rel="external">Kotlin standard library</a><!></p></div><p class="ts-ref-link"><a href="/standards/kotlin">Read the full Kotlin reference →</a></p></details><details id="chapter-lua" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M.38 10.377l-.272-.037c-.048.344-.082.695-.101 1.041l.275.016c.018-.34.051-.682.098-1.02zM4.136 3.289l-.184-.205c-.258.232-.509.48-.746.734l.202.188c.231-.248.476-.49.728-.717zM5.769 2.059l-.146-.235c-.296.186-.586.385-.863.594l.166.219c.27-.203.554-.399.843-.578zM1.824 18.369c.185.297.384.586.593.863l.22-.164c-.205-.271-.399-.555-.58-.844l-.233.145zM1.127 16.402l-.255.104c.129.318.274.635.431.943l.005.01.245-.125-.005-.01c-.153-.301-.295-.611-.421-.922zM.298 9.309l.269.063c.076-.332.168-.664.272-.986l-.261-.087c-.108.332-.202.672-.28 1.01zM.274 12.42l-.275.01c.012.348.04.699.083 1.043l.273-.033c-.042-.336-.069-.68-.081-1.02zM.256 14.506c.073.34.162.682.264 1.014l.263-.08c-.1-.326-.187-.658-.258-.99l-.269.056zM11.573.275L11.563 0c-.348.012-.699.039-1.044.082l.034.273c.338-.041.68-.068 1.02-.08zM23.221 8.566c.1.326.186.66.256.992l.27-.059c-.072-.34-.16-.682-.262-1.014l-.264.081zM17.621 1.389c-.309-.164-.627-.314-.947-.449l-.107.252c.314.133.625.281.926.439l.128-.242zM15.693.572c-.332-.105-.67-.199-1.01-.277l-.063.268c.332.076.664.168.988.273l.085-.264zM6.674 1.545c.298-.15.606-.291.916-.418L7.486.873c-.317.127-.632.272-.937.428l-.015.008.125.244.015-.008zM23.727 11.588l.275-.01a11.797 11.797 0 0 0-.082-1.045l-.273.033c.041.338.068.682.08 1.022zM13.654.105c-.346-.047-.696-.08-1.043-.098l-.014.273c.339.018.683.051 1.019.098l.038-.273zM9.544.527l-.058-.27c-.34.072-.681.16-1.014.264l.081.262c.325-.099.659-.185.991-.256zM1.921 5.469l.231.15c.185-.285.384-.566.592-.834l-.217-.17c-.213.276-.417.563-.606.854zM.943 7.318l.253.107c.132-.313.28-.625.439-.924l-.243-.128c-.163.307-.314.625-.449.945zM18.223 21.943l.145.234c.295-.186.586-.385.863-.594l-.164-.219c-.272.204-.557.4-.844.579zM21.248 19.219l.217.17c.215-.273.418-.561.607-.854l-.23-.148c-.186.285-.385.564-.594.832zM19.855 20.715l.184.203c.258-.23.51-.479.746-.732l-.201-.188c-.23.248-.477.488-.729.717zM22.359 17.504l.244.129c.162-.307.314-.625.449-.945l-.254-.107a11.27 11.27 0 0 1-.439.923zM23.617 13.629l.273.039c.049-.346.082-.695.102-1.043l-.275-.014c-.018.338-.051.682-.1 1.018zM23.156 15.621l.264.086c.107-.332.201-.67.279-1.01l-.268-.063c-.077.333-.169.665-.275.987zM22.453 6.672c.154.303.297.617.424.932l.256-.104c-.131-.322-.277-.643-.436-.953l-.244.125zM8.296 23.418c.331.107.67.201 1.009.279l.062-.268c-.331-.076-.663-.168-.986-.273l-.085.262zM10.335 23.889c.345.049.696.082 1.043.102l.014-.275c-.339-.018-.682-.051-1.019-.098l-.038.271zM17.326 22.449c-.303.154-.613.297-.926.424l.104.256c.318-.131.639-.275.947-.434l.004-.002-.123-.246-.006.002zM4.613 21.467c.274.213.562.418.854.605l.149-.23c-.285-.184-.565-.385-.833-.592l-.17.217zM12.417 23.725l.009.275c.348-.014.699-.041 1.045-.084l-.035-.271c-.336.041-.68.068-1.019.08zM6.37 22.604c.307.162.625.314.946.449l.107-.254c-.313-.133-.624-.279-.924-.439l-.129.244zM3.083 20.041c.233.258.48.51.734.746l.188-.201c-.249-.23-.49-.477-.717-.729l-.205.184zM14.445 23.475l.059.27c.34-.074.68-.162 1.014-.266l-.082-.262c-.325.099-.659.185-.991.258zM21.18.129A2.689 2.689 0 1 0 21.18 5.507 2.689 2.689 0 1 0 21.18.129zM15.324 15.447c0 .471.314.66.852.66.67 0 1.297-.396 1.297-1.016v-.645c-.23.107-.379.141-1.107.24-.735.109-1.042.306-1.042.761zM12 2.818c-5.07 0-9.18 4.109-9.18 9.18 0 5.068 4.11 9.18 9.18 9.18 5.07 0 9.18-4.111 9.18-9.18 0-5.07-4.11-9.18-9.18-9.18zm-2.487 13.77H5.771v-6.023h.769v5.346h2.974v.677zm4.13 0h-.619v-.67c-.405.57-.811.793-1.446.793-.843 0-1.38-.463-1.38-1.182v-3.271h.686v3c0 .52.347.85.893.85.719 0 1.181-.578 1.181-1.461v-2.389h.686v4.33zm-.53-8.393c0-1.484 1.205-2.689 2.689-2.689s2.688 1.205 2.688 2.689-1.203 2.688-2.688 2.688-2.689-1.203-2.689-2.688zm5.567 7.856v.52c-.223.059-.33.074-.471.074-.34 0-.637-.238-.711-.57-.381.406-.918.637-1.471.637-.877 0-1.422-.463-1.422-1.248 0-.527.256-.916.76-1.123.266-.107.414-.141 1.389-.264.545-.066.719-.191.719-.48v-.182c0-.412-.348-.645-.967-.645-.645 0-.957.24-1.016.77h-.693c.041-1 .686-1.404 1.734-1.404 1.066 0 1.627.412 1.627 1.182v2.412c0 .215.133.338.373.338.041-.002.074-.002.149-.017z"/></g></svg><span class="ts-lang">Lua</span><span class="ts-headline">Safety-first Lua — the runtime named up front, validation by nil-plus-error returns, no bare pcall, and every loop bounded.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style Lua</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to Lua code. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/lua" rel="noopener noreferrer">references/TIGER_STYLE_LUA.md</a>; this file is
+the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Determine the runtime (Lua 5.4+, LuaJIT, Neovim, embedded). Put
+runtime-specific behavior behind a small explicit boundary; never assume
+one silently.</li>
+<li>Lay the module out top-to-bottom: header/purpose, host API aliases,
+<code>local M = {}</code>, constants, LuaCATS types, validation helpers, private
+leaf helpers, orchestration functions, <code>setup()</code> if needed, <code>return M</code>.</li>
+<li>Validate external input with <code>return nil, "descriptive error"</code>; assert
+internal invariants with <code>assert()</code> (one invariant per assert).</li>
+<li>Bound everything with named <code>*_MAX</code> constants: loops, retries, queues,
+caches, histories, output sizes.</li>
+<li>Review against the checklist below before calling the code done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every function answers: permitted inputs, rejected
+inputs, max work, what state changes, who owns each resource, failure
+behavior.</li>
+<li><strong>Assertions are for programmer errors and invariants</strong>, never for
+external input. Never write bare <code>pcall(do_work)</code> — capture and
+propagate the error.</li>
+<li><strong>Bound everything.</strong> No unexplained <code>while true</code>, no unbounded retry,
+no unbounded growth. Retry budgets are named constants
+(e.g. <code>RETRY_COUNT_MAX = 4</code>).</li>
+<li><strong>Control flow:</strong> positive conditions, branch-light leaf loops, no
+<code>ready and start()</code> statement-shorthand, no recursion over
+attacker-controlled depth.</li>
+<li><strong>Nil/false discipline:</strong> never <code>local enabled = options.enabled or true</code>
+when <code>false</code> is valid — check <code>== nil</code> explicitly. Give <code>nil</code> one
+documented meaning per context.</li>
+<li><strong>Names are <code>snake_case</code> with units last:</strong> <code>timeout_ms</code>,
+<code>payload_size_bytes</code>, <code>retry_count</code>, <code>generation_id</code>. No <code>n</code>, <code>sz</code>,
+<code>tmp2</code>, <code>stuff</code>.</li>
+<li><strong>Formatting:</strong> 4-space indent, max 100 columns, one statement per line,
+trailing commas in multiline tables. stylua config:
+<code>column_width = 100</code>, <code>indent_type = "Spaces"</code>, <code>indent_width = 4</code>.</li>
+<li><strong>Functions:</strong> ordinary functions stay near or below 70 lines. Prefer
+named option tables over positional booleans:
+<code>copy_range({ source = ..., overwrite = true })</code>.</li>
+<li><strong>State and mutation:</strong> validate input, do pure/bounded leaf work, commit
+at a single obvious point. Copy caller-owned config if later mutation is
+possible. Async callbacks carry a generation token and reject stale
+results.</li>
+<li><strong>Resources:</strong> one clear owner per file, socket, timer, <code>vim.uv</code> handle,
+subprocess. Teardown is idempotent and nils the handle.</li>
+<li><strong>Security:</strong> never interpolate untrusted values into shell strings —
+use <code>vim.system({ "git", "status", "--", user_path })</code> argv form.
+Treat <code>load</code>, <code>dofile</code>, <code>package.loadlib</code>, FFI as privileged.</li>
+<li><strong>Determinism:</strong> sort map keys before serializing; never rely on
+<code>pairs()</code> order; make locale/timezone assumptions explicit.</li>
+<li><strong>Comments explain why</strong>, not what. Use LuaCATS (<code>---@param</code>,
+<code>---@return</code>, <code>---@class</code>) where it aids review.</li>
+<li><strong>Neovim:</strong> prefer <code>vim.api</code>, <code>vim.fs</code>, <code>vim.system</code>, <code>vim.uv</code>; keep
+<code>setup()</code> idempotent; <code>require()</code> loads definitions, not global side
+effects.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>Lua you produce must: compile cleanly, carry LuaCATS types on
+exported functions, assert its invariants, return <code>(nil, err)</code> on expected
+failures, bound all loops/retries/queues, stay within 100 columns and ~70
+lines per function, and pass the review checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+External input validated before privileged use; internal invariants asserted.</li>
+<li><input disabled="" type="checkbox">
+All loops/retries/caches/queues bounded by named constants.</li>
+<li><input disabled="" type="checkbox">
+<code>nil</code> vs <code>false</code> semantics deliberate; no <code>or</code> default clobbers <code>false</code>.</li>
+<li><input disabled="" type="checkbox">
+Index/count/size/unit names explicit and unit-suffixed.</li>
+<li><input disabled="" type="checkbox">
+Every resource has one owner; teardown exists on failure paths.</li>
+<li><input disabled="" type="checkbox">
+No shell string interpolation of untrusted input; argv form used.</li>
+<li><input disabled="" type="checkbox">
+Async callbacks reject stale generations; handles revalidated after delay.</li>
+<li><input disabled="" type="checkbox">
+Output deterministic where persisted or tested; no <code>pairs()</code> order reliance.</li>
+<li><input disabled="" type="checkbox">
+Functions ≤ ~70 lines, lines ≤ 100 cols, comments explain intent.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://www.lua.org/manual/5.4/" rel="external">Lua 5.4 reference manual</a><span class="ts-ref-sep"> · </span><a href="https://luajit.org/" rel="external">LuaJIT</a><!></p></div><p class="ts-ref-link"><a href="/standards/lua">Read the full Lua reference →</a></p></details><details id="chapter-mojo" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(-37.23,11.4) scale(0.86)"><path d="M79.2321 12.6961C79.4347 13.4689 78.572 14.293 78.572 14.293C78.572 14.293 76.9992 15.2958 77.306 10.993C77.6128 6.69032 70.5651 2.46143 70.5651 2.46143C70.5651 2.46143 70.6053 2.8716 70.5632 5.708C70.5102 9.27747 68.3808 8.05374 68.3808 8.05374C66.2492 10.253 66.443 15.2195 66.443 15.2195C63.8042 17.4671 63.7117 12.794 63.7117 12.794C63.7117 12.794 58.6875 17.6808 64.0605 22.9161C64.0605 22.9161 64.8484 23.6746 63.5892 23.4332C62.6912 23.2612 62.4883 22.9151 62.4883 22.9151C62.4883 22.9151 62.6597 25.0822 68.9953 26.4386C69.1182 26.4626 71.0873 26.836 73.3114 26.4086C78.192 25.3528 79.044 23.3911 79.044 23.3911C79.044 23.3911 78.9407 23.5682 78.1309 23.6473C77.2606 23.7323 78.0077 22.9241 78.0077 22.9241C83.742 19.4562 79.0296 11.9232 79.2321 12.6961Z" fill="#7C5CFF"/><path d="M77.1449 19.8332C78.2872 18.1103 77.4129 16.8261 77.4129 16.8261C75.6233 17.7119 75.0885 17.0924 74.9299 16.5903C74.8672 16.3915 74.8566 16.1804 74.893 15.9757C76.0545 9.43627 71.5631 5.90137 71.6754 6.77467C71.7095 7.03869 71.6623 7.38522 71.5792 7.74106C71.3829 8.58355 71.0078 9.37699 70.4966 10.0858C69.7926 11.0621 68.5203 13.1564 67.8277 16.307C66.8364 20.8171 63.9854 17.5515 63.9854 17.5515C63.9854 17.5515 62.3149 23.0489 69.122 26.4613C69.5229 26.5285 70.7915 26.7047 72.3209 26.5521C76.7936 24.5257 78.3996 20.5673 78.3996 20.5673C78.3996 20.5673 76.0026 21.556 77.1449 19.8332Z" fill="#5B8CFF"/><path d="M75.5851 18.6611C75.5858 18.6593 75.5862 18.6587 75.5862 18.6587L75.5851 18.6611Z" fill="#C9A227"/><path d="M75.5851 18.6611C75.5619 18.7183 75.0823 19.8392 73.3031 20.1241C71.4773 20.4163 72.2797 14.2892 72.2797 14.2892C67.7901 16.3366 68.6239 21.148 68.6239 21.148C68.6239 21.148 67.9066 21.8144 66.9881 21.1471C66.6761 20.9205 67.3591 25.0131 70.2929 26.5885C70.8374 26.6215 71.5174 26.6282 72.2609 26.5577C74.2807 25.206 75.3565 20.9686 75.3565 20.9686L74.43 21.5194L75.5851 18.6611Z" fill="#C9A227"/><path d="M62.6954 12.1968C62.6954 12.1968 62.4336 9.97873 63.7164 8.99973C63.9168 8.84671 64.0519 8.72262 64.1507 8.49529C64.2313 8.31058 64.3562 8.01702 64.2955 7.79726C64.1439 7.24686 66.0057 10.2918 62.6954 12.1968Z" fill="#7C5CFF"/><path d="M72.2747 26.5567C73.0905 25.7316 74.1795 22.4334 74.1795 22.4334C74.1795 22.4334 73.9436 23.1091 73.0634 23.0197C71.8528 22.8964 71.189 19.7913 71.189 19.7913C71.189 19.7913 70.1815 22.431 69.9699 22.8221C69.5243 23.6458 68.7019 22.8213 68.7019 22.8213C68.4836 24.1635 70.2186 26.0874 70.7166 26.6077C71.1783 26.6203 71.708 26.611 72.2747 26.5567Z" fill="#E8EEF7"/></g></svg><span class="ts-lang">Mojo</span><span class="ts-headline">Safety-first Mojo — pinned compiler and libraries, never a moving nightly, typed errors, and recorded evidence for every accelerator target.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style Mojo</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to Mojo code. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/mojo" rel="noopener noreferrer">references/TIGER_STYLE_MOJO.md</a>; this file
+is the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Pin a reviewed compiler version and its matching standard library (plus
+MAX and accelerator libraries, pinned consistently, when used). Keep the
+package/environment manifest and lockfile in the project. Never use a
+moving nightly channel as a reproducibility claim.</li>
+<li>Record build/release evidence: compiler version, source and dependency
+revisions, CPU target, OS, native libraries, optimization and assertion
+settings, GPU model/driver/device when applicable, Python environment
+when Python interop is enabled.</li>
+<li>Run <code>mojo --version</code>, <code>mojo build</code>, and <code>mojo format</code> from the same
+environment Neovim uses. A global executable and a project executable
+can be different language releases — resolve that before weakening
+diagnostics or changing code.</li>
+<li>Lay the module out top-to-bottom: purpose, public contract (types,
+entry points, ownership), then private machinery.</li>
+<li>Validate external input with ordinary control flow returning a typed
+error; assert facts a correct implementation already established.</li>
+<li>Review against the checklist below before calling the code done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every substantial operation answers: accepted and
+rejected inputs, trust boundary, max work/memory/output/time, owner of
+every buffer/allocation/device/task, failure and cancellation behavior,
+cleanup obligations. A successful compilation proves none of this; nor
+does an impressive benchmark.</li>
+<li><strong>Ownership discipline.</strong> Mojo's ownership and borrowing are tools for
+the contract, not decoration. Borrow for inspection; transfer ownership
+when retaining or handing off is the contract. Name the owner when work
+escapes a scope (task, callback, device buffer, Python object).</li>
+<li><strong>Bound everything.</strong> No unbounded loops, retries, queues, or growth.
+Name limits with units (<code>input_bytes_max</code>, <code>batch_size_max</code>,
+<code>retry_count</code>, <code>deadline</code>). Long-lived services may run indefinitely,
+but each batch is bounded and cancellation has a documented effect.</li>
+<li><strong>Numerics are a safety property.</strong> State precision, rounding, overflow,
+and NaN/inf policy where they affect correctness. Keep tight numerical
+kernels and interactive orchestration behind explicit boundaries —
+they have different cost profiles.</li>
+<li><strong>Python interop is a trust boundary.</strong> Declare the Python
+implementation and package environment, keep the interop surface
+narrow and typed, and never let a Python import silently authorize
+device access, package installation, or network use.</li>
+<li><strong>Exceptions need a reason, a local owner, and a check.</strong> Describe what
+assumption would invalidate the exception. No global suppressions that
+make later violations invisible.</li>
+<li><strong>Toolchain upgrades are reviewed changes.</strong> Re-run formatting,
+compilation, tests, and representative benchmarks; keep compiler
+updates separate from unrelated system maintenance so failures can be
+attributed and rolled back. Build and test as an ordinary user; review
+package channels, installers, AUR build files, and foreign dependencies
+before executing them. Arch is rolling — never infer vendor support
+from local installability.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>Mojo you produce must: compile on the pinned toolchain with
+diagnostics at full strength, carry doc comments on public items stating
+contract and bounds, return typed errors on expected failures, assert
+internal invariants, bound all work/queues/retries/memory, keep kernels
+and orchestration behind explicit boundaries, record build evidence, and
+pass the review checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+External input validated before allocation, indexing, and mutation.</li>
+<li><input disabled="" type="checkbox">
+Every buffer, device allocation, task, and Python object has one owner and a cleanup path.</li>
+<li><input disabled="" type="checkbox">
+Work, batches, queues, memory, retries, and time have explicit budgets.</li>
+<li><input disabled="" type="checkbox">
+Numeric precision, overflow, and NaN/inf policy stated where they matter.</li>
+<li><input disabled="" type="checkbox">
+Errors preserve failure and cause; assertions enforce established invariants.</li>
+<li><input disabled="" type="checkbox">
+Python interop surface is narrow, typed, and its environment recorded.</li>
+<li><input disabled="" type="checkbox">
+Cancellation cannot publish stale results or duplicate effects silently.</li>
+<li><input disabled="" type="checkbox">
+Compiler/stdlib/MAX/accelerator versions pinned; build evidence recorded.</li>
+<li><input disabled="" type="checkbox">
+No global diagnostic suppressions; exceptions are local, owned, checked.</li>
+<li><input disabled="" type="checkbox">
+Logs, argv, and build environments expose no secrets.</li>
+<li><input disabled="" type="checkbox">
+Performance claims include measurements and their environment.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://docs.modular.com/mojo/" rel="external">Mojo documentation</a><span class="ts-ref-sep"> · </span><a href="https://docs.modular.com/mojo/manual/" rel="external">Mojo manual</a><!></p></div><p class="ts-ref-link"><a href="/standards/mojo">Read the full Mojo reference →</a></p></details><details id="chapter-nix" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M7.352 1.592l-1.364.002L5.32 2.75l1.557 2.713-3.137-.008-1.32 2.34H14.11l-1.353-2.332-3.192-.006-2.214-3.865zm6.175 0l-2.687.025 5.846 10.127 1.341-2.34-1.59-2.765 2.24-3.85-.683-1.182h-1.336l-1.57 2.705-1.56-2.72zm6.887 4.195l-5.846 10.125 2.696-.008 1.601-2.76 4.453.016.682-1.183-.666-1.157-3.13-.008L21.778 8.1l-1.365-2.313zM9.432 8.086l-2.696.008-1.601 2.76-4.453-.016L0 12.02l.666 1.157 3.13.008-1.575 2.71 1.365 2.315L9.432 8.086zM7.33 12.25l-.006.01-.002-.004-1.342 2.34 1.59 2.765-2.24 3.85.684 1.182H7.35l.004-.006h.001l1.567-2.698 1.558 2.72 2.688-.026-.004-.006h.01L7.33 12.25zm2.55 3.93l1.354 2.332 3.192.006 2.215 3.865 1.363-.002.668-1.156-1.557-2.713 3.137.008 1.32-2.34H9.881Z"/></g></svg><span class="ts-lang">Nix</span><span class="ts-headline">Safety-first Nix — pure evaluation, explicit inputs, and pinned sources, validated by a pinned toolchain.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style Nix</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to Nix expressions. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/nix" rel="noopener noreferrer">references/TIGER_STYLE_NIX.md</a>; this file is
+the operational core. When the two disagree, the full guide wins.
+Rules the Lua template covers but Nix lacks (async callbacks, OS handles)
+are omitted rather than invented.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Determine the Nix language version, evaluator/CLI version, Nixpkgs
+revision, module system, and target system. Declare <code>nix-command</code> and
+<code>flakes</code> when a project uses them; never assume them silently.</li>
+<li>Lay the module out top-to-bottom: header/purpose, pinned inputs, small
+<code>let</code> bindings with explicit names, pure expression logic first,
+derivations / modules / flake outputs after. Keep reusable pure logic
+separate from derivations and modules.</li>
+<li>Validate external input with <code>{ ok = false; error = "descriptive"; }</code>;
+assert internal invariants with <code>assert cond; value</code> (one invariant per
+assert). Remember an assert only fires when that expression evaluates.</li>
+<li>Bound everything with named constants (<code>itemCountMax</code>, <code>totalMax</code>):
+list lengths, nesting depth, byte sizes, jobs, attempts.</li>
+<li>Review against the checklist below before calling the code done.</li>
+<li>Validate with the pinned toolchain per the guide's recipes:
+<code>nixfmt --check</code>, <code>statix check .</code>, <code>deadnix --fail .</code>; for flake
+projects <code>nix flake check --no-write-lock-file</code> once their declared
+experimental features are enabled.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every function answers: permitted inputs, rejected
+inputs, max work, which derivations/builds/activation effects it selects,
+and failure behavior.</li>
+<li><strong>Assertions are for programmer errors and invariants</strong>, never for
+expected invalid configuration. For that, return a tagged
+<code>{ ok = false; error = ...; }</code> or <code>throw</code> with context at the boundary.
+Force the values needed to establish a contract — shallow success proves
+nothing.</li>
+<li><strong>Bound everything.</strong> No unbounded fold, no recursion over
+attacker-controlled depth. Retry budgets are named constants and require
+an idempotent operation.</li>
+<li><strong>Control flow:</strong> prefer finite transforms over recursive traversal of
+external data. Guard a length bound before a fold, make per-element work
+explicit, avoid repeated list concatenation in folds.</li>
+<li><strong>Absence/null/false discipline:</strong> absence, <code>null</code>, <code>false</code>, <code>[]</code>, and
+<code>{}</code> are different states. Never <code>attrs.value or fallback</code> when <code>false</code>
+or <code>null</code> is valid — check <code>attrs ? value</code> explicitly. Do not confuse
+module option merging with ordinary <code>or</code>.</li>
+<li><strong>Laziness discipline:</strong> producing an attrset is not proof its fields
+evaluated. Document laziness/strictness boundaries; force at deliberate
+boundaries with <code>builtins.deepSeq</code> over bounded values only. Prefer
+<code>foldl'</code>; remember it is strict only to weak head normal form.</li>
+<li><strong>Names are <code>camelCase</code> with units last:</strong> <code>payloadSizeBytes</code>,
+<code>itemCountMax</code>, <code>totalMax</code>. Use conventional Nixpkgs names where
+interoperating (<code>pname</code>, <code>version</code>, <code>nativeBuildInputs</code>, <code>meta</code>). No
+near-duplicate aliases of well-known attributes.</li>
+<li><strong>Formatting:</strong> 2-space indent, max 100 columns, nixfmt from the pinned
+dev environment (record its version/interface). Deterministic formatter
+output wins over manual wrapping; never force Lua's four spaces onto Nix.</li>
+<li><strong>Functions:</strong> explicit argument sets with documented required/optional
+fields; reject unknown arguments for narrow configuration. Ordinary
+functions stay near or below 70 lines. Keep policy validation separate
+from derivation building.</li>
+<li><strong>Scope:</strong> keep <code>let</code> scopes small; no broad <code>with</code> scopes that hide
+identifier origins. <code>rec</code> is a semantic tool, not a default. Pass the
+package set and system intentionally — no floating <code>&lt;nixpkgs&gt;</code> in
+reproducible code.</li>
+<li><strong>State:</strong> expressions do not mutate, but evaluation selects builds and
+activation effects. Make configuration changes as new values and review
+the generated plan before applying; avoid recursive attrsets when
+explicit dependencies suffice.</li>
+<li><strong>Security:</strong> never interpolate secrets into strings that become store
+paths, derivations, generated files, or logs — runtime secrets belong to
+a separately reviewed mechanism. Treat substituters, signing keys, and
+fetchers as trust boundaries; never disable the sandbox to make a build
+pass.</li>
+<li><strong>Shells and filesystem:</strong> <code>buildPhase</code> is a shell boundary — fixed
+commands plus <code>lib.escapeShellArg</code>/<code>lib.escapeShellArgs</code>; escape Nix
+interpolation separately for literal shell <code>${...}</code>. A Nix path value is
+not a runtime-path string; interpolating a path copies content into the
+store, so filter sources deliberately.</li>
+<li><strong>Determinism:</strong> pin source revisions and hashes; commit a reviewed flake
+lock; use explicit systems. Pure evaluation is not proof of a
+deterministic build.</li>
+<li><strong>Comments explain why</strong>, not what. Document argument types,
+laziness/strictness boundaries, system assumptions, store exposure, and
+derivation side effects. Module options need description, example, type,
+and merge policy.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>Nix you produce must: evaluate cleanly under the declared Nix
+version, document argument sets on functions, assert its invariants, return
+tagged <code>{ ok = false; error = ...; }</code> on expected invalid input, bound all
+folds/traversals with named constants, stay near ≤70 lines per function and
+≤100 columns, format clean with the pinned nixfmt, and pass the review
+checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+Language/evaluator/Nixpkgs/module-system/target explicit; experimental features declared.</li>
+<li><input disabled="" type="checkbox">
+External input validated with tagged results; internal invariants asserted and forced where the contract needs it.</li>
+<li><input disabled="" type="checkbox">
+All folds/traversals bounded by named constants; no unbounded recursion over external data.</li>
+<li><input disabled="" type="checkbox">
+Absent vs <code>null</code> vs <code>false</code> vs <code>[]</code> vs <code>{}</code> deliberate; no <code>or</code> default clobbers a valid value.</li>
+<li><input disabled="" type="checkbox">
+Laziness/strictness boundaries documented; <code>deepSeq</code> used on bounded values only.</li>
+<li><input disabled="" type="checkbox">
+Names: Nixpkgs conventions where interoperating, <code>camelCase</code> with units for locals.</li>
+<li><input disabled="" type="checkbox">
+No secrets in store paths/derivations/logs; shell args escaped; sources filtered.</li>
+<li><input disabled="" type="checkbox">
+Dependencies pinned with hashes; flake lock committed; sandbox intact.</li>
+<li><input disabled="" type="checkbox">
+Functions ≤ ~70 lines, lines ≤ 100 cols, nixfmt-clean, comments explain intent.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://nixos.org/manual/nix/stable/" rel="external">Nix manual</a><span class="ts-ref-sep"> · </span><a href="https://nixos.org/manual/nixpkgs/stable/" rel="external">Nixpkgs manual</a><span class="ts-ref-sep"> · </span><a href="https://nix.dev/" rel="external">nix.dev</a><!></p></div><p class="ts-ref-link"><a href="/standards/nix">Read the full Nix reference →</a></p></details><details id="chapter-odin" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.25,13.25) scale(0.0827)"><g transform="matrix(0.23131,0,0,0.231311,-26.4611,-156.862)"><path fill="url(#ts-icon-grad)" fill-rule="evenodd" clip-rule="evenodd" d="M430.516,1595.76C413.94,1584.38 400.839,1573.36 400.839,1573.36L827.125,835.012C827.125,835.012 844.672,841.52 859.166,848.469C877.436,857.226 892.569,865.763 892.569,865.763C1099.2,985.063 1170.11,1249.68 1050.81,1456.31C931.507,1662.95 666.89,1733.85 460.256,1614.55C460.256,1614.55 445.783,1606.23 430.516,1595.76ZM856.543,928.162L496.282,1552.15C668.477,1651.57 888.991,1592.48 988.408,1420.29C1087.82,1248.09 1028.74,1027.58 856.543,928.162ZM321.659,1487.36C307.172,1466.38 302.015,1456.32 302.015,1456.32C227.54,1326.96 222.078,1162.46 302.018,1024C381.958,885.54 527.146,808.023 676.415,807.839C676.415,807.839 696.568,807.787 713.348,809.394C738.628,811.816 755.435,815.078 755.435,815.078L347.771,1521.17C347.771,1521.17 338.1,1511.16 321.659,1487.36ZM633.291,882.532C524.653,895.735 423.297,958.044 364.417,1060.03C305.537,1162.01 302.255,1280.94 345.139,1381.63L633.291,882.532Z"/></g></g></svg><span class="ts-lang">Odin</span><span class="ts-headline">Safety-first Odin — explicit allocators on every procedure, typed error returns, and contracts that state ownership and failure behavior.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style Odin</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to Odin code. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/odin" rel="noopener noreferrer">references/TIGER_STYLE_ODIN.md</a>; this file
+is the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Pin the exact compiler release and inspect its target list and help
+output before claiming any deployment target. A CPU architecture is
+not a deployment target: record OS, ABI, object format, libc, minimum
+SDK/runtime, native libraries, and packaging separately.</li>
+<li>Lay the package out top-to-bottom: purpose, public contract (types,
+entry procedures, allocator expectations), then private machinery.</li>
+<li>Make allocators explicit. Every procedure that allocates answers:
+which allocator, who frees, and what happens on allocator failure.</li>
+<li>Validate external input with ordinary control flow returning a typed
+error; assert facts a correct implementation already established.</li>
+<li>Review against the checklist below before calling the code done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> For every important procedure, a reviewer must be
+able to identify permitted inputs, maximum work, valid state, resource
+owner, mutation point, failure behavior, and evidence. Avoid implicit
+conventions that require reading the whole program to establish one
+invariant.</li>
+<li><strong>Odin gives control, not proofs.</strong> There are no Rust-style
+compile-time ownership proofs. Pointers, aliases, foreign data,
+manual lifetime management, and concurrent access require deliberate
+review. Never call code "memory-safe" merely because it compiles or
+keeps bounds checks enabled.</li>
+<li><strong>Bound everything.</strong> No unbounded loops, retries, queues, or growth.
+Name limits with units (<code>input_bytes_max</code>, <code>retry_count</code>,
+<code>queue_capacity</code>, <code>deadline</code>). Prefer simple data and shallow control
+flow; a fixed buffer, explicit loop, or dedicated arena can make an
+invariant clearer, but is not automatically superior — choose by the
+workload's limits, failure policy, and resource lifetime.</li>
+<li><strong>Allocator discipline.</strong> Default to explicit context allocators;
+never silently switch allocators mid-operation. Temporary arenas have
+documented lifetimes. Allocation failure is an expected error, not an
+assertion — handle it on every path that can allocate.</li>
+<li><strong>Concurrency.</strong> Document the threading model, shared-state protocol,
+and lock ordering. Never hold a lock across a blocking call without a
+stated reason and bound. Own thread/task handles; cancellation follows
+a documented policy; stale completions cannot publish.</li>
+<li><strong>Foreign data is untrusted.</strong> C pointers, loaded files, network
+buffers, and plugin inputs are validated before use: lengths, tags,
+versions, and provenance checked with explicit code, not assumed from
+the producer.</li>
+<li><strong>Deployment honesty.</strong> Linux x86-64 is the baseline native lane;
+every other target needs its own evidence (ARM64 libraries and board
+tests, MSVC/SDK compatibility for Windows, signing for Apple). Do not
+infer Android from Linux ARM64 or iOS from macOS ARM64. Prototype and
+validate the entire pipeline before committing a product to a
+conditional target. A phone can consume an Odin service through the
+same versioned API as a desktop client.</li>
+<li><strong>Exceptions record the rule, need, affected targets, owner,
+compensating check, and removal condition.</strong> No blanket "performance"
+waiver for bounds checks, allocator errors, authentication, or
+release testing.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>Odin you produce must: compile on the pinned compiler with
+diagnostics at full strength, carry doc comments on public procedures
+stating contract, allocator expectations, and bounds, return typed
+errors on expected failures, assert internal invariants, bound all
+work/queues/retries/memory, make every allocation's owner and failure
+path explicit, record the deployment target evidence, and pass the
+review checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+External input validated before allocation, indexing, and mutation.</li>
+<li><input disabled="" type="checkbox">
+Every allocation names its allocator, owner, free path, and failure behavior.</li>
+<li><input disabled="" type="checkbox">
+Pointers, aliases, lifetimes, and foreign data reviewed as untrusted until proven.</li>
+<li><input disabled="" type="checkbox">
+Work, queues, memory, retries, and time have explicit budgets.</li>
+<li><input disabled="" type="checkbox">
+Errors preserve failure and cause; assertions enforce established invariants.</li>
+<li><input disabled="" type="checkbox">
+Concurrency model, lock ordering, and cancellation policy documented.</li>
+<li><input disabled="" type="checkbox">
+No code called "memory-safe" without the review to back it.</li>
+<li><input disabled="" type="checkbox">
+Deployment target recorded as OS+CPU+ABI+libc+SDK+packaging with evidence.</li>
+<li><input disabled="" type="checkbox">
+Logs, argv, and subprocess environments expose no secrets.</li>
+<li><input disabled="" type="checkbox">
+Toolchain and dependency changes received execution-trust review.</li>
+<li><input disabled="" type="checkbox">
+Performance claims include measurements and their environment.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://odin-lang.org/" rel="external">Odin</a><span class="ts-ref-sep"> · </span><a href="https://odin-lang.org/docs/overview/" rel="external">Odin language overview</a><!></p></div><p class="ts-ref-link"><a href="/standards/odin">Read the full Odin reference →</a></p></details><details id="chapter-php" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(12.75,12.75) scale(0.9375)"><path fill="url(#ts-icon-grad)" d="M7.01 10.207h-.944l-.515 2.648h.838c.556 0 .97-.105 1.242-.314.272-.21.455-.559.55-1.049.092-.47.05-.802-.124-.995-.175-.193-.523-.29-1.047-.29zM12 5.688C5.373 5.688 0 8.514 0 12s5.373 6.313 12 6.313S24 15.486 24 12c0-3.486-5.373-6.312-12-6.312zm-3.26 7.451c-.261.25-.575.438-.917.551-.336.108-.765.164-1.285.164H5.357l-.327 1.681H3.652l1.23-6.326h2.65c.797 0 1.378.209 1.744.628.366.418.476 1.002.33 1.752a2.836 2.836 0 0 1-.305.847c-.143.255-.33.49-.561.703zm4.024.715l.543-2.799c.063-.318.039-.536-.068-.651-.107-.116-.336-.174-.687-.174H11.46l-.704 3.625H9.388l1.23-6.327h1.367l-.327 1.682h1.218c.767 0 1.295.134 1.586.401s.378.7.263 1.299l-.572 2.944h-1.389zm7.597-2.265a2.782 2.782 0 0 1-.305.847c-.143.255-.33.49-.561.703a2.44 2.44 0 0 1-.917.551c-.336.108-.765.164-1.286.164h-1.18l-.327 1.682h-1.378l1.23-6.326h2.649c.797 0 1.378.209 1.744.628.366.417.477 1.001.331 1.751zM17.766 10.207h-.943l-.516 2.648h.838c.557 0 .971-.105 1.242-.314.272-.21.455-.559.551-1.049.092-.47.049-.802-.125-.995s-.524-.29-1.047-.29z"/></g></svg><span class="ts-lang">PHP</span><span class="ts-headline">Safety-first PHP — strict_types everywhere, domain exceptions for input, identity comparisons on untrusted values, and validation surviving production settings.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style PHP</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to PHP code. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/php" rel="noopener noreferrer">references/TIGER_STYLE_PHP.md</a>; this
+file is the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Declare the SAPI and runtime up front (CLI vs FPM, PHP 8.3+ target,
+opcache/JIT settings). Never assume request isolation holds for a
+long-running worker — put SAPI-specific behavior behind an explicit
+boundary. Type declarations are dev checks, not runtime validation of
+untrusted input.</li>
+<li>Every file opens with <code>declare(strict_types=1);</code>. Lay code out
+top-to-bottom: namespace, imports, class/interface docblock, constants,
+constructor with promoted properties, public methods, private helpers.
+PSR-4 autoloading via Composer; including a file must not start
+sessions, open connections, or emit output.</li>
+<li>Validate external input by throwing a precise domain exception;
+<code>assert()</code> only for programmer invariants — remember
+<code>zend.assertions=-1</code> strips assertions in production, so external
+rejection must survive it. Never use <code>==</code> on untrusted values; <code>===</code>
+always.</li>
+<li>Bound everything with named <code>UPPER_SNAKE_CASE</code> class constants: input
+bytes, item counts, nesting depth, retries, captured output.</li>
+<li>Review against the checklist below before calling the code done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every function answers: permitted inputs, rejected
+inputs, max work, what state changes, who owns each resource, failure
+behavior. State whether failure leaves state unchanged or partial.</li>
+<li><strong>Errors:</strong> use domain exception classes consistently per boundary;
+catch only failures the layer can interpret. Chain with
+<code>throw new DomainException(..., previous: $e)</code>. Never use <code>@</code> error
+suppression — a silenced failure is a hidden failure. No authorization
+or mutation inside <code>assert()</code>.</li>
+<li><strong>Strict equality.</strong> <code>==</code> performs type juggling (<code>"0" == false</code>,
+<code>"1e3" == 1000</code>); it is banned at trust boundaries. Use <code>===</code>/<code>!==</code>.
+<code>empty()</code> conflates <code>null</code>, <code>false</code>, <code>0</code>, <code>""</code>, <code>"0"</code>, <code>[]</code> — test
+<code>=== null</code> explicitly when absence is the question.</li>
+<li><strong>Bound everything.</strong> No unbounded <code>file_get_contents</code> on remote URLs,
+<code>iterator_to_array</code>, or retry. Retries need an idempotent operation, a
+shared deadline, bounded backoff, and an injected jitter source.</li>
+<li><strong>Superglobals are untrusted input.</strong> <code>$_GET</code>, <code>$_POST</code>, <code>$_COOKIE</code>,
+<code>$_SERVER</code>, <code>$_FILES</code> are attacker-controlled bytes. Read them once at
+the boundary through a validated request object; never index them deep
+in business logic.</li>
+<li><strong>Serialization:</strong> never <code>unserialize()</code> untrusted bytes (object
+injection); prefer JSON with schema validation, or pass
+<code>['allowed_classes' =&gt; false]</code>. Never <code>eval()</code> external text.</li>
+<li><strong>Database:</strong> PDO with real prepared statements
+(<code>ATTR_EMULATE_PREPARES =&gt; false</code>); never interpolate values into SQL.</li>
+<li><strong>Shell:</strong> every <code>proc_open</code>/<code>exec</code> call gets an explicit argv array,
+cwd, env, deadline, and output bounds; escape with <code>escapeshellarg()</code>.
+Distinguish exit status, signal, timeout, and launch failure.</li>
+<li><strong>Includes:</strong> never <code>include</code>/<code>require</code> a path built from user input
+(LFI). Autoload via Composer PSR-4; allowlist any dynamic class
+resolution.</li>
+<li><strong>State:</strong> no mutable globals or static caches holding request data in
+long-running processes (workers, RoadRunner, FrankenPHP); the
+shared-nothing request model does not hold there. Inject dependencies;
+construct per request or prove reuse is safe.</li>
+<li><strong>Concurrency:</strong> PHP is shared-nothing per request; <code>Fiber</code> (8.1+) is
+cooperative, not parallel. Bound fiber counts; never assume ordering
+across fibers without explicit synchronization.</li>
+<li><strong>Names:</strong> <code>camelCase</code> methods/variables, <code>PascalCase</code> classes,
+<code>UPPER_SNAKE_CASE</code> constants, units in names (<code>$payloadSizeBytes</code>).
+Typed properties everywhere; <code>readonly</code> where mutation is not part of
+the contract. No <code>mixed</code> to silence diagnostics.</li>
+<li><strong>Formatting:</strong> 4-space indent, 120 columns, one configured formatter —
+php-cs-fixer with PSR-12 (or Laravel Pint). Stable import ordering, no
+competing formatters in sequence. Pin formatter and analyzer versions.</li>
+<li><strong>Functions:</strong> ordinary methods stay near or below 70 lines. Named
+arguments for policy flags instead of positional booleans. Separate
+decoding, validation, computation, and I/O; return a stable shape for
+similar errors.</li>
+<li><strong>Resources:</strong> one clear owner per handle, lock, transaction, process.
+<code>try/finally</code> for cleanup; register cleanup as acquisition succeeds.
+Never rely on destructors for timely release.</li>
+<li><strong>Determinism:</strong> sort canonical keys before serializing; never let
+array-order or hash iteration define a wire format. Inject clocks and
+randomness; <code>random_bytes</code>/<code>random_int</code> for tokens.</li>
+<li><strong>Comments explain why</strong>, not what. Docblocks carry the public
+contract: units, accepted types, thrown exceptions, side effects.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>PHP you produce must: open with <code>declare(strict_types=1);</code>,
+type every property/parameter/return, throw precise domain exceptions on
+expected failures, assert only internal invariants (valid with
+<code>zend.assertions=-1</code>), use <code>===</code> at trust boundaries, bound all
+input/loops/retries/output with named constants, read superglobals once
+at the boundary, use real prepared statements, stay within 120 columns
+and ~70 lines per method, and pass the review checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+<code>declare(strict_types=1);</code> present; all types declared, no <code>mixed</code>
+escapes.</li>
+<li><input disabled="" type="checkbox">
+External input validated by explicit throw; invariants asserted
+(and valid with assertions disabled).</li>
+<li><input disabled="" type="checkbox">
+<code>===</code> at every trust boundary; no <code>==</code>, no <code>empty()</code> for
+absence checks.</li>
+<li><input disabled="" type="checkbox">
+All input sizes, loops, retries, output captures bounded by named
+constants.</li>
+<li><input disabled="" type="checkbox">
+<code>null</code> vs <code>false</code>/<code>0</code>/<code>""</code> semantics deliberate.</li>
+<li><input disabled="" type="checkbox">
+Superglobals read once at the boundary into a validated object.</li>
+<li><input disabled="" type="checkbox">
+No <code>unserialize</code>/<code>eval</code> on untrusted data; no user-controlled
+include paths.</li>
+<li><input disabled="" type="checkbox">
+PDO real prepares; shell calls use argv form with timeout and
+cleanup.</li>
+<li><input disabled="" type="checkbox">
+Every resource has one owner; cleanup runs on failure paths.</li>
+<li><input disabled="" type="checkbox">
+Deterministic output where persisted or tested.</li>
+<li><input disabled="" type="checkbox">
+Methods ≤ ~70 lines, lines ≤ 120 cols, one formatter
+(php-cs-fixer PSR-12 or Pint).</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://www.php.net/manual/en/" rel="external">PHP manual</a><span class="ts-ref-sep"> · </span><a href="https://www.php-fig.org/psr/psr-12/" rel="external">PSR-12 coding style</a><!></p></div><p class="ts-ref-link"><a href="/standards/php">Read the full PHP reference →</a></p></details><details id="chapter-python" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.21,13.27) scale(0.1955)"><path fill="#5B8CFF" d="M55.023-0.077c-25.971,0-26.25,10.081-26.25,12.156c0,3.148,0,12.594,0,12.594h26.75v3.781 c0,0-27.852,0-37.375,0c-7.949,0-17.938,4.833-17.938,26.25c0,19.673,7.792,27.281,15.656,27.281c2.335,0,9.344,0,9.344,0 s0-9.765,0-13.125c0-5.491,2.721-15.656,15.406-15.656c15.91,0,19.971,0,26.531,0c3.902,0,14.906-1.696,14.906-14.406 c0-13.452,0-17.89,0-24.219C82.054,11.426,81.515-0.077,55.023-0.077z M40.273,8.392c2.662,0,4.813,2.15,4.813,4.813 c0,2.661-2.151,4.813-4.813,4.813s-4.813-2.151-4.813-4.813C35.46,10.542,37.611,8.392,40.273,8.392z"/><path fill="#C9A227" d="M55.397,109.923c25.959,0,26.282-10.271,26.282-12.156c0-3.148,0-12.594,0-12.594H54.897v-3.781 c0,0,28.032,0,37.375,0c8.009,0,17.938-4.954,17.938-26.25c0-23.322-10.538-27.281-15.656-27.281c-2.336,0-9.344,0-9.344,0 s0,10.216,0,13.125c0,5.491-2.631,15.656-15.406,15.656c-15.91,0-19.476,0-26.532,0c-3.892,0-14.906,1.896-14.906,14.406 c0,14.475,0,18.265,0,24.219C28.366,100.497,31.562,109.923,55.397,109.923z M70.148,101.454c-2.662,0-4.813-2.151-4.813-4.813 s2.15-4.813,4.813-4.813c2.661,0,4.813,2.151,4.813,4.813S72.809,101.454,70.148,101.454z"/></g></svg><span class="ts-lang">Python</span><span class="ts-headline">Safety-first Python — typed signatures, precise domain exceptions, bounded I/O and retries, and validation that survives python -O.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style Python</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to Python code. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/python" rel="noopener noreferrer">references/TIGER_STYLE_PYTHON.md</a>; this
+file is the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Declare the interpreter (CPython 3.12+ target) and platform up front.
+Never assume the GIL, reference counting, or a particular ABI — put
+runtime-specific behavior (3.14 free-threading, OS adapters) behind an
+explicit boundary. Type hints are dev checks, not runtime validation.</li>
+<li>Lay the module out top-to-bottom: docstring/purpose, public types and
+constants, private validation helpers, leaf logic, orchestration,
+explicit <code>main()</code> with <code>if __name__ == "__main__":</code>. Keep
+<code>__init__.py</code> light; imports must not start threads or touch services.</li>
+<li>Validate external input by raising a precise domain exception (e.g.
+<code>ValidationError</code>); assert only programmer invariants — remember
+<code>python -O</code> strips <code>assert</code>, so external rejection must survive it.</li>
+<li>Bound everything with named <code>UPPER_SNAKE_CASE</code> constants: input bytes,
+item counts, nesting depth, retries, queues, captured output.</li>
+<li>Review against the checklist below before calling the code done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every function answers: permitted inputs, rejected
+inputs, max work, what state changes, who owns each resource, failure
+behavior. State whether failure leaves state unchanged or partial.</li>
+<li><strong>Errors:</strong> use domain exception classes (or one explicit result type)
+consistently per boundary; catch only failures the layer can interpret.
+Add context with <code>raise DomainError(...) from exc</code>. Never <code>except BaseException: pass</code> — interrupts and cancellation must propagate.
+No authorization or mutation inside <code>assert</code>.</li>
+<li><strong>Bound everything.</strong> No unbounded <code>list(iterator)</code>, task creation, or
+retry. Retries need an idempotent operation, a shared deadline, bounded
+backoff, and an injected jitter source.</li>
+<li><strong>Control flow:</strong> early returns for invalid cases, ordinary loops for
+stateful work. Comprehensions only for simple transforms of already
+bounded collections; no nested comprehensions with hidden effects.</li>
+<li><strong>Absence discipline:</strong> <code>value is None</code>, never <code>value or default</code> when
+<code>False</code>/<code>0</code> is valid. Use a sentinel to distinguish omitted from
+explicit <code>None</code>; never use mutable default arguments.</li>
+<li><strong>Names:</strong> <code>snake_case</code> functions/variables, <code>PascalCase</code> classes,
+<code>UPPER_SNAKE_CASE</code> constants, units in names (<code>payload_size_bytes</code>,
+<code>deadline_monotonic_s</code>). Leading underscore for nonpublic; never invent
+dunder methods.</li>
+<li><strong>Type hints:</strong> annotate public functions; prefer <code>Protocol</code> over broad
+<code>object</code>. Hints describe real values — no <code>Any</code>/<code>cast</code> to silence
+diagnostics, and never an unchecked cast after an annotation. Decide
+deliberately whether <code>bool</code> counts as <code>int</code> (prefer exact <code>type(x) is int</code> at strict boundaries).</li>
+<li><strong>Formatting:</strong> 4-space indent, 100 columns, one configured formatter —
+Ruff's (<code>[tool.ruff] target-version = "py312"</code>, <code>line-length = 100</code>).
+Stable import ordering, no competing formatters in sequence. Pin
+formatter and type-checker versions.</li>
+<li><strong>Functions:</strong> ordinary functions stay near or below 70 lines. Use
+keyword-only arguments for policy flags instead of positional booleans.
+Separate decoding, validation, computation, and I/O; return a stable
+shape for similar errors.</li>
+<li><strong>Resources:</strong> one clear owner per file, lock, transaction, subprocess.
+Use context managers (<code>ExitStack</code>/<code>AsyncExitStack</code> for variable counts);
+register cleanup as acquisition succeeds. Never rely on <code>__del__</code>;
+never return truthy from <code>__exit__</code> by accident.</li>
+<li><strong>Security:</strong> never <code>pickle.loads</code> untrusted bytes, <code>eval</code>/<code>exec</code>
+external text, or import from untrusted paths. Parameterized SQL, argv
+arrays with <code>shell=False</code>, validated URL schemes. A venv is not a
+sandbox.</li>
+<li><strong>Processes:</strong> every <code>subprocess</code> call gets explicit argv, cwd, env,
+deadline, and output bounds; a timeout has a cleanup owner that stops,
+drains, and reaps. Distinguish exit status, signal, timeout, and launch
+failure.</li>
+<li><strong>Concurrency:</strong> <code>asyncio.TaskGroup</code> for related tasks; bound admission
+before creating tasks. Re-check state after every <code>await</code>; clean up in
+<code>finally</code> and re-raise <code>CancelledError</code>. Use processes for killable
+untrusted computation.</li>
+<li><strong>Determinism:</strong> sort canonical keys before serializing; never let set
+iteration order define a wire format. Inject clocks and randomness; use
+<code>secrets</code> for tokens, monotonic clocks for deadlines.</li>
+<li><strong>Comments explain why</strong>, not what. Docstrings carry the public
+contract: units, accepted types, raised exceptions, side effects,
+cancellation behavior.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>Python you produce must: run under <code>python</code> and <code>python -O</code>
+identically, carry type hints on public functions, raise precise domain
+exceptions on expected failures, assert only internal invariants, bound
+all input/loops/retries/queues with named constants, close every resource
+via a context manager, stay within 100 columns and ~70 lines per
+function, and pass the review checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+External input validated by explicit raise; invariants asserted (and
+valid under <code>-O</code>).</li>
+<li><input disabled="" type="checkbox">
+All input sizes, loops, retries, queues, output captures bounded by
+named constants.</li>
+<li><input disabled="" type="checkbox">
+<code>None</code> vs <code>False</code>/<code>0</code> semantics deliberate; no mutable default args.</li>
+<li><input disabled="" type="checkbox">
+Names explicit with units; type hints real, no <code>Any</code>/<code>cast</code> escapes.</li>
+<li><input disabled="" type="checkbox">
+Every resource has one owner; cleanup runs on failure paths.</li>
+<li><input disabled="" type="checkbox">
+No <code>pickle</code>/<code>eval</code> of untrusted data; subprocess uses argv form with
+timeout and cleanup owner.</li>
+<li><input disabled="" type="checkbox">
+Async code re-checks state after <code>await</code>; cancellation propagates.</li>
+<li><input disabled="" type="checkbox">
+Output deterministic where persisted or tested; no set-order reliance.</li>
+<li><input disabled="" type="checkbox">
+Functions ≤ ~70 lines, lines ≤ 100 cols, one formatter (Ruff).</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://docs.python.org/3/" rel="external">Python documentation</a><span class="ts-ref-sep"> · </span><a href="https://peps.python.org/pep-0008/" rel="external">PEP 8</a><!></p></div><p class="ts-ref-link"><a href="/standards/python">Read the full Python reference →</a></p></details><details id="chapter-rust" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M23.8346 11.7033l-1.0073-.6236a13.7268 13.7268 0 00-.0283-.2936l.8656-.8069a.3483.3483 0 00-.1154-.578l-1.1066-.414a8.4958 8.4958 0 00-.087-.2856l.6904-.9587a.3462.3462 0 00-.2257-.5446l-1.1663-.1894a9.3574 9.3574 0 00-.1407-.2622l.49-1.0761a.3437.3437 0 00-.0274-.3361.3486.3486 0 00-.3006-.154l-1.1845.0416a6.7444 6.7444 0 00-.1873-.2268l.2723-1.153a.3472.3472 0 00-.417-.4172l-1.1532.2724a14.0183 14.0183 0 00-.2278-.1873l.0415-1.1845a.3442.3442 0 00-.49-.328l-1.076.491c-.0872-.0476-.1742-.0952-.2623-.1407l-.1903-1.1673A.3483.3483 0 0016.256.955l-.9597.6905a8.4867 8.4867 0 00-.2855-.086l-.414-1.1066a.3483.3483 0 00-.5781-.1154l-.8069.8666a9.2936 9.2936 0 00-.2936-.0284L12.2946.1683a.3462.3462 0 00-.5892 0l-.6236 1.0073a13.7383 13.7383 0 00-.2936.0284L9.9803.3374a.3462.3462 0 00-.578.1154l-.4141 1.1065c-.0962.0274-.1903.0567-.2855.086L7.744.955a.3483.3483 0 00-.5447.2258L7.009 2.348a9.3574 9.3574 0 00-.2622.1407l-1.0762-.491a.3462.3462 0 00-.49.328l.0416 1.1845a7.9826 7.9826 0 00-.2278.1873L3.8413 3.425a.3472.3472 0 00-.4171.4171l.2713 1.1531c-.0628.075-.1255.1509-.1863.2268l-1.1845-.0415a.3462.3462 0 00-.328.49l.491 1.0761a9.167 9.167 0 00-.1407.2622l-1.1662.1894a.3483.3483 0 00-.2258.5446l.6904.9587a13.303 13.303 0 00-.087.2855l-1.1065.414a.3483.3483 0 00-.1155.5781l.8656.807a9.2936 9.2936 0 00-.0283.2935l-1.0073.6236a.3442.3442 0 000 .5892l1.0073.6236c.008.0982.0182.1964.0283.2936l-.8656.8079a.3462.3462 0 00.1155.578l1.1065.4141c.0273.0962.0567.1914.087.2855l-.6904.9587a.3452.3452 0 00.2268.5447l1.1662.1893c.0456.088.0922.1751.1408.2622l-.491 1.0762a.3462.3462 0 00.328.49l1.1834-.0415c.0618.0769.1235.1528.1873.2277l-.2713 1.1541a.3462.3462 0 00.4171.4161l1.153-.2713c.075.0638.151.1255.2279.1863l-.0415 1.1845a.3442.3442 0 00.49.327l1.0761-.49c.087.0486.1741.0951.2622.1407l.1903 1.1662a.3483.3483 0 00.5447.2268l.9587-.6904a9.299 9.299 0 00.2855.087l.414 1.1066a.3452.3452 0 00.5781.1154l.8079-.8656c.0972.0111.1954.0203.2936.0294l.6236 1.0073a.3472.3472 0 00.5892 0l.6236-1.0073c.0982-.0091.1964-.0183.2936-.0294l.8069.8656a.3483.3483 0 00.578-.1154l.4141-1.1066a8.4626 8.4626 0 00.2855-.087l.9587.6904a.3452.3452 0 00.5447-.2268l.1903-1.1662c.088-.0456.1751-.0931.2622-.1407l1.0762.49a.3472.3472 0 00.49-.327l-.0415-1.1845a6.7267 6.7267 0 00.2267-.1863l1.1531.2713a.3472.3472 0 00.4171-.416l-.2713-1.1542c.0628-.0749.1255-.1508.1863-.2278l1.1845.0415a.3442.3442 0 00.328-.49l-.49-1.076c.0475-.0872.0951-.1742.1407-.2623l1.1662-.1893a.3483.3483 0 00.2258-.5447l-.6904-.9587.087-.2855 1.1066-.414a.3462.3462 0 00.1154-.5781l-.8656-.8079c.0101-.0972.0202-.1954.0283-.2936l1.0073-.6236a.3442.3442 0 000-.5892zm-6.7413 8.3551a.7138.7138 0 01.2986-1.396.714.714 0 11-.2997 1.396zm-.3422-2.3142a.649.649 0 00-.7715.5l-.3573 1.6685c-1.1035.501-2.3285.7795-3.6193.7795a8.7368 8.7368 0 01-3.6951-.814l-.3574-1.6684a.648.648 0 00-.7714-.499l-1.473.3158a8.7216 8.7216 0 01-.7613-.898h7.1676c.081 0 .1356-.0141.1356-.088v-2.536c0-.074-.0536-.0881-.1356-.0881h-2.0966v-1.6077h2.2677c.2065 0 1.1065.0587 1.394 1.2088.0901.3533.2875 1.5044.4232 1.8729.1346.413.6833 1.2381 1.2685 1.2381h3.5716a.7492.7492 0 00.1296-.0131 8.7874 8.7874 0 01-.8119.9526zM6.8369 20.024a.714.714 0 11-.2997-1.396.714.714 0 01.2997 1.396zM4.1177 8.9972a.7137.7137 0 11-1.304.5791.7137.7137 0 011.304-.579zm-.8352 1.9813l1.5347-.6824a.65.65 0 00.33-.8585l-.3158-.7147h1.2432v5.6025H3.5669a8.7753 8.7753 0 01-.2834-3.348zm6.7343-.5437V8.7836h2.9601c.153 0 1.0792.1772 1.0792.8697 0 .575-.7107.7815-1.2948.7815zm10.7574 1.4862c0 .2187-.008.4363-.0243.651h-.9c-.09 0-.1265.0586-.1265.1477v.413c0 .973-.5487 1.1846-1.0296 1.2382-.4576.0517-.9648-.1913-1.0275-.4717-.2704-1.5186-.7198-1.8436-1.4305-2.4034.8817-.5599 1.799-1.386 1.799-2.4915 0-1.1936-.819-1.9458-1.3769-2.3153-.7825-.5163-1.6491-.6195-1.883-.6195H5.4682a8.7651 8.7651 0 014.907-2.7699l1.0974 1.151a.648.648 0 00.9182.0213l1.227-1.1743a8.7753 8.7753 0 016.0044 4.2762l-.8403 1.8982a.652.652 0 00.33.8585l1.6178.7188c.0283.2875.0425.577.0425.8717zm-9.3006-9.5993a.7128.7128 0 11.984 1.0316.7137.7137 0 01-.984-1.0316zm8.3389 6.71a.7107.7107 0 01.9395-.3625.7137.7137 0 11-.9405.3635z"/></g></svg><span class="ts-lang">Rust</span><span class="ts-headline">Safety-first Rust — pinned toolchain, typed errors over panics, an owner for every allocation and task, and bounds with units.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style Rust</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to Rust code. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/rust" rel="noopener noreferrer">references/TIGER_STYLE_RUST.md</a>; this file
+is the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Pin the toolchain in the project's <code>rust-toolchain.toml</code> (an exact,
+reviewed nightly date), not only in editor config. Record the active
+toolchain when terminal, editor, and CI disagree.</li>
+<li>Lay the crate out top-to-bottom: crate docs/purpose, public contract
+(types, constructors, key functions), then private machinery. Private
+first, then <code>pub(crate)</code>, then <code>pub</code> only for a real external API.</li>
+<li>Validate external input with ordinary control flow returning a typed
+error; assert facts a correct implementation already established
+(<code>assert!</code> for invariants, <code>debug_assert!</code> for expensive dev checks).</li>
+<li>Bound everything with named constants carrying units: input bytes,
+iterations, retries, queue capacity, memory, output, deadlines.</li>
+<li>Review against the checklist below before calling the code done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every substantial operation answers: accepted and
+rejected inputs, trust boundary, max work/memory/output/time, owner of
+every allocation/handle/task/subprocess, failure and cancellation
+behavior, cleanup obligations.</li>
+<li><strong>Errors vs assertions.</strong> Invalid input/config/protocol data → typed
+error with bounded context. Corrupt internal relationship → <code>assert!</code>.
+Never <code>unwrap()</code>/<code>expect()</code> on external data, I/O, locks, or
+subprocess results. Never put required mutation inside an assertion.
+Propagate with <code>?</code> where the caller owns recovery; match explicitly
+where failure changes cleanup, retry, or state. Never <code>let _ =</code> a
+<code>Result</code> unless the loss is recorded or justified as best-effort.</li>
+<li><strong>Bound everything.</strong> No unbounded loops, retries, queues, or growth.
+Name limits with units (<code>output_bytes_max</code>, <code>retry_count</code>,
+<code>queue_capacity</code>, <code>deadline</code>). Validate index ranges with checked
+arithmetic (<code>checked_sub</code>/<code>checked_add</code>) before computing an end.
+Use fixed-width integers for wire/disk formats; <code>usize</code> for native
+indexing only after checked conversion (<code>TryFrom</code>, never unchecked
+<code>as</code> on external sizes).</li>
+<li><strong>Ownership discipline.</strong> Borrow for inspection (<code>&amp;str</code>, <code>&amp;[T]</code>);
+take ownership when retaining or transferring is the contract.
+Treat <code>.clone()</code> as an explicit cost decision — cloning an <code>Arc</code>
+differs from cloning a buffer. RAII for ordinary resources; name the
+owner when work escapes a scope (task, callback, <code>Arc</code>, subprocess).</li>
+<li><strong>Unsafe policy.</strong> Default to <code>#![forbid(unsafe_code)]</code>. Where unsafe
+is genuinely required: isolate the boundary, document every safety
+obligation locally (allocation, provenance, alignment, init, bounds,
+aliasing, lifetime, thread access), consider
+<code>#![deny(unsafe_op_in_unsafe_fn)]</code>, and add adversarial tests to the
+safe wrapper. Never unwind across an FFI boundary.</li>
+<li><strong>Concurrency.</strong> Bounded queues with a documented full-queue policy
+(reject, block-to-deadline, replace-obsolete). Document lock ordering
+and the protected invariant; never hold a blocking mutex across
+<code>.await</code>. Own task handles; cancellation follows a documented policy.
+Use generation tokens so stale completions cannot publish.</li>
+<li><strong>Control flow:</strong> early returns, shallow branches, no recursion over
+attacker-controlled depth (explicit stack with a depth cap instead).
+Retries need a retryable error class, bounded attempts, a total
+deadline, and an idempotency argument.</li>
+<li><strong>Names carry domain meaning and units:</strong> <code>snake_case</code> for
+items/locals, <code>UpperCamelCase</code> for types/traits,
+<code>SCREAMING_SNAKE_CASE</code> for constants. No <code>n</code>, <code>sz</code>, <code>tmp2</code>, <code>stuff</code>.
+Prefer options structs over positional booleans.</li>
+<li><strong>Formatting:</strong> rustfmt is the mechanical authority — 4-space indent,
+100 columns, edition 2024. Ordinary functions stay near or below 70
+physical lines; split at meaningful contracts. Explicit imports; no
+wildcard imports in production modules.</li>
+<li><strong>Types and state:</strong> distinct types for distinct concepts (byte offset
+vs element count, validated vs raw config). Enums for mutually
+exclusive states. State transitions follow
+validate → prepare → commit → observe; rejected validation leaves
+published state unchanged.</li>
+<li><strong>OS boundaries.</strong> Paths are requests, not authorization — no string
+prefix checks for containment. <code>std::process::Command</code> with separate
+argv values (no implicit shell); bound and drain stdout/stderr,
+enforce deadlines, reap children. Atomic writes via temp-file +
+rename. Never log tokens or credential-bearing URLs; no secrets in
+argv.</li>
+<li><strong>Determinism:</strong> sort map keys before serializing; never depend on
+hash-map iteration order; make float-tolerance decisions explicit
+with units and a reason.</li>
+<li><strong>Comments explain why</strong>, not what. Keep rustdoc on public items
+focused on contract, bounds, and failure behavior.</li>
+<li><strong>Neovim:</strong> use the project's pinned toolchain for rust-analyzer,
+checks, formatting, and debugging alike. Helpers feeding diagnostics
+use a versioned schema with bounded records, explicit byte/char and
+indexing conventions, and buffer identity + input version to reject
+stale results.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>Rust you produce must: compile on the pinned nightly with
+warnings denied, carry doc comments on public items stating contract
+and bounds, return typed errors on expected failures, assert internal
+invariants, bound all work/queues/retries/memory, stay within 100
+columns and ~70 lines per function, and pass the review checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+External input validated before allocation, indexing, and mutation.</li>
+<li><input disabled="" type="checkbox">
+Types distinguish domain concepts; invalid states hard to construct.</li>
+<li><input disabled="" type="checkbox">
+Work, queues, memory, output, retries, and time have explicit budgets.</li>
+<li><input disabled="" type="checkbox">
+Arithmetic and conversions preserve sizes and protocol meanings.</li>
+<li><input disabled="" type="checkbox">
+Errors preserve failure and cause; assertions enforce established invariants.</li>
+<li><input disabled="" type="checkbox">
+Every resource (allocation, handle, task, subprocess) has one owner and a cleanup path.</li>
+<li><input disabled="" type="checkbox">
+Cancellation cannot publish stale results or duplicate effects silently.</li>
+<li><input disabled="" type="checkbox">
+Unsafe/FFI contracts are local, reviewed, and adversarially tested where possible.</li>
+<li><input disabled="" type="checkbox">
+Logs, argv, and subprocess environments expose no secrets.</li>
+<li><input disabled="" type="checkbox">
+Toolchain and dependency changes received execution-trust review.</li>
+<li><input disabled="" type="checkbox">
+Boundary tests and the actual supported target/feature matrix are recorded.</li>
+<li><input disabled="" type="checkbox">
+Performance claims include measurements and their environment.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://doc.rust-lang.org/book/" rel="external">The Rust Book</a><span class="ts-ref-sep"> · </span><a href="https://doc.rust-lang.org/clippy/" rel="external">Clippy documentation</a><span class="ts-ref-sep"> · </span><a href="https://rust-lang.github.io/api-guidelines/" rel="external">Rust API Guidelines</a><span class="ts-ref-sep"> · </span><a href="https://tigerstyle.dev/" rel="external">TigerStyle</a><!></p></div><p class="ts-ref-link"><a href="/standards/rust">Read the full Rust reference →</a></p></details><details id="chapter-scala" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.25,13.25) scale(0.8958)"><path fill="url(#ts-icon-grad)" d="M4.589 24c4.537 0 13.81-1.516 14.821-3v-5.729c-.957 1.408-10.284 2.912-14.821 2.912V24zM4.589 16.365c4.537 0 13.81-1.516 14.821-3V7.636c-.957 1.408-10.284 2.912-14.821 2.912v5.817zM4.589 8.729c4.537 0 13.81-1.516 14.821-3V0C18.453 1.408 9.126 2.912 4.589 2.912v5.817z"/></g></svg><span class="ts-lang">Scala</span><span class="ts-headline">Safety-first Scala — total functions over ADTs, input parsed into validated domain values, effect discipline, and bounded executors and queues.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style Scala</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to Scala 3 code. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/scala" rel="noopener noreferrer">references/TIGER_STYLE_SCALA.md</a>; this file
+is the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Declare the platform up front (Scala 3.x, JDK, build tool, effect
+library). Keep runtime-specific behavior behind a small explicit
+boundary; never assume one silently. No experimental compiler features
+without an explicit policy and migration tests.</li>
+<li>Lay the module out top-to-bottom: package, opaque types / enums / ADTs,
+validation, pure operations, wiring. Group a small domain's types,
+validation, and pure operations together.</li>
+<li>Parse external input into validated domain values with <code>Either</code>/<code>Option</code>;
+assert internal invariants with <code>assert</code>, programmer preconditions with
+<code>require</code>. Never put validation or side effects only inside them —
+the compiler can elide them.</li>
+<li>Bound everything with named constants (<code>ItemCountMax = 1024</code>): input
+bytes, collection sizes, nesting depth, queues, executors, retries,
+captured output.</li>
+<li>Review against the checklist below before calling the code done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every public operation answers: permitted inputs,
+rejected inputs, max work, what state changes, who owns each resource,
+failure behavior — and whether failure leaves state unchanged, partially
+updated, or requiring recovery.</li>
+<li><strong>Errors are values.</strong> <code>Either[DomainError, A]</code> for expected rejection,
+<code>Option[A]</code> for absence, <code>Try</code> at boundaries where exception-producing
+code must become a value. Never <code>.get</code> as the ordinary path. Model
+errors as enums/ADTs — callers never parse exception text. Catch
+<code>NonFatal</code> only when recovery is meaningful; never catch all <code>Throwable</code>
+and return a success-shaped default.</li>
+<li><strong>Bound everything.</strong> No unbounded loops, retries, queues, or growth.
+Retries need an idempotent operation, a shared deadline, bounded
+backoff, and named constants.</li>
+<li><strong>Control flow:</strong> exhaustive matches on enums and sealed hierarchies — a
+new case is a review event, and a catch-all may conceal it. Prefer
+direct named steps to dense operator chains. <code>@tailrec</code> where tail
+recursion is required; still bound total work. Collection pipelines
+must have known input/output budgets.</li>
+<li><strong>Option/null discipline:</strong> <code>Option</code> for optional domain values, never
+sentinel strings or null. Convert nullable Java values at one boundary
+with a deliberate policy (<code>Some(null)</code> and <code>Option(null)</code> differ).
+Distinguish missing configuration from a present <code>false</code> or zero.</li>
+<li><strong>Names are <code>lowerCamelCase</code> values/methods, <code>UpperCamelCase</code> types,</strong>
+units last: <code>timeoutMs</code>, <code>payloadSizeBytes</code>, <code>retryCount</code>. Opaque types
+named by meaning (<code>PayloadBytes</code>). No <code>n</code>, <code>sz</code>, <code>tmp2</code>, <code>stuff</code>, and
+no symbolic operators whose failure behavior isn't obvious.</li>
+<li><strong>Formatting:</strong> Scalafmt with an exact pinned version and Scala 3
+dialect, 2-space indent, max 100 columns. Never damage formatter output
+to satisfy a metric.</li>
+<li><strong>Functions:</strong> explicit result types on public methods, named parameters
+for policy, ordinary functions near or below 70 lines. Separate parsing,
+validation, computation, and effects. Keep givens/contextual parameters
+local and unsurprising.</li>
+<li><strong>State and mutation:</strong> pure transitions separate from effects; immutable
+value plus one controlled commit point, or explicitly synchronized
+mutable state. <code>val</code> is a stable binding, not deep immutability. Async
+refreshes carry generation checks and reject stale results.</li>
+<li><strong>Resources and concurrency:</strong> one clear owner per resource; <code>Using</code>
+for synchronous <code>AutoCloseable</code> — never leak a lazy value or running
+<code>Future</code> past it. <code>Future</code> is eager and <code>Await</code> timeouts don't cancel;
+executor ownership names who stops admission, cancels work, and awaits
+termination. One coherent effect model per subsystem.</li>
+<li><strong>Security:</strong> argv form (<code>ProcessBuilder</code> with separate args), never
+shell-string interpolation. Reflection, macros, Java serialization, and
+dynamic class loading are privileged. Parameterize SQL; type safety
+doesn't sanitize embedded languages.</li>
+<li><strong>Determinism:</strong> sort keys where stable order is required; inject clocks,
+random sources, and schedulers at test boundaries; collect parallel
+work by explicit sequence when output is ordered.</li>
+<li><strong>Comments explain why</strong>, not what. Scaladoc on public types/methods
+documents algebraic error cases, resource scope, execution-context
+ownership, and cancellation semantics.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>Scala you produce must: compile cleanly, carry Scaladoc on public
+API, assert its invariants, return <code>Either</code>/<code>Option</code> on expected failures,
+bound all work with named constants, stay within 100 columns and ~70 lines
+per function, and pass the review checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+External input validated before privileged use; internal invariants asserted.</li>
+<li><input disabled="" type="checkbox">
+All loops/retries/queues/executors bounded by named constants.</li>
+<li><input disabled="" type="checkbox">
+<code>Option</code> vs <code>null</code> vs <code>false</code> semantics deliberate; Java nulls converted at one boundary.</li>
+<li><input disabled="" type="checkbox">
+No <code>.get</code> on <code>Option</code>/<code>Either</code>/<code>Try</code> as the ordinary path; errors modeled as ADTs.</li>
+<li><input disabled="" type="checkbox">
+Matches on sealed ADTs exhaustive; no concealing catch-all.</li>
+<li><input disabled="" type="checkbox">
+Names carry units last; no cryptic temporaries or opaque operators.</li>
+<li><input disabled="" type="checkbox">
+Every resource has one owner; teardown exists on failure paths; no lazy leak past <code>Using</code>.</li>
+<li><input disabled="" type="checkbox">
+Cancellation stops or joins owned work; <code>Await</code> timeout not mistaken for cleanup.</li>
+<li><input disabled="" type="checkbox">
+Async refreshes reject stale generations; executor shutdown owned.</li>
+<li><input disabled="" type="checkbox">
+No shell string interpolation of untrusted input; argv form used.</li>
+<li><input disabled="" type="checkbox">
+Output deterministic where persisted or tested; keys sorted, clocks injected.</li>
+<li><input disabled="" type="checkbox">
+Functions ≤ ~70 lines, lines ≤ 100 cols, comments explain intent.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://docs.scala-lang.org/" rel="external">Scala documentation</a><span class="ts-ref-sep"> · </span><a href="https://docs.scala-lang.org/scala3/book/introduction.html" rel="external">Scala 3 Book</a><!></p></div><p class="ts-ref-link"><a href="/standards/scala">Read the full Scala reference →</a></p></details><details id="chapter-typescript" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></g></svg><span class="ts-lang">TypeScript</span><span class="ts-headline">Safety-first TypeScript under the strict profile — explicit contracts, strict null handling, and bounded async work.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style TypeScript</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to TypeScript code. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/typescript" rel="noopener noreferrer">references/TIGER_STYLE_TYPESCRIPT.md</a>;
+this file is the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Pin the toolchain: TypeScript version (5.9+), strict profile
+(<code>strict</code>, <code>noUncheckedIndexedAccess</code>, <code>exactOptionalPropertyTypes</code>,
+<code>noImplicitOverride</code>, <code>noFallthroughCasesInSwitch</code>, <code>noEmitOnError</code>),
+module format (ESM vs CommonJS), target, runtime (Node vs browser).</li>
+<li>Lay the module out top-to-bottom: types/interfaces, constants, runtime
+validators, pure functions, effectful adapters. Never start timers,
+sockets, or downloads on import.</li>
+<li>Validate external input at the boundary with a discriminated
+<code>Result&lt;T, E&gt;</code> (or the subsystem's declared contract); assert internal
+invariants with real runtime guards. Types are erased — no type can
+stand in for validation.</li>
+<li>Bound everything with named <code>*_MAX</code> constants: loops, retries, queues,
+caches, promise admission, output sizes.</li>
+<li>Review against the checklist below before calling the code done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every function answers: permitted inputs, rejected
+inputs, max work, what state changes, who owns each resource, failure
+behavior. Public functions carry explicit return types.</li>
+<li><strong>Static/runtime gap.</strong> <code>as</code>, <code>satisfies</code>, interfaces, branding, and
+<code>readonly</code> guide trusted code only. A branded type needs a validated
+constructor; <code>satisfies</code> does not validate JSON. Audit both sides.</li>
+<li><strong>Assertions test the condition.</strong> User-defined assertion signatures must
+actually narrow <code>unknown</code>. Never use <code>!</code> or casts to bypass external
+validation; <code>console.assert</code> does not terminate execution.</li>
+<li><strong>Bound everything.</strong> No unbounded <code>Promise.all</code>, no unbounded retry,
+no unbounded cache. Retries need idempotency, a shared deadline, bounded
+backoff, and injected jitter.</li>
+<li><strong>Control flow:</strong> discriminated unions with exhaustive <code>switch</code> (a <code>never</code>
+check only counts after the runtime boundary validated the
+discriminator). No nested ternaries for effectful logic. No recursion over
+attacker-controlled depth.</li>
+<li><strong>Absence discipline:</strong> <code>undefined</code>, <code>null</code>, <code>false</code>, <code>0</code>, <code>""</code> are
+different. Use <code>??</code> only when null and undefined both mean missing —
+never <code>||</code> for defaults when <code>false</code>/<code>0</code> is valid.</li>
+<li><strong>Numbers:</strong> <code>number</code> is floating-point. Use <code>Number.isSafeInteger</code>,
+reject NaN/infinity and out-of-range values; <code>bigint</code> needs explicit
+serialization (JSON can't serialize it).</li>
+<li><strong>Names are <code>camelCase</code> with units in the name:</strong> <code>timeoutMs</code>,
+<code>payloadSizeBytes</code>, <code>retryCount</code>. Types/classes are <code>PascalCase</code>.
+No <code>I</code> prefixes on interfaces, no single-letter generics with domain roles.</li>
+<li><strong>Formatting:</strong> 2-space indent, max 100 columns, one statement per line.
+One pinned formatter and lint profile (e.g. prettier + eslint).</li>
+<li><strong>Functions:</strong> ordinary functions stay near or below 70 lines. Prefer
+discriminated option objects over positional booleans.</li>
+<li><strong>State and mutation:</strong> compute proposed state, validate, commit at one
+obvious point. <code>const</code> prevents rebinding, not object mutation. Async
+callbacks carry a generation/request identity and reject stale results.</li>
+<li><strong>Resources:</strong> one owner per timer, listener, file handle, socket,
+subprocess, worker. <code>try/finally</code> with explicit <code>dispose</code>/<code>close</code>; clear
+timers, remove listeners, abort owned I/O. <code>FinalizationRegistry</code> is not
+cleanup.</li>
+<li><strong>Async:</strong> pass <code>AbortSignal</code> where supported; <code>Promise.race</code> with a
+timeout is not cancellation. Keep a bounded task registry, abort owned
+work on teardown, await settlement.</li>
+<li><strong>Security:</strong> never <code>eval</code>/<code>new Function</code> on untrusted data; no
+<code>innerHTML</code> for text. The type checker is not a sandbox. Never
+interpolate untrusted values into shell strings — use
+<code>spawn</code>/<code>execFile</code> with argv and <code>shell: false</code>.</li>
+<li><strong>Filesystem:</strong> path normalization is not authorization; <code>startsWith(root)</code>
+is not containment. Write temp file in destination dir, check errors,
+then rename; restrictive permissions for sensitive files.</li>
+<li><strong>Determinism:</strong> explicit serialization order; inject clock/random in
+tests; async completion order never determines persisted results.</li>
+<li><strong>Comments explain why</strong>, not what. TSDoc on public APIs: limits, units,
+mutation, errors, cancellation. Explain every deliberate <code>any</code>, <code>!</code>, or
+cast at its narrow boundary.</li>
+<li><strong>Dependencies:</strong> committed lockfile, frozen/immutable CI installs;
+review install scripts, native addons, and build plugins.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>TypeScript you produce must: compile under the strict profile with
+<code>tsc --noEmit</code>, carry explicit types on exported functions, assert its
+invariants with real runtime guards, return <code>Result&lt;T, E&gt;</code> (or the declared
+contract) on expected failures, bound all loops/retries/queues/promise
+admission, stay within 100 columns and ~70 lines per function, and pass the
+review checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+External input validated before trusted use; internal invariants guarded.</li>
+<li><input disabled="" type="checkbox">
+No <code>as</code>/<code>!</code>/branding used to bypass validation; static/runtime gap audited.</li>
+<li><input disabled="" type="checkbox">
+All loops/retries/caches/queues/promise sets bounded by named constants.</li>
+<li><input disabled="" type="checkbox">
+<code>undefined</code>/<code>null</code>/<code>false</code>/<code>0</code> semantics deliberate; no <code>||</code> default clobbers.</li>
+<li><input disabled="" type="checkbox">
+Numeric domains validated (<code>isSafeInteger</code>, NaN/infinity rejected); units in names.</li>
+<li><input disabled="" type="checkbox">
+Every resource has one owner; teardown exists on all paths incl. cancellation.</li>
+<li><input disabled="" type="checkbox">
+Async work abortable; stale results rejected; timeouts own cleanup.</li>
+<li><input disabled="" type="checkbox">
+No shell string interpolation; argv form with <code>shell: false</code>.</li>
+<li><input disabled="" type="checkbox">
+Output deterministic where persisted or tested; no enumeration-order reliance.</li>
+<li><input disabled="" type="checkbox">
+Functions ≤ ~70 lines, lines ≤ 100 cols, comments explain intent and any <code>any</code>.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://www.typescriptlang.org/docs/" rel="external">TypeScript documentation</a><span class="ts-ref-sep"> · </span><a href="https://biomejs.dev/" rel="external">Biome</a><!></p></div><p class="ts-ref-link"><a href="/standards/typescript">Read the full TypeScript reference →</a></p></details><details id="chapter-wgsl" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><path d="M12.5 20.5 Q16.5 15.5 20.5 20.5 T28.5 20.5 T36.5 20.5" fill="none" stroke="#5B8CFF" stroke-width="2" stroke-linecap="round"/><path d="M12.5 28 Q16.5 23 20.5 28 T28.5 28 T36.5 28" fill="none" stroke="#7C5CFF" stroke-width="2" stroke-linecap="round"/></svg><span class="ts-lang">WGSL</span><span class="ts-headline">Safety-first WGSL — explicit shader contracts, 16-byte uniform alignment, naga validation, and portability proven on every target backend.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style WGSL</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to WGSL shaders. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/wgsl" rel="noopener noreferrer">references/TIGER_STYLE_WGSL.md</a>; this file
+is the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Define the shader's contract: inputs (uniforms, textures, vertex
+attributes), backends targeted, maximum per-pixel work, fallback on
+shader-creation failure.</li>
+<li>Write the WGSL with 16-byte uniform alignment (every <code>vec3</code> pads to
+16 bytes; prefer <code>vec4</code>). Document bind group layout in a comment.</li>
+<li>Validate with naga (strip Bevy <code>#import</code> lines first — they are not
+WGSL): <code>grep -v "^#import" shader.wgsl &gt; /tmp/check.wgsl &amp;&amp; naga /tmp/check.wgsl</code></li>
+<li>Check wgsl-analyzer diagnostics (ignore <code>#import</code> line false positives
+for Bevy shaders; use <code>wgsl_bevy</code> filetype).</li>
+<li>Run the portability test (<code>tests/shader_render.rs</code>) and capture a
+screenshot on target hardware. Naga cannot catch visual bugs.</li>
+<li>Review against the checklist below before calling the shader done.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every shader answers: accepted/rejected inputs,
+trust boundary (uniform values from CPU), max ALU/texture work per
+pixel, owner of every binding slot, failure behavior (fallback
+material), backend coverage.</li>
+<li><strong>Portability is safety.</strong> GLES3 (Android) is the constraint driver.
+No <code>f64</code>, no <code>@compute</code> without backend testing, no dynamic indexing,
+no subgroup ops without extensions. The portability test enforces this;
+do not weaken it without a backend-specific validation plan.</li>
+<li><strong>Alignment discipline.</strong> Uniform structs must be 16-byte aligned.
+Order fields largest-first or add explicit <code>_pad</code> fields. Verify the
+Rust <code>ShaderType</code> struct matches field-for-field (order and types).
+<code>structLayoutHints = true</code> in the editor shows offsets visually.</li>
+<li><strong>Bind groups are engine contracts.</strong> Bevy <code>Material2d</code> = group 2,
+<code>UiMaterial</code> = group 1. Document the layout in a shader comment.
+If the engine changes it, the comment makes the breakage obvious.</li>
+<li><strong>Bevy <code>#import</code> is not WGSL.</strong> Strip before naga. Do not "fix"
+wgsl-analyzer errors on <code>#import</code> lines. Use <code>wgsl_bevy</code> filetype
+for Bevy shaders (analyzer stays quiet, naga CLI validates).</li>
+<li><strong>Bound everything.</strong> Named constants with units (<code>MAX_PULSE_WIDTH</code>,
+<code>MIN_SOFTNESS</code>). Guard divisions (<code>max(w, 1e-4)</code>). Loop bounds
+statically determinable or constant-bounded.</li>
+<li><strong>No float equality.</strong> Use epsilon comparisons. Do not rely on NaN
+bit patterns or denormal handling across backends.</li>
+<li><strong>Uniformity.</strong> Texture samples need uniform control flow. Prefer
+procedural shaders (no textures) for 2D effects. Restructure instead
+of suppressing <code>derivative_uniformity</code> unless safety is proven.</li>
+<li><strong>Errors vs degradation.</strong> Shader-creation failure → log, fall back
+to safe material, never black screen silently. Define the fallback
+before writing the shader.</li>
+<li><strong>Test gates.</strong> naga validation + portability test + wgsl-analyzer
+<ul>
+<li>screenshot on hardware. All four before done. Headless tests use
+<code>Option&lt;ResMut&lt;Assets&lt;T&gt;&gt;&gt;</code> so missing material plugins don't panic.</li>
+</ul>
+</li>
+</ul>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+naga validates (imports stripped)</li>
+<li><input disabled="" type="checkbox">
+Uniform structs 16-byte aligned (Rust side matches)</li>
+<li><input disabled="" type="checkbox">
+Bind group indices correct for material type</li>
+<li><input disabled="" type="checkbox">
+No non-portable constructs (<code>f64</code>, dynamic indexing, etc.)</li>
+<li><input disabled="" type="checkbox">
+<code>requires</code> directives document the feature bar</li>
+<li><input disabled="" type="checkbox">
+Fallback behavior defined</li>
+<li><input disabled="" type="checkbox">
+Screenshot on target hardware</li>
+<li><input disabled="" type="checkbox">
+<code>tests/shader_render.rs</code> passes</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://www.w3.org/TR/WGSL/" rel="external">WGSL specification</a><span class="ts-ref-sep"> · </span><a href="https://bevyengine.org/" rel="external">Bevy</a><!></p></div><p class="ts-ref-link"><a href="/standards/wgsl">Read the full WGSL reference →</a></p></details><details id="chapter-zig" class="ts-chapter"><summary class="ts-summary"><svg viewBox="0 0 48 48" aria-hidden="true" class="ts-icon"><circle class="ts-icon-halo" cx="24" cy="24" r="11" fill="var(--cherenkov)"/><circle class="ts-icon-ring" cx="24" cy="24" r="17.5" fill="none" stroke="var(--cherenkov)" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="3.5 5.5"/><g transform="translate(13.5,13.5) scale(0.875)"><path fill="url(#ts-icon-grad)" d="m23.53 1.02-7.686 3.45h-7.06l-2.98 3.452h7.173L.47 22.98l7.681-3.607h7.065v-.002l2.978-3.45-7.148-.001 12.482-14.9zM0 4.47v14.901h1.883l2.98-3.45H3.451v-8h.942l2.824-3.45H0zm22.117 0-2.98 3.608h1.412v7.844h-.942l-2.98 3.45H24V4.47h-1.883z"/></g></svg><span class="ts-lang">Zig</span><span class="ts-headline">Safety-first Zig — explicit allocators, documented error unions, comptime proofs, and tests run in Debug and ReleaseSafe alike.</span></summary><div class="ts-guide"><!><div><h1>Tiger Style Zig</h1>
+<h2>Purpose</h2>
+<p>Apply the Tiger Style standard to Zig code. Priority order, always:
+<strong>Safety &gt; Performance &gt; Developer Experience.</strong> The full guide lives in
+<a href="/standards/zig" rel="noopener noreferrer">references/TIGER_STYLE_ZIG.md</a>; this file is
+the operational core. When the two disagree, the full guide wins.</p>
+<h2>Workflow</h2>
+<ol>
+<li>Pin the toolchain (Zig 0.16.0, target triple, libc, optimization mode).
+Copy signatures from <em>that</em> version's standard library; never transplant
+older <code>std.fs</code> or child-process snippets across releases.</li>
+<li>Lay the module out top-to-bottom: imports, domain constants, public
+types/error sets, validation, private leaf work, public orchestration,
+tests. Export only the intended API.</li>
+<li>Validate external input with error unions; assert internal invariants with
+<code>std.debug.assert</code> (one invariant per assert); prove static properties
+with <code>comptime</code> checks.</li>
+<li>Bound everything with named <code>*_max</code> constants: loops, allocations, retries,
+queues, nesting depth, captured output.</li>
+<li>Validate before calling it done: <code>zig fmt --check</code>, <code>zig test</code> in Debug,
+then <code>zig test -O ReleaseSafe</code> and <code>zig test -O ReleaseFast</code> so rejection
+survives disabled safety checks.</li>
+</ol>
+<h2>Operating Rules</h2>
+<ul>
+<li><strong>Contracts first.</strong> Every function answers: permitted inputs, rejected
+inputs, max work, what state changes, who owns each resource, failure
+behavior — including whether failure leaves state unchanged or partial.</li>
+<li><strong>Errors are values.</strong> Return documented error unions (e.g.
+<code>ValidationError!u64</code>); <code>try</code> to propagate, <code>catch</code> only for a specific
+recovery policy. No generic <code>anyerror</code> on public surfaces. <code>defer</code> is
+unconditional scope cleanup; <code>errdefer</code> is error-path cleanup until
+ownership transfers — never both freeing the same allocation.</li>
+<li><strong><code>unreachable</code> is a correctness claim</strong>, never a fallback. Never route
+malformed input, OOM, timeouts, or user configuration to
+<code>catch unreachable</code>; it may become unchecked UB in unsafe builds.</li>
+<li><strong>Ownership is explicit.</strong> <code>defer</code> immediately after acquisition; <code>errdefer</code>
+while constructing an owned result, then transfer ownership on success.
+Document which allocator must free each returned allocation. Slices borrow,
+they do not own — never return a stack slice. One owner per mutable object.</li>
+<li><strong>Allocators are parameters, not globals.</strong> Prefer caller-provided buffers
+or fixed capacities when the maximum is known; otherwise accept an
+allocator, cap sizes, and test allocation failure. Never mix allocators
+across free/resize; use <code>std.testing.allocator</code> in tests. An arena is not
+a memory bound.</li>
+<li><strong>Bound everything.</strong> No unbounded recursion (explicit stacks/depth budgets),
+no unbounded retry, no unbounded growth. Retries need idempotency, a shared
+deadline, and bounded backoff.</li>
+<li><strong>Numbers:</strong> widths by domain; <code>usize</code> for addressable lengths, never as a
+wire format. <code>@addWithOverflow</code>/<code>@mulWithOverflow</code> when explicit reporting
+is needed; <code>+%</code>/<code>+|</code> only when that behavior <em>is</em> the specification.
+Validate narrowing and float-to-int domains; encode endianness explicitly.</li>
+<li><strong>Absence vs failure:</strong> <code>?T</code> is absence, <code>E!T</code> is failure. Unwrap with
+<code>if</code>/<code>orelse</code> at boundaries; <code>.?</code> only after an established invariant.
+<code>undefined</code> is not a default — every read follows a write.</li>
+<li><strong>Control flow:</strong> exhaustive <code>switch</code> over tagged unions for domain states;
+no broad <code>else</code> that hides a new state. Policy decisions outside hot loops.</li>
+<li><strong>Names:</strong> <code>TitleCase</code> types, <code>camelCase</code> functions, <code>snake_case</code>
+values/fields, units last (<code>timeout_ms</code>, <code>payload_size_bytes</code>,
+<code>item_count_max</code>). No <code>n</code>, <code>sz</code>, <code>tmp2</code>.</li>
+<li><strong>Formatting:</strong> <code>zig fmt</code> owns formatting — four-space layout, ~100 columns,
+~70-line functions, one statement per line. <code>zig fmt --check</code> in CI; never
+manually fight its stable output.</li>
+<li><strong>Concurrency:</strong> pass the I/O dependency explicitly (0.16's interface-based
+I/O); bound group size, cancel and await owned work before freeing its
+data, and treat cancellation as a real error path. A concurrency-safe
+allocator does not make the objects it allocates thread-safe.</li>
+<li><strong>Security:</strong> FFI, pointer casts, int-to-pointer, dynamic libraries, build
+scripts, and child processes are privileged boundaries. Localize casts with
+alignment/provenance/length/lifetime justification. Child processes use argv
+form — never hide a shell in a helper that claims a safe argv list.</li>
+<li><strong>Determinism:</strong> sort keys before serializing; never serialize raw struct
+memory or hash-map iteration order; inject clocks and random sources in
+tests.</li>
+<li><strong>Comments explain why</strong>, not what — especially why an unchecked operation
+is valid at that point. <code>//!</code> for modules, <code>///</code> for public declarations.</li>
+</ul>
+<h2>Output Contract</h2>
+<p>Zig you produce must: compile cleanly under the pinned toolchain,
+pass <code>zig fmt --check</code>, document allocator ownership and error sets on
+exported functions, return error unions on fallible paths, assert invariants,
+bound all loops/allocations/retries, stay near 70 lines per function and 100
+columns per line, and pass the review checklist.</p>
+<h2>Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+External input validated via error unions in every build mode; internal
+invariants asserted; no <code>catch unreachable</code> on external failure.</li>
+<li><input disabled="" type="checkbox">
+All loops/allocations/retries/queues bounded by named constants.</li>
+<li><input disabled="" type="checkbox">
+<code>?T</code> vs <code>E!T</code> semantics deliberate; no <code>.?</code> without an established
+invariant; no <code>undefined</code> reads.</li>
+<li><input disabled="" type="checkbox">
+Every allocation has one owner; <code>defer</code>/<code>errdefer</code> placed correctly;
+the freeing allocator is documented.</li>
+<li><input disabled="" type="checkbox">
+Public error sets are meaningful; no <code>anyerror</code> leakage.</li>
+<li><input disabled="" type="checkbox">
+Integer widths and overflow policy documented; narrowing validated.</li>
+<li><input disabled="" type="checkbox">
+No hidden global allocator; no mixed allocators; no unjustified FFI
+casts; child processes use argv form.</li>
+<li><input disabled="" type="checkbox">
+Cancellation handled; no use-after-free of owned work; shared thread
+state and synchronization explicit.</li>
+<li><input disabled="" type="checkbox">
+Output deterministic where persisted or tested; no hash-map order
+reliance.</li>
+<li><input disabled="" type="checkbox">
+Functions ≤ ~70 lines, lines ≤ 100 cols, <code>zig fmt</code> clean, comments
+explain why.</li>
+</ul>
+</div><p class="ts-refs"><span class="ts-refs-label">References</span><!><a href="https://ziglang.org/learn/" rel="external">Zig learning resources</a><span class="ts-ref-sep"> · </span><a href="https://ziglang.org/documentation/master/" rel="external">Zig language reference</a><span class="ts-ref-sep"> · </span><a href="https://tigerstyle.dev/" rel="external">TigerStyle</a><!></p></div><p class="ts-ref-link"><a href="/standards/zig">Read the full Zig reference →</a></p></details><!><p class="ts-closing">These orders are standing: they do not expire between releases, and they are not suspended for deadlines. Every project on the <a href="/solutions">solutions page</a> was built under them — that is what the phrase means when it appears in a repository: the work was done under these orders.</p><nav class="fn-flow-nav" aria-label="Site flow"><a href="/research">← Research — the long arc</a><a href="/analysis">Analysis — the standards put to work →</a></nav></section></main><footer class="site-footer"><div class="footer-inner"><p class="footer-line">© 2026 Qompass AI. All rights reserved.</p><p class="footer-social"><a class="social-link" href="https://orcid.org/0000-0002-0302-4812" rel="me" aria-label="ORCID"><svg class="social-icon icon-orcid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a class="social-link" href="https://github.com/qompassai" rel="me" aria-label="GitHub"><svg class="social-icon icon-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a class="social-link" href="https://huggingface.co/qompass" rel="me" aria-label="Hugging Face"><svg class="social-icon icon-huggingface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"></path></svg></a><a class="social-link" href="https://www.youtube.com/@QompassAI" rel="me" aria-label="YouTube"><svg class="social-icon icon-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a class="social-link" href="https://opencollective.com/qompassai" rel="me" aria-label="Open Collective"><svg class="social-icon icon-opencollective" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"></path></svg></a></p><p class="footer-note"><a href="/about#identity">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/legal">Legal</a></p></div></footer></body></html><script nonce="3G0hdM_2lOSpUY-z4-4r3A">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="3G0hdM_2lOSpUY-z4-4r3A">__INCOMPLETE_CHUNKS=[];</script>

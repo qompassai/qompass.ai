@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Qompass AI - navigating deep tech's murky waters. Post-quantum systems, agent runtimes, and deep-tech research."><!><link rel="modulepreload" href="/pkg/qompass-ai.js" crossorigin="OVy5lF9GptrtZ9nfl6_3Rg"><link rel="preload" href="/pkg/qompass-ai.wasm" as="fetch" type="application/wasm" crossorigin="OVy5lF9GptrtZ9nfl6_3Rg"><script type="module" nonce="OVy5lF9GptrtZ9nfl6_3Rg">(function (root, pkg_path, output_name, wasm_output_name) {
+	import(`${root}/${pkg_path}/${output_name}.js`)
+		.then(mod => {
+			mod.default({module_or_path: `${root}/${pkg_path}/${wasm_output_name}.wasm`}).then(() => {
+				mod.hydrate();
+			});
+		})
+})
+("", "pkg", "qompass-ai", "qompass-ai");</script><!--HEAD--><link id="leptos" rel="stylesheet" href="/pkg/qompass-ai.css"><title>Scala Tiger Style reference - Qompass AI</title></head><body><header class="site-header"><div class="header-inner"><a href="/" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" class="brand-mark"><circle cx="24" cy="24" r="21" class="mark-ring"></circle><circle cx="24" cy="24" r="13.5" class="mark-orbit"></circle><polygon points="24,4 27,21 24,24 21,21" class="mark-north"></polygon><polygon points="44,24 27,27 24,24 27,21" class="mark-point"></polygon><polygon points="24,44 21,27 24,24 27,27" class="mark-point"></polygon><polygon points="4,24 21,21 24,24 21,27" class="mark-point"></polygon><circle cx="24" cy="24" r="2.4" class="mark-core"></circle></svg><span class="brand-word">QOMPASS <span class="brand-ai">AI</span></span></a><nav aria-label="Primary" class="site-nav"><a href="/research">Research</a><a href="/solutions">Solutions</a><a href="/standards" aria-current="page">Standards</a><a href="/analysis">Analysis</a><a href="/field-notes">Field Notes</a><a href="/about">About</a></nav></div></header><main><section class="page tiger-page"><p class="page-bearing">STANDING ORDERS — FULL REFERENCE</p><h1>Scala — the full reference</h1><p class="ts-back"><a href="/standards">← The standing orders</a></p><div class="ts-guide">
+<h1>Tiger Style for Scala</h1>
+<blockquote>
+<p><strong>Safety first. Performance second. Developer experience third.</strong></p>
+</blockquote>
+<p><strong>Guide version:</strong> 1.0<br>
+<strong>Primary target:</strong> Scala 3.3+ on the JVM; JDK and compiler pinned together<br>
+<strong>Line-width review target:</strong> 100 columns, subject to the language formatter<br>
+<strong>Ordinary function review threshold:</strong> 70 physical source lines<br>
+<strong>Platform emphasis:</strong> Arch Linux; portable core with explicit OS adapters</p>
+<p>This guide follows the structure of your Lua guide while adapting contracts,
+errors, numbers, ownership, concurrency, tooling, and examples to Scala.
+It remains usable as plain Markdown; the rich-documentation sections are
+optional and contain no required remote assets or executable scripts.</p>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#1-the-tiger-style-contract" rel="noopener noreferrer">The Tiger Style Contract</a></li>
+<li><a href="#2-language-and-runtime-assumptions" rel="noopener noreferrer">Language and Runtime Assumptions</a></li>
+<li><a href="#3-file-and-module-layout" rel="noopener noreferrer">File and Module Layout</a></li>
+<li><a href="#4-assertions-preconditions-and-postconditions" rel="noopener noreferrer">Assertions, Preconditions, and Postconditions</a></li>
+<li><a href="#5-bound-everything" rel="noopener noreferrer">Bound Everything</a></li>
+<li><a href="#6-control-flow" rel="noopener noreferrer">Control Flow</a></li>
+<li><a href="#7-error-handling" rel="noopener noreferrer">Error Handling</a></li>
+<li><a href="#8-absence-false-and-defaults" rel="noopener noreferrer">Absence, False, and Defaults</a></li>
+<li><a href="#9-numbers-counts-and-units" rel="noopener noreferrer">Numbers, Counts, and Units</a></li>
+<li><a href="#10-collections-and-data-shapes" rel="noopener noreferrer">Collections and Data Shapes</a></li>
+<li><a href="#11-state-and-mutation" rel="noopener noreferrer">State and Mutation</a></li>
+<li><a href="#12-function-design" rel="noopener noreferrer">Function Design</a></li>
+<li><a href="#13-scope" rel="noopener noreferrer">Scope</a></li>
+<li><a href="#14-resource-lifetime" rel="noopener noreferrer">Resource Lifetime</a></li>
+<li><a href="#15-memory-and-allocation" rel="noopener noreferrer">Memory and Allocation</a></li>
+<li><a href="#16-performance" rel="noopener noreferrer">Performance</a></li>
+<li><a href="#17-determinism" rel="noopener noreferrer">Determinism</a></li>
+<li><a href="#18-security" rel="noopener noreferrer">Security</a></li>
+<li><a href="#19-filesystem-safety" rel="noopener noreferrer">Filesystem Safety</a></li>
+<li><a href="#20-processes-and-shells" rel="noopener noreferrer">Processes and Shells</a></li>
+<li><a href="#21-concurrency-and-async-work" rel="noopener noreferrer">Concurrency and Async Work</a></li>
+<li><a href="#22-naming" rel="noopener noreferrer">Naming</a></li>
+<li><a href="#23-formatting" rel="noopener noreferrer">Formatting</a></li>
+<li><a href="#24-comments-and-documentation" rel="noopener noreferrer">Comments and Documentation</a></li>
+<li><a href="#25-dependencies" rel="noopener noreferrer">Dependencies</a></li>
+<li><a href="#26-language-specific-engineering" rel="noopener noreferrer">Language-Specific Engineering</a></li>
+<li><a href="#27-arch-linux-development" rel="noopener noreferrer">Arch Linux Development</a></li>
+<li><a href="#28-testing" rel="noopener noreferrer">Testing</a></li>
+<li><a href="#29-review-checklist" rel="noopener noreferrer">Review Checklist</a></li>
+<li><a href="#30-anti-patterns" rel="noopener noreferrer">Anti-Patterns</a></li>
+<li><a href="#31-reference-module" rel="noopener noreferrer">Reference Module</a></li>
+<li><a href="#32-images" rel="noopener noreferrer">Images</a></li>
+<li><a href="#33-html" rel="noopener noreferrer">HTML</a></li>
+<li><a href="#34-css" rel="noopener noreferrer">CSS</a></li>
+<li><a href="#35-svg-diagrams" rel="noopener noreferrer">SVG Diagrams</a></li>
+<li><a href="#36-video" rel="noopener noreferrer">Video</a></li>
+<li><a href="#37-javascript-in-documentation" rel="noopener noreferrer">JavaScript in Documentation</a></li>
+<li><a href="#38-mathematics-and-resource-models" rel="noopener noreferrer">Mathematics and Resource Models</a></li>
+<li><a href="#39-renderer-compatibility" rel="noopener noreferrer">Renderer Compatibility</a></li>
+<li><a href="#40-suggested-repository-layout" rel="noopener noreferrer">Suggested Repository Layout</a></li>
+<li><a href="#41-sources" rel="noopener noreferrer">Sources</a></li>
+</ol>
+<hr>
+<h2>1. The Tiger Style Contract</h2>
+<p>This is an independent language adaptation of the engineering philosophy in
+TigerBeetle's Tiger Style and the supplied <strong>Tiger Style for Lua, version 1.0</strong>.
+It is not an official TigerBeetle standard. The hierarchy is a project policy:</p>
+<ol>
+<li>Preserve correctness, invariants, resource bounds, and authority boundaries.</li>
+<li>Make resource use predictable and optimize measured costs.</li>
+<li>Make the implementation easy to read, review, test, and maintain.</li>
+</ol>
+<p>The implementation should reveal permitted inputs, failure outcomes, maximum
+work, mutable state, resource owners, and success postconditions. A compiler
+check is useful evidence, not a replacement for a runtime trust boundary.</p>
+<p><strong>MUST</strong> marks a safety requirement of this guide. <strong>SHOULD</strong> marks a default
+that may be changed with a documented reason. Language facts and project policy
+are deliberately separate. The 70-line function threshold and 100-column target
+are review aids; never damage idiomatic formatter output to satisfy a metric.</p>
+<p>At each public operation, record: <strong>input → validation → bounded computation →
+validated change → commit → cleanup</strong>. State precisely whether failure leaves
+state unchanged, partially updated, or requiring recovery.</p>
+<hr>
+<h2>2. Language and Runtime Assumptions</h2>
+<p>Declare Scala, JDK, build-tool, and library versions together. This guide targets
+Scala 3 on the JVM; Scala 2, Scala.js, and Scala Native need separate runtime and
+FFI assumptions. Avoid describing experimental capture checking, safer exceptions,
+or explicit-null settings as universal defaults. Use experimental features only
+with an explicit compiler policy and migration tests. JVM garbage collection
+does not provide deterministic resource cleanup.</p>
+<hr>
+<h2>3. File and Module Layout</h2>
+<p>Group a small domain's opaque types/enums, validation, pure operations, and
+application wiring. Prefer explicit constructor dependencies over hidden global
+services. Object initialization should not start threads, call remote services,
+or register shutdown-sensitive resources. Keep build definitions and compiler
+plugins under the same review policy as application code.</p>
+<hr>
+<h2>4. Assertions, Preconditions, and Postconditions</h2>
+<p>Use <code>assert</code> for internal invariants and <code>require</code> for programmer-facing
+preconditions, with clear ownership of thrown failures. Compiler settings can
+elide some assertion-family checks; do not place input validation or side effects
+only inside them. Parse external data into a validated domain value using an
+explicit <code>Either</code> or another documented result. A case-class constructor by
+itself does not enforce every field relationship.</p>
+<hr>
+<h2>5. Bound Everything</h2>
+<p>A count bound alone is not a complete resource budget. Bound item count,
+individual item size, nesting depth, cumulative bytes, concurrent work, waiting
+work, elapsed time, and retry amplification separately.</p>
+<table><thead><tr><th>Resource</th><th>Example policy</th><th>Exhaustion behavior</th></tr></thead><tbody>
+<tr><td>Input bytes</td><td>1 MiB before decoding</td><td>Reject before allocation grows further.</td></tr>
+<tr><td>Collection items</td><td>1,024</td><td>Return a capacity error.</td></tr>
+<tr><td>Nesting depth</td><td>32</td><td>Reject the structure.</td></tr>
+<tr><td>Active jobs</td><td>8</td><td>Admit to a bounded queue or reject.</td></tr>
+<tr><td>Queue entries</td><td>64</td><td>Apply backpressure; do not silently drop work.</td></tr>
+<tr><td>Attempts</td><td>3 total, within one deadline</td><td>Return the final classified failure.</td></tr>
+<tr><td>Captured output</td><td>256 KiB per stream</td><td>Stop capture and terminate or drain by policy.</td></tr>
+</tbody></table>
+<p>These values are examples, not universal defaults. Derive actual limits from
+workload and deployment budgets. Streaming, lazy evaluation, and asynchronous
+APIs do not automatically bound total consumption. Reject compressed data based
+on both compressed and expanded sizes. A long-lived service can have an open-ended
+lifetime while each iteration and its owned work remain bounded.</p>
+<p>Retries MUST require an idempotent operation or an idempotency mechanism.
+Use a shared deadline, bounded backoff, and an injected random source for jitter;
+never multiply independent retry policies invisibly across layers.</p>
+<hr>
+<h2>6. Control Flow</h2>
+<p>Use exhaustive pattern matching on enums and sealed hierarchies. Treat a new
+case as a review event; a catch-all may conceal it. Prefer direct, named steps to
+dense operator chains. Use <code>@tailrec</code> when a function must be tail-recursive and
+still bound its total work. Collection pipelines must have known input/output
+budgets; laziness can defer failure instead of eliminating it.</p>
+<hr>
+<h2>7. Error Handling</h2>
+<p>Use <code>Either[DomainError, A]</code> for expected rejection, <code>Option[A]</code> for absence,
+and <code>Try</code> at a boundary where exception-producing code must become a value.
+Do not use <code>.get</code> on these containers as the ordinary path. Model errors with
+an enum/ADT so callers do not parse exception text. Catch <code>NonFatal</code> only when
+recovery is meaningful, and preserve cause/context without exposing secrets.
+Do not catch all <code>Throwable</code> and return a success-shaped default. [S1]</p>
+<hr>
+<h2>8. Absence, False, and Defaults</h2>
+<p>Represent optional domain values with <code>Option</code>, not sentinel strings or null.
+Convert nullable Java values at one boundary with a deliberate policy. <code>Some(null)</code>
+and <code>Option(null)</code> behave differently. Enabling <code>-Yexplicit-nulls</code> changes how
+nullable reference types are represented; assess Java interoperability and the
+selected compiler rather than assuming it is already enabled. [S2]
+Distinguish “missing configuration” from a present <code>false</code> or zero.</p>
+<hr>
+<h2>9. Numbers, Counts, and Units</h2>
+<p>JVM <code>Int</code> and <code>Long</code> arithmetic does not throw automatically on overflow. Check
+bounds before arithmetic, or use <code>Math.addExact</code>/<code>multiplyExact</code> when throwing
+on overflow is the chosen contract. Bound <code>BigInt</code>/<code>BigDecimal</code> magnitude and
+precision as resources. Use opaque types or small domain wrappers for units;
+prefer a finite duration at timeout boundaries. Avoid nan/infinite floating-point
+values in an ordered budget domain.</p>
+<hr>
+<h2>10. Collections and Data Shapes</h2>
+<p>Use immutable collections by default, while remembering that immutable
+collections can contain mutable objects. Choose <code>Vector</code>, <code>List</code>, arrays, and
+maps by access pattern rather than habit. Repeated indexing or length computation
+on linked lists can create avoidable work. Bound collection size before costly
+folds and serialization; avoid unbounded <code>LazyList</code> materialization.</p>
+<hr>
+<h2>11. State and Mutation</h2>
+<p>Keep pure state transitions separate from external effects. Use an immutable
+state value plus one controlled commit point, or explicitly synchronize mutable
+state. A <code>val</code> makes the binding stable, not the referenced object immutable.
+Do not mutate a builder or array concurrently because its containing case class
+looks immutable. Define generation checks for asynchronous refreshes.</p>
+<hr>
+<h2>12. Function Design</h2>
+<p>Give public methods explicit result types and use named parameters for policy.
+Separate parsing, validation, computation, and effects; retain the compiler's
+help through precise ADTs. Keep contextual parameters/givens local and unsurprising.
+A reviewer should be able to discover which execution context, clock, logger,
+or effect runtime an operation uses without searching the whole repository.</p>
+<hr>
+<h2>13. Scope</h2>
+<p>Constrain mutable builders to a local scope and publish an immutable result.
+Do not retain a large request through a closure when only an ID is needed.
+Avoid shadowed imports and ambiguous givens. Resource scope must cover all
+asynchronous use; exiting a lexical block does not mean a <code>Future</code> created there
+has completed.</p>
+<hr>
+<h2>14. Resource Lifetime</h2>
+<p>Use <code>scala.util.Using</code> for suitable synchronous <code>AutoCloseable</code> resources. Do not
+return a lazy iterator or a running <code>Future</code> that still uses a resource after
+<code>Using</code> closes it. [S3] With an effect library, use its resource abstraction and
+stay within that runtime's cancellation model. Executor ownership must identify
+who stops admission, cancels work, awaits termination, and handles failure.</p>
+<hr>
+<h2>15. Memory and Allocation</h2>
+<p>GC manages memory, not file handles, queue size, or executor shutdown. Bound
+mailboxes, futures, caches, buffers, and retained exception chains. Avoid repeated
+immutable concatenation in measured loops; use a local bounded builder when it
+keeps the contract clear. Watch boxing and captured closures without replacing
+readable code prematurely. State the maximum size of a single retained value.</p>
+<hr>
+<h2>16. Performance</h2>
+<p>Use JMH for JVM microbenchmarks and JFR/profiling for realistic services. Account
+for warmup, JIT compilation, GC, and allocation rate. Measure p95/p99 latency and
+contention, not only arithmetic throughput. Do not infer production behavior
+from a single cold <code>System.nanoTime</code> loop. Keep serialization and I/O budgets
+visible before optimizing higher-order collection operations.</p>
+<hr>
+<h2>17. Determinism</h2>
+<p>Sort keys where a stable protocol or snapshot order is required. Immutable hash
+maps do not automatically mean canonical serialization. Inject clocks, random
+sources, and schedulers at test boundaries. Separate locale-sensitive display
+from stable identifiers. For parallel work, collect by explicit sequence rather
+than completion order when the output contract is ordered.</p>
+<hr>
+<h2>18. Security</h2>
+<p>Treat reflection, dynamic class loading, Java serialization, macros/compiler
+plugins, scripts, and build plugins as privileged code. Avoid deserializing
+untrusted Java objects. Parameterize SQL, validate network destinations, and
+review XML/parser entity settings when applicable. A type-safe API does not
+sanitize an embedded shell, template, SQL, or URL language automatically.</p>
+<hr>
+<h2>19. Filesystem Safety</h2>
+<p>Path normalization is not authorization. Reject embedded NUL where an API may
+truncate strings; define absolute/relative path, symlink, hard-link, and file-type
+policy. A <code>startsWith(root)</code> check is not containment. Under hostile concurrent
+filesystem changes, resolve relative to a trusted directory handle and use
+appropriate OS constraints, such as Linux <code>openat2</code> resolution flags where
+available; a <code>realpath</code> check followed by a separate open can race.</p>
+<p>Create sensitive files exclusively with restrictive permissions. For replacement,
+write a temporary file in the destination directory, check write/flush/close
+errors, then rename. Atomic replacement is not the same as crash durability;
+when required, sync the file and containing directory using the platform API.
+Preserve or intentionally change permissions and ownership. Never recursively
+remove an unvalidated path supplied by another process.
+Use Java NIO with explicit open options and file-attribute policy. <code>Path.normalize</code>
+and <code>toRealPath</code> are not a full race-resistant containment mechanism. A
+<code>SecureDirectoryStream</code> can help when the filesystem provider supports it;
+otherwise document the weaker threat model or use a narrowly reviewed OS layer.
+Handle <code>ATOMIC_MOVE</code> not being supported without silently promising atomicity.</p>
+<hr>
+<h2>20. Processes and Shells</h2>
+<p>An argv API prevents shell parsing, not option injection or execution of an
+untrusted program. Choose the executable from trusted configuration; use <code>--</code>
+only where that tool documents it. Give cwd and environment an explicit policy.
+Consume stdout and stderr concurrently where necessary to avoid pipe deadlock,
+cap retained bytes, and distinguish exit status, signal, timeout, and launch
+failure. A nonempty stderr stream is not by itself a failed exit.</p>
+<p>A timeout MUST have a cleanup owner: stop the process, escalate by policy, drain
+or close pipes, and reap/join it. Killing one process does not necessarily stop
+its descendants. Treat POSIX process groups and Windows process ownership as
+separate platform implementations.
+Use Java <code>ProcessBuilder</code> with separate arguments and explicit environment/cwd.
+Consume both streams using bounded workers, check completion status, and implement
+a deadline/termination policy. Avoid shell-string interpolation through Scala
+process helpers. <code>ProcessHandle</code> descendant enumeration is useful operationally
+but can race and is not a security sandbox for a hostile process tree.</p>
+<hr>
+<h2>21. Concurrency and Async Work</h2>
+<p>Standard <code>Future</code> is eager and lacks built-in structured cancellation. Timing
+out <code>Await</code> does not cancel the computation. Avoid blocking an application's
+global execution context; bound the executor and its queue, and make its owner
+responsible for shutdown. [S4]</p>
+<p>For structured cancellation, select and pin an effect/runtime library explicitly,
+or implement a small lifecycle around Java primitives. Do not imply Cats Effect,
+ZIO, virtual threads, or structured-concurrency previews are interchangeable or
+part of every Scala installation.</p>
+<hr>
+<h2>22. Naming</h2>
+<p>Use <code>lowerCamelCase</code> for methods/values and <code>UpperCamelCase</code> for types. Name
+opaque/domain types by meaning, such as <code>PayloadBytes</code>, rather than implementation.
+Use explicit unit suffixes at primitive boundaries. Avoid symbolic operators
+whose evaluation or failure behavior is not obvious to an ordinary Scala reader.
+Preserve external API naming when interoperability requires it.</p>
+<hr>
+<h2>23. Formatting</h2>
+<p>Use Scalafmt with an exact formatter version and an appropriate Scala 3 dialect.
+Two-space indentation is the default profile here; 100 columns is a review target.
+Choose a consistent braces/significant-indentation policy through the formatter.
+Do not paste a moving <code>version = latest</code> into a reproducible configuration.
+Pin Scalafix rules separately when using semantic rewrites.</p>
+<hr>
+<h2>24. Comments and Documentation</h2>
+<p>Use Scaladoc for public types/methods and document algebraic error cases,
+resource scope, execution-context ownership, and cancellation semantics.
+Comments should explain a surprising given, cast, or Java interop requirement.
+Keep effect descriptions honest: returning <code>Future[A]</code> alone says little about
+when work began, what it mutates, or who can stop it.</p>
+<hr>
+<h2>25. Dependencies</h2>
+<p>Pin compiler, JDK, build tools, compiler plugins, and dependencies. Review sbt
+plugins and Scala CLI directives as executable dependency/build configuration.
+A pure-looking source file may trigger downloads via directives. Avoid dynamic
+versions and unreviewed snapshot repositories for reproducible applications.
+Use dependency auditing without treating its output as a complete security proof.</p>
+<hr>
+<h2>26. Language-Specific Engineering</h2>
+<p>Use enums/sealed ADTs to make state alternatives explicit, and opaque types to
+separate units without public raw construction where invariants matter. Validate
+at the constructor boundary; <code>asInstanceOf</code> is not a parser. Keep implicit/given
+scope narrow. Choose one coherent effect model per subsystem and document where
+exceptions, futures, and typed errors cross into it.</p>
+<hr>
+<h2>27. Arch Linux Development</h2>
+<p>Use a supported Arch installation and a coherent full-system update; avoid
+partial upgrades. Prefer distribution packages where they meet the declared
+toolchain contract. Pin project versions separately when Arch's rolling version
+moves beyond that contract. Review AUR <code>PKGBUILD</code>, sources, checksums, and hooks.
+Build as an ordinary user; never use <code>sudo</code> for project package managers.</p>
+<p>Keep configuration, caches, state, and temporary runtime files in their proper
+XDG locations when writing user applications. Honor explicit overrides; avoid
+assuming the current directory is trusted. Do not put credentials in a repo,
+build cache, environment dump, or command line. The commands below are validation
+recipes, not automatic installation scripts. Run project build code only after
+reviewing the repository and its dependencies.</p>
+<pre><code>java -version
+scala-cli version
+# Use the project's pinned Scala CLI/JDK/compiler configuration:
+scala-cli run examples/bounded_sum.scala --scala 3.3.6
+# For an sbt project with reviewed plugins already declared:
+sbt scalafmtCheckAll test
+</code></pre>
+<p>The compiler pin is an example compatibility baseline, not a claim of the newest
+release. First invocation can resolve dependencies; review that build first.</p>
+<hr>
+<h2>28. Testing</h2>
+<p>Test each ADT error case, null at foreign boundaries, integer limits, partial
+I/O, cancellation ownership, and resource lifetime. Test that returned lazy values
+do not depend on closed resources. Use property tests with bounded generators
+for pure transformations; isolate scheduler and clock dependencies. Run on the
+supported JDKs instead of assuming bytecode compatibility proves behavior.</p>
+<hr>
+<h2>29. Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+The compiler/runtime, platform, and supported build modes are explicit.</li>
+<li><input disabled="" type="checkbox">
+External bytes are bounded before decoding and shape validation.</li>
+<li><input disabled="" type="checkbox">
+Assertions diagnose bugs; external rejection survives release settings.</li>
+<li><input disabled="" type="checkbox">
+Numeric domain, units, conversion, and overflow policy are documented.</li>
+<li><input disabled="" type="checkbox">
+Collections have both count and byte budgets.</li>
+<li><input disabled="" type="checkbox">
+Ownership and borrowing are clear on success and every failure path.</li>
+<li><input disabled="" type="checkbox">
+State is committed only after validation, or partial mutation is documented.</li>
+<li><input disabled="" type="checkbox">
+Cancellation stops or joins owned work; a timeout is not mistaken for cleanup.</li>
+<li><input disabled="" type="checkbox">
+Stale asynchronous results cannot mutate a newer generation of state.</li>
+<li><input disabled="" type="checkbox">
+Paths use a stated symlink and race policy; string prefixes are not containment.</li>
+<li><input disabled="" type="checkbox">
+Processes have explicit argv, cwd, environment, deadlines, and output bounds.</li>
+<li><input disabled="" type="checkbox">
+Secrets are absent from logs, command arguments, build outputs, and fixtures.</li>
+<li><input disabled="" type="checkbox">
+Dependencies and build hooks have been reviewed and versions recorded.</li>
+<li><input disabled="" type="checkbox">
+Ordering, clocks, locale, and randomness are explicit where reproducibility matters.</li>
+<li><input disabled="" type="checkbox">
+Boundary, exhaustion, cleanup, and production-mode behavior are tested.</li>
+<li><input disabled="" type="checkbox">
+Ordinary functions are reviewed near 70 lines; formatting uses one tool.</li>
+<li><input disabled="" type="checkbox">
+Exceptions to this guide name an owner, reason, evidence, and review date.</li>
+</ul>
+<hr>
+<h2>30. Anti-Patterns</h2>
+<table><thead><tr><th>Avoid</th><th>Prefer</th></tr></thead><tbody>
+<tr><td><code>Option.get</code> or <code>Either.toOption.get</code></td><td>Exhaustive handling or propagation.</td></tr>
+<tr><td><code>Future</code> timeout described as cancellation</td><td>Explicit task/process lifecycle.</td></tr>
+<tr><td>Blocking work on an unbounded/global executor</td><td>An owned bounded execution policy.</td></tr>
+<tr><td>Lazy I/O value returned from <code>Using</code></td><td>Consume within ownership scope.</td></tr>
+<tr><td><code>val</code> mistaken for deep immutability</td><td>An explicit data/aliasing contract.</td></tr>
+<tr><td>Broad <code>Throwable</code> recovery</td><td>A defined domain or <code>NonFatal</code> boundary.</td></tr>
+</tbody></table>
+<hr>
+<h2>31. Reference Module</h2>
+<p>The reference computes a total from at most <strong>1,024 nonnegative integers</strong>,
+with a maximum total of <strong>1,000,000</strong>. It validates count first, then visits
+elements in order, returning the first element/budget error encountered. It
+uses <code>value &gt; maximum - total</code> before addition. The input remains unchanged;
+no partial successful result is published. A caller must not mutate borrowed
+input concurrently. The decoded container already exists: upstream byte parsing
+needs its own byte, allocation, and depth limits.</p>
+<p>Time is O(n) with n &lt;= 1,024 for the admitted arithmetic loop. Auxiliary
+accumulator state is constant-sized; runtime representation, input storage,
+validation overhead, and the bundled test fixtures are separate costs.</p>
+<p>Complete source: <a href="examples/bounded_sum.scala" rel="noopener noreferrer">examples/bounded_sum.scala</a>. Run instructions and actual validation
+results are in the collection README and VALIDATION.md. This is a deliberately
+small reference for arithmetic/contracts, not a claim to implement the file,
+process, or async policies described elsewhere.</p>
+<pre><code>object BoundedSum:
+  val ItemCountMax: Int = 1024
+  val TotalMax: Long = 1_000_000L
+
+  enum ValidationError:
+    case TooManyItems, InvalidItem, TotalExceeded
+
+  // A validated Scala value, not a JSON decoder or hostile-object sandbox.
+  def run(input: Vector[Long]): Either[ValidationError, Long] =
+    if input.length &gt; ItemCountMax then Left(ValidationError.TooManyItems)
+    else
+      var total = 0L
+      var index = 0
+      var failure: Option[ValidationError] = None
+      while index &lt; input.length &amp;&amp; failure.isEmpty do
+        val value = input(index)
+        if value &lt; 0L then failure = Some(ValidationError.InvalidItem)
+        else if value &gt; TotalMax - total then
+          failure = Some(ValidationError.TotalExceeded)
+        else total += value
+        index += 1
+      failure match
+        case Some(error) =&gt; Left(error)
+        case None =&gt; Right(total)
+
+@main def testBoundedSum(): Unit =
+  import BoundedSum.*
+  val cases: Vector[(Vector[Long], Either[ValidationError, Long])] = Vector(
+    (Vector.empty, Right(0L)),
+    (Vector(1L), Right(1L)),
+    (Vector(999_999L, 1L), Right(TotalMax)),
+    (Vector.fill(ItemCountMax)(0L), Right(0L)),
+    (Vector.fill(ItemCountMax + 1)(0L), Left(ValidationError.TooManyItems)),
+    (Vector(-1L), Left(ValidationError.InvalidItem)),
+    (Vector(1_000_001L), Left(ValidationError.TotalExceeded)),
+    (Vector(TotalMax, 1L), Left(ValidationError.TotalExceeded)),
+    (Vector(Long.MaxValue), Left(ValidationError.TotalExceeded))
+  )
+  cases.zipWithIndex.foreach { case ((input, expected), index) =&gt;
+    if run(input) != expected then
+      throw new IllegalStateException(s"case $index failed")
+  }
+  println(s"Scala: ${cases.length} cases passed")
+</code></pre>
+<hr>
+<h2>32. Images</h2>
+<p>Use images only when they explain a relationship better than text. Give each
+image descriptive alternative text and ship the asset in the same repository.
+Prefer a static SVG for precise diagrams and WebP/PNG for screenshots. Strip
+private metadata and credentials from screenshots before publication.</p>
+<p>A linked image must exist. This guide does not contain placeholder image links;
+the optional image syntax below is a template for a future real asset:</p>
+<pre><code>![Owned resources and their cleanup paths](assets/resource-lifetime.svg)
+</code></pre>
+<p>Keep the contract available as prose so an image failure cannot hide a rule.</p>
+<hr>
+<h2>33. HTML</h2>
+<p>Use semantic Markdown first. Native disclosure widgets provide a useful
+progressive enhancement without scripts:</p>
+<details>
+<summary><strong>Failure contract</strong></summary>
+<p>A failure result identifies whether the operation committed state. Resource
+cleanup has one owner, and cleanup errors follow a documented reporting policy.</p>
+</details>
+<p>Do not embed unsanitized user HTML. A trusted documentation renderer is a separate
+execution environment from the application being documented.</p>
+<hr>
+<h2>34. CSS</h2>
+<p>Styling must not carry meaning that disappears when CSS is removed. Use a local
+stylesheet in a controlled documentation site; GitHub-style renderers may strip
+it. Maintain readable contrast, keyboard focus visibility, and a printable view.</p>
+<pre><code>.tiger-note {
+    border-inline-start: 0.25rem solid #087ea4;
+    padding-inline-start: 1rem;
+}
+@media print {
+    .tiger-interactive { display: none; }
+}
+</code></pre>
+<p>This is an illustrative stylesheet, not active content required by this guide.
+Avoid remote fonts, trackers, and styles merely to present a coding standard.</p>
+<hr>
+<h2>35. SVG Diagrams</h2>
+<p>For architecture drawings, use static SVG with a title, description, explicit
+view box, and no scripts or external resource loads. Treat an untrusted SVG as
+active document content until sanitized. Store actual assets alongside the guide.</p>
+<p>The ownership diagram should show the resource's creator, current owner,
+transfer point, and success/error/cancellation cleanup paths. A straight sequence
+of labels is better expressed in prose than a large decorative diagram.</p>
+<hr>
+<h2>36. Video</h2>
+<p>Videos can demonstrate debugging or a formatter workflow; they must not be the
+only source of a rule. Provide a transcript or accompanying steps, playback
+controls, captions where practical, and a link fallback. Do not autoplay.</p>
+<p>The following is a template, not a claim that media files are bundled:</p>
+<pre><code>&lt;video controls preload="none"&gt;
+  &lt;source src="assets/debugging.webm" type="video/webm"&gt;
+  &lt;a href="assets/debugging.webm"&gt;Open the debugging demonstration&lt;/a&gt;
+&lt;/video&gt;
+</code></pre>
+<p>Verify the files exist before enabling this markup in a published page.</p>
+<hr>
+<h2>37. JavaScript in Documentation</h2>
+<p>Documentation does not require JavaScript. Prefer <code>&lt;details&gt;</code> for disclosure
+and plain links for navigation. If a trusted site adds interactivity, keep scripts
+local, apply an appropriate Content Security Policy, and validate DOM lookups.
+Insert untrusted text using <code>textContent</code>, not <code>innerHTML</code>; avoid inline event
+handlers and dynamic evaluation. The full standard must remain readable with
+scripts disabled. No executable scripts are embedded in this guide.</p>
+<hr>
+<h2>38. Mathematics and Resource Models</h2>
+<p>Use mathematics to state a checkable contract, with a prose fallback.
+For a zero-based slice of <code>length</code> elements, a range starting at <code>offset</code> and
+containing <code>count</code> elements is valid when:</p>
+<p>$$
+0 \leq offset \leq length,\qquad 0 \leq count \leq length-offset.
+$$</p>
+<p>Check <code>offset &lt;= length</code> before subtracting. This avoids an overflowing
+<code>offset + count</code> test and allows an empty range at the end.</p>
+<p>For admission control with at most $J$ active jobs and $Q$ queued jobs:</p>
+<p>$$
+M_{retained} \leq M_{base} + J M_{job,max} + Q M_{queued,max} + M_{cache,max}.
+$$</p>
+<p>Count parser expansion, allocator overhead, stacks, and runtime overhead in
+real budgets; this model only covers the categories explicitly included.
+For a measured latency budget, distinguish queue wait, I/O, compute, and commit.
+No equation here is a hard-real-time guarantee.</p>
+<hr>
+<h2>39. Renderer Compatibility</h2>
+<table><thead><tr><th>Feature</th><th>Plain Markdown reader</th><th>GitHub-style host</th><th>Controlled docs site</th></tr></thead><tbody>
+<tr><td>Text, tables, fenced code</td><td>Text remains useful</td><td>Supported with GFM tables</td><td>Supported</td></tr>
+<tr><td>Relative links/images</td><td>Host-dependent</td><td>Supported when assets exist</td><td>Supported</td></tr>
+<tr><td><code>&lt;details&gt;</code></td><td>May display markup</td><td>Usually supported</td><td>Supported</td></tr>
+<tr><td>SVG, video</td><td>Link/text fallback</td><td>Sanitized or restricted</td><td>Policy-dependent</td></tr>
+<tr><td>CSS and JavaScript</td><td>Not needed</td><td>Often removed</td><td>Optional, trusted only</td></tr>
+<tr><td>Mathematics</td><td>Source remains readable</td><td>Host extension</td><td>Math renderer needed</td></tr>
+</tbody></table>
+<p>The shared contract and language examples remain understandable without rich
+rendering. No renderer is instructed to enable untrusted scripts. Internal table
+of contents links follow ordinary GitHub heading anchors.</p>
+<hr>
+<h2>40. Suggested Repository Layout</h2>
+<p>A minimal repository can place this guide at <code>docs/TIGER_STYLE_SCALA.md</code>,
+production code in its language-appropriate source directory, and boundary tests
+alongside that code. Keep development-tool configuration, dependency pins, and
+CI checks under version control. Optional real media belongs in <code>docs/assets/</code>.</p>
+<p>In this downloadable collection, the guide is at the archive root and its
+reference source is <code>examples/bounded_sum.scala</code>. Relative links work when the archive is extracted
+as a whole. No image/video files are required. Treat the example as a teaching
+module and adapt its file/package layout before adding it to a production repo.</p>
+<p>Keep generated binaries, caches, virtual environments, credentials, and test
+scratch directories out of version control. Record tool versions in CI logs,
+with environment values redacted.</p>
+<hr>
+<h2>41. Sources</h2>
+<p>The supplied <strong>TIGER_STYLE_LUA(8).md</strong>, version 1.0, supplies the document
+structure and engineering priorities. Its language-specific rules are adapted,
+not mechanically renamed. Primary conceptual source:
+<a href="https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md" rel="noopener noreferrer">TigerBeetle Tiger Style</a>.</p>
+<p>Language/tool references (reviewed 2026-09-23; use documentation matching your
+pinned version):</p>
+<ul>
+<li><strong>[S1]</strong> <a href="https://docs.scala-lang.org/scala3/book/fp-functional-error-handling.html" rel="noopener noreferrer">Scala functional error handling</a></li>
+<li><strong>[S2]</strong> <a href="https://docs.scala-lang.org/scala3/reference/experimental/explicit-nulls.html" rel="noopener noreferrer">Scala explicit nulls</a></li>
+<li><strong>[S3]</strong> <a href="https://www.scala-lang.org/api/2.13.16/scala/util/Using$.html" rel="noopener noreferrer">Scala Using resource management</a></li>
+<li><strong>[S4]</strong> <a href="https://docs.scala-lang.org/overviews/core/futures.html" rel="noopener noreferrer">Scala futures and execution contexts</a></li>
+<li><strong>[S5]</strong> <a href="https://scalameta.org/scalafmt/docs/configuration.html" rel="noopener noreferrer">Scalafmt configuration</a></li>
+<li><strong>[S6]</strong> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ProcessBuilder.html" rel="noopener noreferrer">Java ProcessBuilder</a></li>
+</ul>
+<p>The numeric limits, naming choices, function-size review threshold, and example
+API are this guide's policy choices, not claims that the language specification
+mandates them. Toolchain validation scope is recorded in <a href="VALIDATION.md" rel="noopener noreferrer">VALIDATION.md</a>.</p>
+<hr>
+<h1>Compact Tiger Style Scala Card</h1>
+<details>
+<summary><strong>Open the condensed rules</strong></summary>
+<p><strong>Safety:</strong> validate at trust boundaries; distinguish absence and failure; bound
+work and storage; expose units; make ownership explicit; preserve invariants
+through errors and cancellation; keep privileged operations narrow.</p>
+<p><strong>Performance:</strong> model capacities first; batch expensive work; profile realistic
+loads; account for allocation and retention; keep hot paths simple and defined.</p>
+<p><strong>Developer experience:</strong> follow Scala's conventions and one pinned formatter;
+keep contracts visible; use precise types without confusing them with runtime
+validation; test boundaries and cleanup; document justified exceptions.</p>
+</details>
+<p><strong>Final rule:</strong> a reviewer should be able to identify the program's limits,
+invariants, state transitions, resource owners, failure behavior, and external
+capabilities without reverse-engineering hidden conventions.</p>
+</div><p class="ts-back"><a href="/standards">← The standing orders</a></p></section></main><footer class="site-footer"><div class="footer-inner"><p class="footer-line">© 2026 Qompass AI. All rights reserved.</p><p class="footer-social"><a class="social-link" href="https://orcid.org/0000-0002-0302-4812" rel="me" aria-label="ORCID"><svg class="social-icon icon-orcid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a class="social-link" href="https://github.com/qompassai" rel="me" aria-label="GitHub"><svg class="social-icon icon-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a class="social-link" href="https://huggingface.co/qompass" rel="me" aria-label="Hugging Face"><svg class="social-icon icon-huggingface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"></path></svg></a><a class="social-link" href="https://www.youtube.com/@QompassAI" rel="me" aria-label="YouTube"><svg class="social-icon icon-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a class="social-link" href="https://opencollective.com/qompassai" rel="me" aria-label="Open Collective"><svg class="social-icon icon-opencollective" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"></path></svg></a></p><p class="footer-note"><a href="/about#identity">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/legal">Legal</a></p></div></footer></body></html><script nonce="OVy5lF9GptrtZ9nfl6_3Rg">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="OVy5lF9GptrtZ9nfl6_3Rg">__INCOMPLETE_CHUNKS=[];</script>

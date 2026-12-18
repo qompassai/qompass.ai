@@ -216,8 +216,6 @@ struct ProjectFile {
     discussion: Vec<String>,
     #[serde(default)]
     conclusion: String,
-    #[serde(default)]
-    references: Vec<GuideReferenceSpec>,
 }
 
 #[derive(Deserialize)]
@@ -250,115 +248,6 @@ struct BenchmarkSpec {
     note: String,
 }
 
-#[derive(Deserialize)]
-struct AppFile {
-    slug: String,
-    name: String,
-    kind_line: String,
-    #[serde(default)]
-    repo_url: String,
-    #[serde(default)]
-    mark: String,
-    #[serde(default)]
-    ready: bool,
-    #[serde(default)]
-    summary: String,
-    #[serde(default)]
-    how: Vec<String>,
-    #[serde(default)]
-    config: Vec<GuideEntrySpec>,
-    #[serde(default)]
-    controls: Vec<GuideControlSpec>,
-    #[serde(default)]
-    gaps: String,
-    #[serde(default)]
-    visuals: Vec<GuideVisualSpec>,
-    #[serde(default)]
-    references: Vec<GuideReferenceSpec>,
-}
-
-#[derive(Deserialize)]
-struct GuideEntrySpec {
-    name: String,
-    #[serde(default)]
-    default: String,
-    #[serde(default)]
-    description: String,
-}
-
-#[derive(Deserialize)]
-struct GuideControlSpec {
-    action: String,
-    #[serde(default)]
-    control: String,
-}
-
-#[derive(Deserialize)]
-struct GuideVisualSpec {
-    #[serde(default)]
-    kind: String,
-    #[serde(default)]
-    id: String,
-    #[serde(default)]
-    src: String,
-    #[serde(default)]
-    caption: String,
-    #[serde(default)]
-    alt: String,
-    #[serde(default)]
-    poster: String,
-    #[serde(default)]
-    latex: String,
-    #[serde(default)]
-    define: String,
-}
-
-#[derive(Deserialize)]
-struct GuideReferenceSpec {
-    title: String,
-    url: String,
-    #[serde(default)]
-    note: String,
-}
-
-/// A reference is a promise a reader can check: it must carry a title
-/// and an https URL. Anything else fails the build here, at authoring
-/// time, instead of shipping a dead or unverifiable citation.
-fn validate_references(owner: &str, refs: &[GuideReferenceSpec]) -> Result<(), Box<dyn std::error::Error>> {
-    for r in refs {
-        if r.title.trim().is_empty() {
-            return Err(format!("{owner}: reference with an empty title").into());
-        }
-        if !r.url.starts_with("https://") {
-            return Err(format!("{owner}: reference {:?} URL {:?} is not https", r.title, r.url).into());
-        }
-    }
-    Ok(())
-}
-
-/// A visual must be one of the four kinds and carry what its kind
-///
-/// needs to render honestly: a diagram id, a media source, or an
-/// equation together with the prose that defines its quantities —
-/// and a caption for every kind.
-fn validate_visuals(owner: &str, visuals: &[GuideVisualSpec]) -> Result<(), Box<dyn std::error::Error>> {
-    for v in visuals {
-        if v.caption.trim().is_empty() {
-            return Err(format!("{owner}: visual of kind {:?} has no caption", v.kind).into());
-        }
-        match v.kind.as_str() {
-            "diagram" if !v.id.is_empty() => {}
-            "image" | "video" if !v.src.is_empty() => {}
-            "equation" if !v.latex.is_empty() && !v.define.is_empty() => {}
-            "diagram" | "image" | "video" | "equation" => {
-                return Err(format!("{owner}: {:?} visual is missing what its kind requires", v.kind).into());
-            }
-            other => return Err(format!("{owner}: unknown visual kind {other:?}").into()),
-        }
-    }
-    Ok(())
-}
-
 fn lit_table(rows: &[Vec<String>]) -> String {
     let inner: Vec<String> = rows.iter().map(|r| lit_list(r)).collect();
     format!("&[{}]", inner.join(", "))
@@ -372,102 +261,6 @@ fn lit_table(rows: &[Vec<String>]) -> String {
 /// the build instead of failing silently at rollout time), and the file
 /// stem must equal the `slug` it declares — that stem is what
 /// `scripts/prerender.sh` turns into the prerendered route.
-/// One `content/manuscripts/<slug>.toml` study-page file.
-#[derive(Deserialize)]
-struct ManuscriptFile {
-    slug: String,
-    #[serde(default)]
-    ready: bool,
-    #[serde(default)]
-    why: String,
-    #[serde(default)]
-    graphic: String,
-    #[serde(default)]
-    sources_note: String,
-    #[serde(default)]
-    references: Vec<GuideReferenceSpec>,
-}
-
-/// Emit `manuscript_pages_data.rs` with the manuscript study pages
-/// flagged `ready`.
-///
-/// The manuscripts twin of `emit_projects`: a page exists only when a
-/// `content/manuscripts/<slug>.toml` sets `ready = true`, the file
-/// stem must equal the declared slug, and the slug must exist in the
-/// program rollup snapshot (`src/manuscript_data.rs`) — a study page
-/// for a manuscript the program does not track fails the build here
-/// rather than drifting from the tracker.
-fn emit_manuscripts() -> Result<(), Box<dyn std::error::Error>> {
-    println!("cargo:rerun-if-changed=content/manuscripts");
-    println!("cargo:rerun-if-changed=src/manuscript_data.rs");
-    let snapshot = std::fs::read_to_string("src/manuscript_data.rs")?;
-    let dir = std::path::Path::new("content/manuscripts");
-    let mut pages: Vec<ManuscriptFile> = Vec::new();
-    if let Ok(read) = std::fs::read_dir(dir) {
-        let mut paths: Vec<_> = read.flatten().map(|e| e.path()).collect();
-        paths.sort();
-        for path in paths {
-            if path.extension().is_some_and(|x| x == "toml") {
-                let raw = std::fs::read_to_string(&path)?;
-                let page: ManuscriptFile = toml::from_str(&raw)?;
-                let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or_default();
-                if stem != page.slug {
-                    return Err(
-                        format!("content/manuscripts: file stem {stem:?} does not match slug {:?}", page.slug).into()
-                    );
-                }
-                if pages.iter().any(|p: &ManuscriptFile| p.slug == page.slug) {
-                    return Err(format!("content/manuscripts: duplicate slug {:?}", page.slug).into());
-                }
-                if !snapshot.contains(&format!("slug: {:?}", page.slug)) {
-                    return Err(format!(
-                        "content/manuscripts: slug {:?} is not in the rollup snapshot (src/manuscript_data.rs)",
-                        page.slug
-                    )
-                    .into());
-                }
-                validate_references(&page.slug, &page.references)?;
-                pages.push(page);
-            }
-        }
-    }
-    pages.retain(|p| p.ready);
-    pages.sort_by(|a, b| a.slug.cmp(&b.slug));
-    let mut out = String::new();
-    out.push_str("// Generated by build.rs from content/manuscripts/*.toml — ready pages only.\n");
-    out.push_str(
-        "pub struct ManuscriptReference { pub title: &'static str, pub url: &'static str, pub note: &'static str }\n\
-         pub struct ManuscriptPage { pub slug: &'static str, pub why: &'static str, pub graphic: &'static str, pub sources_note: &'static str, pub references: &'static [ManuscriptReference] }\n",
-    );
-    out.push_str("pub static MANUSCRIPT_PAGES: &[ManuscriptPage] = &[");
-    for p in &pages {
-        let mut references = String::from("&[");
-        for r in &p.references {
-            let _ = write!(
-                references,
-                "ManuscriptReference {{ title: {}, url: {}, note: {} }},",
-                lit(&r.title),
-                lit(&r.url),
-                lit(&r.note)
-            );
-        }
-        references.push(']');
-        let _ = write!(
-            out,
-            "ManuscriptPage {{ slug: {}, why: {}, graphic: {}, sources_note: {}, references: {} }},",
-            lit(&p.slug),
-            lit(&p.why),
-            lit(&p.graphic),
-            lit(&p.sources_note),
-            references
-        );
-    }
-    out.push_str("];\n");
-    let dest = std::path::Path::new(&std::env::var("OUT_DIR")?).join("manuscript_pages_data.rs");
-    std::fs::write(dest, out)?;
-    Ok(())
-}
-
 fn emit_projects() -> Result<(), Box<dyn std::error::Error>> {
     println!("cargo:rerun-if-changed=content/projects");
     let dir = std::path::Path::new("content/projects");
@@ -488,7 +281,6 @@ fn emit_projects() -> Result<(), Box<dyn std::error::Error>> {
                 if pages.iter().any(|p: &ProjectFile| p.slug == page.slug) {
                     return Err(format!("content/projects: duplicate slug {:?}", page.slug).into());
                 }
-                validate_references(&page.slug, &page.references)?;
                 pages.push(page);
             }
         }
@@ -499,9 +291,8 @@ fn emit_projects() -> Result<(), Box<dyn std::error::Error>> {
     out.push_str("// Generated by build.rs from content/projects/*.toml — ready pages only.\n");
     out.push_str(
         "pub struct Benchmark { pub title: &'static str, pub columns: &'static [&'static str], pub rows: &'static [&'static [&'static str]], pub note: &'static str }\n\
-         pub struct PageReference { pub title: &'static str, pub url: &'static str, pub note: &'static str }\n\
          pub struct MethodSection { pub heading: &'static str, pub body: &'static str, pub equations: &'static [&'static str] }\n\
-         pub struct ProjectPage { pub slug: &'static str, pub name: &'static str, pub kind_line: &'static str, pub repo_url: &'static str, pub mark: &'static str, pub status: &'static str, pub graphic: &'static str, pub interactive: &'static str, pub abstract_text: &'static str, pub methods: &'static [MethodSection], pub results_intro: &'static str, pub benchmarks: &'static [Benchmark], pub figures_note: &'static str, pub discussion: &'static [&'static str], pub conclusion: &'static str, pub references: &'static [PageReference] }\n",
+         pub struct ProjectPage { pub slug: &'static str, pub name: &'static str, pub kind_line: &'static str, pub repo_url: &'static str, pub mark: &'static str, pub status: &'static str, pub graphic: &'static str, pub interactive: &'static str, pub abstract_text: &'static str, pub methods: &'static [MethodSection], pub results_intro: &'static str, pub benchmarks: &'static [Benchmark], pub figures_note: &'static str, pub discussion: &'static [&'static str], pub conclusion: &'static str }\n",
     );
     out.push_str("pub static PROJECT_PAGES: &[ProjectPage] = &[");
     for p in &pages {
@@ -520,17 +311,6 @@ fn emit_projects() -> Result<(), Box<dyn std::error::Error>> {
             );
         }
         methods.push(']');
-        let mut references = String::from("&[");
-        for r in &p.references {
-            let _ = write!(
-                references,
-                "PageReference {{ title: {}, url: {}, note: {} }},",
-                lit(&r.title),
-                lit(&r.url),
-                lit(&r.note)
-            );
-        }
-        references.push(']');
         let mut benches = String::from("&[");
         for b in benchmarks {
             let _ = write!(
@@ -545,7 +325,7 @@ fn emit_projects() -> Result<(), Box<dyn std::error::Error>> {
         benches.push(']');
         let _ = write!(
             out,
-            "ProjectPage {{ slug: {}, name: {}, kind_line: {}, repo_url: {}, mark: {}, status: {}, graphic: {}, interactive: {}, abstract_text: {}, methods: {}, results_intro: {}, benchmarks: {}, figures_note: {}, discussion: {}, conclusion: {}, references: {} }},",
+            "ProjectPage {{ slug: {}, name: {}, kind_line: {}, repo_url: {}, mark: {}, status: {}, graphic: {}, interactive: {}, abstract_text: {}, methods: {}, results_intro: {}, benchmarks: {}, figures_note: {}, discussion: {}, conclusion: {} }},",
             lit(&p.slug),
             lit(&p.name),
             lit(&p.kind_line),
@@ -560,8 +340,7 @@ fn emit_projects() -> Result<(), Box<dyn std::error::Error>> {
             benches,
             lit(figures_note),
             lit_list(&p.discussion),
-            lit(&p.conclusion),
-            references
+            lit(&p.conclusion)
         );
     }
     out.push_str("];\n");
@@ -627,115 +406,10 @@ fn emit_downloads() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-fn emit_apps() -> Result<(), Box<dyn std::error::Error>> {
-    println!("cargo:rerun-if-changed=content/apps");
-    let dir = std::path::Path::new("content/apps");
-    let mut guides: Vec<AppFile> = Vec::new();
-    if let Ok(read) = std::fs::read_dir(dir) {
-        let mut paths: Vec<_> = read.flatten().map(|e| e.path()).collect();
-        paths.sort();
-        for path in paths {
-            if path.extension().is_some_and(|x| x == "toml") {
-                let raw = std::fs::read_to_string(&path)?;
-                let guide: AppFile = toml::from_str(&raw)?;
-                let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or_default();
-                if stem != guide.slug {
-                    return Err(format!("content/apps: file stem {stem:?} does not match slug {:?}", guide.slug).into());
-                }
-                if guides.iter().any(|g: &AppFile| g.slug == guide.slug) {
-                    return Err(format!("content/apps: duplicate slug {:?}", guide.slug).into());
-                }
-                validate_visuals(&guide.slug, &guide.visuals)?;
-                validate_references(&guide.slug, &guide.references)?;
-                guides.push(guide);
-            }
-        }
-    }
-    guides.retain(|g| g.ready);
-    guides.sort_by(|a, b| a.slug.cmp(&b.slug));
-    let mut out = String::new();
-    out.push_str("// Generated by build.rs from content/apps/*.toml — ready guides only.\n");
-    out.push_str(
-        "pub struct GuideVisual { pub kind: &'static str, pub id: &'static str, pub src: &'static str, pub caption: &'static str, pub alt: &'static str, pub poster: &'static str, pub latex: &'static str, pub define: &'static str }\n\
-         pub struct GuideReference { pub title: &'static str, pub url: &'static str, pub note: &'static str }\n\
-         pub struct GuideEntry { pub name: &'static str, pub default: &'static str, pub description: &'static str }\n\
-         pub struct GuideControl { pub action: &'static str, pub control: &'static str }\n\
-         pub struct AppGuide { pub slug: &'static str, pub name: &'static str, pub kind_line: &'static str, pub repo_url: &'static str, pub mark: &'static str, pub summary: &'static str, pub how: &'static [&'static str], pub config: &'static [GuideEntry], pub controls: &'static [GuideControl], pub gaps: &'static str, pub visuals: &'static [GuideVisual], pub references: &'static [GuideReference] }\n",
-    );
-    out.push_str("pub static APP_GUIDES: &[AppGuide] = &[");
-    for g in &guides {
-        let mut config = String::from("&[");
-        for c in &g.config {
-            let _ = write!(
-                config,
-                "GuideEntry {{ name: {}, default: {}, description: {} }},",
-                lit(&c.name),
-                lit(&c.default),
-                lit(&c.description)
-            );
-        }
-        config.push(']');
-        let mut controls = String::from("&[");
-        for c in &g.controls {
-            let _ = write!(controls, "GuideControl {{ action: {}, control: {} }},", lit(&c.action), lit(&c.control));
-        }
-        controls.push(']');
-        let mut visuals = String::from("&[");
-        for v in &g.visuals {
-            let _ = write!(
-                visuals,
-                "GuideVisual {{ kind: {}, id: {}, src: {}, caption: {}, alt: {}, poster: {}, latex: {}, define: {} }},",
-                lit(&v.kind),
-                lit(&v.id),
-                lit(&v.src),
-                lit(&v.caption),
-                lit(&v.alt),
-                lit(&v.poster),
-                lit(&v.latex),
-                lit(&v.define)
-            );
-        }
-        visuals.push(']');
-        let mut references = String::from("&[");
-        for r in &g.references {
-            let _ = write!(
-                references,
-                "GuideReference {{ title: {}, url: {}, note: {} }},",
-                lit(&r.title),
-                lit(&r.url),
-                lit(&r.note)
-            );
-        }
-        references.push(']');
-        let _ = write!(
-            out,
-            "AppGuide {{ slug: {}, name: {}, kind_line: {}, repo_url: {}, mark: {}, summary: {}, how: {}, config: {}, controls: {}, gaps: {}, visuals: {}, references: {} }},",
-            lit(&g.slug),
-            lit(&g.name),
-            lit(&g.kind_line),
-            lit(&g.repo_url),
-            lit(&g.mark),
-            lit(&g.summary),
-            lit_list(&g.how),
-            config,
-            controls,
-            lit(&g.gaps),
-            visuals,
-            references
-        );
-    }
-    out.push_str("];\n");
-    let dest = std::path::Path::new(&std::env::var("OUT_DIR")?).join("app_data.rs");
-    std::fs::write(dest, out)?;
-    Ok(())
-}
-
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     emit_downloads()?;
     emit_tracker()?;
     emit_projects()?;
-    emit_manuscripts()?;
-    emit_apps()?;
     emit_tiger_style()?;
     emit_field_notes()?;
     emit_cv()

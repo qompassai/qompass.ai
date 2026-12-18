@@ -15,28 +15,12 @@ use leptos_meta::Title;
 /// curated cards in the Publications block (matched here by DOI), and
 /// "First, Do No Harm" is research in progress, not a publication (Matt's
 /// ruling, 2026-10-13) — it appears on this page only as a tracker entry.
-/// The two Journal of Investigative Medicine DOIs are abstract-supplement
-/// containers, not works: the individual abstracts from those supplements
-/// carry their own records and render as their own cards. The 2022
-/// "Rosie-O" record is excluded by Owner ruling (2026-11-24): of the two
-/// Hugging Face dataset records, the 2023 "Rosio-O" (10.57967/hf/2081)
-/// is the one of record.
-const CARD_EXCLUDED_DOIS: &[&str] = &[
-    "10.1097/corr.0000000000003001",
-    "10.48448/kwd5-1j32",
-    "10.1136/jim-2022-mw",
-    "10.1136/jim-2022-wrmc",
-    "10.57967/hf/2090",
-];
+const CARD_EXCLUDED_DOIS: &[&str] = &["10.1097/corr.0000000000003001", "10.48448/kwd5-1j32"];
 const CARD_EXCLUDED_TITLES: &[&str] = &["First, Do No Harm: On Making AI Safe, Secure and Trustworthy"];
 
-/// Whether an ORCID-snapshot work becomes a publication card. DOIs are
-/// case-insensitive, and the snapshot preserves the record's own casing,
-/// so the exclusion match does too.
+/// Whether an ORCID-snapshot work becomes a publication card.
 fn card_included(work: &crate::orcid_data::Work) -> bool {
-    work.kind != "software"
-        && !CARD_EXCLUDED_DOIS.iter().any(|d| d.eq_ignore_ascii_case(work.doi))
-        && !CARD_EXCLUDED_TITLES.contains(&work.title)
+    work.kind != "software" && !CARD_EXCLUDED_DOIS.contains(&work.doi) && !CARD_EXCLUDED_TITLES.contains(&work.title)
 }
 
 /// The format a work's record states, if any: its ORCID work type, refined
@@ -204,94 +188,6 @@ pub fn Research() -> impl IntoView {
                     })
                     .collect_view()}
             </div>
-            <h2 class="record-head" id="rolodex">"What Changed the Work"</h2>
-            <p class="record-blurb">
-                "Every card here is a paper, preprint, order, dataset, or model that changed "
-                "something in how Qompass AI works — and says what it changed. The citation "
-                "under each note names the estate record where the change is documented."
-            </p>
-            <div class="rolodex-controls">
-                <input
-                    class="rolodex-search"
-                    id="rolodex-search"
-                    type="search"
-                    placeholder="Search the rolodex…"
-                    aria-label="Search the rolodex"
-                />
-                <div class="rolodex-filters" role="group" aria-label="Filter by type">
-                    <button type="button" class="rolodex-chip is-active" data-filter="all">
-                        "All"
-                    </button>
-                    <button type="button" class="rolodex-chip" data-filter="paper">
-                        "Papers"
-                    </button>
-                    <button type="button" class="rolodex-chip" data-filter="preprint">
-                        "Preprints"
-                    </button>
-                    <button type="button" class="rolodex-chip" data-filter="executive-order">
-                        "Executive Orders"
-                    </button>
-                    <button type="button" class="rolodex-chip" data-filter="dataset">
-                        "Datasets"
-                    </button>
-                    <button type="button" class="rolodex-chip" data-filter="model">
-                        "Models"
-                    </button>
-                </div>
-                <p class="record-meta rolodex-count" id="rolodex-count"></p>
-            </div>
-            <div class="rolodex-strip-wrap">
-                <div class="rolodex-strip" id="rolodex-strip">
-                    {crate::rolodex_data::ROLODEX
-                        .iter()
-                        .map(|e| {
-                            let anchor = format!("rolodex-{}", e.id);
-                            view! {
-                                <article class="rolodex-card" id={anchor} data-kind={e.kind}>
-                                    <p class="entry-kind">
-                                        {e.kind_label} " · CHANGED " {e.effect_year}
-                                    </p>
-                                    <h3>{e.title}</h3>
-                                    <p class="rolodex-authors">{e.authors} " · " {e.date}</p>
-                                    <p>{e.change_note}</p>
-                                    <p class="rolodex-keywords">
-                                        {e
-                                            .keywords
-                                            .iter()
-                                            .map(|k| view! { <span class="rolodex-keyword">{*k}</span> })
-                                            .collect_view()}
-                                    </p>
-                                    <p class="rolodex-pointer">{e.pointer}</p>
-                                    <p class="rolodex-id">{e.identifier_display}</p>
-                                    <p>
-                                        <a href={e.link} rel="noopener">
-                                            {e.link_label}
-                                        </a>
-                                    </p>
-                                </article>
-                            }
-                        })
-                        .collect_view()}
-                </div>
-                <div class="rolodex-nav-row">
-                    <button
-                        type="button"
-                        class="rolodex-nav"
-                        id="rolodex-prev"
-                        aria-label="Previous cards"
-                    >
-                        "←"
-                    </button>
-                    <button
-                        type="button"
-                        class="rolodex-nav"
-                        id="rolodex-next"
-                        aria-label="Next cards"
-                    >
-                        "→"
-                    </button>
-                </div>
-            </div>
             <h2 class="record-head">"On the Odyssey — Research in Progress"</h2>
             <p class="record-meta">
                 "The working log, published as it goes. Only entries flagged public appear "
@@ -338,64 +234,6 @@ pub fn Research() -> impl IntoView {
                                             <p class="tracker-next">
                                                 <span class="tracker-next-label">"Next: "</span>
                                                 {t.next_step}
-                                            </p>
-                                        }
-                                    })}
-                            </article>
-                        }
-                    })
-                    .collect_view()}
-            </div>
-            <h2 class="record-head">"Manuscripts — the Odyssey Program"</h2>
-            <p class="record-meta">
-                "Eleven manuscripts in preparation, each tracked in its own Odyssey "
-                "sub-repo. This tracker is rendered from the program rollup — a "
-                "manuscript's status.json is the source of truth, and a stage changes "
-                "only when the work does. Each title links to the manuscript's study "
-                "page: why the study exists, the sources it rests on, and the draft itself."
-            </p>
-            <div class="entry-list">
-                {crate::manuscript_data::MANUSCRIPTS
-                    .iter()
-                    .map(|m| {
-                        let stage_label = match m.stage {
-                            "planned" => "STAGE — PLANNED",
-                            "drafting" => "STAGE — DRAFTING",
-                            "internal-review" => "STAGE — INTERNAL REVIEW",
-                            "preflight" => "STAGE — PREFLIGHT",
-                            "packaged" => "STAGE — PACKAGED",
-                            "submitted" => "STAGE — SUBMITTED",
-                            "under-review" => "STAGE — UNDER REVIEW",
-                            "revision" => "STAGE — REVISION",
-                            "accepted" => "STAGE — ACCEPTED",
-                            "published" => "STAGE — PUBLISHED",
-                            _ => "STAGE — WITHDRAWN",
-                        };
-                        view! {
-                            <article class="entry tracker-entry">
-                                <p class="entry-kind">
-                                    {stage_label} " · UPDATED " {m.updated}
-                                </p>
-                                {crate::manuscript_pages_data::manuscript_page(m.slug)
-                                    .map_or_else(
-                                        || view! { <h2>{m.title}</h2> }.into_any(),
-                                        |_| {
-                                            let href = format!("/research/{}", m.slug);
-                                            view! {
-                                                <h2>
-                                                    <a href={href}>{m.title}</a>
-                                                </h2>
-                                            }
-                                            .into_any()
-                                        },
-                                    )}
-                                <p>{m.journal_name}</p>
-                                {crate::manuscript_pages_data::manuscript_page(m.slug)
-                                    .map(|_| {
-                                        let href = format!("/research/{}", m.slug);
-                                        view! {
-                                            <p class="tracker-next">
-                                                <a href={href}>"Why this study, its sources, and the draft →"</a>
                                             </p>
                                         }
                                     })}
@@ -454,6 +292,5 @@ pub fn Research() -> impl IntoView {
             </nav>
         </section>
         <script type="module" src="/js/orcid.js"></script>
-        <script type="module" src="/js/rolodex.js"></script>
     }
 }

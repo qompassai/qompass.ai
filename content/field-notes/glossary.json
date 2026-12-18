@@ -2,20 +2,6 @@
  "provenance": "Adapted from Matt Porter's own study repository (Apache-2.0); equation TeX transcribed verbatim from it.",
  "terms": [
   {
-   "definition": "Weight surgery that removes a model's refusal behaviour. Refusal is mediated by a single direction in the residual stream; abliteration finds that direction and projects it out of the weights, usually packaged as a LoRA. The Heretic variant searches the surgery's settings automatically, trading refusal rate against KL drift from the base model in a Pareto search, so the result is the least-damaging removal found rather than a hand-tuned one.",
-   "equations": [],
-   "source": "Arditi et al., arXiv:2406.11717; adapter review §A.4",
-   "symbols": [],
-   "term": "Abliteration"
-  },
-  {
-   "definition": "The standing gate every adapter passes before it is served, whether the fleet made it or intakes it: the artefact gates (gguf-radar and model-gate) run over the adapter itself, a base-digest pin naming the exact base it was built against, a pre-registered behavioural battery with a confirmation split, and a card derived from the adapter's real surface rather than written by hand. An adapter missing any leg is ungated and is not served.",
-   "equations": [],
-   "source": "AGENTS.md, adapter gate stack law (2026-12-08); adapter review §B.3",
-   "symbols": [],
-   "term": "Adapter gate stack"
-  },
-  {
    "term": "Ampere-turns (magnetomotive force)",
    "source": "ta/README.md",
    "definition": "Magnetomotive force: the number of turns in a coil times the current in amperes. Rearrange to solve for current or turns.",
@@ -72,6 +58,312 @@
      ],
      "kind": "inline",
      "id": "eq001"
+    },
+    {
+     "plain": "Rearranged: current is force over turns, and turns is force over current.",
+     "legend": [
+      "\\mathcal{F}",
+      "N",
+      "I"
+     ],
+     "tex": "I=\\frac{\\mathcal{F}}{N} \\qquad N=\\frac{\\mathcal{F}}{I}",
+     "where": [
+      "ta/README.md:628"
+     ],
+     "kind": "display",
+     "id": "eq002"
+    },
+    {
+     "plain": "Worked from the source: 3 turns at 12 A make 36 ampere-turns.",
+     "legend": [
+      "\\mathcal{F}",
+      "N",
+      "I",
+      "\\text{ ampere-turns}"
+     ],
+     "tex": "\\mathcal{F}=NI=3(12)=36\\text{ ampere-turns}",
+     "where": [
+      "ta/README.md:842"
+     ],
+     "kind": "display",
+     "id": "eq003"
+    },
+    {
+     "plain": "Worked from the source: 5 turns at 4 A make 20 ampere-turns.",
+     "legend": [
+      "\\mathcal{F}",
+      "N",
+      "I",
+      "\\text{ ampere-turns}"
+     ],
+     "tex": "\\mathcal{F}=NI=5(4)=20\\text{ ampere-turns}",
+     "where": [
+      "ta/README.md:865"
+     ],
+     "kind": "display",
+     "id": "eq004"
+    },
+    {
+     "plain": "Worked from the source: 18 ampere-turns on 6 turns takes 3 A.",
+     "legend": [
+      "\\mathcal{F}",
+      "N",
+      "I",
+      "\\text{ A}"
+     ],
+     "tex": "I=\\frac{\\mathcal{F}}{N}=\\frac{18}{6}=3\\text{ A}",
+     "where": [
+      "ta/README.md:888"
+     ],
+     "kind": "display",
+     "id": "eq005"
+    },
+    {
+     "plain": "Worked from the source: 32 ampere-turns at 8 A takes 4 turns.",
+     "legend": [
+      "\\mathcal{F}",
+      "N",
+      "I",
+      "\\text{ turns}"
+     ],
+     "tex": "N=\\frac{\\mathcal{F}}{I}=\\frac{32}{8}=4\\text{ turns}",
+     "where": [
+      "ta/README.md:911"
+     ],
+     "kind": "display",
+     "id": "eq006"
+    },
+    {
+     "plain": "Worked from the source: 7 turns at 9 A make 63 ampere-turns.",
+     "legend": [
+      "\\mathcal{F}",
+      "N",
+      "I",
+      "\\text{ ampere-turns}"
+     ],
+     "tex": "\\mathcal{F}=NI=7(9)=63\\text{ ampere-turns}",
+     "where": [
+      "ta/README.md:934"
+     ],
+     "kind": "display",
+     "id": "eq007"
+    },
+    {
+     "plain": "Worked from the source: 45 ampere-turns on 9 turns takes 5 A.",
+     "legend": [
+      "\\mathcal{F}",
+      "N",
+      "I",
+      "\\text{ A}"
+     ],
+     "tex": "I=\\frac{\\mathcal{F}}{N}=\\frac{45}{9}=5\\text{ A}",
+     "where": [
+      "ta/README.md:957"
+     ],
+     "kind": "display",
+     "id": "eq008"
+    },
+    {
+     "plain": "Ampere-turns, written out: turns times current.",
+     "legend": [
+      "\\text{Ampere-turns}",
+      "N",
+      "I"
+     ],
+     "tex": "\\text{Ampere-turns} = N \\times I",
+     "where": [
+      "ta/notes/README.md:755",
+      "ta/notes/README.md:782",
+      "ta/notes/README.md:808",
+      "ta/notes/README.md:836",
+      "ta/notes/README.md:872",
+      "ta/notes/README.md:906",
+      "ta/notes/README.md:934"
+     ],
+     "kind": "display",
+     "id": "eq009"
+    },
+    {
+     "plain": "Problem 1, substituted: 3 turns times 12 A.",
+     "legend": [
+      "\\text{Ampere-turns}"
+     ],
+     "tex": "\\text{Ampere-turns} = 3 \\times 12",
+     "where": [
+      "ta/notes/README.md:786"
+     ],
+     "kind": "display",
+     "id": "eq010"
+    },
+    {
+     "plain": "Problem 1, answered: 36 ampere-turns.",
+     "legend": [
+      "\\text{Ampere-turns}"
+     ],
+     "tex": "\\text{Ampere-turns} = 36",
+     "where": [
+      "ta/notes/README.md:790"
+     ],
+     "kind": "display",
+     "id": "eq011"
+    },
+    {
+     "plain": "Problem 2, substituted: 5 turns times 4 A.",
+     "legend": [
+      "\\text{Ampere-turns}"
+     ],
+     "tex": "\\text{Ampere-turns} = 5 \\times 4",
+     "where": [
+      "ta/notes/README.md:812"
+     ],
+     "kind": "display",
+     "id": "eq012"
+    },
+    {
+     "plain": "Problem 2, answered: 20 ampere-turns.",
+     "legend": [
+      "\\text{Ampere-turns}"
+     ],
+     "tex": "\\text{Ampere-turns} = 20",
+     "where": [
+      "ta/notes/README.md:816"
+     ],
+     "kind": "display",
+     "id": "eq013"
+    },
+    {
+     "plain": "Problem 3, substituted: 18 ampere-turns equals 6 turns times the unknown current.",
+     "legend": [
+      "I"
+     ],
+     "tex": "18 = 6 \\times I",
+     "where": [
+      "ta/notes/README.md:842"
+     ],
+     "kind": "display",
+     "id": "eq014"
+    },
+    {
+     "plain": "Problem 3, solved for current: 18 divided by 6.",
+     "legend": [
+      "I"
+     ],
+     "tex": "I = \\frac{18}{6}",
+     "where": [
+      "ta/notes/README.md:848"
+     ],
+     "kind": "display",
+     "id": "eq015"
+    },
+    {
+     "plain": "Problem 3, answered: 3 A.",
+     "legend": [
+      "I",
+      "\\text{ A}"
+     ],
+     "tex": "I = 3\\ \\text{A}",
+     "where": [
+      "ta/notes/README.md:852"
+     ],
+     "kind": "display",
+     "id": "eq016"
+    },
+    {
+     "plain": "Problem 4, substituted: 32 ampere-turns equals the unknown turns times 8 A.",
+     "legend": [
+      "N"
+     ],
+     "tex": "32 = N \\times 8",
+     "where": [
+      "ta/notes/README.md:878"
+     ],
+     "kind": "display",
+     "id": "eq017"
+    },
+    {
+     "plain": "Problem 4, solved for turns: 32 divided by 8.",
+     "legend": [
+      "N"
+     ],
+     "tex": "N = \\frac{32}{8}",
+     "where": [
+      "ta/notes/README.md:884"
+     ],
+     "kind": "display",
+     "id": "eq018"
+    },
+    {
+     "plain": "Problem 4, answered: 4 turns.",
+     "legend": [
+      "N"
+     ],
+     "tex": "N = 4",
+     "where": [
+      "ta/notes/README.md:888"
+     ],
+     "kind": "display",
+     "id": "eq019"
+    },
+    {
+     "plain": "Problem 5, substituted: 7 turns times 9 A.",
+     "legend": [
+      "\\text{Ampere-turns}"
+     ],
+     "tex": "\\text{Ampere-turns} = 7 \\times 9",
+     "where": [
+      "ta/notes/README.md:910"
+     ],
+     "kind": "display",
+     "id": "eq020"
+    },
+    {
+     "plain": "Problem 5, answered: 63 ampere-turns.",
+     "legend": [
+      "\\text{Ampere-turns}"
+     ],
+     "tex": "\\text{Ampere-turns} = 63",
+     "where": [
+      "ta/notes/README.md:914"
+     ],
+     "kind": "display",
+     "id": "eq021"
+    },
+    {
+     "plain": "Problem 6, substituted: 45 ampere-turns equals 9 turns times the unknown current.",
+     "legend": [
+      "I"
+     ],
+     "tex": "45 = 9 \\times I",
+     "where": [
+      "ta/notes/README.md:940"
+     ],
+     "kind": "display",
+     "id": "eq022"
+    },
+    {
+     "plain": "Problem 6, solved for current: 45 divided by 9.",
+     "legend": [
+      "I"
+     ],
+     "tex": "I = \\frac{45}{9}",
+     "where": [
+      "ta/notes/README.md:946"
+     ],
+     "kind": "display",
+     "id": "eq023"
+    },
+    {
+     "plain": "Problem 6, answered: 5 A.",
+     "legend": [
+      "I",
+      "\\text{ A}"
+     ],
+     "tex": "I = 5\\ \\text{A}",
+     "where": [
+      "ta/notes/README.md:950"
+     ],
+     "kind": "display",
+     "id": "eq024"
     }
    ]
   },
@@ -138,15 +430,35 @@
      ],
      "kind": "display",
      "id": "eq025"
+    },
+    {
+     "plain": "In decibels the same loss is a subtraction: received power is launch power minus α times the length.",
+     "legend": [
+      "P_{\\text{dBm}}(L)",
+      "P_{0,\\text{dBm}}",
+      "\\alpha",
+      "L"
+     ],
+     "tex": "P_{\\text{dBm}}(L) = P_{0,\\text{dBm}} - \\alpha L",
+     "where": [
+      "README.md:145"
+     ],
+     "kind": "display",
+     "id": "eq026"
+    },
+    {
+     "plain": "Worked from the source: 20 km at 0.35 dB/km costs 7 dB of fiber loss.",
+     "legend": [
+      "\\text{dB}"
+     ],
+     "tex": "0.35 \\times 20 = 7\\text{ dB}",
+     "where": [
+      "README.md:153"
+     ],
+     "kind": "inline",
+     "id": "eq027"
     }
    ]
-  },
-  {
-   "definition": "An adapter record's binding to its base model by cryptographic digest. The adapter names the exact base artefact it was built or constructed against, by hash, and the serving layer refuses to load it against a different base — an adapter that silently loads against the wrong base is a skew defect, not a compatibility feature.",
-   "equations": [],
-   "source": "Adapter review §B.3; AGENTS.md (2026-12-08)",
-   "symbols": [],
-   "term": "Base-digest pin"
   },
   {
    "term": "Bell states",
@@ -185,6 +497,19 @@
     }
    ],
    "equations": [
+    {
+     "plain": "The first Bell state is an equal blend of both-zero and both-one — measure one qubit and you know the other.",
+     "legend": [
+      "|\\Phi^+\\rangle",
+      "|00\\rangle, |11\\rangle"
+     ],
+     "tex": "|\\Phi^+\\rangle = \\frac{|00\\rangle + |11\\rangle}{\\sqrt{2}}",
+     "where": [
+      "README.md:321"
+     ],
+     "kind": "display",
+     "id": "eq028"
+    },
     {
      "plain": "All four Bell states: equal blends of matching (Φ) or opposite (Ψ) qubit values, with a plus or minus sign.",
      "legend": [
@@ -301,6 +626,31 @@
      ],
      "kind": "display",
      "id": "eq031"
+    },
+    {
+     "plain": "At θ = 0 the state sits at the north pole: |0⟩.",
+     "legend": [
+      "\\theta"
+     ],
+     "tex": "\\theta=0",
+     "where": [
+      "README.md:287"
+     ],
+     "kind": "inline",
+     "id": "eq032"
+    },
+    {
+     "plain": "At θ = π the state sits at the south pole: |1⟩.",
+     "legend": [
+      "\\theta",
+      "\\pi"
+     ],
+     "tex": "\\theta=\\pi",
+     "where": [
+      "README.md:287"
+     ],
+     "kind": "inline",
+     "id": "eq033"
     }
    ]
   },
@@ -350,15 +700,39 @@
      ],
      "kind": "inline",
      "id": "eq034"
+    },
+    {
+     "plain": "The same relationship, as written in the theory section.",
+     "legend": [
+      "X_C",
+      "f",
+      "C",
+      "\\pi"
+     ],
+     "tex": "X_C=\\frac{1}{2\\pi fC}",
+     "where": [
+      "ta/README.md:653"
+     ],
+     "kind": "display",
+     "id": "eq035"
+    },
+    {
+     "plain": "The same relationship, as written in the study notes.",
+     "legend": [
+      "X_c",
+      "f",
+      "C",
+      "\\pi"
+     ],
+     "tex": "X_c = \\frac{1}{2\\pi f C}",
+     "where": [
+      "ta/notes/README.md:459",
+      "ta/notes/README.md:597"
+     ],
+     "kind": "display",
+     "id": "eq036"
     }
    ]
-  },
-  {
-   "definition": "The benchmark half of Code-Any-Shape: 2,000 held-out objects, each a single image with a reference mesh, drawn from all 27 sources of CAS-600K. A generated program is run and the mesh it builds is compared with the reference; an object counts as solved when the Chamfer distance falls under 0.02, after both meshes are centred and scaled to a unit longest side. The authors' 4B model solves 80.7% in one pass.",
-   "equations": [],
-   "source": "Zheng et al., arXiv:2612.11712; huggingface.co/datasets/Dyfcalid/CAS-600K",
-   "symbols": [],
-   "term": "CAS-Bench"
   },
   {
    "term": "Cascaded splitters",
@@ -411,6 +785,19 @@
      ],
      "kind": "display",
      "id": "eq037"
+    },
+    {
+     "plain": "Worked from the source: a 1:4 (6.0 dB) feeding a 1:8 (9.0 dB) loses 15.0 dB ideal — the same as one 1:32.",
+     "legend": [
+      "IL",
+      "\\text{dB (ideal)}"
+     ],
+     "tex": "IL = 6.0 + 9.0 = 15.0 \\text{ dB (ideal)}",
+     "where": [
+      "README.md:185"
+     ],
+     "kind": "display",
+     "id": "eq038"
     }
    ]
   },
@@ -420,20 +807,6 @@
    "definition": "The NEC article for community antenna television and radio distribution systems — coaxial CATV or radio distribution.",
    "symbols": [],
    "equations": []
-  },
-  {
-   "definition": "A distance between two shapes, computed from points sampled on their surfaces: for each point on one shape, the distance to the nearest point on the other, averaged over both directions. Zero means the surfaces coincide, and lower is better. It is the standard scoring metric for generated 3D geometry — CAS-Bench counts a shape solved under 0.02 — and stricter bars (a 5 mm p95) are used where the geometry has to be built, not just pictured.",
-   "equations": [],
-   "source": "Zheng et al., arXiv:2612.11712 (CAS-Bench protocol)",
-   "symbols": [],
-   "term": "Chamfer distance"
-  },
-  {
-   "definition": "Training a network that reads frozen table channels to survive losing some of them: during training, whole channels are dropped at random (probability 0.12 in the weights-as-code model), so the network learns not to depend on any single channel. The design lesson generalises — a system that consumes frozen artefacts should state up front what it does when one is missing or replaced, rather than discovering it mid-run.",
-   "equations": [],
-   "source": "Kim 2026, doi:10.20944/preprints202611.3172.v1 (§3)",
-   "symbols": [],
-   "term": "Channel dropout"
   },
   {
    "term": "Class 1 power-limited circuits (NEC 724)",
@@ -501,20 +874,6 @@
    "equations": []
   },
   {
-   "definition": "An adapter computed rather than trained: its weights come from a closed-form solve — a ridge regression, a projection, a contrast of activations — over a model's own hidden states, with no gradient steps and no training data. Because the construction is a deterministic function of stated inputs, the artefact can be rebuilt byte-for-byte and re-derived at gate time, which is the standard the fleet's constructed-adapter toolbench is built to.",
-   "equations": [],
-   "source": "Adapter review §A.5–A.7",
-   "symbols": [],
-   "term": "Constructed adapter (closed-form)"
-  },
-  {
-   "term": "Content-Security-Policy (CSP)",
-   "source": "W3C, Content Security Policy Level 3",
-   "definition": "A security header that whitelists the sources a page may load scripts, styles, fonts, images, and other content from; anything not listed is refused. Its main work is containing injection: a script an attacker smuggles into a page cannot run unless its source is whitelisted, and cannot send stolen data to an unlisted origin. qompass.ai pins the hash of its WASM hydration bootstrap script in the policy, so the browser runs exactly that bootstrap and no other inline script.",
-   "symbols": [],
-   "equations": []
-  },
-  {
    "term": "Copper cable attenuation",
    "source": "ta/README.md",
    "definition": "Signal loss per unit length in copper cable, which generally increases with frequency. In the simplified model, the √f term models conductor (skin-effect) loss and the f term models dielectric loss; the constants depend on the cable's construction and materials.",
@@ -544,6 +903,15 @@
      ],
      "kind": "display",
      "id": "eq040"
+    },
+    {
+     "plain": "The same model, as written in the study notes.",
+     "tex": "\\alpha \\approx k_1 \\sqrt{f} + k_2 f",
+     "where": [
+      "ta/notes/README.md:722"
+     ],
+     "kind": "display",
+     "id": "eq041"
     }
    ]
   },
@@ -636,6 +1004,50 @@
      ],
      "kind": "inline",
      "id": "eq043"
+    },
+    {
+     "plain": "The same definition, as written in the theory section.",
+     "legend": [
+      "\\Delta P_{\\mathrm{dB}}",
+      "P_1",
+      "P_2",
+      "\\log_{10}"
+     ],
+     "tex": "\\Delta P_{\\mathrm{dB}}=10\\log_{10}\\left(\\frac{P_2}{P_1}\\right)",
+     "where": [
+      "ta/README.md:763"
+     ],
+     "kind": "display",
+     "id": "eq044"
+    },
+    {
+     "plain": "Twice the power is about 3.01 dB more.",
+     "legend": [
+      "\\log_{10}",
+      "\\text{ dB}"
+     ],
+     "tex": "10\\log_{10}(2)\\approx3.01\\text{ dB}",
+     "where": [
+      "ta/README.md:769"
+     ],
+     "kind": "display",
+     "id": "eq045"
+    },
+    {
+     "plain": "Worked from the study notes: doubling the power gives 10 × log₁₀(2) ≈ 3.01 dB.",
+     "legend": [
+      "\\Delta P_{\\text{dB}}",
+      "P_1",
+      "P_2",
+      "\\log_{10}",
+      "\\text{ dB}"
+     ],
+     "tex": "\\Delta P_{\\text{dB}} = 10 \\times \\log_{10}\\left(\\frac{P_2}{P_1}\\right) = 10 \\times \\log_{10}(2) \\approx 10 \\times 0.3010 = 3.01\\text{ dB}",
+     "where": [
+      "ta/notes/README.md:706"
+     ],
+     "kind": "display",
+     "id": "eq046"
     }
    ]
   },
@@ -688,22 +1100,32 @@
      ],
      "kind": "display",
      "id": "eq047"
+    },
+    {
+     "plain": "Constant: f gives the same output for both inputs.",
+     "legend": [
+      "f"
+     ],
+     "tex": "f(0)=f(1)",
+     "where": [
+      "README.md:339"
+     ],
+     "kind": "inline",
+     "id": "eq048"
+    },
+    {
+     "plain": "Balanced: f gives different outputs for the two inputs.",
+     "legend": [
+      "f"
+     ],
+     "tex": "f(0)\\neq f(1)",
+     "where": [
+      "README.md:339"
+     ],
+     "kind": "inline",
+     "id": "eq049"
     }
    ]
-  },
-  {
-   "definition": "A fix to Direct Preference Optimisation. The plain DPO loss can raise the relative preference for a chosen answer while lowering that answer's absolute likelihood; DPOP (DPO-Positive) adds a penalty that keeps the chosen answer's likelihood from falling. In the adapter census it appears reference-anchored and KL-anchored, teaching harness behaviour and style while the base model's likelihoods stay put.",
-   "equations": [],
-   "source": "Pal et al., arXiv:2402.13228",
-   "symbols": [],
-   "term": "DPOP (DPO-positive)"
-  },
-  {
-   "definition": "The small, fast model in speculative decoding: it proposes a run of candidate tokens cheaply, and the large target model checks them all in one parallel pass. A draft model requires no change to the target and alters none of its outputs — it only has to guess the way the target would. Some bases ship the draft built in, as an MTP head, instead of needing a separate model.",
-   "equations": [],
-   "source": "Leviathan et al., arXiv:2211.17192",
-   "symbols": [],
-   "term": "Draft model"
   },
   {
    "term": "Electrical power",
@@ -751,15 +1173,123 @@
      ],
      "kind": "inline",
      "id": "eq050"
+    },
+    {
+     "plain": "The same identities, as written in the theory section.",
+     "legend": [
+      "P",
+      "V",
+      "I",
+      "R"
+     ],
+     "tex": "P=VI=I^2R=\\frac{V^2}{R}",
+     "where": [
+      "ta/README.md:675"
+     ],
+     "kind": "display",
+     "id": "eq051"
+    },
+    {
+     "plain": "Worked from the source: 4 A through 12 Ω dissipates 192 W.",
+     "legend": [
+      "P",
+      "\\text{ W}"
+     ],
+     "tex": "P=(4)^2(12)=192\\text{ W}",
+     "where": [
+      "ta/README.md:681"
+     ],
+     "kind": "display",
+     "id": "eq052"
+    },
+    {
+     "plain": "Worked from the source: 240 V across 60 Ω dissipates 960 W.",
+     "legend": [
+      "P",
+      "\\text{ W}"
+     ],
+     "tex": "P=\\frac{(240)^2}{60}=960\\text{ W}",
+     "where": [
+      "ta/README.md:685"
+     ],
+     "kind": "display",
+     "id": "eq053"
+    },
+    {
+     "plain": "Worked from the source: a 48 V circuit supplying 2.5 A delivers 120 W.",
+     "legend": [
+      "P",
+      "V",
+      "I",
+      "\\text{ W}"
+     ],
+     "tex": "P=VI=48(2.5)=120\\text{ W}",
+     "where": [
+      "ta/README.md:980"
+     ],
+     "kind": "display",
+     "id": "eq054"
+    },
+    {
+     "plain": "Worked from the study notes: 4 A through 12 Ω, via current squared, is 192 W.",
+     "legend": [
+      "P",
+      "I",
+      "R",
+      "\\text{ W}"
+     ],
+     "tex": "P = I^2 \\times R = (4)^2 \\times 12 = 16 \\times 12 = 192\\text{ W}",
+     "where": [
+      "ta/notes/README.md:502",
+      "ta/notes/README.md:640"
+     ],
+     "kind": "display",
+     "id": "eq055"
+    },
+    {
+     "plain": "Worked from the study notes: 240 V across 60 Ω, via voltage squared, is 960 W.",
+     "legend": [
+      "P",
+      "V",
+      "R",
+      "\\text{ W}"
+     ],
+     "tex": "P = \\frac{V^2}{R} = \\frac{(240)^2}{60} = \\frac{57,600}{60} = 960\\text{ W}",
+     "where": [
+      "ta/notes/README.md:513",
+      "ta/notes/README.md:651"
+     ],
+     "kind": "display",
+     "id": "eq056"
+    },
+    {
+     "plain": "Power is voltage times current.",
+     "legend": [
+      "P",
+      "V",
+      "I"
+     ],
+     "tex": "P = V \\times I",
+     "where": [
+      "ta/notes/README.md:955"
+     ],
+     "kind": "display",
+     "id": "eq057"
+    },
+    {
+     "plain": "Worked from the study notes: 48 V times 2.5 A is 120 W.",
+     "legend": [
+      "P",
+      "\\text{ W}"
+     ],
+     "tex": "P = 48 \\times 2.5 = 120\\ \\text{W}",
+     "where": [
+      "ta/notes/README.md:959"
+     ],
+     "kind": "display",
+     "id": "eq058"
     }
    ]
-  },
-  {
-   "definition": "A conditional-memory module for a Transformer: a large table of n-gram embeddings, addressed by hashing the recent tokens, so knowledge lookup is a constant-time read instead of computation. DeepSeek introduced it as a second axis of sparsity beside mixture-of-experts — capacity stored as memory rather than trained compute — and its deterministic addressing lets the table live in host RAM and be prefetched. Kim's weights-as-code model borrows the Engram block but fills it with counted, frozen statistics; Qwen4 trains its table instead (see PLE).",
-   "equations": [],
-   "source": "Cheng et al., arXiv:2601.07372",
-   "symbols": [],
-   "term": "Engram"
   },
   {
    "term": "Entanglement",
@@ -767,13 +1297,6 @@
    "definition": "Once two qubits are entangled, measuring one instantly determines the state of the other, regardless of physical separation. This is not faster-than-light signalling: no classical information is transmitted.",
    "symbols": [],
    "equations": []
-  },
-  {
-   "definition": "A side-store of facts kept beside a model, so knowledge can be corrected without training. Each record holds a subject, a hidden-state key, and an answer; the layer fires only when the subject appears verbatim in the recent context and the current hidden state matches the key closely (cosine 0.93 or better), then raises the answer's first token. Over 10,000 sequential edits the author reports 99.9% update accuracy with perplexity essentially unchanged, where sequential fine-tuning and LoRA edits collapse.",
-   "equations": [],
-   "source": "Kim 2026, doi:10.20944/preprints202611.3172.v1 (§5)",
-   "symbols": [],
-   "term": "External edit layer"
   },
   {
    "term": "Fiber-optic cable",
@@ -817,6 +1340,30 @@
      ],
      "kind": "display",
      "id": "eq059"
+    },
+    {
+     "plain": "F = 1: a perfect qubit.",
+     "legend": [
+      "F"
+     ],
+     "tex": "F = 1",
+     "where": [
+      "README.md:373"
+     ],
+     "kind": "inline",
+     "id": "eq060"
+    },
+    {
+     "plain": "F = 0.5: completely mixed — no better than classical.",
+     "legend": [
+      "F"
+     ],
+     "tex": "F = 0.5",
+     "where": [
+      "README.md:373"
+     ],
+     "kind": "inline",
+     "id": "eq061"
     }
    ]
   },
@@ -826,34 +1373,6 @@
    "definition": "The NEC article for circuit-integrity, fire-resistive cable — cable that must survive fire exposure.",
    "symbols": [],
    "equations": []
-  },
-  {
-   "definition": "The counted half of the weights-as-code model: sparse hash tables of corpus statistics — n-gram and skip-gram counts, synonym and concept associations — compiled once from 31.8B tokens into 7.96 GiB, over 97% of the model's stored bytes. No gradient ever touches them; the small trained network learns only how much to trust each table channel. Frozen means the artefact is hashable, reviewable, and identical on every load.",
-   "equations": [],
-   "source": "Kim 2026, doi:10.20944/preprints202611.3172.v1",
-   "symbols": [],
-   "term": "Frozen table bank"
-  },
-  {
-   "definition": "How the weights-as-code network combines its own prediction with its frozen tables: each channel's candidate scores are added to the output logits, weighted by a gate computed per position from the hidden state and a record of which channels matched. The network never learns the tables' contents — it learns when to trust each channel. One gate is constrained by design: the repetition channel's gate is negative, so it can only penalise.",
-   "equations": [],
-   "source": "Kim 2026, doi:10.20944/preprints202611.3172.v1 (§3)",
-   "symbols": [],
-   "term": "Gated logit fusion"
-  },
-  {
-   "definition": "A general-purpose geometry programming language: a program in GeoFunc builds a 3D object out of parametric operations, so a shape is stored as editable code instead of a mesh. It is the output language of Code-Any-Shape and the language of the CAS-600K corpus — and the dialect this fleet adopted for its own programme generation, executed in Blender with the geofunc runtime (geofunc 1.0.1).",
-   "equations": [],
-   "source": "Zheng et al., arXiv:2612.11712",
-   "symbols": [],
-   "term": "GeoFunc"
-  },
-  {
-   "definition": "The single-file model format for GGML-based inference (llama.cpp and its relatives). A GGUF file carries the tensors plus every hyperparameter needed to load them, as key-value metadata; it is mmap-friendly for fast loading and extensible without breaking older files. Quantised variants (Q4_K, Q8_0, and the rest) are named in the file name, and adapters and sidecar modules ship as GGUF files too.",
-   "equations": [],
-   "source": "ggml-org/ggml, docs/gguf.md",
-   "symbols": [],
-   "term": "GGUF"
   },
   {
    "term": "GPON",
@@ -908,15 +1427,21 @@
      ],
      "kind": "display",
      "id": "eq062"
+    },
+    {
+     "plain": "An n-qubit register holds 2 to the n items.",
+     "legend": [
+      "N",
+      "n"
+     ],
+     "tex": "N = 2^n",
+     "where": [
+      "README.md:353"
+     ],
+     "kind": "inline",
+     "id": "eq063"
     }
    ]
-  },
-  {
-   "definition": "Group Relative Policy Optimization: reinforcement learning for language models without a separate value network. For each prompt the model samples a group of answers, scores them, and learns from each answer's advantage relative to its own group — better than the group average is reinforced, worse is discouraged. Introduced with DeepSeekMath, it is the RL stage behind the harness-adaptation LoRAs in the adapter census.",
-   "equations": [],
-   "source": "Shao et al. (DeepSeekMath), arXiv:2402.03300",
-   "symbols": [],
-   "term": "GRPO (group relative policy optimization)"
   },
   {
    "term": "Hadamard gate",
@@ -967,13 +1492,6 @@
      "id": "eq065"
     }
    ]
-  },
-  {
-   "term": "HTTP header",
-   "source": "RFC 9110 (HTTP Semantics)",
-   "definition": "A single line of metadata a server attaches to an HTTP response, written as a name, a colon, and a value, and sent before the body of the response. Headers never appear on the rendered page, but the browser reads and obeys them: they declare the content type, the caching rules, and, in the security headers, the standing limits on what the page is allowed to do. A request carries its own headers in the other direction, naming the formats the client accepts and the credentials it presents.",
-   "symbols": [],
-   "equations": []
   },
   {
    "term": "Ideal transformer",
@@ -1039,6 +1557,58 @@
      "id": "eq067"
     },
     {
+     "plain": "Secondary voltage is the primary voltage scaled by the turns ratio.",
+     "legend": [
+      "V_p, V_s",
+      "N_p, N_s"
+     ],
+     "tex": "V_s=V_p\\left(\\frac{N_s}{N_p}\\right)",
+     "where": [
+      "ta/README.md:573"
+     ],
+     "kind": "display",
+     "id": "eq068"
+    },
+    {
+     "plain": "Worked from the source: 240 V on a 200:50 transformer gives 60 V.",
+     "legend": [
+      "V_p, V_s",
+      "\\text{ V}"
+     ],
+     "tex": "V_s=240\\left(\\frac{50}{200}\\right)=60\\text{ V}",
+     "where": [
+      "ta/README.md:579"
+     ],
+     "kind": "display",
+     "id": "eq069"
+    },
+    {
+     "plain": "Secondary current is the primary current scaled by the inverted turns ratio.",
+     "legend": [
+      "I_p, I_s",
+      "N_p, N_s"
+     ],
+     "tex": "I_s=I_p\\left(\\frac{N_p}{N_s}\\right)",
+     "where": [
+      "ta/README.md:585"
+     ],
+     "kind": "display",
+     "id": "eq070"
+    },
+    {
+     "plain": "Worked from the source: 5 A on a 600:150 transformer gives 20 A.",
+     "legend": [
+      "I_p, I_s",
+      "\\text{ A}"
+     ],
+     "tex": "I_s=5\\left(\\frac{600}{150}\\right)=20\\text{ A}",
+     "where": [
+      "ta/README.md:591"
+     ],
+     "kind": "display",
+     "id": "eq071"
+    },
+    {
      "plain": "Power in equals power out: primary volts times amps equal secondary volts times amps.",
      "legend": [
       "V_p, V_s",
@@ -1050,6 +1620,64 @@
      ],
      "kind": "display",
      "id": "eq072"
+    },
+    {
+     "plain": "Worked from the source: 120 V at 8 A in, 480 V out, means 2 A out.",
+     "legend": [
+      "I_p, I_s",
+      "\\text{ A}"
+     ],
+     "tex": "I_s=\\frac{120\\times8}{480}=2\\text{ A}",
+     "where": [
+      "ta/README.md:603"
+     ],
+     "kind": "display",
+     "id": "eq073"
+    },
+    {
+     "plain": "Worked from the study notes: 240 V times 50/200 is 60 V.",
+     "legend": [
+      "V_p, V_s",
+      "N_p, N_s",
+      "\\text{ V}"
+     ],
+     "tex": "V_s = V_p \\times \\left(\\frac{N_s}{N_p}\\right) = 240 \\times \\left(\\frac{50}{200}\\right) = 60\\text{ V}",
+     "where": [
+      "ta/notes/README.md:428",
+      "ta/notes/README.md:566"
+     ],
+     "kind": "display",
+     "id": "eq074"
+    },
+    {
+     "plain": "Worked from the study notes: power balance solved for secondary current — 120 × 8 ÷ 480 = 2 A.",
+     "legend": [
+      "V_p, V_s",
+      "I_p, I_s",
+      "\\implies",
+      "\\text{ A}"
+     ],
+     "tex": "V_p \\times I_p = V_s \\times I_s \\implies I_s = \\frac{V_p \\times I_p}{V_s} = \\frac{120 \\times 8}{480} = \\frac{960}{480} = 2\\text{ A}",
+     "where": [
+      "ta/notes/README.md:542",
+      "ta/notes/README.md:680"
+     ],
+     "kind": "display",
+     "id": "eq075"
+    },
+    {
+     "plain": "Worked from the study notes: 5 A times 600/150 is 20 A.",
+     "legend": [
+      "I_p, I_s",
+      "N_p, N_s",
+      "\\text{ A}"
+     ],
+     "tex": "I_s = I_p \\times \\frac{N_p}{N_s} = 5 \\times \\frac{600}{150} = 20\\,\\text{A}",
+     "where": [
+      "ta/notes/README.md:736"
+     ],
+     "kind": "display",
+     "id": "eq076"
     }
    ]
   },
@@ -1089,6 +1717,16 @@
      ],
      "kind": "inline",
      "id": "eq077"
+    },
+    {
+     "plain": "The same relationship, as written in the study notes.",
+     "tex": "X_L = 2\\pi f L",
+     "where": [
+      "ta/notes/README.md:470",
+      "ta/notes/README.md:608"
+     ],
+     "kind": "display",
+     "id": "eq078"
     }
    ]
   },
@@ -1125,7 +1763,64 @@
      "meaning": "unit: amperes"
     }
    ],
-   "equations": []
+   "equations": [
+    {
+     "plain": "Worked from the source: at 120 V, a 40 Ω branch draws 3 A and a 60 Ω branch 2 A.",
+     "legend": [
+      "I_1, I_2",
+      "\\text{ A}"
+     ],
+     "tex": "I_1=\\frac{120}{40}=3\\text{ A} \\qquad I_2=\\frac{120}{60}=2\\text{ A}",
+     "where": [
+      "ta/README.md:739"
+     ],
+     "kind": "display",
+     "id": "eq079"
+    },
+    {
+     "plain": "By KCL the source supplies the branches' sum: 5 A.",
+     "legend": [
+      "I_1, I_2",
+      "I_{\\mathrm{total}}",
+      "\\text{ A}"
+     ],
+     "tex": "I_{\\mathrm{total}}=I_1+I_2=5\\text{ A}",
+     "where": [
+      "ta/README.md:747"
+     ],
+     "kind": "display",
+     "id": "eq080"
+    },
+    {
+     "plain": "The same branch currents, as written in the study notes.",
+     "legend": [
+      "I_1, I_2",
+      "\\text{ A}"
+     ],
+     "tex": "I_1 = \\frac{120}{40} = 3\\text{ A}, \\quad I_2 = \\frac{120}{60} = 2\\text{ A}",
+     "where": [
+      "ta/notes/README.md:524",
+      "ta/notes/README.md:662"
+     ],
+     "kind": "display",
+     "id": "eq081"
+    },
+    {
+     "plain": "The same total, as written in the study notes: 3 + 2 = 5 A.",
+     "legend": [
+      "I_1, I_2",
+      "I_{\\text{total}}",
+      "\\text{ A}"
+     ],
+     "tex": "I_{\\text{total}} = I_1 + I_2 = 3 + 2 = 5\\text{ A}",
+     "where": [
+      "ta/notes/README.md:526",
+      "ta/notes/README.md:664"
+     ],
+     "kind": "display",
+     "id": "eq082"
+    }
+   ]
   },
   {
    "term": "Kirchhoff's voltage law (KVL)",
@@ -1133,55 +1828,6 @@
    "definition": "The algebraic sum of voltage rises and drops around a closed loop is zero — the voltage drops around any loop add up to the source voltage.",
    "symbols": [],
    "equations": []
-  },
-  {
-   "definition": "The memory a Transformer keeps while generating: for every token already processed, the key and value vectors of every attention layer, stored so the next token can attend back without recomputing them. It grows linearly with context length and with the number of concurrent sessions, which makes it the binding memory constraint in serving — the PagedAttention paper's subject, and the resource behind the KV wall.",
-   "equations": [],
-   "source": "Kwon et al. (PagedAttention), arXiv:2309.06180",
-   "symbols": [],
-   "term": "KV cache"
-  },
-  {
-   "definition": "Fleet usage for the serving limit set by the KV cache: the point where cache memory — context length times concurrent sessions times model size — exhausts the accelerator, so longer contexts or more sessions cannot be served no matter how much compute sits free. It is the anticipated bottleneck behind the fleet's layer-looping build-out: techniques that do the same work in fewer tokens push the wall back.",
-   "equations": [],
-   "source": "Estate usage; adapter review §B.7, item 7",
-   "symbols": [],
-   "term": "KV wall"
-  },
-  {
-   "definition": "Re-running a band of a Transformer's layers more than once, so the model gets extra effective depth without extra distinct layers. The census's construction trains a small bridge module (12.8M parameters) that loops a frozen base's middle layers; its controlled re-test found accuracy tied with stock and real token savings on structured planning and bug-fix work. Fewer tokens for the same task means a smaller KV cache, which is why the fleet is building the capability out ahead of scale.",
-   "equations": [],
-   "source": "Adapter review §A.8 (Looped-Qwen4 family)",
-   "symbols": [],
-   "term": "Layer looping (bridge module)"
-  },
-  {
-   "definition": "LLM inference in C and C++, built on the GGML tensor library: the local-serving engine that runs GGUF models with minimal setup across a wide range of hardware, from laptops to servers. It is this fleet's serving route of record under rose, and the engine whose flags (such as --ple, which loads a split-off embedding table) the split-table serving recipe is written against.",
-   "equations": [],
-   "source": "github.com/ggml-org/llama.cpp",
-   "symbols": [],
-   "term": "llama.cpp"
-  },
-  {
-   "definition": "Low-Rank Adaptation: fine-tuning a model by training only a small pair of matrices per targeted layer, whose product is a low-rank change to the frozen weight. The change, of rank r (rank 32 scaled by alpha 64 is the ecosystem's common recipe), carries orders of magnitude fewer parameters than the layer it adapts — so an adapter is a small file that names its base, and it adds no inference latency once merged.",
-   "equations": [],
-   "source": "Hu et al., arXiv:2106.09685",
-   "symbols": [],
-   "term": "LoRA (low-rank adaptation)"
-  },
-  {
-   "term": "Middleware",
-   "source": "Estate usage: the qompass.ai server's global header layer (vongola)",
-   "definition": "In a web server, a layer that every request and response passes through on its way to and from the route handler, able to inspect and modify both. Authentication checks, logging, compression, and header stamping are middleware work: written once and applied to every route uniformly. qompass.ai sets its security headers in one global middleware layer, so a new page inherits the full header set by construction and cannot ship without it by accident.",
-   "symbols": [],
-   "equations": []
-  },
-  {
-   "definition": "Training a model with extra output heads that predict several future tokens at once, not just the next one. As a training task it improves sample efficiency; at inference the extra heads double as a built-in draft for speculative decoding. Qwen4 ships a 2B-parameter MTP module — one layer, trained with multi-step prediction — as part of the checkpoint.",
-   "equations": [],
-   "source": "Gloeckle et al., arXiv:2404.19737; Qwen4 model card",
-   "symbols": [],
-   "term": "MTP (multi-token prediction)"
   },
   {
    "term": "Multimode fiber (MMF)",
@@ -1259,13 +1905,6 @@
      "id": "eq083"
     }
    ]
-  },
-  {
-   "definition": "A closed-form way to steer a weight matrix without disturbing chosen behaviour: the change is solved, by a Woodbury-form ridge regression, inside the null space of the inputs whose behaviour must be preserved, so those inputs keep exactly their old outputs while new behaviour is added in the directions left free. The census's weight-space-programming adapter applies it to the output weights, with 45 preservation prompts and 33 steering prompts.",
-   "equations": [],
-   "source": "Adapter review §A.7 (jstarks WSP adapter)",
-   "symbols": [],
-   "term": "Null-space projection"
   },
   {
    "term": "Numerical aperture (NA)",
@@ -1470,13 +2109,6 @@
    ]
   },
   {
-   "definition": "The family of methods that adapt a large model by training only a small number of parameters — LoRA and its relatives — instead of fine-tuning every weight, and the Hugging Face library that implements them. PEFT is the artefact format behind most of the adapter census: an adapter_config.json naming the method, the rank, and the target modules, plus the small trained tensors themselves.",
-   "equations": [],
-   "source": "huggingface.co/docs/peft",
-   "symbols": [],
-   "term": "PEFT (parameter-efficient fine-tuning)"
-  },
-  {
    "term": "Phase (S) and T gates",
    "source": "README.md",
    "definition": "Single-qubit gates that leave |0⟩ alone and shift the phase of |1⟩.",
@@ -1520,13 +2152,6 @@
    ]
   },
   {
-   "definition": "Qwen4's built-in lookup table: 10,000,000 bigram and trigram entries embedded at layer 2, some 20.5B values — a trained, Engram-style memory carried inside the checkpoint. In the GGUF release the table ships as a separate file from the rest of the model, at independently choosable precision, which is what makes split-table serving possible.",
-   "equations": [],
-   "source": "Qwen4 model card (huggingface.co/Qwen/Qwen4-35B-A3B); config ple_layer_ids per Engram review §A.1",
-   "symbols": [],
-   "term": "PLE (per-layer n-gram embedding)"
-  },
-  {
    "term": "Post-quantum cryptography",
    "source": "README.md",
    "definition": "Lattice-based and hash-based algorithms resistant to Shor's algorithm; standardized by NIST in 2024.",
@@ -1568,6 +2193,20 @@
    ],
    "equations": [
     {
+     "plain": "Reactive power is the square root of apparent power squared minus real power squared.",
+     "legend": [
+      "Q",
+      "S",
+      "P"
+     ],
+     "tex": "Q=\\sqrt{S^2-P^2}",
+     "where": [
+      "ta/README.md:563"
+     ],
+     "kind": "inline",
+     "id": "eq090"
+    },
+    {
      "plain": "Apparent power squared equals real power squared plus reactive power squared.",
      "legend": [
       "S",
@@ -1580,6 +2219,35 @@
      ],
      "kind": "display",
      "id": "eq091"
+    },
+    {
+     "plain": "Worked from the source: 10,000 VA and 8,000 W leave 6,000 VAR.",
+     "legend": [
+      "Q",
+      "\\text{ VAR}"
+     ],
+     "tex": "Q=\\sqrt{10{,}000^2-8{,}000^2}=6{,}000\\text{ VAR}",
+     "where": [
+      "ta/README.md:709"
+     ],
+     "kind": "display",
+     "id": "eq092"
+    },
+    {
+     "plain": "Worked from the study notes, every step shown: 6,000 VAR.",
+     "legend": [
+      "Q",
+      "S",
+      "P",
+      "\\text{ VAR}"
+     ],
+     "tex": "Q = \\sqrt{S^2 - P^2} = \\sqrt{10,000^2 - 8,000^2} = \\sqrt{100,000,000 - 64,000,000} = \\sqrt{36,000,000} = 6,000\\text{ VAR}",
+     "where": [
+      "ta/notes/README.md:554",
+      "ta/notes/README.md:692"
+     ],
+     "kind": "display",
+     "id": "eq093"
     }
    ]
   },
@@ -1603,13 +2271,6 @@
    "definition": "The time a signal takes to cross a span. Light travels through silica fiber at about 2 × 10⁸ m/s — roughly two-thirds of its speed in vacuum — so a 100 km span adds about 0.5 ms one way.",
    "symbols": [],
    "equations": []
-  },
-  {
-   "definition": "LoRA trained through a frozen, 4-bit-quantized base model: gradients flow through the quantized weights into the adapters, so a 65B model can be fine-tuned on a single 48 GB GPU at 16-bit quality. Its memory tricks are the NF4 data type, double quantization of the quantization constants, and paged optimizers. It is the recipe class behind the census's harness SFT adapters.",
-   "equations": [],
-   "source": "Dettmers et al., arXiv:2305.14314",
-   "symbols": [],
-   "term": "QLoRA (quantized LoRA)"
   },
   {
    "term": "Quantum Fourier transform (QFT)",
@@ -1794,27 +2455,6 @@
    ]
   },
   {
-   "definition": "SGLang's KV-cache manager: cached prefixes are stored in a radix tree, so requests that share a prompt prefix — a system prompt, a document, a conversation history — reuse the same cached key-value entries instead of recomputing them. It is the main reason a second serving engine earns its place beside llama.cpp for agent workloads, where long shared prefixes are the norm.",
-   "equations": [],
-   "source": "Zheng et al. (SGLang), arXiv:2312.07104",
-   "symbols": [],
-   "term": "RadixAttention"
-  },
-  {
-   "term": "Referrer-Policy",
-   "source": "W3C, Referrer Policy",
-   "definition": "A security header that controls how much of the current page's address is sent to other sites, in the Referer header, when a link is clicked or a resource is loaded. URLs routinely carry paths and query strings that were never meant to leave the site (search terms, record identifiers, reset tokens), and a permissive policy leaks them to every outbound destination and its logs. The strict policies send at most the origin, meaning the scheme and host, to other sites, and nothing at all on a downgrade from HTTPS to HTTP.",
-   "symbols": [],
-   "equations": []
-  },
-  {
-   "definition": "A constructed adapter whose weights are the solution of a ridge regression: run the base model, take its final hidden states for examples of a behaviour (a language, a format), solve for the directions that detect it, and write those directions into the output layer as a LoRA, combined with a hand-built mask over the tokens the behaviour concerns. The census's most-liked adapter is one — rank 37, lm_head only, built with zero gradient steps — and its rank-1 derivatives are single rows extracted from it.",
-   "equations": [],
-   "source": "Adapter review §A.5 (LPFchan multilingual fix)",
-   "symbols": [],
-   "term": "Ridge-solved detector adapter"
-  },
-  {
    "term": "RMS voltage",
    "source": "ta/README.md",
    "definition": "For a sinusoidal waveform, the effective AC voltage: the peak voltage divided by √2, about 0.707 of the peak.",
@@ -1858,15 +2498,51 @@
      ],
      "kind": "inline",
      "id": "eq098"
+    },
+    {
+     "plain": "RMS is 0.707 of the peak.",
+     "legend": [
+      "V_{\\mathrm{rms}}",
+      "V_{\\mathrm{peak}}"
+     ],
+     "tex": "V_{\\mathrm{rms}}=0.707V_{\\mathrm{peak}}",
+     "where": [
+      "ta/README.md:641"
+     ],
+     "kind": "display",
+     "id": "eq099"
+    },
+    {
+     "plain": "Worked from the source: a 170 V peak is about 120 V RMS.",
+     "legend": [
+      "V_{\\mathrm{rms}}",
+      "\\text{ V}"
+     ],
+     "tex": "V_{\\mathrm{rms}}=170\\times0.707\\approx120\\text{ V}",
+     "where": [
+      "ta/README.md:647"
+     ],
+     "kind": "display",
+     "id": "eq100"
+    },
+    {
+     "plain": "Worked from the study notes: 170 V peak times 0.707 is about 120 V.",
+     "legend": [
+      "V_{\\text{rms}}",
+      "V_{\\text{peak}}",
+      "\\text{ V}"
+     ],
+     "tex": "V_{\\text{rms}} = V_{\\text{peak}} \\times 0.707 = 170 \\times 0.707 \\approx 120\\text{ V}",
+     "where": [
+      "ta/notes/README.md:439",
+      "ta/notes/README.md:449",
+      "ta/notes/README.md:577",
+      "ta/notes/README.md:587"
+     ],
+     "kind": "display",
+     "id": "eq101"
     }
    ]
-  },
-  {
-   "term": "Security headers",
-   "source": "OWASP Secure Headers Project",
-   "definition": "The subset of HTTP response headers that act as standing instructions to the browser about how it may treat the page: where it may load code and content from, whether it must use HTTPS, whether it may guess at file types, and whether other sites may frame the page. They are defence in depth at the protocol level: each one closes a class of attack (injection, downgrade, sniffing, clickjacking) even when the page's own code is correct. On qompass.ai they are stamped onto every response by one global middleware, so no route can forget them.",
-   "symbols": [],
-   "equations": []
   },
   {
    "term": "Series resistance",
@@ -1907,22 +2583,36 @@
      ],
      "kind": "display",
      "id": "eq102"
+    },
+    {
+     "plain": "Worked from the source: 10 + 15 + 25 = 50 Ω.",
+     "legend": [
+      "R_{\\mathrm{total}}",
+      "\\Omega"
+     ],
+     "tex": "R_{\\mathrm{total}}=10+15+25=50\\ \\Omega",
+     "where": [
+      "ta/README.md:733"
+     ],
+     "kind": "display",
+     "id": "eq103"
+    },
+    {
+     "plain": "Worked from the study notes: 10 + 15 + 25 = 50 Ω.",
+     "legend": [
+      "R_{\\text{total}}",
+      "R_1, R_2, R_3",
+      "\\Omega"
+     ],
+     "tex": "R_{\\text{total}} = R_1 + R_2 + R_3 = 10 + 15 + 25 = 50\\ \\Omega",
+     "where": [
+      "ta/notes/README.md:493",
+      "ta/notes/README.md:631"
+     ],
+     "kind": "display",
+     "id": "eq104"
     }
    ]
-  },
-  {
-   "definition": "Training a model on examples of the desired behaviour — a prompt and a good answer — with the ordinary next-token loss. It is the first stage of the InstructGPT recipe and the workhorse adaptation method in the adapter census, where the examples are recorded agent trajectories filtered for success: the model learns a harness's tool-call discipline by imitation, before any reinforcement stage.",
-   "equations": [],
-   "source": "Ouyang et al. (InstructGPT), arXiv:2203.02155",
-   "symbols": [],
-   "term": "SFT (supervised fine-tuning)"
-  },
-  {
-   "definition": "A serving system for structured language-model programs: a frontend language for generation calls with control flow and parallelism, over a runtime whose optimizations include RadixAttention for KV-cache reuse and compressed finite-state machines for faster structured output decoding. The fleet is adding it as a second engine under rose, for the workloads where shared prefixes and constrained decoding dominate.",
-   "equations": [],
-   "source": "Zheng et al., arXiv:2312.07104; github.com/sgl-project/sglang",
-   "symbols": [],
-   "term": "SGLang"
   },
   {
    "term": "Shannon–Hartley theorem",
@@ -1975,20 +2665,6 @@
    "definition": "Fiber with a 9 µm core that carries a single light mode with virtually no modal dispersion, enabling multi-gigabit speeds over distances exceeding 40 km without amplification.",
    "symbols": [],
    "equations": []
-  },
-  {
-   "definition": "Generating several tokens per step of the large model: a small draft model proposes a run of tokens, the target model verifies them all in one parallel pass, and the longest correct prefix is kept. The output distribution is provably the target model's own — the speedup (2 to 3 times in the original paper) costs nothing in quality, only the draft's accuracy at guessing.",
-   "equations": [],
-   "source": "Leviathan et al., arXiv:2211.17192",
-   "symbols": [],
-   "term": "Speculative decoding"
-  },
-  {
-   "definition": "Serving a model whose lookup table ships as a separate file from its weights, with the two halves placed independently: the compute weights on the GPU, the table in system RAM (llama.cpp loads it with --ple and pins it to the CPU), each at its own precision. Qwen4's PLE table is the first production case — a Q4-class main file on the accelerator plus a Q8_0 table in RAM serves a checkpoint of some 57B stored parameters on a single workstation card.",
-   "equations": [],
-   "source": "Engram review §B.4; unsloth Qwen4-35B-A3B-GGUF, engram/README.md",
-   "symbols": [],
-   "term": "Split-table serving"
   },
   {
    "term": "Splitter insertion loss",
@@ -2060,20 +2736,6 @@
    ]
   },
   {
-   "definition": "A direction in a model's activation space that stands for a behaviour, found by contrastive activation addition (CAA): average the residual-stream activations over examples showing the behaviour, subtract the average over examples not showing it, and the difference is the vector. Adding it back at inference, scaled by a chosen dose, steers generation toward the behaviour; at dose zero the model is untouched. The census's most-downloaded artefact is a set of these, and its most honest — of five axes tested, only verbosity confirmed an effect.",
-   "equations": [],
-   "source": "Panickssery et al., arXiv:2312.06681",
-   "symbols": [],
-   "term": "Steering vector (contrastive activation addition)"
-  },
-  {
-   "term": "Strict-Transport-Security (HSTS)",
-   "source": "RFC 6797",
-   "definition": "A security header by which a site instructs the browser to use HTTPS for every future request to it, for a stated period, with no HTTP fallback. Once a browser has seen the header, it rewrites any plain-HTTP link or typed address for the site to HTTPS before sending anything, which kills protocol-downgrade and SSL-stripping attacks. The protection starts only after the first secure visit, which is why the header's value lies in repeat visits and long max-age periods.",
-   "symbols": [],
-   "equations": []
-  },
-  {
    "term": "Three-phase power",
    "source": "ta/README.md",
    "definition": "The real power of a balanced three-phase load, from line-to-line voltage, line current, and power factor. √3 (≈ 1.732) is the line-to-line multiplier for three-phase systems.",
@@ -2125,6 +2787,36 @@
      ],
      "kind": "inline",
      "id": "eq108"
+    },
+    {
+     "plain": "Worked from the source: 480 V, 10 A, PF 1.0 gives about 8,314 W.",
+     "legend": [
+      "P",
+      "\\text{ W}"
+     ],
+     "tex": "P=1.732(480)(10)(1.0)\\approx8{,}314\\text{ W}",
+     "where": [
+      "ta/README.md:697"
+     ],
+     "kind": "display",
+     "id": "eq109"
+    },
+    {
+     "plain": "Worked from the study notes: 1.732 × 480 × 10 × 1.0 ≈ 8,314 W.",
+     "legend": [
+      "P",
+      "V",
+      "I",
+      "\\text{PF}",
+      "\\text{ W}"
+     ],
+     "tex": "P = \\sqrt{3} \\times V \\times I \\times \\text{PF} = 1.732 \\times 480 \\times 10 \\times 1.0 \\approx 8,314\\text{ W}",
+     "where": [
+      "ta/notes/README.md:481",
+      "ta/notes/README.md:619"
+     ],
+     "kind": "display",
+     "id": "eq110"
     }
    ]
   },
@@ -2139,27 +2831,6 @@
    "term": "Twisted pair",
    "source": "README.md",
    "definition": "Copper wire pairs over which traditional telco infrastructure (DSL, POTS) transmits electrical signals.",
-   "symbols": [],
-   "equations": []
-  },
-  {
-   "definition": "Building a model's initial weights with a program instead of an optimizer: an LLM writes a compiler, the compiler computes the weights from corpus statistics, and gradient descent trains only a small network on top. The artefact is a deterministic function of code plus corpus — inspectable, diffable, reproducible — which is the pattern's real claim; the headline version (an LLM wrote the weights) blurs that the LLM wrote the generator, never the values.",
-   "equations": [],
-   "source": "Kim 2026, doi:10.20944/preprints202611.3172.v1",
-   "symbols": [],
-   "term": "Weights-as-code"
-  },
-  {
-   "term": "X-Content-Type-Options (nosniff)",
-   "source": "WHATWG Fetch Standard; MDN Web Docs",
-   "definition": "A security header, sent with the single value nosniff, that forbids the browser from guessing a response's file type. Without it, a browser may MIME-sniff the bytes, decide that a file served as plain text is really a script, and execute it in the site's origin: the classic way an uploaded or reflected text file becomes cross-site scripting. With nosniff, the declared Content-Type is the type, and a mismatch means the resource is refused.",
-   "symbols": [],
-   "equations": []
-  },
-  {
-   "term": "X-Frame-Options and frame-ancestors",
-   "source": "RFC 7034; W3C, Content Security Policy Level 3",
-   "definition": "Two defences against framing attacks, in which a hostile site embeds a page inside its own page, invisibly or disguised, so that a victim's clicks land on the framed page's buttons: clickjacking. X-Frame-Options is the older header: DENY forbids framing outright, and SAMEORIGIN allows only the site itself. frame-ancestors is its Content-Security-Policy successor and takes a whitelist of the origins allowed to frame the page; modern browsers prefer it, so a careful site sends both.",
    "symbols": [],
    "equations": []
   }

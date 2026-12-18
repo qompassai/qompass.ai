@@ -2,51 +2,6 @@
 # descriptions (first sentence) from ~/workspace/skills/tiger-style-*/ at
 # import time; the guides beside this file are copied verbatim (frontmatter
 # stripped). Aseprite has two reference documents, joined with a rule.
-# Nine chapters are disciplines, not languages (harness and mcp added
-# 2026-12-07; skills, agent-cards, models, adapters, memory, and gates
-# added the same day in the second tranche): harness (core extracted
-# verbatim from the Harness Programme's GUIDE.md, which is also its
-# full reference) and mcp (the Tiger Style MCP skill; its reference
-# joins the full guide and the corpus-generation practices with a rule,
-# the Aseprite pattern). The second-tranche chapters assemble their
-# cores and references from their skills and records of record the
-# same way; adapters is authored from its records at mechanism level.
-# agent-tooling (added 2026-12-13) is the exception to the verbatim
-# rule: it is authored for this page from the published Agent Skills
-# specification and the vendors' own documentation, because its
-# subject is the published standards themselves.
-# Nine more chapters of record (added 2026-12-17) state the agent
-# stack's published facts beside the orders: host, agent-skills,
-# skills-over-mcp, mcp-architecture, extensions, and the four
-# adapter placements (server-adapters, editor-adapters,
-# surface-adapters, lora-adapters). They are authored for this
-# page from the specifications and papers they cite, the
-# agent-tooling pattern; estate practice inside them is labelled
-# as the estate's.
-
-[[language]]
-slug = "adapters"
-name = "Adapters"
-scope = "Train and admit model adapters in Tiger Style: provenance records pinned before training, datasets frozen by hash, clean-room training, and identity settled by a pre-registered measured bar."
-has_reference = true
-
-[[language]]
-slug = "agent-cards"
-name = "Agent Cards"
-scope = "Author and maintain A2A Agent Cards for the MCP fleet in Tiger Style: spec-valid against A2A v1.0, truthful about the server behind them, and held to the card-server join invariant by test."
-has_reference = true
-
-[[language]]
-slug = "agent-skills"
-name = "Agent Skills"
-scope = "The Agent Skills format as published: a directory, a SKILL.md, and progressive disclosure — metadata at startup, the body on activation, resources on demand."
-has_reference = false
-
-[[language]]
-slug = "agent-tooling"
-name = "Agent Tooling"
-scope = "Lay out agent tooling in Tiger Style: skills authored once in .agents/skills and linked for the tools that cannot read it, configuration kept in each tool's own documented home, and every default cited to the published specification or vendor documentation behind it."
-has_reference = true
 
 [[language]]
 slug = "aseprite"
@@ -73,40 +28,10 @@ scope = "Write or review C++ code in Tiger Style: safety-first C++ standard with
 has_reference = true
 
 [[language]]
-slug = "editor-adapters"
-name = "Editor Adapters"
-scope = "The editor's adapter seams as published: LSP in front of the language toolchains, DAP in front of the debuggers, one editor behind both protocols."
-has_reference = false
-
-[[language]]
-slug = "extensions"
-name = "Extensions"
-scope = "MCP extensions as specified: optional additions to the protocol itself, negotiated under io.modelcontextprotocol identifiers — skills, tasks, and apps among them."
-has_reference = false
-
-[[language]]
-slug = "gates"
-name = "Authorization Gates"
-scope = "Decide whether an action may proceed in Tiger Style: one pure decide() function, fail-closed, every failure reported, refusals named, and remedies instead of dead ends."
-has_reference = true
-
-[[language]]
 slug = "go"
 name = "Go"
 scope = "Write or review Go code in Tiger Style: safety-first Go standard with explicit contracts, assertions, bounded work, and disciplined ownership."
 has_reference = true
-
-[[language]]
-slug = "harness"
-name = "Harnesses"
-scope = "A harness is the scaffolding that runs a system under controlled conditions and judges the result without trusting the system's self-report."
-has_reference = true
-
-[[language]]
-slug = "host"
-name = "The Host"
-scope = "The host role as the MCP architecture defines it — the application that holds the run — and the estate's harness as that role, working."
-has_reference = false
 
 [[language]]
 slug = "kotlin"
@@ -115,39 +40,9 @@ scope = "Write or review Kotlin code in Tiger Style: safety-first Kotlin standar
 has_reference = true
 
 [[language]]
-slug = "lora-adapters"
-name = "LoRA Adapters"
-scope = "LoRA adapters as published: trainable low-rank weights loaded onto a frozen base model, swappable per task or domain, the base never changed."
-has_reference = false
-
-[[language]]
 slug = "lua"
 name = "Lua"
 scope = "Write or review Lua code in Tiger Style: safety-first Lua standard with explicit contracts, assertions, bounded work, and disciplined ownership."
-has_reference = true
-
-[[language]]
-slug = "mcp"
-name = "MCP Servers"
-scope = "Write or review MCP servers and tools in Matt's Tiger Style: safety-first MCP standard with bounded tool surfaces, complete schemas, annotations from birth, and explicit error, timeout, and security contracts."
-has_reference = true
-
-[[language]]
-slug = "mcp-architecture"
-name = "MCP Architecture"
-scope = "The MCP architecture as published: host, client, and server; a data layer and a transport layer; tools, resources, and prompts as the three primitives."
-has_reference = false
-
-[[language]]
-slug = "memory"
-name = "Memory"
-scope = "Operate fleet memory under lane law in Tiger Style: birth metadata from birth, content labels from a closed set, hash-bound proposals, and a lane wall at promotion."
-has_reference = true
-
-[[language]]
-slug = "models"
-name = "Models"
-scope = "Admit model artefacts in Tiger Style: static intake gates before first load, fail-closed verdicts, quarantine by move, and adjudications recorded per hash."
 has_reference = true
 
 [[language]]
@@ -191,30 +86,6 @@ slug = "scala"
 name = "Scala"
 scope = "Write or review Scala code in Tiger Style: safety-first Scala standard with explicit contracts, assertions, bounded work, and disciplined ownership."
 has_reference = true
-
-[[language]]
-slug = "server-adapters"
-name = "Adapters in Servers"
-scope = "Adapters inside MCP servers as the architecture places them: the server wraps the system, the translation lives inside the box, and the client speaks only MCP."
-has_reference = false
-
-[[language]]
-slug = "skills"
-name = "Skills"
-scope = "Write, admit, and maintain skills in Tiger Style: skill-first with server-on-evidence graduation, trigger-scoped loading, and outcome evidence ranked by verification strength."
-has_reference = true
-
-[[language]]
-slug = "skills-over-mcp"
-name = "Skills over MCP"
-scope = "Skills over MCP as SEP-2640 specifies it: a transport binding over MCP Resources — a second road to the same skill, digests proving consistency, not trust."
-has_reference = false
-
-[[language]]
-slug = "surface-adapters"
-name = "Surface Adapters"
-scope = "Surface adapters as the estate practises them: phlow's one core runtime presented through CLI, TUI, MCP, and A2A faces that hold no logic of their own."
-has_reference = false
 
 [[language]]
 slug = "typescript"

@@ -1,0 +1,690 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Qompass AI - navigating deep tech's murky waters. Post-quantum systems, agent runtimes, and deep-tech research."><!><link rel="modulepreload" href="/pkg/qompass-ai.js" crossorigin="sPwfjKqNxiG8rnNKyMywXA"><link rel="preload" href="/pkg/qompass-ai.wasm" as="fetch" type="application/wasm" crossorigin="sPwfjKqNxiG8rnNKyMywXA"><script type="module" nonce="sPwfjKqNxiG8rnNKyMywXA">(function (root, pkg_path, output_name, wasm_output_name) {
+	import(`${root}/${pkg_path}/${output_name}.js`)
+		.then(mod => {
+			mod.default({module_or_path: `${root}/${pkg_path}/${wasm_output_name}.wasm`}).then(() => {
+				mod.hydrate();
+			});
+		})
+})
+("", "pkg", "qompass-ai", "qompass-ai");</script><!--HEAD--><link id="leptos" rel="stylesheet" href="/pkg/qompass-ai.css"><title>Odin Tiger Style reference - Qompass AI</title></head><body><header class="site-header"><div class="header-inner"><a href="/" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" class="brand-mark"><circle cx="24" cy="24" r="21" class="mark-ring"></circle><circle cx="24" cy="24" r="13.5" class="mark-orbit"></circle><polygon points="24,4 27,21 24,24 21,21" class="mark-north"></polygon><polygon points="44,24 27,27 24,24 27,21" class="mark-point"></polygon><polygon points="24,44 21,27 24,24 27,27" class="mark-point"></polygon><polygon points="4,24 21,21 24,24 21,27" class="mark-point"></polygon><circle cx="24" cy="24" r="2.4" class="mark-core"></circle></svg><span class="brand-word">QOMPASS <span class="brand-ai">AI</span></span></a><nav aria-label="Primary" class="site-nav"><a href="/research">Research</a><a href="/solutions">Solutions</a><a href="/standards" aria-current="page">Standards</a><a href="/analysis">Analysis</a><a href="/field-notes">Field Notes</a><a href="/about">About</a></nav></div></header><main><section class="page tiger-page"><p class="page-bearing">STANDING ORDERS — FULL REFERENCE</p><h1>Odin — the full reference</h1><p class="ts-back"><a href="/standards">← The standing orders</a></p><div class="ts-guide"><h1>Tiger Style for Odin</h1>
+<p><strong>Safety &gt; performance &gt; developer experience.</strong></p>
+<p>A practical coding standard for Odin libraries, native workers, services, desktop components,
+and Linux aarch64 device software. Modeled after the supplied Lua and Rust Tiger Style guides.
+This is an independent adaptation of
+<a href="https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md" rel="noopener noreferrer">TigerBeetle's engineering philosophy</a>,
+not an official Odin or TigerBeetle standard.</p>
+<table><thead><tr><th>Policy</th><th>Baseline</th></tr></thead><tbody>
+<tr><td>Toolchain</td><td>Exact reviewed Odin release/commit and matching base/core/vendor tree</td></tr>
+<tr><td>Foreign toolchain</td><td>Pinned compatible linker, SDK, C/C++ dependencies, and deployment ABI</td></tr>
+<tr><td>Memory</td><td>Explicit owner, allocator, lifetime, and aggregate limit</td></tr>
+<tr><td>Formatting</td><td>Four-space house style, 100-column target; one reviewed formatter configuration</td></tr>
+<tr><td>Function size</td><td>Review ordinary procedures above 70 physical lines</td></tr>
+<tr><td>Primary hosts</td><td>Arch Linux x86-64; tested Linux aarch64, macOS, and Windows lanes as required</td></tr>
+<tr><td>Product scope</td><td>Desktop/native components and services; mobile/browser integration needs explicit target evidence</td></tr>
+<tr><td>Review date</td><td>2026-09-21; target support is a dated snapshot</td></tr>
+</tbody></table>
+<p>Odin can serve a full-stack product without being responsible for every UI, database driver,
+or authentication layer. A Kotlin client/API with an Odin compute worker is a coherent design.
+Choose in-process integration only when the additional ownership and failure coupling are
+justified. Keep a usable CPU or remote path where a product promises portability.</p>
+<h2>Contents</h2>
+<ol>
+<li><a href="#1-engineering-contract" rel="noopener noreferrer">Engineering contract</a></li>
+<li><a href="#2-platforms-hosts-and-deployment" rel="noopener noreferrer">Platforms, hosts, and deployment</a></li>
+<li><a href="#3-full-stack-responsibilities" rel="noopener noreferrer">Full-stack responsibilities</a></li>
+<li><a href="#4-toolchains-and-build-trust" rel="noopener noreferrer">Toolchains and build trust</a></li>
+<li><a href="#5-package-structure-and-naming" rel="noopener noreferrer">Package structure and naming</a></li>
+<li><a href="#6-types-state-and-contracts" rel="noopener noreferrer">Types, state, and contracts</a></li>
+<li><a href="#7-bounds-arithmetic-and-representation" rel="noopener noreferrer">Bounds, arithmetic, and representation</a></li>
+<li><a href="#8-allocation-and-context" rel="noopener noreferrer">Allocation and context</a></li>
+<li><a href="#9-lifetimes-aliases-and-cleanup" rel="noopener noreferrer">Lifetimes, aliases, and cleanup</a></li>
+<li><a href="#10-errors-and-commit-points" rel="noopener noreferrer">Errors and commit points</a></li>
+<li><a href="#11-concurrency-and-cancellation" rel="noopener noreferrer">Concurrency and cancellation</a></li>
+<li><a href="#12-foreign-interfaces" rel="noopener noreferrer">Foreign interfaces</a></li>
+<li><a href="#13-full-stack-security-and-persistence" rel="noopener noreferrer">Full-stack security and persistence</a></li>
+<li><a href="#14-desktop-phone-and-browser-integration" rel="noopener noreferrer">Desktop, phone, and browser integration</a></li>
+<li><a href="#15-jetson-and-accelerator-ownership" rel="noopener noreferrer">Jetson and accelerator ownership</a></li>
+<li><a href="#16-operating-system-boundaries" rel="noopener noreferrer">Operating-system boundaries</a></li>
+<li><a href="#17-performance-and-reproducibility" rel="noopener noreferrer">Performance and reproducibility</a></li>
+<li><a href="#18-complete-reference-package" rel="noopener noreferrer">Complete reference package</a></li>
+<li><a href="#19-tests-packaging-and-editor-integration" rel="noopener noreferrer">Tests, packaging, and editor integration</a></li>
+<li><a href="#20-review-card-and-validation" rel="noopener noreferrer">Review card and validation</a></li>
+</ol>
+<h2>1. Engineering contract</h2>
+<p>For every important procedure, a reviewer should be able to identify permitted inputs,
+maximum work, valid state, resource owner, mutation point, failure behavior, and evidence.
+Avoid implicit conventions that require reading the whole program to establish one invariant.</p>
+<p>Odin provides useful low-level control; it does not provide Rust's compile-time ownership
+proofs. Pointers, aliases, foreign data, manual lifetime management, and concurrent access
+require deliberate review. Do not call code “memory-safe” merely because it compiles or keeps
+bounds checks enabled.</p>
+<p>Prefer simple data and shallow control flow. A fixed buffer, explicit loop, or dedicated arena
+can make a proof clearer, but is not automatically superior to a dynamic representation.
+Choose according to the workload's limits, failure policy, and resource lifetime.</p>
+<p>Every exception records the rule, need, affected targets, owner, compensating check, and
+removal condition. Do not apply a blanket “performance” waiver to bounds checks, allocator
+errors, authentication, or release testing.</p>
+<h2>2. Platforms, hosts, and deployment</h2>
+<p>The official installation guide lists compiler hosts including Linux and macOS on amd64 and
+arm64, and Windows on amd64 with the MSVC toolchain. The FAQ lists amd64, arm64, and Wasm
+architectures, while emphasizing that LLVM code generation alone does not establish a
+supported ABI. See <a href="https://odin-lang.org/docs/install/" rel="noopener noreferrer">Odin installation</a> and
+<a href="https://odin-lang.org/docs/faq/" rel="noopener noreferrer">Odin platform FAQ</a>.</p>
+<p>A CPU architecture is not a complete deployment target. Record OS, ABI, object format, libc,
+minimum SDK/runtime, native libraries, graphics/compute APIs, and package format separately.
+Do not infer Android support from Linux ARM64, iOS support from macOS ARM64, or Windows ARM64
+support from Linux/macOS ARM64.</p>
+<table><thead><tr><th>Deployment</th><th>Project policy</th><th>Evidence required</th></tr></thead><tbody>
+<tr><td>Linux x86-64</td><td>Baseline native service/worker/desktop lane</td><td>Compiler, linker, libc, native dependencies, runtime tests</td></tr>
+<tr><td>Linux aarch64</td><td>Native worker/service lane; includes tested Jetson boards</td><td>Actual ARM64 libraries, board OS, runtime and hardware tests</td></tr>
+<tr><td>Windows x86-64</td><td>Native build/package lane using reviewed Windows toolchain</td><td>MSVC/SDK compatibility, DLL loading, installer and service behavior</td></tr>
+<tr><td>Windows ARM64</td><td>Conditional target; not claimed by this guide</td><td>Exact compiler target/ABI, ARM64 dependencies and native execution proof</td></tr>
+<tr><td>macOS ARM64 / x86-64</td><td>Separate supported product lanes when required</td><td>Apple SDK, linked frameworks, signing/notarization and runtime evidence</td></tr>
+<tr><td>Android</td><td>Kotlin/native platform shell, remote service first</td><td>On-device Odin only after target, NDK/ABI, runtime, JNI and packaging proof</td></tr>
+<tr><td>iOS/iPadOS</td><td>Kotlin/Swift platform shell, remote service first</td><td>On-device Odin only after compiler target, Apple SDK, C ABI and signing proof</td></tr>
+<tr><td>Browser / mobile browser</td><td>Reviewed Wasm module or remote API</td><td>Host imports, memory interface, JS bridge, browser testing and delivery</td></tr>
+</tbody></table>
+<p>“Conditional” is a project support status, not a claim that implementation is impossible.
+The reviewed documents do not establish a turnkey Odin mobile application pipeline. Prototype
+and validate the entire pipeline before committing a product to it. A phone can reliably
+consume an Odin service through the same versioned API as a desktop client.</p>
+<p>For cross-compilation, inspect the exact pinned compiler's target list and help output.
+Pin a target sysroot and matching foreign libraries; choose a deployment CPU baseline rather
+than copying the build host's instruction set. Build success is not a runtime test. Emulation
+can exercise some CPU paths, but does not validate GPU, driver, real-time, or device behavior.</p>
+<h2>3. Full-stack responsibilities</h2>
+<p>Use this table as a starting architecture, not a requirement to deploy microservices:</p>
+<table><thead><tr><th>Component</th><th>Default responsibility</th><th>Contract</th></tr></thead><tbody>
+<tr><td>Kotlin desktop/mobile/web UI</td><td>User interaction and offline state</td><td>Versioned network API, platform lifecycle and permissions</td></tr>
+<tr><td>Kotlin/JVM or other established API service</td><td>Transport, identity, authorization, transactions</td><td>Bounded request handling and authenticated worker admission</td></tr>
+<tr><td>Odin worker</td><td>Native transformation, simulations, device I/O, data-oriented compute</td><td>Bounded protocol, explicit memory and cancellation ownership</td></tr>
+<tr><td>Rust component</td><td>Memory-sensitive infrastructure or reviewed native adapters</td><td>Safe public interface with audited unsafe internals where necessary</td></tr>
+<tr><td>Jetson GPU adapter</td><td>Driver/model handles and accelerator scheduling</td><td>Target-specific SDK and completion protocol</td></tr>
+<tr><td>Lua tools/extensions</td><td>Editor integration and controlled automation</td><td>Declared capabilities and execution trust</td></tr>
+</tbody></table>
+<p>Keep stateful device ownership in one component. Do not let multiple language runtimes assume
+they independently own the same camera, GPU stream, file descriptor, or model instance.
+Use IPC when it reduces shared-memory or crash coupling. Start with a local socket or HTTP
+protocol according to the trust boundary; do not introduce a new transport without a need.</p>
+<p>A useful ownership diagram is:</p>
+<pre><code>flowchart TD
+    API["Authenticated API"] --&gt; ADMIT["Bounded admission"]
+    ADMIT --&gt; WORK["Odin worker"]
+    WORK --&gt; CPU["CPU implementation"]
+    WORK --&gt; GPU["Jetson adapter"]
+    CPU --&gt; RESULT["Validated result"]
+    GPU --&gt; RESULT
+    RESULT --&gt; API
+</code></pre>
+<p>The API authenticates and authorizes. Admission bounds queued/active work. The worker selects
+an available implementation. Both implementations must satisfy the same result contract
+before a response is published.</p>
+<h2>4. Toolchains and build trust</h2>
+<p>Pin the compiler release or full commit, matching standard collections, linker, and external
+SDK/library revisions. Preserve an inventory of <code>base</code>, <code>core</code>, and <code>vendor</code>; the compiler
+and those collections are one compatibility set. Do not silently mix a new compiler with
+an old ODIN_ROOT. Record the value of ODIN_ROOT in reproducibility diagnostics.</p>
+<p>The compiler's installation guide documents platform tooling requirements. Use a reviewed
+LLVM/linker version compatible with the pinned compiler; choose the Windows SDK/MSVC and
+Apple SDK in their respective CI lanes. Do not import a workstation's libraries accidentally
+into a cross build. See <a href="https://odin-lang.org/docs/install/" rel="noopener noreferrer">the build prerequisites</a>.</p>
+<p>Build as an ordinary user. On Arch, review PKGBUILDs/AUR helpers and isolate project toolchains
+from rolling system changes. Keep executable downloads and Git revisions pinned and verified;
+never pipe an unreviewed network script into a privileged shell.</p>
+<p>Odin does not give this project an automatic dependency trust or locking policy. Use a
+reviewed manifest, submodule commits, vendored revisions, or the chosen dependency tool's
+lock mechanism. Include native binaries, generated bindings, shader tools, and code generators.
+Compiler execution, build scripts, foreign compilation, tests, and debugger launch all need
+the same execution-trust decision in editor, terminal, and CI.</p>
+<p>Treat optimization and diagnostics flags as reviewed inputs. Keep assertions and bounds
+checks in ordinary release code under this policy. Any local removal requires a measured
+benefit, a replacement proof, and adversarial testing. Do not distribute a generic binary
+compiled only for the developer machine's CPU.</p>
+<h2>5. Package structure and naming</h2>
+<p>Odin packages are directories. Keep files together by ownership/domain responsibility and
+split OS implementations at narrow boundaries. Use explicit imports; avoid broad <code>using</code>
+imports where they hide the origin of an operation. Declarations are public by default, so
+mark implementation declarations private where needed. See the
+<a href="https://odin-lang.org/docs/overview/" rel="noopener noreferrer">Odin language overview</a>.</p>
+<p>Use <code>snake_case</code> for procedures, variables, and fields; this guide uses <code>Upper_Snake_Case</code>
+for types and <code>UPPER_SNAKE_CASE</code> for policy constants. These are house conventions chosen
+to fit the surrounding Odin ecosystem, not rules imposed by the compiler. Follow a bound
+foreign API's spelling at its boundary rather than renaming it inconsistently.</p>
+<p>Names carry units: <code>payload_size_bytes</code>, <code>output_bytes_max</code>, <code>item_count</code>, <code>deadline_ns</code>,
+<code>queue_capacity</code>, <code>generation_id</code>. Distinguish native element counts from protocol lengths.
+Use named option records instead of multiple boolean arguments with unclear meaning.</p>
+<p>Choose a formatter compatible with the pinned toolchain and retain one repository
+configuration. Four spaces is this guide's house rule; do not claim it is Odin's universal
+upstream format. Compiler checking and semicolon removal are not a replacement for a formatter.
+Review ordinary procedures over 70 lines at real state/ownership boundaries.</p>
+<p>An example layout:</p>
+<table><thead><tr><th>Directory</th><th>Responsibility</th></tr></thead><tbody>
+<tr><td><code>cmd/worker</code></td><td>Process entry point and service lifecycle</td></tr>
+<tr><td><code>domain</code></td><td>Bounded state and transformations</td></tr>
+<tr><td><code>protocol</code></td><td>Versioned input/output codecs</td></tr>
+<tr><td><code>platform</code></td><td>OS-specific files, clocks, processes and synchronization</td></tr>
+<tr><td><code>accelerators</code></td><td>CPU/GPU implementation adapters</td></tr>
+<tr><td><code>ffi</code></td><td>Narrow exported/imported C interfaces</td></tr>
+<tr><td><code>tests/fixtures</code></td><td>Bounded, reproducible protocol and arithmetic cases</td></tr>
+</tbody></table>
+<h2>6. Types, state, and contracts</h2>
+<p>Use enums and unions to represent alternatives, not several booleans whose combinations
+can contradict one another. Keep a zero-initialized state valid or visibly uninitialized;
+never treat a zero handle as an authenticated/open resource without the relevant API contract.</p>
+<p>Use distinct domain types where mixing quantities would cause harm. Raw pointers and integer
+handles must not stand in for validated identity. Validate enum values, lengths, and tagged
+variants received from a wire or C interface before using them.</p>
+<p>Keep internal invariants documented even when fields cannot be hidden by the chosen API.
+A public struct's field relationships are not protected like a Rust type with private fields.
+For a stronger boundary, expose operations around a private implementation or opaque handle
+and validate handle generation/liveness.</p>
+<p>A useful procedure contract is:</p>
+<table><thead><tr><th>Property</th><th>Example statement</th></tr></thead><tbody>
+<tr><td>Input</td><td>Valid borrowed bytes, at most 4,096 elements</td></tr>
+<tr><td>Ownership</td><td>Caller retains input; callee copies before returning</td></tr>
+<tr><td>Concurrency</td><td>Exactly one owner mutates this object</td></tr>
+<tr><td>Mutation</td><td>Logical length changes only after all admitted bytes are written</td></tr>
+<tr><td>Failure</td><td>Capacity rejection leaves the complete buffer unchanged</td></tr>
+<tr><td>Lifetime</td><td>No input pointer retained after return</td></tr>
+</tbody></table>
+<p>Assertions enforce programmer-established invariants; malformed external data returns a
+structured rejection. Avoid inserting required state changes inside an assertion expression.</p>
+<h2>7. Bounds, arithmetic, and representation</h2>
+<p>Bound work before allocation, decoding, indexing, pointer construction, and publication.
+Make limits explicit for individual requests and aggregate service retention.</p>
+<table><thead><tr><th>Resource</th><th>Required limit</th></tr></thead><tbody>
+<tr><td>Input/output</td><td>Bytes, records, decoded expansion, nesting depth</td></tr>
+<tr><td>Memory</td><td>Payloads plus descriptors, queues, scratch, alignment and allocator overhead</td></tr>
+<tr><td>Work</td><td>Iterations, recursion depth or explicit-stack capacity, fan-out</td></tr>
+<tr><td>Time</td><td>Monotonic deadline and cancellation observation interval</td></tr>
+<tr><td>Concurrency</td><td>Active workers, queued requests, waiting producers</td></tr>
+<tr><td>Retry</td><td>Attempts, total elapsed budget, and idempotency requirement</td></tr>
+</tbody></table>
+<p>Do not depend on overflow wrapping or a diagnostic to validate external sizes. Check
+nonnegative counts and prove <code>count &lt;= capacity - used</code> only after establishing
+<code>0 &lt;= used &lt;= capacity</code>. For byte products, prove <code>count &lt;= limit / element_size</code> before
+multiplying, with explicit zero handling. Validate narrowing conversions before casting.</p>
+<p>Use fixed-width integers for serialized fields and the declared ABI types for C interop.
+Do not serialize a native struct with raw memory copying: padding, endianness, alignment,
+<code>int</code> width, pointers, and compiler layout are not a wire format. <code>size_of</code>, <code>align_of</code>, and
+ABI layout checks belong in interoperability tests, not as assumptions derived from amd64.</p>
+<p>Strings and slices are views whose data lifetime matters. <code>len</code> and the iteration model are
+not a user-interface character-count contract. Track UTF-8 bytes, scalar values, and graphemes
+separately; C strings add termination requirements. A foreign <code>cstring</code> must be bounded by
+an agreed allocation/length before it is scanned or copied.</p>
+<p>Bound parser stacks explicitly. If malformed nesting can reach a procedure recursively,
+replace it with a bounded work stack under this policy. Include cycles in tests for graph
+inputs; a node count alone does not stop repeated traversal without a visitation policy.</p>
+<h2>8. Allocation and context</h2>
+<p>Odin's context carries allocator state. Allocation helpers may use <code>context.allocator</code>, and
+changing it affects called Odin procedures. Choose an allocator for each lifetime rather
+than relying on a hidden ambient choice. Explicitly record the matching release operation.
+See <a href="https://pkg.odin-lang.org/core/mem/" rel="noopener noreferrer">core:mem and allocator semantics</a>.</p>
+<table><thead><tr><th>Lifetime</th><th>Possible allocation strategy</th><th>Required ownership rule</th></tr></thead><tbody>
+<tr><td>Process configuration</td><td>Long-lived allocator</td><td>Release on orderly shutdown; avoid mutable global sharing</td></tr>
+<tr><td>Worker/request scratch</td><td>Dedicated bounded arena</td><td>Reset only when no borrowed view, callback, or GPU operation can still use it</td></tr>
+<tr><td>Asynchronous queued payload</td><td>Owned allocation/pool entry</td><td>Explicit transfer and completion/cancellation release</td></tr>
+<tr><td>Frame-local UI data</td><td>Frame scratch</td><td>Never retain it in a later frame or foreign callback</td></tr>
+<tr><td>Foreign/GPU storage</td><td>SDK allocator/handle</td><td>Free with that SDK after confirmed completion</td></tr>
+</tbody></table>
+<p>Arena use is not automatically allocation-free or bounded. Some arena implementations can
+grow by obtaining more blocks. Enforce a capacity/failure policy and test allocator exhaustion.
+A tracking allocator can help expose leaks; it does not prove absence of all lifetime errors.</p>
+<p>Capture the intended allocator explicitly when lifetime crosses a procedure call, thread, or
+callback. A context value is not an OS sandbox, authorization token, or synchronization
+primitive. Do not assume a worker thread inherits a valid, thread-safe scratch allocator.</p>
+<p>Prefer ordinary initialized allocation. Any deliberately uninitialized storage must be
+fully written before every possible read; inspect error paths and partial I/O carefully.
+Allocator failures are normal operational events where recovery is part of the contract.
+Match the exact return/error semantics of the pinned core API instead of copying an old
+allocation example whose signature has changed.</p>
+<h2>9. Lifetimes, aliases, and cleanup</h2>
+<p>Odin copies do not provide ownership-transfer semantics or automatic destructors. Copying a
+slice, dynamic-array descriptor, or handle can create another view of the same resource.
+Use explicit destruction and <code>defer</code> for normal scope cleanup. See
+<a href="https://odin-lang.org/docs/faq/" rel="noopener noreferrer">Odin's ownership and cleanup FAQ</a>.</p>
+<p>Register cleanup immediately after successful acquisition. Avoid closing a resource before
+checking whether acquisition succeeded. Scope a per-iteration resource so it does not remain
+live until the end of a long-running outer procedure. Keep cleanup idempotent where retries
+or multiple shutdown paths can converge.</p>
+<p>A <code>defer</code> is not crash recovery. Process termination, faults, power loss, or some test-runner
+abort paths can bypass ordinary cleanup. Persistent correctness needs a transactional or
+recovery design. A cleanup failure that affects correctness needs a visible error channel;
+logging it is insufficient if the caller was promised a durable commit.</p>
+<p>Avoid returning a view into a local array or reset scratch storage. Document whether returned
+bytes are copied, borrowed, or newly owned. A borrowed view expires when its owner's contract
+says it does, even if the pointer still has the same numeric value.</p>
+<p>Review overlapping input/output slices before copying. Distinguish APIs that support overlap
+from those that require disjoint memory; a valid length alone does not settle aliasing.
+Do not double-delete copied owning descriptors. Logical clear/reset does not promise secure
+erasure or revoke already exported aliases.</p>
+<h2>10. Errors and commit points</h2>
+<p>Use a result enum or <code>(value, error)</code> representation consistently at an API boundary.
+Reserve zero/success values deliberately. Do not return a plausible default value after
+I/O, allocator, parser, or foreign-library failure.</p>
+<p>Prepare fallible resources before publishing state. Once a transaction/command can have
+external effects, distinguish rejected, failed-before-commit, committed, and unknown outcome.
+A timeout after an external write is not proof of rollback.</p>
+<p>Preserve useful failure context without logging whole payloads, credentials, or native
+memory. Bound diagnostics by count and bytes. Return stable machine-readable error codes;
+human strings can change independently.</p>
+<p>Close/flush/commit APIs may fail independently. If both the main operation and cleanup fail,
+preserve the main failure and report the cleanup consequence without falsely reporting
+success. Use a process-level health policy for invariant corruption; do not continue serving
+requests from state that has not been revalidated.</p>
+<h2>11. Concurrency and cancellation</h2>
+<p>Assign each mutable object one owner or a documented synchronization protocol. Keep the lock
+invariant and lock order visible. Do not hold a broad lock while waiting on network, disk,
+GPU completion, or a foreign callback that might reenter the worker.</p>
+<p>Use bounded work queues and byte-based admission. Reject, wait with a deadline, or replace
+obsolete work according to a documented policy. A fixed number of threads can still retain
+unbounded waiting payloads elsewhere in the application.</p>
+<p>A long-running service loop owns its shutdown signal and performs bounded batches. Define
+where cancellation is observed and what happens to pending/active items. Thread cancellation
+and foreign-library cancellation are separate capabilities; do not free memory still in use
+merely because the caller stopped waiting.</p>
+<p>Use monotonic deadlines for elapsed budgets. Protect generation tokens with the same owner
+or synchronization that publishes results. Avoid assuming x86 memory behavior will hide
+missing synchronization on ARM64. Atomics require an ordering argument, not just an atomic
+variable declaration.</p>
+<p>Capture a valid Odin context at foreign/thread entry when required. Establish whether the
+allocator can be used concurrently and whether the callback may outlive that context's
+resources. Shutdown stops admission, signals active work, observes completion, and only then
+releases shared allocators/device handles.</p>
+<h2>12. Foreign interfaces</h2>
+<p>Use an explicit C calling convention for an exported C ABI; the default Odin convention has
+an implicit context and other ABI behavior that must not be assumed compatible. Non-Odin
+entry points must establish context before calling procedures that need it.
+See <a href="https://odin-lang.org/docs/overview/#calling-conventions" rel="noopener noreferrer">calling conventions and context</a>.</p>
+<p>Keep foreign headers and generated bindings versioned. Wrap C++-only APIs behind a small C
+surface instead of pretending that a C++ class layout is a stable C ABI. Use fixed-width
+status fields, explicit lengths, opaque handles, and a version/capability query.</p>
+<table><thead><tr><th>Interface field</th><th>Required contract</th></tr></thead><tbody>
+<tr><td>Pointer</td><td>Alignment, nullability, allocation extent, initialized region</td></tr>
+<tr><td>Length</td><td>Bytes or elements; signedness, upper bound, overflow checks</td></tr>
+<tr><td>Handle</td><td>Owner, generation, allowed threads, closed-state behavior</td></tr>
+<tr><td>Callback</td><td>Calling convention, registration lifetime, threading/reentrancy</td></tr>
+<tr><td>Result</td><td>Status code, partial-write policy, who owns returned storage</td></tr>
+<tr><td>Allocator</td><td>Exact matching free API; never mix runtimes by assumption</td></tr>
+</tbody></table>
+<p>Do not pass Odin slices, strings, maps, or dynamic-array descriptors directly as a public C
+wire contract. Define a C-compatible representation with separately stated ownership. Network
+serialization remains a different boundary from the C ABI.</p>
+<p>Kotlin/JVM and Android generally enter native code through a JNI adapter; Kotlin/Native uses
+its C interop path. A Rust library should expose a reviewed C surface or speak IPC. Lua state
+and callbacks require their own thread/lifetime policy. Wasm exports/imports require a host
+bridge and are not equivalent to loading a system shared library.</p>
+<p>Foreign failures must not unwind through unsupported boundaries. Do not let a Kotlin exception,
+Rust panic, C++ exception, or fatal Odin invariant masquerade as an ordinary cross-language
+return. Test invalid handles, short buffers, cancellation, callbacks-after-close, and ABI
+layout on each supported architecture.</p>
+<h2>13. Full-stack security and persistence</h2>
+<p>Odin is not automatically an HTTP framework, identity provider, database driver, or TLS
+implementation. Select maintained libraries or put those responsibilities in an established
+API layer. A binding's presence does not establish application-level safety.</p>
+<p>Authenticate service peers and authorize each operation. Workers must not assume every local
+caller is authorized merely because IPC is used. Bind to deliberately selected addresses,
+restrict peer access, and validate all framed messages before allocation or dispatch.</p>
+<p>A worker protocol needs version, request ID, payload bounds, deadline/cancellation semantics,
+result code, and an idempotency policy. Reject unknown critical fields or versions according
+to the compatibility contract. Use shared golden test vectors across Kotlin, Rust, Odin, and
+Lua tools; do not parse log text as a protocol.</p>
+<p>Use established TLS/crypto libraries with verification enabled. Keep secrets out of argv,
+traces, and crash artifacts. Do not embed reusable service credentials in a distributed
+mobile client. Restrict file/network/device capabilities to the operation being performed.</p>
+<p>Use parameterized database operations and explicit transactions. Bound query results and
+connection pools. Schema migrations need forward/backward compatibility and rollback or
+roll-forward policy. A successful filesystem rename is not proof a database transaction is
+durable, and an unacknowledged write can still have committed.</p>
+<p>For disconnected devices, persist a bounded job/outbox record with stable identity and schema
+version. Include replay/reconciliation behavior after reboot. Do not persist raw pointers,
+GPU handles, allocator state, or thread-local context as application recovery data.</p>
+<h2>14. Desktop, phone, and browser integration</h2>
+<p>Keep rendering/input adapters separate from domain state. A graphics/window binding may
+supply pixels and events without supplying accessible widgets, text input, file dialogs,
+clipboard security, IME support, or platform permissions. Test each required capability.</p>
+<table><thead><tr><th>Client form</th><th>Required design</th></tr></thead><tbody>
+<tr><td>Desktop Odin UI</td><td>Reviewed window/graphics libraries, focus/input model, accessibility plan</td></tr>
+<tr><td>Kotlin desktop/mobile UI + Odin worker</td><td>Versioned API or validated native adapter; independent lifecycle ownership</td></tr>
+<tr><td>Browser UI + Odin service</td><td>Authenticated API, offline behavior, bounded message sizes</td></tr>
+<tr><td>Browser Wasm component</td><td>Explicit host imports, memory growth cap, copy/ownership protocol, fallback</td></tr>
+<tr><td>Native phone component</td><td>Verified compiler target, runtime, SDK, ABI, signing and app-store packaging</td></tr>
+</tbody></table>
+<p>Do not promise a phone port merely because the core algorithm has no OS imports. Mobile
+processes can be suspended or killed. The platform shell owns background scheduling,
+permissions, saved state, and lifecycle-aware cancellation. UI render loops must not block
+on network or long-running native/GPU calls.</p>
+<p>Test touch and pointer interaction, keyboard navigation, resize/orientation, display density,
+font scaling, localization, and screen-reader behavior. Expose a meaningful unavailable or
+remote mode when a native/accelerator capability is missing.</p>
+<p>A Wasm artifact cannot directly use arbitrary POSIX calls, desktop DLL loading, or CUDA.
+Define the browser/runtime imports and threat model explicitly. Wasm isolation does not
+prevent a badly designed host API from granting excessive access.</p>
+<h2>15. Jetson and accelerator ownership</h2>
+<p>Use a supported Linux ARM64 lane for Orin Nano and AGX Orin, then validate the actual board,
+carrier, Jetson Linux/JetPack version, and attached devices. Ordinary aarch64 code generation
+is not proof of camera/GPU compatibility. Keep the vendor BSP stack separate from your Arch
+workstation's rolling driver packages. See
+<a href="https://developer.nvidia.com/embedded/jetpack" rel="noopener noreferrer">NVIDIA JetPack</a>.</p>
+<p>Odin selecting an ARM64 CPU target does not compile Odin procedures into CUDA device kernels.
+Use a reviewed CUDA/TensorRT adapter: a suitable foreign API, a small C/C++ wrapper, or an
+isolated inference worker. Bindings must match the installed headers, libraries, and ABI.
+Do not invent a compiler target that combines ARM64 and CUDA.</p>
+<p>Assign ownership of device/context handles, models, streams, events, pinned host storage,
+device buffers, and output views. An asynchronous launch can return while the GPU still
+accesses memory. Require event/completion evidence before reusing/freeing that memory or
+resetting its scratch arena. Check asynchronous error reporting at the appropriate completion
+boundary as well as the immediate launch result.</p>
+<p>A cancelled request may stop publication without stopping an already executing kernel.
+Keep its buffers alive until the accelerator contract permits release. Where a driver call
+cannot be reliably bounded or recovered, process isolation can be preferable to in-process
+fault coupling; termination still needs a tested hardware/runtime recovery policy.</p>
+<p>Do not assume serialized TensorRT engines move between workstation GPUs and Jetson boards.
+Record model/engine hash, runtime, GPU compatibility settings, and build provenance; apply
+only documented compatibility modes. See
+<a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/support-matrix.html" rel="noopener noreferrer">TensorRT support</a>.</p>
+<p>Budget actual board memory, including model weights, activation/workspace storage, shared
+CPU/GPU buffers, queues, allocator overhead, and other services:</p>
+<p>$$
+M_{live} \le M_{shared} + Q M_{queued,max}</p>
+<ul>
+<li>W(M_{input,max} + M_{output,max} + M_{scratch,max}) + M_{accelerator}.
+$$</li>
+</ul>
+<p>Identify physically shared storage to avoid double-counting. Set admission limits below the
+measured safe ceiling. Test temperature/power throttling, peak concurrency, missing devices,
+low memory, network loss, worker restart, and power-loss recovery on each claimed board class.
+Do not tune power/clock settings in production without an explicit measured deployment policy.</p>
+<h2>16. Operating-system boundaries</h2>
+<p>Keep path discovery, filesystem access, process supervision, clocks, synchronization, and
+service installation behind small OS adapters. Never scatter platform conditionals across
+domain algorithms merely to access a path or timer.</p>
+<p>Use XDG locations on Linux, known folders on Windows, Apple application/sandbox directories,
+and mobile app-specific storage as appropriate. Keep cache, durable state, logs, and secrets
+separate. Validate environment overrides. Do not hardcode <code>/home/...</code> or assume a writable
+working directory in a packaged application.</p>
+<p>Containment requires more than string prefixes or a one-time canonicalization. Define
+symlink behavior and use race-resistant handle-based operations where required. Create secret
+files with restrictive permissions initially. Bound recursive traversal, archive expansion,
+file reads, and diagnostic output.</p>
+<p>Use executable plus separate arguments for subprocesses through the selected OS adapter.
+Avoid shell interpolation; arguments can still invoke dangerous options in the child, so
+validate those semantics too. Account for Windows quoting, process trees, and inherited
+handles. Drain stdout/stderr concurrently with caps; terminate and reap on deadline or cancel.</p>
+<p>For durable updates, prepare in the destination filesystem, validate, flush/sync as required,
+and publish with the target filesystem's supported atomic operation. Test locked files and
+sharing behavior on Windows. Atomic visibility, write durability, and recoverability are
+three different guarantees.</p>
+<p>Run services with narrowly scoped filesystem/network/device access. Do not run the entire
+application as root because one device permission is missing. Container CPU architecture,
+libc, device runtime, and host driver compatibility must all be checked independently.</p>
+<h2>17. Performance and reproducibility</h2>
+<p>Prefer bounded batching, contiguous data, reduced copying, and allocator lifetime design
+before low-level tricks. Data-oriented layout should match measured access patterns; structure
+of arrays is not automatically faster than array of structures.</p>
+<p>Measure throughput and latency distributions, resident memory, temporary peaks, CPU/GPU
+utilization, startup, and power where relevant. Include rejected inputs and sustained load.
+Record compiler revision, optimization flags, CPU features, linker, dataset, SDK, board,
+cooling, and power mode. A short burst on a cool board is not a steady-state service benchmark.</p>
+<p>Use explicit scalar fallbacks or distinct builds for optional instruction sets. Validate
+alignment rather than assuming an x86-friendly access is valid or efficient on ARM64. Avoid
+assuming identical floating-point reductions, FMA behavior, or denormal treatment across
+compilers/devices; define the numerical acceptance contract.</p>
+<p>Use deterministic traversal/order where it affects persisted output, diagnostics, or tests.
+Seed generated tests explicitly and retain reproducing cases. Reproducibility also includes
+protocol schemas, model versions, and native SDK artifacts, not only source revision.</p>
+<h2>18. Complete reference package</h2>
+<p>This standalone package demonstrates fixed storage, bounded append, a pre-mutation capacity
+check, copy-out instead of a returned internal alias, and tests for rejection without mutation.
+It uses no dynamic allocation in its buffer operations. <strong>It was not compiled here.</strong></p>
+<p>Save the fence as <code>bounded_bytes.odin</code> in an otherwise isolated package directory, then run
+<code>odin test .</code> with the reviewed compiler. The testing interface is documented in
+<a href="https://pkg.odin-lang.org/core/testing/" rel="noopener noreferrer">core:testing</a>.</p>
+<p>The object has a fixed maximum of 4,096 bytes and a chosen logical capacity. The public struct
+is a caller-owned demonstration, not opaque enforced encapsulation. Fields must not be
+mutated except by these procedures. One owner may mutate it at a time. Input and destination
+must be valid for their lengths and must not overlap the object's backing storage. Invalid
+pointer provenance/lifetime cannot be repaired by checking an integer length.</p>
+<details>
+<summary>Open bounded_bytes.odin — implementation and tests</summary>
+<pre><code>package bounded_bytes
+
+import "core:testing"
+
+CAPACITY_BYTES_MAX :: 4096
+
+Buffer_Status :: enum {
+    Ok,
+    Invalid_Capacity,
+    Invalid_State,
+    Capacity_Exceeded,
+    Destination_Too_Small,
+}
+
+Bounded_Bytes :: struct {
+    storage:  [CAPACITY_BYTES_MAX]u8,
+    length:   int,
+    capacity: int,
+}
+
+buffer_init :: proc(buffer: ^Bounded_Bytes, capacity: int) -&gt; Buffer_Status {
+    assert(buffer != nil)
+    if capacity &lt; 0 || capacity &gt; CAPACITY_BYTES_MAX {
+        return .Invalid_Capacity
+    }
+    buffer^ = Bounded_Bytes{capacity = capacity}
+    return .Ok
+}
+
+buffer_valid :: proc(buffer: ^Bounded_Bytes) -&gt; bool {
+    assert(buffer != nil)
+    return buffer.capacity &gt;= 0 &amp;&amp; buffer.capacity &lt;= CAPACITY_BYTES_MAX &amp;&amp;
+        buffer.length &gt;= 0 &amp;&amp; buffer.length &lt;= buffer.capacity
+}
+
+buffer_append :: proc(buffer: ^Bounded_Bytes, input: []u8) -&gt; Buffer_Status {
+    assert(buffer != nil)
+    if !buffer_valid(buffer) {
+        return .Invalid_State
+    }
+    available := buffer.capacity - buffer.length
+    if len(input) &gt; available {
+        return .Capacity_Exceeded
+    }
+    // Admission proves the index and new length fit the backing array.
+    end := buffer.length + len(input)
+    for value, index in input {
+        buffer.storage[buffer.length + index] = value
+    }
+    buffer.length = end
+    return .Ok
+}
+
+buffer_copy_out :: proc(
+    buffer: ^Bounded_Bytes,
+    destination: []u8,
+) -&gt; (written: int, status: Buffer_Status) {
+    assert(buffer != nil)
+    if !buffer_valid(buffer) {
+        return 0, .Invalid_State
+    }
+    if len(destination) &lt; buffer.length {
+        return 0, .Destination_Too_Small
+    }
+    for index in 0..&lt;buffer.length {
+        destination[index] = buffer.storage[index]
+    }
+    return buffer.length, .Ok
+}
+
+buffer_clear :: proc(buffer: ^Bounded_Bytes) -&gt; Buffer_Status {
+    assert(buffer != nil)
+    if !buffer_valid(buffer) {
+        return .Invalid_State
+    }
+    buffer.length = 0
+    return .Ok
+}
+
+@(test)
+zero_and_invalid_capacity :: proc(t: ^testing.T) {
+    buffer: Bounded_Bytes
+    testing.expect(t, buffer_init(&amp;buffer, -1) == .Invalid_Capacity)
+    testing.expect(t, buffer_init(&amp;buffer, CAPACITY_BYTES_MAX + 1) == .Invalid_Capacity)
+    testing.expect(t, buffer_init(&amp;buffer, 0) == .Ok)
+    empty: []u8
+    one := [1]u8{7}
+    testing.expect(t, buffer_append(&amp;buffer, empty) == .Ok)
+    testing.expect(t, buffer_append(&amp;buffer, one[:]) == .Capacity_Exceeded)
+    testing.expect(t, buffer.length == 0)
+}
+
+@(test)
+rejection_preserves_buffer :: proc(t: ^testing.T) {
+    buffer: Bounded_Bytes
+    testing.expect(t, buffer_init(&amp;buffer, 4) == .Ok)
+    initial := [2]u8{1, 2}
+    excess := [3]u8{3, 4, 5}
+    testing.expect(t, buffer_append(&amp;buffer, initial[:]) == .Ok)
+    before := buffer
+    testing.expect(t, buffer_append(&amp;buffer, excess[:]) == .Capacity_Exceeded)
+    testing.expect(t, buffer.length == before.length)
+    testing.expect(t, buffer.capacity == before.capacity)
+    for index in 0..&lt;CAPACITY_BYTES_MAX {
+        testing.expect(t, buffer.storage[index] == before.storage[index])
+    }
+}
+
+@(test)
+exact_capacity_copy_and_reuse :: proc(t: ^testing.T) {
+    buffer: Bounded_Bytes
+    testing.expect(t, buffer_init(&amp;buffer, 4) == .Ok)
+    input := [4]u8{1, 2, 3, 4}
+    testing.expect(t, buffer_append(&amp;buffer, input[:]) == .Ok)
+    input[0] = 99
+    testing.expect(t, buffer.storage[0] == 1)
+    short := [3]u8{9, 9, 9}
+    written, status := buffer_copy_out(&amp;buffer, short[:])
+    testing.expect(t, status == .Destination_Too_Small &amp;&amp; written == 0)
+    testing.expect(t, short[0] == 9 &amp;&amp; short[1] == 9 &amp;&amp; short[2] == 9)
+    output: [4]u8
+    written, status = buffer_copy_out(&amp;buffer, output[:])
+    testing.expect(t, status == .Ok &amp;&amp; written == 4)
+    for value, index in output {
+        testing.expect(t, value == u8(index + 1))
+    }
+    output[0] = 99
+    testing.expect(t, buffer.storage[0] == 1)
+    testing.expect(t, buffer_clear(&amp;buffer) == .Ok)
+    testing.expect(t, buffer.length == 0)
+    testing.expect(t, buffer_append(&amp;buffer, output[:1]) == .Ok)
+}
+
+@(test)
+maximum_and_invalid_state :: proc(t: ^testing.T) {
+    buffer: Bounded_Bytes
+    testing.expect(t, buffer_init(&amp;buffer, CAPACITY_BYTES_MAX) == .Ok)
+    input: [CAPACITY_BYTES_MAX]u8
+    testing.expect(t, buffer_append(&amp;buffer, input[:]) == .Ok)
+    one := [1]u8{1}
+    testing.expect(t, buffer_append(&amp;buffer, one[:]) == .Capacity_Exceeded)
+    buffer.length = -1 // Deliberate invariant fault injection.
+    testing.expect(t, buffer_append(&amp;buffer, one[:]) == .Invalid_State)
+}
+</code></pre>
+<p>The tests copy fixed arrays, so they exercise more stack storage than a single buffer. Do
+not increase the example constant into megabytes without reviewing stack/object placement.
+Successful reinitialization replaces the logical object; callers must not retain aliases
+across it. <code>buffer_clear</code> does not wipe the previous bytes.</p>
+<p>Validation commands for the isolated package:</p>
+<pre><code>odin version
+odin test .
+odin test . -o:speed
+</code></pre>
+<p>These are instructions, not a recorded passing run. Keep safety checks enabled and verify
+flags against the exact pinned compiler. Add model-based/property tests and allocation/FFI
+failure tests when adapting this pattern to a dynamic or asynchronous implementation.</p>
+</details>
+<h2>19. Tests, packaging, and editor integration</h2>
+<p>Test contracts before implementation details. Include zero, one, limit minus one, exact
+limit, limit plus one, signed/unsigned conversion, malformed enums, short buffers, overlapping
+views where the API supports them, allocator exhaustion, and failure before commit.
+Test repeated close/cancel, stale handles, thread races, delayed callbacks, and shutdown with
+active work. Invalid-pointer tests require a suitable isolated harness; do not corrupt the
+production test runner merely to generate arbitrary addresses.</p>
+<table><thead><tr><th>Lane</th><th>Evidence required before claiming product support</th></tr></thead><tbody>
+<tr><td>Linux amd64</td><td>Debug/optimized tests, deployment libc, service installation and recovery</td></tr>
+<tr><td>Linux ARM64 / Jetson</td><td>Native CPU tests plus actual target GPU/device/thermal tests</td></tr>
+<tr><td>Windows amd64</td><td>MSVC/SDK build, DLL/CRT compatibility, installer/service and update tests</td></tr>
+<tr><td>macOS</td><td>Claimed CPU variants, frameworks, signing, package and UI tests</td></tr>
+<tr><td>Android/iOS native component</td><td>Compiler/ABI/SDK proof plus physical-device integration and lifecycle</td></tr>
+<tr><td>Browser Wasm</td><td>Actual browser/runtime imports, memory limits, host permissions and fallback</td></tr>
+<tr><td>Cross-language boundary</td><td>Golden protocol vectors and C ABI layout/lifetime tests on every target</td></tr>
+</tbody></table>
+<p>Compiler checking, formatter checking, tests, sanitizer support, and runtime packaging are
+separate gates. Use memory/race tools only on targets where the pinned stack supports them;
+record exclusions rather than treating an unavailable tool as a pass. Test optimized builds
+because optimization can expose assumptions hidden in a debug run.</p>
+<p>For distributed artifacts, record compiler, target, flags, linked libraries, symbols,
+licenses, and dependency/model inventory. Produce target-specific packages and OCI images.
+Use appropriate platform signing/update mechanisms and retain a safe rollback path for the
+application and its data schema. Do not require every developer to hold production keys.</p>
+<p>In Diver, this document can live at <code>lua/config/lang/TIGER_STYLE_ODIN.md</code>; it is reference
+material, not a Lua module. Pin an Odin language server compatible with the compiler, and
+ensure editor and terminal agree on ODIN_ROOT, collection paths, build defines, and target.
+Keep formatter ownership singular and reject stale asynchronous diagnostics.</p>
+<p>Use Markdown, tables, fenced examples, and collapsible review cards. Keep code examples
+labeled as complete packages or fragments. Documentation must remain useful without active
+HTML/JavaScript and without nonexistent media assets.</p>
+<h2>20. Review card and validation</h2>
+<details>
+<summary>Open the Odin review checklist</summary>
+<ul>
+<li><input disabled="" type="checkbox">
+The complete host/target/SDK/ABI/package matrix is recorded and tested.</li>
+<li><input disabled="" type="checkbox">
+Mobile/Windows ARM64/browser claims have target-specific evidence, not CPU inference.</li>
+<li><input disabled="" type="checkbox">
+Compiler and base/core/vendor revisions match; external artifacts are reviewed/pinned.</li>
+<li><input disabled="" type="checkbox">
+Input validation precedes arithmetic, allocation, indexing, and privileged operations.</li>
+<li><input disabled="" type="checkbox">
+Types and state transitions carry domain meaning; zero states are deliberate.</li>
+<li><input disabled="" type="checkbox">
+Work, memory, queues, producers, output, nesting, retries, and time are bounded.</li>
+<li><input disabled="" type="checkbox">
+Every allocation/view/handle has a documented owner, allocator, and lifetime.</li>
+<li><input disabled="" type="checkbox">
+Scratch reset cannot invalidate an active callback, queued payload, or GPU access.</li>
+<li><input disabled="" type="checkbox">
+Owning descriptors are not accidentally copied, double-freed, or retained after close.</li>
+<li><input disabled="" type="checkbox">
+Error and cleanup paths preserve the commit/result contract.</li>
+<li><input disabled="" type="checkbox">
+Concurrency has a synchronization argument valid on ARM64 as well as amd64.</li>
+<li><input disabled="" type="checkbox">
+Cancellation cannot publish stale output or release still-used foreign resources.</li>
+<li><input disabled="" type="checkbox">
+FFI calling convention, context, layout, alignment, lengths, and release API are explicit.</li>
+<li><input disabled="" type="checkbox">
+Protocols and database changes preserve authorization, idempotency, and compatibility.</li>
+<li><input disabled="" type="checkbox">
+GPU code and engine artifacts match the actual Jetson software/hardware stack.</li>
+<li><input disabled="" type="checkbox">
+UI, packaging, signatures, update/recovery, and device behavior are tested per target.</li>
+<li><input disabled="" type="checkbox">
+Performance claims include sustained-load measurements and their environment.</li>
+<li><input disabled="" type="checkbox">
+Validation records distinguish review, compilation, execution, and hardware evidence.</li>
+</ul>
+</details>
+<p><strong>Validation record:</strong> the attached guides were reviewed and the linked official Odin,
+Kotlin, and NVIDIA documentation informed the target/interface guidance. Markdown structure
+and code-fence layout were checked locally. No Odin compiler was installed; the complete
+reference package, test commands, formatter configuration, language server, foreign adapters,
+and OS/device packages were not compiled or executed. No mobile or Jetson hardware validation
+was performed. This guide intentionally does not certify an untested mobile toolchain.</p>
+<p><strong>Maintenance:</strong> revisit the guide when compiler/core APIs, target support, SDKs, allocator
+policy, foreign contracts, deployment privileges, or resource budgets change. Keep the rule,
+its justified exceptions, and the evidence together.</p>
+</div><p class="ts-back"><a href="/standards">← The standing orders</a></p></section></main><footer class="site-footer"><div class="footer-inner"><p class="footer-line">© 2026 Qompass AI. All rights reserved.</p><p class="footer-social"><a class="social-link" href="https://orcid.org/0000-0002-0302-4812" rel="me" aria-label="ORCID"><svg class="social-icon icon-orcid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a class="social-link" href="https://github.com/qompassai" rel="me" aria-label="GitHub"><svg class="social-icon icon-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a class="social-link" href="https://huggingface.co/qompass" rel="me" aria-label="Hugging Face"><svg class="social-icon icon-huggingface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"></path></svg></a><a class="social-link" href="https://www.youtube.com/@QompassAI" rel="me" aria-label="YouTube"><svg class="social-icon icon-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a class="social-link" href="https://opencollective.com/qompassai" rel="me" aria-label="Open Collective"><svg class="social-icon icon-opencollective" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"></path></svg></a></p><p class="footer-note"><a href="/about#identity">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/legal">Legal</a></p></div></footer></body></html><script nonce="sPwfjKqNxiG8rnNKyMywXA">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="sPwfjKqNxiG8rnNKyMywXA">__INCOMPLETE_CHUNKS=[];</script>

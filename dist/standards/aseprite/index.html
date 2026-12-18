@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Qompass AI - navigating deep tech's murky waters. Post-quantum systems, agent runtimes, and deep-tech research."><!><link rel="modulepreload" href="/pkg/qompass-ai.js" crossorigin="SjSpjA_KMBU-WBKBeBpvdQ"><link rel="preload" href="/pkg/qompass-ai.wasm" as="fetch" type="application/wasm" crossorigin="SjSpjA_KMBU-WBKBeBpvdQ"><script type="module" nonce="SjSpjA_KMBU-WBKBeBpvdQ">(function (root, pkg_path, output_name, wasm_output_name) {
+	import(`${root}/${pkg_path}/${output_name}.js`)
+		.then(mod => {
+			mod.default({module_or_path: `${root}/${pkg_path}/${wasm_output_name}.wasm`}).then(() => {
+				mod.hydrate();
+			});
+		})
+})
+("", "pkg", "qompass-ai", "qompass-ai");</script><!--HEAD--><link id="leptos" rel="stylesheet" href="/pkg/qompass-ai.css"><title>Aseprite Tiger Style reference - Qompass AI</title></head><body><header class="site-header"><div class="header-inner"><a href="/" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" class="brand-mark"><circle cx="24" cy="24" r="21" class="mark-ring"></circle><circle cx="24" cy="24" r="13.5" class="mark-orbit"></circle><polygon points="24,4 27,21 24,24 21,21" class="mark-north"></polygon><polygon points="44,24 27,27 24,24 27,21" class="mark-point"></polygon><polygon points="24,44 21,27 24,24 27,27" class="mark-point"></polygon><polygon points="4,24 21,21 24,24 21,27" class="mark-point"></polygon><circle cx="24" cy="24" r="2.4" class="mark-core"></circle></svg><span class="brand-word">QOMPASS <span class="brand-ai">AI</span></span></a><nav aria-label="Primary" class="site-nav"><a href="/research">Research</a><a href="/solutions">Solutions</a><a href="/standards" aria-current="page">Standards</a><a href="/analysis">Analysis</a><a href="/field-notes">Field Notes</a><a href="/about">About</a></nav></div></header><main><section class="page tiger-page"><p class="page-bearing">STANDING ORDERS — FULL REFERENCE</p><h1>Aseprite — the full reference</h1><p class="ts-back"><a href="/standards">← The standing orders</a></p><div class="ts-guide"><h1>Aseprite CLI reference</h1>
+<p>All flags verified against <a href="https://www.aseprite.org/docs/cli/" rel="noopener noreferrer">https://www.aseprite.org/docs/cli/</a> on
+2026-09-27 (full page, 1,259 rendered lines). Minimum version is Aseprite
+1.3.x unless noted. Items marked <strong>unverified</strong> are not stated in the docs.</p>
+<h2>Runtime / general</h2>
+<table><thead><tr><th>Flag</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>--shell</code></td><td>Start an interactive console/scripting shell</td></tr>
+<tr><td><code>-b</code>, <code>--batch</code></td><td>Batch (headless) mode: no UI. Required for automation</td></tr>
+<tr><td><code>-p</code>, <code>--preview</code></td><td>Preview mode</td></tr>
+<tr><td><code>-v</code>, <code>--verbose</code></td><td>Verbose output</td></tr>
+<tr><td><code>--debug</code></td><td>Debug output</td></tr>
+<tr><td><code>--noinapp</code></td><td>Do not run as an in-app process</td></tr>
+<tr><td><code>--help</code></td><td>Print help</td></tr>
+<tr><td><code>--version</code></td><td>Print version (use for binary probing)</td></tr>
+</tbody></table>
+<h2>Conversion</h2>
+<table><thead><tr><th>Flag</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>--save-as &lt;file&gt;</code></td><td>Convert/save the sprite to another file. <code>--save-as frame001.png</code> exports animation frames as a numbered PNG sequence</td></tr>
+<tr><td><code>--palette &lt;file&gt;</code></td><td>Use the given palette file for conversion</td></tr>
+<tr><td><code>--scale &lt;factor&gt;</code></td><td>Scale the sprite. <strong>Affects sprites opened before the option.</strong> Docs show integer examples only; fractional factors are <strong>unverified</strong></td></tr>
+<tr><td><code>--color-mode &lt;mode&gt;</code></td><td>Convert color mode (e.g. <code>indexed</code>, <code>rgb</code>, <code>grayscale</code>)</td></tr>
+<tr><td><code>--dithering-algorithm &lt;algo&gt;</code></td><td>Dithering algorithm for color conversion</td></tr>
+<tr><td><code>--dithering-matrix &lt;matrix&gt;</code></td><td>Dithering matrix for color conversion</td></tr>
+</tbody></table>
+<h2>Sprite-sheet / atlas export</h2>
+<table><thead><tr><th>Flag</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>--sheet &lt;png&gt;</code></td><td>Pack and save the sprite sheet PNG. <strong>Overwrites the output file</strong></td></tr>
+<tr><td><code>--data &lt;json&gt;</code></td><td>Sprite-sheet metadata JSON. <code>--data ""</code> writes the JSON to stdout</td></tr>
+<tr><td><code>--format json-hash</code> | <code>json-array</code></td><td>Metadata layout: hash keyed by name, or array</td></tr>
+<tr><td><code>--sheet-type horizontal</code> | <code>vertical</code> | <code>rows</code> | <code>columns</code> | <code>packed</code></td><td>Sheet layout. <code>packed</code> ≡ <code>--sheet-pack</code></td></tr>
+<tr><td><code>--sheet-width &lt;n&gt;</code>, <code>--sheet-height &lt;n&gt;</code></td><td>Fixed sheet dimensions</td></tr>
+<tr><td><code>--sheet-columns &lt;n&gt;</code>, <code>--sheet-rows &lt;n&gt;</code></td><td>Fixed grid layout</td></tr>
+<tr><td><code>--sheet-pack</code></td><td>Pack frames tightly (same as <code>--sheet-type packed</code>)</td></tr>
+</tbody></table>
+<h2>Selection and splitting (order-sensitive)</h2>
+<p>These options apply to the <strong>next sprite opened on the command line</strong> —
+place them <strong>before</strong> the <code>.aseprite</code> input file. <code>--split-layers</code> and
+<code>--ignore-layer</code> can require preceding the input.</p>
+<table><thead><tr><th>Flag</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>--split-layers</code></td><td>Export each layer as a separate file</td></tr>
+<tr><td><code>--split-tags</code></td><td>Export each tag as a separate file</td></tr>
+<tr><td><code>--split-slices</code></td><td>Export each slice as a separate file</td></tr>
+<tr><td><code>--split-grid</code></td><td>Split by grid (requires v1.3-beta21+)</td></tr>
+<tr><td><code>--layer &lt;name&gt;</code>, <code>--import-layer</code></td><td>Select which layer(s) to export</td></tr>
+<tr><td><code>--all-layers</code></td><td>Export all layers (incl. hidden)</td></tr>
+<tr><td><code>--ignore-layer &lt;pattern&gt;</code></td><td>Exclude matching layers</td></tr>
+<tr><td><code>--tag &lt;name&gt;</code>, <code>--frame-tag &lt;name&gt;</code></td><td>Export only the given frame tag</td></tr>
+<tr><td><code>--frame-range &lt;from,to&gt;</code></td><td>Export a frame range</td></tr>
+<tr><td><code>--slice &lt;name&gt;</code></td><td>Export only the given slice</td></tr>
+</tbody></table>
+<h2>Export shaping</h2>
+<table><thead><tr><th>Flag</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>--ignore-empty</code></td><td>Skip empty cels/frames</td></tr>
+<tr><td><code>--merge-duplicates</code></td><td>Merge duplicate frames</td></tr>
+<tr><td><code>--border-padding &lt;n&gt;</code></td><td>Padding around the sheet border</td></tr>
+<tr><td><code>--shape-padding &lt;n&gt;</code></td><td>Padding between packed shapes</td></tr>
+<tr><td><code>--inner-padding &lt;n&gt;</code></td><td>Padding inside each sprite</td></tr>
+<tr><td><code>--trim</code></td><td>Trim transparent borders per frame</td></tr>
+<tr><td><code>--trim-sprite</code></td><td>Trim the whole sprite</td></tr>
+<tr><td><code>--trim-by-grid</code></td><td>Trim by grid cells</td></tr>
+<tr><td><code>--extrude</code></td><td>Extrude edge pixels (bleed for tiling)</td></tr>
+<tr><td><code>--crop &lt;x,y,w,h&gt;</code></td><td>Crop rectangle</td></tr>
+<tr><td><code>--filename-format &lt;fmt&gt;</code></td><td>Output filename template (placeholders below)</td></tr>
+<tr><td><code>--tagname-format &lt;fmt&gt;</code></td><td>Tag name template</td></tr>
+</tbody></table>
+<p><code>--filename-format</code> placeholders: <code>{fullname}</code>, <code>{path}</code>, <code>{name}</code>,
+<code>{title}</code>, <code>{extension}</code>, <code>{layer}</code>, <code>{tag}</code>, <code>{innertag}</code>,
+<code>{outertag}</code>, <code>{frame}</code>, <code>{frame1}</code>, padded frame variants, <code>{tagframe}</code>,
+<code>{duration}</code>.</p>
+<h2>Scripting and introspection</h2>
+<table><thead><tr><th>Flag</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>--script &lt;file&gt;</code></td><td>Run a Lua script (usually with <code>-b</code>)</td></tr>
+<tr><td><code>--script-param name=value</code></td><td>Pass a parameter to the script; arrives in <code>app.params</code>. Place <strong>before</strong> <code>--script</code></td></tr>
+<tr><td><code>--list-layers</code></td><td>Print layer names</td></tr>
+<tr><td><code>--list-layer-hierarchy</code></td><td>Print the layer tree</td></tr>
+<tr><td><code>--list-tags</code></td><td>Print frame tags</td></tr>
+<tr><td><code>--list-slices</code></td><td>Print slices</td></tr>
+<tr><td><code>--oneframe</code></td><td>Operate on a single frame</td></tr>
+<tr><td><code>--export-tileset</code></td><td>Export tileset (requires v1.3-beta21+)</td></tr>
+</tbody></table>
+<h2>Canonical argv shapes</h2>
+<pre><code>-- Version probe
+{ bin, '--version' }
+
+-- Sprite sheet + metadata (json-array matches diver's importer)
+{ bin, '-b', sprite_path, '--sheet', sheet_png, '--data', meta_json,
+  '--format', 'json-array', '--sheet-type', 'packed' }
+
+-- PNG frame sequence
+{ bin, '-b', sprite_path, '--save-as', 'frame001.png' }
+
+-- Single tag to GIF (selection option precedes the input)
+{ bin, '-b', '--tag', 'Walk', sprite_path, '--save-as', 'walk.gif' }
+
+-- Sheet JSON to stdout for verification
+{ bin, '-b', sprite_path, '--sheet', sheet_png, '--data', '',
+  '--format', 'json-array' }
+
+-- Script with parameters (params precede --script)
+{ bin, '-b',
+  '--script-param', 'output=' .. out_path,
+  '--script-param', 'frames=' .. tostring(n),
+  '--script', script_path }
+
+-- Introspection
+{ bin, '-b', '--list-layers', sprite_path }
+</code></pre>
+<h2>Exit-code and output contract</h2>
+<ul>
+<li><code>0</code> = success. Any non-zero exit, or a Lua error on stderr, = failure —
+even if output files exist.</li>
+<li>Verify expected outputs exist after a <code>0</code> exit before reporting success.</li>
+<li><code>--sheet</code> overwrites its target; never point it at a file you need to keep
+unless that overwrite is the intent.</li>
+</ul>
+<h2>What the docs do not say (unverified)</h2>
+<ul>
+<li>Fractional <code>--scale</code> factors (docs show integer examples only).</li>
+<li>Exact behavior of <code>--preview</code> in automation contexts.</li>
+<li>Whether <code>--script</code> output buffering is line-buffered on all platforms —
+treat long silent runs as unknown progress and rely on the timeout.</li>
+</ul>
+<hr>
+<h1>Aseprite scripting API reference</h1>
+<p>All members verified against <a href="https://www.aseprite.org/api/" rel="noopener noreferrer">https://www.aseprite.org/api/</a> on 2026-09-27.
+Source pages: <code>app</code>, <code>image</code>, <code>sprite</code>, <code>cel</code>, <code>tag</code>, <code>dialog</code>, <code>pixelcolor</code>,
+plus the API changes log at <a href="https://aseprite.com/api/Changes" rel="noopener noreferrer">https://aseprite.com/api/Changes</a>. Members not
+listed here are unverified — check the official page for the installed
+version before using them.</p>
+<p>Lua runtime: Aseprite embeds Lua 5.3 libraries (base, coroutine, string,
+utf-8, table, math, OS facilities, debug). <code>os.exit</code> and <code>os.tmpname</code> are
+<strong>not</strong> available; <code>os.execute</code> and <code>io.open</code> <strong>may ask the user for
+permission</strong> — avoid them in batch scripts.</p>
+<h2><code>app</code> namespace</h2>
+<p>Active objects (all can be <code>nil</code> when nothing is active):</p>
+<ul>
+<li><code>app.sprite</code>, <code>app.image</code>, <code>app.cel</code>, <code>app.layer</code>, <code>app.frame</code>, <code>app.tag</code></li>
+<li><code>app.version</code> → <code>Version</code> object (e.g. <code>Version("1.3.17")</code>)</li>
+<li><code>app.apiVersion</code> → integer scripting-API version (<code>nil</code> on the very first
+scripting builds; see version table below)</li>
+<li><code>app.params</code> → table of <code>--script-param name=value</code> strings</li>
+<li><code>app.isUIAvailable</code> → <code>false</code> in <code>--batch</code> mode; guard every UI call</li>
+<li><code>app.sprites</code> → array of open sprites</li>
+<li><code>app.fgColor</code> / <code>app.bgColor</code> → <code>Color</code>; <code>app.fgTile</code> / <code>app.bgTile</code> (1.3.9.2+)</li>
+<li><code>app.brush</code>, <code>app.tool</code>, <code>app.editor</code>, <code>app.window</code>, <code>app.theme</code>,
+<code>app.clipboard</code>, <code>app.preferences</code>, <code>app.fs</code>, <code>app.os</code> (platform info,
+1.3.7+), <code>app.uiScale</code>, <code>app.defaultPalette</code></li>
+<li><code>app.pixelColor</code> → low-level pixel helpers (below)</li>
+</ul>
+<p>Functions:</p>
+<ul>
+<li><code>app.open(filename)</code> → <code>Sprite</code> or <code>nil</code></li>
+<li><code>app.transaction([label], fn)</code> — groups mutations into one undo step;
+<strong>rolls back everything if <code>fn</code> errors</strong></li>
+<li><code>app.command.&lt;Name&gt;{...}</code> — run editor commands with named params;
+since 1.3.16-beta1 all commands accept a <code>ui</code> param to suppress dialogs</li>
+<li><code>app.useTool{...}</code> — stroke with the active tool (thin editor state in
+batch mode; prefer direct pixel drawing for determinism)</li>
+<li><code>app.alert(msg)</code>, <code>app.tip(msg)</code> (1.3.15+) — UI only, never in batch</li>
+<li><code>app.refresh()</code>, <code>app.undo()</code>, <code>app.redo()</code></li>
+<li><code>json.encode(t)</code> / <code>json.decode(s)</code> — built in since 1.3-rc5</li>
+</ul>
+<p>Deprecated aliases — <strong>never use</strong>: <code>app.activeSprite</code>, <code>app.activeLayer</code>,
+<code>app.activeFrame</code>, <code>app.activeCel</code>, <code>app.activeImage</code>, <code>app.activeTag</code>,
+<code>app.activeTool</code>, <code>app.activeBrush</code>. Use the short names.</p>
+<h2><code>Sprite</code></h2>
+<p>Constructors: <code>Sprite(width, height [, colorMode])</code>, <code>Sprite(spec)</code>,
+<code>Sprite(otherSprite)</code>, <code>Sprite{ fromFile=filename [, oneFrame] }</code>.</p>
+<p>Key properties: <code>width</code>, <code>height</code>, <code>bounds</code>, <code>grid</code>, <code>pixelRatio</code>,
+<code>selection</code>, <code>filename</code>, <code>isValid</code> (1.3.16+), <code>isModified</code>, <code>colorMode</code>,
+<code>frames</code>, <code>palettes</code>, <code>layers</code>, <code>cels</code>, <code>tags</code>, <code>slices</code>, <code>tilesets</code>,
+<code>backgroundLayer</code>, <code>transparentColor</code>, <code>data</code>, <code>properties</code>, <code>undoHistory</code>
+(1.3.15+), <code>tileManagementPlugin</code>.</p>
+<p>Methods:</p>
+<ul>
+<li><code>sprite:resize(w, h)</code>, <code>sprite:crop(x, y, w, h)</code></li>
+<li><code>sprite:saveAs(filename)</code> — marks the document <strong>saved</strong>, retargets it</li>
+<li><code>sprite:saveCopyAs(filename)</code> — exports a copy; saved state untouched
+(use for batch outputs)</li>
+<li><code>sprite:close()</code> — closes <strong>without prompting</strong></li>
+<li><code>sprite:loadPalette(pal)</code>, <code>sprite:setPalette(pal)</code></li>
+<li><code>sprite:assignColorSpace(cs)</code>, <code>sprite:convertColorSpace(cs)</code></li>
+<li><code>sprite:newLayer()</code>, <code>sprite:newGroup()</code>, <code>sprite:deleteLayer(l)</code></li>
+<li><code>sprite:newFrame([duration])</code>, <code>sprite:newEmptyFrame()</code>,
+<code>sprite:deleteFrame(f)</code></li>
+<li><code>sprite:newCel(layer, frame, image [, pos])</code>, <code>sprite:deleteCel(cel)</code></li>
+<li><code>sprite:newTag(from, to [, name])</code>, <code>sprite:deleteTag(tag)</code></li>
+<li><code>sprite:newSlice([rect [, name]])</code>, <code>sprite:deleteSlice(s)</code></li>
+<li><code>sprite:newTileset([w, h])</code>, <code>sprite:deleteTileset(t)</code>,
+<code>sprite:newTile(tileset [, index])</code>, <code>sprite:deleteTile(...)</code></li>
+<li><code>sprite:flatten()</code> — same as <code>app.command.FlattenLayers()</code></li>
+</ul>
+<p>Events (<code>sprite.events:on(name, fn)</code>): <code>'change'</code> (<code>ev.fromUndo</code> tells
+undo/redo apart, since 1.3-rc1), <code>'filenamechange'</code>, and since 1.3.14.3
+<code>'layerblendmode'</code>, <code>'layername'</code>, <code>'layeropacity'</code>, <code>'layervisibility'</code>.</p>
+<h2><code>Image</code></h2>
+<p>Constructors: <code>Image(w, h [, colorMode])</code>, <code>Image(spec)</code>,
+<code>Image(otherImage)</code>, <code>Image(otherImage, rect)</code>, <code>Image(sprite)</code>,
+<code>Image{ fromFile=filename }</code>.</p>
+<ul>
+<li>Standalone <code>Image</code> edits generate <strong>no undo info</strong>; images attached to
+cels generate undo for documented operations.</li>
+<li><code>Image:pixels([rect])</code> — iterator yielding pixel objects callable for
+get/set, each with <code>.x</code>/<code>.y</code>. The documented fast path for bulk work.</li>
+<li><code>image:drawPixel(x, y, color)</code> — generates <strong>no undo by itself</strong>;
+docs recommend clone → modify → assign (<code>cel.image = img</code>, which is the
+single-undoable-action replacement).</li>
+<li><code>image.bytes</code> length <strong>must equal</strong> <code>image.rowStride * image.height</code>;
+<code>image.bytesPerPixel</code> since 1.3-rc7.</li>
+<li><code>image:resize(w, h)</code> methods documented: <code>bilinear</code>, <code>rotsprite</code>
+(nearest-neighbor not named on the official page — unverified).</li>
+<li>Methods: <code>clone</code>, <code>clear([rect [, color]])</code> (rect variant since 1.3-rc3),
+<code>drawPixel</code>, <code>getPixel</code>, <code>drawImage</code>, <code>drawSprite</code>, <code>isEqual</code>, <code>isEmpty</code>,
+<code>isPlain</code>, <code>pixels</code>, <code>saveAs{ filename, palette }</code>, <code>resize</code>,
+<code>shrinkBounds</code> (1.3-rc1+), <code>flip</code> (1.3-rc4+, <code>FlipType</code>), <code>context</code>
+(<code>GraphicsContext</code>, 1.3.11-beta1+).</li>
+<li>Deprecated/renamed — <strong>never use</strong>: <code>putPixel</code>, <code>putImage</code>, <code>putSprite</code>.</li>
+</ul>
+<h2><code>Cel</code></h2>
+<p>A cel is an image at an <em>xy</em> position for one layer/frame.</p>
+<ul>
+<li><code>cel.sprite</code>, <code>cel.layer</code> (read-only)</li>
+<li><code>cel.frame</code> / <code>cel.frameNumber</code> — settable; moves the cel (replacing any
+cel already there). Frame <code>1</code> is the first frame, not <code>0</code></li>
+<li><code>cel.image</code> — settable; the preferred replacement (one undoable action)</li>
+<li><code>cel.bounds</code> (read-only <code>Rectangle</code>), <code>cel.position</code> (settable <code>Point</code>)</li>
+<li><code>cel.opacity</code> — <code>0</code>–<code>255</code> (<code>0</code> transparent, <code>255</code> opaque)</li>
+<li><code>cel.zIndex</code> — <code>[-32768, 32767]</code>, default <code>0</code> (1.3-rc3+)</li>
+<li><code>cel.color</code>, <code>cel.data</code> (string), <code>cel.properties</code></li>
+</ul>
+<h2><code>Tag</code></h2>
+<ul>
+<li><code>tag.fromFrame</code> / <code>tag.toFrame</code> → <code>Frame</code> objects (very old 1.2.10-beta2
+returned frame numbers instead)</li>
+<li><code>tag.frames</code> → count; <code>tag.name</code> (settable string)</li>
+<li><code>tag.aniDir</code> → <code>AniDir.FORWARD</code> / <code>REVERSE</code> / <code>PING_PONG</code> /
+<code>PING_PONG_REVERSE</code> (last since 1.3-rc1)</li>
+<li><code>tag.repeats</code> → <code>0</code> = unspecified (infinite in UI, once on export),
+<code>n</code> = plays <em>n</em> times (1.3-rc1+)</li>
+<li><code>tag.color</code>, <code>tag.data</code> (string), <code>tag.properties</code></li>
+</ul>
+<h2><code>Dialog</code> (interactive only)</h2>
+<p><code>Dialog()</code> / <code>Dialog(title)</code> / <code>Dialog{ title, autofit, notitlebar, resizeable (1.3.15+), parent, onclose }</code>. <strong>Returns <code>nil</code> when
+<code>app.isUIAvailable</code> is <code>false</code></strong> (since v1.2.35) — never construct one in
+batch scripts.</p>
+<p>Widgets: <code>entry</code>, <code>number</code>, <code>slider</code>, <code>check</code>, <code>radio</code>, <code>button</code>,
+<code>combobox</code>, <code>color</code>, <code>shades{ mode="pick"|"sort" }</code>, <code>label</code>, <code>separator</code>
+(1.3.14+), <code>tab</code>/<code>endtabs</code> (1.3-rc7+), <code>canvas</code> (1.3-rc1+), <code>newrow{ always=true }</code>, <code>modify{...}</code>, <code>show{ wait=false, bounds, autoscrollbars (1.3-rc7+), hand (1.3.10+) }</code>. Results land in <code>dlg.data</code> keyed by widget
+<code>id</code>. Method chaining is supported.</p>
+<h2><code>app.pixelColor</code> (low-level, fast)</h2>
+<p>Pixels are unsigned ints: RGBA = 32-bit (8 bits/channel), grayscale =
+16-bit (alpha + gray), indexed = 8-bit palette index.</p>
+<ul>
+<li><code>app.pixelColor.rgba(r, g, b [, alpha])</code> — alpha defaults to 255 (opaque)</li>
+<li><code>app.pixelColor.rgbaR/G/B/A(v)</code> — channel extractors. <strong>Components are
+NOT premultiplied by alpha.</strong></li>
+<li><code>app.pixelColor.graya(g [, alpha])</code>, <code>grayaV(v)</code>, <code>grayaA(v)</code></li>
+</ul>
+<p>Check <code>sprite.colorMode == ColorMode.RGB</code> before using the <code>rgba*</code>
+extractors; on indexed images the int is a palette index.</p>
+<h2>Batch-mode script skeleton</h2>
+<pre><code>-- params: input=path, output=path, key=#rrggbb, fuzz=0-255
+local params = app.params
+local input = params.input
+assert(type(input) == 'string' and input ~= '', 'missing param: input')
+-- ... validate the rest the same way ...
+
+local spr = app.open(input)
+assert(spr ~= nil, 'cannot open: ' .. input)
+assert(spr.colorMode == ColorMode.RGB, 'need RGB, got ' .. tostring(spr.colorMode))
+
+app.transaction('tiger-style-aseprite op', function()
+  -- mutations here; any error rolls everything back
+end)
+
+spr:saveCopyAs(params.output)  -- never saveAs: keep the input's saved state
+print('OK ' .. params.output)
+</code></pre>
+<p>Rules encoded here: input via <code>app.params</code> with validation; nil-checked
+<code>app.open</code>; color-mode gate; mutations in <code>app.transaction</code>; <code>saveCopyAs</code>
+not <code>saveAs</code>; status on stdout, failure as a Lua error (non-zero exit).
+No <code>Dialog</code>, no <code>app.alert</code>, no <code>os.execute</code>/<code>io.open</code>.</p>
+<h2>Version-guard table (<code>app.apiVersion</code>)</h2>
+<p>From <a href="https://aseprite.com/api/Changes" rel="noopener noreferrer">https://aseprite.com/api/Changes</a>. Guard every feature at or below
+your minimum supported Aseprite.</p>
+<table><thead><tr><th>apiVersion</th><th>Aseprite</th><th>Notable additions</th></tr></thead><tbody>
+<tr><td>nil / 1</td><td>1.2.10-beta1…beta3</td><td>first scripting builds</td></tr>
+<tr><td>18</td><td>1.2.35</td><td><code>Dialog()</code> returns nil in batch mode</td></tr>
+<tr><td>20</td><td>1.2.40 / 1.3-beta21</td><td><code>ExportSpriteSheet</code> gains <code>splitGrid</code>, <code>fromTilesets</code></td></tr>
+<tr><td>21</td><td>1.3-rc1</td><td><code>Image.bounds</code>, <code>Image:shrinkBounds()</code>, <code>AniDir.PING_PONG_REVERSE</code>, <code>Tag.repeats</code>, <code>Sprite.isModified</code>, <code>GraphicsContext</code>, <code>Sprite:newTile()</code>, <code>Dialog:canvas()</code>, short names (<code>app.sprite</code> etc.) replace <code>app.activeSprite</code></td></tr>
+<tr><td>22</td><td>1.3-rc2</td><td><code>GraphicsContext.opacity</code>/<code>blendMode</code>, <code>app.uiScale</code></td></tr>
+<tr><td>23</td><td>1.3-rc3</td><td><code>require()</code>, <code>app.editor</code>, <code>Cel.zIndex</code>, <code>Image:clear(rect, color)</code></td></tr>
+<tr><td>24</td><td>1.3-rc4</td><td><code>Image:flip()</code>, <code>FlipType</code></td></tr>
+<tr><td>25</td><td>1.3-rc5</td><td><code>app.window</code>, <code>json.encode</code>/<code>json.decode</code></td></tr>
+<tr><td>26</td><td>1.3-rc7</td><td><code>Dialog:tab()</code>/<code>endtabs()</code>, <code>Image.bytesPerPixel</code></td></tr>
+<tr><td>28</td><td>1.3.7</td><td><code>app.os</code></td></tr>
+<tr><td>29</td><td>1.3.9.2</td><td><code>app.fgTile</code>/<code>app.bgTile</code></td></tr>
+<tr><td>30</td><td>1.3.10 / 1.3.11-beta1</td><td><code>app.editor.zoom</code>/<code>scroll</code>; <code>Image.context</code></td></tr>
+<tr><td>32</td><td>1.3.13</td><td><code>app.clipboard</code>, <code>beforesitechange</code> event</td></tr>
+<tr><td>33</td><td>1.3.14</td><td>layer <code>uuid</code>, <code>os.rename()</code>/<code>os.remove()</code></td></tr>
+<tr><td>34</td><td>1.3.14.3</td><td>sprite layer-property events</td></tr>
+<tr><td>35</td><td>1.3.15</td><td><code>sprite.undoHistory</code>, Dialog <code>resizeable</code>, <code>app.tip</code>, Dialog <code>autofit</code>/<code>sizeHint</code>, <code>FlipType.DIAGONAL</code></td></tr>
+<tr><td>36</td><td>1.3.15.3 / 1.3.16-beta1</td><td><code>ui</code> param on all commands</td></tr>
+<tr><td>38</td><td>1.3.16</td><td><code>Sprite.isValid</code>; <strong>behavior change:</strong> property changes outside a transaction no longer generate undo steps</td></tr>
+<tr><td>38</td><td>1.3.17-beta1</td><td>Dialog <code>onresize</code></td></tr>
+<tr><td>39</td><td>1.3.17</td><td>security fix: a script can no longer gain file access granted to another script</td></tr>
+</tbody></table>
+<h2>LibreSprite 1.1 divergence table</h2>
+<p>Primary source: <a href="https://github.com/libresprite/libresprite/blob/HEAD/SCRIPTING.md" rel="noopener noreferrer">https://github.com/libresprite/libresprite/blob/HEAD/SCRIPTING.md</a>
+and the <a href="https://github.com/LibreSprite/LibreSprite/releases" rel="noopener noreferrer">releases page</a>
+(v1.0, Nov 2023: "Support for Javascript (V8) and Lua scripting"; later
+pre-release: "More scripting API functions"). LibreSprite's scripting API
+tracks the old GPL-era Aseprite API, <strong>not</strong> Aseprite 1.3.</p>
+<table><thead><tr><th>Area</th><th>Aseprite 1.3</th><th>LibreSprite 1.1</th></tr></thead><tbody>
+<tr><td>Active objects</td><td><code>app.sprite</code>, <code>app.layer</code>, <code>app.frame</code>, <code>app.cel</code>, <code>app.image</code>, <code>app.tag</code></td><td><code>app.activeSprite</code>, <code>app.activeDocument</code>, <code>app.activeLayerNumber</code>, <code>app.activeImage</code>, <code>app.activeFrameNumber</code> (the names Aseprite deprecated)</td></tr>
+<tr><td>Version</td><td><code>app.version</code> → <code>Version</code> object</td><td><code>app.version</code> → <strong>string</strong></td></tr>
+<tr><td>API guard</td><td><code>app.apiVersion</code> → integer</td><td>not documented</td></tr>
+<tr><td>Script params</td><td><code>--script-param</code> → <code>app.params</code></td><td>not documented</td></tr>
+<tr><td>UI check</td><td><code>app.isUIAvailable</code></td><td>not documented</td></tr>
+<tr><td>Dialogs</td><td><code>Dialog()</code> constructor</td><td><code>app.createDialog()</code> method</td></tr>
+<tr><td>Image pixels</td><td><code>Image:pixels()</code> iterator, <code>drawPixel</code>, <code>saveAs</code>, <code>resize</code>, <code>flip</code>, <code>shrinkBounds</code></td><td>only <code>getPixel</code>/<code>putPixel</code>, <code>getImageData</code>/<code>putImageData</code>, <code>getPNGData</code> (base64 PNG), <code>clear(color)</code></td></tr>
+<tr><td>Sprite save</td><td><code>saveCopyAs()</code> (saved state untouched)</td><td><code>saveAs(fileName, asCopy)</code></td></tr>
+<tr><td>Sprite layers</td><td><code>sprite.layers</code> array</td><td><code>sprite:layer(n)</code>, 0-indexed from bottom</td></tr>
+<tr><td>Transactions</td><td><code>app.transaction(label, fn)</code></td><td><code>sprite:commit()</code> commits the current transaction</td></tr>
+<tr><td>Commands</td><td><code>app.command.Name{ params }</code></td><td>parameter-less GUI commands (<code>SaveFile()</code>, <code>NewFrame()</code>, …)</td></tr>
+<tr><td>pixelColor</td><td><code>rgba(r,g,b[,a])</code> (alpha optional)</td><td><code>rgba(r,g,b,a)</code> (alpha required per their docs); same <code>rgbaR/G/B/A</code>, <code>graya</code>, <code>grayaV</code>, <code>grayaA</code></td></tr>
+<tr><td>Extensions</td><td><code>package.json</code> plugin manifests</td><td>scripts dropped into the user <code>scripts</code> folder (third-party-reported; verify locally)</td></tr>
+<tr><td>CLI</td><td>full flag set (see <code>aseprite-cli.md</code>)</td><td><code>-b</code>/<code>--batch</code> and <code>--script</code> corroborated by third-party source reading of their <code>app_options.cpp</code>; <code>--data</code>, <code>--format</code>, <code>--sheet</code>, <code>--list-layers</code>, <code>--list-tags</code> also reported. <strong>Not in official LibreSprite docs — verify with <code>libresprite --help</code> on the real binary.</strong></td></tr>
+</tbody></table>
+<p>Practical rule: an Aseprite 1.3 script will not run on LibreSprite 1.1
+without porting (active-object names, image iteration, save/transaction
+calls all differ). For a dual-target pipeline, feature-detect
+(<code>if app.apiVersion ~= nil then ... else ... end</code>) rather than sniffing
+for LibreSprite, and keep the LibreSprite path to the small documented
+subset above.</p>
+<h2>Unverified / not covered</h2>
+<ul>
+<li><code>Palette</code>, <code>Layer</code> (beyond basics), <code>Frame</code>, <code>Slice</code>, <code>Tileset</code>, <code>Tile</code>,
+<code>GraphicsContext</code>, <code>Selection</code>, <code>Range</code>, <code>Editor</code>, <code>Plugin</code>, <code>WebSocket</code>,
+<code>Timer</code>, <code>Color</code>, <code>ColorSpace</code>, <code>Rectangle</code>/<code>Point</code>/<code>Size</code> — consult the
+official page for the installed version before use.</li>
+<li>Nearest-neighbor as a named <code>Image:resize</code> method (docs name only
+<code>bilinear</code> and <code>rotsprite</code>).</li>
+<li><code>app.command.*</code> individual command parameter lists — check
+<a href="https://www.aseprite.org/api/" rel="noopener noreferrer">https://www.aseprite.org/api/</a> per command.</li>
+<li>LibreSprite CLI surface beyond what their docs state; their docs never
+mention batch mode or <code>--script-param</code>.</li>
+</ul>
+</div><p class="ts-back"><a href="/standards">← The standing orders</a></p></section></main><footer class="site-footer"><div class="footer-inner"><p class="footer-line">© 2026 Qompass AI. All rights reserved.</p><p class="footer-social"><a class="social-link" href="https://orcid.org/0000-0002-0302-4812" rel="me" aria-label="ORCID"><svg class="social-icon icon-orcid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a class="social-link" href="https://github.com/qompassai" rel="me" aria-label="GitHub"><svg class="social-icon icon-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a class="social-link" href="https://huggingface.co/qompass" rel="me" aria-label="Hugging Face"><svg class="social-icon icon-huggingface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"></path></svg></a><a class="social-link" href="https://www.youtube.com/@QompassAI" rel="me" aria-label="YouTube"><svg class="social-icon icon-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a class="social-link" href="https://opencollective.com/qompassai" rel="me" aria-label="Open Collective"><svg class="social-icon icon-opencollective" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"></path></svg></a></p><p class="footer-note"><a href="/about#identity">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/legal">Legal</a></p></div></footer></body></html><script nonce="SjSpjA_KMBU-WBKBeBpvdQ">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="SjSpjA_KMBU-WBKBeBpvdQ">__INCOMPLETE_CHUNKS=[];</script>

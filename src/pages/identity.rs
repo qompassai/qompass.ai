@@ -387,7 +387,7 @@ pub fn IdentitySection() -> impl IntoView {
 ///   copy button, and tick focus stops switch on after hydration; the
 ///   drift starts only when the visitor has not asked for reduced
 ///   motion.
-#[island]
+#[component]
 fn IdentityCard() -> impl IntoView {
     let ids = CV_IDENTIFIERS;
     let len = ids.len();
@@ -628,7 +628,7 @@ fn start_drift(
 
 /// Copy the selected identity's value to the clipboard.
 ///
-/// Settle-or-swallow handling:
+/// Same settle-or-swallow handling as the home page's Quickstart copy:
 /// the label flips only on a settled write, a denied write is consumed
 /// on the derived promise, and `forget()` hands each closure to the JS
 /// side, which frees it when called.

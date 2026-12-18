@@ -1,0 +1,626 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Qompass AI - navigating deep tech's murky waters. Post-quantum systems, agent runtimes, and deep-tech research."><!><link rel="modulepreload" href="/pkg/qompass-ai.js" crossorigin="Pnn3oqkeR43TonU_XbPDJg"><link rel="preload" href="/pkg/qompass-ai.wasm" as="fetch" type="application/wasm" crossorigin="Pnn3oqkeR43TonU_XbPDJg"><script type="module" nonce="Pnn3oqkeR43TonU_XbPDJg">(function (root, pkg_path, output_name, wasm_output_name) {
+	import(`${root}/${pkg_path}/${output_name}.js`)
+		.then(mod => {
+			mod.default({module_or_path: `${root}/${pkg_path}/${wasm_output_name}.wasm`}).then(() => {
+				mod.hydrate();
+			});
+		})
+})
+("", "pkg", "qompass-ai", "qompass-ai");</script><!--HEAD--><link id="leptos" rel="stylesheet" href="/pkg/qompass-ai.css"><title>Bash Tiger Style reference - Qompass AI</title></head><body><header class="site-header"><div class="header-inner"><a href="/" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" class="brand-mark"><circle cx="24" cy="24" r="21" class="mark-ring"></circle><circle cx="24" cy="24" r="13.5" class="mark-orbit"></circle><polygon points="24,4 27,21 24,24 21,21" class="mark-north"></polygon><polygon points="44,24 27,27 24,24 27,21" class="mark-point"></polygon><polygon points="24,44 21,27 24,24 27,27" class="mark-point"></polygon><polygon points="4,24 21,21 24,24 21,27" class="mark-point"></polygon><circle cx="24" cy="24" r="2.4" class="mark-core"></circle></svg><span class="brand-word">QOMPASS <span class="brand-ai">AI</span></span></a><nav aria-label="Primary" class="site-nav"><a href="/research">Research</a><a href="/solutions">Solutions</a><a href="/standards" aria-current="page">Standards</a><a href="/analysis">Analysis</a><a href="/field-notes">Field Notes</a><a href="/about">About</a></nav></div></header><main><section class="page tiger-page"><p class="page-bearing">STANDING ORDERS — FULL REFERENCE</p><h1>Bash — the full reference</h1><p class="ts-back"><a href="/standards">← The standing orders</a></p><div class="ts-guide"><h1>Tiger Style for Bash</h1>
+<p>An independent language adaptation of the engineering philosophy in
+TigerBeetle's Tiger Style and the supplied <strong>Tiger Style for Lua, version 1.0</strong>.
+It is not an official TigerBeetle standard. The hierarchy is a project policy:</p>
+<ol>
+<li>Preserve correctness, invariants, resource bounds, and authority boundaries.</li>
+<li>Make resource use predictable and optimize measured costs.</li>
+<li>Make the implementation easy to read, review, test, and maintain.</li>
+</ol>
+<p>A shell script is the most dangerous code in a project: it runs with the
+invoker's full authority, its failures are silent by default, and its type
+system is "everything is a string, sometimes." This guide treats every script
+as a small privileged program and applies the same contract discipline as any
+other language.</p>
+<p><strong>MUST</strong> marks a safety requirement of this guide. <strong>SHOULD</strong> marks a default
+that may be changed with a documented reason. The 70-line function threshold
+is a review aid; never damage <code>shfmt</code> output to satisfy a metric.</p>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#1-the-tiger-style-contract" rel="noopener noreferrer">The Tiger Style Contract</a></li>
+<li><a href="#2-language-and-runtime-assumptions" rel="noopener noreferrer">Language and Runtime Assumptions</a></li>
+<li><a href="#3-the-strict-mode-header" rel="noopener noreferrer">The Strict-Mode Header</a></li>
+<li><a href="#4-file-and-script-layout" rel="noopener noreferrer">File and Script Layout</a></li>
+<li><a href="#5-assertions-preconditions-and-postconditions" rel="noopener noreferrer">Assertions, Preconditions, and Postconditions</a></li>
+<li><a href="#6-bound-everything" rel="noopener noreferrer">Bound Everything</a></li>
+<li><a href="#7-control-flow" rel="noopener noreferrer">Control Flow</a></li>
+<li><a href="#8-quoting-and-expansion" rel="noopener noreferrer">Quoting and Expansion</a></li>
+<li><a href="#9-error-handling-and-exit-codes" rel="noopener noreferrer">Error Handling and Exit Codes</a></li>
+<li><a href="#10-pipelines" rel="noopener noreferrer">Pipelines</a></li>
+<li><a href="#11-functions" rel="noopener noreferrer">Functions</a></li>
+<li><a href="#12-variables-and-scope" rel="noopener noreferrer">Variables and Scope</a></li>
+<li><a href="#13-arrays" rel="noopener noreferrer">Arrays</a></li>
+<li><a href="#14-input-reading" rel="noopener noreferrer">Input Reading</a></li>
+<li><a href="#15-temp-files-and-cleanup" rel="noopener noreferrer">Temp Files and Cleanup</a></li>
+<li><a href="#16-filesystem-safety" rel="noopener noreferrer">Filesystem Safety</a></li>
+<li><a href="#17-processes-and-subshells" rel="noopener noreferrer">Processes and Subshells</a></li>
+<li><a href="#18-environment-discipline" rel="noopener noreferrer">Environment Discipline</a></li>
+<li><a href="#19-no-eval-no-pipe-to-shell" rel="noopener noreferrer">No Eval, No Pipe-to-Shell</a></li>
+<li><a href="#20-globbing-and-filename-handling" rel="noopener noreferrer">Globbing and Filename Handling</a></li>
+<li><a href="#21-arithmetic" rel="noopener noreferrer">Arithmetic</a></li>
+<li><a href="#22-networking" rel="noopener noreferrer">Networking</a></li>
+<li><a href="#23-portability" rel="noopener noreferrer">Portability</a></li>
+<li><a href="#24-security" rel="noopener noreferrer">Security</a></li>
+<li><a href="#25-naming" rel="noopener noreferrer">Naming</a></li>
+<li><a href="#26-formatting" rel="noopener noreferrer">Formatting</a></li>
+<li><a href="#27-comments-and-documentation" rel="noopener noreferrer">Comments and Documentation</a></li>
+<li><a href="#28-dependencies" rel="noopener noreferrer">Dependencies</a></li>
+<li><a href="#29-testing" rel="noopener noreferrer">Testing</a></li>
+<li><a href="#30-debugging" rel="noopener noreferrer">Debugging</a></li>
+<li><a href="#31-review-checklist" rel="noopener noreferrer">Review Checklist</a></li>
+<li><a href="#32-anti-patterns" rel="noopener noreferrer">Anti-Patterns</a></li>
+<li><a href="#33-reference-script" rel="noopener noreferrer">Reference Script</a></li>
+</ol>
+<hr>
+<h2>1. The Tiger Style Contract</h2>
+<p>The contract is identical across all Tiger Style languages: at each operation,
+record <strong>input → validation → bounded computation → validated change → commit
+→ cleanup</strong>. State precisely whether failure leaves state unchanged, partially
+updated, or requiring recovery.</p>
+<p>For shell, the contract has extra weight because the shell's defaults oppose
+it: unquoted expansions split and glob, failed commands are ignored, and
+<code>rm -rf</code> does exactly what it says. The guide's rules exist to close the gap
+between what the script appears to do and what it actually does.</p>
+<p>A <code>shellcheck</code> clean run is useful evidence, not a replacement for reasoning
+about failure modes. [P1]</p>
+<hr>
+<h2>2. Language and Runtime Assumptions</h2>
+<p>Declare the interpreter and minimum version. The reference targets <strong>Bash
+4.4+</strong> (associative array improvements, <code>${var@Q}</code>); prefer 5.x where
+available. Guard at startup:</p>
+<pre><code>if (( BASH_VERSINFO[0] &lt; 4 )) || (( BASH_VERSINFO[0] == 4 &amp;&amp; BASH_VERSINFO[1] &lt; 4 )); then
+    printf 'error: bash 4.4+ required (have %s)\n' "$BASH_VERSION" &gt;&amp;2
+    exit 2
+fi
+</code></pre>
+<p>Never write bashisms under a <code>#!/bin/sh</code> shebang. If the script must be
+POSIX <code>sh</code>, write POSIX <code>sh</code> and lint it with <code>shellcheck -s sh</code> plus
+<code>checkbashisms</code>. Do not assume GNU coreutils on macOS/BSD — gate GNU-only
+flags or document Linux-only in the header. [P2]</p>
+<hr>
+<h2>3. The Strict-Mode Header</h2>
+<p>Every script opens with:</p>
+<pre><code>#!/usr/bin/env bash
+set -euo pipefail
+</code></pre>
+<p>What each flag does and — critically — what it does <strong>not</strong> do:</p>
+<ul>
+<li><code>set -e</code>: exits on a failing command. <strong>Does not fire</strong> inside <code>if</code>/<code>while</code>
+conditions, <code>&amp;&amp;</code>/<code>||</code> lists (except the final command), or commands whose
+return status is inverted with <code>!</code>. A failing command in a command
+substitution assigned to a variable DOES trigger it in bash 4.4+, but do
+not rely on version-specific corners: check anything that matters
+explicitly.</li>
+<li><code>set -u</code>: unset variable expansion is an error. Use <code>${VAR:-default}</code>
+deliberately — a default is a decision, document it.</li>
+<li><code>set -o pipefail</code>: a pipeline's status is the last <strong>nonzero</strong> stage's
+status. Without it, <code>false | true</code> succeeds silently.</li>
+</ul>
+<p>Strict mode is the starting point. Explicit status checks on meaningful
+operations are the actual safety. [P3]</p>
+<hr>
+<h2>4. File and Script Layout</h2>
+<p>Top-to-bottom:</p>
+<ol>
+<li>Shebang.</li>
+<li>Header comment: purpose, usage, arguments, exit codes, side effects,
+required tools, supported platforms.</li>
+<li>Strict-mode header + version guard.</li>
+<li><code>readonly</code> constants (<code>UPPER_SNAKE_CASE</code>).</li>
+<li>Helper functions (each with a contract comment).</li>
+<li><code>main()</code> function.</li>
+<li>Invocation guard at the bottom: <code>main "$@"</code>.</li>
+</ol>
+<p>Including (sourcing) a library file MUST NOT execute behavior — libraries
+contain function definitions and constants only. A script that is both
+sourced and executed guards with:</p>
+<pre><code>if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    main "$@"
+fi
+</code></pre>
+<hr>
+<h2>5. Assertions, Preconditions, and Postconditions</h2>
+<p>Bash has no <code>assert</code>. The equivalent is an explicit guard that fails loudly:</p>
+<pre><code># Invariant: work dir must exist before we write into it.
+[[ -d "$WORK_DIR" ]] || die "invariant violated: missing work dir: $WORK_DIR"
+</code></pre>
+<p>Use guards for programmer invariants AND for external validation — unlike
+compiled languages, there is no optimizer stripping them, so one mechanism
+serves both. Never perform the guarded action and the guard in the same
+compound command where <code>-e</code> semantics get murky; guard first, act second.
+[P4]</p>
+<hr>
+<h2>6. Bound Everything</h2>
+<p>A script without bounds is a fork bomb waiting for a large input. Bound
+item count, bytes, depth, concurrency, elapsed time, and retries separately.</p>
+<table><thead><tr><th>Resource</th><th>Example policy</th><th>Exhaustion behavior</th></tr></thead><tbody>
+<tr><td>Network/subprocess time</td><td><code>timeout 30s</code></td><td>Kill, report timeout distinctly.</td></tr>
+<tr><td>Bytes read</td><td><code>head -c 1M</code>, <code>read -n</code></td><td>Truncate by policy, warn.</td></tr>
+<tr><td>Interactive input wait</td><td><code>read -t 10</code></td><td>Fail closed, do not hang CI.</td></tr>
+<tr><td>Loop iterations</td><td>named <code>MAX_*</code> constant</td><td>Break with a diagnostic.</td></tr>
+<tr><td>Find depth</td><td><code>find -maxdepth 3</code></td><td>Do not walk the whole tree.</td></tr>
+<tr><td>Retry attempts</td><td>3 total, one shared deadline</td><td>Return the final classified failure.</td></tr>
+<tr><td>Captured output</td><td>`...</td><td>head -c 256K`</td></tr>
+</tbody></table>
+<p>Retries MUST require an idempotent operation. Use one shared deadline and
+bounded backoff with jitter; never stack invisible retry policies across
+a script and the tools it calls. [P5]</p>
+<hr>
+<h2>7. Control Flow</h2>
+<p>Early exits for invalid cases; ordinary loops for stateful work. Prefer
+<code>case</code> over long <code>if</code>/<code>elif</code> chains for dispatch. Avoid clever
+short-circuit expressions as control flow (<code>[[ x ]] &amp;&amp; foo</code>) for anything
+with side effects — write the <code>if</code>.</p>
+<p>Bound recursive descent or use an explicit stack. <code>find -exec</code> with <code>+</code>
+batches better than <code>-exec \;</code> per file; <code>xargs -0</code> when filenames may
+contain whitespace (they will).</p>
+<hr>
+<h2>8. Quoting and Expansion</h2>
+<p>This section is the heart of safe shell. An unquoted expansion undergoes
+word splitting AND pathname expansion. Quote every expansion:</p>
+<pre><code>"$var"            # always
+"${arr[@]}"       # all elements, each intact — never $arr or ${arr[*]} unquoted
+"$(cmd)"          # command substitution, quoted
+"${var:-default}" # deliberate default
+"${var:?error}"   # deliberate hard failure on unset/empty
+</code></pre>
+<p><code>${var:?message}</code> is the strictest default: it aborts with <code>message</code> if
+<code>var</code> is unset or empty. Use it for variables that must never be empty —
+especially before <code>rm -rf</code>:</p>
+<pre><code>rm -rf "${TARGET_DIR:?TARGET_DIR must be set}"
+</code></pre>
+<p>Brace expansion and tilde expansion happen before variable expansion and
+do not occur inside quotes — <code>"{$a,$b}"</code> does not expand. Keep the
+distinction explicit.</p>
+<p><code>${var@Q}</code> (bash 4.4+) produces a quoted form suitable for re-evaluation —
+useful for diagnostics that show exactly what a value contains. [P6]</p>
+<hr>
+<h2>9. Error Handling and Exit Codes</h2>
+<p>Define a <code>die()</code> helper once per project and use it everywhere:</p>
+<pre><code>die() {
+    # Contract: prints message to stderr, exits 1. Never returns.
+    printf 'error: %s\n' "$*" &gt;&amp;2
+    exit 1
+}
+</code></pre>
+<p>Exit code contract: <code>0</code> success, <code>1</code> general error, <code>2</code> usage error
+(matches <code>getopts</code>/<code>getopt</code> conventions). Document script-specific codes
+in the header.</p>
+<p>Rules:</p>
+<ul>
+<li>Data goes to stdout; diagnostics go to stderr. A script whose stdout is
+piped MUST NOT print chatter to stdout.</li>
+<li>Never <code>|| true</code> a failure you cannot name. If you ignore a status, say
+what you are ignoring and why in a comment.</li>
+<li>Check the status of <code>cd</code> — <code>cd "$dir" || die "..."</code> — or a failed <code>cd</code>
+silently operates in the wrong directory. (This is how files get deleted
+in the wrong tree.)</li>
+<li>Functions return status via <code>return</code>; data via stdout. Never mix the
+two on one stream.</li>
+</ul>
+<hr>
+<h2>10. Pipelines</h2>
+<p><code>pipefail</code> is set, so a mid-pipe failure surfaces. When stages have
+different failure meanings, inspect <code>PIPESTATUS</code> immediately — it is
+overwritten by the next command:</p>
+<pre><code>output=$(generate | transform)
+status=( "${PIPESTATUS[@]}" )
+(( status[0] == 0 )) || die "generate failed with ${status[0]}"
+(( status[1] == 0 )) || die "transform failed with ${status[1]}"
+</code></pre>
+<p>Note: <code>PIPESTATUS</code> inside a command substitution reflects the
+substitution's pipeline. Capture it in the same assignment statement's
+wake, before any other command runs.</p>
+<p>Avoid useless <code>cat</code>; prefer redirection. For process substitution
+<code>&lt;(cmd)</code> vs pipes, choose based on which side needs the exit status —
+process substitution hides it.</p>
+<hr>
+<h2>11. Functions</h2>
+<ul>
+<li><code>local</code> for EVERY function variable. Without it, variables are global
+and leak across calls — the classic source of "works once, breaks in a
+loop."</li>
+<li>One purpose per function; name it <code>&lt;verb&gt;_&lt;object&gt;</code>.</li>
+<li>Functions stay near or below 70 lines.</li>
+<li>Contract comment above each function: inputs (<code>$1</code>, <code>$2</code>...), stdout
+shape, exit codes, side effects.</li>
+<li>Validate arguments at the top: <code>(( $# == 2 )) || die "usage: ..."</code>.</li>
+</ul>
+<pre><code># Contract: $1 = source dir (must exist), $2 = dest dir (created).
+# stdout: none. exit 0 on success, 1 on failure. Side effect: copies tree.
+sync_tree() {
+    local src="$1" dst="$2"
+    (( $# == 2 )) || die "usage: sync_tree SRC DST"
+    [[ -d "$src" ]] || die "source dir missing: $src"
+    mkdir -p "$dst" || die "cannot create: $dst"
+    ...
+}
+</code></pre>
+<hr>
+<h2>12. Variables and Scope</h2>
+<ul>
+<li><code>readonly</code> for constants; declare them once at the top.</li>
+<li><code>local</code> in every function (see §11).</li>
+<li><code>export</code> only what child processes need; never export secrets
+unnecessarily (they appear in <code>/proc/&lt;pid&gt;/environ</code>).</li>
+<li><code>declare -i</code> for integer arithmetic intent; <code>declare -A</code> for maps
+(bash 4+); <code>declare -r</code> as <code>readonly</code> alternative.</li>
+<li>Unset what you no longer need in long-running scripts (<code>unset</code>).</li>
+</ul>
+<hr>
+<h2>13. Arrays</h2>
+<p>Indexed arrays for ordered data, associative arrays for maps. The rules
+that prevent the classic bugs:</p>
+<pre><code>files=()                       # initialize; set -u safe
+files+=( "$new" )              # append, quoted
+for f in "${files[@]}"; do     # iterate, quoted — safe with spaces/newlines
+printf '%s\n' "${files[@]}"    # print, quoted
+count="${#files[@]}"           # length
+</code></pre>
+<p>Never <code>${files[*]}</code> unquoted (joins with first char of IFS, then splits).
+<code>mapfile -t arr &lt; &lt;(cmd)</code> reads lines into an array without the
+subshell-variable-loss problem. Associative arrays: <code>declare -A m</code>,
+always quote keys: <code>"${m[$key]}"</code>.</p>
+<hr>
+<h2>14. Input Reading</h2>
+<pre><code>while IFS= read -r line; do
+    ...
+done &lt; "$input_file"
+</code></pre>
+<ul>
+<li><code>read -r</code>: raw, backslashes are literal. Always.</li>
+<li><code>IFS=</code> prefix: preserves leading/trailing whitespace.</li>
+<li><code>read -t SECS</code>: bounded wait; fail closed on timeout.</li>
+<li><code>read -n N</code> / <code>read -N N</code>: bounded character counts.</li>
+<li>Never <code>for line in $(cat file)</code> — word splitting destroys the input.</li>
+<li><code>read</code> returns nonzero at EOF; with <code>set -e</code>, structure loops so the
+final failed <code>read</code> does not abort the script (the <code>while</code> condition
+context is exempt — but know WHY it is exempt).</li>
+</ul>
+<hr>
+<h2>15. Temp Files and Cleanup</h2>
+<pre><code>WORK_DIR=$(mktemp -d "${TMPDIR:-/tmp}/mytool.XXXXXX") || die "mktemp failed"
+trap 'rm -rf "$WORK_DIR"' EXIT
+</code></pre>
+<ul>
+<li><code>mktemp</code> only. Predictable <code>/tmp</code> names invite symlink attacks.</li>
+<li>Register the <code>trap</code> on the line after creation — a crash between
+creation and trap registration leaks.</li>
+<li><code>trap '...' EXIT</code> covers normal exit, <code>die()</code>, and signals that
+terminate the shell. Add <code>INT TERM</code> explicitly for long-running
+scripts that must clean up promptly.</li>
+<li>Append to traps, don't overwrite: capture the existing trap or use a
+single cleanup function that handles all resources.</li>
+<li>One cleanup function per script that releases everything it owns.</li>
+</ul>
+<hr>
+<h2>16. Filesystem Safety</h2>
+<ul>
+<li><code>mkdir -p</code> before writing into a directory tree you expect.</li>
+<li>Check <code>-e</code>/<code>-f</code>/<code>-d</code>/<code>-r</code>/<code>-w</code> before acting on paths from outside the
+script — then act. (TOCTOU is real, but checking is still better than
+not checking; for security-critical moves, operate on file descriptors
+or use <code>O_NOFOLLOW</code> semantics via dedicated tools.)</li>
+<li><code>--</code> ends option parsing: <code>rm -- "$f"</code>, <code>printf -- "$fmt"</code>. A filename
+starting with <code>-</code> must never be parsed as a flag.</li>
+<li><code>rm -rf</code> rules (non-negotiable):
+<ol>
+<li>The variable MUST be validated non-empty: <code>"${DIR:?}"</code>.</li>
+<li>It SHOULD be checked under an expected prefix.</li>
+<li>Never <code>rm -rf "$VAR/"</code> where <code>VAR</code> could be <code>/</code> or empty.</li>
+</ol>
+</li>
+<li>Prefer <code>mv</code>/<code>cp -a</code> over delete-then-recreate for atomicity where it
+matters.</li>
+<li><code>umask</code> deliberately at the top of scripts that create sensitive files
+(<code>umask 077</code> for secrets).</li>
+</ul>
+<hr>
+<h2>17. Processes and Subshells</h2>
+<p>Every subprocess gets: explicit argv, cwd, env, deadline, output bounds.</p>
+<pre><code>if ! timeout 30s command --flag "$arg" &gt;"$out" 2&gt;"$err"; then
+    rc=$?
+    (( rc == 124 )) &amp;&amp; die "command timed out after 30s"
+    die "command failed with $rc; see $err"
+fi
+</code></pre>
+<ul>
+<li><code>timeout</code> (coreutils) for deadlines; distinguish 124 (timeout) from
+real failures.</li>
+<li>Pipelines in <code>$(...)</code> run in subshells: variable assignments inside do
+not survive. Use <code>mapfile</code>, temp files, or restructure.</li>
+<li><code>( subshell )</code> for isolated <code>cd</code>/env changes; <code>{ group; }</code> when you
+need the current shell.</li>
+<li>Background jobs: track PIDs, <code>wait</code> for them, bound their count.
+Unwaited jobs become zombies or orphans.</li>
+<li><code>exec</code> to replace the shell when the script is a launcher wrapper.</li>
+</ul>
+<hr>
+<h2>18. Environment Discipline</h2>
+<p>The environment is untrusted input:</p>
+<ul>
+<li><code>PATH</code>: set it explicitly at the top of security-sensitive scripts
+(<code>PATH=/usr/bin:/bin</code>), or validate before use.</li>
+<li>Never trust <code>CDPATH</code> (it changes <code>cd</code> semantics — unset it),
+<code>IFS</code>, <code>LD_PRELOAD</code>, or <code>BASH_ENV</code> across a trust boundary.</li>
+<li><code>env -i</code> for a clean environment when spawning untrusted children.</li>
+<li>Secrets: prefer file descriptors or process substitution over
+environment variables when the secret's lifetime allows it; env vars
+leak via <code>/proc</code>.</li>
+</ul>
+<hr>
+<h2>19. No Eval, No Pipe-to-Shell</h2>
+<p>Banned, no exceptions in Tiger Style:</p>
+<ul>
+<li><code>eval "$something"</code> — if the value must become code, restructure.</li>
+<li><code>source</code>/<code>\.</code> on a computed or remote path.</li>
+<li><code>curl ... | bash</code> / <code>wget -O- ... | sh</code> — download, verify
+checksum/signature against a pinned value, then execute.</li>
+</ul>
+<pre><code>curl -fsSL -o "$tmp/pkg.tar.gz" "$URL" || die "download failed"
+echo "$EXPECTED_SHA256  $tmp/pkg.tar.gz" | sha256sum -c - || die "checksum mismatch"
+tar -xzf "$tmp/pkg.tar.gz" -C "$dest"
+</code></pre>
+<p><code>-f</code> (fail on HTTP error), <code>-sS</code> (silent but show errors), <code>-L</code> (follow
+redirects deliberately, not blindly), <code>--proto =https</code> to pin the
+protocol.</p>
+<hr>
+<h2>20. Globbing and Filename Handling</h2>
+<ul>
+<li>Never parse <code>ls</code>. Use globs or <code>find -print0 | while IFS= read -r -d ''</code>.</li>
+<li><code>nullglob</code>: non-matching globs expand to nothing (good for loops).
+<code>failglob</code>: non-matching globs error (good for required inputs).
+The default (literal passthrough) is the dangerous one — choose
+deliberately and document it.</li>
+<li><code>dotglob</code> if hidden files are in scope; document the choice.</li>
+<li>Filenames can contain newlines, spaces, leading dashes, and glob
+characters. <code>"${arr[@]}"</code>, <code>-print0</code>, and <code>--</code> are the defenses.</li>
+<li><code>case</code> patterns for classification; quote the subject, not the pattern.</li>
+</ul>
+<hr>
+<h2>21. Arithmetic</h2>
+<p><code>$(( ... ))</code> for arithmetic. No <code>expr</code>, no <code>let</code> (obscure status codes).</p>
+<pre><code>retries=0
+(( retries += 1 ))        # status 0 unless result is 0 — beware set -e!
+retries=$(( retries + 1 )) # assignment form: always status 0
+</code></pre>
+<p>The <code>(( ... ))</code> command returns 1 when the result is 0 — under <code>set -e</code>
+this aborts. Prefer the assignment form <code>$(( ))</code> for increments. For
+anything beyond integers, call out to a real tool (<code>awk</code>, <code>python3</code>) —
+bash floats do not exist.</p>
+<hr>
+<h2>22. Networking</h2>
+<ul>
+<li><code>curl</code> flags: <code>-fsSL --proto =https --max-time 30 --retry 3</code>.</li>
+<li>Never trust a redirect chain blindly; <code>--max-redirs</code> bounded.</li>
+<li>TLS verification is never disabled (<code>-k</code>/<code>--insecure</code> is banned).</li>
+<li>Secrets in headers: <code>--header "Authorization: Bearer $TOKEN"</code> is fine;
+never put secrets in URLs (they land in logs).</li>
+<li><code>nc</code>/<code>/dev/tcp</code> for port checks only, never for protocol work you
+cannot bound.</li>
+</ul>
+<hr>
+<h2>23. Portability</h2>
+<p>If the script claims portability, prove it:</p>
+<ul>
+<li><code>shellcheck -s sh</code> for POSIX scripts; test on <code>dash</code>.</li>
+<li>Avoid GNU-only flags (<code>--long-options</code>, <code>grep -P</code>, <code>sed -z</code>) or gate
+behind <code>uname</code>.</li>
+<li>macOS ships Bash 3.2 as <code>/bin/bash</code> — the <code>#!/usr/bin/env bash</code> +
+version guard (§2) handles this honestly.</li>
+<li>Line endings: scripts are LF. A stray CRLF breaks the shebang line.</li>
+<li>Document supported platforms in the header; CI on each claimed
+platform.</li>
+</ul>
+<hr>
+<h2>24. Security</h2>
+<p>Shell scripts are high-value targets: they run with user authority and
+are easy to get subtly wrong.</p>
+<ul>
+<li>Threat-model every script that touches the network, runs as root, or
+handles untrusted filenames.</li>
+<li>Privilege boundaries: drop privileges early (<code>setpriv</code>, <code>su nobody</code>);
+never run a network-facing parser as root.</li>
+<li>No secrets in <code>ps</code> output: pass secrets via files, fds, or env — never
+as argv.</li>
+<li><code>set -o noclobber</code> to avoid overwriting files with <code>&gt;</code>; use <code>&gt;|</code> only
+deliberately.</li>
+<li>Audit <code>sudo</code> usage: exact command allowlists, never <code>sudo script.sh</code>
+with writable script files.</li>
+<li>Log security-relevant events (auth failures, checksum mismatches,
+unexpected input shapes) to stderr/syslog.</li>
+</ul>
+<hr>
+<h2>25. Naming</h2>
+<ul>
+<li><code>UPPER_SNAKE_CASE</code> for constants and environment-derived config.</li>
+<li><code>lower_snake_case</code> for functions and locals.</li>
+<li>Prefix private helpers consistently (<code>_helper</code> or <code>&lt;tool&gt;_helper</code>).</li>
+<li>Units in names: <code>TIMEOUT_SECS</code>, <code>MAX_RETRIES</code>, <code>CHUNK_SIZE_BYTES</code>.</li>
+<li>Script files: <code>lower-kebab-case.sh</code>; libraries: <code>lower-kebab-case.lib.sh</code>
+or <code>.bash</code>.</li>
+</ul>
+<hr>
+<h2>26. Formatting</h2>
+<p>One formatter: <code>shfmt -i 4 -ci -bn</code> (4-space indent, case-indent,
+binary ops on new lines consistently). Run <code>shfmt -l -d</code> in CI and fail
+on diffs. Never hand-format against the formatter — fix the code, not
+the layout.</p>
+<p><code>shellcheck</code> MUST report zero warnings. A <code># shellcheck disable=SCxxxx</code>
+needs a comment explaining why the warning is a false positive, with a
+link or a test proving it. "Noisy" is not a reason.</p>
+<hr>
+<h2>27. Comments and Documentation</h2>
+<p>Comments explain <strong>why</strong>, not what. The header is the contract:</p>
+<pre><code>#!/usr/bin/env bash
+# backup-db.sh — nightly PostgreSQL backup with rotation.
+#
+# Usage: backup-db.sh [--keep N]
+# Exit codes: 0 ok, 1 error, 2 usage.
+# Side effects: writes to $BACKUP_DIR, rotates old backups.
+# Requires: pg_dump, gzip, bash 4.4+.
+# Platforms: Linux.
+</code></pre>
+<p>Function contracts (§11), non-obvious bounds (§6), and every <code>|| true</code>
+(§9) get comments. Keep a <code>CHANGELOG</code> or git history readable — the
+script's evolution is documentation.</p>
+<hr>
+<h2>28. Dependencies</h2>
+<ul>
+<li>Check required tools at startup with <code>command -v</code>:</li>
+</ul>
+<pre><code>for tool in curl jq tar; do
+    command -v "$tool" &gt;/dev/null || die "required tool missing: $tool"
+done
+</code></pre>
+<ul>
+<li>Pin versions where behavior matters (<code>jq 1.7+</code> for <code>$ARGS</code>); document
+minimums in the header.</li>
+<li>Prefer tools already on the target system over new dependencies. Each
+dependency is a supply-chain entry — <code>curl | bash</code> installers for
+dependencies inherit §19's ban.</li>
+</ul>
+<hr>
+<h2>29. Testing</h2>
+<ul>
+<li><strong>bats</strong> (Bash Automated Testing System) for behavior tests. Test the
+failure paths, not just the happy path — half the tests SHOULD be
+adversarial: missing tools, unwritable dirs, timeouts, malformed input,
+empty input, filenames with spaces/newlines/dashes.</li>
+<li><code>shellcheck</code> clean is a CI gate, not a substitute for tests.</li>
+<li>Test with <code>set -u</code> semantics in mind: run the test suite under the
+same strict mode the script uses.</li>
+<li>Hermetic tests: use <code>mktemp -d</code> per test, <code>trap</code> cleanup, never touch
+the real <code>$HOME</code> or system paths.</li>
+<li>Example adversarial cases: <code>TARGET_DIR=""</code>, <code>TARGET_DIR=/</code>,
+filenames with newlines, <code>curl</code> returning 404, <code>timeout</code> firing.</li>
+</ul>
+<hr>
+<h2>30. Debugging</h2>
+<ul>
+<li><code>bash -x</code> / <code>set -x</code>: trace execution. <code>PS4='+ ${BASH_SOURCE}:${LINENO}: '</code>
+makes traces locatable.</li>
+<li><code>bashdb</code> for interactive debugging (DAP via diver's <code>lua/dap/bash</code>).</li>
+<li><code>bash -n</code>: syntax check without executing — the <code>luac -p</code> of shell.</li>
+<li>Reproduce failures in a container matching the target platform before
+declaring them fixed.</li>
+</ul>
+<hr>
+<h2>31. Review Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox">
+<code>#!/usr/bin/env bash</code>, version guard, strict-mode header.</li>
+<li><input disabled="" type="checkbox">
+Every expansion quoted; <code>read -r</code>; no <code>for x in $(...)</code>; no
+parsed <code>ls</code>.</li>
+<li><input disabled="" type="checkbox">
+No <code>eval</code>, no <code>source</code> on computed paths, no <code>curl | bash</code>;
+downloads verified by checksum/signature.</li>
+<li><input disabled="" type="checkbox">
+Temp files via <code>mktemp</code> with <code>trap</code> cleanup at creation.</li>
+<li><input disabled="" type="checkbox">
+Exit codes documented; <code>die()</code> for fatal errors; data on stdout,
+diagnostics on stderr; no unexplained <code>|| true</code>.</li>
+<li><input disabled="" type="checkbox">
+<code>pipefail</code>; <code>PIPESTATUS</code> checked where stages differ.</li>
+<li><input disabled="" type="checkbox">
+All reads, loops, retries, timeouts, depths bounded by named
+constants.</li>
+<li><input disabled="" type="checkbox">
+<code>rm -rf</code> targets validated (<code>${VAR:?}</code>, prefix check, <code>--</code>).</li>
+<li><input disabled="" type="checkbox">
+Functions: <code>local</code> everywhere, ≤ ~70 lines, contract comments.</li>
+<li><input disabled="" type="checkbox">
+<code>shellcheck</code> zero warnings (suppressions justified in comments);
+<code>shfmt</code> clean.</li>
+<li><input disabled="" type="checkbox">
+bats tests exist; half adversarial; hermetic (temp dirs, traps).</li>
+<li><input disabled="" type="checkbox">
+Required tools checked with <code>command -v</code>; versions documented.</li>
+</ul>
+<hr>
+<h2>32. Anti-Patterns</h2>
+<table><thead><tr><th>Pattern</th><th>Why it fails</th><th>Do this instead</th></tr></thead><tbody>
+<tr><td><code>rm -rf $DIR</code></td><td>Unquoted, unset <code>DIR</code> → <code>rm -rf /</code></td><td><code>rm -rf "${DIR:?...}"</code> + prefix check</td></tr>
+<tr><td><code>curl | bash</code></td><td>Executes unverified remote code</td><td>Download, verify checksum, then run</td></tr>
+<tr><td><code>for f in $(ls)</code></td><td>Splits on whitespace</td><td><code>for f in *</code> or <code>find -print0</code> loop</td></tr>
+<tr><td><code>eval "$cmd"</code></td><td>Code injection</td><td>Restructure; arrays for argv</td></tr>
+<tr><td><code>cd $dir</code> unchecked</td><td>Wrong-dir operations</td><td><code>cd "$dir" || die</code></td></tr>
+<tr><td><code>cat file | grep x</code></td><td>Useless cat, hides status</td><td><code>grep x file</code>, redirection</td></tr>
+<tr><td><code>if [ $x == "y" ]</code></td><td>Unquoted, <code>==</code> in <code>[</code></td><td><code>if [[ "$x" == "y" ]]</code></td></tr>
+<tr><td><code>export SECRET=...</code></td><td>Visible in <code>/proc</code></td><td>File descriptor or file</td></tr>
+<tr><td><code>chmod 777</code></td><td>World-writable</td><td>Least privilege (<code>640</code>, <code>750</code>)</td></tr>
+<tr><td><code>sleep</code> as sync</td><td>Races, flakes</td><td>Poll with deadline, <code>wait</code>, <code>flock</code></td></tr>
+</tbody></table>
+<hr>
+<h2>33. Reference Script</h2>
+<pre><code>#!/usr/bin/env bash
+# fetch-and-verify.sh — download a release artifact and verify its checksum.
+#
+# Usage: fetch-and-verify.sh URL EXPECTED_SHA256 DEST_DIR
+# Exit codes: 0 ok, 1 error, 2 usage.
+# Side effects: writes the artifact into DEST_DIR.
+# Requires: curl, sha256sum, bash 4.4+.
+# Platforms: Linux.
+
+set -euo pipefail
+
+readonly TIMEOUT_SECS=60
+readonly MAX_BYTES=536870912  # 512 MiB
+
+die() {
+    printf 'error: %s\n' "$*" &gt;&amp;2
+    exit 1
+}
+
+# Contract: $1 = URL (https), $2 = sha256 hex, $3 = dest dir (created).
+# stdout: path of the verified file. Exit 0/1/2. Side effect: download.
+fetch_and_verify() {
+    local url="$1" expected="$2" dest_dir="$3"
+    (( $# == 3 )) || die "usage: fetch-and-verify.sh URL SHA256 DEST_DIR"
+    [[ "$url" == https://* ]] || die "URL must be https: $url"
+    [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || die "bad sha256: $expected"
+    mkdir -p "$dest_dir" || die "cannot create: $dest_dir"
+
+    local tmp
+    tmp=$(mktemp "${TMPDIR:-/tmp}/fetch.XXXXXX") || die "mktemp failed"
+    trap 'rm -f "$tmp"' EXIT
+
+    curl -fsSL --proto =https --max-time "$TIMEOUT_SECS" \
+        -o "$tmp" "$url" || die "download failed: $url"
+    (( $(stat -c%s "$tmp") &lt;= MAX_BYTES )) || die "artifact exceeds size bound"
+
+    printf '%s  %s\n' "$expected" "$tmp" | sha256sum -c - &gt;/dev/null \
+        || die "checksum mismatch for $url"
+
+    local dest="$dest_dir/$(basename "$url")"
+    mv -- "$tmp" "$dest" || die "cannot move to $dest"
+    trap - EXIT
+    printf '%s\n' "$dest"
+}
+
+main() {
+    if (( BASH_VERSINFO[0] &lt; 4 )) || (( BASH_VERSINFO[0] == 4 &amp;&amp; BASH_VERSINFO[1] &lt; 4 )); then
+        printf 'error: bash 4.4+ required\n' &gt;&amp;2
+        exit 2
+    fi
+    for tool in curl sha256sum stat; do
+        command -v "$tool" &gt;/dev/null || die "required tool missing: $tool"
+    done
+    (( $# == 3 )) || die "usage: fetch-and-verify.sh URL SHA256 DEST_DIR"
+    fetch_and_verify "$1" "$2" "$3"
+}
+
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    main "$@"
+fi
+</code></pre>
+</div><p class="ts-back"><a href="/standards">← The standing orders</a></p></section></main><footer class="site-footer"><div class="footer-inner"><p class="footer-line">© 2026 Qompass AI. All rights reserved.</p><p class="footer-social"><a class="social-link" href="https://orcid.org/0000-0002-0302-4812" rel="me" aria-label="ORCID"><svg class="social-icon icon-orcid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a class="social-link" href="https://github.com/qompassai" rel="me" aria-label="GitHub"><svg class="social-icon icon-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a class="social-link" href="https://huggingface.co/qompass" rel="me" aria-label="Hugging Face"><svg class="social-icon icon-huggingface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"></path></svg></a><a class="social-link" href="https://www.youtube.com/@QompassAI" rel="me" aria-label="YouTube"><svg class="social-icon icon-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a class="social-link" href="https://opencollective.com/qompassai" rel="me" aria-label="Open Collective"><svg class="social-icon icon-opencollective" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"></path></svg></a></p><p class="footer-note"><a href="/about#identity">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/legal">Legal</a></p></div></footer></body></html><script nonce="Pnn3oqkeR43TonU_XbPDJg">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="Pnn3oqkeR43TonU_XbPDJg">__INCOMPLETE_CHUNKS=[];</script>

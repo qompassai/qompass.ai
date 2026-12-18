@@ -1,0 +1,609 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Qompass AI - navigating deep tech's murky waters. Post-quantum systems, agent runtimes, and deep-tech research."><!><link rel="modulepreload" href="/pkg/qompass-ai.js" crossorigin="Yp9NIA1cxWgdzxwAjx1aTA"><link rel="preload" href="/pkg/qompass-ai.wasm" as="fetch" type="application/wasm" crossorigin="Yp9NIA1cxWgdzxwAjx1aTA"><script type="module" nonce="Yp9NIA1cxWgdzxwAjx1aTA">(function (root, pkg_path, output_name, wasm_output_name) {
+	import(`${root}/${pkg_path}/${output_name}.js`)
+		.then(mod => {
+			mod.default({module_or_path: `${root}/${pkg_path}/${wasm_output_name}.wasm`}).then(() => {
+				mod.hydrate();
+			});
+		})
+})
+("", "pkg", "qompass-ai", "qompass-ai");</script><!--HEAD--><link id="leptos" rel="stylesheet" href="/pkg/qompass-ai.css"><title>Mojo Tiger Style reference - Qompass AI</title></head><body><header class="site-header"><div class="header-inner"><a href="/" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" class="brand-mark"><circle cx="24" cy="24" r="21" class="mark-ring"></circle><circle cx="24" cy="24" r="13.5" class="mark-orbit"></circle><polygon points="24,4 27,21 24,24 21,21" class="mark-north"></polygon><polygon points="44,24 27,27 24,24 27,21" class="mark-point"></polygon><polygon points="24,44 21,27 24,24 27,27" class="mark-point"></polygon><polygon points="4,24 21,21 24,24 21,27" class="mark-point"></polygon><circle cx="24" cy="24" r="2.4" class="mark-core"></circle></svg><span class="brand-word">QOMPASS <span class="brand-ai">AI</span></span></a><nav aria-label="Primary" class="site-nav"><a href="/research">Research</a><a href="/solutions">Solutions</a><a href="/standards" aria-current="page">Standards</a><a href="/analysis">Analysis</a><a href="/field-notes">Field Notes</a><a href="/about">About</a></nav></div></header><main><section class="page tiger-page"><p class="page-bearing">STANDING ORDERS — FULL REFERENCE</p><h1>Mojo — the full reference</h1><p class="ts-back"><a href="/standards">← The standing orders</a></p><div class="ts-guide"><h1>Tiger Style for Mojo</h1>
+<p><strong>Safety &gt; performance &gt; developer experience.</strong></p>
+<p>A practical coding standard for Mojo CPU programs, numerical kernels, GPU applications, and
+Python integration on Arch Linux. Written for the Diver language documentation directory
+and adapted from the supplied Lua guide. This is an independent interpretation of
+<a href="https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md" rel="noopener noreferrer">TigerBeetle's Tiger Style</a>,
+not an official TigerBeetle or Modular document.</p>
+<table><thead><tr><th>Policy</th><th>Baseline</th></tr></thead><tbody>
+<tr><td>Language syntax</td><td>Current Mojo manual reviewed on 2026-09-20; manual identifies version 1.1.0</td></tr>
+<tr><td>Project compatibility</td><td>Pin the actual compiler, standard library, and related packages together</td></tr>
+<tr><td>Formatting</td><td>Four spaces, 100-column target; the pinned formatter governs output</td></tr>
+<tr><td>Function size</td><td>Review ordinary functions above 70 physical lines</td></tr>
+<tr><td>Primary platform</td><td>Arch Linux; validate CPU/GPU support for the exact installed toolchain</td></tr>
+<tr><td>Example verification</td><td>Reviewed against official documentation; not compiled in this task</td></tr>
+</tbody></table>
+<p>Mojo evolves quickly. A guide is not a substitute for the project's pinned compiler and its
+matching documentation. This guide deliberately uses current <code>def</code>, <code>raises</code>, <code>comptime</code>,
+<code>mut</code>, and <code>var</code> conventions. Do not mix them with examples from older language releases.
+The <a href="https://mojolang.org/docs/manual/" rel="noopener noreferrer">Mojo manual</a> is the language reference baseline.</p>
+<h2>Contents</h2>
+<ul>
+<li><a href="#1-engineering-contract" rel="noopener noreferrer">1. Engineering contract</a></li>
+<li><a href="#2-toolchain-and-arch-linux-policy" rel="noopener noreferrer">2. Toolchain and Arch Linux policy</a></li>
+<li><a href="#3-source-structure-and-naming" rel="noopener noreferrer">3. Source structure and naming</a></li>
+<li><a href="#4-functions-and-ownership" rel="noopener noreferrer">4. Functions and ownership</a></li>
+<li><a href="#5-lifetimes-and-resource-cleanup" rel="noopener noreferrer">5. Lifetimes and resource cleanup</a></li>
+<li><a href="#6-errors-and-assertions" rel="noopener noreferrer">6. Errors and assertions</a></li>
+<li><a href="#7-bounds-and-numeric-contracts" rel="noopener noreferrer">7. Bounds and numeric contracts</a></li>
+<li><a href="#8-state-and-mutation" rel="noopener noreferrer">8. State and mutation</a></li>
+<li><a href="#9-memory-and-unsafe-boundaries" rel="noopener noreferrer">9. Memory and unsafe boundaries</a></li>
+<li><a href="#10-compile-time-programming" rel="noopener noreferrer">10. Compile-time programming</a></li>
+<li><a href="#11-simd-and-gpu-work" rel="noopener noreferrer">11. SIMD and GPU work</a></li>
+<li><a href="#12-python-and-operating-system-boundaries" rel="noopener noreferrer">12. Python and operating-system boundaries</a></li>
+<li><a href="#13-performance-and-reproducibility" rel="noopener noreferrer">13. Performance and reproducibility</a></li>
+<li><a href="#14-tests-and-tool-commands" rel="noopener noreferrer">14. Tests and tool commands</a></li>
+<li><a href="#15-complete-reference-example" rel="noopener noreferrer">15. Complete reference example</a></li>
+<li><a href="#16-neovim-integration" rel="noopener noreferrer">16. Neovim integration</a></li>
+<li><a href="#17-documentation-and-media" rel="noopener noreferrer">17. Documentation and media</a></li>
+<li><a href="#18-review-card-and-validation" rel="noopener noreferrer">18. Review card and validation</a></li>
+</ul>
+<h2>1. Engineering contract</h2>
+<p>Design a correct operation before making it fast. State the accepted inputs, resource budget,
+ownership, failure modes, and commit point. Prefer direct control flow that keeps those facts
+visible to a reviewer.</p>
+<p>Safety includes memory behavior, authorization, bounded work, correct numerics, reproducible
+state transitions, and honest failure reporting. A successful compilation does not prove all
+of these properties. Neither does an impressive benchmark.</p>
+<p>Use explicit limits for inputs, buffers, nesting, queue depth, diagnostics, retries, and
+concurrent work. A long-lived service may run indefinitely, but each batch must be bounded
+and cancellation must have a documented effect.</p>
+<p>Do not interpret Tiger Style as a ban on all allocation, abstraction, or dynamic behavior.
+Choose the simplest mechanism that makes the contract clear. Tight numerical kernels and
+interactive orchestration have different cost profiles; keep their boundaries explicit.</p>
+<p>Exceptions require a reason, a local owner, and a check. Describe what assumption would make
+the exception invalid. Avoid global suppressions that make later violations invisible.</p>
+<h2>2. Toolchain and Arch Linux policy</h2>
+<p>Pin a reviewed compiler version and its matching standard library. If using MAX, pin it and
+its accelerator libraries consistently. Keep the package/environment manifest and lockfile
+in the project. Do not use a moving nightly channel as a reproducibility claim.</p>
+<p>Record these facts in build or release evidence:</p>
+<ul>
+<li>Compiler version and package environment.</li>
+<li>Source revision and resolved dependency revisions.</li>
+<li>CPU target, operating system, and relevant native libraries.</li>
+<li>Optimization and assertion settings.</li>
+<li>GPU model, driver/runtime versions, and selected device when applicable.</li>
+<li>Python implementation and package environment when Python interop is enabled.</li>
+</ul>
+<p>Use <code>mojo --version</code>, <code>mojo build --help</code>, and <code>mojo format --help</code> from the same environment
+that Neovim uses. A global executable and a project executable can refer to different language
+releases. Resolve that discrepancy before changing code or weakening diagnostics.</p>
+<p>Arch is a rolling distribution. Do not infer vendor support from the fact that a package can
+be installed locally. Check the release's supported platforms and device requirements before
+claiming compatibility. Keep compiler updates separate from unrelated system maintenance so
+failures can be attributed and rolled back coherently.</p>
+<p>Build and test as an ordinary user. Review package channels, installers, AUR build files, and
+foreign dependencies before executing them. Keep credentials out of build environments.
+Opening source code must not silently authorize package installation, build tasks, Python
+imports, benchmarks, or device access.</p>
+<p>A toolchain upgrade is a reviewed change. Re-run formatting, compilation, tests, representative
+benchmarks, and foreign-boundary checks. Record syntax migrations rather than adding ad hoc
+compatibility branches for every historic Mojo release.</p>
+<h2>3. Source structure and naming</h2>
+<p>Use <code>.mojo</code> filenames for straightforward shell and editor interoperability. Use <code>snake_case</code>
+for modules, functions, variables, and fields; <code>UpperCamelCase</code> for structs and traits; and
+<code>SCREAMING_SNAKE_CASE</code> for named limits and compile-time constants.</p>
+<p>Names should expose units and role: <code>input_bytes_max</code>, <code>element_count</code>, <code>offset_elements</code>,
+<code>output_capacity</code>, <code>deadline_ms</code>. Distinguish bytes from elements, rows from strides, and
+logical shape from physical allocation.</p>
+<p>Keep public contracts before implementation machinery. Group code by ownership and domain
+responsibility. Prefer explicit imports to wildcard imports; avoid module names that shadow
+standard or project dependencies.</p>
+<p>Use four spaces and a 100-column target. Let the pinned <code>mojo format</code> decide mechanical
+formatting. Review ordinary functions above 70 physical lines; split at a real responsibility
+boundary. Do not hide a long algorithm behind many helpers with unexplained preconditions.</p>
+<p>Use type annotations on public inputs and outputs. Add local annotations where they clarify
+numeric precision, container element type, or a boundary conversion. Avoid annotations that
+merely repeat an obvious constructor without helping review.</p>
+<p>Current Mojo uses <code>var</code> for explicit runtime variable declarations and <code>comptime</code> for values
+known at compile time. <code>var</code> does not mean a variable should be reassigned gratuitously; keep
+mutation narrow. See <a href="https://mojolang.org/docs/manual/variables/" rel="noopener noreferrer">variables</a> and
+<a href="https://mojolang.org/docs/manual/metaprogramming/comptime-evaluation/" rel="noopener noreferrer">compile-time evaluation</a>.</p>
+<h2>4. Functions and ownership</h2>
+<p>Current Mojo functions use <code>def</code>. Make the return type explicit for a value-returning public
+function. Use <code>raises</code> when errors can escape. Do not reproduce the old rule that <code>fn</code> is
+the required spelling for all strict typed code. See
+<a href="https://mojolang.org/docs/manual/functions/" rel="noopener noreferrer">functions</a>.</p>
+<p>Understand each argument convention before choosing it:</p>
+<table><thead><tr><th>Convention</th><th>Meaning in the current ownership model</th><th>Review question</th></tr></thead><tbody>
+<tr><td><code>value: T</code></td><td>Immutable reference by default</td><td>Is inspection sufficient?</td></tr>
+<tr><td><code>mut value: T</code></td><td>Mutable reference</td><td>Is mutation required and exclusive?</td></tr>
+<tr><td><code>var value: T</code></td><td>Callee owns the value</td><td>Is ownership transfer part of the API?</td></tr>
+<tr><td><code>out value: T</code></td><td>Callee initializes an output</td><td>Is initialization complete on success?</td></tr>
+<tr><td><code>ref value: T</code></td><td>Parametric mutability</td><td>Is this generality necessary?</td></tr>
+<tr><td><code>deinit self</code></td><td>Destructive/deinitializing access</td><td>Is cleanup precisely owned?</td></tr>
+</tbody></table>
+<p>Use the transfer operator <code>value^</code> only when giving up ownership is intended. A default
+immutable argument is not a promise of an automatic deep copy. Mutable references must obey
+exclusivity. Constructors commonly initialize through <code>out self</code>. See
+<a href="https://mojolang.org/docs/manual/values/ownership/" rel="noopener noreferrer">ownership and argument conventions</a>.</p>
+<p>Prefer immutable inspection at the API boundary. If a function mutates, put that fact in its
+signature and document which state may change before an error. If it takes ownership, explain
+whether it consumes, retains, transforms, or returns that resource.</p>
+<p>Avoid boolean policy arguments when a named option or domain type makes the decision clearer.
+Do not return a tuple whose positions mix unrelated ownership or status meanings without a
+clear contract. Small explicit interfaces are easier to compose safely.</p>
+<p>Example of a bounded, validated mutation; this is a function fragment, not a standalone program:</p>
+<pre><code>def consume_budget(mut remaining: Int, amount: Int) raises:
+    if remaining &lt; 0:
+        raise Error("invalid remaining budget")
+    if amount &lt; 0:
+        raise Error("amount must be nonnegative")
+    if amount &gt; remaining:
+        raise Error("budget exhausted")
+    remaining -= amount
+</code></pre>
+<p>The only mutation follows every rejection check. Rejected calls preserve <code>remaining</code>.
+The nonnegative bounds prove that subtraction cannot underflow for a valid <code>Int</code> input.</p>
+<h2>5. Lifetimes and resource cleanup</h2>
+<p>Name the owner of every list, allocation, file, callback, foreign object, and device buffer.
+A view must not outlive the storage it refers to. Review ownership again whenever a value is
+stored in a closure, container, asynchronous operation, or foreign runtime.</p>
+<p>Mojo tracks reference relationships using origins/lifetimes. Do not mechanically translate
+Rust lifetime annotations into Mojo, or assume a raw pointer carries an ownership guarantee.
+Use the current <a href="https://mojolang.org/docs/manual/values/lifetimes/" rel="noopener noreferrer">lifetime model</a> when designing
+APIs that return views or retain references.</p>
+<p>Mojo uses ASAP destruction: an owned value may be destroyed after its last use rather than
+at the closing indentation boundary. Lexical scope alone is not a lifetime-extension proof.
+Use documented lifetime extension or a suitable owner when delayed work still needs storage.
+See <a href="https://mojolang.org/docs/manual/lifecycle/death/" rel="noopener noreferrer">destruction and lifetime extension</a>.</p>
+<p>For device work and callbacks, distinguish the lifetime of a submission object from the
+lifetime of the memory used by the eventual computation. Keep storage valid until the API's
+completion condition is satisfied. Enqueuing work is not evidence that it is safe to release
+its inputs.</p>
+<p>Use explicit completion methods when close, flush, synchronization, or transaction commit
+can fail meaningfully. Cleanup paths must not silently turn a failed operation into success.
+Keep one owner responsible for final release, including partial initialization failures.</p>
+<p>When cancellation is requested, define whether it stops admission, stops computation, waits
+for completion, or only suppresses publication. Do not release memory still used by foreign
+or device work merely because a UI task was cancelled.</p>
+<h2>6. Errors and assertions</h2>
+<p>External input is checked with ordinary branches and explicit errors. Assertions express
+internal facts established by the implementation. Tests verify that violations are detected.
+These are different responsibilities.</p>
+<p>Use <code>raises</code> in the API where failure is part of the contract. Add context at the layer that
+knows its meaning; preserve the underlying failure. Prefer domain-specific error types when
+callers need to distinguish cases. Current Mojo supports typed errors as well as the general
+<code>Error</code>; see <a href="https://mojolang.org/docs/manual/errors/" rel="noopener noreferrer">error handling</a>.</p>
+<p>The small reference example uses <code>Error</code> to stay self-contained. Its messages are not a
+recommended machine-readable error protocol. Production integrations should use a reviewed
+structured representation, particularly across Python, process, or editor boundaries.</p>
+<p>Do not catch everything and return zero, an empty list, or success. If an optional feature is
+unavailable, report unavailable. If a cleanup failure occurs while another error is active,
+preserve the primary failure and record the cleanup issue without leaking secrets.</p>
+<h3>Assertion policy</h3>
+<p>Mojo's <code>debug_assert</code> behavior depends on <code>ASSERT</code>. Normal assertions are disabled by default;
+<code>debug_assert[assert_mode="safe"](...)</code> participates in the default safe mode. Explicitly
+record the chosen mode:</p>
+<table><thead><tr><th>Build define</th><th>Documented behavior</th></tr></thead><tbody>
+<tr><td><code>ASSERT=all</code></td><td>Enable all assertions</td></tr>
+<tr><td><code>ASSERT=safe</code></td><td>Enable safe assertions; default mode</td></tr>
+<tr><td><code>ASSERT=none</code></td><td>Disable assertions</td></tr>
+<tr><td><code>ASSERT=warn</code></td><td>Report assertion failures without exiting</td></tr>
+</tbody></table>
+<p>Never use a removable assertion as the sole check before an unsafe operation on untrusted
+input. Keep assertion expressions free of required side effects and unnecessary allocation;
+evaluation costs may remain even when checks are disabled. See
+<a href="https://mojolang.org/docs/std/builtin/debug_assert/debug_assert/" rel="noopener noreferrer"><code>debug_assert</code></a>.</p>
+<p>For this policy, development and CI enable <code>ASSERT=all</code>. Deployment retains at least the
+reviewed safe checks. A benchmark using <code>none</code> or <code>warn</code> must disclose that configuration and
+cannot substitute for safety validation. Do not infer assertion behavior from <code>-O0</code> or <code>-O3</code>.</p>
+<h2>7. Bounds and numeric contracts</h2>
+<p>Choose limits from a real workload and operational budget. Enforce them before allocating,
+converting, copying, decompression, indexing, or launching device work.</p>
+<table><thead><tr><th>Quantity</th><th>Contract to state</th></tr></thead><tbody>
+<tr><td>Input</td><td>Bytes, records, dimensions, and nesting depth</td></tr>
+<tr><td>Container</td><td>Element limit and aggregate byte budget</td></tr>
+<tr><td>Numeric value</td><td>Allowed range, width, precision, and exceptional values</td></tr>
+<tr><td>Loop</td><td>Maximum iterations and cancellation granularity</td></tr>
+<tr><td>Queue</td><td>Capacity, retained bytes, and full-queue behavior</td></tr>
+<tr><td>Output</td><td>Bytes/records and truncation/error behavior</td></tr>
+<tr><td>Retry</td><td>Retryable failures, maximum attempts, and total deadline</td></tr>
+<tr><td>Device work</td><td>Shape, launch bounds, memory budget, and completion ownership</td></tr>
+</tbody></table>
+<p>Do not assume <code>Int</code> is a protocol's fixed-width integer. Make wire/storage representation
+explicit and validate conversions. Arithmetic on sizes needs a proof before evaluation;
+checking an already-overflowed product is too late.</p>
+<p>For a range <code>[offset, offset + count)</code>, first establish nonnegative <code>length</code>, then
+<code>0 &lt;= offset &lt;= length</code>, then <code>0 &lt;= count &lt;= length - offset</code>. Only then form the end.
+The reference example below follows that sequence with a bounded length.</p>
+<p>For tensor allocation, validate rank and each dimension; then prove each multiplication fits
+both the arithmetic type and the configured memory budget. Account for strides, padding,
+alignment, layout, and backing storage. A valid logical shape does not prove every physical
+address is in range.</p>
+<p>Define whether NaNs, infinities, signed zero, denormals, and precision loss are acceptable.
+Validate those conditions before comparisons whose meaning depends on finite values. Keep
+integer and floating-point conversions deliberate; narrowing is not harmless formatting.</p>
+<p>A nonnegative reduction with at most <code>N</code> elements each at most <code>V</code> has:</p>
+<p>$$
+0 \le S \le N V.
+$$</p>
+<p>The reference example uses <code>N = 4096</code> and <code>V = 1000</code>, so <code>S &lt;= 4,096,000</code>. Every partial sum
+obeys the same bound. The caller must still bound allocation before constructing the list;
+checking its length later cannot undo memory already allocated.</p>
+<h2>8. State and mutation</h2>
+<p>Separate raw input from validated state. Keep related fields behind operations that preserve
+their relationship. Do not expose a mutable buffer length independently of its storage and
+capacity without a compelling low-level contract.</p>
+<p>Use a distinct state representation instead of contradictory flags. Document legal
+transitions and how failure affects the current state. Avoid a “ready” marker being published
+before data, handles, or device transfers are actually ready.</p>
+<p>Prefer <strong>validate → prepare → commit</strong> for fallible changes. If preparation fails, keep the
+old visible state. If partial mutation is unavoidable, return an explicit partial result or
+recovery requirement. Do not imply transactional behavior that the implementation lacks.</p>
+<p>For editor-driven work, capture a generation and input version at submission. Before
+publishing results, verify both are current. Requesting cancellation is useful for resource
+control; freshness validation is still necessary for correctness.</p>
+<pre><code>stateDiagram-v2
+    [*] --&gt; Validating
+    Validating --&gt; Rejected: invalid request
+    Validating --&gt; Running: admitted within budget
+    Running --&gt; Discarded: cancelled or obsolete
+    Running --&gt; Published: complete and current
+    Running --&gt; Failed: operation failed
+    Rejected --&gt; [*]
+    Discarded --&gt; [*]
+    Published --&gt; [*]
+    Failed --&gt; [*]
+</code></pre>
+<p>Text equivalent: only a completed, still-current request publishes a result. Rejection,
+failure, cancellation, and obsolescence remain distinguishable terminal outcomes.</p>
+<h2>9. Memory and unsafe boundaries</h2>
+<p>Prefer ordinary owned values and safe container operations. A memory-safe operation can
+still exhaust resources; pair it with an application limit. Do not equate reserved container
+capacity with an enforced maximum size.</p>
+<p>Current documentation distinguishes <code>Pointer</code>, <code>OwnedPointer</code>, and <code>ArcPointer</code>. <code>Pointer</code>
+includes operations with explicit unsafe contracts; safe conveniences do not make every raw
+pointer operation safe. Confirm the API for the pinned release instead of copying legacy
+<code>UnsafePointer</code> examples indiscriminately. See
+<a href="https://mojolang.org/docs/manual/pointers/" rel="noopener noreferrer">pointers</a>.</p>
+<p>Every unsafe boundary must document applicable assumptions: allocation origin, alignment,
+initialized extent, lifetime, aliasing, mutability, address space, and concurrent access.
+Specify exactly which allocator frees the memory. Keep unsafe implementation details behind
+a small interface with enforceable preconditions.</p>
+<p>Do not create an unchecked pointer merely to suppress a type or ownership error. Understand
+why the compiler cannot establish the relationship. If the relationship is external, state
+it explicitly and test the wrapper's rejection paths.</p>
+<p>Avoid allocation in hot loops where a reusable buffer is suitable. Reuse still needs reset
+semantics and an aggregate memory limit. Large local arrays or deeply nested value objects
+need a stack-size review. Copying into device or foreign memory counts toward peak usage.</p>
+<p>Do not claim a buffer is erased because its logical length is reset or its owner is dropped.
+Secret handling needs an explicit storage, copying, lifetime, and erasure policy appropriate
+to the runtime and platform.</p>
+<h2>10. Compile-time programming</h2>
+<p>Use compile-time parameters for properties genuinely fixed at specialization: element type,
+vector width, layout, or a small set of algorithm choices. Keep request data and user-sized
+inputs at runtime.</p>
+<p><code>comptime</code> evaluation and <code>comptime if</code>/<code>for</code> are distinct from ordinary runtime evaluation.
+Respect restrictions on compile-time operations and control how much work specialization
+creates. See <a href="https://mojolang.org/docs/manual/parameters/" rel="noopener noreferrer">parameters</a> and
+<a href="https://mojolang.org/docs/manual/metaprogramming/comptime-evaluation/" rel="noopener noreferrer">compile-time evaluation</a>.</p>
+<p>Bound the supported specialization space. A Cartesian product of dtypes, widths, layouts,
+shapes, and devices can produce excessive compile time and binary size even when each kernel
+is small. Prefer a reviewed finite set with runtime selection when appropriate.</p>
+<p>Compile-time checks are for compile-time facts. They do not validate runtime tensor contents,
+file sizes, user-provided offsets, or permissions. Preserve those runtime checks explicitly.</p>
+<p>Keep metaprogramming readable. A direct implementation is preferable when a generated one
+adds no measurable performance or correctness benefit. Document generated variants and
+include them in the supported test matrix.</p>
+<h2>11. SIMD and GPU work</h2>
+<p>Start with a scalar CPU reference implementation and a precise numerical contract. Treat an
+optimized kernel as another implementation of that contract, with its own memory and
+synchronization obligations.</p>
+<h3>SIMD review</h3>
+<p>Specify lane type, width, alignment, input extent, and tail handling. Test lengths zero,
+one, one less than a vector width, exactly one width, and one more. A masked operation still
+requires checking the documented behavior of its inactive lanes and memory accesses.</p>
+<p>Do not assume every supported CPU has the build machine's instruction set. Record the target
+baseline or runtime dispatch policy. Compare both numerical results and performance against
+the scalar reference. State whether reassociation or fused operations are permitted.</p>
+<h3>GPU review</h3>
+<p>Current GPU examples use MAX accelerator APIs, including <code>max.gpu</code> and
+<code>max.gpu.host.DeviceContext</code>. Compilation and execution are asynchronous relative to host
+submission; synchronize or use the documented completion mechanism before consuming results.
+See the <a href="https://max.modular.com/gpu/intro-tutorial/" rel="noopener noreferrer">official GPU introduction</a>.</p>
+<p>For each kernel, review these application contracts:</p>
+<ul>
+<li>Dtype, rank, dimensions, strides, and address space agree with actual storage.</li>
+<li>Grid and block choices cover the valid domain without out-of-range accesses.</li>
+<li>Tail handling covers sizes that do not divide evenly by the block or vector width.</li>
+<li>Every required barrier is reached by the participating execution group.</li>
+<li>Concurrent writes are disjoint or use a specified synchronization/reduction method.</li>
+<li>Host and device allocations remain owned until all work using them has completed.</li>
+<li>Launch/submission errors and completion errors are both observed.</li>
+<li>Retry after uncertain completion cannot silently duplicate effects.</li>
+</ul>
+<p>Keep host validation outside kernels where practical. A device assertion is diagnostic
+support, not a substitute for a valid host-side launch contract. Establish what happens if a
+device is unavailable, a transfer fails, or execution does not complete promptly.</p>
+<p>A timeout does not automatically cancel a GPU kernel. Document the runtime's actual behavior
+and keep ownership valid during shutdown. For isolation-critical untrusted workloads, define
+a process/device-level recovery policy rather than pretending a task cancellation resets the
+device safely.</p>
+<p>GPU access expands a sandbox's permissions. On hybrid systems, select and report the compute
+device explicitly; do not infer it from the desktop renderer. Validate the installed driver,
+compiler, runtime, and GPU together before claiming compatibility.</p>
+<p>Time completed work. Host submission duration alone is not kernel runtime. Include the cost
+of transfers and synchronization when they belong to the user-visible operation. Separate
+first-use compilation from warmed execution in benchmark reports.</p>
+<h2>12. Python and operating-system boundaries</h2>
+<h3>Python interoperability</h3>
+<p>Treat Python as a dynamic and executable boundary. Validate imported objects, return values,
+shapes, dtypes, lengths, and exceptions before using them as trusted Mojo inputs. Keep dynamic
+conversion outside tight loops where possible.</p>
+<p>Current examples import through <code>from std.python import Python</code>. Follow the pinned version's
+interop and runtime configuration rules; do not assume every Python object becomes a safe,
+zero-copy Mojo view. See
+<a href="https://mojolang.org/docs/manual/python/python-from-mojo/" rel="noopener noreferrer">Python from Mojo</a>.</p>
+<p>Importing a module executes code and searches configured locations. Review the interpreter,
+module search path, project environment, and dependency sources. Do not import an untrusted
+project merely to discover metadata for an editor view.</p>
+<p>For shared buffers, document the owner, writable aliases, release rule, and how long foreign
+references remain valid. Check contiguity and strides instead of assuming them. Account for
+copies, pinning, and synchronization explicitly.</p>
+<p>Bound conversion work and error messages. Avoid serializing an entire foreign object for a
+log entry. Propagate useful error context without logging tokens, payloads, or arbitrary
+<code>repr</code> output containing sensitive values.</p>
+<h3>Files, processes, and network</h3>
+<p>Validate paths against the operation's authority. String prefix checks and a one-time
+canonicalization are not complete defenses against symlinks or concurrent path changes.
+Use a reviewed filesystem boundary for sensitive operations.</p>
+<p>Keep config, state, and cache distinct and respect configured XDG locations. Create secret
+files with restrictive permissions from the outset. Use secure temporary-file creation and
+bound file reads, traversal, archive expansion, and output sizes.</p>
+<p>Launch tools with a reviewed executable and separate argument values, explicit cwd, and a
+minimal environment. Avoid shell interpolation. The tool's own option parser still matters:
+validate option-like input and use its documented end-of-options mechanism where appropriate.</p>
+<p>Supervise processes with bounded output, deadlines, cancellation, and child reaping. Manage
+descendants according to a deliberate policy. A sandbox restricts accessible resources; it
+does not automatically impose CPU, memory, output, or time budgets.</p>
+<p>For network work, set operation deadlines and bounded response sizes, preserve certificate
+verification, and separate transport success from application authorization. Use established
+security libraries; do not invent cryptographic primitives or credential protocols.</p>
+<h2>13. Performance and reproducibility</h2>
+<p>Measure the real workload after correctness is established. Record dataset, shape distribution,
+dtype, target, compiler, flags, assertion mode, device, warmup, and sample count. Report tail
+latency and peak memory when those are part of the operational budget.</p>
+<p>Attribute cost before optimizing: Python conversion, host allocation, compilation, transfer,
+synchronization, kernel execution, or output processing. A faster kernel may not make the
+whole operation faster if transfers dominate.</p>
+<p>Prefer removing unnecessary work and copies before introducing unsafe memory access or more
+specializations. Keep a simple reference path for tests and debugging. Require reproducible
+evidence for claims about speed, allocation, or vectorization.</p>
+<p>Define numerical reproducibility. Parallel reductions can change rounding order; decide
+whether exact bits, absolute tolerance, relative tolerance, or a domain-specific metric is
+required. Document accepted error against representative and adversarial data.</p>
+<p>Sort externally visible unordered results when stable output matters. Control random seeds
+in tests, while retaining the ability to vary them in exploratory testing. Record a seed that
+reproduces a failure. Do not allow nondeterministic test order to hide shared-state dependence.</p>
+<h2>14. Tests and tool commands</h2>
+<p>Tests should cover contracts and failure paths: empty inputs, exact limits, one beyond each
+limit, negative indexes, extreme integers, rejected mutation, ownership boundaries, and
+resource cleanup. Test supported dtype/shape/target combinations rather than a single example.</p>
+<p>For numerics, include finite extremes, NaN/infinity policy, rounding-sensitive data, and the
+scalar reference comparison. For GPU work, include tails, multiple launch shapes, and explicit
+completion. Keep unavailable hardware distinguishable from a passing test.</p>
+<p>Current Mojo uses <code>std.testing</code> and <code>TestSuite</code> for unit tests. A test file provides a <code>main</code>
+that discovers and runs its module-level tests, then runs through <code>mojo run</code>. Do not invent a
+<code>mojo test</code> command. See the <a href="https://mojolang.org/docs/tools/testing/" rel="noopener noreferrer">testing guide</a>.</p>
+<p>After saving the complete example below as <code>test_bounded_window.mojo</code>, run these commands in
+the project's pinned environment:</p>
+<pre><code>mojo --version
+mojo run -D ASSERT=all test_bounded_window.mojo
+mojo build -O0 -D ASSERT=all test_bounded_window.mojo -o bounded_window_debug
+./bounded_window_debug
+mojo build -O3 -D ASSERT=all test_bounded_window.mojo -o bounded_window_release
+./bounded_window_release
+</code></pre>
+<p>The compiler documents optimization, <code>-D</code>, and sanitizer options. Address/thread sanitizers
+may help on supported targets; check support and run them separately as appropriate. A host
+sanitizer is not a proof of device correctness. See
+<a href="https://mojolang.org/docs/cli/build/" rel="noopener noreferrer"><code>mojo build</code></a>.</p>
+<p>Formatting mutates the named source file:</p>
+<pre><code>mojo format test_bounded_window.mojo
+</code></pre>
+<p>For a CI formatting gate, run that command in a clean disposable checkout and compare the
+tracked file afterward with <code>git diff --exit-code -- test_bounded_window.mojo</code>. Do not assume
+an undocumented <code>--check</code> flag exists in every release. See
+<a href="https://mojolang.org/docs/cli/format/" rel="noopener noreferrer"><code>mojo format</code></a>.</p>
+<p>Report formatter, compiler, runtime, CPU, and GPU results separately. A syntax review does
+not establish successful compilation; a CPU test does not establish GPU behavior.</p>
+<h2>15. Complete reference example</h2>
+<p>Save this fence as <code>test_bounded_window.mojo</code>. It bounds range arithmetic and sums a validated
+window without mutating the caller's list. At most 4096 values are visited; each visited value
+must be in <code>0..1000</code>. Values outside the selected window are intentionally not validated.</p>
+<p>This is an instructional CPU example, reviewed against the documented syntax. It has not
+been compiler-tested here. Run it with the pinned compatible Mojo toolchain before adopting
+it as production code. It makes no claim about container allocation failure recovery. The typed list literals follow
+the current <a href="https://mojolang.org/docs/std/collections/list/List/" rel="noopener noreferrer">List API</a>.</p>
+<pre><code>from std.collections import List
+from std.testing import TestSuite, assert_equal, assert_raises
+
+comptime ITEM_COUNT_MAX = 4096
+comptime ITEM_VALUE_MAX = 1000
+
+
+def checked_end(offset: Int, count: Int, length: Int) raises -&gt; Int:
+    if length &lt; 0 or length &gt; ITEM_COUNT_MAX:
+        raise Error("length outside supported range")
+    if offset &lt; 0 or offset &gt; length:
+        raise Error("offset outside input")
+    if count &lt; 0:
+        raise Error("count must be nonnegative")
+
+    # offset &lt;= length makes subtraction safe before computing the end.
+    if count &gt; length - offset:
+        raise Error("window exceeds input")
+    return offset + count
+
+
+def sum_window(values: List[Int], offset: Int, count: Int) raises -&gt; Int:
+    var end = checked_end(offset, count, len(values))
+    var total: Int = 0
+    for index in range(offset, end):
+        var value = values[index]
+        if value &lt; 0 or value &gt; ITEM_VALUE_MAX:
+            raise Error("value outside supported range")
+        # At most 4096 nonnegative terms of at most 1000: total &lt;= 4096000.
+        total += value
+    return total
+
+
+def test_empty_window() raises:
+    var values = List[Int]()
+    assert_equal(sum_window(values, 0, 0), 0)
+
+
+def test_selected_window() raises:
+    var values: List[Int] = [2, 3, 5, 7]
+    assert_equal(sum_window(values, 1, 2), 8)
+    assert_equal(sum_window(values, 4, 0), 0)
+    assert_equal(values[1], 3)
+
+
+def test_exact_limits() raises:
+    var values = List[Int]()
+    for _ in range(ITEM_COUNT_MAX):
+        values.append(ITEM_VALUE_MAX)
+    assert_equal(
+        sum_window(values, 0, ITEM_COUNT_MAX),
+        ITEM_COUNT_MAX * ITEM_VALUE_MAX,
+    )
+
+
+def test_invalid_ranges() raises:
+    with assert_raises(contains="length outside"):
+        _ = checked_end(0, 0, -1)
+    with assert_raises(contains="length outside"):
+        _ = checked_end(0, 0, ITEM_COUNT_MAX + 1)
+    with assert_raises(contains="offset outside"):
+        _ = checked_end(-1, 0, 4)
+    with assert_raises(contains="offset outside"):
+        _ = checked_end(5, 0, 4)
+    with assert_raises(contains="count must"):
+        _ = checked_end(0, -1, 4)
+    with assert_raises(contains="window exceeds"):
+        _ = checked_end(3, 2, 4)
+    with assert_raises(contains="window exceeds"):
+        _ = checked_end(1, Int.MAX, 4)
+
+
+def test_invalid_values_leave_input_unchanged() raises:
+    var negative: List[Int] = [1, -1]
+    with assert_raises(contains="value outside"):
+        _ = sum_window(negative, 0, 2)
+    assert_equal(negative[0], 1)
+    assert_equal(negative[1], -1)
+
+    var excessive: List[Int] = [ITEM_VALUE_MAX + 1]
+    with assert_raises(contains="value outside"):
+        _ = sum_window(excessive, 0, 1)
+    assert_equal(excessive[0], ITEM_VALUE_MAX + 1)
+
+
+def test_values_outside_window_are_not_inspected() raises:
+    var values: List[Int] = [-1, 2, 3]
+    assert_equal(sum_window(values, 1, 2), 5)
+
+
+def test_oversized_list_is_rejected() raises:
+    var values = List[Int]()
+    for _ in range(ITEM_COUNT_MAX + 1):
+        values.append(1)
+    with assert_raises(contains="length outside"):
+        _ = sum_window(values, 0, 0)
+
+
+def main() raises:
+    TestSuite.discover_tests[__functions_in_module()]().run()
+</code></pre>
+<p>The arithmetic proof is deliberately small: all range arithmetic follows validation and the
+sum is bounded by a constant far below the signed 32-bit maximum. The list itself already
+exists when the function begins, so the caller remains responsible for limiting allocation
+at ingestion. A production parser must enforce its bound before appending each element.</p>
+<h2>16. Neovim integration</h2>
+<p>Place this document at <code>lua/config/lang/TIGER_STYLE_MOJO.md</code> in Diver. It is Markdown reference
+material; do not load it with <code>require()</code> or add it to the Lua module list in <code>init.lua</code>.
+Keep runtime configuration in the existing Mojo language, LSP, lint, and formatter modules.</p>
+<p>Resolve the compiler, formatter, and language server from one reviewed project environment.
+Keep one owner for format-on-save. Run expensive compilation and benchmarks through explicit,
+cancellable commands instead of blocking editor callbacks.</p>
+<p>Workspace trust must govern execution: builds, tests, Python imports, package installation,
+and GPU access. A language server's analysis behavior also needs review if it can execute
+project-supplied code or tasks. Do not conflate opening a file with authorizing its tooling.</p>
+<p>For helper output consumed by Neovim, use a versioned schema with bounded messages and records.
+Specify location encoding, index bases, and whether positions are bytes or characters. Carry
+request generation and buffer version through completion so stale results cannot overwrite
+current diagnostics.</p>
+<p>This guide does not claim that a particular native Neovim API exists in every 0.13 development
+snapshot. Runtime Lua integrations must use the APIs actually available in the installed build
+and report unavailable capabilities explicitly.</p>
+<h2>17. Documentation and media</h2>
+<p>Keep safety contracts readable in plain Markdown. Tables suit comparisons; Mermaid suits
+state transitions; equations suit quantitative bounds. Add text equivalents for diagrams.
+Label executable examples, incomplete fragments, and configuration templates distinctly.</p>
+<p>Use repository-owned assets with relative paths and useful alt text. This is an image template;
+add the SVG file before using it outside a code fence:</p>
+<pre><code>![Host and device buffer lifetimes](./assets/mojo-buffer-lifetimes.svg)
+</code></pre>
+<p>A video template for trusted HTML-capable renderers:</p>
+<pre><code>&lt;video controls preload="metadata" aria-label="Mojo kernel validation walkthrough"&gt;
+  &lt;source src="./assets/mojo-kernel-validation.mp4" type="video/mp4"&gt;
+  &lt;a href="./assets/mojo-kernel-validation.mp4"&gt;Open the walkthrough video&lt;/a&gt;
+&lt;/video&gt;
+</code></pre>
+<p>No media assets are required to read this guide. SVG, CSS, JavaScript, HTML video, and math
+support depend on the renderer. Keep active scripts disabled for untrusted documentation.
+Interactive demonstrations should be separate reviewed assets with static explanations and
+must not download or run project code automatically.</p>
+<h2>18. Review card and validation</h2>
+<p>Before merging:</p>
+<ul>
+<li><input disabled="" type="checkbox">
+Compiler, libraries, formatter, and documentation use a compatible pinned baseline.</li>
+<li><input disabled="" type="checkbox">
+Public signatures make types, ownership, mutation, and failure visible.</li>
+<li><input disabled="" type="checkbox">
+Views and foreign/device references cannot outlive their owners.</li>
+<li><input disabled="" type="checkbox">
+ASAP destruction is accounted for where delayed work retains storage.</li>
+<li><input disabled="" type="checkbox">
+Input checks remain effective independently of assertion settings.</li>
+<li><input disabled="" type="checkbox">
+Allocation, work, output, retries, and concurrency have explicit limits.</li>
+<li><input disabled="" type="checkbox">
+Arithmetic is proven safe before computing sizes, offsets, and products.</li>
+<li><input disabled="" type="checkbox">
+Rejected operations preserve state or explicitly report partial progress.</li>
+<li><input disabled="" type="checkbox">
+Unsafe operations have local, reviewable contracts.</li>
+<li><input disabled="" type="checkbox">
+Specializations and compile-time work are bounded.</li>
+<li><input disabled="" type="checkbox">
+SIMD/GPU tails, synchronization, and completion are tested where supported.</li>
+<li><input disabled="" type="checkbox">
+Python conversion and imports cross an explicit trust boundary.</li>
+<li><input disabled="" type="checkbox">
+Benchmarks state numerical, device, optimization, and assertion assumptions.</li>
+<li><input disabled="" type="checkbox">
+Test reports distinguish reviewed, compiled, executed, skipped, and unavailable work.</li>
+</ul>
+<p><strong>Validation record:</strong> language conventions, ownership, destruction, assertion settings,
+testing APIs, and build/format commands were reviewed against the official sources linked
+throughout this guide. The Markdown structure and example consistency were checked locally.
+No Mojo compiler was available for this task, so the examples were not compiled or run.
+Neither GPU behavior nor Arch Linux runtime compatibility was verified. The seven reference
+tests and commands above are the concrete local validation path for the pinned toolchain.</p>
+<p><strong>Maintenance:</strong> review this guide when upgrading Mojo, MAX, Python interop, or the device
+runtime. Refresh syntax and examples as one change, record the versions tested, and remove
+obsolete guidance rather than accumulating contradictory rules.</p>
+</div><p class="ts-back"><a href="/standards">← The standing orders</a></p></section></main><footer class="site-footer"><div class="footer-inner"><p class="footer-line">© 2026 Qompass AI. All rights reserved.</p><p class="footer-social"><a class="social-link" href="https://orcid.org/0000-0002-0302-4812" rel="me" aria-label="ORCID"><svg class="social-icon icon-orcid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a class="social-link" href="https://github.com/qompassai" rel="me" aria-label="GitHub"><svg class="social-icon icon-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a class="social-link" href="https://huggingface.co/qompass" rel="me" aria-label="Hugging Face"><svg class="social-icon icon-huggingface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"></path></svg></a><a class="social-link" href="https://www.youtube.com/@QompassAI" rel="me" aria-label="YouTube"><svg class="social-icon icon-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a class="social-link" href="https://opencollective.com/qompassai" rel="me" aria-label="Open Collective"><svg class="social-icon icon-opencollective" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"></path></svg></a></p><p class="footer-note"><a href="/about#identity">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/legal">Legal</a></p></div></footer></body></html><script nonce="Yp9NIA1cxWgdzxwAjx1aTA">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="Yp9NIA1cxWgdzxwAjx1aTA">__INCOMPLETE_CHUNKS=[];</script>

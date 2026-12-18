@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Qompass AI - navigating deep tech's murky waters. Post-quantum systems, agent runtimes, and deep-tech research."><!><link rel="modulepreload" href="/pkg/qompass-ai.js" crossorigin="8ZhxuSg39QIzY6ebTjtFQw"><link rel="preload" href="/pkg/qompass-ai.wasm" as="fetch" type="application/wasm" crossorigin="8ZhxuSg39QIzY6ebTjtFQw"><script type="module" nonce="8ZhxuSg39QIzY6ebTjtFQw">(function (root, pkg_path, output_name, wasm_output_name) {
+	import(`${root}/${pkg_path}/${output_name}.js`)
+		.then(mod => {
+			mod.default({module_or_path: `${root}/${pkg_path}/${wasm_output_name}.wasm`}).then(() => {
+				mod.hydrate();
+			});
+		})
+})
+("", "pkg", "qompass-ai", "qompass-ai");</script><!--HEAD--><link id="leptos" rel="stylesheet" href="/pkg/qompass-ai.css"><title>WGSL Tiger Style reference - Qompass AI</title></head><body><header class="site-header"><div class="header-inner"><a href="/" class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" class="brand-mark"><circle cx="24" cy="24" r="21" class="mark-ring"></circle><circle cx="24" cy="24" r="13.5" class="mark-orbit"></circle><polygon points="24,4 27,21 24,24 21,21" class="mark-north"></polygon><polygon points="44,24 27,27 24,24 27,21" class="mark-point"></polygon><polygon points="24,44 21,27 24,24 27,27" class="mark-point"></polygon><polygon points="4,24 21,21 24,24 21,27" class="mark-point"></polygon><circle cx="24" cy="24" r="2.4" class="mark-core"></circle></svg><span class="brand-word">QOMPASS <span class="brand-ai">AI</span></span></a><nav aria-label="Primary" class="site-nav"><a href="/research">Research</a><a href="/solutions">Solutions</a><a href="/standards" aria-current="page">Standards</a><a href="/analysis">Analysis</a><a href="/field-notes">Field Notes</a><a href="/about">About</a></nav></div></header><main><section class="page tiger-page"><p class="page-bearing">STANDING ORDERS — FULL REFERENCE</p><h1>WGSL — the full reference</h1><p class="ts-back"><a href="/standards">← The standing orders</a></p><div class="ts-guide">
+<h1>Tiger Style for WGSL</h1>
+<p><strong>Safety &gt; performance &gt; developer experience.</strong></p>
+<p>A practical coding standard for WGSL shaders on Arch Linux, with emphasis
+on backend portability (Vulkan, Metal, D3D12, GLES3) and Bevy integration.
+This is an independent interpretation of
+<a href="https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md" rel="noopener noreferrer">TigerBeetle's Tiger Style</a>,
+not an official TigerBeetle or W3C document.</p>
+<table><thead><tr><th>Policy</th><th>Baseline</th></tr></thead><tbody>
+<tr><td>Spec</td><td>W3C WGSL (https://www.w3.org/TR/WGSL)</td></tr>
+<tr><td>Validator</td><td><code>naga</code> CLI (parse + validate, no Bevy imports)</td></tr>
+<tr><td>Language server</td><td><code>wgsl-analyzer</code> (wgslana_ls.lua)</td></tr>
+<tr><td>Formatter</td><td><code>wgslfmt</code></td></tr>
+<tr><td>Function size</td><td>Review ordinary functions above 70 physical lines</td></tr>
+<tr><td>Primary platform</td><td>Arch Linux; portability claims require backend-specific checks</td></tr>
+<tr><td>Document reviewed</td><td>2026-10-06</td></tr>
+</tbody></table>
+<h2>Contents</h2>
+<ul>
+<li><a href="#1-engineering-contract" rel="noopener noreferrer">1. Engineering contract</a></li>
+<li><a href="#2-toolchain-and-build-trust" rel="noopener noreferrer">2. Toolchain and build trust</a></li>
+<li><a href="#3-structure-and-naming" rel="noopener noreferrer">3. Structure and naming</a></li>
+<li><a href="#4-types-and-alignment" rel="noopener noreferrer">4. Types and alignment</a></li>
+<li><a href="#5-contracts-and-shader-creation-errors" rel="noopener noreferrer">5. Contracts and shader-creation errors</a></li>
+<li><a href="#6-bounds-and-numeric-behavior" rel="noopener noreferrer">6. Bounds and numeric behavior</a></li>
+<li><a href="#7-address-spaces-and-bindings" rel="noopener noreferrer">7. Address spaces and bindings</a></li>
+<li><a href="#8-control-flow-and-uniformity" rel="noopener noreferrer">8. Control flow and uniformity</a></li>
+<li><a href="#9-portability-the-backend-matrix" rel="noopener noreferrer">9. Portability: the backend matrix</a></li>
+<li><a href="#10-bevy-integration" rel="noopener noreferrer">10. Bevy integration</a></li>
+<li><a href="#11-performance" rel="noopener noreferrer">11. Performance</a></li>
+<li><a href="#12-tests-and-review-gates" rel="noopener noreferrer">12. Tests and review gates</a></li>
+<li><a href="#13-complete-reference-shader" rel="noopener noreferrer">13. Complete reference shader</a></li>
+<li><a href="#14-neovim-integration" rel="noopener noreferrer">14. Neovim integration</a></li>
+<li><a href="#15-review-card-and-validation" rel="noopener noreferrer">15. Review card and validation</a></li>
+</ul>
+<h2>1. Engineering contract</h2>
+<p>Correctness comes before speed. Speed comes before convenience when the
+tradeoff is real. Measure that tradeoff; do not use the priority order to
+justify speculative complexity.</p>
+<p>Every shader must identify:</p>
+<ol>
+<li>Accepted inputs (uniform values, texture formats, vertex attributes)
+and rejected inputs (out-of-range uniforms, missing bindings).</li>
+<li>Maximum work per invocation (ALU ops, texture samples, loop bounds).</li>
+<li>The owner of every binding slot, uniform buffer, and texture.</li>
+<li>The backends it targets (Vulkan, Metal, D3D12, GLES3) and the
+minimum feature set required.</li>
+<li>Failure behavior: what happens on shader-creation error, and how
+the application degrades (fallback material, error material).</li>
+<li>The evidence supporting the result: naga validation, portability
+tests, screenshots on target hardware.</li>
+</ol>
+<p>WGSL's type system is a foundation. It does not enforce backend
+portability, uniform alignment, uniformity requirements, or
+performance budgets. Treat these as explicit design obligations.</p>
+<p>Use this rule for exceptions: name the rule, explain the need, bound
+the resulting risk, and record a test or review condition. An exception
+belongs near the affected code. Blanket waivers are difficult to
+maintain.</p>
+<p>Prefer a direct implementation that a reviewer can reason about. Do
+not use compute shaders, storage buffers, or subgroups merely because
+they are available. Require them to make the visual result better.</p>
+<h2>2. Toolchain and build trust</h2>
+<p>Pin the validator version. <code>naga</code> evolves; a shader that validates today
+may warn tomorrow. Record the naga version used for validation.</p>
+<pre><code># Validate WGSL (strip Bevy #import lines first; they are not WGSL)
+grep -v "^#import" shader.wgsl &gt; /tmp/check.wgsl
+naga /tmp/check.wgsl
+</code></pre>
+<p>The language server is <code>wgsl-analyzer</code> (see <code>lsp/wgslana_ls.lua</code>).
+It does not understand Bevy's <code>#import</code> directives — those are resolved
+by Bevy's shader preprocessor at runtime, not by WGSL tooling. Do not
+"fix" false positives on <code>#import</code> lines; they are correct.</p>
+<p>For Bevy shaders (files containing <code>#import bevy_</code>), use the
+<code>wgsl_bevy</code> filetype. The analyzer does not attach to it; naga CLI is
+the validator. This is intentional, not a gap.</p>
+<p>Format with <code>wgslfmt</code>. Four spaces, no tabs.</p>
+<h2>3. Structure and naming</h2>
+<p>Lay the shader out top-to-bottom:</p>
+<ol>
+<li><code>#import</code> directives (Bevy only, not WGSL — must come first for
+Bevy's preprocessor).</li>
+<li>Module-scope constants (<code>const</code>, <code>override</code>).</li>
+<li>Struct definitions (uniform blocks first).</li>
+<li>Resource declarations (<code>@group</code> / <code>@binding</code>).</li>
+<li>Helper functions (private, smallest scope first).</li>
+<li>Entry point (<code>@vertex</code>, <code>@fragment</code>, or <code>@compute</code>) last.</li>
+</ol>
+<p>Name uniforms after what they control, with units where applicable:
+<code>pulse_speed_hz</code>, <code>glow_intensity</code>, <code>wipe_progress</code>. Not <code>u0</code>, <code>param1</code>.</p>
+<p>Name structs with a <code>Uniforms</code> or <code>Settings</code> suffix matching the Rust
+side: <code>GlowUniforms</code> in WGSL pairs with <code>GlowSettings</code> in Rust
+(the <code>ShaderType</code> derive). The names do not need to match exactly,
+but the field order and types must.</p>
+<h2>4. Types and alignment</h2>
+<p>Uniform buffer layout follows strict alignment rules (spec §8).
+The critical rule: <strong>every <code>vec3</code> is 16-byte aligned</strong> (same as <code>vec4</code>),
+and struct members are padded accordingly.</p>
+<pre><code>// WRONG: Rust side will misalign
+struct Bad {
+    color: vec4&lt;f32&gt;,  // offset 0, size 16
+    time: f32,         // offset 16, size 4
+    intensity: f32,    // offset 20, size 4
+    // Rust struct needs explicit padding here
+};
+
+// RIGHT: pad to 16-byte multiples, or order largest-first
+struct Good {
+    color: vec4&lt;f32&gt;,  // offset 0
+    time: f32,         // offset 16
+    intensity: f32,    // offset 20
+    _pad0: f32,        // offset 24
+    _pad1: f32,        // offset 28
+};  // total 32 bytes
+</code></pre>
+<p>Prefer <code>vec4</code> over <code>vec3</code> for colors and positions in uniforms —
+the padding is automatic and the Rust <code>Vec4</code> maps directly.</p>
+<p>Use <code>f32</code> explicitly, not abstract floats. WGSL has "abstract"
+numeric types that resolve at use; in shader code, always write
+the concrete type (<code>1.0</code> is abstract — prefer <code>1.0f</code> in contexts
+where the type matters, or let inference work and verify with naga).</p>
+<p>Do not use <code>f16</code> unless targeting mobile specifically and the
+precision loss is validated. It requires the <code>f16</code> enable-extension
+and is not universally supported.</p>
+<h2>5. Contracts and shader-creation errors</h2>
+<p>A shader-creation error (spec §2) means the shader failed to compile
+or validate. The application must handle this: log the error, fall
+back to a safe material, never show black silently.</p>
+<p>Every shader documents:</p>
+<ul>
+<li>Required entry point and its inputs/outputs.</li>
+<li>Required bindings (<code>@group</code> / <code>@binding</code> indices and types).</li>
+<li>Required extensions (<code>enable</code> directives, if any).</li>
+<li>What the application does if creation fails.</li>
+</ul>
+<p>Use <code>requires</code> directives (spec §4.1.2) to document the minimum
+portability bar. This is machine-checked documentation:</p>
+<pre><code>// This shader uses only core WGSL; no extensions required.
+// (If it needed one:)
+// requires unrestricted_pointer_parameters;
+</code></pre>
+<p>If a shader needs an extension, the <code>enable</code> directive must appear
+before all declarations, and the application must check support
+before creating the pipeline.</p>
+<h2>6. Bounds and numeric behavior</h2>
+<p>Bound everything with named constants:</p>
+<pre><code>const MAX_PULSE_WIDTH: f32 = 0.5;
+const MIN_SOFNTESS: f32 = 1e-4;  // avoid divide-by-zero
+</code></pre>
+<p>Guard divisions: <code>let w = max(uniforms.width, 1e-4);</code></p>
+<p>Floating-point behavior varies by backend (spec §15.7). Do not rely
+on:</p>
+<ul>
+<li>Exact <code>==</code> comparison of floats (use epsilon).</li>
+<li>Specific NaN bit patterns (use <code>isNan()</code> checks if needed).</li>
+<li>Denormal handling (may flush to zero on some GPUs).</li>
+</ul>
+<p><code>exp()</code>, <code>pow()</code>, <code>sin()</code> are portable but have precision differences
+across backends. For visual effects this is fine; for exact
+computation it is not.</p>
+<p>Loop bounds must be statically determinable or bounded by a constant.
+Unbounded <code>while true</code> with <code>break</code> is allowed but must have a clear
+termination proof in a comment.</p>
+<h2>7. Address spaces and bindings</h2>
+<p>Use <code>var&lt;uniform&gt;</code> for per-material parameters. Use <code>var&lt;storage&gt;</code>
+only when you need read-write GPU memory (rare for 2D games).</p>
+<p>Bind group indices are determined by the engine, not the shader:</p>
+<ul>
+<li>Bevy <code>Material2d</code>: material uniforms at <code>@group(2)</code>.</li>
+<li>Bevy <code>UiMaterial</code>: material uniforms at <code>@group(1)</code>.</li>
+<li>Group 0 is always view/uniforms (do not use for materials).</li>
+</ul>
+<p>Document the expected bind group layout in a comment at the top of
+every shader. If the engine changes the layout, the comment makes
+the breakage obvious.</p>
+<pre><code>// Bind groups: 0 = view (Bevy), 1 = mesh (Bevy), 2 = material (this file).
+@group(2) @binding(0) var&lt;uniform&gt; uniforms: GlowUniforms;
+</code></pre>
+<h2>8. Control flow and uniformity</h2>
+<p>Certain operations require <em>uniform control flow</em> (spec §7):
+texture sampling with implicit derivatives (<code>textureSample</code>) must
+not be inside non-uniform branches.</p>
+<p>Our shaders avoid textures entirely (procedural), so this is not
+an issue. If you add texture sampling:</p>
+<pre><code>// WRONG: non-uniform texture sample
+if (uv.x &gt; 0.5) {
+    color = textureSample(tex, samp, uv);  // derivative_uniformity error
+}
+
+// RIGHT: sample first, select after
+let sampled = textureSample(tex, samp, uv);
+let color = select(fallback, sampled, uv.x &gt; 0.5);
+</code></pre>
+<p>Or suppress with <code>@diagnostic(off, derivative_uniformity)</code> when you
+can prove safety — but prefer restructuring.</p>
+<h2>9. Portability: the backend matrix</h2>
+<p>Target backends, most to least restrictive:</p>
+<ol>
+<li><strong>GLES3</strong> (Android) — the constraint driver.</li>
+<li><strong>D3D12</strong> (Windows).</li>
+<li><strong>Metal</strong> (macOS/iOS).</li>
+<li><strong>Vulkan</strong> (Linux/Windows/Android).</li>
+</ol>
+<p>The portable subset (enforced by test):</p>
+<ul>
+<li>No <code>f64</code> (not supported on mobile GPUs).</li>
+<li>No <code>@compute</code> without explicit backend testing.</li>
+<li>No dynamic indexing of arrays/matrices.</li>
+<li>No <code>textureSampleLevel</code> with explicit LOD (behavior varies).</li>
+<li>No subgroup operations without the <code>subgroups</code> extension.</li>
+<li>No <code>enable</code> directives without application-side feature checks.</li>
+</ul>
+<p>Every shader must pass naga validation. Every shader must pass the
+portability test (<code>tests/shader_render.rs</code>). Screenshots on real
+hardware are the final gate — naga cannot catch visual bugs.</p>
+<h2>10. Bevy integration</h2>
+<p>Bevy shaders use <code>#import</code> directives resolved by Bevy's preprocessor.
+These are not WGSL and must be stripped before naga validation.</p>
+<pre><code>#import bevy_sprite::mesh2d_vertex_output::VertexOutput
+// or
+#import bevy_ui::ui_vertex_output::UiVertexOutput
+</code></pre>
+<p>The Rust side defines materials with <code>#[derive(AsBindGroup)]</code>.
+Uniform structs use <code>#[derive(ShaderType)]</code> (requires <code>encase</code> and
+<code>bevy_render</code> as direct dependencies — the derive macros do not
+resolve through Bevy's re-export).</p>
+<p>Material registration:</p>
+<pre><code>app.add_plugins(Material2dPlugin::&lt;GlowMaterial&gt;::default());
+// or
+app.add_plugins(UiMaterialPlugin::&lt;WipeMaterial&gt;::default());
+</code></pre>
+<p>Time-varying uniforms are updated by a system each frame. Systems
+that touch material assets must use <code>Option&lt;ResMut&lt;Assets&lt;T&gt;&gt;&gt;</code>
+so headless tests (which don't register the plugins) don't panic.</p>
+<h2>11. Performance</h2>
+<p>Budget per shader:</p>
+<ul>
+<li>Fragment shaders: aim for &lt; 50 ALU ops per pixel for fullscreen
+effects. Our atmosphere shader is ~15 ops — fine.</li>
+<li>Avoid texture samples in fullscreen passes unless necessary.</li>
+<li>Prefer <code>mix</code>/<code>smoothstep</code> over branches (GPUs execute both sides).</li>
+</ul>
+<p><code>override</code> constants (spec §7.3) are pipeline-creation-time values —
+more efficient than uniforms for static parameters. Bevy's
+<code>Material2d</code> does not expose them cleanly; use uniforms unless
+profiling shows the uniform updates are hot.</p>
+<h2>12. Tests and review gates</h2>
+<p>Every shader must pass:</p>
+<ol>
+<li><strong>naga validation</strong>: <code>naga /tmp/check.wgsl</code> (imports stripped).</li>
+<li><strong>Portability test</strong>: <code>tests/shader_render.rs</code> asserts the shader
+exists and contains no banned constructs.</li>
+<li><strong>wgsl-analyzer</strong>: no diagnostics except on <code>#import</code> lines
+(expected false positives for Bevy shaders).</li>
+<li><strong>Screenshot</strong>: visual verification on target hardware. Naga
+cannot catch a shader that compiles but looks wrong.</li>
+</ol>
+<p>Review checklist:</p>
+<ul>
+<li><input disabled="" type="checkbox">
+Uniform struct alignment verified (16-byte multiples).</li>
+<li><input disabled="" type="checkbox">
+Bind group indices match engine expectations.</li>
+<li><input disabled="" type="checkbox">
+No non-portable constructs (see §9).</li>
+<li><input disabled="" type="checkbox">
+<code>requires</code> directives document the feature bar.</li>
+<li><input disabled="" type="checkbox">
+Fallback behavior defined for shader-creation failure.</li>
+<li><input disabled="" type="checkbox">
+Screenshot attached or referenced.</li>
+</ul>
+<h2>13. Complete reference shader</h2>
+<pre><code>// Glow: radial bloom with breathing pulse.
+// Bind groups: 0 = view (Bevy), 1 = mesh (Bevy), 2 = material (this file).
+// Portability: core WGSL only. No extensions required.
+#import bevy_sprite::mesh2d_vertex_output::VertexOutput
+
+struct GlowUniforms {
+    color: vec4&lt;f32&gt;,      // offset 0
+    time: f32,             // offset 16
+    intensity: f32,        // offset 20
+    pulse_speed: f32,      // offset 24
+    pulse_amount: f32,     // offset 28
+};  // total 32 bytes, 16-byte aligned
+
+@group(2) @binding(0) var&lt;uniform&gt; uniforms: GlowUniforms;
+
+@fragment
+fn fragment(mesh: VertexOutput) -&gt; @location(0) vec4&lt;f32&gt; {
+    let centered = (mesh.uv - vec2&lt;f32&gt;(0.5)) * 2.0;
+    let dist = length(centered);
+    let pulse = 1.0 + uniforms.pulse_amount * sin(uniforms.time * uniforms.pulse_speed);
+    let glow = pow(max(0.0, 1.0 - dist), 2.0) * uniforms.intensity * pulse;
+    let alpha = clamp(glow, 0.0, 1.0) * uniforms.color.a;
+    return vec4&lt;f32&gt;(uniforms.color.rgb * glow, alpha);
+}
+</code></pre>
+<h2>14. Neovim integration</h2>
+<ul>
+<li>Language server: <code>wgsl-analyzer</code> via <code>lsp/wgslana_ls.lua</code>.</li>
+<li>Filetypes: <code>wgsl</code> (plain), <code>wesl</code> (WESL), <code>wgsl_bevy</code> (Bevy shaders
+with <code>#import</code> — analyzer does not attach, naga CLI validates).</li>
+<li>Formatter: <code>wgslfmt</code>.</li>
+<li>Inlay hints: <code>structLayoutHints = true</code> shows field offsets
+(catches alignment issues visually).</li>
+<li>Snippets: <code>@fragment</code> skeleton, uniform struct template,
+<code>diagnostic()</code> directive template.</li>
+</ul>
+<p>Filetype detection (<code>lua/config/core/filetype.lua</code>): <code>.wgsl</code> files
+containing <code>#import bevy_</code> in the first 20 lines get <code>wgsl_bevy</code>;
+otherwise <code>wgsl</code>. <code>.wesl</code> files get <code>wesl</code>.</p>
+<h2>15. Review card and validation</h2>
+<p>Before calling a shader done:</p>
+<ul>
+<li><input disabled="" type="checkbox">
+naga validates (imports stripped).</li>
+<li><input disabled="" type="checkbox">
+wgsl-analyzer clean (except <code>#import</code> lines for Bevy).</li>
+<li><input disabled="" type="checkbox">
+Uniform alignment: all structs 16-byte aligned.</li>
+<li><input disabled="" type="checkbox">
+Portability: no banned constructs, <code>requires</code> documented.</li>
+<li><input disabled="" type="checkbox">
+Bind groups match engine layout.</li>
+<li><input disabled="" type="checkbox">
+Screenshot on target hardware.</li>
+<li><input disabled="" type="checkbox">
+Fallback defined for creation failure.</li>
+<li><input disabled="" type="checkbox">
+Tests pass (<code>tests/shader_render.rs</code>).</li>
+</ul>
+<p>Validation performed 2026-10-06:</p>
+<ul>
+<li>naga 0.x: 4 shaders validated (glow, pulse, atmosphere, wipe).</li>
+<li>wgsl-analyzer: 7 diagnostics on glow.wgsl, all on <code>#import</code> line
+(expected false positives).</li>
+<li>523 tests passing, 0 failing.</li>
+</ul>
+</div><p class="ts-back"><a href="/standards">← The standing orders</a></p></section></main><footer class="site-footer"><div class="footer-inner"><p class="footer-line">© 2026 Qompass AI. All rights reserved.</p><p class="footer-social"><a class="social-link" href="https://orcid.org/0000-0002-0302-4812" rel="me" aria-label="ORCID"><svg class="social-icon icon-orcid" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg></a><a class="social-link" href="https://github.com/qompassai" rel="me" aria-label="GitHub"><svg class="social-icon icon-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a class="social-link" href="https://huggingface.co/qompass" rel="me" aria-label="Hugging Face"><svg class="social-icon icon-huggingface" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"></path></svg></a><a class="social-link" href="https://www.youtube.com/@QompassAI" rel="me" aria-label="YouTube"><svg class="social-icon icon-youtube" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a class="social-link" href="https://opencollective.com/qompassai" rel="me" aria-label="Open Collective"><svg class="social-icon icon-opencollective" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"></path></svg></a></p><p class="footer-note"><a href="/about#identity">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/legal">Legal</a></p></div></footer></body></html><script nonce="8ZhxuSg39QIzY6ebTjtFQw">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="8ZhxuSg39QIzY6ebTjtFQw">__INCOMPLETE_CHUNKS=[];</script>
