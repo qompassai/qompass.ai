@@ -303,10 +303,10 @@ test('no CSP violations on any route, including interactions', async ({ page }) 
   await sweep('/', async () => {
     // The workflow line is hydration-driven: it goes live only once
     // the WASM bundle has instantiated and hydrated under the CSP,
-    // and choosing the Adapters station then moves the readout well.
+    // and choosing the served-skills stop then moves the readout well.
     await page.waitForSelector('.wf.is-live', { timeout: 30_000 });
-    await page.getByRole('button', { name: /Stage 6 of 8: ADAPTERS/ }).click();
-    await expect(page.locator('.wf-well-mark')).toHaveText('06 · ADAPTERS');
+    await page.getByRole('button', { name: /Stage 3 of 5: SKILLS OVER MCP/ }).click();
+    await expect(page.locator('.wf-well-mark')).toHaveText('03 · SKILLS OVER MCP');
     await expect(page.locator('#qompass-hero')).toBeAttached();
   });
   await sweep('/research', async () => {
@@ -383,7 +383,7 @@ test('KaTeX renders hostile equation source inertly (trust: false)', async ({ pa
   expect(verdict).toBe('inert');
 });
 
-test('standards page renders the standing orders with 25 chapters', async ({ page }) => {
+test('standards page renders the standing orders with 34 chapters', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
   page.on('console', (message) => {
@@ -394,7 +394,7 @@ test('standards page renders the standing orders with 25 chapters', async ({ pag
   await page.goto('/standards');
   await expect(page.getByRole('heading', { name: 'Standards' })).toBeVisible();
   await expect(page.locator('.ts-subhead')).toHaveText('The orders the work is done under.');
-  await expect(page.locator('.ts-chapter')).toHaveCount(25);
+  await expect(page.locator('.ts-chapter')).toHaveCount(34);
   // A chapter expands in place (native details, no JS needed).
   const rust = page.locator('#chapter-rust');
   await expect(rust.locator('.ts-guide')).toBeHidden();

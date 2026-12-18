@@ -85,47 +85,62 @@ test('(a) home has no static cardinal cards and no In Progress', async ({ page }
   expect(await page.locator('body').innerText()).not.toContain('In Progress');
 });
 
-test('(a) the workflow line prints every station with its caption', async ({ page }) => {
+test('(a) the workflow line prints every stop with its caption', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.wf-station')).toHaveCount(8);
+  await expect(page.locator('.wf-station')).toHaveCount(5);
   await expect(page.locator('.wf-node-name')).toHaveText([
-    'TASK', 'HARNESS', 'SKILLS', 'SKILLS OVER MCP', 'MCP', 'ADAPTERS', 'EXTENSIONS', 'RESULT',
+    'TASK', 'SKILLS', 'SKILLS OVER MCP', 'SERVERS', 'RESULT',
   ]);
   // The explanation stands in the prerender, not at hydration's gift:
-  // every station's caption is in the page text whether or not the
+  // every stop's caption is in the page text whether or not the
   // line has gone live. (textContent, not innerText: in the live
   // presentation the in-place captions are clipped to a text-only
   // presence and the well carries the active one visually.)
   const text = (await page.locator('.wf-stations').textContent()) ?? '';
   for (const phrase of [
     'hands over a job in plain words',
-    'cockpit and the guardrails',
     'written know-how',
-    'live in a registry',
+    'a little at a time',
+    'second road to the same know-how',
     'one protocol between the agent',
-    'translates between the two',
-    'bolt new capabilities',
     'returns along the same line',
   ]) {
     expect(text).toContain(phrase);
   }
+  // The corrected model's frame, layer, and seams stand in the same
+  // static text: the harness caption, the extensions caption, and
+  // all four adapter placements — inside the servers, at the
+  // editor's protocols, over phlow's core, and on the model.
+  const section = (await page.locator('section.workflow-band').textContent()) ?? '';
+  for (const phrase of [
+    'runs the whole show',
+    'optional extras to the protocol itself',
+    'only ever speaks MCP',
+    'puts every language toolchain behind one protocol',
+    'Diver — the editor this fleet is built in',
+    'several faces',
+    'surface adapters over one core',
+    'stays frozen',
+  ]) {
+    expect(section).toContain(phrase);
+  }
 });
 
-test('(a) the line still moves: choosing a station moves the well and holds it', async ({ page }) => {
+test('(a) the line still moves: choosing a stop moves the well and holds it', async ({ page }) => {
   await page.goto('/');
-  // The line goes live only after hydration; exactly one station is
+  // The line goes live only after hydration; exactly one stop is
   // lit at any moment.
   await page.waitForSelector('.wf.is-live');
   await expect(page.locator('.wf-station.is-active')).toHaveCount(1);
-  // Choose Adapters: the well follows and the station lights.
-  await page.getByRole('button', { name: /Stage 6 of 8: ADAPTERS/ }).click();
-  await expect(page.locator('.wf-well-mark')).toHaveText('06 · ADAPTERS');
-  await expect(page.locator('.wf-well-title')).toHaveText('Adapters make things fit');
-  await expect(page.locator('.wf-station.is-active .wf-node-name')).toHaveText('ADAPTERS');
-  // The choice takes the helm: past another station's beat, the
+  // Choose Servers: the well follows and the stop lights.
+  await page.getByRole('button', { name: /Stage 4 of 5: SERVERS/ }).click();
+  await expect(page.locator('.wf-well-mark')).toHaveText('04 · SERVERS');
+  await expect(page.locator('.wf-well-title')).toHaveText('The agent goes to work');
+  await expect(page.locator('.wf-station.is-active .wf-node-name')).toHaveText('SERVERS');
+  // The choice takes the helm: past another stop's beat, the
   // advance has not resumed.
   await page.waitForTimeout(3_500);
-  await expect(page.locator('.wf-well-mark')).toHaveText('06 · ADAPTERS');
+  await expect(page.locator('.wf-well-mark')).toHaveText('04 · SERVERS');
 });
 
 test('(b) all 58 solution links point to /solutions/<slug>', async ({ page }) => {
