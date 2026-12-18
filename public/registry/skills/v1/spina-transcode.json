@@ -1,0 +1,110 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T02:12:56Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0"
+  },
+  "entry": {
+    "name": "spina-transcode",
+    "dir_name": "spina-transcode",
+    "home": "repo:spina",
+    "description": "Transcode a Spine skeleton file (.skel binary or .json, versions 3.6–4.3) into the estate rig format plus torogao-motion-clip/2 clips with the spina MCP server's transcode tool. Use when a Spine animation must become estate rig/clip artefacts, or when checking what a transcode loses (typed losses per animation).",
+    "version": "cdba9046a429",
+    "content_sha256": "cdba9046a429844229568cad2ad6952483d463bb05098054f595cf73b63f0943",
+    "token_cost": {
+      "body": 357,
+      "references": 0,
+      "total": 357
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "cdba9046a429844229568cad2ad6952483d463bb05098054f595cf73b63f0943",
+        "snapshot_date": "2026-12-18T02:12:56Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [
+          "animation-production"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Notes"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "65879a8704d5a96d005caae1be7897ef68d8f80c0d161ce9d653f78dd74124c0",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "spina-transcode.gif",
+        "poster": "spina-transcode.webp",
+        "bytes": 20614,
+        "sha256": "877d553dd197288120e5e8f49946d8618dbce20b84458d28d10a47c045d51b7b",
+        "seconds": 6.1,
+        "recorded": "2026-12-17",
+        "caption": "A skeleton turned into an estate rig and one clip.",
+        "network": false
+      }
+    }
+  }
+}

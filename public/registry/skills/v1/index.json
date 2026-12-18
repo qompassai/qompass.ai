@@ -1,10 +1,10 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-18T01:08:01Z",
+    "generated_at": "2026-12-18T02:12:56Z",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+    "source_snapshot_id": "sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0"
   },
   "entries": [
     {
@@ -50,6 +50,17 @@
       "category": "security-crypto",
       "audit": "unaudited",
       "demo": false
+    },
+    {
+      "name": "bloch",
+      "description": "Generate ranked, budgeted codebase maps for AI agents using the bloch CLI — structure extraction, cross-file reference ranking, session handoff memory, and skill-aware boosting.",
+      "version": "80c9fb28e038",
+      "content_sha256": "80c9fb28e0389e1cbc507747f6beaef906e2cead1630bff98ddcfccc957b5b86",
+      "token_cost": 648,
+      "verification": "well-formed",
+      "category": "mcp-fleet",
+      "audit": "unaudited",
+      "demo": true
     },
     {
       "name": "github-personal",
@@ -982,7 +993,7 @@
       "content_sha256": "95abf9f724ad3331a9c5701823a61093394fbd31703c371cfa8c2998a4043080",
       "token_cost": 543,
       "verification": "well-formed",
-      "category": "systems-admin",
+      "category": "mcp-fleet",
       "audit": "unaudited",
       "demo": true
     },
@@ -1768,6 +1779,17 @@
       "demo": false
     },
     {
+      "name": "local-motion-grammar-census",
+      "description": "Classify and census motion evidence with the typed motion grammar in motion-scene-core's `grammar` module (`motion-grammar/1`): held poses, steps (discrete ticks), continuous curves, expression vectors, whole-model swaps and runtime springs, with denominators and confidence preserved and no forced interpolation. Covers the channel classification rules and their tolerances, the census document, the spring-row admission independence law, and the spring-response comparison reading of record (Q-SECO, witnesses W1–W4) with its planted controls. Use when a lane must inventory what kinds of motion a corpus actually contains, emit the grammar rows the secondary-motion ladder consumes, reconcile held/step/continuous coverage across titles, or measure a chain's follower response. Trigger keywords: motion grammar, grammar census, held pose, step channel, discrete ticks, expression vector, whole-model swap, runtime spring census, seco_position, measure_response, motion-grammar/1.",
+      "version": "d3ae87368385",
+      "content_sha256": "d3ae87368385a407eae0d1943515439827ea637a864b49f05c743421a5919e97",
+      "token_cost": 1626,
+      "verification": "well-formed",
+      "category": "animation-grammar",
+      "audit": "unaudited",
+      "demo": false
+    },
+    {
       "name": "local-motion-library",
       "description": "Grow an estate library of measured motion moves from studied reference films and clips, then recombine them into original work: the move-library data model (a move is a name, a technique family, measured parameters, job tags, and full source provenance), the study → measure → recombine workflow that feeds the animation-grammar atlas and the reference-frame intake pattern, the 45-family / 10-principle / 8-operator taxonomy, and the zero-dependency Rust checker that validates a library file against the model — a move with missing provenance, no real measurement, or an unknown family is refused by name. Use when breaking down a reference film or clip into reusable moves, growing or auditing a move library, or picking measured moves for a beat before authoring. Explicitly NOT an MCP tool.",
       "version": "8e727bc7812a",
@@ -2060,7 +2082,7 @@
       "content_sha256": "ddd5f5bcbaaf6e3a4a3fd7cf7dd499fa5b34cb1f431512fa715a4cb4205fcb08",
       "token_cost": 666,
       "verification": "well-formed",
-      "category": "systems-admin",
+      "category": "mcp-fleet",
       "audit": "unaudited",
       "demo": true
     },
@@ -2071,7 +2093,7 @@
       "content_sha256": "a4b10d23a44d73ed8b530eb64b0e257f4763510f02d6cd1ac06d59005dae08d7",
       "token_cost": 870,
       "verification": "well-formed",
-      "category": "publishing-release",
+      "category": "mcp-fleet",
       "audit": "unaudited",
       "demo": true
     },
@@ -2214,7 +2236,7 @@
       "content_sha256": "44cdc6bb4867db264bf9d90f0c72dcb190c6f9bf870459d0824a47cf4e22fb49",
       "token_cost": 318,
       "verification": "well-formed",
-      "category": "agent-ops",
+      "category": "mcp-fleet",
       "audit": "unaudited",
       "demo": false
     },
@@ -2292,6 +2314,17 @@
       "token_cost": 1478,
       "verification": "well-formed",
       "category": "mesh-3d-pipeline",
+      "audit": "unaudited",
+      "demo": false
+    },
+    {
+      "name": "local-scenario-animation-workflows",
+      "description": "Clean-room animation-workflow families adapted from an expert-tool skill collection: a lead-plus-specialists pattern for Blender animation work (stepped blocking with pillars, late and partial splining, handle types as timing decisions, lip sync as rhythm before shapes, measurement-based review gates), sprite animation production (grid-spec sheets, frame-order verification, measured seam closure, one shared palette, baseline alignment), a concept-frame-locked 2D shot built from image cards in Blender (parallax layers, measured ground line), and video-to-motion capture treated as a rough, cleanup-needing motion source (choose the output form first, footage that captures well, multi-performer limits). Use when planning or reviewing character animation in Blender, producing sprite cycles, building a 2D card shot, or sourcing motion from reference video. Trigger keywords: blocking splining pillars, lead specialist animation, sprite sheet grid spec, seam closure, video to motion, mocap cleanup, parallax card shot.",
+      "version": "a6227ec4aea7",
+      "content_sha256": "a6227ec4aea754892064d095d8f83bfa640e1dc409db786e6e396714bc3371eb",
+      "token_cost": 4348,
+      "verification": "well-formed",
+      "category": "animation-production",
       "audit": "unaudited",
       "demo": false
     },
@@ -2445,7 +2478,7 @@
       "content_sha256": "79252763bf397bc0165b9a0fa644f0a4e659c3bbc0425cc54d0523ae5a8a07a3",
       "token_cost": 1882,
       "verification": "well-formed",
-      "category": "process-craft",
+      "category": "agent-ops",
       "audit": "unaudited",
       "demo": true
     },
@@ -3556,7 +3589,7 @@
       "content_sha256": "c587df6faed3968c832ad1f2772fd3235ac79ff0f6ffe806deaa0180d40edded",
       "token_cost": 1055,
       "verification": "well-formed",
-      "category": "mesh-3d-pipeline",
+      "category": "animation-production",
       "audit": "unaudited",
       "demo": false
     },
@@ -3776,7 +3809,7 @@
       "content_sha256": "6074af2ff5c65e27a3aa8fa4ef1349be44db2836083935403928ee71fae2e94c",
       "token_cost": 393,
       "verification": "well-formed",
-      "category": "game-engines-makers",
+      "category": "mcp-fleet",
       "audit": "unaudited",
       "demo": false
     },
@@ -3990,6 +4023,72 @@
       "demo": false
     },
     {
+      "name": "meister-build-and-gate",
+      "description": "Build and gate meister on primo: the cargo discipline (env, build lock, nice), the gate sequence (fmt, strict clippy, the full test split), theodolite copy-route LSP validation for this tree, and SCIP index regeneration. Use when compiling meister, running or interpreting its tests, validating a change before calling it done, or refreshing index.scip.",
+      "version": "323bc8945527",
+      "content_sha256": "323bc894552793875a40b1fd7be765cc4a79fb99b00db04f3900b3d3277adbfd",
+      "token_cost": 566,
+      "verification": "well-formed",
+      "category": "game-engines-makers",
+      "audit": "unaudited",
+      "demo": false
+    },
+    {
+      "name": "meister-genre-packs",
+      "description": "Meister's genre categories and packs: the thirteen standalone categories, what a category pack is (specialised authoring verbs, media profile, systems templates, playtest generators, gate set), pack selection at project birth, the worked-example rule, and the teaching layer as the Educational category's cross-genre export. Use when scaffolding a project, selecting or adopting a genre pack, adding a pack, or reasoning about genre coverage.",
+      "version": "e76c939d554d",
+      "content_sha256": "e76c939d554db461a1aa479a73c3a13991adf72d8aaf2a4a91a2ac930a5af620",
+      "token_cost": 851,
+      "verification": "well-formed",
+      "category": "game-engines-makers",
+      "audit": "unaudited",
+      "demo": false
+    },
+    {
+      "name": "meister-lane-law",
+      "description": "Meister's lane law: born-classified records (origin_lane qompass, content_label sfw, evidence from birth), the live lane gate and its typed refusals (lane_mismatch, lane_unclassified), fail-closed intake, and what never crosses lanes. Use when touching envelopes, records, intake paths, classification, birth records, or any code that creates, accepts, or moves content or records for meister.",
+      "version": "b28d908c1ba1",
+      "content_sha256": "b28d908c1ba1d7c3ebe52fd3a0f3efa461e34780c46e1d815fe5f1b54e219e78",
+      "token_cost": 533,
+      "verification": "well-formed",
+      "category": "game-engines-makers",
+      "audit": "unaudited",
+      "demo": true
+    },
+    {
+      "name": "meister-tool-surface",
+      "description": "Tiger Style MCP rules for meister's tool surface: adding a tool, changing a schema, or promoting a seam to a real handler at its rung. Covers schema completeness (explicit properties, always), output schemas, annotations from birth, the EFLO budget and its waiver, the lane-gate-first dispatch order, error taxonomy, and birth records for new schemas. Use for any change to src/catalog.rs, src/server.rs dispatch, or the served tools/list.",
+      "version": "0672570a9b34",
+      "content_sha256": "0672570a9b3421e42c357fcf70135b513366e39dd751a6773197a968b3d8600e",
+      "token_cost": 720,
+      "verification": "well-formed",
+      "category": "mcp-fleet",
+      "audit": "unaudited",
+      "demo": false
+    },
+    {
+      "name": "qxet-integrity",
+      "description": "Verify a qxet store's integrity and collect its garbage — via the qxet-serve MCP tools store_verify, store_gc, and selftest (or the qxet CLI). Use when a store may be corrupt, before trusting artifacts read from it, when reclaiming space from unreferenced chunks, or when proving the store machinery itself is healthy.",
+      "version": "3fd69b22e943",
+      "content_sha256": "3fd69b22e943bfec3eb8d4e38b515987007d6d0b85bcac9d3e52bd3879b761b2",
+      "token_cost": 370,
+      "verification": "well-formed",
+      "category": "mcp-fleet",
+      "audit": "unaudited",
+      "demo": true
+    },
+    {
+      "name": "qxet-store",
+      "description": "Store, retrieve, and list large binary artifacts with the qxet content-addressed store — via the qxet-serve MCP tools (store_init, store_put, store_get, store_list) or the qxet CLI. Use when you need to stash a model, dataset, or checkpoint so it is deduplicated, content-addressed, and verifiable, or fetch one back by its content ID.",
+      "version": "38396c13cc90",
+      "content_sha256": "38396c13cc90d7473cc41624374d909cce1b9d2dda93f7a704840268d3696b2f",
+      "token_cost": 468,
+      "verification": "well-formed",
+      "category": "mcp-fleet",
+      "audit": "unaudited",
+      "demo": true
+    },
+    {
       "name": "rosenpass-pqc-vpn",
       "description": "Post-quantum-secure WireGuard tunnel setup with Rosenpass. Adds a post-quantum key exchange in front of WireGuard so a future quantum computer cannot retroactively break recorded handshakes (harvest-now-decrypt-later). Covers: installing rosenpass and wireguard-tools, generating a Rosenpass public/secret keypair with `rosenpass gen-keys`, writing the TOML config with [[peers]] entries (peer public_key, endpoint host:9999, key_out, exchange_command feeding the exchanged PSK into `wg set wg0 ... preshared-key /dev/stdin`), and running the daemon with `rosenpass exchange-config`. Use when the user asks for a \"post-quantum VPN\", \"rosenpass wireguard\", \"quantum-safe tunnel\", \"harden wireguard against quantum\", or mentions rpconf.sh, qompass.yml, or Rosenpass PSK exchange.",
       "version": "d4d903abbc7b",
@@ -3999,6 +4098,39 @@
       "category": "security-crypto",
       "audit": "unaudited",
       "demo": false
+    },
+    {
+      "name": "spina-census",
+      "description": "Census and inspect Spine skeleton files (.skel binary or .json) with the spina MCP server — per-file read census (counts, version, sha256, animation names) and full structural inspection (bones, slots, skins, attachments, constraints, per-animation timeline census). Use when you need to know what a Spine skeleton contains, whether it parses, or how files in a corpus differ.",
+      "version": "63990797b396",
+      "content_sha256": "63990797b3966b84e314a826b0562fd31b3c3a7d8046bbcd358a8c7fe0a1df12",
+      "token_cost": 405,
+      "verification": "well-formed",
+      "category": "mcp-fleet",
+      "audit": "unaudited",
+      "demo": true
+    },
+    {
+      "name": "spina-transcode",
+      "description": "Transcode a Spine skeleton file (.skel binary or .json, versions 3.6–4.3) into the estate rig format plus torogao-motion-clip/2 clips with the spina MCP server's transcode tool. Use when a Spine animation must become estate rig/clip artefacts, or when checking what a transcode loses (typed losses per animation).",
+      "version": "cdba9046a429",
+      "content_sha256": "cdba9046a429844229568cad2ad6952483d463bb05098054f595cf73b63f0943",
+      "token_cost": 357,
+      "verification": "well-formed",
+      "category": "mcp-fleet",
+      "audit": "unaudited",
+      "demo": true
+    },
+    {
+      "name": "spina-verify",
+      "description": "Verify Spine skeleton reads with the spina MCP server — per-animation FK/deform/bake agreement checks (verify), independent-oracle bone-name comparison (oracle), gate_compare scoring of a transcode tree against Spine-editor exports (compare), and the selftest positive controls. Use when a skeleton, a reader change, or a transcode must be proven rather than assumed.",
+      "version": "28b9e619a224",
+      "content_sha256": "28b9e619a224501b3a0003e0436076c081c7464fd8ce91e4539ecc072db93342",
+      "token_cost": 564,
+      "verification": "well-formed",
+      "category": "mcp-fleet",
+      "audit": "unaudited",
+      "demo": true
     },
     {
       "name": "sprite-sheet-animator",

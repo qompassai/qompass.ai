@@ -1,0 +1,116 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T02:12:56Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0"
+  },
+  "entry": {
+    "name": "bloch",
+    "dir_name": "bloch",
+    "home": "repo:bloch",
+    "description": "Generate ranked, budgeted codebase maps for AI agents using the bloch CLI — structure extraction, cross-file reference ranking, session handoff memory, and skill-aware boosting.",
+    "version": "80c9fb28e038",
+    "content_sha256": "80c9fb28e0389e1cbc507747f6beaef906e2cead1630bff98ddcfccc957b5b86",
+    "token_cost": {
+      "body": 648,
+      "references": 0,
+      "total": 648
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "80c9fb28e0389e1cbc507747f6beaef906e2cead1630bff98ddcfccc957b5b86",
+        "snapshot_date": "2026-12-18T02:12:56Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [
+          "process-craft"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "When to use",
+          "Quick start",
+          "Session memory (handoff fidelity). The HANDOFF section at the top of bloch output includes git state (branch, dirty files, recent commits, stashes) plus .ai/memory/ contents — so…",
+          "Skill-aware ranking. bloch auto-detects skills in .ai/skills/ and boosts definitions in matching languages (e.g. tiger-style-rust boosts Rust 1.5×):",
+          "SCIP indexes (precise references). Reads .scip/index.scip or index.scip; falls back to tree-sitter when the index is missing, stale (mtime check), or unparseable.",
+          "Language coverage. Full tree-sitter extraction + qualified-reference ranking for Rust; function/ class extraction for Python, Lua, TypeScript/TSX, Kotlin, Bash, Nix; headers for…",
+          "As a library. Also exposes detect_skills, skill_boost, read_scip_index, render_sphere, write_memory_cache / read_memory_cache."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "74c4bcd3a1347b1ab6377b23a57fa871bb7d90bfb2643c98c86550942b0aa7a6",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "bloch.gif",
+        "poster": "bloch.webp",
+        "bytes": 27011,
+        "sha256": "5ca228cfbf9bba05fbb94939b7d6e77c1b4bd25a4c707888ff67480bb83817da",
+        "seconds": 5.5,
+        "recorded": "2026-12-17",
+        "caption": "A ranked map of a tiny Rust project.",
+        "network": false
+      }
+    }
+  }
+}

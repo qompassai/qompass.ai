@@ -4477,7 +4477,11 @@ a.download-box .download-state {
   margin-top: 1rem;
 }
 
+/* Each card holds a looping motif. Off-screen cards are skipped, or a
+   few hundred of them keep the browser busy and hydration never starts. */
 .skill-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 18rem;
   background: var(--chart-raise);
   border: 1px solid var(--chart-line);
   border-radius: 10px;

@@ -1,0 +1,110 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T02:12:56Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0"
+  },
+  "entry": {
+    "name": "meister-build-and-gate",
+    "dir_name": "meister-build-and-gate",
+    "home": "repo:meister",
+    "description": "Build and gate meister on primo: the cargo discipline (env, build lock, nice), the gate sequence (fmt, strict clippy, the full test split), theodolite copy-route LSP validation for this tree, and SCIP index regeneration. Use when compiling meister, running or interpreting its tests, validating a change before calling it done, or refreshing index.scip.",
+    "version": "323bc8945527",
+    "content_sha256": "323bc894552793875a40b1fd7be765cc4a79fb99b00db04f3900b3d3277adbfd",
+    "token_cost": {
+      "body": 566,
+      "references": 0,
+      "total": 566
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "323bc894552793875a40b1fd7be765cc4a79fb99b00db04f3900b3d3277adbfd",
+        "snapshot_date": "2026-12-18T02:12:56Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [
+          "measurement-gates"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "cargo fmt --check",
+          "cargo clippy --all-targets -- -D warnings",
+          "cargo test — unit (era guard, lane gate, catalog), stdio conformance (half validation / half adversarial), manifest agreement. Report passed/failed counts per suite.",
+          "Theodolite validation for changed Rust files (below).",
+          "Optional: just scip to regenerate the SCIP index when the surface changed materially."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "8b9b6a9e59f9c23fb8a91454def49d4e693ee87a76a65a39749f03675c9e7667",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:42",
+            "text": "1. `cargo fmt --check`"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 6,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "It builds and tests a large Rust project, which the recording sandbox does not hold."
+      }
+    }
+  }
+}

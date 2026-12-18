@@ -1,0 +1,109 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T02:12:56Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0"
+  },
+  "entry": {
+    "name": "qxet-store",
+    "dir_name": "qxet-store",
+    "home": "repo:qxet",
+    "description": "Store, retrieve, and list large binary artifacts with the qxet content-addressed store — via the qxet-serve MCP tools (store_init, store_put, store_get, store_list) or the qxet CLI. Use when you need to stash a model, dataset, or checkpoint so it is deduplicated, content-addressed, and verifiable, or fetch one back by its content ID.",
+    "version": "38396c13cc90",
+    "content_sha256": "38396c13cc90d7473cc41624374d909cce1b9d2dda93f7a704840268d3696b2f",
+    "token_cost": {
+      "body": 468,
+      "references": 0,
+      "total": 468
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "38396c13cc90d7473cc41624374d909cce1b9d2dda93f7a704840268d3696b2f",
+        "snapshot_date": "2026-12-18T02:12:56Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "The four operations",
+          "Store resolution. Every operation except store_init takes an optional store: a .qxet directory itself, or any directory to discover the store from (the search walks up).",
+          "Discipline"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "bc3e9cfe9931ac66eca75e32d3243d109d8585065464188a56c1aa51228b980c",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "qxet-store.gif",
+        "poster": "qxet-store.webp",
+        "bytes": 54586,
+        "sha256": "4420f366174b8d1f6cf3cb737b8c5f0d3a5f833a4aae8761b6cde19751108c62",
+        "seconds": 11.3,
+        "recorded": "2026-12-17",
+        "caption": "A file stored, stored again, and listed: the second copy adds nothing.",
+        "network": false
+      }
+    }
+  }
+}

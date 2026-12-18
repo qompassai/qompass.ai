@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T02:12:56Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0"
+  },
+  "entry": {
+    "name": "local-scenario-animation-workflows",
+    "dir_name": "local-scenario-animation-workflows",
+    "home": "custom-skills",
+    "description": "Clean-room animation-workflow families adapted from an expert-tool skill collection: a lead-plus-specialists pattern for Blender animation work (stepped blocking with pillars, late and partial splining, handle types as timing decisions, lip sync as rhythm before shapes, measurement-based review gates), sprite animation production (grid-spec sheets, frame-order verification, measured seam closure, one shared palette, baseline alignment), a concept-frame-locked 2D shot built from image cards in Blender (parallax layers, measured ground line), and video-to-motion capture treated as a rough, cleanup-needing motion source (choose the output form first, footage that captures well, multi-performer limits). Use when planning or reviewing character animation in Blender, producing sprite cycles, building a 2D card shot, or sourcing motion from reference video. Trigger keywords: blocking splining pillars, lead specialist animation, sprite sheet grid spec, seam closure, video to motion, mocap cleanup, parallax card shot.",
+    "version": "a6227ec4aea7",
+    "content_sha256": "a6227ec4aea754892064d095d8f83bfa640e1dc409db786e6e396714bc3371eb",
+    "token_cost": {
+      "body": 4348,
+      "references": 0,
+      "total": 4348
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "a6227ec4aea754892064d095d8f83bfa640e1dc409db786e6e396714bc3371eb",
+        "snapshot_date": "2026-12-18T02:12:56Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "The lead-plus-specialists pattern",
+          "Family 1 — Blender character animation. The craft core, distilled from studio animators.",
+          "Family 2 — Sprite animation",
+          "Family 3 — The 2D card shot in Blender. A side-view shot built once and re-looked cheaply: generate (or draw) the art once per look; animate it once in Blender.",
+          "Family 4 — Video-to-motion (capture as a rough source).",
+          "Named non-transfers",
+          "Adjacent estate skills"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "95b0f2bc1ad19b651e75a3a009216cc9b3ea1c26595b62142bf12935570fd67f",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Provenance. Adapted clean-room from scenario-labs/skills (github.com/scenario-labs/skills, MIT, © 2026 Scenario Inc.; seat read 2026-12-16, LICENSE verified MIT from the seat's…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:296",
+            "text": "spend caps, API-key roles, and usage analytics have no estate analogue"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 8,
+          "fail": 2,
+          "skip": 1,
+          "failed": [
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

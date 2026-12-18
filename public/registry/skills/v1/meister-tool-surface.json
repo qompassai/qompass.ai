@@ -1,0 +1,110 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T02:12:56Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0"
+  },
+  "entry": {
+    "name": "meister-tool-surface",
+    "dir_name": "meister-tool-surface",
+    "home": "repo:meister",
+    "description": "Tiger Style MCP rules for meister's tool surface: adding a tool, changing a schema, or promoting a seam to a real handler at its rung. Covers schema completeness (explicit properties, always), output schemas, annotations from birth, the EFLO budget and its waiver, the lane-gate-first dispatch order, error taxonomy, and birth records for new schemas. Use for any change to src/catalog.rs, src/server.rs dispatch, or the served tools/list.",
+    "version": "0672570a9b34",
+    "content_sha256": "0672570a9b3421e42c357fcf70135b513366e39dd751a6773197a968b3d8600e",
+    "token_cost": {
+      "body": 720,
+      "references": 0,
+      "total": 720
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "0672570a9b3421e42c357fcf70135b513366e39dd751a6773197a968b3d8600e",
+        "snapshot_date": "2026-12-18T02:12:56Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [
+          "game-engines-makers"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Place it in its README tool group (1–10) and name it meister_object_verb-style, consistent with the existing catalog in src/catalog.rs.",
+          "Write the full input schema in the same commit as the tool: an object with an explicit properties key (zero misses — an absent properties is the estate's known defect class D1)…",
+          "Publish the output schema for the success shape, and enforce it in tests; never ship a decorative schema.",
+          "Annotate from birth: readOnlyHint, destructiveHint, idempotentHint, openWorldHint set deliberately, and declared access must match detected access in both directions.",
+          "If the tool carries a record, it takes the envelope argument and the lane gate runs before its logic (see the meister-lane-law skill).",
+          "Errors: execution failure is an isError tool result with a structured body; protocol errors are reserved for protocol faults.",
+          "Write the tool's bloch birth record under records/birth/ (see records/README.md) in the same change.",
+          "Gate it: catalog unit tests (count, properties, envelope requirement) and the stdio conformance assertions must pass; update COMPLIANCE.md's surface numbers from the run."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "8dc3bf4c0eb27167366d7567c367d5cdde43490a50254fa8cf14777350047236",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 6,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

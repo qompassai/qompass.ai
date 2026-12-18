@@ -1,15 +1,15 @@
 # Skills Registry — generation report
 
-- Snapshot: `sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98`
-- Generated at: 2026-12-18T01:08:01Z
+- Snapshot: `sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0`
+- Generated at: 2026-12-18T02:12:56Z
 - Census tool: gunsmith 0.13.0 (gunsmith census export, `gunsmith-census-export/1`)
-- Census export sha256: `58d0a33d357d425985477b2c35c8caa0885025a0dcc7be80eeb3dcdc27a71f18`
-- Census export generated at: 2026-12-18T01:08:01Z
+- Census export sha256: `fd289cf869848e0a7e2b26e19ed18df33333a9d8c8f3b82a98774b3057b8df36`
+- Census export generated at: 2026-12-18T02:12:56Z
 - Adapter: build-skill-snapshot-from-export.py 1 — trees staged from primo (the census host), at the paths the census names; verbatim assertions held per skill (name, description byte length, issue lists).
 - Carried verbatim from the prior snapshot, because the census host does not hold repo:Diver (19): `arch-provision`, `arch-system-update`, `aur-malware-scan`, `hyprland-session`, `local-frontend-design`, `local-internal-comms`, `local-mcp-builder`, `local-skill-creator`, `love2d-audio`, `love2d-basics`, `love2d-distribute`, `love2d-graphics`, `love2d-input`, `love2d-physics`, `love2d-platforms`, `love2d-scaffold`, `mature-avatar-pipeline`, `rosenpass-pqc-vpn`, `sprite-sheet-animator`
-- Entries published: 364
-- Directories excluded by the SFW scope filter: 88 (10 named below; 78 on the other lane, counted only)
-- Entries withheld (not well-formed): 2
+- Entries published: 376
+- Directories excluded by the SFW scope filter: 78 (0 named below; 78 on the other lane, counted only)
+- Entries withheld (not well-formed): 0
 - Prior entries removed by naming: 0
 
 ## Method
@@ -32,25 +32,15 @@ by this generator and named below (DESIGN §4.2).
 
 ## Supersession
 
-This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47` (generated 2026-12-14T03:23:07Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47; this snapshot: gunsmith census export sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98). 0 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
+This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47` (generated 2026-12-14T03:23:07Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47; this snapshot: gunsmith census export sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0). 0 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
 
 ## Exclusions (named, per DESIGN §4.2)
 
-- `bloch` — no content_label under metadata: in frontmatter (home: repo:bloch)
-- `meister-build-and-gate` — no content_label under metadata: in frontmatter (home: repo:meister)
-- `meister-genre-packs` — no content_label under metadata: in frontmatter (home: repo:meister)
-- `meister-lane-law` — no content_label under metadata: in frontmatter (home: repo:meister)
-- `meister-tool-surface` — no content_label under metadata: in frontmatter (home: repo:meister)
-- `qxet-integrity` — no content_label under metadata: in frontmatter (home: repo:qxet)
-- `qxet-store` — no content_label under metadata: in frontmatter (home: repo:qxet)
-- `spina-census` — no content_label under metadata: in frontmatter (home: repo:spina)
-- `spina-transcode` — no content_label under metadata: in frontmatter (home: repo:spina)
-- `spina-verify` — no content_label under metadata: in frontmatter (home: repo:spina)
+- None.
 
 ## Entries withheld — not well-formed (named, per DESIGN §4.2)
 
-- `local-motion-grammar-census` — description exceeds 1024 chars (1150)
-- `local-scenario-animation-workflows` — description exceeds 1024 chars (1067)
+- None.
 
 ## Prior entries removed by naming (per DESIGN §4.2)
 
@@ -59,30 +49,30 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 ## Categories
 
 - Agent operations: 13
-- Animation grammar: 5
-- Animation production: 29
+- Animation grammar: 6
+- Animation production: 31
 - Character art and rigging: 12
 - Code frameworks: 26
 - Corpus and research: 10
 - Editor tooling: 6
 - Reverse engineering: 17
 - Firebase: 5
-- Game engines and makers: 24
+- Game engines and makers: 26
 - Game titles: 3
-- MCP servers: 23
+- MCP servers: 35
 - Measurement and gates: 17
 - Media and audio: 8
-- 3D and mesh pipelines: 9
-- Process and craft: 30
-- Publishing and release: 9
+- 3D and mesh pipelines: 8
+- Process and craft: 29
+- Publishing and release: 8
 - Salesforce: 4
 - Security and compliance: 17
 - Studio pipeline: 9
-- Systems administration: 6
+- Systems administration: 4
 - Language style guides: 73
 - Interface design and motion: 9
 
-## No recorded review (355 of 364)
+## No recorded review (367 of 376)
 
 The format check ran on 2026-12-17. These skills have no recorded review of their current text, and their pages say unaudited.
 
@@ -90,6 +80,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `arch-provision` (files not on the census machine, so no file hash or safety scan)
 - `arch-system-update` (files not on the census machine, so no file hash or safety scan)
 - `aur-malware-scan` (files not on the census machine, so no file hash or safety scan)
+- `bloch`
 - `github-personal`
 - `hyprland-session` (files not on the census machine, so no file hash or safety scan)
 - `local-acp-diver`
@@ -239,6 +230,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-model-route-ladder`
 - `local-moonwalk-debug`
 - `local-motion-design`
+- `local-motion-grammar-census`
 - `local-motion-library`
 - `local-muse-linkedin-learning`
 - `local-mvmz-decrypt-rung`
@@ -287,6 +279,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-salvo`
 - `local-sam3rs`
 - `local-scan-wrap`
+- `local-scenario-animation-workflows`
 - `local-screen-contract`
 - `local-sculpt-first`
 - `local-seahawk`
@@ -439,10 +432,19 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `love2d-scaffold` (files not on the census machine, so no file hash or safety scan)
 - `luarocks`
 - `mature-avatar-pipeline` (files not on the census machine, so no file hash or safety scan)
+- `meister-build-and-gate`
+- `meister-genre-packs`
+- `meister-lane-law`
+- `meister-tool-surface`
+- `qxet-integrity`
+- `qxet-store`
 - `rosenpass-pqc-vpn` (files not on the census machine, so no file hash or safety scan)
+- `spina-census`
+- `spina-transcode`
+- `spina-verify`
 - `sprite-sheet-animator` (files not on the census machine, so no file hash or safety scan)
 
-## No demo (273 of 364)
+## No demo (278 of 376)
 
 - `api-and-interface-design`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `arch-provision`: Changes the machine it runs on, so it was not run for a recording.
@@ -575,6 +577,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-model-route-ladder`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `local-moonwalk-debug`: It needs a running service, desktop or device that the recording sandbox doesn't have.
 - `local-motion-design`: Its result is a finished animation. No piece was made with the skill for this page.
+- `local-motion-grammar-census`: Its result is a finished animation. No piece was made with the skill for this page.
 - `local-muse-linkedin-learning`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `local-mvmz-decrypt-rung`: Works on a game's own files, which can't be republished.
 - `local-nanolize-run`: Its test data isn't shipped with the skill, so its script could not run on real input.
@@ -612,6 +615,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-salvo`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
 - `local-sam3rs`: The tool it describes is retired.
 - `local-scan-wrap`: Its script needs a real project, page or photo set to work on, and none was set up for this page.
+- `local-scenario-animation-workflows`: Its result is a finished animation or effect. No piece was made with the skill for this page.
 - `local-screen-contract`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `local-sculpt-first`: Its result is finished art or a rig. Nothing was made with the skill for this page.
 - `local-seahawk`: It needs a running service, desktop or device that the recording sandbox doesn't have.
@@ -677,7 +681,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-tiger-style-voxel`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
 - `local-tiger-style-wgsl`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
 - `local-timeline-semantics`: Its result is a finished animation or effect. No piece was made with the skill for this page.
-- `local-topology-scan`: Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page.
+- `local-topology-scan`: Its result is a finished animation or effect. No piece was made with the skill for this page.
 - `local-twilight`: Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result.
 - `local-underwater-god-rays`: Its result is a finished animation or effect. No piece was made with the skill for this page.
 - `local-uniffi`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
@@ -715,5 +719,8 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `love2d-scaffold`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `luarocks`: Publishes or changes something under a real account, so it was not run for a recording.
 - `mature-avatar-pipeline`: Its result is finished art or a rig. Nothing was made with the skill for this page.
+- `meister-build-and-gate`: It builds and tests a large Rust project, which the recording sandbox does not hold.
+- `meister-genre-packs`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `meister-tool-surface`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `rosenpass-pqc-vpn`: Changes the machine it runs on, so it was not run for a recording.
 - `sprite-sheet-animator`: Its result is a finished animation or effect. No piece was made with the skill for this page.

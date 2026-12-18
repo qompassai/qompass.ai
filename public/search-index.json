@@ -360,6 +360,12 @@
   "kind": "Skill"
  },
  {
+  "title": "bloch (skill)",
+  "url": "/solutions/skills/bloch",
+  "summary": "Generate ranked, budgeted codebase maps for AI agents using the bloch CLI — structure extraction, cross-file reference ranking, session handoff memory, and skill-aware boosting.",
+  "kind": "Skill"
+ },
+ {
   "title": "github-personal (skill)",
   "url": "/solutions/skills/github-personal",
   "summary": "Call the GitHub REST API on the user's personal account: read and write repos, files, PRs, and issues.",
@@ -1296,6 +1302,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-motion-grammar-census (skill)",
+  "url": "/solutions/skills/local-motion-grammar-census",
+  "summary": "Classify and census motion evidence with the typed motion grammar in motion-scene-core's `grammar` module (`motion-grammar/1`): held poses, steps (discrete ticks), continuous curves, expression vectors, whole-model swaps and runtime springs",
+  "kind": "Skill"
+ },
+ {
   "title": "local-motion-library (skill)",
   "url": "/solutions/skills/local-motion-library",
   "summary": "Grow an estate library of measured motion moves from studied reference films and clips, then recombine them into original work: the move-library data model (a move is a name, a technique family, measured parameters, job tags, and full sourc",
@@ -1581,6 +1593,12 @@
   "title": "local-scan-wrap (skill)",
   "url": "/solutions/skills/local-scan-wrap",
   "summary": "Carry a scanned subject into the estate's standard topology: local photogrammetry (Meshroom/AliceVision) from a photo set, then non-rigid wrapping of a factory standard-topology basemesh onto the scan (NICP with Laplacian-smoothed displacem",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-scenario-animation-workflows (skill)",
+  "url": "/solutions/skills/local-scenario-animation-workflows",
+  "summary": "Clean-room animation-workflow families adapted from an expert-tool skill collection: a lead-plus-specialists pattern for Blender animation work (stepped blocking with pillars, late and partial splining, handle types as timing decisions, lip",
   "kind": "Skill"
  },
  {
@@ -2508,9 +2526,63 @@
   "kind": "Skill"
  },
  {
+  "title": "meister-build-and-gate (skill)",
+  "url": "/solutions/skills/meister-build-and-gate",
+  "summary": "Build and gate meister on primo: the cargo discipline (env, build lock, nice), the gate sequence (fmt, strict clippy, the full test split), theodolite copy-route LSP validation for this tree, and SCIP index regeneration. Use when compiling ",
+  "kind": "Skill"
+ },
+ {
+  "title": "meister-genre-packs (skill)",
+  "url": "/solutions/skills/meister-genre-packs",
+  "summary": "Meister's genre categories and packs: the thirteen standalone categories, what a category pack is (specialised authoring verbs, media profile, systems templates, playtest generators, gate set), pack selection at project birth, the worked-ex",
+  "kind": "Skill"
+ },
+ {
+  "title": "meister-lane-law (skill)",
+  "url": "/solutions/skills/meister-lane-law",
+  "summary": "Meister's lane law: born-classified records (origin_lane qompass, content_label sfw, evidence from birth), the live lane gate and its typed refusals (lane_mismatch, lane_unclassified), fail-closed intake, and what never crosses lanes. Use w",
+  "kind": "Skill"
+ },
+ {
+  "title": "meister-tool-surface (skill)",
+  "url": "/solutions/skills/meister-tool-surface",
+  "summary": "Tiger Style MCP rules for meister's tool surface: adding a tool, changing a schema, or promoting a seam to a real handler at its rung. Covers schema completeness (explicit properties, always), output schemas, annotations from birth, the EFL",
+  "kind": "Skill"
+ },
+ {
+  "title": "qxet-integrity (skill)",
+  "url": "/solutions/skills/qxet-integrity",
+  "summary": "Verify a qxet store's integrity and collect its garbage — via the qxet-serve MCP tools store_verify, store_gc, and selftest (or the qxet CLI). Use when a store may be corrupt, before trusting artifacts read from it, when reclaiming space fr",
+  "kind": "Skill"
+ },
+ {
+  "title": "qxet-store (skill)",
+  "url": "/solutions/skills/qxet-store",
+  "summary": "Store, retrieve, and list large binary artifacts with the qxet content-addressed store — via the qxet-serve MCP tools (store_init, store_put, store_get, store_list) or the qxet CLI. Use when you need to stash a model, dataset, or checkpoint",
+  "kind": "Skill"
+ },
+ {
   "title": "rosenpass-pqc-vpn (skill)",
   "url": "/solutions/skills/rosenpass-pqc-vpn",
   "summary": "Post-quantum-secure WireGuard tunnel setup with Rosenpass. Adds a post-quantum key exchange in front of WireGuard so a future quantum computer cannot retroactively break recorded handshakes (harvest-now-decrypt-later). Covers: installing ro",
+  "kind": "Skill"
+ },
+ {
+  "title": "spina-census (skill)",
+  "url": "/solutions/skills/spina-census",
+  "summary": "Census and inspect Spine skeleton files (.skel binary or .json) with the spina MCP server — per-file read census (counts, version, sha256, animation names) and full structural inspection (bones, slots, skins, attachments, constraints, per-a",
+  "kind": "Skill"
+ },
+ {
+  "title": "spina-transcode (skill)",
+  "url": "/solutions/skills/spina-transcode",
+  "summary": "Transcode a Spine skeleton file (.skel binary or .json, versions 3.6–4.3) into the estate rig format plus torogao-motion-clip/2 clips with the spina MCP server's transcode tool. Use when a Spine animation must become estate rig/clip artefac",
+  "kind": "Skill"
+ },
+ {
+  "title": "spina-verify (skill)",
+  "url": "/solutions/skills/spina-verify",
+  "summary": "Verify Spine skeleton reads with the spina MCP server — per-animation FK/deform/bake agreement checks (verify), independent-oracle bone-name comparison (oracle), gate_compare scoring of a transcode tree against Spine-editor exports (compare",
   "kind": "Skill"
  },
  {

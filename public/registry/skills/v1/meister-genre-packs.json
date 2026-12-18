@@ -1,0 +1,104 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T02:12:56Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0"
+  },
+  "entry": {
+    "name": "meister-genre-packs",
+    "dir_name": "meister-genre-packs",
+    "home": "repo:meister",
+    "description": "Meister's genre categories and packs: the thirteen standalone categories, what a category pack is (specialised authoring verbs, media profile, systems templates, playtest generators, gate set), pack selection at project birth, the worked-example rule, and the teaching layer as the Educational category's cross-genre export. Use when scaffolding a project, selecting or adopting a genre pack, adding a pack, or reasoning about genre coverage.",
+    "version": "e76c939d554d",
+    "content_sha256": "e76c939d554db461a1aa479a73c3a13991adf72d8aaf2a4a91a2ac930a5af620",
+    "token_cost": {
+      "body": 851,
+      "references": 0,
+      "total": 851
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "e76c939d554db461a1aa479a73c3a13991adf72d8aaf2a4a91a2ac930a5af620",
+        "snapshot_date": "2026-12-18T02:12:56Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "The thirteen categories. Action · Adventure · Educational · Fighting · Narrative / visual novel · Platformer · Puzzle · Rhythm · Roguelike · Role Playing · Shooter · Simulation ·…",
+          "What a pack is. A category pack is a named, versioned bundle: the authoring verbs (tool groups 3–5 specialised), the media profile (which lumen formats, at what budgets), the…",
+          "The worked-example rule. A pack is only real when a worked example of record has been produced end to end through it, with conformance records the Owner has gated.",
+          "Research discipline behind the packs. Each category's studied exemplars are recorded in the README with engine and art-tool layers kept separate; a tool is claimed for an exemplar…",
+          "The teaching layer. Not a genre: the Educational category's exportable layer, which any pack can carry — curriculum as canon records, lessons embedded as mechanics (the top tier…",
+          "Production pipelines. A pack is data and emitters, not code forks — and as of M2 (2026-11-30) the Narrative / visual novel pack carries the estate's first production pipeline…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4595778ad4e46279fc5b42f22411032e187f0991638e573b8d229e9f13decf90",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}
