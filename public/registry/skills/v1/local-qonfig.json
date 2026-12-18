@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-qonfig",
     "dir_name": "local-qonfig",
     "home": "custom-skills",
     "description": "Use qonfig, the estate's dotfile manager (Rust port): parse, validate, plan, and apply link/clean/create/shell configs in YAML, JSON, or JSONC via its CLI, MCP server (modern era only), or A2A face; view a config as a 3D scene in its TUI. Use when working with qonfig configs, previewing or applying dotfile changes, or wiring qonfig into fleet tooling.",
-    "version": "f52e918a15af",
-    "content_sha256": "f52e918a15af49bacd18351e99ef0a4c714359e2f959779e6ad580be09789cce",
+    "version": "ddd5f5bcbaaf",
+    "content_sha256": "ddd5f5bcbaaf6e3a4a3fd7cf7dd499fa5b34cb1f431512fa715a4cb4205fcb08",
     "token_cost": {
       "body": 666,
       "references": 0,
@@ -34,8 +34,81 @@
     "history": [
       {
         "version": "f52e918a15af49bacd18351e99ef0a4c714359e2f959779e6ad580be09789cce",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "ddd5f5bcbaaf6e3a4a3fd7cf7dd499fa5b34cb1f431512fa715a4cb4205fcb08",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "systems-admin",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Faces",
+          "Discipline",
+          "The 3D view. qonfig tui -c FILE renders the config as a 3D graph (directive layers in depth, link edges source → destination) in 24-bit colour."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "546ced09834c9c31cee5b41b0ca3fd523db02b9d6b66c067b4e60320230a8f72",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-qonfig.gif",
+        "poster": "local-qonfig.webp",
+        "bytes": 13723,
+        "sha256": "65c9acc7c53dbb0f6b4977b182e8997f0e7dd289a29008c2d73f5222d16481a8",
+        "seconds": 3.8,
+        "recorded": "2026-12-17",
+        "caption": "qonfig's self-test: a plan, an apply and a refused shell step in a throwaway home.",
+        "network": false
+      }
+    }
   }
 }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-starlark",
     "dir_name": "local-tiger-style-starlark",
     "home": "custom-skills",
     "description": "Write or review Starlark (.bzl, BUILD, WORKSPACE, MODULE.bazel) in the Owner's Tiger Style: safety-first standard for a deterministic, hermetic configuration language - explicit load graphs, bounded evaluation, and fail-fast contracts. Use when writing, regenerating, refactoring, reviewing, or debugging Starlark - especially Bazel build logic, macros, and rules. Toolchain pairing: bzl and starlark language servers (both catalogued in Diver) for LSP, buildifier for formatting and linting; no DAP applies - Starlark is an evaluation language, not a debuggable process. Covers spec-vs-Bazel dialect discipline (32-bit ints, no floats, no recursion), frozen globals and load-time mutation rules, fail() as the only error channel, depset/provider layering as Bazel API (not language), deterministic evaluation, and half-adversarial tests (buildifier lint-clean plus starlark-rust eval smoke with negative cases). Trigger keywords: buildifier, bazel, depset, fail(), load(), frozen, MODULE.bazel, .bzl macro, hermetic.",
-    "version": "9895c6d04db4",
-    "content_sha256": "9895c6d04db4eae64fe8a57a8ea2f8ffdff5e48909ae646c0d2ec75a35cf668a",
+    "version": "28b2b32edc42",
+    "content_sha256": "28b2b32edc4269d5dd1336b06c3fd8c66bb57284e006d8e624619d460f113815",
     "token_cost": {
       "body": 1413,
-      "references": 10516,
-      "total": 11929
+      "references": 9107,
+      "total": 10520
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,76 @@
     },
     "history": [
       {
-        "version": "4f63e402470fc6b86b17fdd8484293454b73b43530388f349b3861fdda14a8c6",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "fdd572e09e171a1cb43a60e81afff5d42203e7ba21db5d00b5d0e00d0ccac299",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "9895c6d04db4eae64fe8a57a8ea2f8ffdff5e48909ae646c0d2ec75a35cf668a",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "28b2b32edc4269d5dd1336b06c3fd8c66bb57284e006d8e624619d460f113815",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Name the dialect before writing: the Starlark spec (arbitrary-precision ints, floats exist) or Bazel's dialect (32-bit ints, no floats, no sets) — and which files (BUILD vs .bzl)…",
+          "Lay the file out: module docstring, load()s (top of file, always), constants, private helpers (_name), public functions and macros, rule definitions last.",
+          "State the contract in docstrings with Args:/Returns: sections — buildifier's docstring lints require them, and they are the only interface documentation a macro's callers get.",
+          "Validate inputs at the boundary and fail() with a prefixed message on violation.",
+          "Gate: buildifier format-check, buildifier lint (-warnings all clean), and an evaluation smoke test (starlark-rust or a real Bazel run) including the negative cases, before the…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "57e07ef4f8d4d9b7d24bfb95a15641d2fb8bd19b3413f0efd0ae285c83a2bcb2",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

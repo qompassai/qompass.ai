@@ -1,0 +1,118 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-mcp-tool-annotations",
+    "dir_name": "local-mcp-tool-annotations",
+    "home": "custom-skills",
+    "description": "Profile and cure MCP tool annotations on estate MCP servers: the four hints (readOnlyHint, destructiveHint, idempotentHint, openWorldHint) with their spec meanings and defaults when omitted (readOnly false, destructive true, idempotent false, openWorld true — so an unannotated pure read presents as a destructive open-world write), deriving each tool's true profile from its handler (filesystem writes and overwrites, network reach, repeat-call effects), the fleet failure shapes (blanket write profiles marking deletes non-destructive, posture formulas whose idempotent rule degenerates, read-only tools that write), and the standing caveat that annotations are hints, never guarantees. Use when annotating MCP tools, auditing or curing a server's annotation profile, writing a capability doc's §3 table, or reviewing tools/list annotation output. Trigger keywords: annotate MCP tools, tool annotations, readOnlyHint, destructiveHint, idempotentHint, openWorldHint, ToolAnnotations, annotation profile, spec defaults.",
+    "version": "093b769a7349",
+    "content_sha256": "093b769a7349195e29c47204a56a4225edc98d90b4f5941eb38fe1ec61629040",
+    "token_cost": {
+      "body": 2913,
+      "references": 1304,
+      "total": 4217
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "independent",
+        "supporting-families": "3",
+        "maturity": "corroborated"
+      }
+    },
+    "history": [
+      {
+        "version": "093b769a7349195e29c47204a56a4225edc98d90b4f5941eb38fe1ec61629040",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Get the surface: live tools/list (or source-derived, labelled as such) with current annotations, defaults expanded — write \"unset → default X\", never just \"unset\".",
+          "For each tool, read the handler; answer the four questions in order, one justification sentence per tool citing the code behaviour (the capability-doc §3 table's shape: tool, four…",
+          "Match the server against references/fleet-failure-shapes.md before concluding — the shapes repeat.",
+          "Cure in code: explicit four-hint annotation per tool; helpers only where the per-tool check passed for every member.",
+          "Re-probe live and diff served annotations against the profiled table; run gunsmith/bespoke verify where the wave's discipline calls for it.",
+          "Record the counts and every changed value (old → new) in the server's capability doc §3 / lane record — a cure without the per-tool justifications is unverifiable later."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9fca5e901629ef9a9f10bd51093168198d919c48893f7db5d3aca86485a9d92c",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:83",
+            "text": "indistinguishable from `broadside_deploy` (an `rsync --delete` to"
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:83",
+            "text": "indistinguishable from `broadside_deploy` (an `rsync --delete` to"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-mcp-tool-annotations.gif",
+        "poster": "local-mcp-tool-annotations.webp",
+        "bytes": 16076,
+        "sha256": "7fbb2d22d4c033f905fc615d517eb23904ef5154f0bd1eaea06df9b9053adf9a",
+        "seconds": 7.0,
+        "recorded": "2026-12-17",
+        "caption": "The annotations a live server declares for each tool.",
+        "network": false
+      }
+    }
+  }
+}

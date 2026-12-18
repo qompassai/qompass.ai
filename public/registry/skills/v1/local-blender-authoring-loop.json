@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-blender-authoring-loop",
+    "dir_name": "local-blender-authoring-loop",
+    "home": "custom-skills",
+    "description": "Drive one character artefact through the estate's Blender pipeline end to end: intake census of the mesh, the producing lane's correction applied by hash, measured joints and deterministic capsule-field weights, a rotation-from-rest battery on a trustworthy harness, studio QA renders (Cycles CPU / F3D routes), export census, and a bounded iteration loop that STOPS at the identity/eye gate — the loop never self-approves. Use when taking a TRELLIS or sculpted character mesh to a gated, rigged candidate in Blender, or when running the Prima-proven authoring loop on a new character artefact.",
+    "version": "75dd4e8cef23",
+    "content_sha256": "75dd4e8cef2319d12b1ee5a862ba9b2c2e647435047c1b1ce0dc71aba556f24a",
+    "token_cost": {
+      "body": 2728,
+      "references": 0,
+      "total": 2728
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "75dd4e8cef2319d12b1ee5a862ba9b2c2e647435047c1b1ce0dc71aba556f24a",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "character-art-rigging",
+        "secondary": [
+          "animation-production"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Plan before building. From renders of the source mesh, write the edge-flow plan first: the defining loops of the key features (rings around eyes and mouth, loops around shoulders…",
+          "Build one region per round, one element per step.",
+          "No auto-retopology in this sub-loop. No automatic remesher, voxel or quad remesh, or shrinkwrapped remesh copy produces the shipped topology — not directly, and not through a…",
+          "Independent critic plus a metric gate, every round.",
+          "Process is judged before geometry. The critic reads the round's build log first: a step that placed a large patch, a uniform grid laid over a region ignoring the plan's loops, a…",
+          "Deformation readiness is the point. Loops land where the mesh must bend: concentric loops in deformation areas, poles few and in low-deformation spots, no spirals, zig-zags…",
+          "Export closes the sub-loop in all exits — accepted, rounds exhausted, or stopped early: the retopologised mesh plus a result record (rounds used, accepted or not, score, face…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "ac72c20404b42b397e06b67708b715fba117a68c47062cb48f2c9b6933370fcd",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Provenance. Adapted clean-room from AidenZhao/QuadLoom (github.com/AidenZhao/QuadLoom, MIT, © 2026 QuadLoom contributors; seat read 2026-12-16, LICENSE verified MIT from the…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 7,
+          "fail": 3,
+          "skip": 1,
+          "failed": [
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
+      }
+    }
+  }
+}

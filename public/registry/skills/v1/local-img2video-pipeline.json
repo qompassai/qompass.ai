@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-img2video-pipeline",
     "dir_name": "local-img2video-pipeline",
     "home": "custom-skills",
     "description": "Produce short anime-style clips the way Sky's \"Zucker Wars\" was made: styled stills first, image-to-video second, disciplined finishing third, across paid APIs, free tiers, and local models, with the provider chosen per shot instead of by habit.",
-    "version": "9f45eb326a5b",
-    "content_sha256": "9f45eb326a5ba8b200aae8ea9f9432958f3604ec99bc481d9f28f9c0370a3288",
+    "version": "e404542ea5e1",
+    "content_sha256": "e404542ea5e1cb6959707a02c00d61263adda231ab1945c4a7bd272be99f1951",
     "token_cost": {
       "body": 2351,
       "references": 6556,
@@ -33,13 +33,91 @@
     },
     "history": [
       {
-        "version": "7f13099c800cc59c8065404fa2067ac9119afa2b4d8c9c0cd1a4ed8c3bc574df",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "9f45eb326a5ba8b200aae8ea9f9432958f3604ec99bc481d9f28f9c0370a3288",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "9f45eb326a5ba8b200aae8ea9f9432958f3604ec99bc481d9f28f9c0370a3288",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "e404542ea5e1cb6959707a02c00d61263adda231ab1945c4a7bd272be99f1951",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "media-generation",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Dry-run before any paid submission. A real run spends the Owner's money; the dry run is free and shows exactly what will be sent.",
+          "Keys fail closed. Never work around a missing key, never print one, never write one to a file.",
+          "Prices are volatile. references/cost-ledger.md is dated 2026-10-12; re-verify a row against its source before any run over ~$5, and update the ledger's date when you do.",
+          "\"Free\" is usually a signup grant or a watermark.",
+          "Local claims are hardware claims. Both GPUs are present on primo: RTX 4070 Laptop 8 GiB and RTX A6000 46 GiB (Dec-1 records run live work on the A6000 — GEN-REPRO live seat smoke…",
+          "Non-determinism is the API routes' nature.",
+          "Watermarks and licenses are part of the deliverable.",
+          "Adopted local lanes (Owner ruling 2026-10-26, on the H3-parity Phase 2 evidence in ~/workspace/minimax-h3-parity-20261026/)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e98fb9daaf539bb3ea0f37baf72d4bd55e8492cd4ca5971b7aa66f0b3486d402",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 4,
+            "at": "bin/assemble_clips.py:75",
+            "text": "proc = subprocess.run("
+          },
+          "credentials": {
+            "found": true,
+            "count": 20,
+            "at": "SKILL.md:42",
+            "text": "Every script's `--dry-run` prints the exact request (credentials"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-img2video-pipeline.gif",
+        "poster": "local-img2video-pipeline.webp",
+        "bytes": 15931,
+        "sha256": "8f3905bb189a448f42d3bab9ce70058784843555aa620da0c41c831a7328f99b",
+        "seconds": 5.0,
+        "recorded": "2026-12-17",
+        "caption": "A dry run: the request the pipeline would send. Nothing is generated.",
+        "network": false
+      }
+    }
   }
 }

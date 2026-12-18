@@ -1,0 +1,68 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "rosenpass-pqc-vpn",
+    "dir_name": "rosenpass-pqc-vpn",
+    "home": "repo:Diver",
+    "description": "Post-quantum-secure WireGuard tunnel setup with Rosenpass. Adds a post-quantum key exchange in front of WireGuard so a future quantum computer cannot retroactively break recorded handshakes (harvest-now-decrypt-later). Covers: installing rosenpass and wireguard-tools, generating a Rosenpass public/secret keypair with `rosenpass gen-keys`, writing the TOML config with [[peers]] entries (peer public_key, endpoint host:9999, key_out, exchange_command feeding the exchanged PSK into `wg set wg0 ... preshared-key /dev/stdin`), and running the daemon with `rosenpass exchange-config`. Use when the user asks for a \"post-quantum VPN\", \"rosenpass wireguard\", \"quantum-safe tunnel\", \"harden wireguard against quantum\", or mentions rpconf.sh, qompass.yml, or Rosenpass PSK exchange.",
+    "version": "d4d903abbc7b",
+    "content_sha256": "d4d903abbc7b2261b8cb9526fd2be823f8b0f7c74d0e3d3fea3b665947d23974",
+    "token_cost": {
+      "body": 2176,
+      "references": 0,
+      "total": 2176
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "d4d903abbc7b2261b8cb9526fd2be823f8b0f7c74d0e3d3fea3b665947d23974",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "none",
+        "items": []
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-14",
+        "skill_md_sha256": null,
+        "provenance": null,
+        "flags": null,
+        "adapt": null,
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Changes the machine it runs on, so it was not run for a recording."
+      }
+    }
+  }
+}

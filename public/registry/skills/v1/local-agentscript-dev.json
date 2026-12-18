@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-agentscript-dev",
     "dir_name": "local-agentscript-dev",
     "home": "custom-skills",
     "description": "Author and test Salesforce Agentforce agents written in AgentScript (.agent files) from the terminal and the Owner's Neovim: structure an agent as topics, actions, and variables; keep the script in an SFDX project's aiAuthoringBundles; preview conversations with `sf agent preview`; deploy and iterate against a Trailhead Playground or Agentforce dev org. Use when the user asks to \"write an agent\", \"edit this .agent file\", \"add a topic/action to the agent\", \"test the agent\", or is working Agentforce/Agentblazer modules that involve AgentScript. Companion to sf-org-workflows (org/deploy plumbing) and apex-dev (Apex actions).",
-    "version": "617bf02629bb",
-    "content_sha256": "617bf02629bbeb2ca7dab970b05aec86aec09e38d3f218a2a58b5262ea40fd92",
+    "version": "8291aa04144a",
+    "content_sha256": "8291aa04144a205b7305f83e581759eb3f6fc8fb2bde71958d7f89c575b0a4af",
     "token_cost": {
       "body": 1464,
       "references": 0,
@@ -33,13 +33,86 @@
     },
     "history": [
       {
-        "version": "c813d644bb597e01b884e92c599d8ea1b35eb809eabd9fc0b8cf3735cb34cd85",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "617bf02629bbeb2ca7dab970b05aec86aec09e38d3f218a2a58b5262ea40fd92",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "617bf02629bbeb2ca7dab970b05aec86aec09e38d3f218a2a58b5262ea40fd92",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "8291aa04144a205b7305f83e581759eb3f6fc8fb2bde71958d7f89c575b0a4af",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "salesforce",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Edit the .agent file in Neovim. Keep one topic per file section, actions named for what they do (get_order_status, not action1).",
+          "Validate, then publish the bundle — the verified route of record for this CLI generation (sf 2.159.7, verified live on primo 2026-12-01; see…",
+          "Preview the conversation. Two targets, two different flags (sf 2.159.7 sf agent preview --help; there is no --agent-api-name flag — an earlier version of this skill named one and…",
+          "Test systematically when the org supports agent tests: author utterance/expected-topic/expected-action cases and run them through the agent testing commands (sf agent test ...",
+          "Actions in Apex are ordinary Apex: write and test them with the apex-dev loop, then bind them in the script.",
+          "Record and park (Trailhead context): update the module status file with what was deployed/previewed; agent activation and any graded steps remain the Owner's, as with every module."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "f6eb3302b44cfefea40ed9ae655a3e39f1325d5e699fbf2758fba0d3727c39c4",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 9,
+            "at": "SKILL.md:4",
+            "text": "Author and test Salesforce Agentforce agents written in AgentScript (.agent files) from the terminal and the Owner's…"
+          },
+          "shell": {
+            "found": true,
+            "count": 10,
+            "at": "SKILL.md:4",
+            "text": "Author and test Salesforce Agentforce agents written in AgentScript (.agent files) from the terminal and the Owner's…"
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:118",
+            "text": "- **Credentials and connected apps** for agent authentication are"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
+      }
+    }
   }
 }

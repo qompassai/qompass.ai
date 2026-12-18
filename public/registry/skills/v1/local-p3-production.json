@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-p3-production",
     "dir_name": "local-p3-production",
     "home": "custom-skills",
     "description": "Run an estate production unit — a goal, tracked item, lane, or adoption — with the micro.P3.express discipline adapted to estate machinery: name the decider and the hats before work starts, state explicit done-criteria on a unit card BEFORE execution, work in a short cycle with a peer-reviewed go/no-go at each cycle start, close deliverables only against their stated criteria with gate records as evidence, and finish with an explicit closure act that says what shipped, what was culled, and what was banked. Use when starting, scoping, reviewing, or closing any production unit for NTRanch/Qompass titles or estate tooling: opening a lane, running a decision walk item, closing a tranche, or writing up a completed unit. Names and tightens the existing goal/tracked-item/gate machinery; replaces nothing and adds no bookkeeping beyond the unit card.",
-    "version": "b94c22d04cdb",
-    "content_sha256": "b94c22d04cdbce42d63c9bf6199607ee6165fb9d4b27ec235b6271eed1ce58be",
+    "version": "91d291ea0acf",
+    "content_sha256": "91d291ea0acf0ba4f637955914a7ff71f564faa55d6fd125f8e64ad07da694f6",
     "token_cost": {
       "body": 2421,
       "references": 1861,
@@ -33,13 +33,72 @@
     },
     "history": [
       {
-        "version": "754b20d0a20d63c86d4b60b358e5c555b99fa2a0e1f8e35274634e2f29bf2f20",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "b94c22d04cdbce42d63c9bf6199607ee6165fb9d4b27ec235b6271eed1ce58be",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "b94c22d04cdbce42d63c9bf6199607ee6165fb9d4b27ec235b6271eed1ce58be",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "91d291ea0acf0ba4f637955914a7ff71f564faa55d6fd125f8e64ad07da694f6",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Shipped — each done-criterion, marked met, with its evidence pointer (gate result, file, hash, verdict).",
+          "Culled — scope deliberately not done: ruled down, failed its gate, or superseded.",
+          "Banked — work product that did not ship but is kept with a named future use: a seat, a shape, a contingent candidate with its trigger."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "45ce0d42c1a544d8615e3d8c24b89cad3e0a4b65a629c6c01f1a281d8c371900",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 7,
+          "fail": 3,
+          "skip": 1,
+          "failed": [
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-mcp-contract-testing",
     "dir_name": "local-mcp-contract-testing",
     "home": "custom-skills",
     "description": "Validate an MCP server's tool surface as a contract: probe the live server, diff its tools/list against the declared surface (server.json, registry record, census entry), check declared-vs-detected access, and grade the release on a stated basis. Use when a server is built, released, published, or suspected of drift; when the conformance census is updated; or when a downstream failure smells like a schema problem. Do NOT use for general code review or for probing third-party servers we do not operate.",
-    "version": "9861b407357a",
-    "content_sha256": "9861b407357a3f33e3da0d0a1a5928188d0c85bbc1bb76e3fb65af2f4f85d5ba",
+    "version": "096d86924a7e",
+    "content_sha256": "096d86924a7e6d156347cb8428dec797341e91f7fd06bea0a364b6435d4add42",
     "token_cost": {
       "body": 1215,
       "references": 0,
@@ -34,8 +34,88 @@
     "history": [
       {
         "version": "9861b407357a3f33e3da0d0a1a5928188d0c85bbc1bb76e3fb65af2f4f85d5ba",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "096d86924a7e6d156347cb8428dec797341e91f7fd06bea0a364b6435d4add42",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Pin the declaration. Record what the server declares: server.json / registry record (name, version, tool list), census entry, and the Basis the entry currently claims.",
+          "Probe the modern era only. Launch the server and probe with the official MCP Inspector CLI under the modern protocol pin (2026-07-28).",
+          "Strict schema validation. Run schema checks under --strict.",
+          "Drift diff. Diff live tools/list against the declaration: names, counts, schemas, resources.",
+          "Declared-vs-detected access. For each tool, compare declared access (annotations such as readOnlyHint / destructiveHint, and the census's account of the tool) against detected…",
+          "Grade on a basis, per release. Assign the census Basis label the evidence earned — live-probed, source-read, or declared-only (per the SERVERS.md conventions) — and record…",
+          "Report. Per server: negotiated era (modern-only, or the failure shape found), tool count (from the diff tool), strict-validation result, drift list, access findings, Basis."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "674418ff78325d0aa9ed5156b579a3e0a43c84c002f973779a455adf5972a0df",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:97",
+            "text": "- A probe that would need a credential the brief does not name: stop,"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-mcp-contract-testing.gif",
+        "poster": "local-mcp-contract-testing.webp",
+        "bytes": 15491,
+        "sha256": "c705554dc866f73fe6a8fb2e61bfd673f3a88eeb390968336df78e9e748a2eab",
+        "seconds": 6.2,
+        "recorded": "2026-12-17",
+        "caption": "Two contract cases against a live server: an unknown tool and a wrong argument must both be refused.",
+        "network": false
+      }
+    }
   }
 }

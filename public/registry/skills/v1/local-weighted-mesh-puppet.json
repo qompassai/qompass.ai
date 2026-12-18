@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-weighted-mesh-puppet",
     "dir_name": "local-weighted-mesh-puppet",
     "home": "custom-skills",
     "description": "Author animation in the weighted-mesh 2D skeletal puppet grammar — the Spine-class portrait/dialogue puppet: every body piece a separate weighted mesh on one atlas page, expression as pre-drawn face part-sets swapped over a shared base, the idle as one strict commensurate cycle of small rotations distributed across the body chain plus per-bone breathing scale, blinks baked as eye-bone scale pulses into the long idle only, and reactions as named animations over the same body cycle — on the estate route with grammar-timed face transitions, not a t=0 swap (see §5). Reference implementation measured from Elven Watcher's Elf_Queen (Spine 4.1, 122 bones). Use when building or animating a 2D puppet character for dialogue/portrait scenes in SFW or NSFW workflows, and when mapping this grammar onto torogao's puppet route, torogao-motion-clip/2, and torogao-facecurves/1. Trigger keywords: weighted-mesh puppet, Spine-class puppet, portrait puppet, dialogue puppet, part-set face, baked blink, attachment swap.",
-    "version": "235fbdaf3dea",
-    "content_sha256": "235fbdaf3deada8b1d4c1645336b86857583f654dddc8b1698f6f3bc449c061e",
+    "version": "296515a19548",
+    "content_sha256": "296515a19548a430f3be5ef0218008debf5bd4bb95770169c819d3556c9e5c25",
     "token_cost": {
       "body": 5711,
       "references": 2825,
@@ -34,8 +34,72 @@
     "history": [
       {
         "version": "235fbdaf3deada8b1d4c1645336b86857583f654dddc8b1698f6f3bc449c061e",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "296515a19548a430f3be5ef0218008debf5bd4bb95770169c819d3556c9e5c25",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-grammar",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "ADMITTED_CLIPS gating. The performer references only clips in its ADMITTED_CLIPS set; a non-admitted clip is refused by name — battle T1's G3 refusal battery trips on exactly this…",
+          "CANON_PIN re-derivation on admission. Admitting a clip re-derives the canon pin over the admitted set: the INT-III restage admitted two clips, the set went 12 → 14, and the new…",
+          "Tamper control. One mutated byte in a frozen clip's bytes refuses admission (G-I1's planted control, EMULATION-RESTAGE §3) — a freeze hash that cannot refuse a tampered clip is…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "84f4bec86844a6b40fe9f99a41bd9ecbc0ff8b15ba86e1f0eff19473c36c2b65",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Clean-room: measured grammar and method only.",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 4,
+          "skip": 4,
+          "failed": [
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation. No piece was made with the skill for this page."
+      }
+    }
   }
 }

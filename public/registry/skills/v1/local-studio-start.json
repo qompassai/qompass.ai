@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-studio-start",
     "dir_name": "local-studio-start",
     "home": "custom-skills",
     "description": "Detect where a game project stands in the studio pipeline and onboard it if it is not set up yet. Reads the project's pipeline catalog, resolved project config, gate registry, and state file, verifies the artifacts on disk against the catalog, and reports the current phase, what exists, what is missing, and the next step. Use when starting or resuming studio work on a game (\"where are we on Strobe\", \"start the studio workflow\", \"resume the game project\"), after a context reset or compaction, or before running any other studio skill on an unfamiliar project. Do NOT use for day-to-day story work on a project whose stage was detected this session.",
-    "version": "5e4ab4d9ee0e",
-    "content_sha256": "5e4ab4d9ee0ed17abb3cd2e97bdd5c0c0ac82765ece4272a2a00ced91a63ffc7",
+    "version": "af797dd9954e",
+    "content_sha256": "af797dd9954ef15ec3d61cc8468042667168775369bf1eab8ac97e750c6c271d",
     "token_cost": {
       "body": 950,
       "references": 2019,
@@ -33,13 +33,79 @@
     },
     "history": [
       {
-        "version": "d38ab79bfc26478b3f08f6a318c431a4f2c039fa24ad4a3796d7d71934257e16",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "5e4ab4d9ee0ed17abb3cd2e97bdd5c0c0ac82765ece4272a2a00ced91a63ffc7",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "5e4ab4d9ee0ed17abb3cd2e97bdd5c0c0ac82765ece4272a2a00ced91a63ffc7",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "af797dd9954ef15ec3d61cc8468042667168775369bf1eab8ac97e750c6c271d",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "studio-pipeline",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Resolve config once. Load the project config with its local override layer; read the process weight (default: lean — deterministic checks plus phase gates).",
+          "Read the state file first. It holds the recorded phase, story status, and decision log. Treat every claim in it as a hypothesis to verify in step 3.",
+          "Census the artifacts. For each phase in the catalog — concept, systems-design, technical-setup, pre-production, production, polish, release — run the step artifact checks…",
+          "Determine the current phase. The current phase is the earliest phase with a required artifact missing or incomplete.",
+          "Run registry-intact on the gate registry (ids present, unique, definitions reachable, nothing silently renumbered).",
+          "Report. Current phase; per-phase exists/missing list; any state-file-vs-disk discrepancies (disk wins; record the correction); blockers; and exactly one recommended next step…",
+          "Stamp the state file with the detection result (phase, date, census summary). This is the only write a detection run makes."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "64b78d630a08dba4f7c427b29307f44f1a271743fdea2a6302ed471564f41a52",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

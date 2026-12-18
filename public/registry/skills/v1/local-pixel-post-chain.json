@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-pixel-post-chain",
+    "dir_name": "local-pixel-post-chain",
+    "home": "custom-skills",
+    "description": "Specify a 2D/pixel post-processing chain as event-driven data for the estate's 2D render surfaces: shockwave ripples with a ripple history buffer, lens bends, chromatic aberration with event kicks, bloom from a bright pass plus an emissive layer, a light map for pixel art, heat haze, wet-floor shimmer, dithered fog and effect alpha, and a closing grade/vignette/grain/flash/fade stage — every effect kicked by named events and decayed in a fixed-step deterministic loop. Trigger when the Owner asks for post processing on a 2D or pixel-art surface, a ripple or distortion on hit or selection, bloom or a light map for pixel art, heat haze, wet-floor shimmer, dithered fog, or wants a scene's post effects written down as a record instead of tuned live in a renderer.",
+    "version": "9d0b5c8f6295",
+    "content_sha256": "9d0b5c8f62951c3f8b79043c964fb313c07388d0fce14871ffe3bc21da39b8e6",
+    "token_cost": {
+      "body": 5831,
+      "references": 0,
+      "total": 5831
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "9d0b5c8f62951c3f8b79043c964fb313c07388d0fce14871ffe3bc21da39b8e6",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "OE-1b fence — the flash stage and every luminance kick are bounded and slow, never strobing (D-785).",
+          "Determinism is not negotiable. Decay, offsets, grain, and flicker are functions of the step index and the record seed.",
+          "The HUD is exempt. No displacement, no aberration split, no grade, no grain.",
+          "Dither lives on the layer's own grid. Ordered-dither cells are the owning layer's texels, computed in displaced lookup space.",
+          "Bloom is authored, not found. Keep the threshold high and draw glow deliberately into the emissive layer.",
+          "Guard the degenerate cases in the renderer, once.",
+          "Player settings scale, never rewire. Aberration, bloom, grain, and fog each expose an off / reduced / full scale applied to the record value at consumption time; a reduced-flash…",
+          "A bypass view is mandatory kit. Every consumer of a chain record can render the raw layers with the chain disabled, and every tuning change is judged against that bypass —…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "6634b3f62204a67f7508b91b31296998026baee79a425a2075b249bc4b9591b6",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 6,
+          "fail": 3,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

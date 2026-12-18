@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-nginx",
     "dir_name": "local-tiger-style-nginx",
     "home": "custom-skills",
     "description": "Write or review nginx configuration in the Owner's Tiger Style: safety-first standard treating nginx.conf as a declarative program with explicit matching order, bounded workers and buffers, and deny-by-default exposure. Use when writing, regenerating, reviewing, or debugging nginx configuration - especially reverse proxies, static serving, and TLS termination. Toolchain pairing: nginx for LSP (per Diver's LANG_TODO tracker), nginxfmt for formatting (Diver catalogues nginxfmt for the nginx filetype), no linter is catalogued for nginx in Diver and the server's own nginx -t is the gate; no DAP - a configuration language has no debugger. Covers context and inheritance discipline (including the array-directive trap), location matching order, the if-is-evil rule, upstream and rate-limit bounds with units, TLS floors, and half-adversarial test splits. Trigger keywords: nginx.conf, location, proxy_pass, upstream, limit_req, try_files, server_tokens, reload. See references/TIGER_STYLE_NGINX.md for the full guide.",
-    "version": "c5bf275c06bc",
-    "content_sha256": "c5bf275c06bc9e9ce932f9667e9f8ef2b244cfc110e1904779fff4daf1af3702",
+    "version": "f4fcdcb44ae8",
+    "content_sha256": "f4fcdcb44ae8983f711904cfbb1c19f74a228c952397f9ecd7a202a43e7f870c",
     "token_cost": {
       "body": 1391,
-      "references": 12908,
-      "total": 14299
+      "references": 9992,
+      "total": 11383
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,79 @@
     },
     "history": [
       {
-        "version": "0d1ab265c1bd678f96366819b34dc9ae421add414c4903e46ed2f6fd1895e299",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "c5bf275c06bc9e9ce932f9667e9f8ef2b244cfc110e1904779fff4daf1af3702",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "c5bf275c06bc9e9ce932f9667e9f8ef2b244cfc110e1904779fff4daf1af3702",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "f4fcdcb44ae8983f711904cfbb1c19f74a228c952397f9ecd7a202a43e7f870c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the deployment up front: nginx version (1.30.5 at census), the module set (nginx -V), which file is the main config, what it includes, and which prefix all relative paths…",
+          "Lay the config out in canonical order: main context (user, worker bounds, error log, pid), events, then http with its shared policy (logging, limits, maps, upstreams) before…",
+          "State the exposure contract per server: what is public, what is denied, what is proxied where, and the bound on every resource the server can commit (body size, timeouts, rate…",
+          "Bound everything with units in the value: timeouts in s/ms, sizes in k/m, rates in r/s, zone memory in m.",
+          "Review against the checklist below, then run the gates: nginx -t against the exact file set and prefix that will run, and nginx -T to read the config as nginx assembled it."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0569dcd31cfe91485eee9e65eaad442a05130c527c261ca9bb24cd37d9f5a968",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:87",
+            "text": "(§33 of the guide); request IDs propagated, credentials never logged"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

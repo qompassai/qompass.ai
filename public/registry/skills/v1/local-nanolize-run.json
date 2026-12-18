@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-nanolize-run",
     "dir_name": "local-nanolize-run",
     "home": "custom-skills",
     "description": "Run a nano-freeze/1 rewrite: a repository rewritten from scratch into a compact implementation whose selected behavior is proven against checks frozen on the original, under a deterministic verifier neither the author nor the test designer can move. Covers the capability census and Owner feature selection, check strengthening with the per-capability knock-out census, the hash-bound freeze, blind author / blind test-designer roles, sentinel-pair verification with the paper's three-status delivery, and the refusal gates R-1 to R-7. Use when asked to nanolize a repo, shrink or rewrite a codebase while preserving behavior, freeze behavior checks before a rewrite, run a knock-out census on a test suite, or design a verified-compact rewrite of an estate tree.",
-    "version": "7459c4af36b5",
-    "content_sha256": "7459c4af36b5c62b44f0ad04735c0f14641853065dec7124fa7d8e8cc140fd7c",
+    "version": "506987bb5626",
+    "content_sha256": "506987bb5626c1070d388026bf2669e377c7e33d3ec89f44c706f19832a20a8b",
     "token_cost": {
       "body": 2615,
       "references": 1384,
@@ -34,8 +34,81 @@
     "history": [
       {
         "version": "7459c4af36b5c62b44f0ad04735c0f14641853065dec7124fa7d8e8cc140fd7c",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "506987bb5626c1070d388026bf2669e377c7e33d3ec89f44c706f19832a20a8b",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Purpose. One job: rewrite a repository from scratch into a compact implementation that provably preserves the behavior the Owner selected — where \"provably\" is a property of the…",
+          "When this applies — and when it refuses. A run is an Owner-gated event, not a service.",
+          "The protocol (nano-freeze/1). Roles: Owner (feature selection, all authorisations, final quality gate), host (capability census), test designer (blind to new code), author (blind…",
+          "The sentinel pair (estate-wide, not just here).",
+          "Delivery statuses. The paper's three statuses, adopted verbatim, recorded in addition to the estate's per-gate TRIPPED / HELD-UNTESTED / NOT RUN bookkeeping — never instead of it:",
+          "Size discipline. Size is a soft objective, secondary to behavior — and estate-side it is tertiary, behind behavior and the Owner's quality gate.",
+          "Toolset. Of record: the estate's Rust toolset — the nanolize library crate plus its thin CLI, at ~/workspace/nanolize-tool-20261208/ (build + gate record: its RECORD.md…",
+          "Graduation. ~~The toolset lives in this skill until demonstrated need promotes it: only after two completed runs have consumed the scripts, with the friction recorded, does a…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0700047ed34e2a46bd305f2874b64cb96328b5c0f3bd1da9227f319f195c3945",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 1,
+            "at": "scripts/verify.py:163",
+            "text": "elif sf not in (\"fail\", \"error\"):"
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "scripts/nano_common.py:151",
+            "text": "proc = subprocess.run(runner_cmd, cwd=root, env=env,"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 8,
+          "fail": 2,
+          "skip": 1,
+          "failed": [
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its test data isn't shipped with the skill, so its script could not run on real input."
+      }
+    }
   }
 }

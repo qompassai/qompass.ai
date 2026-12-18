@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-game-intake",
     "dir_name": "local-game-intake",
     "home": "custom-skills",
     "description": "Intake studied games into the NTRanch RE tree on primo: hash-before-extract into one per-game directory per title, a manifest line per job, Downloads and bulk-directory sweeps classified fail-closed, hash-dedupe verdicts on re-homed pairs, a two-layer engine census, version pairs flagged for mechanics diffing, and a mechanical pick for the follow-on extraction pilot. Reference material only: knowledge transfers, assets never ship. Use when new game archives or loose builds land in Downloads or an unknown bulk directory, when re-homing a title already in the tree, when censusing the RE tree by engine, or when reporting an intake pass. Trigger keywords: game intake, RE tree intake, downloads sweep, archive extraction pipeline, hash dedupe, engine census.",
-    "version": "1ff33dfc84ea",
-    "content_sha256": "1ff33dfc84ea486ff91707acd374973d151c0744327ce4a116a4a2574f7067b5",
+    "version": "48893ae301d7",
+    "content_sha256": "48893ae301d73c553e64b89441f12e4ffb62fa136f54c0c87903ff20d3401096",
     "token_cost": {
       "body": 2994,
       "references": 0,
@@ -33,13 +33,79 @@
     },
     "history": [
       {
-        "version": "9d69dddff18370f87319ab21acecd4d40935f92468b9335bb219c56f31979c6b",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "version": "1ff33dfc84ea486ff91707acd374973d151c0744327ce4a116a4a2574f7067b5",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "1ff33dfc84ea486ff91707acd374973d151c0744327ce4a116a4a2574f7067b5",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "48893ae301d73c553e64b89441f12e4ffb62fa136f54c0c87903ff20d3401096",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "1. Intake home and the manifest. Amendment 2026-12-09 (corpus-screen tranche 1): the unsandboxed host extraction route below is RETIRED for untrusted holdings.",
+          "2. Sweep discipline (Downloads / unknown bulk dirs)",
+          "3. Status vocabulary. From the manifest, each status carries its reason:",
+          "4. Hash-dedupe of re-home pairs",
+          "5. Census — two layers, engine table is the spine",
+          "6. Version pairs and the pilot pick",
+          "7. The report and what intake feeds"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "54f51c74a740900d70d183e3ec8f1beaf12cc2b878c266c00797b882558a84ea",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
   }
 }

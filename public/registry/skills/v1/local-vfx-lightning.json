@@ -1,0 +1,101 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-vfx-lightning",
+    "dir_name": "local-vfx-lightning",
+    "home": "custom-skills",
+    "description": "Lightning and energy as one visual language for 3D skill effects, and the family head for the estate elemental VFX languages: channel trees (trunk, forks of forks, hair branchlets) that reach out as stepped leaders, flare on connect, hold, and fade through afterglow; a plasma orb with internal arcs; ground strikes crawling along the floor's own cracks; and the shared discipline — one effect clock, one composite, one distortion buffer, ink impact frames with hit-stop and a capped flash rate. Trigger when authoring lightning skills, energy orbs, chain lightning, ground strikes or air bursts for an estate title.",
+    "version": "b5ed8971231d",
+    "content_sha256": "b5ed8971231d31c5106311cbe3925986b5d2cd37e00c49fc1aeb084790f97948",
+    "token_cost": {
+      "body": 1182,
+      "references": 0,
+      "total": 1182
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "b5ed8971231d31c5106311cbe3925986b5d2cd37e00c49fc1aeb084790f97948",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Name the beats (charge/orb → cast → strike → aftermath) and the anchors (orb, hand, ground point) before any geometry.",
+          "Build the tree generator with a seeded re-roll; verify growth, flare, hold and afterglow as separate phases in a test scene.",
+          "Wire the shared clock/composite if the scene does not have them yet; sibling languages plug into the same pair.",
+          "Add ground-crack crawling and impact frames last; check the flash rate against the cap with a worst-case cast loop."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "d6a7e330f930af0d9a658bd14fa81f0815ea9f44f23875ae775293b45bcd8818",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "MengTo/Skills"
+          ],
+          "basis": "Adapted clean-room from the technique lightning-energy-skill-vfx in MengTo/Skills (MIT, © 2026 Meng To, https://github.com/MengTo/Skills).",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 9,
+          "fail": 1,
+          "skip": 1,
+          "failed": [
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-create-verification-skill",
+    "dir_name": "local-create-verification-skill",
+    "home": "custom-skills",
+    "description": "Generate a project-local skill that drives a real app the way a user does (launch, doctor, drive, evidence, cleanup) plus a feature map that names every user entry point and the end state that proves it works. Use when a repo has no scripted way to prove UI, CLI, TUI, MCP server, or service behaviour, or when each session re-discovers how to run and exercise the same app. Not for proving code properties; that is local-create-formal-verification-skill.",
+    "version": "727faa7f5387",
+    "content_sha256": "727faa7f53877574a785bc54d0764f7037f6a0e44750345c9e10ed4019d1412c",
+    "token_cost": {
+      "body": 1296,
+      "references": 0,
+      "total": 1296
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "727faa7f53877574a785bc54d0764f7037f6a0e44750345c9e10ed4019d1412c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [
+          "measurement-gates"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Sub-features: one line and a short ID for each behaviour.",
+          "How to get to it: every user entry point.",
+          "Driving it: preconditions, then each user action paired with an exact command and an observable result.",
+          "Gotchas: traps that waste or invalidate a run."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9b74dc73269ef9c63412687324989857133e863d31d789181c89bbf02ce8850e",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "cursor/plugins"
+          ],
+          "basis": "Rewritten 2026-12-17 for the estate from cursor/plugins (https://github.com/cursor/plugins), pstack/skills/create-verification-skill and its feature-map example, read at commit…",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "adapted",
+          "pass": 11,
+          "fail": 0,
+          "skip": 0,
+          "failed": []
+        },
+        "review": {
+          "date": "2026-12-17",
+          "skill_md_sha256": "9b74dc73269ef9c63412687324989857133e863d31d789181c89bbf02ce8850e",
+          "verdict": "Read in full against its source during adaptation. Not tested with an agent, so it has no rating."
+        },
+        "status": "reviewed"
+      },
+      "demo": {
+        "file": "local-create-verification-skill.gif",
+        "poster": "local-create-verification-skill.webp",
+        "bytes": 20668,
+        "sha256": "969e40c409925f5968caec24ea5a28f603999acff1a88f2911b766d095312a1e",
+        "seconds": 6.8,
+        "recorded": "2026-12-17",
+        "caption": "An adapted skill put through the fleet's adaptation check.",
+        "network": false
+      }
+    }
+  }
+}

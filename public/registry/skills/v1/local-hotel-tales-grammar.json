@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-hotel-tales-grammar",
     "dir_name": "local-hotel-tales-grammar",
     "home": "custom-skills",
     "description": "Apply the Hotel Tales visual grammar as MoonDeep's whole-game art direction: painterly airbrushed anime rendering, glossy skin highlights, ornate costuming, blurred warm interiors, the dollhouse cross-section map, and the duality chromatic law (warm register = parchment dialogue UI; teal register = minimal-bar UI; flattened painting is a defect). Grammar-level reverse engineering only — the negative test guarantees no character, composition, or costume from the reference survives. Use when generating, editing, or art-directing MoonDeep art, ardor keeper chains in this grammar, or any surface that must read in the warm/teal duality. Trigger keywords: Hotel Tales grammar, duality chromatic law, parchment register, minimal bar register, dollhouse cross-section, MoonDeep art bible, warm amber burgundy teal-glow palette.",
-    "version": "3342aba47b27",
-    "content_sha256": "3342aba47b2704a8d4f7876b80e33d924716080a209083aac703757a46446b52",
+    "version": "514c32433e5a",
+    "content_sha256": "514c32433e5a1cc045c3adb8f9daad273e308696850b1335bb283d1922ced7c3",
     "token_cost": {
       "body": 2459,
       "references": 4605,
@@ -34,8 +34,79 @@
     "history": [
       {
         "version": "3342aba47b2704a8d4f7876b80e33d924716080a209083aac703757a46446b52",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "514c32433e5a1cc045c3adb8f9daad273e308696850b1335bb283d1922ced7c3",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-titles",
+        "secondary": [
+          "media-generation"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Masters at the texture ladder's top. Every plate, portrait, and layer authored and banked at full master resolution, lossless; step-downs are measured derivatives, never new…",
+          "Layered authoring from the first stroke. The layer stack — background plate / mid props / body base / costume layer / hair (back, then front) / expression overlay set / state-wash…",
+          "Layered grade, not two painted grades (Decision 11): one plate per location plus grade-mixed layers (glow, shadow, accent, atmosphere) whose mix the grade parameter drives; the…",
+          "Palette tokens are estate values. Named tokens shared by art and UI (warm set: cream, burgundy, candle gold, warm amber; teal set: black-plum, deep violet, teal-cyan glow, silver…",
+          "Teal-cyan glow is rationed. Glow marks the uncanny: the inner self's eyes, Whisper Motes, moonwell water, trigger moments. If everything glows, nothing does.",
+          "Dollhouse markers are miniature figures in MoonDeep's own proportions (Decision 12) — not chibi heads; the estate's chibi form is a separate canonical model line, never UI…",
+          "Identity lock still governs. This grammar sets the rendering grammar, never a new face: silhouette, palette, and face/body proportions lock against the canonical references…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "a6ec527810d7e2b067e1394d5ec1b81baceb71c118a33376bfa48326b080bb59",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works inside one game's private project, which isn't shown here."
+      }
+    }
   }
 }

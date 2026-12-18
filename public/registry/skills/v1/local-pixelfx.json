@@ -1,0 +1,104 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-pixelfx",
+    "dir_name": "local-pixelfx",
+    "home": "custom-skills",
+    "description": "Deterministic code-authored pixel effects asset-free: pure/fixed-step functions of t into colour (hard ramp-stepped, dithered/truly translucent alpha) + additive light (glow, pools, impact), composited over scene: colour + light. `act` block (bodies): pose keys, wind-up pre-t=0, release pose, hits {t, stop, shake, amp, push} (hitstop freeze, target reaction), readable sans effect code. Loop (1-line direction, draft, contact sheet, look, fix worst, rerender; 3+ rounds); lint (spills, seams, unseeded randomness, slow frames, act order); quality (lines/light not fills, translucent volumes, phased choreography, reads at 1x); sprite-sheet export: transparent grid + Aseprite JSON (rects, durations, fps, loop, pivot, act). Use creating/reviewing pixel, impact/spell/weather/UI effects, chained moves, or game juice for torogao/lumen. Trigger keywords: pixel VFX, pixel effects, act model, hitstop, wind-up recovery, two-buffer compositing, light buffer, contact sheet, sprite sheet export.",
+    "version": "5f64b61dd565",
+    "content_sha256": "5f64b61dd565cb3def22958b4180b51e4e2869bd3d8e60b41ea2f2e73bf8f3eb",
+    "token_cost": {
+      "body": 3357,
+      "references": 0,
+      "total": 3357
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "5f64b61dd565cb3def22958b4180b51e4e2869bd3d8e60b41ea2f2e73bf8f3eb",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Lines and light, not fills. Build from 1 px rims, rings, trails, and sparks; let the light buffer carry brightness.",
+          "Light everywhere it is earned. A big soft pool at low strength, a tight hot one at the core, light on sparks and glints, a flare that rises at impact and falls away, a warm or…",
+          "Translucent volumes. Smoke, vapour, dust, and mist are soft, lit on top, swelling and thinning — never a dithered checkerboard.",
+          "Real motion. Sparks stretch with speed, fall, and bounce; debris tumbles, bounces, settles, and fades; fire rises and cools into smoke; things that land kick up dust.",
+          "Phased choreography. Anticipation/charge (things gathering in) → release (hero frame, flare, burst) → spread → hold (twinkles, embers) → break/melt → long decay.",
+          "Depth. Floor rings are flat ellipses split into back/front passes around the body; back rows are dimmer than front rows.",
+          "Timing. Fast attack, slow release. Big effects linger (seconds) while smoke clears; hits are snappy (a few hundred ms) but still carry follow-through.",
+          "Reads at 1×, one clear focal point, no speckle inside shapes."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0f12e1914bda2d0a3030bf5f34cfeb738585f57596eb1c4b55136deeff1541c9",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Provenance. Adapted clean-room from patch-gg/pixelfx (github.com/patch-gg/pixelfx, MIT, © 2026 Patch and © 2026 Hugo Duprez; seat LICENSE and NOTICE verified 2026-12-16 in the…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 8,
+          "fail": 2,
+          "skip": 1,
+          "failed": [
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

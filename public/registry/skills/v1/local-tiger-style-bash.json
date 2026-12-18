@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-bash",
     "dir_name": "local-tiger-style-bash",
     "home": "custom-skills",
     "description": "Write or review Bash scripts in the Owner's Tiger Style: safety-first shell standard with explicit contracts, strict mode, bounded work, and disciplined quoting. Use when writing, regenerating, refactoring, reviewing, or debugging shell scripts - especially installers, CI scripts, git hooks, and system automation. Toolchain pairing: bash-language-server for LSP, shfmt for formatting, shellcheck (zero warnings) for linting, bashdb for DAP debugging, bats for testing. Covers contract-first design, strict-mode discipline, quoting rules, temp-file hygiene, explicit error handling, and half-adversarial test splits. Trigger keywords: shebang, pipefail, shellcheck, shfmt, mktemp, trap, bats, bashdb, quoting, glob. See references/TIGER_STYLE_BASH.md for the full guide.",
-    "version": "283afa6f152f",
-    "content_sha256": "283afa6f152fe473bfd1ac9057260b7db276a2dfb9a1900e34b1411aa867205d",
+    "version": "c297ead8d446",
+    "content_sha256": "c297ead8d446bce4ee03c876959827bbbb0bc56ac7404f45a34af7cb7e721737",
     "token_cost": {
       "body": 1460,
       "references": 6772,
@@ -33,13 +33,89 @@
     },
     "history": [
       {
-        "version": "61bb7c3fb6863e0cff3720b385f1c730f74c69d1b89294b236ba7dd826e4200d",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "283afa6f152fe473bfd1ac9057260b7db276a2dfb9a1900e34b1411aa867205d",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "283afa6f152fe473bfd1ac9057260b7db276a2dfb9a1900e34b1411aa867205d",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "c297ead8d446bce4ee03c876959827bbbb0bc56ac7404f45a34af7cb7e721737",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the interpreter and version up front: #!/usr/bin/env bash plus a runtime version guard (BASH_VERSINFO).",
+          "Open every script with the strict-mode header (see below).",
+          "Quote every expansion: \"$var\", \"${arr[@]}\", \"$(cmd)\". An unquoted expansion is a bug until proven otherwise.",
+          "Bound everything with named UPPER_SNAKE_CASE constants: timeouts, retry counts, bytes read, loop iterations.",
+          "Review against the checklist below before calling the script done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "3df0696bc4a8b3a99231355d458f2da111f780651a7210400aa60bc2b4854e74",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:63",
+            "text": "`curl | bash`. If a value must become code, that is a design failure —"
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:63",
+            "text": "`curl | bash`. If a value must become code, that is a design failure —"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-bash.gif",
+        "poster": "local-tiger-style-bash.webp",
+        "bytes": 32146,
+        "sha256": "9a3493d8b9291739453bcfc93e14a6ec73f71a4666cb0cebf584143793094b3c",
+        "seconds": 7.0,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

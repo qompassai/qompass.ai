@@ -1,0 +1,101 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-design-dna",
+    "dir_name": "local-design-dna",
+    "home": "custom-skills",
+    "description": "Quantified design identity for estate surfaces: capture a reference design as a three-layer JSON profile (measurable tokens, qualitative style, special-rendering effects), measure its colours deterministically instead of estimating them by eye, generate against the profile, and close the loop with a numeric verify gate (per-colour delta E, coverage-weighted mean, coverage drift) that passes or fails the build before any human eye is asked to judge fidelity. Use when a bespoke or lumen surface must match a reference design, when a style must be carried across surfaces as data, or when \"does it look right\" needs a number. Trigger keywords: design DNA, design profile JSON, measured palette, delta E verify, colour fidelity gate, tokens from reference.",
+    "version": "057e88bfc5c8",
+    "content_sha256": "057e88bfc5c876c647536a9359d9c83f281556301ba37fb02f6b6f04d8f050d6",
+    "token_cost": {
+      "body": 2479,
+      "references": 0,
+      "total": 2479
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "057e88bfc5c876c647536a9359d9c83f281556301ba37fb02f6b6f04d8f050d6",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "ui-motion",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Re-measure the capture with the same pipeline and the same k the profile recorded.",
+          "Assign every implementation cluster to its nearest profile colour (perceptual distance in a uniform colour space — the CIEDE2000 delta E family is the estate's measure of record…",
+          "Score both directions, because each hides a different failure:",
+          "Aggregate: a coverage-weighted mean delta E over implementation clusters; a maximum delta E taken over significant colours in both directions (significance threshold: coverage at…",
+          "Verdict thresholds: mean delta E at most 5, maximum delta E at most 20, coverage drift at most 0.35. All three must hold."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "a2dd878c60ab9828830f4526fd11e43288f78a465ed5f95c56814dec06dbe91d",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Provenance. Adapted clean-room from zanwei/design-dna (github.com/zanwei/design-dna, MIT, (c) 2026 the design-dna authors; seat LICENSE verified 2026-12-16 in the linkwalk2…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 8,
+          "fail": 2,
+          "skip": 1,
+          "failed": [
+            "attribution-present",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

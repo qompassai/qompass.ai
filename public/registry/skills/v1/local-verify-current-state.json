@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-verify-current-state",
     "dir_name": "local-verify-current-state",
     "home": "custom-skills",
-    "description": "Verify current state before deciding: check the remote tip, the local checkout, and the live machine or service directly, rather than trusting an implementer log, a finish-up record, or an earlier session note.",
-    "version": "4ddc941844a0",
-    "content_sha256": "4ddc941844a0772c1864727984c39eddb56de7256727b295d7a4a6cf371903bc",
+    "description": "Verify current state before deciding: check the remote tip, the local checkout, and the live machine or service directly, rather than trusting an implementer log, a finish-up record, or an earlier session note. Use before calling a machine, tunnel or service down on a heartbeat or probe failure, and name the exact leg that failed.",
+    "version": "29fa34bae15f",
+    "content_sha256": "29fa34bae15ff6798f2463524e95cb758c8fd06dcb6b16a5598d2b93b416dc36",
     "token_cost": {
-      "body": 1136,
+      "body": 1451,
       "references": 0,
-      "total": 1136
+      "total": 1451
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,79 @@
     },
     "history": [
       {
-        "version": "a19433f527133bc05f52ca3afda0c0ae957f9496bad66ea425bdaa4def695f56",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "4ddc941844a0772c1864727984c39eddb56de7256727b295d7a4a6cf371903bc",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "4ddc941844a0772c1864727984c39eddb56de7256727b295d7a4a6cf371903bc",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "version": "29fa34bae15ff6798f2463524e95cb758c8fd06dcb6b16a5598d2b93b416dc36",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "agent-ops",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Refresh the source of truth",
+          "Name the leg that failed before calling a machine down",
+          "Probe the exact installed artifact",
+          "Recount from the primary list",
+          "Date and source every claim",
+          "Stop on a moved remote",
+          "Present only live forks",
+          "Available connectors"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "c378774347d63c54b3b4f25c9f993a648d98bc92a4cc5d49918de9a3fe72f606",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

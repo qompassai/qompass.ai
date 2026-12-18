@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-blast-radius",
+    "dir_name": "local-blast-radius",
+    "home": "custom-skills",
+    "description": "Find what a change could break somewhere else before it lands, then prove the one fact its safety rests on by running real code. Use when asked what a change could break, when reviewing a small diff that feels too easy, or before changing something other repos, generated files, or installed binaries consume: a card, schema, wire format, generator, shared crate, or file path baked in elsewhere.",
+    "version": "a58f13bec161",
+    "content_sha256": "a58f13bec161feda583b75e02cb4af830f7057da6fae9a7b320548ffc92a08c7",
+    "token_cost": {
+      "body": 907,
+      "references": 0,
+      "total": 907
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "a58f13bec161feda583b75e02cb4af830f7057da6fae9a7b320548ffc92a08c7",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [
+          "measurement-gates"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Read the change. What it adds, changes, and deletes, and what it now does differently, including what the diff does not spell out.",
+          "Find the one fact it is safe because of. For example: \"this merge only touches three keys and passes every other key through\".",
+          "Look where a symbol search stops:",
+          "Grade each risk by how likely and how costly it is.",
+          "Prove the one fact. Write the smallest script or test that calls the real code."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "24f9d5782fae719d973b07c6820a99086e9cc31efcc8fa70cfefaa4086b7b4c3",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "cursor/plugins"
+          ],
+          "basis": "Rewritten 2026-12-17 for the estate from cursor/plugins (https://github.com/cursor/plugins), pstack/skills/blast-radius, read at commit 21fd23b108e61ccfbc99f48a07a3168dbec8e052.",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "adapted",
+          "pass": 11,
+          "fail": 0,
+          "skip": 0,
+          "failed": []
+        },
+        "review": {
+          "date": "2026-12-17",
+          "skill_md_sha256": "24f9d5782fae719d973b07c6820a99086e9cc31efcc8fa70cfefaa4086b7b4c3",
+          "verdict": "Read in full against its source during adaptation. Not tested with an agent, so it has no rating."
+        },
+        "status": "reviewed"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

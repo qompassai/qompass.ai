@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-dream-transitions",
     "dir_name": "local-dream-transitions",
     "home": "custom-skills",
     "description": "Move between scenes like a dream: particle-bloom opens, cross-dissolves through light or particle wash, iris wipes, match-cuts on motion peaks, and 2D-to-3D (or art-shift) dream transitions. Trigger when the Owner wants scene changes — level transitions, dream sequences, menu-to-game — that feel crafted instead of a hard cut.",
-    "version": "7145776936b4",
-    "content_sha256": "7145776936b45f6785e098054ed96beff99f88a47df1fad5aa51a026cdd212fd",
+    "version": "e6a7fb532111",
+    "content_sha256": "e6a7fb53211148a2cc8052c8c38839a9812da74b7c53346502185d8f37aa3e4a",
     "token_cost": {
       "body": 1247,
       "references": 2556,
@@ -33,13 +33,79 @@
     },
     "history": [
       {
-        "version": "28a94bdc9148037f6fade03c3cb40c1884c48ab2a85942b2dc83082396552996",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "7145776936b45f6785e098054ed96beff99f88a47df1fad5aa51a026cdd212fd",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "7145776936b45f6785e098054ed96beff99f88a47df1fad5aa51a026cdd212fd",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "e6a7fb53211148a2cc8052c8c38839a9812da74b7c53346502185d8f37aa3e4a",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-grammar",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Total transition budget: 0.5–1.5 s. Shorter is a cut with delusions; longer is a loading screen. Menus get the short end, dream sequences the long end.",
+          "One passage at a time. Bloom + wash + flash + punch = mud. Pick the passage, support it with at most one accent.",
+          "Never transition on a still frame. If nothing moves, add a 200 ms anticipation (camera nudge, subject hop) before the cut — stillness makes every edit visible.",
+          "The flash is a mask, not an effect. Its job is hiding the seam; if viewers remember the flash, it was too long or too hot.",
+          "Keep gameplay state frozen mid-transition. No timers, no input, no physics stepping while the passage plays — or the arrival lies about where things are.",
+          "Never write to a game repo as part of this skill. Deliver technique guidance and sketches; integration is a separate authorized task.",
+          "OE-1b fence — the flash forms are held (D-785)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "360c3cc36c2a803118e5f60aae48176826130c7f734e7755fdba48594ce5f0f9",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation. No piece was made with the skill for this page."
+      }
+    }
   }
 }

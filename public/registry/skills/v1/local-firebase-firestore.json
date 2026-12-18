@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-firebase-firestore",
     "dir_name": "local-firebase-firestore",
     "home": "custom-skills",
     "description": "Sets up, manages, queries, and configures Cloud Firestore databases (Standard/Enterprise edition), including data modeling, security rules, indexes, and SDK integrations (Web, Admin, Python, iOS, Android, Flutter). Use when adding or migrating app databases, creating/listing Firestore databases, defining data models/indexes, writing SDK queries, or integrating Firestore SDKs. For authoring or modifying Firestore Security Rules (firestore.rules), delegate to the firestore-rules-author subagent if subagent delegation is available, or use firestore-rules-creation otherwise. Don't use for Data Connect, BigQuery, or standalone Hosting, Auth, Storage/GCS, Crashlytics, or Functions tasks.",
-    "version": "73c95320f2ea",
-    "content_sha256": "73c95320f2ea6af5e159e18a31decb5f13f32a7831bfd885eb068f5e792283b5",
+    "version": "ba8a8685b1d9",
+    "content_sha256": "ba8a8685b1d9417b6a525bb5a2ee3cb273997bae6bf3cb8b90ad001ea6d5ea2e",
     "token_cost": {
       "body": 1494,
       "references": 16557,
@@ -34,8 +34,78 @@
     "history": [
       {
         "version": "73c95320f2ea6af5e159e18a31decb5f13f32a7831bfd885eb068f5e792283b5",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "ba8a8685b1d9417b6a525bb5a2ee3cb273997bae6bf3cb8b90ad001ea6d5ea2e",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "firebase-platform",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "1. Instance Selection and Edition Detection. Run the following command to list current Firestore databases:",
+          "2. Specialized Guides. Based on the identified or created instance edition, open and read the corresponding reference guides:"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "7ee4f9dbda639fbb3f578bd4441cdb02e955eaa9c0eb59de67acd45f3fe40fa2",
+        "provenance": {
+          "author": "Google LLC",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 6,
+            "at": "SKILL.md:5",
+            "text": "compatibility: This skill is best used with the Firebase CLI, but does not require it."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": true,
+            "count": 6,
+            "at": "SKILL.md:5",
+            "text": "compatibility: This skill is best used with the Firebase CLI, but does not require it."
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a Firebase project and a signed-in account. None was used for this page."
+      }
+    }
   }
 }

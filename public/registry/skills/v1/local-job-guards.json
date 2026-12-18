@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-job-guards",
     "dir_name": "local-job-guards",
     "home": "custom-skills",
     "description": "Job guards for local-model work: the guard contract for any local-model job or queue dispatch, local-model staffing, and overnight runs on primo — heartbeat cadence into worker-watch, per-unit step and wall-clock budgets, the no-progress breaker (progress token unchanged across 3 checks), restart cap 2 from checkpoint, per-job timeboxes and queue hard stops, workdir disk caps, the endpoint circuit breaker (3 failed health checks), fail-closed trips with STATUS reasons, and checkpoint + idempotent resume. Codified from the proven night-20261116 queue (D-1667/D-1668/D-1669) with per-guard evidence verdicts; untested trip paths are labelled UNTESTED, never proven. Use whenever dispatching, staffing, briefing, or supervising a job that runs on local models (rose/phlow/gauntlet-style runners), a sequential overnight queue, or any long unattended local job.",
-    "version": "06daefc8eed9",
-    "content_sha256": "06daefc8eed9c24ca17569af8d0d3317b7a8d44533fce6a0082641bdeb122c00",
+    "version": "58e69e93ff17",
+    "content_sha256": "58e69e93ff173795876f25fd124bb7c00a3f09c4995a35cf9d2c6a5b41032c98",
     "token_cost": {
       "body": 2951,
       "references": 5234,
@@ -33,13 +33,76 @@
     },
     "history": [
       {
-        "version": "e8e06d9170ef71f049d906f09c86484ec24180c385a0740f733380cf67ecc73a",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "06daefc8eed9c24ca17569af8d0d3317b7a8d44533fce6a0082641bdeb122c00",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "06daefc8eed9c24ca17569af8d0d3317b7a8d44533fce6a0082641bdeb122c00",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "version": "58e69e93ff173795876f25fd124bb7c00a3f09c4995a35cf9d2c6a5b41032c98",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "agent-ops",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Brief first. The BRIEF.md states, per job: scope, output contract (draft/evidence class, where artifacts land), the budget table row, the checkpoint artifact per unit, the…",
+          "Wrapper per job (references/job-wrapper-template.sh): sources guard.sh, starts the heartbeat, and per unit runs the sequence checkpoint-skip → breaker → disk_guard → run_unit →…",
+          "One driver for the queue (references/run-queue.sh): strict sequence (one heavy job at a time), envelopes clipped to the global stop, per-job early stops, restart cap, exit-code…",
+          "Recovery is a separate, bounded supervisor, never a driver feature: the night's recovery.sh waited for queue drain, had a latest-phase-start (05:45) and a hard end (06:45), and…",
+          "Morning verification reads artifacts, not intentions: queue.log transitions, each STATUS.md's terminal line, checkpoint artifacts, and workdir sizes."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "eceef93a20968d89fac3e6263ec7ada7aa0fa5f519cd79e0e41326956cb3295c",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its test data isn't shipped with the skill, so its script could not run on real input."
+      }
+    }
   }
 }

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-theodolite",
     "dir_name": "local-theodolite",
     "home": "custom-skills",
     "description": "Use theodolite, the estate's headless LSP bridge MCP: pinned language-server sessions exposed as 13 closed read tools (session_status, diagnostics, hover, definition, references, document_symbols, workspace_symbols, code_actions listing-only, rename_preview, session_restart) for editor-free contexts — primo workers, gates, sandbox agents. Use when a lane needs real LSP diagnostics or semantics without an editor, when choosing between theodolite and periscope, or when a zero-diagnostics result must be verified. Trigger keywords: theodolite, LSP bridge, bridge.toml, headless diagnostics, bacon-ls locations, copy-route, session_status.",
-    "version": "cc9ab25a4c1e",
-    "content_sha256": "cc9ab25a4c1e01a882c4e886a3d9ca54b03bc042c5a07108bf8311e315c4e9a3",
+    "version": "e26523b2928e",
+    "content_sha256": "e26523b2928e26f55a49960b38162da9bf5d22113a0d0d363300117c4eabfbd3",
     "token_cost": {
       "body": 647,
       "references": 0,
@@ -34,8 +34,76 @@
     "history": [
       {
         "version": "cc9ab25a4c1e01a882c4e886a3d9ca54b03bc042c5a07108bf8311e315c4e9a3",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "e26523b2928e26f55a49960b38162da9bf5d22113a0d0d363300117c4eabfbd3",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "diver-nvim",
+        "secondary": [
+          "mcp-fleet"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Posture — closed read surface, by construction",
+          "The zero-diagnostics trap (estate-proven, do not relearn)",
+          "Gates",
+          "Bloch. SFW mechanism only; this server and skill are qompassai-side."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9e4cb5ab33d753f46c093c974ecdcd47ba0899190b416230e666819c30060139",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "It needs a running service, desktop or device that the recording sandbox doesn't have."
+      }
+    }
   }
 }

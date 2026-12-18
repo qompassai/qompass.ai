@@ -1,0 +1,104 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-godot-shaders-basics",
+    "dir_name": "local-godot-shaders-basics",
+    "home": "custom-skills",
+    "description": "Portable shader-effect recipes rewritten for the estate's WGSL/GLSL surfaces: alpha-scissor and alpha-hash dissolve, per-instance hit-flash without breaking batching, triplanar projection for UV-less geometry, wind sway in the vertex stage, depth-based screen-space effects, and the cost rules behind them (branchless selection, vertex-before-fragment work, no macro toggles). Use when porting an effect seen in a Godot project, or authoring one of these effects for torogao/lumen. Extends local-vfx-* and local-particle-dissolve. Trigger keywords: dissolve, hit-flash, instance uniform, triplanar, alpha scissor, alpha hash, wind sway, screen-space effect, depth reconstruction.",
+    "version": "4ec5de62c8e1",
+    "content_sha256": "4ec5de62c8e1f0902f8020f6e7e7fbd26a88b4ee589b766d3ae7a055a56a409a",
+    "token_cost": {
+      "body": 982,
+      "references": 0,
+      "total": 982
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-adaptation-20261216/tranche2-godot",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "4ec5de62c8e1f0902f8020f6e7e7fbd26a88b4ee589b766d3ae7a055a56a409a",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Source. Adapted in the estate's own words from the godot-shaders-basics skill in the primo Godot skills pack (~/.godot/skills on primo, a primo path), reviewed in hatch…",
+          "Purpose. Studied Godot titles use a small set of effect mechanisms repeatedly.",
+          "The recipes",
+          "Cost rules (apply to every shader, estate-wide)",
+          "Review checklist"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "f69b8b7662f712c95052b86267007536e7f57f6a1c523571204e130354b50ff5",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted in the estate's own words from the godot-shaders-basics skill in the primo Godot skills pack (~/.godot/skills on primo, a primo path), reviewed in hatch…",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-ratatui",
+    "dir_name": "local-ratatui",
+    "home": "custom-skills",
+    "description": "Work on ratatui 0.30.2 terminal user interfaces in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins ratatui at =0.30.2, owns the app struct and its widget tree (list + status bar) over a terminal backend, and is exercised headlessly through ratatui's documented TestBackend route (draw into a TestBackend terminal, assert on the buffer contents) in tests. Covers the immediate-rendering app model, the run()/init()/restore() entry points, the feature graph (defaults = crossterm 0.29 backend, all-widgets, macros, layout-cache), and checked procedures for creating a TUI app from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a ratatui app, a Terminal draw loop, a Frame render function, or a widget tree. Trigger keywords: ratatui, crossterm, TestBackend, Terminal, Frame, TUI, tui-app.",
+    "version": "08ec7f22b4d9",
+    "content_sha256": "08ec7f22b4d9865638674339197f632467bfd578b73b29c9e817b7ef6a194770",
+    "token_cost": {
+      "body": 2464,
+      "references": 2290,
+      "total": 4754
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w4-ratatui-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "08ec7f22b4d9865638674339197f632467bfd578b73b29c9e817b7ef6a194770",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the domain in the core crate first (types, validation, bounded store, typed errors) with its tests; the core must build and test with no ratatui present: cargo test --locked…",
+          "Author the widget tree in the surface: render laying out the core state's widgets; mutations go through factored inherent methods on the app struct.",
+          "Wire the entry point: main.rs calls ratatui::run with the draw/event loop (draw, read one crossterm event via ratatui::crossterm::event, quit key breaks with Ok(())); propagate…",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "3c1936581e6be5ccc28bea966f1d64653e444652305c904744c0731caac1f96e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 7,
+            "at": "SKILL.md:32",
+            "text": "`cargo test`, and a ratatui upgrade is one pinned-version event,"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-ratatui.gif",
+        "poster": "local-ratatui.webp",
+        "bytes": 16417,
+        "sha256": "cd7121645be8359c3fbc34b10e3adfece0ed406c4dd44a1aa6b4c3030cb4dc02",
+        "seconds": 5.2,
+        "recorded": "2026-12-17",
+        "caption": "A frame drawn to ratatui's test backend and printed.",
+        "network": false
+      }
+    }
+  }
+}

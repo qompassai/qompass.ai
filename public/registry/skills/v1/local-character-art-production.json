@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-character-art-production",
     "dir_name": "local-character-art-production",
     "home": "custom-skills",
     "description": "Produce a game's full character-art set to a verified keeper standard: canonical design governance (two-model rule, governing-reference rulings, quarantine), anchor construction, and gated generation of portraits, face sets, whole-body expression portraits, chibi sheets, and idle animation strips — with deterministic pixel repairs preferred over regeneration for measurable defects. Trigger when starting, auditing, regenerating, or extending character art for any game: new character art, design convergence, expression/face sets, idle strips, or 'make the art consistent'.",
-    "version": "cd46f098d999",
-    "content_sha256": "cd46f098d999b521bf16c8610c3a4709e6dfa9a88fa5378b5c32cddddd579ecd",
+    "version": "58b40e62a8a5",
+    "content_sha256": "58b40e62a8a52c5c1dbb87b10d8c5c53b5fcc4c76f4c12dc453936d6bbfe80b7",
     "token_cost": {
       "body": 3088,
       "references": 11462,
@@ -34,8 +34,77 @@
     "history": [
       {
         "version": "cd46f098d999b521bf16c8610c3a4709e6dfa9a88fa5378b5c32cddddd579ecd",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "58b40e62a8a52c5c1dbb87b10d8c5c53b5fcc4c76f4c12dc453936d6bbfe80b7",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "character-art-rigging",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "One governing reference per contested trait.",
+          "Chain from accepted snapshots only. Rejected versions stay on disk, cause-named, and are never resumed from.",
+          "A resumed snapshot bundles content + layout. Edit wording cannot renegotiate a bad layout inside a resume; regenerate fresh (halves from the anchor) when composition is the defect.",
+          "Never use another character's art as a layout template. The generator steals the design, not the layout. Each character's recipe uses her OWN references only.",
+          "Solved wording is an asset. When a sentence finally fixes a defect, preserve it verbatim in a file; rebuilds from memory lose rounds.",
+          "Refusals are reported plainly. A service integrity refusal closes that call: no rewording around it, no substitution, a labeled gap, retry in a later round.",
+          "The reviewer's eyes are the final gate. An agent's PASS is a claim, not a result — the coordinator views the artifact (at deployment size, crops at 2×) before relaying any pass…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "478c28925766e212334a8a734193b6ff7cf31fde33ed6d962f7c12620462836e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Mechanism adapted clean-room from the spine-animation-ai review (its Gemini repaint route was mechanism-reading only; register in ~/workspace/spine-animation-ai-review-20261207/).",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
+      }
+    }
   }
 }

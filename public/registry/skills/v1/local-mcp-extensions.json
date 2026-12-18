@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-mcp-extensions",
     "dir_name": "local-mcp-extensions",
     "home": "custom-skills",
     "description": "The umbrella discipline for the MCP extension domains that do not stand alone as skills: Server Cards (SEP-2127, experimental), Events in poll mode, the ext-auth shapes (Enterprise-Managed Authorization and OAuth Client Credentials with JWT-assertion shape, Stable 2026-07-28; experimental DPoP and Workload Identity Federation), MCPB packaging (.mcpb zip + manifest.json, server.type \"binary\" for estate Rust servers), and the experimental vocabulary notes (trust/action annotations converging with verification.tool_classes, interceptors SEP-2624, variants SEP-2053 track-only). Carries the family standing rule (adoption additive; conversion only after a recorded trial-and-compare) and the family map across local-mcp-apps, local-mcp-tasks and local-mcp-skills. Use when a lane meets one of these domains or rules whether a domain graduates to its own skill. Trigger keywords: MCP extensions, Server Card, SEP-2127, MCPB, ext-auth, tool annotations, interceptors, variants, events poll mode.",
-    "version": "808e6189218a",
-    "content_sha256": "808e6189218af6b6ebf10b3a78cba94c61bc1699e4873f6753119aa880d763af",
+    "version": "6cc796d1e0b8",
+    "content_sha256": "6cc796d1e0b84363bec1be88b2d962fe519dbdb1cc04dde8efa470405430fe6a",
     "token_cost": {
       "body": 2520,
       "references": 3094,
@@ -33,13 +33,81 @@
     },
     "history": [
       {
-        "version": "8b9bb48422efc5495f04e6b0f16c650a9503edeb8bd1e28b4e236261b72f7a5c",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "808e6189218af6b6ebf10b3a78cba94c61bc1699e4873f6753119aa880d763af",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "808e6189218af6b6ebf10b3a78cba94c61bc1699e4873f6753119aa880d763af",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "6cc796d1e0b84363bec1be88b2d962fe519dbdb1cc04dde8efa470405430fe6a",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "References index. Load this body first; open references on demand.",
+          "1. The family map. Conformance is the family's shared acceptance discipline, not a domain: the conformance repo's mapping method (name the scored core scenarios a proof rides on…",
+          "2. Shared estate disciplines (the whole family). These bind every domain in this skill and are stated once here rather than repeated per reference:",
+          "3. Conformance posture for the domains homed here.",
+          "4. Standing rule — extension adoption is additive; conversion is trial-and-compare.",
+          "5. What this skill is not"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "3304cdcb6cd7f88a45348da507edd6b280eb150ddff9762e4f4893dadb341b1f",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:7",
+            "text": "(Enterprise-Managed Authorization and OAuth Client Credentials"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 6,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-sf-code-analyzer",
     "dir_name": "local-sf-code-analyzer",
     "home": "custom-skills",
     "description": "Scan and fix Salesforce code with Salesforce Code Analyzer (v5) and the lightning-flow-scanner through the `sf` CLI: run scans over Apex, flows, and metadata from the terminal or from the Owner's Neovim (which wires the analyzer as a linter), read the results, triage violations by severity, and drive the fix-verify loop until the scan is clean or the remainder is consciously accepted. Use when the user asks to \"run code analyzer\", \"scan this apex\", \"check this flow\", \"fix the analyzer violations\", or mentions PMD, ESLint-for-LWC, RetireJS, DFA, or flow-scanner findings. Companion to apex-dev, which owns the edit/test/deploy loop this feeds.",
-    "version": "3b13c348c263",
-    "content_sha256": "3b13c348c263a7878527ddd101b6480e4f66f50f4cd90233650fe5e2c36fe991",
+    "version": "60e3491085e1",
+    "content_sha256": "60e3491085e1c0594202fe9d3f4152298a8dc12912bbda4a02a0456034484e1d",
     "token_cost": {
       "body": 1119,
       "references": 0,
@@ -33,13 +33,84 @@
     },
     "history": [
       {
-        "version": "a8acb17b3927925fd37c38549d7407e1cec10db2ae38293bb63fba33ded52e74",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "3b13c348c263a7878527ddd101b6480e4f66f50f4cd90233650fe5e2c36fe991",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "3b13c348c263a7878527ddd101b6480e4f66f50f4cd90233650fe5e2c36fe991",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "60e3491085e1c0594202fe9d3f4152298a8dc12912bbda4a02a0456034484e1d",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "salesforce",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Scan → report file.",
+          "Fix one rule class at a time (all AvoidSoqlInLoops, then all CRUD checks), committing nothing between classes unless asked.",
+          "Re-run the same scan command; diff violation counts per rule.",
+          "Run the Apex tests (sf apex run test, see sf-org-workflows) after any behavior-adjacent fix — analyzer-driven refactors (bulkification, sharing changes) can change semantics.",
+          "Stop when: zero Sev1/Sev2, and every remaining finding is either fixed or explicitly accepted with a reason in the report."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "8453d8b2f0ae24ce31e065e1d0ba43b768175dfeb9579b7f5a56076704b3d06f",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:75",
+            "text": "4. Run the Apex tests (`sf apex run test`, see `sf-org-workflows`) after"
+          },
+          "shell": {
+            "found": true,
+            "count": 9,
+            "at": "SKILL.md:22",
+            "text": "sf code-analyzer run -w force-app -f report.html"
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:55",
+            "text": "CRUD/FLS violations, hardcoded credentials, unsafe sharing) are"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 4,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
+      }
+    }
   }
 }

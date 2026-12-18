@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-bacchetta",
     "dir_name": "local-bacchetta",
     "home": "custom-skills",
     "description": "Work on Bacchetta, Qompass AI's remote device provisioning MCP server (ai.qompass/bacchetta): device inventory and diagnostics across Android, Windows and iOS, package install/update and reboot only through the pure decide() operator-approval gate, and a real iOS MDM (check-in, command queue, SCEP identity, APNs push). Use when editing bacchetta code, docs or tests, adding a bacchetta_* tool, exercising the gate, checking STAGE0/STAGE1 fences, or syncing its version surfaces. Trigger keywords: bacchetta, ai.qompass/bacchetta, device provisioning, MDM, operator approval gate, BACCHETTA_HOME.",
-    "version": "e02e3335abdc",
-    "content_sha256": "e02e3335abdcea94bd3c2fc9c8e3f8ea4f27e3e0d78b5213be27e59a790b29fe",
+    "version": "2b9700f6f082",
+    "content_sha256": "2b9700f6f08200e061389e586462e4f6808c4610b3bc247cf1b803ae7e172e36",
     "token_cost": {
       "body": 784,
       "references": 0,
@@ -33,13 +33,91 @@
     },
     "history": [
       {
-        "version": "528d491632850e64ef86ff99fddc798f9c1f20b4028882ed4b8d3b727239bb74",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "e02e3335abdcea94bd3c2fc9c8e3f8ea4f27e3e0d78b5213be27e59a790b29fe",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e02e3335abdcea94bd3c2fc9c8e3f8ea4f27e3e0d78b5213be27e59a790b29fe",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "version": "2b9700f6f08200e061389e586462e4f6808c4610b3bc247cf1b803ae7e172e36",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [
+          "security-crypto"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "The gate (the product's centre). Every mutation passes gate::decide — a pure function (no I/O, no clock, no ambient authority). A mutation is allowed only when:",
+          "Surface discipline",
+          "Version surfaces. Root package + the three member crates (bacchetta-ui-core, bacchetta-tui, bacchetta-gui) each hard-code the version — all four Cargo.tomls, both server.json…",
+          "Working rules"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "5fec193498b8bb2243fa37a79e55b2c7ffe4bc59e093461d8a8c41471a9a0b05",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:86",
+            "text": "never plain `git push`. Primo's mirror is parked — work in a"
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:83",
+            "text": "and after a change (`cargo test --workspace`, counted"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-bacchetta.gif",
+        "poster": "local-bacchetta.webp",
+        "bytes": 10126,
+        "sha256": "9776b1876e40a42169bef4f78ca27d6eafcd1b3e5c086e48572017471023eee5",
+        "seconds": 4.2,
+        "recorded": "2026-12-17",
+        "caption": "An action checked against the gate with no operator approval attached.",
+        "network": false
+      }
+    }
   }
 }

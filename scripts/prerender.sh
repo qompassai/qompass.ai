@@ -144,10 +144,10 @@ for route in "${MCP_ROUTES[@]}"; do
     echo "prerendered $route -> $DIST$route/index.html"
 done
 
-# Skills Registry pages: one page per skill the /solutions/skills
-# index table links, so SKILL_ENTRIES in the generated
+# Skills Registry pages: one page per skill and per category the
+# /solutions/skills index links, so SKILL_ENTRIES in the generated
 # src/pages/skill_registry_data.rs is the one place to add a skill.
-mapfile -t SKILL_ROUTES < <(grep -o 'href="/solutions/skills/[a-z0-9-]*"' "$DIST/solutions/skills/index.html" \
+mapfile -t SKILL_ROUTES < <(grep -oE 'href="/solutions/skills/(category/)?[a-z0-9-]+"' "$DIST/solutions/skills/index.html" \
     | sed -e 's/^href="//' -e 's/"$//' | sort -u)
 if [ "${#SKILL_ROUTES[@]}" -eq 0 ]; then
     echo "prerender: /solutions/skills links no skill pages" >&2

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-fdroid-publish",
     "dir_name": "local-fdroid-publish",
     "home": "custom-skills",
     "description": "Take an Android app from source repo to a merged F-Droid submission: eligibility, fastlane metadata, fdroiddata recipe, deterministic validation gates, and the GitLab MR. Use when the user asks to publish or submit an app to F-Droid, write fdroiddata metadata, or check F-Droid readiness.",
-    "version": "3ef54d5dd6a2",
-    "content_sha256": "3ef54d5dd6a21c6fb007f49589c989f972a044c4a157c51384e88b43b4889c32",
+    "version": "6e0e41a4e0fc",
+    "content_sha256": "6e0e41a4e0fc42a377772002d2ba97f94846aea19f786b32534379d7897a861d",
     "token_cost": {
       "body": 1656,
       "references": 3999,
@@ -34,8 +34,83 @@
     "history": [
       {
         "version": "3ef54d5dd6a21c6fb007f49589c989f972a044c4a157c51384e88b43b4889c32",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "6e0e41a4e0fc42a377772002d2ba97f94846aea19f786b32534379d7897a861d",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "publishing-release",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Never invent a category — use references/categories.md verbatim.",
+          "commit is always the full SHA. Tags move; SHAs don't.",
+          "No secrets exist in this flow. Never ask for or store credentials; the only auth is the operator's GitLab account for the fork.",
+          "F-Droid 2.0 changed the client and the category taxonomy, not the recipe format — Build_Metadata_Reference is still authoritative for fields.",
+          "Reproducible builds are best practice, not required — but they decide whose signing key ships: reproducible → your own key (F-Droid publishes your signed APK after byte-identical…",
+          "Report exactly which gate failed and the command that proved it. \"Should be fine\" is not a gate result."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "33238c07011b4831ad9e63e7bea8daa8e6e59c3aaa554adb9732fef6bd6b4fa5",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "fdroid/fdroiddata"
+          ],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "bin/fdroid-publish-check:313",
+            "text": "proc = subprocess.run("
+          },
+          "credentials": {
+            "found": true,
+            "count": 6,
+            "at": "SKILL.md:23",
+            "text": "so the app keeps its own signing key. There are no API keys and no upload"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "study-marker-where-forbidden",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Publishes to a live store or registry. Recording it would mean a real release."
+      }
+    }
   }
 }

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-signal-from-expert",
     "dir_name": "local-signal-from-expert",
     "home": "custom-skills",
     "description": "Diff the user's own corpus on a topic against a named expert's public work on the same topic: exact verbatim expert quotes with source links, the user's corresponding practice quoted from their own files, and at least one concrete named gap presented as an adopt, adapt, or reject decision item. Use when the user asks to compare their thinking, decisions, code, writing, or gate reports against an expert's published position, or says 'signal from expert', 'diff me against', or 'what would X say about my approach'. A run that finds no gap is a failed run, never a compliment.",
-    "version": "72f7951678e1",
-    "content_sha256": "72f7951678e1036dab30f82ab001ced3a56f6540efffe9fb40ad94fc5921249d",
+    "version": "1ef705454a4c",
+    "content_sha256": "1ef705454a4ce7cdf6212477cd8d44486edfa65458cc5201ca5bc9aae3064660",
     "token_cost": {
       "body": 1783,
       "references": 1305,
@@ -34,8 +34,80 @@
     "history": [
       {
         "version": "72f7951678e1036dab30f82ab001ced3a56f6540efffe9fb40ad94fc5921249d",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "1ef705454a4ce7cdf6212477cd8d44486edfa65458cc5201ca5bc9aae3064660",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "corpus-research",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Read the user corpus in full. Every named file, end to end.",
+          "Gather the expert's pieces through estate routes only (Rule 1).",
+          "Approval gate before saving anything. Show the chosen pieces as titles plus URLs, one per line, and wait for the user's go.",
+          "Save the pieces verbatim. One file per piece under ~/workspace/signal-from-expert/expert-slug/, named NN-slug.md in reading order, each starting with a header: title, source URL…",
+          "Read every saved source in full before writing a word of analysis. Work from line numbers so every quote can carry a location: NN-slug.md:START-END plus the public URL.",
+          "Write the diff using the template in references/output-template.md.",
+          "Save and show. Save the analysis as signal-expert-slug.md in the user corpus's folder (a single file's parent folder). Show the full analysis in chat. Do not commit anything."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "84c9acae8d36533b600a25c0a4bdd1011179d5e52f5dea4d45d838f07d6d7240",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:27",
+            "text": "through DeepAPI, a paid vendor router with a standing API key. The"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

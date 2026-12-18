@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-zig",
     "dir_name": "local-tiger-style-zig",
     "home": "custom-skills",
     "description": "Write or review Zig code in the Owner's Tiger Style: safety-first Zig standard with explicit contracts, error-union handling, bounded work, and disciplined allocator ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Zig - especially systems code, cross-platform libraries, and comptime-heavy designs. Toolchain pairing: zls for LSP (diagnostics, completions, code actions), zig fmt for formatting, lldb-dap for DAP debugging. Covers contract-first design, explicit allocators, exhaustive error sets, bounded buffers, and half-adversarial test splits. Trigger keywords: allocators, error unions, comptime, undefined behavior, packed structs. See references/TIGER_STYLE_ZIG.md for the full guide.",
-    "version": "a5ed9598b0e3",
-    "content_sha256": "a5ed9598b0e3a5e2cc3ed41c41949fae2c7fa1404d7ec399a3a3eb902e380568",
+    "version": "51284b855c87",
+    "content_sha256": "51284b855c870a74c0c7dcc054058530d93df5b033e65d61d4198a436c1cfb94",
     "token_cost": {
-      "body": 2221,
-      "references": 13303,
-      "total": 15524
+      "body": 2220,
+      "references": 10712,
+      "total": 12932
     },
     "verification": {
       "status": "well-formed",
@@ -26,20 +26,90 @@
       "origin_lane": "",
       "content_label": "sfw",
       "evidence": {
-        "strength": "",
-        "supporting-families": "",
-        "maturity": ""
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
       }
     },
     "history": [
       {
-        "version": "d0cb33c743ac1927fff461fe66d2b36aa756947a680c75efb779af9968fcaee3",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "a5ed9598b0e3a5e2cc3ed41c41949fae2c7fa1404d7ec399a3a3eb902e380568",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "a5ed9598b0e3a5e2cc3ed41c41949fae2c7fa1404d7ec399a3a3eb902e380568",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "51284b855c870a74c0c7dcc054058530d93df5b033e65d61d4198a436c1cfb94",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Pin the toolchain (Zig 0.17.1 on primo, target triple, libc, optimization mode).",
+          "Lay the module out top-to-bottom: imports, domain constants, public types/error sets, validation, private leaf work, public orchestration, tests. Export only the intended API.",
+          "Validate external input with error unions; assert internal invariants with std.debug.assert (one invariant per assert); prove static properties with comptime checks.",
+          "Bound everything with named _max constants: loops, allocations, retries, queues, nesting depth, captured output.",
+          "Validate before calling it done: zig fmt --check, zig test in Debug, then zig test -O ReleaseSafe and zig test -O ReleaseFast so rejection survives disabled safety checks."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "7d895eb3f0928c505333b96dffbee42f61a247718f0fc49fde93c9336eddd976",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-zig.gif",
+        "poster": "local-tiger-style-zig.webp",
+        "bytes": 24091,
+        "sha256": "52b6106719f0040966dbc536ffbb16457462a941cdf4ad8855397b91064677ad",
+        "seconds": 14.8,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

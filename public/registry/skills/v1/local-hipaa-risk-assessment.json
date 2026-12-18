@@ -1,0 +1,108 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-hipaa-risk-assessment",
+    "dir_name": "local-hipaa-risk-assessment",
+    "home": "custom-skills",
+    "description": "Run a HIPAA Security Rule risk analysis end to end on the NIST SP 800-30 Rev. 1 method for a small cloud-only healthcare nonprofit: charter, asset inventory built from systems of record, data-flow map, threat/vulnerability analysis, the risk register with full causal chains, and the risk management plan. Use when starting, refreshing, or delta-reviewing a security risk assessment, or when a register row needs a defensible likelihood/ impact derivation. Companion to bacchetta curriculum Module 02.",
+    "version": "b13936ccd6c0",
+    "content_sha256": "b13936ccd6c0172efb1288c7a2b306a9d72f092a5363a5f6ecc4f22e2d38a32a",
+    "token_cost": {
+      "body": 943,
+      "references": 0,
+      "total": 943
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "b13936ccd6c0172efb1288c7a2b306a9d72f092a5363a5f6ecc4f22e2d38a32a",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Prepare. Charter (templates/risk-assessment-charter.md): purpose, scope = all ePHI, every location, every vendor system, assumptions, information sources, risk model.",
+          "Build the asset inventory from systems of record (templates/asset-inventory.md) — portal/Resource Graph exports, identity tenant export, network controller exports, vendor…",
+          "Conduct. Per asset class: threat sources (ransomware affiliates and initial-access brokers, phishing-led credential theft, insiders, lost endpoints, vendor compromise…",
+          "Register and plan. Every row of templates/risk-register.md traces threat source → event → vulnerability → likelihood → impact → risk level → response (mitigate / accept / transfer…",
+          "Communicate and maintain. Leadership briefing from the register; register shared with system owners."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "c6372792797bef680aab2f4411b20138011e7e01e160f760d461ec869cbb8673",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:44",
+            "text": "affiliates and initial-access brokers, phishing-led credential"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
+      }
+    }
+  }
+}

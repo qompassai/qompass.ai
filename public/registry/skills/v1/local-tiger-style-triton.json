@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-triton",
     "dir_name": "local-tiger-style-triton",
     "home": "custom-skills",
     "description": "Write or review Triton kernels in the Owner's Tiger Style: safety-first Triton standard with explicit kernel contracts, bounded autotuning, and a PyTorch reference as the spec. Use when writing, regenerating, refactoring, reviewing, or debugging Triton (@triton.jit) kernels — especially local AI work on primo (RTX 4070 Laptop 8 GB + RTX A6000 eGPU): rose serving support kernels and SFT/training utilities. Toolchain pairing: host Python follows the Python guide; there is no dedicated LSP or DAP for the Triton DSL itself. Covers constexpr block-size contracts, pointer-dtype and masking discipline, named grid bounds, frozen production configs (autotune-at-import in a serving path is a defect), tl.dot precision flags stated per kernel, float-atomic determinism fences, and half-adversarial shape/dtype tests. Trigger keywords: Triton, @triton.jit, tl.dot, tl.atomic_add, autotune, constexpr, BLOCK, num_warps, fused kernel.",
-    "version": "944e2197d54a",
-    "content_sha256": "944e2197d54aa36756066b2bad10fd40863b2702e2cea3b0fc698f32971516b4",
+    "version": "1423e35828d5",
+    "content_sha256": "1423e35828d568559af2a42d78ca52994c6c3a4648d16c2167d43b03f28a75c2",
     "token_cost": {
       "body": 2718,
       "references": 9798,
@@ -33,17 +33,82 @@
     },
     "history": [
       {
-        "version": "c932266627f6a37ab3c59c547ef7c9b97698a105ada1c5f104b5fd7590e8f687",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "ce00c9d8f5b6af6139677810c384acb83e2e944de76b34395cb0eef2690e6e5b",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "944e2197d54aa36756066b2bad10fd40863b2702e2cea3b0fc698f32971516b4",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "1423e35828d568559af2a42d78ca52994c6c3a4648d16c2167d43b03f28a75c2",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the profile up front: torch + Triton versions, target device(s) by name and compute capability, the element-count and memory bounds (checked against the 4070's 8 GB for…",
+          "Write or update the PyTorch reference implementation first.",
+          "Write the kernel contract (below) before the kernel body, then the host launcher that validates shapes, dtypes, and bounds before launch — device code cannot reject bad input, so…",
+          "Run the test split: half reference-parity validation, half adversarial (non-power-of-two sizes, empty tensors, dtype traps, index-overflow shapes, tf32 drift cases).",
+          "Freeze the production configuration (see Autotune) and record the measured time and peak memory next to the kernel, with the device named."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9eaec4a04198160fd87bd040475d66525ec5c824815b4ea18c542e560a074d03",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-triton.gif",
+        "poster": "local-tiger-style-triton.webp",
+        "bytes": 39103,
+        "sha256": "ea827c5bd61fea1e8d44fa5d4e42143818a161046e5a45bd46b65170be352d46",
+        "seconds": 8.0,
+        "recorded": "2026-12-17",
+        "caption": "The host-side half of the gate: ruff on the Python around a kernel. Nothing is compiled or run on a GPU.",
+        "network": false
+      }
+    }
   }
 }

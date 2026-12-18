@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-versemend",
     "dir_name": "local-versemend",
     "home": "custom-skills",
     "description": "Author and gate versemend, the fantasy RPG that teaches real Tiger Style Lua: the 14-domain curriculum, commission and inscription-repair authoring (planting the seam), guild-trial gate suites split half validation / half adversarial, the three-route interpreter determinism proof (in-process mlua, system Lua, LuaJIT strand via jitrunner), and the nine root gate scripts. Use when building a versemend domain, writing a level/repair/trial, running its gates or proofs, or packaging its Android build. Distinct from local-tiger-style-lua (which teaches the agent to write Lua; this skill teaches authoring a curriculum that teaches it). Trigger keywords: versemend, domain authoring, guild trial, inscription repair, strand-proof, selftest, stage1-gates, gate2.sh, jitrunner, Spellwright.",
-    "version": "3a6ad25e2d21",
-    "content_sha256": "3a6ad25e2d213feade29f7dec01c7ddb97a547a01ecd3931179ba795c6327760",
+    "version": "f39d99366c52",
+    "content_sha256": "f39d99366c52aa7b20c52bd358b04b07a20987a6c75e741e9a0a9eae429114b5",
     "token_cost": {
       "body": 1583,
       "references": 0,
@@ -34,8 +34,79 @@
     "history": [
       {
         "version": "3a6ad25e2d213feade29f7dec01c7ddb97a547a01ecd3931179ba795c6327760",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "f39d99366c52aa7b20c52bd358b04b07a20987a6c75e741e9a0a9eae429114b5",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-titles",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Curriculum order is law. Build domains in sequence; a later domain may only use mechanisms earlier domains taught.",
+          "The seam is the lesson. A repair's starter must fail for the one reason the level teaches (Domain 1's census counts places, not kinds) — not from incidental breakage.",
+          "Trial gate suites split half validation / half adversarial — test ids v / a, each with its say line.",
+          "Contracts before code, in the level record and in the starter's header comment, worded identically.",
+          "Backlash charges time, never knowledge: a failed gate returns the player to the editor with their draft intact and the gate's finding spoken — author failure paths to that rule."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "40cca9b6192d640966166be53d7aa860b78d455c57e7659478a22e676700eedb",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:127",
+            "text": "| `stage1-gates.sh` | Stage 1: host `cargo test`, clippy `-D warnings`, `cargo fmt --check`, release builds of host…"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works inside one game's private project, which isn't shown here."
+      }
+    }
   }
 }

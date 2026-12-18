@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-mesh-trial-repair-qa",
     "dir_name": "local-mesh-trial-repair-qa",
     "home": "custom-skills",
     "description": "Give an STL or 3MF file a fail-closed repairability verdict before any print or use decision: a full defect census (degenerate/duplicate faces, boundary edges, holes, non-manifold edges and vertices, winding conflicts, inside-out shells, stored-normal mismatches, self-intersections) plus a four-way verdict — ok / repairable / partly_repairable / needs_manual_review — derived from an in-memory trial repair that never touches the original. A gated repair step writes a new binary STL only for ok/repairable verdicts and refuses to overwrite its input. Stdlib-only Python, fully local. Use when an STL/3MF surfaces in an intake, a download, or a print side path and someone must decide whether it is sound, fixable, or manual-review material. NOT for rigged game assets or .blend bodies — those stay with the Blender checker-report/1 and A10.1/A10.2 route.",
-    "version": "ea5dc262739c",
-    "content_sha256": "ea5dc262739cf65cf8ab8442b0df1848850f822468c6a189a9706eafd358aaaa",
+    "version": "e68ec80cf320",
+    "content_sha256": "e68ec80cf320d82d09b5c587546eb056922912f2512815b2a746120e280bd6cb",
     "token_cost": {
       "body": 3503,
       "references": 456,
@@ -34,8 +34,86 @@
     "history": [
       {
         "version": "ea5dc262739cf65cf8ab8442b0df1848850f822468c6a189a9706eafd358aaaa",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "e68ec80cf320d82d09b5c587546eb056922912f2512815b2a746120e280bd6cb",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mesh-3d-pipeline",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Purpose. One job: decide what an STL/3MF file is before anyone prints it, converts it, or builds on it — with counted evidence, not a vibe.",
+          "Scope — where this verdict plugs in, and where it does not",
+          "The verdict vocabulary (MeshMend's four, plus the fail-closed fifth)",
+          "The defect census. Counted mechanically over the welded mesh (exact-coordinate vertex join — no tolerance welding), topology analysed over non-degenerate, first-occurrence faces…",
+          "The trial-repair rule. The repair is attempted on an in-memory copy only; the check step opens the input read-only and never writes it.",
+          "The repair write (gated). Limits (MeshMend's): 30 MiB, 250k triangles — over either, the verdict is unreadable with the limit as its reason.",
+          "Emitting 3MF assemblies (mesh3mf-emit). The companion direction to checking: authoring a real, spec-conformant 3MF assembly from estate material.",
+          "Validation (planted-defect controls). The port was validated 2026-11-27 on primo: 12 fixtures with hand-derived ground truth (clean cube in binary/ASCII STL and 3MF, holed cube…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "b92828af8f095106476aed0caa2cf0763ffe0fbbd164d8bed970c16cfc190ba7",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 4,
+            "at": "SKILL.md:114",
+            "text": "python3 <skill-dir>/scripts/meshcheck.py check FILE [--json]"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 6,
+          "fail": 3,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-mesh-trial-repair-qa.gif",
+        "poster": "local-mesh-trial-repair-qa.webp",
+        "bytes": 75105,
+        "sha256": "0158ef0b7b4f5f13d13c8c839bc9bab1b2426a197581e59a4cc963f99828ac29",
+        "seconds": 12.8,
+        "recorded": "2026-12-17",
+        "caption": "The skill's check on three of its fixtures: sound, defective, and a part that contains itself.",
+        "network": false
+      }
+    }
   }
 }

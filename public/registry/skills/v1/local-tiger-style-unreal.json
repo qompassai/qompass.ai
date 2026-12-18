@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-unreal",
     "dir_name": "local-tiger-style-unreal",
     "home": "custom-skills",
     "description": "Drive Unreal Engine 5.8 in the Owner's Tiger Style: UnrealEditor-Cmd commandlets and -run=pythonscript headless routes on scratch projects only (project Python/startup scripts auto-run, so project content is executable), RunUAT BuildCookRun packaging judged by log and outputs never exit code alone, named deterministic converters with deterministic asset GUIDs, static-only RE rules for studied Unreal games, and the Seahawk broker as the only agent GUI route (observe, ground, act_verified; execute-class default-deny; append-only op log). Use when working with .uproject projects, commandlets, Editor Python, morph targets and facial rigs, Movie Render Queue, or studied Unreal games. See references/TIGER_STYLE_UNREAL.md for the full guide and references/unreal-cli.md and references/unreal-python-api.md for the command and API tables.",
-    "version": "caf2ce130db5",
-    "content_sha256": "caf2ce130db5bbd05c4862e64747f2a496a0191ff3bf5076c41412b54d2582d2",
+    "version": "c3674d40084a",
+    "content_sha256": "c3674d40084aa4d16afe499d0309c29cb38aaaa459d9f51ddef21f82bff9067f",
     "token_cost": {
       "body": 2766,
       "references": 6356,
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "e7b32dfdb7535fca6a9c4b7fa84aab3d5b46d0b99ba07152ed26f090aa358a34",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "caf2ce130db5bbd05c4862e64747f2a496a0191ff3bf5076c41412b54d2582d2",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "caf2ce130db5bbd05c4862e64747f2a496a0191ff3bf5076c41412b54d2582d2",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "c3674d40084aa4d16afe499d0309c29cb38aaaa459d9f51ddef21f82bff9067f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [
+          "fathom-re"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Detect the engine. Never assume /opt/Unreal is present or is the version a project wants; read /opt/Unreal/Engine/Build/Build.version and the project's EngineAssociation first.",
+          "Classify the job with the CLI census (full guide). If the job is GUI-ONLY, route it through Seahawk (agents) or hand it to the Owner by name — never script a clicker around it.",
+          "Treat every project as executable content (see the auto-run contract below).",
+          "Preflight the scratch copy for auto-run content: no Content/Python/init_unreal.py, no plugin Content/Python/ startup scripts you did not place there.",
+          "Run headless with UnrealEditor-Cmd proj -run=pythonscript -script=file -nullrhi -unattended -stdout -abslog=log, wrapped in an outer wall-clock bound (timeout --kill-after=30s…",
+          "Judge the run by its log sentinel (Python script executed successfully, Success - 0 error(s)) and its declared output files — never by the exit code alone (see Exit-code…",
+          "Record the run (engine version, project path, argv, log path, output SHA-256, sentinel line) in the task report. The record is the evidence; a screenshot is not.",
+          "For GUI work, go through Seahawk only: gui.observe → gui.ground → gui.act_verified, with the op log as the record. Execute-class downstream tools stay default-deny."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "405583e9fb00df05e82a2899776548a921d83a118dadd5e9feef5c5a6de32c7b",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:201",
+            "text": "/opt/Unreal/Engine/Binaries/Linux/UnrealEditor-Cmd \\"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 4,
+          "skip": 4,
+          "failed": [
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

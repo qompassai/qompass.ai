@@ -4494,12 +4494,13 @@ a.download-box .download-state {
 
 .skill-card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 0.7rem;
 }
 
 .skill-headings {
-  flex: 1;
+  flex: 1 1 11rem;
   min-width: 0;
 }
 
@@ -4583,11 +4584,6 @@ a.download-box .download-state {
   border-color: var(--brass-dim);
 }
 
-.eval-bad {
-  color: #e06c5b;
-  border-color: #e06c5b;
-}
-
 .eval-none {
   color: var(--fog);
   border-color: var(--chart-line);
@@ -4603,6 +4599,76 @@ a.download-box .download-state {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--fog);
+}
+
+.skill-page h1 {
+  text-align: left;
+  text-transform: none;
+}
+
+.skill-page,
+.skill-card,
+.skill-snapshot {
+  overflow-wrap: anywhere;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0;
+}
+
+a.skill-cat {
+  text-decoration: none;
+}
+
+a.skill-cat:hover {
+  border-color: var(--cherenkov);
+}
+
+.skill-steps li {
+  margin: 0.35rem 0;
+}
+
+.skill-demo {
+  margin: 0.8rem 0 0;
+  max-width: 960px;
+}
+
+.skill-demo summary {
+  cursor: pointer;
+  color: var(--cherenkov-soft);
+}
+
+.skill-demo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--chart-line);
+  border-radius: 8px;
+  margin-bottom: 0.4rem;
+}
+
+.skill-demo details[open] .skill-demo-poster {
+  display: none;
+}
+
+.skill-demo figcaption {
+  color: var(--fog);
+  font-size: 0.9rem;
+}
+
+.skill-audit td {
+  overflow-wrap: anywhere;
+}
+
+.skill-get {
+  overflow-x: auto;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--chart-line);
+  border-radius: 8px;
+  background: var(--chart);
 }
 
 /* Motifs: one vignette per category. Shapes take fog for structure
@@ -4662,18 +4728,6 @@ a.download-box .download-state {
 
 .skill-motif .m-ring {
   stroke: var(--cherenkov);
-}
-
-.skill-motif .m-frame {
-  fill: none;
-  stroke: var(--fog);
-  stroke-width: 1.4;
-}
-
-.skill-motif .m-slide {
-  fill: color-mix(in srgb, var(--cherenkov) 30%, transparent);
-  stroke: var(--cherenkov);
-  stroke-width: 1.2;
 }
 
 .skill-motif .m-post {
@@ -4754,11 +4808,6 @@ a.download-box .download-state {
 @keyframes motif-eq {
   0%, 100% { transform: scaleY(0.35); }
   50% { transform: scaleY(1); }
-}
-
-@keyframes motif-slide {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-7px); }
 }
 
 @keyframes motif-draw {
@@ -4854,11 +4903,6 @@ a.download-box .download-state {
 .motif-media .m-bar.m-c { animation-delay: calc(var(--motif-delay, 0s) * -1 - 0.6s); }
 .motif-media .m-bar.m-d { animation-delay: calc(var(--motif-delay, 0s) * -1 - 0.9s); }
 .motif-media .m-bar.m-e { animation-delay: calc(var(--motif-delay, 0s) * -1 - 1.2s); }
-
-.motif-design .m-slide {
-  animation: motif-slide 3.4s ease-in-out infinite;
-  animation-delay: calc(var(--motif-delay, 0s) * -1);
-}
 
 .motif-verify .m-check {
   stroke-dasharray: 34;

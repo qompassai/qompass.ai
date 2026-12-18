@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-godot-genre-tower-defense",
+    "dir_name": "local-godot-genre-tower-defense",
+    "home": "custom-skills",
+    "description": "Tower-defense template for ardor and boudoir: waves as data, towers as small state machines with named targeting priorities (first, last, strongest, weakest, closest) ranked by path progress, projectile lead prediction, throttled target acquisition, pooled projectiles and enemies, mazing only with path-existence validation before placement, and an economy with interest and early-call bonuses that cannot death-spiral. Use when scaffolding a TD or lane-defense title or reviewing its wave/targeting design. Trigger keywords: tower defense, wave manager, targeting priority, path progress, mazing, lead prediction, early call, interest economy.",
+    "version": "ad82ff089b11",
+    "content_sha256": "ad82ff089b11c20918c472265011a2147583d865d2553db6a7a0bc7e2b0797e6",
+    "token_cost": {
+      "body": 976,
+      "references": 0,
+      "total": 976
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-adaptation-20261216/tranche2-godot",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "ad82ff089b11c20918c472265011a2147583d865d2553db6a7a0bc7e2b0797e6",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Source. Adapted in the estate's own words from the godot-genre-tower-defense skill in the primo Godot skills pack (~/.godot/skills on primo, a primo path), reviewed in hatch…",
+          "The loop. Prepare (build/upgrade) → wave (enemies traverse the path) → defend (towers act autonomously) → reward (kills pay) → escalate (next wave is harder or stranger).",
+          "Architecture",
+          "Mazing rule. If players may place towers in the path: a placement is legal only if a path from entry to exit still exists afterwards, checked before the placement commits, and the…",
+          "Economy rules",
+          "Review checklist"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "725c045f57d31db0861e0b9f622ba13575211fd12019f6b76a423d837c47bafb",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted in the estate's own words from the godot-genre-tower-defense skill in the primo Godot skills pack (~/.godot/skills on primo, a primo path), reviewed in hatch…",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 6,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

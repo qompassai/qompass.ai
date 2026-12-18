@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-lumen-sprite-to-3d",
     "dir_name": "local-lumen-sprite-to-3d",
     "home": "custom-skills",
     "description": "Drive lumen's parametric 2D-sprite-to-3D character factory, the production route: identity lock against the keeper-governed foundry spec, build_character.py (D-654 builder) authoring skeleton, weights and the Fac_ panel from the spec, panel completion by panel algebra, R-6 springs derive+probe, and the A10.1/A10.2 gates, exporting glTF/GLB-first. Trigger when the Owner asks to build a character from a foundry spec, run the parametric factory or fleet rig builds, complete a Fac_ panel, derive springs, or export a built character to an engine.",
-    "version": "465fcfb04eeb",
-    "content_sha256": "465fcfb04eebd3eef0911cb2ba75ee7345e7ba2ea68911105f2892447f30f3c6",
+    "version": "bd7ae9d3012a",
+    "content_sha256": "bd7ae9d3012a35054625e9bdca78358df3e9788acceee7ea90493cbe620618ed",
     "token_cost": {
       "body": 3953,
       "references": 228,
@@ -33,13 +33,85 @@
     },
     "history": [
       {
-        "version": "98e12bf7628707e8af884d0ff4af87f4f20565712a35878a05f98240611d3dac",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "465fcfb04eebd3eef0911cb2ba75ee7345e7ba2ea68911105f2892447f30f3c6",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "465fcfb04eebd3eef0911cb2ba75ee7345e7ba2ea68911105f2892447f30f3c6",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "bd7ae9d3012a35054625e9bdca78358df3e9788acceee7ea90493cbe620618ed",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "character-art-rigging",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Identity lock. The keeper portrait governs the character's characteristics in her spec of record; pin measurements are artefact evidence, and a portrait/pin conflict is reported…",
+          "Foundry spec. The build consumes the girl's keeper-admitted foundry spec, hash-verified against the minting record before the build (RIGS-BATCH1 step 1; RIGS-BATCH2 canon-pin…",
+          "Parametric build — build_character.py (the D-654 builder).",
+          "Panel completion. Dump the girl's body deltas, construct the missing base-only Fac_ keys from her own deltas by the panel algebra (construction table and coefficients of record…",
+          "Springs derive + probe (R-6). The softbody payload is derived by key from the defaults table (v1.1.0 of record in the fleet lanes) per the spec's physics.spring_profile_ref —…",
+          "A10 gates. The fit-lane gates are the verification surface for a build that carries its rig by construction (L-159):",
+          "Export adapters. glTF/GLB first, then VRM, FBX, USD."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4fb94b0baea495404ccb8ec69211be1e159f723de47f5af72910d76655ea6267",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:260",
+            "text": "`~/workspace/bin/primo-ssh` — never plain `ssh primo`."
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:260",
+            "text": "`~/workspace/bin/primo-ssh` — never plain `ssh primo`."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
+      }
+    }
   }
 }

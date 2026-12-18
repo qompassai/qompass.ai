@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-mcp-publish-verify",
     "dir_name": "local-mcp-publish-verify",
     "home": "custom-skills",
     "description": "Verify that every published surface of an estate MCP agrees on name and version before a release is called landed, covering crates, the MCP Registry, agent cards, server.json and the installed binary.",
-    "version": "afa5669a458a",
-    "content_sha256": "afa5669a458a6e4b9c0802a4cd0ba0dd38df59da40b6adb040612d6ac09cb3ae",
+    "version": "e09ae2ecd09a",
+    "content_sha256": "e09ae2ecd09ac18e4532122a0fd23a8f392dcf4014197eeafb4ebd1ddfb6959a",
     "token_cost": {
       "body": 2754,
       "references": 0,
@@ -34,8 +34,83 @@
     "history": [
       {
         "version": "afa5669a458a6e4b9c0802a4cd0ba0dd38df59da40b6adb040612d6ac09cb3ae",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "e09ae2ecd09ac18e4532122a0fd23a8f392dcf4014197eeafb4ebd1ddfb6959a",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "publishing-release",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Reconcile the names before publishing",
+          "Publish in one motion",
+          "Read back every surface",
+          "Close only on agreement",
+          "Available connectors",
+          "Alternatives for better results",
+          "MCP Registry dns publication — the qompass.ai flow of record.",
+          "Zenodo DOI cure — delete + recreate the release to re-fire minting."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4a023398076af74bffb48c29a936a3c03fa6669482a5c417b0905da9fa2fd148",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:137",
+            "text": "the **raw commit object** — `git log --format=%B` appends a newline and"
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:26",
+            "text": "- Unlock credentials through the route the task brief names before starting the publish motion, and stop with a named…"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 4,
+          "skip": 4,
+          "failed": [
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Publishes to a live store or registry. Recording it would mean a real release."
+      }
+    }
   }
 }

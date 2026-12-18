@@ -1,0 +1,101 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-motion-design",
+    "dir_name": "local-motion-design",
+    "home": "custom-skills",
+    "description": "Motion-design judgement: estate-normalised duration/easing tables (milliseconds and frames at 60 fps, distances as stage fractions), twelve Disney principles per estate medium (2D rig, sprite/pixel art, 3D skeletal, cel, GIF, composite), motion-personality archetypes and brand-motion identity, emotion-to-motion mapping, choreography rules (three layers, the 1/3 rules, stagger budgets, counter-motion, depth-through-speed), and the quality checklist as a gate list for authored clips/scenes. Use when choosing durations, easing families, or choreography for a beat; when a clip feels robotic, flat, cheap, or distracting and needs a principled fix; or when setting a title's motion identity. Trigger keywords: motion design, duration table, easing choice, Disney principles, squash and stretch, anticipation, follow-through, stagger budget, motion personality, emotion to motion, choreography, quality checklist. Companion to the animation-grammar atlas (measurement): its judgement layer.",
+    "version": "486423ea39b2",
+    "content_sha256": "486423ea39b2c5e87dc97bfd506197c3967e6ee14adb061d699ff31017f7d01c",
+    "token_cost": {
+      "body": 5735,
+      "references": 0,
+      "total": 5735
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "2",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "486423ea39b2c5e87dc97bfd506197c3967e6ee14adb061d699ff31017f7d01c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-grammar",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Emotional target — what should the viewer feel? Drives easing, timing, amplitude. A beat with no emotional target is decoration; cut it or give it one.",
+          "Narrative shape — every beat is a micro-story: setup → action → resolution (§5). Flat motion is motion with the setup and resolution amputated.",
+          "Three layers — primary (the action the viewer follows), secondary (supporting richness: shadows, attached parts, props), ambient (background life).",
+          "Personality — one archetype per title (§4), applied consistently.",
+          "Then duration, easing, properties — from the tables."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "21728efac45a7207c2da15f968407d6e7355047bb5028e2a51f6181519264d71",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Provenance. Adapted clean-room from LottieFiles' motion-design skill (github.com/LottieFiles/motion-design-skill, MIT, © 2025 LottieFiles; cloned 2026-12-15 at d77a9fc).",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 8,
+          "fail": 2,
+          "skip": 1,
+          "failed": [
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

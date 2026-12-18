@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-toml",
     "dir_name": "local-tiger-style-toml",
     "home": "custom-skills",
     "description": "Write or review TOML documents and the loaders that consume them in the Owner's Tiger Style: safety-first standard treating TOML as a contract format (spec v1.0.0 baseline; v1.1.0 syntax only where every consumer is verified) with schema-first discipline, bounded parsing, and deterministic emission. Use when writing, regenerating, reviewing, or debugging TOML configuration files, Cargo and tool configuration, taplo setup, or TOML-generating pipelines. Toolchain pairing: taplo for LSP (diagnostics, schema association), taplo for formatting (taplo fmt) and validation (taplo lint); no DAP - a data format has no debugger. Covers absence-is-omission discipline (TOML has no null), dotted-key and table-definition traps, datetime kind discipline, 64-bit integer and float precision limits, and half-adversarial test splits. Trigger keywords: TOML, taplo, Cargo.toml, dotted keys, inline table, datetime, config file. See references/TIGER_STYLE_TOML.md for the full guide.",
-    "version": "d7f469486a21",
-    "content_sha256": "d7f469486a2166a8afd3221c585497a181f1e6971c5def6433e246d750f434e5",
+    "version": "fe72b402e3c8",
+    "content_sha256": "fe72b402e3c8c0fd53c5eb1954b1e6efe7637b3d1c02106a3b4cf815a2b8967e",
     "token_cost": {
       "body": 1433,
-      "references": 10831,
-      "total": 12264
+      "references": 7039,
+      "total": 8472
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "90630428cfdcbeaca6670e618619b10d6b5c2e8413a8da1f5a108dbb48c7311f",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "d7f469486a2166a8afd3221c585497a181f1e6971c5def6433e246d750f434e5",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "d7f469486a2166a8afd3221c585497a181f1e6971c5def6433e246d750f434e5",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "fe72b402e3c8c0fd53c5eb1954b1e6efe7637b3d1c02106a3b4cf815a2b8967e",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the lane before touching a document: hand-edited configuration, tool-owned configuration (Cargo.toml, taplo.toml, pyproject.toml), or generated output.",
+          "Lay out the contract: the owning schema (JSON Schema, the tool's own documentation, or the loader's types) beside the document; tables grouped by subject; keys alphabetical inside…",
+          "Assert with validation, because TOML cannot assert: the document passes taplo lint (syntax and schema association) and the consumer's own schema or typed loader before it is…",
+          "Bound everything with named constants on the loader side: document bytes, table count, key count, string length, array items.",
+          "Review against the checklist below before calling the document done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9ff850ec91092f185083218a515b3f59650f3a10480d22042fbc4a8c4fb1c4b2",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-toml.gif",
+        "poster": "local-tiger-style-toml.webp",
+        "bytes": 19417,
+        "sha256": "12efbfaef0e5285492af21b5e35b74822e9884a70ad3f6dbeb97019e13ebcf79",
+        "seconds": 8.5,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

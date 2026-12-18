@@ -1,0 +1,108 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-warp",
+    "dir_name": "local-warp",
+    "home": "custom-skills",
+    "description": "Work on Warp 0.4.4 web services in the estate shape: every Warp surface follows the core/surface split — a framework-free core crate holding the domain logic (validated, bounded, in-memory), and a surface crate that alone depends on Warp, pins warp at =0.4.4 with the server and test features enabled, composes its routes as Filters, maps core errors to rejections/status codes at the boundary, and is exercised headlessly through warp::test (no server is started in tests). Covers the Filter composition model, the rejection error model, the idiomatic bootstrap on tokio, and the checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a route, and upgrading the pinned version. Use when writing or reviewing a warp service, a Filter chain, a rejection handler, or a warp::test test. Trigger keywords: warp, Filter, rejection, warp::test, web service, hyper.",
+    "version": "7ed9388a6d73",
+    "content_sha256": "7ed9388a6d73501e7e267dcc73d26544c1ddaca25e81ece0c941bcc1b7f6a7cd",
+    "token_cost": {
+      "body": 2444,
+      "references": 2244,
+      "total": 4688
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w1-warp-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "7ed9388a6d73501e7e267dcc73d26544c1ddaca25e81ece0c941bcc1b7f6a7cd",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the domain in the core crate first (types, validation, bounded store, typed errors) with its tests; the core must build and test with no Warp present: cargo test --locked -p…",
+          "Author the routes in the surface lib.rs: one composed filter per route, state via the with_store filter, DTOs at the boundary, the tree or-combined and .recover(...)-finished.",
+          "Bind in main.rs: construct the core store, build routes(store), warp::serve(routes).run(([127, 0, 0, 1], port)).await; under #[tokio::main].",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e80823281515783f5d117b81b8fc5cb294f5bf02d424d1b6970a22befb6571d8",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "seanmonstar/warp"
+          ],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 8,
+            "at": "SKILL.md:89",
+            "text": "under plain `cargo test`."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

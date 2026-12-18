@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-repo-standard",
     "dir_name": "local-repo-standard",
     "home": "custom-skills",
-    "description": "Apply the estate repo standard (adopted 2026-12-08): tiered per-repo file requirements — AGENTS.md and the Bloch .ai/ memory tree (base), server.json + .well-known/agent-card.json for MCP servers, the ACP agent/ tree kept separate, CITATION.cff as version home, and the derivation clause that keeps discovery metadata generated, never hand-rotted. Use when creating a repo, sweeping a repo for standard conformance, adding an agent card or server.json, seeding .ai/, or deciding whether an absence is drift or correct. Trigger keywords: repo standard, agent card, server.json, .well-known, .ai seed, bloch shape, tier, derivation clause, conformance sweep.",
-    "version": "f9542c457efa",
-    "content_sha256": "f9542c457efa970b585cdcc3550eceb6794ada0009fcd14022006346005e5a9d",
+    "description": "Apply the estate repo standard (adopted 2026-12-08): tiered per-repo file requirements — AGENTS.md and the Bloch .agents/ memory tree (base), server.json + .well-known/agent-card.json for MCP servers, the ACP agent/ tree kept separate, CITATION.cff as version home, and the derivation clause that keeps discovery metadata generated, never hand-rotted. Use when creating a repo, sweeping a repo for standard conformance, adding an agent card or server.json, seeding .agents/, or deciding whether an absence is drift or correct. Trigger keywords: repo standard, agent card, server.json, .well-known, .agents seed, bloch shape, tier, derivation clause, conformance sweep.",
+    "version": "19ef478f24c7",
+    "content_sha256": "19ef478f24c7c3e3964d28f6fc7fa9a747acc551762395e99c79c26ad37776f2",
     "token_cost": {
-      "body": 1103,
+      "body": 1244,
       "references": 0,
-      "total": 1103
+      "total": 1244
     },
     "verification": {
       "status": "well-formed",
@@ -34,8 +34,74 @@
     "history": [
       {
         "version": "f9542c457efa970b585cdcc3550eceb6794ada0009fcd14022006346005e5a9d",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "19ef478f24c7c3e3964d28f6fc7fa9a747acc551762395e99c79c26ad37776f2",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Census the repo's current tree against its tier (presence + shape, from the default branch — mirror checkouts sit on lane branches; verify against origin/default or live GitHub).",
+          "Add only what the tier requires and the repo lacks. Additive metadata only: AGENTS.md, .agents/, .well-known/, server.json, CITATION.cff, skills/.",
+          "Land on pax/repo-standard-date from the default branch; no main merges. Dirty or lane-checked-out mirror → separate worktree, or skip-and-name. Never disturb lane state.",
+          "Itemize per repo in the pass report with push read-back (ls-remote == pushed commit). A flag stop is skip-and-name with its call_id; the pass continues."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "f16c82133a20d36558b0ac739d9e41c847045380f7dd486f3bf84650f56ac4af",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

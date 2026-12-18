@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-gguf-radar",
     "dir_name": "local-gguf-radar",
     "home": "custom-skills",
     "description": "Run gguf-radar, the estate's GGUF intake scanner, from its /opt install: scan/compare-template/sanitize, the exit-code contract (0 pass, 2 block, 1 unreadable-block), and the intake law (every GGUF is scanned BEFORE first load; FAIL blocks loading, serving, and agent use; quarantine by MOVE, never delete on scan authority). Use when a GGUF artefact enters the estate, when a scan verdict needs citing, or when checking the scanner's own version and control hashes. Trigger keywords: gguf-radar, GGUF scan, intake gate, quarantine, sanitize, scan --no-color.",
-    "version": "8252eaad837e",
-    "content_sha256": "8252eaad837e2f8561e92788f31d57a7337541cac8f92b0c9e095d6c2ff94ad4",
+    "version": "a6bd90b55810",
+    "content_sha256": "a6bd90b55810dcd07633955d0ee6d2bd0f897bfadb6353b585c08b69de34c215",
     "token_cost": {
       "body": 338,
       "references": 0,
@@ -34,8 +34,79 @@
     "history": [
       {
         "version": "8252eaad837e2f8561e92788f31d57a7337541cac8f92b0c9e095d6c2ff94ad4",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "a6bd90b55810dcd07633955d0ee6d2bd0f897bfadb6353b585c08b69de34c215",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Install of record (/opt) — 2026-12-08",
+          "Surface and verdict law. Subcommands: scan, compare-template, sanitize."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e97c575646d5c56e84725cad68dc1f3e2e6ac65527ec42858e704e866568986a",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-gguf-radar.gif",
+        "poster": "local-gguf-radar.webp",
+        "bytes": 18068,
+        "sha256": "629635ab29ebab2de4ffb71df96b87e2c4db5d687347c72c597f4234015547c0",
+        "seconds": 6.7,
+        "recorded": "2026-12-17",
+        "caption": "A scan of a small hand-made GGUF header.",
+        "network": false
+      }
+    }
   }
 }

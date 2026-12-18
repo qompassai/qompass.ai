@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-sam3rs",
     "dir_name": "local-sam3rs",
     "home": "custom-skills",
-    "description": "Operate the sam3rs seat at /opt/sam3rs: the estate's SAM 3 segmentation rung (Rust seat over the pinned model weights), its CLI (run/selfcheck/segment-text), the CUDA device law for primo (PCI_BUS_ID order, verify the device BY NAME), and the self-check of record (planted-disc IoU 0.9882). Use when a lane needs segmentation masks, runs the seat's self-check, or cites the seat's verified surface. Trigger keywords: sam3rs, SAM 3, seat, selfcheck, IoU, segment-text, CUDA_DEVICE_ORDER.",
-    "version": "08311ed9be46",
-    "content_sha256": "08311ed9be4641a049a9eb113e9dce39cf643534e039d754643966830388f052",
+    "description": "sam3rs, the estate's SAM 3 segmentation rung (Rust seat over the pinned model weights) — RETIRED from primo /opt on 2026-12-16 and published whole to Hugging Face (qompass/sam3rs). This skill is the revival path: fetch the seat + weights from HF, verify against the repo's MANIFEST.sha256, reinstall, and run under the primo CUDA device law (PCI_BUS_ID order, verify the device BY NAME), with the self-check of record (planted-disc IoU 0.9882). Use when a lane needs segmentation masks from sam3rs, revives the seat, runs its self-check, or cites its verified surface. Trigger keywords: sam3rs, SAM 3, seat, selfcheck, IoU, segment-text, CUDA_DEVICE_ORDER, revival.",
+    "version": "11a11f51dda1",
+    "content_sha256": "11a11f51dda14c079926ab6a6c08201ea2c41e62ffac45abdace1d809e408a83",
     "token_cost": {
-      "body": 328,
+      "body": 615,
       "references": 0,
-      "total": 328
+      "total": 615
     },
     "verification": {
       "status": "well-formed",
@@ -34,8 +34,77 @@
     "history": [
       {
         "version": "08311ed9be4641a049a9eb113e9dce39cf643534e039d754643966830388f052",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "11a11f51dda14c079926ab6a6c08201ea2c41e62ffac45abdace1d809e408a83",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [
+          "mesh-3d-pipeline"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Download the repo tree from HF (weights are Meta SAM 3 under the SAM License — §1(b)(i): the licence text must accompany any redistribution; it ships in the repo at…",
+          "Verify every file against the repo's MANIFEST.sha256 before first load; run the estate model gates (gguf-radar / model_gate) per standing intake discipline.",
+          "Reinstall as a directory install at /opt/sam3rs (Owner act — /opt is root-owned)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "96ff2a7a4a1ea9ee79da5b4d3b9f5cef4351e5e4d0dd1cd1628e214b0b0b96d1",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "qompass/sam3rs"
+          ],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The tool it describes is retired."
+      }
+    }
   }
 }

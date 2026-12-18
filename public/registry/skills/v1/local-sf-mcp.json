@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-sf-mcp",
     "dir_name": "local-sf-mcp",
     "home": "custom-skills",
     "description": "Work on sf-mcp, the Neovim client module for Salesforce''s Hosted MCP servers: Lua client over Streamable HTTP, OAuth 2.0 + PKCE via an External Client App, pass-held credentials, and the :SfMcp* commands. Use when editing sf-mcp''s lua/salesforce/mcp.lua, wiring it into an editor, or walking its one-time org-side setup. Not the sf CLI, not Code Analyzer, not AgentScript.",
-    "version": "5fc011c0d479",
-    "content_sha256": "5fc011c0d479b2f05e8d8a762eff6d3b92a82deb9713bc99e31f8d98a506d898",
+    "version": "f3817a41ea1c",
+    "content_sha256": "f3817a41ea1cfc2da2973f552b96068965de54fa233211ffd59df6f13c05cc0c",
     "token_cost": {
       "body": 948,
       "references": 0,
@@ -34,8 +34,79 @@
     "history": [
       {
         "version": "5fc011c0d479b2f05e8d8a762eff6d3b92a82deb9713bc99e31f8d98a506d898",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "f3817a41ea1cfc2da2973f552b96068965de54fa233211ffd59df6f13c05cc0c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "salesforce",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "What it is (and is not). qompassai/sf-mcp is a client, not a server.",
+          "Homes and pin",
+          "Surface. Nine known hosted servers (keys): api-catalog, data-360, flows, invocable-actions, prompt-builder, sobject-all, sobject-deletes, sobject-mutations, sobject-reads.",
+          "Auth — the traps that bite",
+          "Status — read before promising anything. Org-side activation is NOT done for any org.",
+          "Editing rules"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "be26fb9e534562e149c53c4c33d9de5b8e73abeff5990d8364a737bdd3232eec",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 4,
+            "at": "SKILL.md:3",
+            "text": "description: 'Work on sf-mcp, the Neovim client module for Salesforce''s Hosted MCP servers: Lua client over Streamable…"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
+      }
+    }
   }
 }

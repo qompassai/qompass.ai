@@ -1,0 +1,103 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-paper-cinder-transition",
+    "dir_name": "local-paper-cinder-transition",
+    "home": "custom-skills",
+    "description": "A burn transition class for the dream-transitions catalogue: one composite pass over a frozen old frame and a live new scene, where a ragged ember front — bright beading thread, luminous ember gradient, torn porous charcoal — sweeps the frame on the timeline clock and the new scene is revealed live behind it. Trigger when a scene or chapter change should be eaten by a line of fire rather than faded, slid or dissolved.",
+    "version": "699331919df1",
+    "content_sha256": "699331919df1ee9e7a6af408efd048b3c5fb7a290739d60d55322242d5dc5a8c",
+    "token_cost": {
+      "body": 1399,
+      "references": 0,
+      "total": 1399
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "699331919df1ee9e7a6af408efd048b3c5fb7a290739d60d55322242d5dc5a8c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "The mechanism. One composite pass decides, per pixel, whether it belongs to the frozen old frame (ahead of the line), to the burning zone (the line), or to the live new scene…",
+          "Rules, each tied to the failure it prevents",
+          "Constants (starting values)",
+          "Reduced motion. No burn. Render the designed still of each scene at a fixed time and cross-fade the frozen and live frames. Controls stay live.",
+          "Validation. A future lane proves this procedure by: (a) running one seeded burn through the deterministic stepper twice and diffing (identical required), and a second seed…",
+          "Provenance. Adapted clean-room from the technique paper-cinder-transition in MengTo/Skills (MIT, © 2026 Meng To, https://github.com/MengTo/Skills), re-derived as one composite…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e8495b01bbcd20f65667fb73d8ef3dfb55645d34c53043070bf8352a7db6de22",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "MengTo/Skills"
+          ],
+          "basis": "Adapted clean-room from the technique paper-cinder-transition in MengTo/Skills (MIT, © 2026 Meng To, https://github.com/MengTo/Skills), re-derived as one composite pass in the…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 9,
+          "fail": 1,
+          "skip": 1,
+          "failed": [
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

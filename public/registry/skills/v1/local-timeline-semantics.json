@@ -1,0 +1,104 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-timeline-semantics",
+    "dir_name": "local-timeline-semantics",
+    "home": "custom-skills",
+    "description": "Timeline semantics for the estate timeline compiler and motion-clip authoring: GSAP's model in estate vocabulary — placement expressions (append, absolute, relative, label, previous-start/end anchors), nested clips, label markers, defaults inheritance, segment kinds (to/from/fromTo/set), compile-time resolution, ease catalogue (power/back/bounce/circ/elastic/expo/sine × in/out/inOut, parameterised/free curves), stagger/distribution (each/amount, from start/center/end/edges/random, grid, distribution easing), value semantics (relative keys, per-target generators, rotation-path qualifiers), loop semantics; GSAP concepts with no estate counterpart. Use when authoring/reviewing clip structure, specifying what the compiler must express, or translating GSAP-described references. Trigger keywords: timeline semantics, position parameter, stagger, nested timeline, labels, ease catalogue, fromTo, distribution, timeline compiler vocabulary. Judgement lives in local-motion-design; this is its grammar.",
+    "version": "c65f1e8414b9",
+    "content_sha256": "c65f1e8414b93a8cf006758214ee00900238408195d40ee7be8b908301a13843",
+    "token_cost": {
+      "body": 4052,
+      "references": 0,
+      "total": 4052
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "c65f1e8414b93a8cf006758214ee00900238408195d40ee7be8b908301a13843",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "ScrollTrigger's trigger system — scroll-position triggers, pinning, toggleActions, scroll-scrubbing.",
+          "Runtime-evaluated values — GSAP evaluates function values, random values, and relative values when the tween first renders.",
+          "Runtime callbacks as behaviour — arbitrary code on start/update/ complete. Estate specs carry event markers (§9), not code.",
+          "Automatic shape correspondence (MorphSVG) — GSAP morphs between arbitrary paths by converting to beziers and matching segments (shapeIndex, size/position/complexity maps).",
+          "Input handling (Draggable, Inertia, Observer) — drag, throw momentum, gesture normalisation. Interaction layer, not timeline semantics; no counterpart in the authoring grammar.",
+          "DOM text mechanics (SplitText, ScrambleText) — no DOM exists here.",
+          "Live overwrite and mid-flight retargeting — GSAP can kill, reverse, or retarget a running tween. A frozen spec cannot; §9's compile-time rule is the whole estate story.",
+          "matchMedia lifecycle — GSAP creates and reverts animations as media conditions change."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "26ae076590892ce39cec3a6295f89504368b2a1afd1991409586e8f14bdd6eca",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 7,
+          "fail": 2,
+          "skip": 2,
+          "failed": [
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

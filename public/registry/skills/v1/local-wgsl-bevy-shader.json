@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-wgsl-bevy-shader",
     "dir_name": "local-wgsl-bevy-shader",
     "home": "custom-skills",
     "description": "Develop a Bevy WGSL shader end-to-end: write the WGSL, validate with naga, wire the Rust material, run portability tests, and verify visually. Use when creating a new custom shader for a Bevy game or modifying an existing one.",
-    "version": "65a3235f84d6",
-    "content_sha256": "65a3235f84d62bf2fd5d13f39e48a39a677caa3341ee78cb8b30c4990b6576c7",
+    "version": "7630a9201c1d",
+    "content_sha256": "7630a9201c1dc8a65872f28281ace2c6fd83478a01e444b7f6f21ee2c18093aa",
     "token_cost": {
       "body": 875,
       "references": 0,
@@ -34,8 +34,76 @@
     "history": [
       {
         "version": "65a3235f84d62bf2fd5d13f39e48a39a677caa3341ee78cb8b30c4990b6576c7",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "7630a9201c1dc8a65872f28281ace2c6fd83478a01e444b7f6f21ee2c18093aa",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mesh-3d-pipeline",
+        "secondary": [
+          "tiger-style-languages"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Purpose. Take a Bevy WGSL shader from idea to verified. This is the dev loop; for style rules see tiger-style-wgsl.",
+          "Workflow. Bevy #import lines are not WGSL — strip them before validation:",
+          "Operating Rules",
+          "Available connectors. Use muse.connector_search to find the current connector docs before following recovered instructions."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "1513a402ff4a087d83d33f13a68c16fcc354da23e0da404157bf67b007df2c6b",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page."
+      }
+    }
   }
 }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-python",
     "dir_name": "local-tiger-style-python",
     "home": "custom-skills",
     "description": "Write or review Python code in the Owner's Tiger Style: safety-first Python standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Python - especially scripts, CLIs, and services. Toolchain pairing: ruff for LSP (lint diagnostics, code actions), ruff-format for formatting, debugpy for DAP debugging. Covers contract-first design, typed signatures, exception discipline, bounded I/O and retries, and half-adversarial test splits. Trigger keywords: type hints, exception chaining, asyncio, import cycle, packaging, GIL. See references/TIGER_STYLE_PYTHON.md for the full guide.",
-    "version": "f182ebcfb498",
-    "content_sha256": "f182ebcfb498b215ff4bdfeff13968fe70a998d4fdea52489ed4760c67866614",
+    "version": "a9e2a01e7b9d",
+    "content_sha256": "a9e2a01e7b9d808f97751827241afaadde75c25a1bfab7a4fa9369322447fa94",
     "token_cost": {
-      "body": 1793,
+      "body": 1787,
       "references": 9757,
-      "total": 11550
+      "total": 11544
     },
     "verification": {
       "status": "well-formed",
@@ -27,19 +27,92 @@
       "content_label": "sfw",
       "evidence": {
         "strength": "independent",
-        "supporting-families": "10",
+        "supporting-families": "11",
         "maturity": "established"
       }
     },
     "history": [
       {
-        "version": "384bacb050cd056c60dc3d70c4b7f77404905ab8b4213950a02111437f07522f",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "f182ebcfb498b215ff4bdfeff13968fe70a998d4fdea52489ed4760c67866614",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f182ebcfb498b215ff4bdfeff13968fe70a998d4fdea52489ed4760c67866614",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "a9e2a01e7b9d808f97751827241afaadde75c25a1bfab7a4fa9369322447fa94",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the interpreter (CPython 3.15 current; 3.14+ for new work, 3.12 security-only floor) and platform up front.",
+          "Lay the module out top-to-bottom: docstring/purpose, public types and constants, private validation helpers, leaf logic, orchestration, explicit main() with if __name__ ==…",
+          "Validate external input by raising a precise domain exception (e.g.",
+          "Bound everything with named UPPER_SNAKE_CASE constants: input bytes, item counts, nesting depth, retries, queues, captured output.",
+          "Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e81ec96ecef07895ae165382fe50299eab887ec18604f07123d3d9c0ce86e2ec",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:43",
+            "text": "`python -O` strips `assert`, so external rejection must survive it."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-python.gif",
+        "poster": "local-tiger-style-python.webp",
+        "bytes": 42258,
+        "sha256": "0e54ad9ff461d635c8b8f5a1eccf9fdaf52aa26187da50f3e69b645f6511b8cf",
+        "seconds": 8.3,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

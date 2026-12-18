@@ -1,0 +1,107 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-azure-hipaa-baseline",
+    "dir_name": "local-azure-hipaa-baseline",
+    "home": "custom-skills",
+    "description": "Verify an Azure tenant against the HIPAA baseline, service by service: BAA in-scope verification, Azure SQL (Serverless), Blob Storage, Functions (Flex Consumption), VPN Gateway, Key Vault, resource-group governance with Azure Policy and Defender for Cloud, and the web front end (App Service / Static Web Apps). Use when baselining a tenant, preparing SRA evidence, reviewing a new Azure service before it touches ePHI, or running the monthly monitoring report. Companion to bacchetta curriculum Module 05.",
+    "version": "335291b51d92",
+    "content_sha256": "335291b51d92b3ca5c499af537ad1eff54d0535bfef6da71ce414c56efb91ed0",
+    "token_cost": {
+      "body": 1291,
+      "references": 0,
+      "total": 1291
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "335291b51d92b3ca5c499af537ad1eff54d0535bfef6da71ce414c56efb91ed0",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Purpose. Microsoft's BAA covers the service; the configuration is the organisation's — nearly every cloud healthcare breach is a configuration story.",
+          "First: BAA scope. The BAA is incorporated by reference in the Microsoft Product Terms / Data Protection Addendum and applies only to services Microsoft lists as in-scope (Service…",
+          "Per-service verification",
+          "Monitoring spine. One Log Analytics workspace; Defender for Cloud enabled on SQL, Storage, Functions/App Service, Key Vault; alerts routed to a mailbox someone reads; a monthly…",
+          "Gates"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "cafd3d95db833771c7fca6a0a1d00a833cbf0a5b72a423ca09a7b98818ac1127",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:68",
+            "text": "credentials."
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
+      }
+    }
+  }
+}

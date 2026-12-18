@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-studio-create-epics",
     "dir_name": "local-studio-create-epics",
     "home": "custom-skills",
     "description": "Break an approved GDD (or, at lean weight, the one-page brief) into epics for the studio pipeline's pre-production phase. Each epic is one coherent player-visible capability with a player-terms goal, the pillar it serves, the systems it touches, an acceptance shape, and the gates that will apply to it. Use when entering pre-production, when the Owner asks to \"break this into epics\" or plan a milestone, or when a new approved system needs production planning. Do NOT use to write individual stories (local-studio-create-stories) or to rescue an unapproved design — unapproved systems route back to local-studio-design-system first.",
-    "version": "a0d0b1a66594",
-    "content_sha256": "a0d0b1a665944a20cea2a880cc0a41e580c5a2a2be4640fddbdde17cd0e3617e",
+    "version": "65ed11a656e4",
+    "content_sha256": "65ed11a656e4f4cb1323382ae4cb7894460a09dccf0846d8a03198bc79473acb",
     "token_cost": {
       "body": 929,
       "references": 0,
@@ -34,8 +34,76 @@
     "history": [
       {
         "version": "a0d0b1a665944a20cea2a880cc0a41e580c5a2a2be4640fddbdde17cd0e3617e",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "65ed11a656e4f4cb1323382ae4cb7894460a09dccf0846d8a03198bc79473acb",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "studio-pipeline",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Verify inputs deterministically. artifact-exists and artifact-parses on every GDD the plan will cite; required-sections on each.",
+          "Draw epic boundaries along capabilities, not code.",
+          "Write each epic with this shape:",
+          "Order the epics. Dependency order first, then by milestone value: the earliest milestone should prove the core loop, not the most content.",
+          "Run the gates (below), then draft → approval → write the epic files and the epics index, and record the plan in the state file."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "bf0286ea9d96649fc2f4b885a04f55ff1688ddc50857a93c92263a0b94817b32",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

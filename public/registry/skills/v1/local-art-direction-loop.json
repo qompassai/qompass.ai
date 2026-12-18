@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-art-direction-loop",
     "dir_name": "local-art-direction-loop",
     "home": "custom-skills",
     "description": "Iteratively art-direct AI-generated artwork to a keeper: establish style-authority references, chain focused edits from the last accepted version (primo-local Qwen edit route by default; media.generate_image snapshot resumption when the hosted route is used), keep a recorded keeper chain (path + snapshot ID + SHA-256), and present every version phone-readable. Trigger when the Owner asks to create, refine, or iterate on title art, key art, or any generated image.",
-    "version": "866782462ecb",
-    "content_sha256": "866782462ecb1b1e660ec17a379f4a985ff45fe805d5ac43c27fead96bb5465c",
+    "version": "e5d54fded653",
+    "content_sha256": "e5d54fded6533a699218dda8948e7e241171529f4e98fb7260ace7d08d70099c",
     "token_cost": {
       "body": 2570,
       "references": 1250,
@@ -33,13 +33,80 @@
     },
     "history": [
       {
-        "version": "df8f00e0046d683ec0e7afcbc7d824421a8a10349ad9f44d396d657c5ce41528",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "866782462ecb1b1e660ec17a379f4a985ff45fe805d5ac43c27fead96bb5465c",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "866782462ecb1b1e660ec17a379f4a985ff45fe805d5ac43c27fead96bb5465c",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "e5d54fded6533a699218dda8948e7e241171529f4e98fb7260ace7d08d70099c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "media-generation",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Route of record for edits (promoted 2026-12-03, G-1 cure).",
+          "1. Establish style authority first. Before generating anything, collect the reference images that define the look (user-supplied art, prior keepers, style refs). Record for each:",
+          "2. Iterate with snapshot chaining",
+          "3. Keep the keeper chain. Every accepted version gets one line in your notes (and in the final report):",
+          "4. Present phone-readable. The Owner reviews on his phone.",
+          "5. Convergence rules (learned the hard way)",
+          "6. Rejected experiments. Note each rejection briefly — what was tried, why it was rejected — so a later session does not re-propose it.",
+          "7. Never touch a repo. Artwork deliverables live in ~/workspace/topic/ only."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "1c3bf88ab82aa1a85636b75b832b9dfc2bdf54bb4424dcd956b035c66af5be67",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is generated media. Nothing was generated for this page."
+      }
+    }
   }
 }

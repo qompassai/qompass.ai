@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-level-construction",
     "dir_name": "local-level-construction",
     "home": "custom-skills",
     "description": "Construct a playable level from pieces, across media: blockout/greybox first, then modular-kit assembly, tiles + tilemaps + collision, tile-room construction, 3D set dressing, and 2.5D layered construction (character parts × depth layers × stage pieces) — with the traversal half authored and gated as first-class artefacts (playable bounds, collision/blocking, entrances/spawns, camera bounds, interactive props), never implied by the picture. Route E plates (local-environments) are one route inside this skill, not the whole of it. Use when building, blocking out, tiling, dressing, or gating a level, room, arena, stage, or map for any estate game. Trigger keywords: level construction, blockout, greybox, modular kit, tileset, tilemap, tile room, collision authoring, spawn points, camera bounds, set dressing, 2.5D stage.",
-    "version": "998268efebed",
-    "content_sha256": "998268efebed5413dd9cfad42133402a5b92610066cd1c744649b42e8d71bbd3",
+    "version": "cf0d5b83b962",
+    "content_sha256": "cf0d5b83b962bf9cb08b3cca274960af9fdfb648a4e957998536848979a873ac",
     "token_cost": {
-      "body": 6897,
+      "body": 6972,
       "references": 0,
-      "total": 6897
+      "total": 6972
     },
     "verification": {
       "status": "well-formed",
@@ -34,8 +34,81 @@
     "history": [
       {
         "version": "998268efebed5413dd9cfad42133402a5b92610066cd1c744649b42e8d71bbd3",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "cf0d5b83b962bf9cb08b3cca274960af9fdfb648a4e957998536848979a873ac",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Intake / hand-off. If the level is informed by an extraction, consume the creation hand-off packet (local-fathom-game-extract): layout, bounds, collision, spawns, camera, props…",
+          "Lock. Palette, light, framing, scale references, module/tile unit (§1.4). Hash-pin the lock where the route supports it.",
+          "Blockout (§2) → walk → gate. No dressing before this passes.",
+          "Build the visual half by route: plates (Route E), tiles (§§4–5), kit (§3), set (§6), 2.5D assembly (§9) — or a named composition of routes, with the composition in the record.",
+          "Author the traversal half (§7) as its own record; run T-G1…T-G7 as the consumer's machinery allows, recording HELD-UNTESTED honestly where it does not.",
+          "Compose and freeze: the level record/package cites every piece and package by hash; twin freeze; tamper control tripped by name.",
+          "Verdict pack + admission: construction-class frames captioned, expected-vs-seen written first, Owner's eye admits."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "7e0b839a79951238324c4d86a2b53aacf33359a2ef9ee9a02744369168e0c791",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:512",
+            "text": "`~/workspace/bin/skill-trust.py record` (self-reported unless a"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

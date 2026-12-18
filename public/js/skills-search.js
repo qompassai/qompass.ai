@@ -3,7 +3,7 @@
 //
 // The registry index is fully server-rendered: every card is in
 // the HTML. This script owns only the filter state — the search
-// input, the category chips, the result count, and the `hidden`
+// input, the category, audit and demo chips, the result count, and the `hidden`
 // flags on the rendered cards and category groups. Filtering is
 // a linear scan over the cards' data-search text (name, title,
 // category, purpose, use cases — generated into the markup by
@@ -27,14 +27,19 @@
     var empty = document.getElementById("skill-search-empty");
     var cards = Array.prototype.slice.call(document.querySelectorAll(".skill-card"));
     var groups = Array.prototype.slice.call(document.querySelectorAll(".reg-group"));
-    var chips = Array.prototype.slice.call(document.querySelectorAll(".reg-chip"));
+    var chips = Array.prototype.slice.call(document.querySelectorAll(".reg-chip[data-cat]"));
+    var toggles = Array.prototype.slice.call(document.querySelectorAll(".reg-chip[data-flag]"));
     var activeCat = "";
+    var flags = {};
     function apply() {
       var q = input.value.trim().toLowerCase();
       var shown = 0;
       cards.forEach(function (card) {
         var ok =
-          (!activeCat || card.getAttribute("data-cat") === activeCat) &&
+          (!activeCat || (card.getAttribute("data-cat") || "").split(" ").indexOf(activeCat) !== -1) &&
+          Object.keys(flags).every(function (k) {
+            return card.getAttribute("data-" + k) === flags[k];
+          }) &&
           (!q || (card.getAttribute("data-search") || "").indexOf(q) !== -1);
         card.hidden = !ok;
         if (ok) shown += 1;
@@ -57,6 +62,21 @@
         activeCat = chip.getAttribute("data-cat") || "";
         chips.forEach(function (c) {
           c.classList.toggle("is-active", c === chip);
+          c.setAttribute("aria-pressed", String(c === chip));
+        });
+        apply();
+      });
+    });
+    toggles.forEach(function (chip) {
+      var parts = chip.getAttribute("data-flag").split(":");
+      chip.addEventListener("click", function () {
+        if (flags[parts[0]] === parts[1]) delete flags[parts[0]];
+        else flags[parts[0]] = parts[1];
+        toggles.forEach(function (c) {
+          var p = c.getAttribute("data-flag").split(":");
+          var on = flags[p[0]] === p[1];
+          c.classList.toggle("is-active", on);
+          c.setAttribute("aria-pressed", String(on));
         });
         apply();
       });

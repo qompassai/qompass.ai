@@ -1,0 +1,104 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-audit-calendar",
+    "dir_name": "local-audit-calendar",
+    "home": "custom-skills",
+    "description": "Run the audit & assessment calendar for a small cloud-only healthcare nonprofit: keep every dated external obligation (annual penetration test, HIPAA risk assessment, application security reviews, OCR readiness) owned, scheduled, evidenced and impossible to silently lapse. Use when building or reviewing the obligation calendar, preparing an assessment cycle, assembling an evidence tree, or closing an obligation with a memo. Companion to bacchetta curriculum Module 01.",
+    "version": "835a1e48a462",
+    "content_sha256": "835a1e48a462bf6e36fef77b88d6b4e507b0abaa82615dbd137b28a80409a071",
+    "token_cost": {
+      "body": 744,
+      "references": 0,
+      "total": 744
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "835a1e48a462bf6e36fef77b88d6b4e507b0abaa82615dbd137b28a80409a071",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Instantiate the calendar from templates/audit-calendar.md (bacchetta docs/curriculum/templates/): one row per obligation with driver, owner, cadence, last completed, next due…",
+          "Resolve unknowns in writing. A stale date is recorded as stated, then corrected with its source; a missing vendor name is chased through whoever owns the contract/finance…",
+          "Run each cycle on its timeline. Pen test: T-8 weeks vendor/ SOW/BAA/scope confirmed → T-2 weeks evidence freeze (use templates/evidence-freeze-checklist.md) → test week with daily…",
+          "Maintain the evidence tree. One directory per obligation per cycle: charter/scope → report → remediation tracker → closure memo.",
+          "Review quarterly. Calendar review is a standing agenda item: overdue rows, rows due inside 90 days, and register Highs without dates are escalated to leadership in the same…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "ff7b1c2131715143c9dd4a7b118e121136d84a00fb00c0c73a39676afed740a5",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
+      }
+    }
+  }
+}

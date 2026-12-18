@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-live-measurement-gate",
     "dir_name": "local-live-measurement-gate",
     "home": "custom-skills",
     "description": "Measure a risky change against the live system before it ships, then re-measure after. Use when shipping a config flip, a gate or threshold change, a rule or verdict-logic change, a filter, a migration, or a new default — any change whose failure mode is probabilistic rather than binary, where tests can pass while the change is wrong on real data. Assemble 10 to 20 real cases from the live surface, run the change in shadow or dry mode, record occurrence rates per failure class, ship only with the measured rates in the report, and re-measure on the same case set within a day of shipping. The live-measurement half of D-713.",
-    "version": "d8e5e53e9d35",
-    "content_sha256": "d8e5e53e9d3521b96da6362c21c3eb62655546a23b349d4b46cd1940ca5dc744",
+    "version": "81861423bb86",
+    "content_sha256": "81861423bb868e6b898a1e26dfdd750ab9a4ee58a8699042d5be0289a6f4b600",
     "token_cost": {
       "body": 2125,
       "references": 2027,
@@ -34,8 +34,81 @@
     "history": [
       {
         "version": "d8e5e53e9d3521b96da6362c21c3eb62655546a23b349d4b46cd1940ca5dc744",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "81861423bb868e6b898a1e26dfdd750ab9a4ee58a8699042d5be0289a6f4b600",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Name the change and its failure classes. One sentence each: what changes, and the ways it can be wrong on live data (false positive class, false negative class, wrong-rate class…",
+          "List the assumptions. Every assumption the change depends on, marked evidenced (with the artifact) or unverified.",
+          "Assemble the case set — 10 to 20 real cases.",
+          "Measure in shadow / dry mode. Run the changed logic against the case set without letting it act: no production writes, no sends, no deploys, no state changes on the live system.",
+          "Record occurrence rates per failure class.",
+          "Ship decision — explicit, against the rates.",
+          "Re-measure within a day of shipping. Same frozen case set, now against the shipped change on the live system, inside 24 hours of the ship."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0afb78c325acc6491aa04e67836e8080472c9880ed02d15370ad01d5b1d4f222",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:154",
+            "text": "(`~/workspace/bin/skill-trust.py record`, per"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

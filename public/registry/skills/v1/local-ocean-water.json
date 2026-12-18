@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-ocean-water",
+    "dir_name": "local-ocean-water",
+    "home": "custom-skills",
+    "description": "Open-ocean water for estate 3D scenes: a deep-water Gerstner spectrum (ocean-spec/1) shaded per pixel from its analytic derivatives, each wave faded at its own pixel footprint, Jacobian crest foam, Fresnel sky reflection plus a half-resolution planar pass, HDR sun glitter, subsurface crest light, Kelvin wakes and buoyancy queries that invert the same spectrum the renderer draws — plus the sheltered-water (harbour) variant: depth-aware planar reflections, rain rings, four-probe hull flotation and turn-following wake trails. Use when a torogao/lumen scene, WebGL/WebGPU output, or verdict still needs a sea, a horizon, a harbour, boats that float, or water that stays sharp from 2 m above the waves to the horizon. Trigger keywords: ocean, Gerstner, sea state, foam, wake, buoyancy, harbour water, planar reflection.",
+    "version": "46abc4c876fd",
+    "content_sha256": "46abc4c876fdff4c848e5d616096df97956d61328f5764f60f98cdde972e627e",
+    "token_cost": {
+      "body": 2505,
+      "references": 0,
+      "total": 2505
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "mengto-adapt-cluster-a-20261215",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "46abc4c876fdff4c848e5d616096df97956d61328f5764f60f98cdde972e627e",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Author the spectrum as data. Wind heading + sea state in the scene document; components derived deterministically.",
+          "Displace in the vertex stage, shade in the fragment stage.",
+          "Fade every wave at its own footprint, in both stages.",
+          "Micro detail is a baked tile, not more waves.",
+          "Reflection in two parts. Schlick Fresnel with water F0 = 0.02 against a sky cube rendered from the scene's own sky (re-rendered on state change, source cadence 0.25 s), plus a…",
+          "Body and glitter. Subsurface through crests: scatter × toward-sun² × crest height × (0.35 + 4·(1 − N.y)).",
+          "Foam stays lacy. Threshold a Worley-style lattice by a mask: crest smoothstep(0.6, 0.28, J); foam = smoothstep(1 − m, 1.2 − m, pattern·0.88 + m·0.22); foam gone by ~1600 m.",
+          "Buoyancy queries invert the rendered spectrum."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "8efcc59e28ab3de84ed4439ae7df45e832ac4c33250c33a5bea0cab73ab664b7",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted clean-room from MengTo's 3d-ultra-realistic-water and 3d-harbour-water skills (MengTo/Skills, MIT, © 2026 Meng To; census of record…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 7,
+          "fail": 3,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

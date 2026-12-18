@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-underwater-god-rays",
+    "dir_name": "local-underwater-god-rays",
+    "home": "custom-skills",
+    "description": "Volumetric underwater light shafts for estate 3D scenes: one drifting swell field sampled across the sun direction and integrated along every view ray at half resolution, so shafts are parallel columns in the world that converge on the sun, parallax against swimmers, and carry caustic streaks — plus the rippled surface underside and the same shaft light dappling bodies that cross the beams. Use for underwater scenes, oceans seen from below, reefs, wrecks, aquariums, schools of fish, or any scene where light must come down through water. Trigger keywords: underwater god rays, light shafts, caustics, sun through water, volumetric beams, dapple.",
+    "version": "329d1f9429e2",
+    "content_sha256": "329d1f9429e227689d5f9992084521c6da9b8b100ffc8f9c61efaefa7f1b3ea8",
+    "token_cost": {
+      "body": 1565,
+      "references": 0,
+      "total": 1565
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "mengto-adapt-cluster-a-20261215",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "329d1f9429e227689d5f9992084521c6da9b8b100ffc8f9c61efaefa7f1b3ea8",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Provenance. Adapted clean-room from MengTo's 3d-underwater-god-rays (MengTo/ Skills, MIT, © 2026 Meng To; census of record ~/workspace/mengto-census-lane-20261215/CENSUS.md, 3d…",
+          "The mechanism. Sample one drifting swell field across the sun direction, and integrate it along every view ray.",
+          "The field. One swell field, shared by every consumer (shaft march, surface underside, dapple): 4 sines along directions (.86, .51), (−.42, .91), (.13, −.99), (−.97, −.24) at scale…",
+          "The march",
+          "The caustic web lives inside the march. The swell again at ×2.6 spatial scale and 1.35× speed, shaped (1 − |s|)^5; light = focus × (0.45 + 0.9·web).",
+          "The surface underside. A plane at the surface height: network (1 − |swell(1.15s, 1.6t)|)^8 ·0.75 + (1 − |swell(2.19s, 2.1t)|)^10 ·0.55; fog exp(−0.028d); detail faded by 1 −…",
+          "Dapple: the same light on bodies. Any body lit by the sun underwater multiplies its sun key by 0.62 + 1.5 · shaftLight(worldPosition, time) from the same field — a fish crossing a…",
+          "Composition discipline"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "5dc74938a7e29e91c493ed319d94fa1098f450eecc3c0f90e944a0b02f866748",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted clean-room from MengTo's 3d-underwater-god-rays (MengTo/ Skills, MIT, © 2026 Meng To; census of record ~/workspace/mengto-census-lane-20261215/CENSUS.md, 3d category…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 7,
+          "fail": 3,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

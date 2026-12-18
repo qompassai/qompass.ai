@@ -1,0 +1,113 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-springs-authoring",
+    "dir_name": "local-springs-authoring",
+    "home": "custom-skills",
+    "description": "Author and evaluate aux chains (hair / skirt / breast) with the estate's deterministic springs runtime: the torogao-springs crate (branch pax/animation-g6-springs-20261211) evaluates ai.qompass.torogao.softbody v1 payloads as per-segment angular spring-dampers at fixed-step integer frames, proven deterministic by a SHA-256 state_hash twin-run; authoring is data — AuxChainSpec lists the parametric builder surface and a hand editor both consume. Use when adding secondary motion to a rig, deriving or probing a spring payload (gate-5b band discipline), or reviewing a springs claim. Trigger keywords: springs, torogao-springs, aux chain, AuxChainSpec, softbody payload, gate 5b, spring probe, TG-SPR, hair chain, skirt chain.",
+    "version": "af2ed77435ae",
+    "content_sha256": "af2ed77435aecd72045c3f1616120bafd960a2a8be7e9c577ef64c9acd4a23e4",
+    "token_cost": {
+      "body": 1420,
+      "references": 729,
+      "total": 2149
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "animation-gap-g6-20261211",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "self-reported",
+        "supporting-families": "0",
+        "maturity": "unrated"
+      }
+    },
+    "history": [
+      {
+        "version": "b40ca5af118eb72ff968b660c769c7345037dd91dc7b76d0c4efa7887ab0b4c6",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "af2ed77435aecd72045c3f1616120bafd960a2a8be7e9c577ef64c9acd4a23e4",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "character-art-rigging",
+        "secondary": [
+          "animation-production"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Determinism proof. state_hash() = SHA-256 over frame + all segment directions / angular velocities (f64 LE bits, payload order).",
+          "Authoring — AuxChainSpec. authoring.rs::author_aux_chains is the parametric builder surface.",
+          "Named refusals",
+          "Gates",
+          "Honest limits (named in the record; do not exceed them)"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0a3b1e7c953d11d6993b1ed1a9bd692aceaba06439c83033ea5e95e71322fc63",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:119",
+            "text": "(line withheld)"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
+      }
+    }
+  }
+}

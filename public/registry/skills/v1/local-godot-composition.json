@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-godot-composition",
+    "dir_name": "local-godot-composition",
+    "home": "custom-skills",
+    "description": "Entity composition discipline for ardor/torogao/lumen authoring: an entity is an orchestrator root plus single-responsibility components (health, velocity, hitbox, status, input, visual sync); components report up by events and receive work by calls down; dependencies are injected explicitly, never discovered by tree position; state lives as child state where that is the model. Use when designing an entity, splitting a god-object script, or reviewing component wiring in a scene spec. Trigger keywords: composition, orchestrator, has-a, component, health component, velocity component, signal up method down, dependency injection.",
+    "version": "537182e5622f",
+    "content_sha256": "537182e5622fa3b3021c6e3e75528c894a9dda1dcf560d355150b9b135599acb",
+    "token_cost": {
+      "body": 903,
+      "references": 0,
+      "total": 903
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-adaptation-20261216/tranche2-godot",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "537182e5622fa3b3021c6e3e75528c894a9dda1dcf560d355150b9b135599acb",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Source. Adapted in the estate's own words from the godot-composition skill in the primo Godot skills pack (~/.godot/skills on primo, a primo path), reviewed in hatch…",
+          "Purpose. Inheritance stacks (\"entity → living → character → player\") are how game code turns brittle.",
+          "The shape",
+          "Operating rules",
+          "Review checklist"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "d451b0939dd52b5aff83f1b28c80bcc645c4029a5b1db3cf9d884c0172473403",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted in the estate's own words from the godot-composition skill in the primo Godot skills pack (~/.godot/skills on primo, a primo path), reviewed in hatch…",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 6,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-brainstorming",
     "dir_name": "local-brainstorming",
     "home": "custom-skills",
     "description": "Elicit a design before building anything non-trivial — new features, components, tools, behaviour changes, or other general software and non-game work — by reading the project first, asking only the questions whose answers change what gets built (one at a time, open until the why is known), laying out 2–3 approaches with tradeoffs for the partner to pick, and playing the design back in chunks until the partner approves it at the scale the work needs. Use when a request leaves something non-trivial open, when the Owner asks for a design discussion or brainstorm, or before implementation starts on work whose shape is not yet settled. For game concepts and pillars use local-studio-brainstorm instead — this skill is the general equivalent and does not cover that scope.",
-    "version": "bf7c42758603",
-    "content_sha256": "bf7c427586035fcfe8371fa5179fd2e0605e7cdcbd5cf7eaa572b89dcc5297cf",
+    "version": "0c3bb4ed1c51",
+    "content_sha256": "0c3bb4ed1c51e8a42d06c19dbc270b2a32a65ab30032521a406ece9ead5d16ea",
     "token_cost": {
       "body": 4086,
       "references": 0,
@@ -33,13 +33,80 @@
     },
     "history": [
       {
-        "version": "d29e8146ee9ca50819d0a358b2f2bc6423521bcefb37dc907c7b9a9bd0ee47af",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "bf7c427586035fcfe8371fa5179fd2e0605e7cdcbd5cf7eaa572b89dcc5297cf",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "bf7c427586035fcfe8371fa5179fd2e0605e7cdcbd5cf7eaa572b89dcc5297cf",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "0c3bb4ed1c51e8a42d06c19dbc270b2a32a65ab30032521a406ece9ead5d16ea",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Purpose. One job: find out what the partner actually wants, and why, before anything gets built.",
+          "First: what do you actually know?. Process steps are always your own calls — writing things up, where files go, looking further, how to show something.",
+          "Look before you ask. In an existing project, or when the partner has given context (a spec, a plan, a handoff, files they pointed at, earlier conversation), dig in before your…",
+          "Your first message. Move the work forward, with one of these:",
+          "The conversation. Ask a question only when the answer would change what gets built and neither the request nor the project answers it.",
+          "Lay out the approaches. Once you understand what they want, and before you write anything up, put the ways of building it in a message of their own.",
+          "Play it back. Play back as you go. As soon as one part is understood well enough to describe (what it is for and who it serves, or how one piece behaves), describe that part back…",
+          "Size the work. Once you understand what they want and they have picked an approach, say how big the work is in plain words. They can override the sizing."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "089d45b7d54dcba033b62939ac451418560cef6b49c5b88c56431465c0d207ec",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "obra/superpowers"
+          ],
+          "basis": "Adapted for this estate from brainstorming in obra/superpowers at commit 22f0b463e7a5e579904dd6211a520321035526f7 (read 2026-12-01), under the MIT License:",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

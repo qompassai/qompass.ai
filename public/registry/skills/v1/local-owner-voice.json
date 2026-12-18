@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-owner-voice",
     "dir_name": "local-owner-voice",
     "home": "custom-skills",
     "description": "Draft or substantially revise text that will be read as the Owner's: cover letters, manuscripts, peer reviews, grant and report prose, public posts, and project documentation in his name, checked against his measured stylometric fingerprint.",
-    "version": "ccb6d2a6b857",
-    "content_sha256": "ccb6d2a6b85774417274f155b8ca769e4b83f25f7fd849bc504d2c70d227ca9b",
+    "version": "e7a74405a60e",
+    "content_sha256": "e7a74405a60eb7b556f74edfa389940a62faee20d97b42e001c39298a8b17530",
     "token_cost": {
       "body": 1019,
       "references": 11064,
@@ -34,8 +34,89 @@
     "history": [
       {
         "version": "ccb6d2a6b85774417274f155b8ca769e4b83f25f7fd849bc504d2c70d227ca9b",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "e7a74405a60eb7b556f74edfa389940a62faee20d97b42e001c39298a8b17530",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "When this applies",
+          "Load the profile first",
+          "Pick the register by genre",
+          "Draft structurally first",
+          "Check deterministically",
+          "Hard rules",
+          "Files",
+          "Available connectors"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "dca1f4201d03be59e9c06b155592f6a28b50be232c717a39d45b4825ceb81105",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:46",
+            "text": "- Run `python3 scripts/check_voice.py <draft-file>` on any draft of 200 words or more."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-owner-voice.gif",
+        "poster": "local-owner-voice.webp",
+        "bytes": 13585,
+        "sha256": "36810d1324df8be9d1975d4c58a61cff350ac8fa5b546fac4420caaf720c3721",
+        "seconds": 6.0,
+        "recorded": "2026-12-17",
+        "caption": "The skill's voice check on a throwaway paragraph.",
+        "network": false
+      }
+    }
   }
 }

@@ -1,0 +1,110 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-penetration-test-programme",
+    "dir_name": "local-penetration-test-programme",
+    "home": "custom-skills",
+    "description": "Run a penetration test engagement end to end for a small cloud-only healthcare nonprofit: vendor selection and hygiene, scoping that targets identity/Azure configuration/perimeter rather than a generic network test, the statement of work, signed rules of engagement, execution discipline, findings into the risk register with severity SLAs, and retest to a closure letter. Use when commissioning, scoping, or closing out a pen test cycle. Companion to bacchetta curriculum Module 03.",
+    "version": "38b25e0e6f1b",
+    "content_sha256": "38b25e0e6f1bbf992c68659392cbfc85c475eb223839039767bd09499b639803",
+    "token_cost": {
+      "body": 918,
+      "references": 0,
+      "total": 918
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "38b25e0e6f1bbf992c68659392cbfc85c475eb223839039767bd09499b639803",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Vendor. The firm is a business associate if it may encounter ePHI: BAA before SOW.",
+          "Scope for a cloud-only org (a generic external test wastes the budget — there are no on-prem servers):",
+          "Rules of engagement (templates/rules-of-engagement.md), signed before any packet flies: testing windows avoiding clinical peaks and grant deadlines; prohibitions (no DoS; no…",
+          "Evidence freeze at T-2 weeks (templates/evidence-freeze-checklist.md): asset inventory snapshot, network diagrams, in-scope resource list.",
+          "Execution. Daily check-ins. A critical finding (e.g.",
+          "Findings lifecycle. Every finding → risk register row with CVSS and a business-impact note (CVSS alone misranks: a medium on a client-data app can outrank a high on a test VM).",
+          "Retest and closure. Retest of criticals/highs is a line item in the SOW, not a new purchase order."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "7bdfcc8bfbf68cdf62555462ec64444eb79b97cdebe92e7fe159b9eec1f1daf9",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:44",
+            "text": "- Identity attack paths: password-spray resilience, legacy"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
+      }
+    }
+  }
+}

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-model-gate",
     "dir_name": "local-model-gate",
     "home": "custom-skills",
     "description": "Run the estate model gate (model_gate.py) from its /opt install: static analysis of non-GGUF model artefacts (safetensors, PyTorch pickle/zip checkpoints, raw pickles, ONNX, CTranslate2, Parquet — single files or shard-set directories) BEFORE first load, the PASS/FAIL/SUSPICIOUS verdict law, quarantine by move, and the GGUF deferral to gguf-radar. Use when a model artefact enters the estate, when a gate verdict needs citing, or when checking the gate's version and control batteries. Trigger keywords: model-gate, model_gate.py, intake gate, SUSPICIOUS, quarantine, control battery.",
-    "version": "aeec3770f992",
-    "content_sha256": "aeec3770f992468bcedd1b33928a6277a2d09bc1209552b544317e920a46eb96",
+    "version": "018bde208227",
+    "content_sha256": "018bde208227766f44b5d1d24cd5235ff62df3b5da82214d8d3e950eb0f317af",
     "token_cost": {
       "body": 663,
       "references": 0,
@@ -34,8 +34,83 @@
     "history": [
       {
         "version": "aeec3770f992468bcedd1b33928a6277a2d09bc1209552b544317e920a46eb96",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "018bde208227766f44b5d1d24cd5235ff62df3b5da82214d8d3e950eb0f317af",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Install of record (/opt) — 2026-12-08",
+          "Verdict law. Verdicts: PASS loads; FAIL/SUSPICIOUS blocks loading, serving, and agent use."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "db24e7b339c3b717a296da64e690a413f79ec97e73c1ad1591199b7da9a6d365",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:27",
+            "text": "`python3 /opt/model-gate/bin/model_gate.py PATH`."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-model-gate.gif",
+        "poster": "local-model-gate.webp",
+        "bytes": 16632,
+        "sha256": "cde2d8e3e9cfd97d27b2977e90f98b8b43df90f34a318e2f8aead47f61a8f15a",
+        "seconds": 6.0,
+        "recorded": "2026-12-17",
+        "caption": "The gate on a pickle file that would run code when loaded.",
+        "network": false
+      }
+    }
   }
 }

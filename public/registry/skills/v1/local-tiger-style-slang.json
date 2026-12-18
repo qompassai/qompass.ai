@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-slang",
     "dir_name": "local-tiger-style-slang",
     "home": "custom-skills",
     "description": "Write or review Slang shader code (the shader-slang language, .slang) in the Owner's Tiger Style: safety-first standard with explicit capability contracts, bounded GPU work, and target-verified compilation. Use when writing, regenerating, refactoring, reviewing, or debugging Slang shaders, shader libraries and slangc build steps - especially code that must also ship as GLSL/SPIR-V, HLSL, Metal, or WGSL. Toolchain pairing: slangd for LSP, clang-format for formatting, slangc for compilation; no DAP is configured for Slang - shader debugging is host-side and tool-specific. Covers capability declarations ([require]) as compile-checked contracts, entry-point and stage discipline, bounds-checked buffer access, derivative and wave-op determinism, autodiff (IDifferentiable) boundaries, __target_switch hygiene, and half-adversarial test splits (compile-matrix plus negative shaders). Trigger keywords: slangc, slangd, capability, [require], IDifferentiable, target_switch, SV_DispatchThreadID, numthreads.",
-    "version": "4920414b77e3",
-    "content_sha256": "4920414b77e325a5a13829b604d8d4764fa174d3ca26336d3fb579d3f999209c",
+    "version": "6073beb41942",
+    "content_sha256": "6073beb419422f35f8087854dbf8bdc80aca2f9de35ec9eb4954f2f852424611",
     "token_cost": {
       "body": 1560,
-      "references": 10880,
-      "total": 12440
+      "references": 6732,
+      "total": 8292
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,76 @@
     },
     "history": [
       {
-        "version": "5211dacca219a1ed04e4c66c4d96728c6c193b8a4ed32ba61676986c37988299",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "5d138f0121d8c42b7d20f5a7a62063c8a0b80dd8e5c3620f7348b2a12f336a16",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "4920414b77e325a5a13829b604d8d4764fa174d3ca26336d3fb579d3f999209c",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "6073beb419422f35f8087854dbf8bdc80aca2f9de35ec9eb4954f2f852424611",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the target set before writing code: which targets (SPIR-V first in this house; then GLSL, HLSL, Metal, WGSL, CUDA as the project requires), which profiles/versions (e.g.",
+          "Lay the module out top-to-bottom: imports, constants with units, parameter structs, resource declarations, helper functions, entry points last.",
+          "State the contract in code: [require(...)] capability sets on reusable functions, [shader(\"...\")] stages and [numthreads] on entry points, explicit parameter structs.",
+          "Bound everything: dispatch dimensions are data at runtime, so every kernel checks indices against a count carried in its parameters; loops over data carry a named maximum…",
+          "Compile the full target matrix and review against the checklist before calling the shader done. A shader that compiles for SPIR-V only has been validated for SPIR-V only."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "326fdd31ec254fe9d8e2fd4b404f3f270f854450425e694aa05d6e64dff18cfb",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

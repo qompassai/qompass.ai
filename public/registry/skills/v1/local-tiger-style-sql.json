@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-sql",
     "dir_name": "local-tiger-style-sql",
     "home": "custom-skills",
     "description": "Write or review SQL in the Owner's Tiger Style: safety-first SQL standard with explicit result contracts, constraints as the schema-level assertion system, bounded queries, and disciplined transaction and migration ownership. Use when writing, regenerating, refactoring, reviewing, or debugging SQL - schema DDL, migrations, queries, and PL/pgSQL - with PostgreSQL as the house dialect. Toolchain pairing: postgres-language-server for LSP (schema-aware completion, EXPLAIN-backed type checking, safety linting), sqruff for linting and formatting (plus its connection-free LSP), psql for the terminal workflow. Covers contract-first query design, parameterization as the injection boundary, NULL three-valued-logic discipline, money-as-numeric typing, deterministic ordering, and half-adversarial test splits. Trigger keywords: migration, constraint, NULL, injection, EXPLAIN, transaction, index, upsert, search_path. See references/TIGER_STYLE_SQL.md for the full guide.",
-    "version": "0e400f500f31",
-    "content_sha256": "0e400f500f3111c8337ac7161ecee91d5f853bb20fb20b8e2d5bf69b96c562d5",
+    "version": "4ff4951885dd",
+    "content_sha256": "4ff4951885dd1d243ff82ef4c77b20cdc6eeb6eb239a3e088d1be747a7b736b4",
     "token_cost": {
       "body": 1658,
-      "references": 17436,
-      "total": 19094
+      "references": 13407,
+      "total": 15065
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "7d689d0cbf30b988b0ff57d1df0cc2f7fb9dd06de8f4cb3762c6fd8431461b08",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "0e400f500f3111c8337ac7161ecee91d5f853bb20fb20b8e2d5bf69b96c562d5",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "0e400f500f3111c8337ac7161ecee91d5f853bb20fb20b8e2d5bf69b96c562d5",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "4ff4951885dd1d243ff82ef4c77b20cdc6eeb6eb239a3e088d1be747a7b736b4",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the dialect and server version up front: PostgreSQL 18 is the house dialect and reference runtime.",
+          "Lay files out as migrations (immutable, numbered, forward-only), schema definitions, named queries, and tests.",
+          "Treat constraints as the assertion system: NOT NULL, CHECK, UNIQUE, and foreign keys reject bad state on every write path, including the ones no application code mediates.",
+          "Bound everything: row counts with LIMIT plus a deterministic ORDER BY, batch sizes for bulk writes, and statement_timeout, lock_timeout, and idle_in_transaction_session_timeout on…",
+          "Review against the checklist below before calling the SQL done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "13406324c4d3425a5a92b98bb7b411785e79c5ac7e237b402584fbe3af97b465",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-sql.gif",
+        "poster": "local-tiger-style-sql.webp",
+        "bytes": 24522,
+        "sha256": "5125328c8f867c064e7b44c2d5a3daa9632de06c96abd07667d5ff3628a4062f",
+        "seconds": 9.3,
+        "recorded": "2026-12-17",
+        "caption": "sqlfluff, then a real SQLite constraint refusing a bad row. The formatter this guide names is not installed here.",
+        "network": false
+      }
+    }
   }
 }

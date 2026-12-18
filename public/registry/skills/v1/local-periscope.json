@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-periscope",
     "dir_name": "local-periscope",
     "home": "custom-skills",
     "description": "Work on Periscope, the MCP server that brokers to a real Neovim running the user's actual diver config (ai.qompass/periscope): MCP clients query the same language servers, formatter and linter registries and DAP tree the user edits with, in managed or attach mode, plus the MATE joint-attention board. Use when editing periscope code, docs or tests, adding a brokered tool, debugging the msgpack-RPC bridge or a managed/attach session, or syncing its version surfaces. Trigger keywords: periscope, ai.qompass/periscope, Neovim broker, managed mode, attach mode, attention board, MATE.",
-    "version": "358b9bfe4cca",
-    "content_sha256": "358b9bfe4ccae30a01b0ab246693fa221cdc8a4b93168e162d5a60dd60cf988f",
+    "version": "d4aff534ed45",
+    "content_sha256": "d4aff534ed451d3a6968b8772fd8a45f520e64686e45430ac49ac1cd70c84f45",
     "token_cost": {
       "body": 636,
       "references": 0,
@@ -33,13 +33,81 @@
     },
     "history": [
       {
-        "version": "f1682816d5ace90c4ad07a99ec216b3b81d4b0d84dfe53418194ec8972bb3e84",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "358b9bfe4ccae30a01b0ab246693fa221cdc8a4b93168e162d5a60dd60cf988f",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "358b9bfe4ccae30a01b0ab246693fa221cdc8a4b93168e162d5a60dd60cf988f",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "version": "d4aff534ed451d3a6968b8772fd8a45f520e64686e45430ac49ac1cd70c84f45",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [
+          "diver-nvim"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Modes (never blur them)",
+          "Tool discipline",
+          "Version surfaces. Root Cargo.toml, both server.json fields and .well-known/agent-card.json move together.",
+          "Working rules"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "ff02adec9615e31ed9a4c11b48de53a60c6983297d8a9905528980de3624e5c8",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:29",
+            "text": "`nvim --headless --listen <tmp socket>` with cwd at the workspace;"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."
+      }
+    }
   }
 }

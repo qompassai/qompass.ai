@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-video-census",
     "dir_name": "local-video-census",
     "home": "custom-skills",
     "description": "Take a deterministic census of a video file before any audit, adaptation, or production planning that depends on what the video actually is: stream/format facts from ffprobe, a cut census (shot count, shot-length distribution, cuts per minute), a cadence census (duplicate-frame ratio — full-cadence vs held-frame), active-area geometry over time (letterbox/pillarbox segments, black segments), an audio census (integrated LUFS, true peak, loudness range, silence map), and captioned evidence stills. Output is one structured census (JSON + Markdown): every number carries its method, anything unmeasurable is NOT MEASURED, never estimated. Fully local (ffmpeg/ffprobe + stdlib Python); nothing played aloud. Use when a video arrives for fathom-style audit (a reference video to learn from, a candidate for adaptation, a delivered cut to characterise), when a plan needs the reference's cut density / cadence / geometry / loudness, or when asked to census, characterise, or take the measure of a video file.",
-    "version": "03d1e21dd627",
-    "content_sha256": "03d1e21dd627ac071e8bcf6d39da9be878c6f9666e6302cdda6ca9a20ae58c04",
+    "version": "3ffa4c9dc0f6",
+    "content_sha256": "3ffa4c9dc0f6556cfb6cad15e314868ff55291c62122edf059d20e3a86197880",
     "token_cost": {
       "body": 1572,
       "references": 732,
@@ -33,13 +33,87 @@
     },
     "history": [
       {
-        "version": "0c2f2d381af93762c1c4634eea6572a42229932a10e8637b30e39e84500e6652",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "03d1e21dd627ac071e8bcf6d39da9be878c6f9666e6302cdda6ca9a20ae58c04",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "03d1e21dd627ac071e8bcf6d39da9be878c6f9666e6302cdda6ca9a20ae58c04",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "version": "3ffa4c9dc0f6556cfb6cad15e314868ff55291c62122edf059d20e3a86197880",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [
+          "corpus-research"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Run the census, resolved relative to this SKILL.md:",
+          "Read the exit code first: 0 = census produced, 2 = file missing/unprobable. Then read the NOT MEASURED list before any number — it bounds what the census can support.",
+          "File the census with the work it informs (audit directory, verdict pack, production plan).",
+          "Interpret downstream. Mechanism extraction, estate mapping, and adaptation planning consume the census; they are separate acts with their own records (the fathom method: census →…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "2d5905b3576532f64822b0596ba17d2bd512e616fca99a53fb254a6789aa5366",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 4,
+            "at": "SKILL.md:88",
+            "text": "python3 <skill-dir>/scripts/video_census.py FILE --out OUT_DIR"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-video-census.gif",
+        "poster": "local-video-census.webp",
+        "bytes": 39280,
+        "sha256": "7067221f7f529dfdc2ac78272ab3a9dcb9e2c87e3d863499d8ba7da82f8477cd",
+        "seconds": 11.9,
+        "recorded": "2026-12-17",
+        "caption": "The skill's controls, then a census of the clip that holds its frames.",
+        "network": false
+      }
+    }
   }
 }

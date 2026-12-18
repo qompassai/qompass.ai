@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-diagnosing-sessions",
     "dir_name": "local-diagnosing-sessions",
     "home": "custom-skills",
     "description": "Post-mortem a Muse/Pax session that went wrong — repeated work, ignored plans or briefs, stumbles and dead lanes, poor results, a skill that never fired, \"it took too long\", \"why is it so expensive\", \"what was it doing\" — for the current session or a past one identified by id, chat, or workdir. Pin a problem statement with the partner first, locate the session's records, dispatch parallel analyst subagents per dimension, and report with citations: every finding carries a record citation, every number comes from the records, never from memory. Ends — unlike its upstream — at a diagnosis and a recommended cure. Use whenever the Owner asks why a session, lane, or run went the way it did.",
-    "version": "0322294d2c2c",
-    "content_sha256": "0322294d2c2c72876649d2b932ce6d17b1adef5844e70acfc64c2335b5c41987",
+    "version": "da3fe25f6596",
+    "content_sha256": "da3fe25f6596af67658048f3d32b137a3f1b27b30032bf3feb21084b5630d3ea",
     "token_cost": {
       "body": 3154,
       "references": 7204,
@@ -34,8 +34,81 @@
     "history": [
       {
         "version": "0322294d2c2c72876649d2b932ce6d17b1adef5844e70acfc64c2335b5c41987",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "da3fe25f6596af67658048f3d32b137a3f1b27b30032bf3feb21084b5630d3ea",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Problem intake first. Ask one question at a time until you can write a statement naming the session(s) or lane(s), the turn or time range if known, what the partner expected, what…",
+          "Locate and build the case file. Resolve each session to verified records: confirm a past session by quoting its first prompt and timestamp, list every candidate you rejected with…",
+          "Triage: read the problem region yourself, then fan out.",
+          "Report. Fill every section of the report template in references/case-and-report.md, in order: problem statement, verdict, environment, sessions examined, timeline, findings per…",
+          "Diagnose and recommend the cure. This is where the adaptation departs from its upstream, deliberately (see Attribution).",
+          "Similar sessions — only when asked. Turn confirmed findings into a signature (an error string, a repeated command or file, a skill/tool sequence, a compaction-then-behaviour…",
+          "Evidence bundle — only when asked, never unprompted."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "5b134aaaff3c6e67639c272115f96015bc41d0f86caf33b4504d5830e47b9c0c",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "obra/superpowers"
+          ],
+          "basis": "Adapted for this estate from diagnosing-superpowers in obra/superpowers at commit 22f0b463e7a5e579904dd6211a520321035526f7 (read 2026-12-01), under the MIT License:",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:245",
+            "text": "and extended with estate rules: no credentials or personal data in"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 6,
+          "fail": 4,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

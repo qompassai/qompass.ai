@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-unity",
     "dir_name": "local-tiger-style-unity",
     "home": "custom-skills",
     "description": "Drive Unity from the CLI and Editor batchmode in the Owner's Tiger Style: the unity CLI (1.0.0-beta.13) and Editor 6000.6.6f1 routes with explicit contracts, the batchmode shutdown-crash discipline (judge by logs and outputs, never exit code alone), named deterministic converters with deterministic .meta GUIDs, URP-only content, static-only RE rules for Unity Mono and IL2CPP games, and honest broker reality (tackle IDEA-0003 and the custom.unity connector; no Seahawk for Unity). Use when working with Unity projects, .unitypackage files, batchmode builds or tests, Editor C# scripts, blendshapes and facial rigs, or studied Unity games. See references/TIGER_STYLE_UNITY.md for the full guide and references/unity-cli.md and references/unity-editor-api.md for the command and API tables.",
-    "version": "5abcba9e9c7f",
-    "content_sha256": "5abcba9e9c7f20e0788a335eb484c0f3cc95150c71eea5d024a289cfb78669e8",
+    "version": "dc2d03d9d616",
+    "content_sha256": "dc2d03d9d6163a69124b29505a339be8ee3e6c2bcde5dc602c51d7c543bf6144",
     "token_cost": {
       "body": 4871,
-      "references": 17659,
-      "total": 22530
+      "references": 18036,
+      "total": 22907
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,85 @@
     },
     "history": [
       {
-        "version": "2677d1bfacbe7ccfd62dd3a4ecb802fa3bebef99ce540883752c4b5b6fa275c0",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "5abcba9e9c7f20e0788a335eb484c0f3cc95150c71eea5d024a289cfb78669e8",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "5abcba9e9c7f20e0788a335eb484c0f3cc95150c71eea5d024a289cfb78669e8",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "dc2d03d9d6163a69124b29505a339be8ee3e6c2bcde5dc602c51d7c543bf6144",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [
+          "fathom-re"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Detect the CLI and the Editors. Never assume either is installed, on PATH, or the right version (see Binary detection below).",
+          "Classify the job with the CLI census (full guide).",
+          "Prefer the unity CLI when it covers the job (build, test, projects, editors, assets inspect).",
+          "Run batchmode only against a scratch copy of a project, never against a project the GUI or tackle has open, and never against a real project tree you cannot afford to lose.",
+          "Wrap every Editor run in an outer wall-clock bound, pass -logFile path, and judge the run by its log sentinel and its declared output files — never by the exit code alone (the…",
+          "Pin the GPU on primo (VK_ICD_FILENAMES to the NVIDIA ICD) for any run that renders; a -nographics run cannot render at all.",
+          "Record the run (CLI/Editor version, project path, argv, log path, output SHA-256, sentinel line) in the task report. The record is the evidence; a screenshot is not.",
+          "Never run unity mcp configure or unity skill install outside staging: both write AI-client configuration files, which are live-tree changes and need the Owner's approval."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "ca6fbc255438dbad15656094fbe5d7b4c6900910820e65aacf780812e58bce50",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:207",
+            "text": "examples put `-password` on the command line (**D** [A]); argv"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 6,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "study-marker-where-forbidden",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-il2cpp-native-rung",
     "dir_name": "local-il2cpp-native-rung",
     "home": "custom-skills",
     "description": "Run the estate's Ghidra-class IL2CPP native rung on a held Unity IL2CPP title: from GameAssembly + global-metadata.dat to a metadata-named Ghidra project, a deterministic native census (functions, body sizes, call edges between named bodies), and on-demand decompilation of single methods — the native-code-level dynamics source for Lane D S3 specs. Sits on top of the il2cpp-index metadata slice (its front half) and under fathom's clean-room discipline: inputs parsed as data, no game binary executed, structure/dynamics/vocabulary only. Trigger keywords: il2cpp native, ghidra il2cpp, GameAssembly analysis, native rung, decompile il2cpp method, il2cpp dynamics, IHSA dynamics, undercity native, metadata census native.",
-    "version": "1c8c1876a30a",
-    "content_sha256": "1c8c1876a30a84653e8c4455b63ab2c3d4d5db72087b0a0319cfee4f03fd98aa",
+    "version": "53c381c244c8",
+    "content_sha256": "53c381c244c8deba33059c16c930bf4860c85977ae7dbca7756812dc19fe1609",
     "token_cost": {
       "body": 1576,
       "references": 0,
@@ -34,8 +34,78 @@
     "history": [
       {
         "version": "1c8c1876a30a84653e8c4455b63ab2c3d4d5db72087b0a0319cfee4f03fd98aa",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "53c381c244c8deba33059c16c930bf4860c85977ae7dbca7756812dc19fe1609",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Purpose. The Lane D metadata slice (il2cpp-index, primo ~/.local/share/pax/il2cpp-index-20261109/) recovers everything that lives in global-metadata.dat: types, methods, fields…",
+          "The one command. Run it on primo, from anywhere; it is a heavy job — one at a time, and it nices the Ghidra stages itself.",
+          "Ghidra project-location law (proven 2026-11-10).",
+          "Reading the results honestly",
+          "Fail-closed behaviour. Preflight + the slice run before Ghidra is invoked: a Mono DLL offered as GameAssembly, a truncated metadata, a text file — each dies at the slice's own…",
+          "The honest ceiling. Attribute instance data stays invisible (slice-level); static-field storage addresses are not resolved; string literals are known by value, not by the binary…",
+          "Gate state. Proof title: Undercity Doll Shop (QUEUE #22), cross-checked against the slice's recorded counts — see RUNG-REPORT.md in ~/workspace/lane-d-extraction-census-20261110/…",
+          "Beside the rung — the fathom-dyn dynamic-census route."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "54f07e93095b566dd3e854f31c9168eb29a602cb69bbbef8d6f17ea17a70a036",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
   }
 }

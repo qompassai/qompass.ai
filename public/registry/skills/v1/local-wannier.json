@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-wannier",
     "dir_name": "local-wannier",
     "home": "custom-skills",
     "description": "Work with wannier, the SFW sibling of boudoir: a deterministic CLI scaffolder over the SFW template catalogue (flake + templates + lib + overlays, consolidated 2026-12-08) AND an rmcp MCP server (the boudoir-pattern five tools over wannier's own catalogue; the CLI stays whole as the hand surface). Installed at /opt/wannier (0.2.0, verified 2026-12-08). Use when scaffolding from the SFW catalogue, checking wannier's surface state, or citing the Bloch split (SFW scaffolds and catalogue here; NSFW templates live in boudoir). Trigger keywords: wannier, SFW scaffolder, catalogue, template, boudoir sibling, flake.",
-    "version": "6809156eb7e4",
-    "content_sha256": "6809156eb7e409ddafccac33b1e0406454887dcf3a52ca89bf6c7bca6c0e05b0",
+    "version": "6074af2ff5c6",
+    "content_sha256": "6074af2ff5c65e27a3aa8fa4ef1349be44db2836083935403928ee71fae2e94c",
     "token_cost": {
       "body": 393,
       "references": 0,
@@ -34,8 +34,71 @@
     "history": [
       {
         "version": "6809156eb7e409ddafccac33b1e0406454887dcf3a52ca89bf6c7bca6c0e05b0",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "6074af2ff5c65e27a3aa8fa4ef1349be44db2836083935403928ee71fae2e94c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Install status (/opt) — INSTALLED, verified 2026-12-08.",
+          "Surface of record today. The deterministic CLI scaffolder in qompassai/wannier (flake, templates, lib, overlays — consolidated onto the CONSOLIDATED-FILES pattern 2026-12-08…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "663ec7927e3ca08bb1814d8726e03b5dcf189f4b0a4d767ff8d1bb898356e464",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 4,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its server gave no output in the recording sandbox."
+      }
+    }
   }
 }

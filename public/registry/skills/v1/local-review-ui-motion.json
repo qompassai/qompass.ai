@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-review-ui-motion",
     "dir_name": "local-review-ui-motion",
     "home": "custom-skills",
     "description": "Block/Approve gate for application-UI motion in Slint: review .slint diffs (menus, panels, sheets, toasts, drawers, in torogao apps, MoonDeep mobile, the rig editor, the desktop workbench) against ten motion standards with exact Slint values — frequency gate (never animate keyboard-initiated actions), sub-300ms duration budgets, strong ease-out cubic-bezier tokens, no ease-in on UI, no transform-scale from 0%, trigger-anchored transform-origin, interruptible animate blocks over Timer loops, render-only properties, reduced-motion honoured, OE-1b flicker safety. Also judges realised-motion evidence when supplied: frame-burst contact sheets compared against the motion the diff declares (realised duration, dropped frames, drift tails, luminance swings). Trigger when the Owner asks to review UI animation, check a Slint transition or easing, gate motion in an app screen, or audit durations in a diff. NOT character animation — that is local-animate-a-character; NOT animated text — that is local-kinetic-ui.",
-    "version": "1d130cd42a1c",
-    "content_sha256": "1d130cd42a1cc23e9f07ea82141c69c43a8f38e87a751557ceadd683547762ea",
+    "version": "960d5eae2271",
+    "content_sha256": "960d5eae22714a718368e7e690bcbcceda04c0fb3e3c4d4625776ce31be3ff1c",
     "token_cost": {
       "body": 4874,
       "references": 6765,
@@ -33,17 +33,82 @@
     },
     "history": [
       {
-        "version": "8347bf175013a5cc83c099a61e5719e3d188878e01302f0a8619ec64b0b5a0b6",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "10413b68b164cd0ab5f3d9bea0f403ea75b7fea18231e740b2b188755fce75d9",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "1d130cd42a1cc23e9f07ea82141c69c43a8f38e87a751557ceadd683547762ea",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "960d5eae22714a718368e7e690bcbcceda04c0fb3e3c4d4625776ce31be3ff1c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "ui-motion",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Run the mechanical pre-pass — ui_motion_check (adopted 2026-11-30, Decision 28).",
+          "Inventory the motion. List every animate block, every transitions entry, and every Timer/callback that writes a visual property per frame, with file:line.",
+          "Run the positive control. Apply this procedure to the control pair in references/CONTROLS.md.",
+          "Measure each inventoried animation against the Ten Standards below. A violation is a finding; cite the standard number and file:line.",
+          "Check realised-motion evidence where it exists.",
+          "Check the escalation triggers (next section) — each one present is a finding even if a standard's wording seems to tolerate it.",
+          "Emit the required output (findings table, then verdict). Fixes follow the remedial hierarchy — earlier moves beat later ones."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "c7ba2fee25e31f5fed72ce844cb1ca17124e68a187f0a2b936f2c93a442ad6b6",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "emilkowalski/skills"
+          ],
+          "basis": "Adapted 2026-11-27 from review-animations in Emil Kowalski's skills collection (https://github.com/emilkowalski/skills), commit 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c, MIT…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:78",
+            "text": "`python3 ~/workspace/ui-domain-20261129/ui_motion_check.py <files…>`"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-sycamore",
+    "dir_name": "local-sycamore",
+    "home": "custom-skills",
+    "description": "Work on Sycamore 0.9.4 web frontends in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins sycamore at =0.9.4, owns the #[component] tree and view! markup, and is exercised headlessly through Sycamore's documented render_to_string SSR route in native tests (the web backend selects SSR on non-wasm targets). Covers the Reactivity v3 signal model, the component/render model, the feature graph (default features only), and checked procedures for creating a web app from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Sycamore app, a view! tree, a signal, or an SSR render. Trigger keywords: sycamore, view!, create_signal, render_to_string, SSR, web-app, fine-grained reactivity.",
+    "version": "7d46fb23f4ce",
+    "content_sha256": "7d46fb23f4ceb9471d908a00558fea0c3dc66ae274b155afbaa0cd894573cf49",
+    "token_cost": {
+      "body": 2171,
+      "references": 2606,
+      "total": 4777
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w2-sycamore-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "7d46fb23f4ceb9471d908a00558fea0c3dc66ae274b155afbaa0cd894573cf49",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the domain in the core crate first (types, validation, bounded store, typed errors) with its tests; the core must build and test with no Sycamore present: cargo test…",
+          "Author the component tree in the surface: a root #[component] app, sub-tree functions returning View for repeated data.",
+          "Wire the entry points: main.rs renders the seeded page via render_to_string; browser bootstraps use sycamore::render.",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "a3de80587a8dfe904928245663aec22e4b691a3730947da7d532301476a2147e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 7,
+            "at": "SKILL.md:29",
+            "text": "through SSR in plain `cargo test`, and a Sycamore upgrade is one"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

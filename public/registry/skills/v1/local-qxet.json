@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-qxet",
     "dir_name": "local-qxet",
     "home": "custom-skills",
     "description": "Qxet — the fleet's content-addressed store for large binary artifacts (model weights, datasets, checkpoints): FastCDC chunking, SHA-256-addressed deduplicated chunks, canonical-JSON manifests, hash-verified fail-closed reads. Faces: the qxet CLI (qxet-cli) and qxet-serve (MCP modern era 2026-07-28 + A2A on 127.0.0.1:8735 + CLI verbs over one shared dispatch). Use when storing, fetching, listing, verifying, or garbage-collecting large artifacts with content IDs, or wiring qxet into a pipeline.",
-    "version": "d3977a458ac6",
-    "content_sha256": "d3977a458ac688f1e9e7fcbf6abba24dce0ad31ee13d2045422b4ce075bed85b",
+    "version": "a4b10d23a44d",
+    "content_sha256": "a4b10d23a44d73ed8b530eb64b0e257f4763510f02d6cd1ac06d59005dae08d7",
     "token_cost": {
       "body": 870,
       "references": 0,
@@ -34,8 +34,82 @@
     "history": [
       {
         "version": "d3977a458ac688f1e9e7fcbf6abba24dce0ad31ee13d2045422b4ce075bed85b",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "a4b10d23a44d73ed8b530eb64b0e257f4763510f02d6cd1ac06d59005dae08d7",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "publishing-release",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Faces. Typed failures are QX- codes (QX-ARG, QX-CONFIG, QX-CORRUPT-CHUNK, QX-CORRUPT-MANIFEST, QX-INVALID-ID, QX-INVALID-NAME, QX-IO, QX-MISSING-CHUNK, QX-NO-SUCH-ARTIFACT…",
+          "Repo and standard. Repo: qompassai/qxet (mirror of record: primo ~/.GH/Qompass/qxet).",
+          "XDG conformance. qxet-serve's own config (serve.toml: bind, default store, system-dirs opt-in) resolves per the fleet XDG standard: $XDG_CONFIG_HOME/qxet/serve.toml (fallback…",
+          "Discipline"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "bb7f4e83c45093cbb77a50e44b6c83dffd8d71c4cd9b15a146a230a60b678765",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-qxet.gif",
+        "poster": "local-qxet.webp",
+        "bytes": 19354,
+        "sha256": "4805b8a099c12a23a0cd588e23ec5e27f1b734da22710d936e9e0149b1774751",
+        "seconds": 6.3,
+        "recorded": "2026-12-17",
+        "caption": "qxet's self-test on a throwaway store.",
+        "network": false
+      }
+    }
   }
 }

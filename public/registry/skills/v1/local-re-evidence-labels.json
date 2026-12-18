@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-re-evidence-labels",
+    "dir_name": "local-re-evidence-labels",
+    "home": "custom-skills",
+    "description": "Label every reverse-engineering claim with how it is known — observed, measured, inferred, or unknown — and the evidence behind it, so RE findings entering estate records, bloch, and clean-room contracts never carry more certainty than they earned. Use whenever a lane states what a studied program does, writes a census or extraction finding, drafts a behaviour contract, or reviews another lane's RE claims. Trigger keywords: evidence label, observed, measured, inferred, unknown, how do we know, claim provenance, static reading, ground truth.",
+    "version": "2e71407d4f54",
+    "content_sha256": "2e71407d4f5461ec40d9ddb464f5ce9734c13e8f20a905ed31ecec1773318aed",
+    "token_cost": {
+      "body": 1066,
+      "references": 0,
+      "total": 1066
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "2e71407d4f5461ec40d9ddb464f5ce9734c13e8f20a905ed31ecec1773318aed",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Label at the claim, not the document. A record can hold all four labels in one paragraph. The label sits with the sentence it covers.",
+          "Never state runtime behaviour from static reading alone.",
+          "Measure what must be exact. Arithmetic, random generation, procedural generation, physics, timing — anything a rebuild must match — is not settled by reading.",
+          "A decoder claim is population-shaped. \"This format field is the stage index\" from one file is inferred.",
+          "Labels survive copying. When a finding moves — lane record → bloch → tracker → contract — its label moves with it.",
+          "Promotion is an act, not drift. Inferred becomes measured only by running the named confirmation and filing the artefact.",
+          "The checker stance. Reviewing another lane's RE work: find the claims whose labels outrun their cited evidence and mark them down."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "5b11d830bfc996e594566531379ca837dc8572804d52b9c2fafd68424511248c",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted from the GameFrame reverse-engineering framework (tanepiper/game-frame): its entry-point rules make every claim carry one of these four labels with its evidence.",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 4,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

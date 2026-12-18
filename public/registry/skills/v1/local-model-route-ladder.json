@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-model-route-ladder",
     "dir_name": "local-model-route-ladder",
     "home": "custom-skills",
     "description": "Reach a pinned model and effort exactly, or report the pin unserved: an ordered route ladder with a written failure definition per route, proof from the model id echoed in the actual response, and no silent downgrade. Use when a task pins a specific model plus parameters (a reviewer that must be one named model, a coder contract pinned to a named local model, a phlow role, a school shard model), when a pinned lane dies or errors, or when a report must prove which model actually served. Do NOT use for unpinned work where any competent model serves.",
-    "version": "5d8b926db855",
-    "content_sha256": "5d8b926db8553ba2f9a6c70db3e2381f7989953757080b6ce0d764bd8f3cd0d2",
+    "version": "bb4ab3d95679",
+    "content_sha256": "bb4ab3d95679220985b29f846b58a06b907023fd159a225bdc1084d4b49ffc61",
     "token_cost": {
       "body": 1729,
       "references": 2618,
@@ -34,8 +34,76 @@
     "history": [
       {
         "version": "5d8b926db8553ba2f9a6c70db3e2381f7989953757080b6ce0d764bd8f3cd0d2",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "bb4ab3d95679220985b29f846b58a06b907023fd159a225bdc1084d4b49ffc61",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "agent-ops",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the ladder before climbing it. List the routes in order, in the task's working record, before the first call.",
+          "Write each route's failure definition before trying it.",
+          "Climb in order. Try route 1. On success, stop.",
+          "Prove the pin on the serving route. Extract the model id from the actual response metadata (see references/ESTATE-ROUTES.md for where each route family echoes it) and the…",
+          "Log every attempt. Use the template in references/ATTEMPT-LOG.md.",
+          "Report the outcome in the pin's terms. Success: name the route that served and quote the echoed model id as the proof."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e431a40079f726ee7316797ee409566d5be278be897979c93d31489797c3b71e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

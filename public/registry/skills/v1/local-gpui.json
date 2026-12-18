@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-gpui",
+    "dir_name": "local-gpui",
+    "home": "custom-skills",
+    "description": "Work on GPUI 0.3.0 desktop apps in the estate dual-surface shape: a framework-free core crate holding the domain logic, and TWO surface crates over it — a GPUI surface that alone pins gpui/gpui_platform at =0.3.0 and owns the root view, and a ratatui TUI surface with the same factored operations over the same core — both exercised headlessly (GPUI through the TestAppContext route, the TUI through ratatui's TestBackend) and held to a parity battery. Covers the entity/context model, the gpui_platform bootstrap, the div builder and listener discipline, the feature graph, and checked procedures for creating a dual-surface app from the ardor scaffold / wannier cell, adding a surface unit to both surfaces, and upgrading the pinned version. Use when writing or reviewing a GPUI app, a root view, an Entity, a Render impl, or a dual-surface template. Trigger keywords: gpui, gpui_platform, Entity, TestAppContext, VisualTestContext, Render, dual-surface, dual-app, parity.",
+    "version": "595353e85433",
+    "content_sha256": "595353e854332a4d832bf487f470f132b52b02a03b9a9e584643744ce53c0591",
+    "token_cost": {
+      "body": 3486,
+      "references": 1821,
+      "total": 5307
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "gpui-template-verifier-20261215",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "595353e854332a4d832bf487f470f132b52b02a03b9a9e584643744ce53c0591",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the domain in the core crate first (types, validation, bounded store, typed errors) with its tests; the core must build and test with no framework present: cargo test…",
+          "Author both surfaces in the same act: each gets the factored operation set over the core, its rendering, and its entry point.",
+          "Write both surfaces' parity.rs batteries from the one scripted sequence; run bash scripts/check-parity.sh.",
+          "Run the full gate: cargo build --locked + cargo test --locked for all three crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB), plus bash…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9a69640e2d6ed4134f549fe7d70b605fc088f3eaed75dcb4f0a37b7ef7834b9b",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "zed-industries/gpui"
+          ],
+          "basis": "Adaptation basis: estate-original — the template, this skill, and the digest are estate-authored; GPUI itself is consumed only as a pinned dependency, no GPUI code is copied.",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 10,
+            "at": "SKILL.md:150",
+            "text": "`cargo test --locked -p <name>-core`."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 7,
+          "fail": 2,
+          "skip": 2,
+          "failed": [
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

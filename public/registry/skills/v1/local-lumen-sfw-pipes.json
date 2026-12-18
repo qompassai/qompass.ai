@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-lumen-sfw-pipes",
     "dir_name": "local-lumen-sfw-pipes",
     "home": "custom-skills",
     "description": "Drive the Qompass lane's SFW content pipelines homed in lumen — genesis, canon census, content graphs, keeper chains, determinism+ship — on the Describe→Propose→Freeze→Emit→Prove spine, with lane stamping and typed refusals; plus the engine-era lumen — engine-session/1 freeze/replay, generation-record/1 provenance, CLI/MCP parity faces, and lumen as torogao's SFW sibling under the independence ruling. Use when producing or gating SFW game content (Niflheim, Versemend, future Qompass titles) through the lumen pipes, running a pipe gate, checking a run's conformance, freezing or replaying an engine session, or checking a generation record's provenance.",
-    "version": "27e075bb7f89",
-    "content_sha256": "27e075bb7f89dc1dc9ac047e977fa6b92fb6ef8277e68df9b762143a4b55375c",
+    "version": "279a5301799b",
+    "content_sha256": "279a5301799b57ad908cd253bea8db62d6e7999147489bbfb55cc6c248faf66f",
     "token_cost": {
-      "body": 5406,
+      "body": 5435,
       "references": 0,
-      "total": 5406
+      "total": 5435
     },
     "verification": {
       "status": "well-formed",
@@ -34,8 +34,79 @@
     "history": [
       {
         "version": "27e075bb7f89dc1dc9ac047e977fa6b92fb6ef8277e68df9b762143a4b55375c",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "279a5301799b57ad908cd253bea8db62d6e7999147489bbfb55cc6c248faf66f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "The spine. Every pipe is Describe → Propose → Freeze → Emit → Prove applied to one kind of state.",
+          "Lane law (never soften)",
+          "Running the gates. All scripts are Python 3, stdlib only, run from the lumen tree.",
+          "Hard lessons (codified 2026-11-03, mcp-codify pass)",
+          "Tutorial-derived SFW technique transfer (2026-11-30).",
+          "Placement discipline. Procedures start as this skill + scripts.",
+          "Engine-era lumen (added 2026-12-01, skill-card audit U4)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "6514ffe365d5d48c9f8176722bf5ff12eacba1b06090b2bf543acea9ac38ad0f",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted by tutorial-adaptation lane D from the estate's YouTube Blender-tutorial extraction corpus (public tutorials; SFW technique).",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 6,
+            "at": "SKILL.md:46",
+            "text": "- Lane gate: `python3 scripts/pipes/check_lane.py <file.json>...`"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 4,
+          "skip": 4,
+          "failed": [
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

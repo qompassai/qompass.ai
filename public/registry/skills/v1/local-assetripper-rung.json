@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-assetripper-rung",
     "dir_name": "local-assetripper-rung",
     "home": "custom-skills",
     "description": "Extract and census a held Unity title for clean-room remake work. Since 2026-12-02, the default extraction and census path is the estate-native bundle-native crate on primo; the AssetRipper rung (AssetRipper 2.0.0 binary, headless, web-API driven) is retained as the differential oracle (payloads of record, texture-codec differential). The rung produces a deterministic census of every bundle/SerializedFile object (per-collection, per-class, script identities resolved), a UnityProject primary-content export, and the spec-registered payloads. The asset-side complement to the native IL2CPP rung (D-1202): this rung reads serialized data; that one reads native code. Gated batch job under the primo heavy-compute policy, not an MCP tool. AssetRipper is GPL-3.0: tool use against RE material only, never linked into or shipped with estate code. Trigger keywords: assetripper, bundle-native, unity bundle census, hypnosis card tables, gdbox xml tables, unity asset export rung.",
-    "version": "4fa99a1ed0e9",
-    "content_sha256": "4fa99a1ed0e98593cd23b2d62a46e5cb0e52a375baf53566086dc801b280eda0",
+    "version": "ad58cca3ba88",
+    "content_sha256": "ad58cca3ba8894a857456adde3ff23ecc1384e71346241ee94159861a0d3e13c",
     "token_cost": {
       "body": 3249,
       "references": 0,
@@ -33,13 +33,78 @@
     },
     "history": [
       {
-        "version": "f3a952b233e1ea1f750d4f8cf10bd68d1d0618b9153b765e8318523a652cb333",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "4fa99a1ed0e98593cd23b2d62a46e5cb0e52a375baf53566086dc801b280eda0",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "4fa99a1ed0e98593cd23b2d62a46e5cb0e52a375baf53566086dc801b280eda0",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "version": "ad58cca3ba8894a857456adde3ff23ecc1384e71346241ee94159861a0d3e13c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Purpose. Lane D specs measure dynamics from code (IL/native) and from serialized data — and the serialized half was blocked: fathom's census counts serialized files from the…",
+          "Route of record — full extraction (Owner adoption, 2026-12-02).",
+          "Route of record (D-1653, 2026-11-16; updated 2026-12-01 — codec landed).",
+          "The one command. Default path (2026-12-02 adoption): extraction and census run through the bundle-native crate's verbs on primo (stream-tally, native-values, audio-extract…",
+          "Reading the results honestly",
+          "Fail-closed behaviour. One typed error[Class]: line, exit 2, no partial artifacts: missing input, non-Unity input, load failure or any failed file, census identity mismatch…",
+          "The honest ceiling"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "5707fd1aaabf5201c942228afeff09e6f5ab3cd9ed64455949af1fc78007ad0d",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
   }
 }

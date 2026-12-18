@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-game-feel-juice",
     "dir_name": "local-game-feel-juice",
     "home": "custom-skills",
     "description": "Add game-feel juice that makes 2D animation feel detailed and alive: the eight cheap techniques — anticipation, overshoot, particles, flash, shake, tumbling debris, hit-stop, warp streaks — layered over existing sprites in the 200 milliseconds around an event. None of them needs new art; they are motion, timing, and particles.",
-    "version": "6826cc2e85a9",
-    "content_sha256": "6826cc2e85a9eea5c836b86670cf910f19128723e9c9585aece9593cb1d8979f",
+    "version": "8fbbbc042513",
+    "content_sha256": "8fbbbc04251300ab7e5b9c30c12d213d26e432524e3445e5a827349d85b10492",
     "token_cost": {
       "body": 1336,
       "references": 3372,
@@ -33,13 +33,78 @@
     },
     "history": [
       {
-        "version": "ce05e39441dcaf24450ba93a27469d8e8aeea56f940b4e3f5ac5d3d8c8ebeaa2",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "6826cc2e85a9eea5c836b86670cf910f19128723e9c9585aece9593cb1d8979f",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "6826cc2e85a9eea5c836b86670cf910f19128723e9c9585aece9593cb1d8979f",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "8fbbbc04251300ab7e5b9c30c12d213d26e432524e3445e5a827349d85b10492",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-grammar",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Juice serves the event. If removing an effect does not weaken the moment, remove it. Cluttered juice reads as a bug.",
+          "Anticipation is mandatory, duration is not. Even a 100 ms event gets a 2-frame wind-up; without it the action reads as a teleport.",
+          "One shake source at a time. Multiple shake systems sum into mush — route all shake through a single trauma value.",
+          "Particles are pooled, never allocated per burst. Pre-allocate the pool; a burst just re-arms dead particles. (Bevy: reuse entities.)",
+          "OE-1b fence — the flash is held to a hard safety rule, not an optional flag (D-785).",
+          "Never write to a game repo as part of this skill. Deliver technique guidance and sketches; integration is a separate authorized task."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "b04ba13b16436b63ea92f85bb20d1f1f19afe6526fe114c2c9359fd58cc181e1",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation. No piece was made with the skill for this page."
+      }
+    }
   }
 }

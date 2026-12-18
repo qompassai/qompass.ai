@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-c",
     "dir_name": "local-tiger-style-c",
     "home": "custom-skills",
     "description": "Write or review C code in the Owner's Tiger Style: safety-first C standard with explicit contracts, assertions, bounded work, and disciplined manual memory ownership. Applies whenever C code is written, regenerated, refactored, reviewed, or debugged - from systems libraries and POSIX/Linux adapters to embedded targets. Toolchain pairing: clangd for LSP (diagnostics, completions, code actions), clang-format for formatting, clang-tidy for static analysis (bugprone-*, cert-*, clang-analyzer-*, concurrency-* checks, including the Clang Static Analyzer checks), lldb-dap for DAP debugging. Covers contract-first design, error-code discipline, no hidden allocation, bounded loops and buffers, and half-adversarial test splits. Hardens against buffer overflows, use-after-free, and integer overflow. See references/TIGER_STYLE_C.md for the full guide.",
-    "version": "4b75b6d85faa",
-    "content_sha256": "4b75b6d85faae33cdd1f8a9c35d8f5ae4007b591f5509808ca2e2bb743ce8268",
+    "version": "e2223e77c326",
+    "content_sha256": "e2223e77c32640d5af4be928cbeb7e49b9681b340ddb9c3438d22ead893177b9",
     "token_cost": {
       "body": 1852,
       "references": 8729,
@@ -26,20 +26,90 @@
       "origin_lane": "",
       "content_label": "sfw",
       "evidence": {
-        "strength": "",
-        "supporting-families": "",
-        "maturity": ""
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
       }
     },
     "history": [
       {
-        "version": "839e8990f717efed162d515cd6582c1ea505ed330f65e5a36a4b16d76ef92e54",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "4b75b6d85faae33cdd1f8a9c35d8f5ae4007b591f5509808ca2e2bb743ce8268",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "4b75b6d85faae33cdd1f8a9c35d8f5ae4007b591f5509808ca2e2bb743ce8268",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "e2223e77c32640d5af4be928cbeb7e49b9681b340ddb9c3438d22ead893177b9",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the contract up front: C standard (C23; gate any feature beyond the pinned compiler's verified subset on a feature check, not a compiler flag), compiler versions, data…",
+          "Lay the module out: small public header for types/contracts, one implementation file for static private helpers.",
+          "Validate external input with a documented status enum plus output parameters; assert internal invariants with assert()/_Static_assert (one invariant per assert).",
+          "Bound everything with named _MAX constants: loops, retries, queues, sizes, nesting depth, cumulative bytes. Check size multiplication (count <= SIZE_MAX / size) before allocating.",
+          "Compile with strict warnings (-Wall -Wextra -Wpedantic -Wconversion -Wshadow), run clang-tidy with the pinned check set, run under ASan/UBSan, test again with -DNDEBUG, then…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "fab9cfc447cc4ffb2c4e04b802150f0be40fc3bdad112f92db51f3dffc6cce0b",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-c.gif",
+        "poster": "local-tiger-style-c.webp",
+        "bytes": 29348,
+        "sha256": "78d572d93b306619e3349d1f3c01449cbb3875db6d42e43ed4966f43f549e4f7",
+        "seconds": 10.9,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

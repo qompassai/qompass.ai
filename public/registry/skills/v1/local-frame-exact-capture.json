@@ -1,0 +1,111 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-frame-exact-capture",
+    "dir_name": "local-frame-exact-capture",
+    "home": "custom-skills",
+    "description": "Use when capturing a web surface — a page, web view, or browser-rendered scene — as an exact frame sequence: frame-exact capture at a fixed rate (60 fps recording by construction, not by wall clock), driven by a virtual clock injected before page scripts run. Applies to verdict pack frames, clip export from web-adjacent surfaces, parity checks of browser-rendered material, and any capture whose frames must be gated against a frozen spec. Replaces wall-clock screen recording, which drops and duplicates frames silently.",
+    "version": "d4bde1fd98cd",
+    "content_sha256": "d4bde1fd98cde800afa6d78d1a4d9bab97bfd679efea69c1809630118e58c0fb",
+    "token_cost": {
+      "body": 2027,
+      "references": 2021,
+      "total": 4048
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "cb7722c20023fe2236642f1a965f47b014dae0e20d218e74c1eb559f44adb9f0",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "d4bde1fd98cde800afa6d78d1a4d9bab97bfd679efea69c1809630118e58c0fb",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Env mask (for CUDA consumers): export CUDA_DEVICE_ORDER=PCI_BUS_ID and CUDA_VISIBLE_DEVICES=the admitted card's PCI index (A6000 = 1).",
+          "Renderer device (for Blender's Vulkan context): pass --gpu-device vendor/device/index --gpu-device-no-fallback.",
+          "Resolve the triple by name, never hardcode the index: the enumeration index drifts with the job's own env (the A6000 enumerated as 10de/2230/2 with no mask set, 10de/2230/1 with…",
+          "Assert by name in-process before the first frame: after scene setup, import gpu; gpu.init() then require the admitted card's name in gpu.platform.renderer_get(); raise otherwise.",
+          "Cycles jobs pin through the same env mask plus the Cycles device preferences (compute_device_type + per-device use flags set from the mask) — never Blender's default enumeration."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "6c15b46970170345c816c0745fa5b85f712b7d6e8ea921cfa416d975a9b8f52a",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:65",
+            "text": "node scripts/frame_capture.mjs --page <file-or-url> --frames N --out DIR \\"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."
+      }
+    }
+  }
+}

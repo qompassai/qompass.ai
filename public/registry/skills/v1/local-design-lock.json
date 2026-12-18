@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-design-lock",
     "dir_name": "local-design-lock",
     "home": "custom-skills",
     "description": "Direction-before-code for estate UI surfaces (Slint apps, qompass.ai web, editor surfaces): classify the surface, set bounded design parameters, write the surface's DESIGN.md lock (token layers, motion allowances, Locked and Rejected sections) before implementation, and gate the build against the lock. Use when starting a new screen/surface, redesigning one, or when a UI task has no declared tokens or direction. Adapted clean-room from the ad-design-engine gate pipeline and MAX-DESIGN token-layer method (design-skills review, 2026-12-09).",
-    "version": "ff363a242a5e",
-    "content_sha256": "ff363a242a5efc85d165878ab9161a9ad2e743013a30a8e1c8b511c2a6cb3f88",
+    "version": "292fa08ec764",
+    "content_sha256": "292fa08ec7641c501edf5da6f665289943f86232c8180aa243a8e5d1b7c7bd73",
     "token_cost": {
       "body": 1175,
       "references": 820,
@@ -34,8 +34,75 @@
     "history": [
       {
         "version": "ff363a242a5efc85d165878ab9161a9ad2e743013a30a8e1c8b511c2a6cb3f88",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "292fa08ec7641c501edf5da6f665289943f86232c8180aa243a8e5d1b7c7bd73",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "ui-motion",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Classify the surface. Persuade (landing/marketing: qompass.ai pages), Operate (app UI, editors, settings, tools: Slint faces), Read (docs, help), Experience (showcase/gallery).",
+          "Inspect before inventing. Read the project's existing tokens, theme, components, and any prior lock.",
+          "Set the parameters. Pick variance / motion / density from the bounded sets in references/parameters.md for the surface class.",
+          "Write the lock in the fixed section order (references/lock-format.md): palette as semantic roles with values, type roles and scale, spacing base and steps, shape, elevation…",
+          "Gate. New surface or redesign: the lock is presented and approved before implementation (the Owner's eye for visual direction, as with verdict packs).",
+          "Build against the lock, verify against it."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "f44d63ba3694186398e118ec2039e80dd84deb92edd781cba69a843e75f0216a",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 4,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

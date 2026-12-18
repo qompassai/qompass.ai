@@ -1,0 +1,68 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-mcp-builder",
+    "dir_name": "local-mcp-builder",
+    "home": "repo:Diver",
+    "description": "Build and harden MCP (Model Context Protocol) servers and clients for a Neovim-first stack: the phlow agent runtime's MCP server (Python now, Rust nightly port), the rose Lua stdio client, and new servers in Rust (rmcp), TypeScript (MCP SDK v2), or Python (FastMCP). Protocol-first: verify claims against the current spec, target 2025-11-25 while designing for 2026-07-28, and never break the rose/phlow wire format. Covers tool design (naming, inputSchema, outputSchema with structuredContent, annotations as untrusted hints), stdio vs Streamable HTTP transports, and adversarial security review as a first-class phase — RCE via tool arguments, command injection, credential leakage, prompt injection smuggled in tool output, zombie processes from bad teardown, supply-chain poisoning via third-party servers. Testing splits evenly between validation and adversarial cases.",
+    "version": "9decf504047d",
+    "content_sha256": "9decf504047dd9a0543d62aa93874512be33e2e6a8be435b4ae4c11682c0a06b",
+    "token_cost": {
+      "body": 2744,
+      "references": 8605,
+      "total": 11349
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "9decf504047dd9a0543d62aa93874512be33e2e6a8be435b4ae4c11682c0a06b",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "none",
+        "items": []
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-14",
+        "skill_md_sha256": null,
+        "provenance": null,
+        "flags": null,
+        "adapt": null,
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

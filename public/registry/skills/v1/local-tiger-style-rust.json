@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-rust",
     "dir_name": "local-tiger-style-rust",
     "home": "custom-skills",
     "description": "Write or review Rust code in the Owner's Tiger Style: safety-first Rust standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing Rust — especially services, CLI tools, the phlow agent runtime, and Neovim helpers. See references/TIGER_STYLE_RUST.md for the full guide.",
-    "version": "f29cb0ce7ec7",
-    "content_sha256": "f29cb0ce7ec72edc94f1e2d94ec53e23e3734098c7b200d64ce7f2a0bd52c9d6",
+    "version": "c009f1b8f1b8",
+    "content_sha256": "c009f1b8f1b86e84462e074788c73b30ddaf8900c27b464a7f52052a104b1874",
     "token_cost": {
       "body": 2389,
       "references": 9230,
@@ -33,13 +33,86 @@
     },
     "history": [
       {
-        "version": "fb1adbd699011bbe57b92c934ad6889580e89889ffded8e6ae4fe6317c01c5ee",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "f29cb0ce7ec72edc94f1e2d94ec53e23e3734098c7b200d64ce7f2a0bd52c9d6",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f29cb0ce7ec72edc94f1e2d94ec53e23e3734098c7b200d64ce7f2a0bd52c9d6",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "c009f1b8f1b86e84462e074788c73b30ddaf8900c27b464a7f52052a104b1874",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Pin the toolchain in the project's rust-toolchain.toml (an exact, reviewed nightly date), not only in editor config.",
+          "Lay the crate out top-to-bottom: crate docs/purpose, public contract (types, constructors, key functions), then private machinery.",
+          "Validate external input with ordinary control flow returning a typed error; assert facts a correct implementation already established (assert!",
+          "Bound everything with named constants carrying units: input bytes, iterations, retries, queue capacity, memory, output, deadlines.",
+          "Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "1e44886cacf6ce8d38caa1cff8628cb9addd874232585fb988da3e2f326ceaa7",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:93",
+            "text": "rename. Never log tokens or credential-bearing URLs; no secrets in"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-rust.gif",
+        "poster": "local-tiger-style-rust.webp",
+        "bytes": 47023,
+        "sha256": "8597d29f1a924abe724d046260472fcee3a35c55d87689da076d7728e3178cf2",
+        "seconds": 8.3,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

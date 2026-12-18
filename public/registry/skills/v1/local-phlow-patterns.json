@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-phlow-patterns",
     "dir_name": "local-phlow-patterns",
     "home": "custom-skills",
     "description": "Consult the estate's phlow pattern catalogue: a registry (cookbook-shaped YAML grammar, estate-authored) of phlow workflow, gate, and MCP tool-use patterns — bounded planner/coder/reviewer, operator-approved checks, phlowgard decide() fold, narrowing-only passports, era guard, single-sourced tool specs — each entry tagged, with a pattern statement, applicability, and its worked estate instance. Includes the design-patterns annex (wannier-shape cells: circuit breaker, saga, CQRS, adapter, bulkhead, and more, each with estate instance and counter-instance) and the rebuild-candidates annex (build-your-own-x categories filtered to estate correspondence, as clean-room brief seeds). Use when designing a phlow workflow, choosing a gate shape, declaring an MCP tool surface, or checking whether a pattern already has an estate instance before inventing one.",
-    "version": "5ad9da18e68a",
-    "content_sha256": "5ad9da18e68a8205b337bb44cf83111db7b75be2d70e3e2efbc38042911c5481",
+    "version": "908bb111cdfb",
+    "content_sha256": "908bb111cdfbeb2a6260cb1a85edaf39210d604d0d0782664ce4fded1fe76cd3",
     "token_cost": {
       "body": 1209,
       "references": 5334,
@@ -34,8 +34,84 @@
     "history": [
       {
         "version": "5ad9da18e68a8205b337bb44cf83111db7b75be2d70e3e2efbc38042911c5481",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "908bb111cdfbeb2a6260cb1a85edaf39210d604d0d0782664ce4fded1fe76cd3",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "What this is. A registry of patterns the estate already runs, written down so a lane designs from precedent instead of re-deriving it.",
+          "The two surfaces (dual usability)",
+          "Index (registry order)",
+          "Rules",
+          "Provenance. Commissioned by the Owner 2026-12-06 (pattern catalogue + design-patterns annex together; the rebuild-candidates annex rode the same commission)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4eb7d7ea92d12e0f6e45167e50c4b186a72e785585f174a482ebf28175326b7a",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:79",
+            "text": "- No credentials, keys, or provider secrets ever appear in the"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 6,
+          "fail": 4,
+          "skip": 1,
+          "failed": [
+            "study-marker-where-forbidden",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-phlow-patterns.gif",
+        "poster": "local-phlow-patterns.webp",
+        "bytes": 72781,
+        "sha256": "b8073fe5547b2189ef5a7bbc334c7ffd9f16e577e23add63068d21a418c97b0b",
+        "seconds": 6.5,
+        "recorded": "2026-12-17",
+        "caption": "The skill's registry validator.",
+        "network": false
+      }
+    }
   }
 }

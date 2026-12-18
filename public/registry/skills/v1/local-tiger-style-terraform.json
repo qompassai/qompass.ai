@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-terraform",
     "dir_name": "local-tiger-style-terraform",
     "home": "custom-skills",
     "description": "Write or review Terraform and OpenTofu configuration in the Owner's Tiger Style: safety-first infrastructure-as-code standard with explicit contracts, bounded blast radius, and deterministic plans. Use when writing, regenerating, reviewing, or debugging Terraform modules, root configurations, variables, or state workflows - especially reusable modules and multi-environment roots. Toolchain pairing: terraform-ls for LSP (diagnostics, hover, references), terraform fmt for formatting, tflint for linting; no DAP is catalogued - infrastructure has no step debugger, plans are the execution trace. Covers version pinning with lock files, variable validation and lifecycle preconditions as the assertion system, for_each over count, stable keys and explicit dependencies, state and secret boundaries, and half-adversarial test splits with terraform test. Trigger keywords: HCL, .tf, for_each, state, backend, required_providers, tftest, plan, drift. See references/TIGER_STYLE_TERRAFORM.md for the full guide.",
-    "version": "b874535334c9",
-    "content_sha256": "b874535334c95b6fef2fe654542dd4c9cbef34e0299745df36e2a4cba2991519",
+    "version": "29e7ab52d401",
+    "content_sha256": "29e7ab52d401b41d54907d59620d00e2a620e16a48cf31d624c087805fe1b286",
     "token_cost": {
       "body": 1654,
-      "references": 13170,
-      "total": 14824
+      "references": 13510,
+      "total": 15164
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "efa95aa445034e112d7e5d44b0b1c240ac87f3838173a8e8d8f6b8112dabae67",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "b874535334c95b6fef2fe654542dd4c9cbef34e0299745df36e2a4cba2991519",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "b874535334c95b6fef2fe654542dd4c9cbef34e0299745df36e2a4cba2991519",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "29e7ab52d401b41d54907d59620d00e2a620e16a48cf31d624c087805fe1b286",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the lane before editing: reusable module, environment root, or one-off experiment.",
+          "Lay out the module: versions.tf (version contract), variables.tf (inputs), main.tf (resources and locals), outputs.tf (interface), README.md (generated interface docs).",
+          "Assert with the language's assertion systems: variable validation blocks at the boundary, check blocks for warning-grade cross-variable invariants, lifecycle…",
+          "Bound the blast radius with named limits: instance counts, CIDR sizes, retention days, name lengths.",
+          "Review against the checklist below before calling the change done. The plan is the deliverable: read it like a diff to production."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e5741b2dac193276bcea8f371cb27180b316a75b8247e887159918b77051d778",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-terraform.gif",
+        "poster": "local-tiger-style-terraform.webp",
+        "bytes": 40419,
+        "sha256": "e2c841e3ceddc512921a5c24d9913d56a5ee861624ae138e0a3dc0581a755ecb",
+        "seconds": 10.1,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

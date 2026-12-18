@@ -1,0 +1,110 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-clip-export",
+    "dir_name": "local-clip-export",
+    "home": "custom-skills",
+    "description": "Export a torogao-motion-clip/2 clip with a loss report that reconciles: the gated clip-export tool (torogao-format, branch pax/h4-exporters-g8-20261211) writes a glTF GLB or Unity Humanoid muscle-curve JSON (torogao-unity-humanoid/1), and every channel carries a predicted-vs-measured loss ledger — the gate refuses to write an artefact whose round-trip does not reconcile. Use when a clip must leave the estate format for an engine (glTF is the Bevy route), reviewing an export's fidelity, or interpreting a loss report. Trigger keywords: clip export, clip-export, loss report, H4, glTF export, unity humanoid, muscle curve, TG-EXPORT, reconciliation. Also carries video segment-list discipline: an edit over a media file is a list of (in, out, label, tags) segments, every export a pure function of that list, and stream-copy cuts declare their keyframe snap in the export record instead of hiding it. Trigger keywords: segment list, stream-copy, lossless cut, EDL, chapters, keyframe snap.",
+    "version": "0d1bcf580b69",
+    "content_sha256": "0d1bcf580b694a83d599adf4f03895c6d61fb37729e26a0be5a28e8ce306eb01",
+    "token_cost": {
+      "body": 2173,
+      "references": 977,
+      "total": 3150
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "animation-gap-g8-20261211",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "self-reported",
+        "supporting-families": "0",
+        "maturity": "unrated"
+      }
+    },
+    "history": [
+      {
+        "version": "c6d6e8cb5451306ae966d50b6570fdec0131315b3c8fda0fced012db326bd5ba",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "0d1bcf580b694a83d599adf4f03895c6d61fb37729e26a0be5a28e8ce306eb01",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "The two targets. Pick glTF unless the consumer is specifically a Unity Humanoid rig. If the consumer is Bevy, the answer is still glTF.",
+          "The loss-ledger contract (the discipline)",
+          "Named refusals",
+          "Video segment export — the segment-list discipline.",
+          "The known wart (state it, never hide it).",
+          "Other honest limits"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "2070bcbc0684e1c93c9c5716f2799461c430e384857b200630f41a2510d066e1",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

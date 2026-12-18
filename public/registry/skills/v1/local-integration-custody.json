@@ -1,0 +1,108 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-integration-custody",
+    "dir_name": "local-integration-custody",
+    "home": "custom-skills",
+    "description": "Custody third-party API integrations as standing credentials with a blast radius: inventory each integration, answer the five custody questions (what connects, what credential, what scope, where secrets live, who can revoke and how fast), apply business-associate analysis, and run per-integration baselines for QuickBooks Online (coarse OAuth scope, refresh-token custody), Online Check Writer (dual control over money movement), and Expensify (shared partner secret). Use when onboarding, auditing, or revoking a SaaS integration. Companion to bacchetta curriculum Module 07.",
+    "version": "ec6d11a56a02",
+    "content_sha256": "ec6d11a56a02daf0fc53a901f3b8d44f5620ac22ed438d71429776059092184e",
+    "token_cost": {
+      "body": 1165,
+      "references": 0,
+      "total": 1165
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "ec6d11a56a02daf0fc53a901f3b8d44f5620ac22ed438d71429776059092184e",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "What connects to what? Name both endpoints and the connecting identity; draw it on the SRA data-flow map.",
+          "What credential? OAuth tokens, API key, or — a finding — a person's username/password.",
+          "What scope? The narrowest the vendor offers; where the scope is coarse, compensating controls go in the register row.",
+          "Where do secrets live? Key Vault — never code, config files, spreadsheets, or a mailbox.",
+          "Who can revoke, and how fast? A written revocation runbook per integration, tested once live."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "d8b15c1a83abd8d6fc0383cfaa8967e5caa3519a75a61d4d4663f82ffbf396e1",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 7,
+            "at": "SKILL.md:4",
+            "text": "Custody third-party API integrations as standing credentials"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
+      }
+    }
+  }
+}

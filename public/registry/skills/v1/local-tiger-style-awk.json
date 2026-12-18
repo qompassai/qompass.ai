@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-awk",
     "dir_name": "local-tiger-style-awk",
     "home": "custom-skills",
     "description": "Write or review AWK code in the Owner's Tiger Style: safety-first AWK standard with explicit contracts, bounded record processing, and disciplined field handling. Use when writing, regenerating, refactoring, reviewing, or debugging AWK - especially one-pass log filters, report generators, and text pipelines that must behave identically under gawk and portable awks. Toolchain pairing: awk-language-server for LSP, gawk --lint (Diver's catalogued linter) for diagnostics; no formatter is catalogued in Diver for AWK and no DAP exists. Covers contract-first pattern-action design, FS/RS discipline, numeric-string conversion traps, bounded getline and record counts, deterministic output ordering, and half-adversarial test splits. Trigger keywords: gawk, mawk, pattern-action, FS, RS, getline, OFMT, sorted_in, --lint. See references/TIGER_STYLE_AWK.md for the full guide.",
-    "version": "acce5506dd6b",
-    "content_sha256": "acce5506dd6b4f07c00fc9cb0f0a846f2cd8861bb45a762988b939022579ad25",
+    "version": "dcb9e75f81c7",
+    "content_sha256": "dcb9e75f81c7e0cd71dddfe2ec7447abf833d0aaa3fec4e1d1936a9cfb014a35",
     "token_cost": {
       "body": 1351,
       "references": 10014,
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "3b927586089634e6e63eb1793de8f424621b7a14b28c718774c1deca9f170d92",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "acce5506dd6b4f07c00fc9cb0f0a846f2cd8861bb45a762988b939022579ad25",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "acce5506dd6b4f07c00fc9cb0f0a846f2cd8861bb45a762988b939022579ad25",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "dcb9e75f81c7e0cd71dddfe2ec7447abf833d0aaa3fec4e1d1936a9cfb014a35",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the implementation contract up front: portable POSIX AWK, or gawk with named extensions.",
+          "Lay the program out top-to-bottom: header comment carrying the contract, named bound constants in BEGIN, validation helpers, the record rules in input order, then END reporting.",
+          "Validate every record before it touches state: field count, field shape, line length, record count.",
+          "Bound everything with named constants: records, line length, fields per record, array keys, output lines, numeric totals.",
+          "Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "97971e2108974aa1f1c4f2916136e28d38b47945fb1deedc8b8296eabf36355a",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-awk.gif",
+        "poster": "local-tiger-style-awk.webp",
+        "bytes": 14325,
+        "sha256": "4a5623939f85d68938b6872239f315b9f86f0b72c2e7dd270e8423e796956151",
+        "seconds": 7.8,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

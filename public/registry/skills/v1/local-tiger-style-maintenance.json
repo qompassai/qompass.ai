@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-maintenance",
     "dir_name": "local-tiger-style-maintenance",
     "home": "custom-skills",
     "description": "Maintain the fleet's 73 local-tiger-style-* guides with a recurring audit loop: a driver gathers each guide, live upstream/toolchain probes, and landed-practice evidence from AGENTS.md/MEMORY.md/TOOLS.md, then a capable LOCAL model served by rose on primo ONLY (rose-only serving rule — no cloud models, no llama-server, no external model APIs) reviews it. Mechanical drift (stale review dates, superseded validation evidence, dead tool names) is caught by the driver's checks and corrected with before/after listed; substantive doctrine changes are proposals for the Owner, never self-applied. Use when auditing, refreshing, or expanding a tiger-style guide, when a language/tool releases a new version, or when a tranche record must state whether the model step ran. The model step is a single named call site (rose_review) in the driver; if rose is unreachable the step is recorded NOT RUN with its cause — a model run is never fabricated.",
-    "version": "1ec320463b7d",
-    "content_sha256": "1ec320463b7dff62e18b3a9a22d423f6c70a3c2b751304f50bf3f037b3a42830",
+    "version": "4f596f334d27",
+    "content_sha256": "4f596f334d27653b9ff66af957de3e218aded06019a42e2982ed39f5a78097f7",
     "token_cost": {
       "body": 1197,
       "references": 0,
@@ -34,8 +34,83 @@
     "history": [
       {
         "version": "1ec320463b7dff62e18b3a9a22d423f6c70a3c2b751304f50bf3f037b3a42830",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "4f596f334d27653b9ff66af957de3e218aded06019a42e2982ed39f5a78097f7",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [
+          "tiger-style-languages"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Gather. The driver reads the guide's SKILL.md + references/.md, hashes SKILL.md (sha256), and extracts every version and date the guide mentions.",
+          "Probe upstream. Live, read-only probes of the toolchain the guide governs (e.g.",
+          "Gather landed practice. Bounded grep of AGENTS.md, MEMORY.md, TOOLS.md for the guide's name; hits are evidence, capped and cited by file.",
+          "Mechanical drift check. The driver compares probed versions and the guide's date span against the guide's own review-date and validation claims.",
+          "Re-validate carried artefacts. Where a guide carries a complete reference module or example with a validation record, re-run it on the live toolchain before touching its review…",
+          "Model review — rose ONLY. The driver calls the single named call site rose_review(): one bounded chat request to rose on primo (loopback :11434, rose-serve.service) via primo-ssh…",
+          "Adjudicate the model's findings. Model output is evidence, not verdict: verify each finding against the guide text and the probed/recorded facts before it becomes an edit or a…",
+          "Dispose. Mechanical corrections (dates, version numbers, dead tool names, superseded validation evidence) land, each listed before/after in REVIEW.md."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "8b969c6d8fd44cbe3e760dbdde0b16a6c6ab6319144f4612a1fb129bf539b4ab",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:78",
+            "text": "python3 tiger_style_audit.py --self-test # driver checks"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

@@ -35,9 +35,11 @@ SKILL.md body plus the `references/` inventory, itemised).
 Scope (DESIGN §2.2, and the filter discipline the solutions
 pages established): only a skill whose frontmatter
 `metadata.content_label` is `sfw` enters the snapshot's
-entries. Every
-other censused skill is named in the snapshot's `excluded`
-list with its reason — none is dropped silently. Verification
+entries. An
+unlabelled skill is named in the snapshot's `excluded` list
+with its reason. A skill labelled for the other lane is counted
+in `excluded_adult` and never named here, because each lane's
+skills are listed on its own registry only. Verification
 verdicts are carried verbatim from the export's `skill_verify`
 block; the withholding of malformed entries is the generator's
 gate (DESIGN §4.2), not the adapter's.
@@ -130,6 +132,7 @@ def parse_provenance(frontmatter):
     fields = {}
     evidence = {}
     section = None
+    meta_indent = 2
     for line in frontmatter.split("\n"):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
@@ -145,7 +148,10 @@ def parse_provenance(frontmatter):
                 fields[key] = rest.strip("\"'")
             elif key == "metadata":
                 section = "metadata"
+                meta_indent = None
             continue
+        if meta_indent is None:
+            meta_indent = indent
         if section == "metadata":
             if key == "evidence" and not rest:
                 section = "evidence"
@@ -154,7 +160,7 @@ def parse_provenance(frontmatter):
                 fields[key] = rest.strip("\"'")
             continue
         if section == "evidence":
-            if indent <= 2:
+            if indent <= meta_indent:
                 # A metadata-level key following the evidence
                 # map (the fold appends its keys at the end of
                 # the metadata block).
@@ -238,6 +244,15 @@ def main():
     ap.add_argument("--generated-at", default=None,
                     help="pin the snapshot timestamp (UTC, "
                          "YYYY-MM-DDTHH:MM:SSZ); default: now")
+    ap.add_argument("--carry-from", default=None,
+                    help="prior snapshot to carry entries from, for "
+                         "homes the census host does not hold")
+    ap.add_argument("--carry-home", action="append", default=[],
+                    help="home whose prior entries are carried "
+                         "verbatim when the export lacks them")
+    ap.add_argument("--other-lane", action="append", default=[],
+                    help="unlabelled skill that belongs to the other "
+                         "lane: counted, never named")
     args = ap.parse_args()
 
     export_path = Path(args.export)
@@ -268,7 +283,7 @@ def main():
     staged = stage_trees(missing, staging_dir) if missing else {}
     trees = {**local, **staged}
 
-    entries, excluded = [], []
+    entries, excluded, adult = [], [], 0
     for e in sorted(skills, key=lambda x: x["census"]["name"]):
         census, verify = e["census"], e["verify"]
         name = census["name"]
@@ -298,6 +313,12 @@ def main():
                         f"{verify['issues']}")
         fields, evidence = parse_provenance(frontmatter)
         label = fields.get("content_label")
+        if label in ("nsfw", "nsfw-pure") or (
+                not label and name in args.other_lane):
+            # Counted, never named: those skills are listed on
+            # their own registry only.
+            adult += 1
+            continue
         if label != "sfw":
             reason = (f"content_label: {label}" if label
                       else "no content_label under metadata: "
@@ -344,6 +365,17 @@ def main():
             "history": [],
         })
 
+    carried, carried_checked = [], None
+    if args.carry_from:
+        seen = {e["census"]["name"] for e in skills}
+        prior = json.loads(Path(args.carry_from).read_text())
+        carried_checked = prior["snapshot"]["generated_at"][:10]
+        for e in prior["entries"]:
+            if e["home"] in args.carry_home and e["name"] not in seen:
+                entries.append({**e, "history": []})
+                carried.append(e["name"])
+        entries.sort(key=lambda e: e["name"])
+
     generated_at = args.generated_at or datetime.now(
         timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     snapshot = {
@@ -365,9 +397,12 @@ def main():
                           "description byte length == censused "
                           "description_len; census issues == "
                           "verify issues — per skill, by name",
+            "carried": {"homes": args.carry_home, "names": carried,
+                        "checked_at": carried_checked},
         },
         "entries": entries,
         "excluded": excluded,
+        "excluded_adult": adult,
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -375,7 +410,8 @@ def main():
                               ensure_ascii=False) + "\n",
                    encoding="utf-8")
     print(f"build-skill-snapshot: {len(entries)} entries, "
-          f"{len(excluded)} excluded (named), census snapshot "
+          f"{len(carried)} of them carried, {len(excluded)} excluded "
+          f"(named), {adult} on the other lane (counted), census snapshot "
           f"{envelope['source_snapshot_id']}")
     return 0
 

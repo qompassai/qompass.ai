@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-nix",
     "dir_name": "local-tiger-style-nix",
     "home": "custom-skills",
     "description": "Write or review Nix expressions in the Owner's Tiger Style: safety-first Nix standard with explicit contracts, assertions, bounded work, and disciplined ownership. Applies whenever Nix expressions are written, regenerated, refactored, reviewed, or debugged - from flake.nix and packages to NixOS and Home Manager modules and dev shells. Toolchain pairing: nil and nixd for LSP (diagnostics, completions), nixfmt for formatting (the RFC 166 official formatter), nix-debug-adapter for DAP debugging. Covers pure evaluation discipline, explicit inputs, pinned sources, and half-adversarial test splits. See references/TIGER_STYLE_NIX.md for the full guide.",
-    "version": "e734fa8a6d61",
-    "content_sha256": "e734fa8a6d61ef97d943af8e9cec34b267adbb1a09d5eeed5c94e99c0153abc7",
+    "version": "5dad7c5a68d9",
+    "content_sha256": "5dad7c5a68d9ac9e3f1012e392de4b146c6a10e3fab40b0f95d4accae288be7c",
     "token_cost": {
       "body": 1622,
       "references": 8734,
@@ -33,13 +33,90 @@
     },
     "history": [
       {
-        "version": "289ad19cac082d2795db186bd90f6f453be5df5a5bc7b031797b99436e888737",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "e734fa8a6d61ef97d943af8e9cec34b267adbb1a09d5eeed5c94e99c0153abc7",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e734fa8a6d61ef97d943af8e9cec34b267adbb1a09d5eeed5c94e99c0153abc7",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "5dad7c5a68d9ac9e3f1012e392de4b146c6a10e3fab40b0f95d4accae288be7c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Determine the Nix language version, evaluator/CLI version, Nixpkgs revision, module system, and target system.",
+          "Lay the module out top-to-bottom: header/purpose, pinned inputs, small let bindings with explicit names, pure expression logic first, derivations / modules / flake outputs after.",
+          "Validate external input with { ok = false; error = \"descriptive\"; }; assert internal invariants with assert cond; value (one invariant per assert).",
+          "Bound everything with named constants (itemCountMax, totalMax): list lengths, nesting depth, byte sizes, jobs, attempts.",
+          "Review against the checklist below before calling the code done.",
+          "Validate with the pinned toolchain per the guide's recipes: nixfmt --check, statix check ., deadnix --fail .; for flake projects nix flake check --no-write-lock-file once their…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "7e2e9b9d365d08c8b4507365a24863c6ef0a632e8915f8323d40d937161b7b77",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:50",
+            "text": "projects `nix flake check --no-write-lock-file` once their declared"
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:98",
+            "text": "a separately reviewed mechanism. Treat substituters, signing keys, and"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-nix.gif",
+        "poster": "local-tiger-style-nix.webp",
+        "bytes": 17175,
+        "sha256": "69bbe3fad0a05ec10fb2750e73e7f459757be677ad45c7a547b380f372e235b1",
+        "seconds": 9.0,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

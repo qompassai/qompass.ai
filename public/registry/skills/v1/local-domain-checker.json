@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-domain-checker",
     "dir_name": "local-domain-checker",
     "home": "custom-skills",
     "description": "Check whether domain names are registered, in batches, using keyless public RDAP registry lookups (stdlib-only Python, no accounts, no API keys). Use when the user asks if a domain is taken or available, wants candidate names checked for a project (for example an NTRanch domain for the Ghost mail lane), or needs a registration snapshot before going to a registrar. Verdicts keep no-record separate from available — a registry with no record is reported as available-per-registry, never as confirmed purchasable.",
-    "version": "d50ab5e44f9f",
-    "content_sha256": "d50ab5e44f9f14f553a72fb5403f737085bf503d4a234e70bb8a24243d1896a3",
+    "version": "aac4941300f6",
+    "content_sha256": "aac4941300f6aea9ab6d1caf8ce33df22e79f0f633322273b5b01be8f31b31b6",
     "token_cost": {
       "body": 1160,
       "references": 1118,
@@ -34,8 +34,91 @@
     "history": [
       {
         "version": "d50ab5e44f9f14f553a72fb5403f737085bf503d4a234e70bb8a24243d1896a3",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "aac4941300f6aea9ab6d1caf8ce33df22e79f0f633322273b5b01be8f31b31b6",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "corpus-research",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Never collapse a verdict. If a report needs a binary answer, only REGISTERED vs AVAILABLE_PER_REGISTRY may be contrasted, and AVAILABLE_PER_REGISTRY keeps its caveat attached…",
+          "Respect RDAP rate limits. Sequential queries with pacing are the design, not a performance bug.",
+          "TLD coverage is partial and is stated, not smoothed over.",
+          "IDN input is normalized, not improvised. Unicode names are IDNA-encoded by the checker (stdlib idna codec); names that fail encoding are INVALID with the reason named.",
+          "No side effects. The checker only reads public registry data. It creates no accounts, sends no email, and stores nothing; the only outputs are the printed verdicts.",
+          "Date-stamp every reported snapshot (the checker emits checked_at; include it when relaying results)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "10414644a817481c3b45445b7384441a5de1dd969c3a0ab036a9918544fe195c",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted 2026-11-10 (D-1158) from davidondrej's domain-checker, with estate hardening: sequential polite pacing instead of parallel queries, a named rate-limited verdict that stops…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 7,
+            "at": "scripts/check_domains.py:26",
+            "text": "import http.client"
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:37",
+            "text": "(line withheld)"
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:3",
+            "text": "description: \"Check whether domain names are registered, in batches, using keyless public RDAP registry lookups…"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 4,
+          "skip": 4,
+          "failed": [
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-domain-checker.gif",
+        "poster": "local-domain-checker.webp",
+        "bytes": 13340,
+        "sha256": "629bbfca8f9097c1295ed5a898e3d55cf832d12aa246262af9e1d97aac2f4203",
+        "seconds": 5.7,
+        "recorded": "2026-12-17",
+        "caption": "The skill's checker, asking the public registry service (RDAP).",
+        "network": true
+      }
+    }
   }
 }

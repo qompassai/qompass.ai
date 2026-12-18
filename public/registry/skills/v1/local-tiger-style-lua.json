@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-lua",
     "dir_name": "local-tiger-style-lua",
     "home": "custom-skills",
     "description": "Write or review Lua code in the Owner's Tiger Style: safety-first Lua standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing Lua — especially Neovim config and plugins. See references/TIGER_STYLE_LUA.md for the full guide.",
-    "version": "e4cd5a0188b7",
-    "content_sha256": "e4cd5a0188b746b3b21d05c0640ee11e83ec8d5f06e197cd028998e13c814f48",
+    "version": "017352d5173d",
+    "content_sha256": "017352d5173dc1112b4ded08d02a0439c1662286e069f58acabb5be8d498dec3",
     "token_cost": {
       "body": 1591,
-      "references": 11296,
-      "total": 12887
+      "references": 11319,
+      "total": 12910
     },
     "verification": {
       "status": "well-formed",
@@ -27,19 +27,90 @@
       "content_label": "sfw",
       "evidence": {
         "strength": "independent",
-        "supporting-families": "5",
-        "maturity": "corroborated"
+        "supporting-families": "6",
+        "maturity": "established"
       }
     },
     "history": [
       {
-        "version": "c9c8edf215fab4a1e3cdd5c4ca13461f568679c7ad4c94da8e161c8e1b996b6a",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "e4cd5a0188b746b3b21d05c0640ee11e83ec8d5f06e197cd028998e13c814f48",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e4cd5a0188b746b3b21d05c0640ee11e83ec8d5f06e197cd028998e13c814f48",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "017352d5173dc1112b4ded08d02a0439c1662286e069f58acabb5be8d498dec3",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Determine the runtime (Lua 5.5+, LuaJIT, Neovim, embedded; 5.4 legacy where declared). Put runtime-specific behavior behind a small explicit boundary; never assume one silently.",
+          "Lay the module out top-to-bottom: header/purpose, host API aliases, local M = {}, constants, LuaCATS types, validation helpers, private leaf helpers, orchestration functions…",
+          "Validate external input with return nil, \"descriptive error\"; assert internal invariants with assert() (one invariant per assert).",
+          "Bound everything with named _MAX constants: loops, retries, queues, caches, histories, output sizes.",
+          "Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "39496dacb8662404990694cb80b7ba436269670255f5c7fce0c69b9c3b978651",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-lua.gif",
+        "poster": "local-tiger-style-lua.webp",
+        "bytes": 21881,
+        "sha256": "0f3d934a66b7d6cfb009a4d2d90b094358652f6ce41f2a3061d5a2ef5bae281b",
+        "seconds": 7.2,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

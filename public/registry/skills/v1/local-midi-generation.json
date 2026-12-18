@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-midi-generation",
     "dir_name": "local-midi-generation",
     "home": "custom-skills",
     "description": "Generate MIDI files as chart-source music for the estate's games: compose melodies, chord progressions, and rhythm patterns with proper music theory using the vendored, audited MIDI Generation bundle (MIT, tubone24 via mcprush). Use when creating or prototyping music for light-show (chart extraction), Strobe's D6 music layer (beat charts), or as design input to atelier S3 (Aria) — notation work, not rendered audio. Do NOT use for trailer-music selection (tabled) or for generating finished audio (that is ACE-Step/Aria's lane).",
-    "version": "415772b067df",
-    "content_sha256": "415772b067dfa99d6281212d8d55b66e2b1b247f776887d0d507376b493bfed4",
+    "version": "afcf33675aeb",
+    "content_sha256": "afcf33675aeb893c88a7766673b25da25de3fc93e5a59e8237281ece1bd3e652",
     "token_cost": {
       "body": 760,
       "references": 0,
@@ -34,8 +34,76 @@
     "history": [
       {
         "version": "415772b067dfa99d6281212d8d55b66e2b1b247f776887d0d507376b493bfed4",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "afcf33675aeb893c88a7766673b25da25de3fc93e5a59e8237281ece1bd3e652",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "media-generation",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Frame the piece for its consumer. Tempo (BPM), length in bars, mode/scale, and intensity arc first — a game chart needs a stated BPM and beat grid, not just a pleasant melody.",
+          "Compose with the vendored scripts (vendor/midi-generation/skills/generate_midi.py, then normalize_composition.py / refine_composition.py as needed) or with estate code per the…",
+          "Deliver the .mid plus a chart note: BPM, bar/beat count, track list with GM instruments, and where the intensity peaks sit.",
+          "WAV preview is optional (convert_to_wav.py): it needs a system fluidsynth and an A320U.sf2 SoundFont, neither vendored."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0aaef88046443f246f481f90df16884337d11cd72d4e979647cca088c198015b",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:55",
+            "text": "with estate code per the deviation above. Run Python with `uv run`"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its script needs a file that isn't shipped with the skill or installed on the recording machine."
+      }
+    }
   }
 }

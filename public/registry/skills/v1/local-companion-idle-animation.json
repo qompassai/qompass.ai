@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-companion-idle-animation",
     "dir_name": "local-companion-idle-animation",
     "home": "custom-skills",
     "description": "Generate and gate 12-frame idle animation strips for game companions: discipline-specific story arcs (fiber meter, tone test, Wi-Fi signal story, RJ45 crimp), the two-halves generation method, prop-persistence wording, strip splitting, GIF assembly, and README deployment. A strip passes only if posture AND expression visibly change (the Séraphine standard). Trigger when the Owner wants companion idle animations, new idle strips, or new GIFs for the README. For the full character-art pipeline (governance, portraits, face sets, expression portraits), see the character-art-production skill.",
-    "version": "d51d4ca2bf6a",
-    "content_sha256": "d51d4ca2bf6a9121927458dfa3dd11e5d336d0474e3082fc816b32422f6e801e",
+    "version": "87aacef96948",
+    "content_sha256": "87aacef9694863da8fabbd7610ca031b1ecda7e00b09aaba0fb89c0d2629a016",
     "token_cost": {
       "body": 3154,
       "references": 0,
@@ -33,13 +33,78 @@
     },
     "history": [
       {
-        "version": "2c6aa7700c4104ed5607264e5cd1856d3ab043eab4ce4ae7b2a00719d8ddcc00",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "d51d4ca2bf6a9121927458dfa3dd11e5d336d0474e3082fc816b32422f6e801e",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "d51d4ca2bf6a9121927458dfa3dd11e5d336d0474e3082fc816b32422f6e801e",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "87aacef9694863da8fabbd7610ca031b1ecda7e00b09aaba0fb89c0d2629a016",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Strip-read of the frozen row + loop-read of the assembled GIF at deployment size (144×288) — PRIMARY.",
+          "Component audit: exactly 12 figures ×1 component; per-figure 2× crops for eyes/props/braids; seam diff between halves in family with the row's other steps.",
+          "Cleanliness: no residue/speckle (deterministic repair beats regeneration — see character-art-production references/06-deterministic-repairs.md)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "93b1c69b7a78ff1ccd3caa0e084c4981582fb09e88c1e01ecd7523d7a1dc9ff5",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:233",
+            "text": "scp <char>_idle_12f.gif primo:.../assets/art/companions/<char>_animated_mature.gif"
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
   }
 }

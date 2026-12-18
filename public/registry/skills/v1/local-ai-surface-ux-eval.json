@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-ai-surface-ux-eval",
     "dir_name": "local-ai-surface-ux-eval",
     "home": "custom-skills",
     "description": "Scored, repeatable UX evaluation for estate surfaces where an AI acts — rose/phlow agent faces, glass-face, qompass.ai AI features, in-game AI dialogue: an eval set of real journeys, unitised criteria, score bands tied to ship decisions, and rater calibration. Use when an AI surface is approaching release, when \"the AI feels off\" needs to become a number, or when comparing two versions of an AI experience. Adapted clean-room from the ai-ux-skill-library's RUBRIC eval method (design-skills review, 2026-12-09).",
-    "version": "2319c479e7cf",
-    "content_sha256": "2319c479e7cf14a931436f1dbd9617a9203a81199dbba004451aeb86ae4e51f2",
+    "version": "d8d05ffc2b1f",
+    "content_sha256": "d8d05ffc2b1ffb6a86ff3d0aa83b8f722e60b3c6a8c54df6867ef97d0dc97dc9",
     "token_cost": {
       "body": 982,
       "references": 738,
@@ -34,8 +34,77 @@
     "history": [
       {
         "version": "2319c479e7cf14a931436f1dbd9617a9203a81199dbba004451aeb86ae4e51f2",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "d8d05ffc2b1ffb6a86ff3d0aa83b8f722e60b3c6a8c54df6867ef97d0dc97dc9",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [
+          "ui-motion"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Name the surface and the decision. Which AI surface, and what ship / iterate / rework decision this eval feeds. An eval with no named decision does not run.",
+          "Build the eval set (references/eval-set.md): real user journeys sampled from actual use, including the messy and adversarial ones (nonsense input, mid-task correction, refusal…",
+          "Score the four dimensions separately — Transparency, Recoverability, Predictability, Trust (references/rubric.md).",
+          "Calibrate the raters. Human or model raters score the gold set first; agreement is measured and recorded.",
+          "Compare to a baseline. Every number is reported against the prior version, a control, or the named alternative. A score with no comparison is a vibe with decimals.",
+          "State the consequence. The report ends with the band's action (ship / ship with the weakest dimension on the next board / iterate / rework) and the specific journeys that drove…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "743689305557f36b8e76731fbc48f1459372dcdd59ea4e20196a64e716b16841",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 4,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

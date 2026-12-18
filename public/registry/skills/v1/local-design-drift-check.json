@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-design-drift-check",
     "dir_name": "local-design-drift-check",
     "home": "custom-skills",
     "description": "Deterministic drift checking for estate UI: a surface is checked against its own design lock and token system, and findings are tiered must / drift / taste with a numeric score. Covers Slint theme usage and web CSS. Use before calling UI work done, when auditing a screen for generic-default creep (\"AI slop\"), or when a redesign must prove it stayed inside the lock. Adapted clean-room from broom-design's checker concept, ad-design-engine's signature registry, and the DSH design_lint rule style (design-skills review, 2026-12-09). This skill is the method and the checker's contract; the checker itself is carried with the skill in `checker/` (see below).",
-    "version": "58f5ea558687",
-    "content_sha256": "58f5ea5586876d89868ea0746363913abe7af63c4f22525c67222722cf5d0a72",
+    "version": "a9603c88bfb9",
+    "content_sha256": "a9603c88bfb93008487ca3f3589b74e1e39d80236de2cf52801eaacc5db81fd8",
     "token_cost": {
       "body": 1274,
       "references": 876,
@@ -34,8 +34,82 @@
     "history": [
       {
         "version": "58f5ea5586876d89868ea0746363913abe7af63c4f22525c67222722cf5d0a72",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "a9603c88bfb93008487ca3f3589b74e1e39d80236de2cf52801eaacc5db81fd8",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [
+          "ui-motion"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Load the baseline. The surface's design lock and token source (theme singleton for Slint, custom properties / token file for web).",
+          "Run the checker over the changed files (or the named surface).",
+          "Fix in tier order. Every must is fixed. Every drift is fixed by using the surface's own token or component.",
+          "Never fix the code to fool the check. A value moved into a variable or a comment is still the same value; signatures match resolved values where the stack allows.",
+          "Report honestly. The handoff states the score, the tier counts, what was fixed, what was accepted and why, and what the checker cannot see (hierarchy, density, and contrast on the…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "cef3049b26541aea4a458d0d8930979d15b4339aa2b37f75230e165ce814fe1f",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 8,
+            "at": "SKILL.md:34",
+            "text": "frozen fixture). Build: `cargo build --release` in `checker/`"
+          },
+          "credentials": {
+            "found": true,
+            "count": 8,
+            "at": "checker/src/scan.rs:165",
+            "text": ".find(|d| d.is_token && !d.key.is_empty() && normalise_value_text(&d.value) == norm)"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "attribution-present",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its test data isn't shipped with the skill, so its script could not run on real input."
+      }
+    }
   }
 }

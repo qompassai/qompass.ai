@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-studio-story-done",
     "dir_name": "local-studio-story-done",
     "home": "custom-skills",
     "description": "Close a completed studio story. Runs the closure checks (artifacts-out exist and parse, tests and build results on record, evidence present for visual stories, writes stayed inside the domain grant), collects any outstanding gate verdicts, stamps the story record with its evidence, updates the state file, and writes the decision log entries. Use when a dev-story run hands off for closure, or when the Owner says \"close story <id>\" or \"is this story done\". Do NOT use to close a story whose work is incomplete or whose deterministic checks fail — those return to local-studio-dev-story, and this skill will say so.",
-    "version": "ecbae83fb902",
-    "content_sha256": "ecbae83fb902e9176d64b2f88ed94d1a349fa04bc97ffef85dda25f088f995f2",
+    "version": "6575d4b916d0",
+    "content_sha256": "6575d4b916d07848192c2e5682ef7a6e1b947ed85dbad6f5bc36f2a03d4a9fe1",
     "token_cost": {
       "body": 931,
       "references": 0,
@@ -34,8 +34,78 @@
     "history": [
       {
         "version": "ecbae83fb902e9176d64b2f88ed94d1a349fa04bc97ffef85dda25f088f995f2",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "6575d4b916d07848192c2e5682ef7a6e1b947ed85dbad6f5bc36f2a03d4a9fe1",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "studio-pipeline",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Deterministic closure checks first:",
+          "Collect outstanding verdicts. Any gate named by the story that has not run (code-review, test-coverage, art-direction) runs now via local-studio-gate-check, or is recorded NOT…",
+          "Write the evidence stamp onto the story record: date, seats that worked it, each check and its result, evidence paths, gate verdicts verbatim in the fixed vocabulary, deviations…",
+          "Update the state file. Story status → done; the phase progress note refreshed; if this was the last story of an epic or a phase, say so and name the transition gate that comes…",
+          "Decision log. One line per decision actually made during the story: the decision, why, who decided.",
+          "Propagate. If artifacts-out touch shared systems, note the dependents for the producer — closure is where cross-domain change is announced, so the next story is never surprised by…",
+          "Report and point forward. Closed story, stamp summary, and the single next step (next ready story, or the gate/skill that should run next)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "ff8576f0a70338fd11254bf8f54154a01d37fcbbfae7741346497cb6309e5f22",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

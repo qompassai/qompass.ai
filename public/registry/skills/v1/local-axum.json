@@ -1,0 +1,112 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-axum",
+    "dir_name": "local-axum",
+    "home": "custom-skills",
+    "description": "Work on Axum 0.8.9 web services in the estate shape: every Axum service follows the core/surface split — a framework-free core crate owning the domain logic and its typed errors, and a surface crate that alone depends on Axum, pins axum at =0.8.9 and tokio at =1.54.2, builds the Router, maps core errors to responses through IntoResponse, shares state through the State extractor as Arc<Mutex<Core>>, and is tested headlessly through the documented tower oneshot route. Covers the Router/handler/extractor model, the Infallible error model, the idiomatic bootstrap, and checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a route, and upgrading the pinned version. Use when writing or reviewing an Axum service, a Router, handlers or extractors, or a Rust web-service backend. Trigger keywords: axum, Router, handler, extractor, IntoResponse, web service, oneshot, tokio serve.",
+    "version": "29f797aa3415",
+    "content_sha256": "29f797aa34155bbaf5a49b89d9bf25d11abd482812b6228f08c33d7e95b840a6",
+    "token_cost": {
+      "body": 2385,
+      "references": 2507,
+      "total": 4892
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w1-axum-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "29f797aa34155bbaf5a49b89d9bf25d11abd482812b6228f08c33d7e95b840a6",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the domain in the core crate first (types, validation bounds, the typed error enum) with its tests; the core must build and test with no Axum present: cargo test --locked -p…",
+          "Add the routes in the surface library: one handler per route, extractors typed against the core's inputs, DTOs at the surface boundary only.",
+          "Wire main.rs: construct core state, build the router via the library's router(...), bind tokio::net::TcpListener, call axum::serve.",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e1dc502a319681dc6d0591cf6e0330774c6170489ff92bf38c0e20bf387a0e8e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 6,
+            "at": "SKILL.md:114",
+            "text": "and test with no Axum present: `cargo test --locked -p <name>-core`."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-axum.gif",
+        "poster": "local-axum.webp",
+        "bytes": 22257,
+        "sha256": "340640154f78e99a5209688c7b52a747b17241ae41654ecbd6ece7ac17356f93",
+        "seconds": 8.5,
+        "recorded": "2026-12-17",
+        "caption": "A minimal server built from source, then asked two questions.",
+        "network": false
+      }
+    }
+  }
+}

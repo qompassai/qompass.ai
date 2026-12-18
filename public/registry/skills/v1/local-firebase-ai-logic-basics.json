@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-firebase-ai-logic-basics",
     "dir_name": "local-firebase-ai-logic-basics",
     "home": "custom-skills",
     "description": "Integrates Firebase AI Logic (formerly Vertex AI for Firebase) into mobile and web apps (Android, iOS, Web, and Flutter) to call Gemini models from client code. Use when provisioning or initializing Firebase AI Logic, or adding Gemini features to an app: text generation, multimodal input, chat, streaming, structured output, hybrid on-device inference, App Check protection, or switching models with Remote Config.",
-    "version": "cc01d54d8242",
-    "content_sha256": "cc01d54d82427b0ccb0cc746ff5b4d393cba751e3471c5cdf83d83d20078f0a6",
+    "version": "65235416772d",
+    "content_sha256": "65235416772d9f2a9775e1ff8544c2877bdf7e3d32e319a3a1fabeed681852cf",
     "token_cost": {
       "body": 3225,
       "references": 12967,
@@ -34,8 +34,87 @@
     "history": [
       {
         "version": "cc01d54d82427b0ccb0cc746ff5b4d393cba751e3471c5cdf83d83d20078f0a6",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "65235416772d9f2a9775e1ff8544c2877bdf7e3d32e319a3a1fabeed681852cf",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "firebase-platform",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Overview. Firebase AI Logic is a product of Firebase that allows developers to add gen AI to their mobile and web apps using client-side SDKs.",
+          "Setup & initialization. Use the Firebase CLI to provision Firebase AI Logic for the Firebase Project:",
+          "Core Capabilities. Firebase AI Logic allows Gemini models to analyze image files directly from your app.",
+          "Supported Platforms and Frameworks. Supported Platforms and Frameworks include Kotlin and Java for Android, Swift for iOS, JavaScript for web apps, Dart for Flutter, and C Sharp…",
+          "Advanced Features. Enforce a specific JSON schema for the response.",
+          "Security & Production. See App Check for Firebase AI Logic for setup instructions.",
+          "Initialization Code References",
+          "References. Android (Kotlin) SDK usage patterns iOS SDK code examples and usage patterns Web SDK setup, code examples, and usage patterns"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e034a1f426c5371051605eac3229b94d967fa4228a86d669bf547f3a9f4ae1a6",
+        "provenance": {
+          "author": "Google LLC",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 5,
+            "at": "SKILL.md:75",
+            "text": "npx -y firebase-tools@latest projects:list"
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:260",
+            "text": "`APP_CHECK_DEBUG_TOKEN`)."
+          },
+          "installs": {
+            "found": true,
+            "count": 5,
+            "at": "SKILL.md:75",
+            "text": "npx -y firebase-tools@latest projects:list"
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a Firebase project and a signed-in account. None was used for this page."
+      }
+    }
   }
 }

@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-asvs-review",
+    "dir_name": "local-asvs-review",
+    "home": "custom-skills",
+    "description": "Plan and commission an external application security review against OWASP ASVS: set the target level (L2 for healthcare data, L3 selectively for authentication, access control, cryptography and audit logging), make the developer's evidence pack and self-assessment an entry criterion, run the review method mix (design review, authenticated dynamic testing, code review of auth/session/crypto paths, hosting configuration review), and operate a go-live gate on the findings. Use for pre-go-live EMR reviews and point-in-time reviews of client-data applications. Companion to bacchetta curriculum Module 04.",
+    "version": "51ebb67b2f08",
+    "content_sha256": "51ebb67b2f08ba671231f34dae922575f8ff5cb7b20857bf1258271e24cd568d",
+    "token_cost": {
+      "body": 1155,
+      "references": 0,
+      "total": 1155
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "51ebb67b2f08ba671231f34dae922575f8ff5cb7b20857bf1258271e24cd568d",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Documentation/design review against the pack.",
+          "Authenticated dynamic testing per role — including cross-tenant/cross-client access attempts. IDOR on client records is the test for multi-client applications.",
+          "Code review of auth, session, and crypto paths (EMR; grant app where code access exists).",
+          "Hosting configuration review, using the platform baseline checklist as the script.",
+          "Business-logic abuse cases for financial-adjacent apps: award amount tampering, duplicate awards, ghost clients, eligibility override without second approval, full-list exports…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "212f72048e32de6836cb89075d58103f6e7af4e628e3fc10acaa76056361be52",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
+      }
+    }
+  }
+}

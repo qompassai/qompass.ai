@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-php",
     "dir_name": "local-tiger-style-php",
     "home": "custom-skills",
     "description": "Write or review PHP code in the Owner's Tiger Style: safety-first PHP standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging PHP - especially CLIs, services, and web backends. Toolchain pairing: intelephense for LSP (diagnostics, completions), php-cs-fixer or Pint for formatting, Xdebug + php-debug for DAP debugging, PHPStan 2.3 or Psalm 6.19 for static analysis (one per project, named with its level). Covers contract-first design, strict_types discipline, exception discipline, superglobal hygiene, bounded I/O and retries, and half-adversarial test splits. Trigger keywords: strict_types, PDO, prepared statements, unserialize, superglobals, fibers, composer, PSR-4, Xdebug. See references/TIGER_STYLE_PHP.md for the full guide.",
-    "version": "2f220849c34c",
-    "content_sha256": "2f220849c34ca46de22c138d905f9929b5816833f8813f5de386bee812ee9c80",
+    "version": "f9320bebaf7b",
+    "content_sha256": "f9320bebaf7b5d21d9cef9ac3d1df1fb7f17c6d56f25eec38b6b1ec38bc797cd",
     "token_cost": {
       "body": 1755,
       "references": 7881,
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "5ff65e07a961df3b8c0fc03444e35973438898c6b63727f76db27b214747b795",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "2f220849c34ca46de22c138d905f9929b5816833f8813f5de386bee812ee9c80",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "2f220849c34ca46de22c138d905f9929b5816833f8813f5de386bee812ee9c80",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "f9320bebaf7b5d21d9cef9ac3d1df1fb7f17c6d56f25eec38b6b1ec38bc797cd",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the SAPI and runtime up front (CLI vs FPM, PHP 8.4+ target — 8.5 features adopted selectively per the guide — opcache/JIT settings).",
+          "Every file opens with declare(strict_types=1);.",
+          "Validate external input by throwing a precise domain exception; assert() only for programmer invariants — remember zend.assertions=-1 strips assertions in production, so external…",
+          "Bound everything with named UPPER_SNAKE_CASE class constants: input bytes, item counts, nesting depth, retries, captured output.",
+          "Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "8c76d0a2402f2b9482f8b2f69dd795e3d1b8020966d52e58d2ae2d5ec5cd082f",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-php.gif",
+        "poster": "local-tiger-style-php.webp",
+        "bytes": 22290,
+        "sha256": "85dc43c843115adef5a558cbf488a60b48ffa0482fd72da3103dda8e595e63e4",
+        "seconds": 9.2,
+        "recorded": "2026-12-17",
+        "caption": "PHP's own linter and strict types on a small sample. The formatter this guide names is not installed here.",
+        "network": false
+      }
+    }
   }
 }

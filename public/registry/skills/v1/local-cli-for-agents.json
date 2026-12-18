@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-cli-for-agents",
+    "dir_name": "local-cli-for-agents",
+    "home": "custom-skills",
+    "description": "Design or review a command-line tool so an agent can run it without getting stuck: flags before prompts, layered --help with real examples, errors that show the correct command, safe retries, a dry run before destructive acts, and machine-readable results. Use when building an estate CLI or adding a subcommand, when writing --help text, or when a tool hangs, prompts, or mis-parses --help under an agent.",
+    "version": "a232b364f206",
+    "content_sha256": "a232b364f20693cad008ada30625c806444e7b45b6f3fbd5be8dc39c5b6fc51a",
+    "token_cost": {
+      "body": 858,
+      "references": 0,
+      "total": 858
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "a232b364f20693cad008ada30625c806444e7b45b6f3fbd5be8dc39c5b6fc51a",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Flags first. Every input can be given as a flag or on stdin.",
+          "Help at every level. The tool, and each subcommand, answer --help with exit 0, on stdout, before any other parsing.",
+          "Errors teach. Name what is missing or wrong, show a correct invocation, and name the command that lists valid values.",
+          "Retries are safe. Running a successful command again is a no-op or an explicit \"already done\", not a second side effect.",
+          "Destructive acts preview. Offer --dry-run, and make it truthful: same checks, no writes.",
+          "One shape. If thing list exists, the next noun gets list too. No order-sensitive positional arguments where flags would do.",
+          "Results are data. Print identifiers, paths, hashes, counts, and durations. Offer --json where another program will read it, with only JSON on stdout and progress on stderr."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0ff2ac544a13bb6d79bea9134a116c706504986e329b44f84ad9aa93b1c94dcf",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "cursor/plugins"
+          ],
+          "basis": "Rewritten 2026-12-17 for the estate from cursor/plugins (https://github.com/cursor/plugins), cli-for-agent/skills/cli-for-agents, read at commit…",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "adapted",
+          "pass": 11,
+          "fail": 0,
+          "skip": 0,
+          "failed": []
+        },
+        "review": {
+          "date": "2026-12-17",
+          "skill_md_sha256": "0ff2ac544a13bb6d79bea9134a116c706504986e329b44f84ad9aa93b1c94dcf",
+          "verdict": "Read in full against its source during adaptation. Not tested with an agent, so it has no rating."
+        },
+        "status": "reviewed"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

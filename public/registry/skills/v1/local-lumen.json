@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-lumen",
     "dir_name": "local-lumen",
     "home": "custom-skills",
     "description": "Drive lumen, the estate's SFW game engine and torogao's SFW sibling, from its /opt install: the lumen MCP face, lumen-factory, the GeoFunc geometry host (geofunc_probe, registry at /opt/lumen/specs/geofunc), and the host-state caveat that blocks serve smoke on primo. Use when a lane needs lumen's installed surface, its version of record, or the GeoFunc durable home. Trigger keywords: lumen, lumen-factory, geofunc_probe, lumen-policy, /opt/lumen.",
-    "version": "38f4f5095e91",
-    "content_sha256": "38f4f5095e91824c9e2e4878f4c9e915b350e53082941dbf97b0923466ac2908",
+    "version": "6710b7ddf712",
+    "content_sha256": "6710b7ddf71207698d7afb0345d7d8884673de3bcb6adfc5096f2c0c05f0941f",
     "token_cost": {
-      "body": 485,
+      "body": 674,
       "references": 0,
-      "total": 485
+      "total": 674
     },
     "verification": {
       "status": "well-formed",
@@ -34,8 +34,83 @@
     "history": [
       {
         "version": "38f4f5095e91824c9e2e4878f4c9e915b350e53082941dbf97b0923466ac2908",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "6710b7ddf71207698d7afb0345d7d8884673de3bcb6adfc5096f2c0c05f0941f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [
+          "mcp-fleet"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Install of record (/opt) — 2026-12-08",
+          "Known host-state caveat — SUPERSEDED 2026-12-16.",
+          "Adjacent skills. local-lumen-sfw-pipes (the SFW pipeline procedures) and local-lumen-sprite-to-3d (the parametric factory route) run on top of this surface; this skill is the…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e794e089a3a03fdbc11b6488771e02fdee07b354eef2d93c81f6a3e02c26d58d",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-lumen.gif",
+        "poster": "local-lumen.webp",
+        "bytes": 10819,
+        "sha256": "cac9f218a2b200e7718bc740cf444a79356fa12ac8c7164d5315d32afaedf961",
+        "seconds": 6.2,
+        "recorded": "2026-12-17",
+        "caption": "lumen reading a sprite made for this demo.",
+        "network": false
+      }
+    }
   }
 }

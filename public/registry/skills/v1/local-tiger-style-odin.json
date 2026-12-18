@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-odin",
     "dir_name": "local-tiger-style-odin",
     "home": "custom-skills",
     "description": "Write or review Odin code in the Owner's Tiger Style: safety-first Odin standard with explicit contracts, assertions, bounded work, and disciplined manual memory management. Use when writing, regenerating, refactoring, or reviewing Odin — especially native services, workers, and cross-platform code. See references/TIGER_STYLE_ODIN.md for the full guide.",
-    "version": "1107779bd3a1",
-    "content_sha256": "1107779bd3a11ac2ace6e328cfd6910d0433dbec87967072623d750146d9d21c",
+    "version": "1bf27a0ab25c",
+    "content_sha256": "1bf27a0ab25ce4120322714949edfe40fb147e98aa68cea9fc92670a9db4eafc",
     "token_cost": {
       "body": 1239,
-      "references": 12010,
-      "total": 13249
+      "references": 11880,
+      "total": 13119
     },
     "verification": {
       "status": "well-formed",
@@ -26,20 +26,83 @@
       "origin_lane": "",
       "content_label": "sfw",
       "evidence": {
-        "strength": "",
-        "supporting-families": "",
-        "maturity": ""
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
       }
     },
     "history": [
       {
-        "version": "5c28c4474d575c94f6700cb45ede4dd47c9cd060fae5a3781a7380d25d496940",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "1107779bd3a11ac2ace6e328cfd6910d0433dbec87967072623d750146d9d21c",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "1107779bd3a11ac2ace6e328cfd6910d0433dbec87967072623d750146d9d21c",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "1bf27a0ab25ce4120322714949edfe40fb147e98aa68cea9fc92670a9db4eafc",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Pin the exact compiler release and inspect its target list and help output before claiming any deployment target.",
+          "Lay the package out top-to-bottom: purpose, public contract (types, entry procedures, allocator expectations), then private machinery.",
+          "Make allocators explicit. Every procedure that allocates answers: which allocator, who frees, and what happens on allocator failure.",
+          "Validate external input with ordinary control flow returning a typed error; assert facts a correct implementation already established.",
+          "Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "ba77a49c768e990e532d72d457be52125b8fb4a47d30215c519030ce9ca85a52",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

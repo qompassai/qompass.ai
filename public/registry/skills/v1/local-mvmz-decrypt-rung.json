@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-mvmz-decrypt-rung",
     "dir_name": "local-mvmz-decrypt-rung",
     "home": "custom-skills",
     "description": "Decrypt RPG Maker MV/MZ encrypted images (.rpgmvp to PNG) with fathom under never-record discipline: the key is read from the title's own data/System.json (encryptionKey) at runtime, held in memory only, and never written to any log, manifest, error, fixture, or commit. The lane is the images half of the MV/MZ encrypted-media story; the audio half (.rpgmvo/.rpgmvm) predates it in audio_re.rs and shares one decrypt core. Commissioned by D-1651 (2026-11-16) to close audit item B-03 in the D-1563 remake programme. Trigger keywords: rpgmvp, rpg maker mv, rpg maker mz, mv/mz decrypt, encryptionKey, never-record, fake header, RPGMV, extract_rpgmaker_mv_images.",
-    "version": "34ff1363859f",
-    "content_sha256": "34ff1363859f9ffbfa262acce811d35ee48d7bea9a623e3302ab73fa2d5df302",
+    "version": "a73f33b8eda5",
+    "content_sha256": "a73f33b8eda5d4312204b8b82dd6dcb2ae3b59945f062b0660216a03a5b23228",
     "token_cost": {
       "body": 2004,
       "references": 0,
@@ -34,8 +34,78 @@
     "history": [
       {
         "version": "34ff1363859f9ffbfa262acce811d35ee48d7bea9a623e3302ab73fa2d5df302",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "a73f33b8eda5d4312204b8b82dd6dcb2ae3b59945f062b0660216a03a5b23228",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Functional, real title. MCQ end-to-end through the CLI: 277 entries, 277 verified, 0 of every refusal status.",
+          "Never-record scan (the decisive gate). After the full run including error paths, the real key was read in memory only and searched — lowercase hex, uppercase hex, raw 16 bytes —…",
+          "Fail-closed, live fixtures (synthetic key): wrong key → the real image records unverified, no PNG written; truncated files (10 bytes → bad_header; header-only 16 bytes →…",
+          "Code gates on the committed tree: cargo test --workspace 795 passed / 0 failed (the rung adds 7 tests in mvmz.rs: 3 validation, 4 adversarial — wrong key writes nothing, truncated…",
+          "Theodolite control gate on the copy tree (evidence/theo-tree, git archive of the commit): rust-analyzer read path, 0 errors settled on all four changed files → planted type error…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "aadb42dfab459e826356c36e07f615746f18ce24e979f58ef9622c1cc0354c26",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 4,
+            "at": "SKILL.md:113",
+            "text": "4. **Code gates** on the committed tree: `cargo test --workspace`"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
   }
 }

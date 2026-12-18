@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-fathom-game-extract",
     "dir_name": "local-fathom-game-extract",
     "home": "custom-skills",
     "description": "Call fathom's game-extract lane: the clean-room reverse-engineering MCP's census and extraction tools for shipped game trees — Unity bundles and SerializedFiles, Live2D Cubism moc3 models, Ren'Py RPA, RPG Maker RGSS and MV/MZ media, Unreal pak / uasset / IoStore, GameMaker data.win, KiriKiri XP3, cross-engine audio, meshes, rigs, dialogue, and UI structure — under default-deny allow_tools config, confined atomic outputs, and a manifest entry for every outcome. The tools exist server-side; this skill is the tool-calling reference: exact config, build and launch discipline, proof numbers, and the named gaps the reader declines to route around. Trigger keywords: fathom census, game tree census, extract unity bundle, census cubism model, moc3 census, engine fingerprint.",
-    "version": "f956aebe6df1",
-    "content_sha256": "f956aebe6df12a7a3eb00773a1c1d71829487a3f6bcfd29640b393598d8c8f0b",
+    "version": "98537775d9bc",
+    "content_sha256": "98537775d9bc4c1caaf3311db166722677c5dde672e7d681c900325b0f4ed4ae",
     "token_cost": {
-      "body": 5828,
+      "body": 5905,
       "references": 0,
-      "total": 5828
+      "total": 5905
     },
     "verification": {
       "status": "well-formed",
@@ -34,8 +34,77 @@
     "history": [
       {
         "version": "f956aebe6df12a7a3eb00773a1c1d71829487a3f6bcfd29640b393598d8c8f0b",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "98537775d9bc4c1caaf3311db166722677c5dde672e7d681c900325b0f4ed4ae",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Outputs go through paths::validate_output_dir — no .., canonicalised ancestor plus root-prefix check against target_roots.",
+          "Writes are atomic: temp file, then rename.",
+          "Extraction is budgeted by UNITY_EXTRACT_BYTES_MAX; the pak reader additionally carries its documented PAK_TARGET_BYTES_MAX (64 GiB) because it streams bounded ranges only.",
+          "EVERY outcome is a manifest entry — extracted / carved / skipped-budget / not-extracted. manifest.json lands in the output dir and is retained as proof. No silent skips, ever."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "493960abf3eb27e04139e48fe0ab3cb06a5266bc90bc90489ac262cc92015052",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 5,
+            "at": "SKILL.md:44",
+            "text": "files; `nix build` and `nix flake check` rc 0. Evidence: `GATE-REPORT.md` in"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
   }
 }

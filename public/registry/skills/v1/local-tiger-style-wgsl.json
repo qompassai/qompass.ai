@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-wgsl",
     "dir_name": "local-tiger-style-wgsl",
     "home": "custom-skills",
     "description": "Write or review WGSL shaders in the Owner's Tiger Style: safety-first shader standard with explicit contracts, backend portability (Vulkan/Metal/D3D12/GLES3), uniform alignment discipline, and Bevy integration. Use when writing, regenerating, refactoring, or reviewing WGSL — especially Bevy custom materials, visual effects, and shader portability work. See references/TIGER_STYLE_WGSL.md for the full guide.",
-    "version": "7d9cd489d578",
-    "content_sha256": "7d9cd489d578d9e20096ac17ff1c8bb2597c6a5e964b216144084a81f92d81c3",
+    "version": "03dd9bab3699",
+    "content_sha256": "03dd9bab36992274d9c0c2316dbcbc9e343a095168d557a9679420763d388b87",
     "token_cost": {
       "body": 955,
       "references": 4347,
@@ -33,13 +33,77 @@
     },
     "history": [
       {
-        "version": "9037d24c02df3dbdfe6f174b2d805d2d6c7a8936e41231a90383ba20846f434b",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "7d9cd489d578d9e20096ac17ff1c8bb2597c6a5e964b216144084a81f92d81c3",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "7d9cd489d578d9e20096ac17ff1c8bb2597c6a5e964b216144084a81f92d81c3",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "03dd9bab36992274d9c0c2316dbcbc9e343a095168d557a9679420763d388b87",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Define the shader's contract: inputs (uniforms, textures, vertex attributes), backends targeted, maximum per-pixel work, fallback on shader-creation failure.",
+          "Write the WGSL with 16-byte uniform alignment (every vec3 pads to 16 bytes; prefer vec4). Document bind group layout in a comment.",
+          "Validate with naga (strip Bevy #import lines first — they are not WGSL): grep -v \"^#import\" shader.wgsl > /tmp/check.wgsl && naga /tmp/check.wgsl",
+          "Check wgsl-analyzer diagnostics (ignore #import line false positives for Bevy shaders; use wgsl_bevy filetype).",
+          "Run the portability test (tests/shader_render.rs) and capture a screenshot on target hardware. Naga cannot catch visual bugs.",
+          "Review against the checklist below before calling the shader done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0955566677a63ea525042ee10fc7e0af8f16698ffc440cc42f6bae1bfcb49830",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

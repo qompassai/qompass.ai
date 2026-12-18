@@ -1,0 +1,103 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-topology-scan",
+    "dir_name": "local-topology-scan",
+    "home": "custom-skills",
+    "description": "Reveal geometry with a scan sampled from the mesh's actual topology: dots and wireframe travel across the surface, driven by one signed distance field, before the solid resolves — for city survey pulses, staged construction reveals and character handoffs. Trigger when a scene, district or character should be disclosed by a scan rather than a fade or a screen-space effect.",
+    "version": "c587df6faed3",
+    "content_sha256": "c587df6faed3968c832ad1f2772fd3235ac79ff0f6ffe806deaa0180d40edded",
+    "token_cost": {
+      "body": 1055,
+      "references": 0,
+      "total": 1055
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "c587df6faed3968c832ad1f2772fd3235ac79ff0f6ffe806deaa0180d40edded",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "mesh-3d-pipeline",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Choose the scanner's space first",
+          "The cage. Build one coarse cage per part or separate island: cluster packed vertices into cells, average their positions, and connect cells only along source triangle edges.",
+          "The front",
+          "Render discipline. Write opaque surfaces to depth first; draw overlays depth-tested with depth writes off and a small bias for coplanar edges; feather point sprites; cull or…",
+          "Validation. A future lane proves this procedure by: (a) running a handoff and a district pulse from a fixed seed twice and diffing stepped captures (identical required); (b)…",
+          "Provenance. Adapted clean-room from the technique build-point-cloud-scan in MengTo/Skills (MIT, © 2026 Meng To, https://github.com/MengTo/Skills), re-derived for the estate's…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "eefbfe76299ba53b5e081e331d0c9091e65414d9f5b64f7615b63240c69b647e",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "MengTo/Skills"
+          ],
+          "basis": "Adapted clean-room from the technique build-point-cloud-scan in MengTo/Skills (MIT, © 2026 Meng To, https://github.com/MengTo/Skills), re-derived for the estate's native scene…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 9,
+          "fail": 1,
+          "skip": 1,
+          "failed": [
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page."
+      }
+    }
+  }
+}

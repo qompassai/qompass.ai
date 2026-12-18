@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-graphql",
     "dir_name": "local-tiger-style-graphql",
     "home": "custom-skills",
     "description": "Write or review GraphQL schemas and operations in the Owner's Tiger Style: safety-first standard treating the schema as the contract (GraphQL specification, October 2021) with schema-first discipline, bounded execution, and deliberate nullability. Use when writing, regenerating, reviewing, or debugging GraphQL SDL, executable documents (queries, mutations, subscriptions), persisted operations, or client-generated types. Toolchain pairing: graphql-lsp (graphql-language-service-server) for LSP with .graphqlrc schema association, prettier for formatting; no DAP - a schema language has no debugger. Covers non-null-by-meaning nullability, bounded pagination with enforced page-size ceilings, depth and complexity limits at the server, input objects over argument sprawl, deprecation over deletion, error payloads as data, introspection policy, and half-adversarial test splits. Trigger keywords: SDL, schema, resolver, nullability, pagination, persisted query, introspection, federation, codegen, @deprecated.",
-    "version": "60d900f67fea",
-    "content_sha256": "60d900f67fea2f4447691043992886d93fcf9db35c97f101b3bd6421913d7501",
+    "version": "8959c34f1457",
+    "content_sha256": "8959c34f1457e4b9c40aef286a130ace06eeca65f7d0f7be90197f5595ed5ff2",
     "token_cost": {
       "body": 1326,
-      "references": 13882,
-      "total": 15208
+      "references": 9603,
+      "total": 10929
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,76 @@
     },
     "history": [
       {
-        "version": "50c7d3825a5a3dfd0d72138248d3c9258ecf7a9bdf0b455600b54f862060fb95",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "b4333997bf4bfd4c1aea94a3df6cd7f1ecca01771adb09b9080c2bcb27a944ba",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "60d900f67fea2f4447691043992886d93fcf9db35c97f101b3bd6421913d7501",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "8959c34f1457e4b9c40aef286a130ace06eeca65f7d0f7be90197f5595ed5ff2",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the surface before touching a schema: public API, internal service mesh, or client-owned documents against someone else's schema.",
+          "Design schema-first: types, fields, and nullability are written and reviewed as the contract before resolvers exist.",
+          "Assert with validation: every document in the repository is parsed and validated against the schema in the gate (buildSchema plus validate with the reference implementation, or…",
+          "Bound everything with named limits: page size, query depth, query complexity, list field sizes, request bytes, execution time.",
+          "Review against the checklist below before calling the schema done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "c91519fd52fac59737bae9e02ce3f49300810aa03b6524689911bce7f3d38971",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

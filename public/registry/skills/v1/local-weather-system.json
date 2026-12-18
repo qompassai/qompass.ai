@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-weather-system",
+    "dir_name": "local-weather-system",
+    "home": "custom-skills",
+    "description": "Weather as a state system for ambient-life and environments, not a pile of effects: rain anchored inside the frustum, a storm that is the same rain leaned on rather than a second system, lightning on its own light with thunder scheduled by distance, a blizzard as a slow envelope, falling snow and settled snow as two separate variables, wet ground, and ambience that loops with no seam. Trigger when a scene needs clear/rain/storm/snow as states a viewer or timeline can turn.",
+    "version": "27b28f8d1e50",
+    "content_sha256": "27b28f8d1e50c7c18e402ce32af0543c42ce1296d651628c0028d4df93b4ba22",
+    "token_cost": {
+      "body": 1432,
+      "references": 0,
+      "total": 1432
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "27b28f8d1e50c7c18e402ce32af0543c42ce1296d651628c0028d4df93b4ba22",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Anchor the volume in the frustum. The first version of any rain system puts a world-sized box of particles around the origin and looks empty: with a long lens the camera sees a…",
+          "Density is a draw range, not a new buffer.",
+          "A storm is the rain leaned on. Do not write a second particle system. Take the rain state and push every dial:",
+          "Lightning is its own light. Do not modify the time-of-day state to flash.",
+          "A blizzard is a slow envelope, not a state.",
+          "Falling snow and settled snow are two variables.",
+          "Re-light only when the slow values move. Relighting is not free, and blizzard strength and snow depth drift continuously.",
+          "Wet ground. Three cheap things, in order of payoff: drop roughness and add a little metalness so the ground catches the sky; flat translucent puddle decals in the hollows; then…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "8c43b5b73bd187624800b44d4d5958d2042eca79b3720428907875be330bb727",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "MengTo/Skills"
+          ],
+          "basis": "Adapted clean-room from the technique threejs-weather in MengTo/Skills (MIT, © 2026 Meng To, https://github.com/MengTo/Skills), re-derived as an ambient-life / environments…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 9,
+          "fail": 1,
+          "skip": 1,
+          "failed": [
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

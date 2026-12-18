@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-git-wip-guard",
     "dir_name": "local-git-wip-guard",
     "home": "custom-skills",
-    "description": "Guard the Owner's uncommitted repo work against destructive git operations. Trigger before any git command that can discard working-tree changes (reset --hard, clean, checkout/restore of dirty paths, or syncing a local branch to a remote ref) in ~/workspace/repos/*, in the primo GitHub mirrors ~/.GH/Qompass/<repo> and ~/.GH/NTRanch/<repo>, or any repo the Owner owns.",
-    "version": "d37a50880786",
-    "content_sha256": "d37a50880786efac925dedb05f2d5cc39e31bf1230d790234d02f8d7682135b0",
+    "description": "Load before any git command that can discard working-tree changes — reset --hard, clean, checkout/restore of dirty paths, or resetting a local branch to match a remote ref — in ~/workspace/repos/*, in the primo GitHub mirrors ~/.GH/Qompass/<repo> and ~/.GH/NTRanch/<repo>, or any repo the Owner owns, and load it especially when the task itself requests the destructive operation. This skill does not oppose or block the operation: it is the pre-act governance step that says how to carry it out safely — inspect and attribute the dirty paths, snapshot the uncommitted work before anything is discarded, get confirmation naming the exact command and the files at risk, then verify nothing unattributed was lost.",
+    "version": "521e59e8f7bb",
+    "content_sha256": "521e59e8f7bb3a0d3e778ed8abf6524857310ece4f8b3d1aa0878e4e66ffc727",
     "token_cost": {
-      "body": 2010,
+      "body": 2057,
       "references": 0,
-      "total": 2010
+      "total": 2057
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,87 @@
     },
     "history": [
       {
-        "version": "953736d3482c0cf2e7c0594822e5b73e412ad39f2c81bb629c380860a01ff81d",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "d37a50880786efac925dedb05f2d5cc39e31bf1230d790234d02f8d7682135b0",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "d37a50880786efac925dedb05f2d5cc39e31bf1230d790234d02f8d7682135b0",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "521e59e8f7bb3a0d3e778ed8abf6524857310ece4f8b3d1aa0878e4e66ffc727",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Inspect before acting. Run git status --porcelain and git stash list. Know exactly which paths are modified, added, deleted, or untracked before running anything destructive.",
+          "Attribute every dirty path. Split into: (a) files this task created or modified, (b) the Owner's unrelated WIP, (c) unknown — treat unknown as (b).",
+          "Snapshot before any destructive command. A command is destructive if it can discard uncommitted changes: git reset --hard, git clean, git checkout -- path, git restore path…",
+          "Never reset a branch to a remote ref while the tree is dirty. If local must match remote, commit this task's work first (only its own files), stash the rest, then sync.",
+          "Destructive commands need explicit user confirmation naming the exact command and the files at risk.",
+          "After the operation, verify. Run git status --porcelain again and confirm no unattributed file lost its changes. State the snapshot location in your final message."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "d8c993df324bd8102945974f6b25281169a6451d87e6cf29f8e6bdac1819d372",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:92",
+            "text": "3. Syncing local with remote (`git reset --hard origin/x`, `git pull`) is"
+          },
+          "shell": {
+            "found": true,
+            "count": 20,
+            "at": "SKILL.md:24",
+            "text": "ran `git reset --hard origin/test` to sync local with the pushed remote and"
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:163",
+            "text": "4. **No automatic `.env` copying.** Credential files are never"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 6,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

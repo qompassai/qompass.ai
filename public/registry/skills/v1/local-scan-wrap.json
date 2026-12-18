@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-scan-wrap",
     "dir_name": "local-scan-wrap",
     "home": "custom-skills",
     "description": "Carry a scanned subject into the estate's standard topology: local photogrammetry (Meshroom/AliceVision) from a photo set, then non-rigid wrapping of a factory standard-topology basemesh onto the scan (NICP with Laplacian-smoothed displacement field, shape-key field transfer), so the result keeps the basemesh's topology, UVs, weights, rig and expression panel while taking its form from the scan. Use when the Owner asks to scan-wrap a subject, fit a basemesh to a scan, build a digital double, or evaluate the MetaHuman/Wrap route locally. Local/free only; MetaHuman itself is grammar study, never a dependency (its licence bars AI training and it cannot carry estate titles).",
-    "version": "793ddaddfacf",
-    "content_sha256": "793ddaddfacf2a1755c41db1da70dc6c804e3f3a5ce6aa7c07f8b977ce29fd76",
+    "version": "5bdee1c6dbe4",
+    "content_sha256": "5bdee1c6dbe484c4dc2b5afbd7a4cf82303b2b7201367030ef1970bbbfe1a018",
     "token_cost": {
       "body": 1478,
       "references": 0,
@@ -33,13 +33,82 @@
     },
     "history": [
       {
-        "version": "e3b1d901140d697bfab3325b399cf0ad3843b33f9d957e410156ee73b0e8127b",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "793ddaddfacf2a1755c41db1da70dc6c804e3f3a5ce6aa7c07f8b977ce29fd76",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "793ddaddfacf2a1755c41db1da70dc6c804e3f3a5ce6aa7c07f8b977ce29fd76",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "5bdee1c6dbe484c4dc2b5afbd7a4cf82303b2b7201367030ef1970bbbfe1a018",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mesh-3d-pipeline",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Photo set. Real photos, or — for an estate-held subject — a rendered orbit set (Blender official build, Eevee): rings at ~8°/32° elevation ×24 azimuth + a high ring ×12, 900×1100.",
+          "Reconstruct. Meshroom (meshroom_batch) from the estate trial prefix on primo (~/.local/share/pax/trial4-meshroom-20261130/, MPL-2.0).",
+          "Wrap (scripts/wrap.py, Blender official, headless): ground-plane RANSAC → up axis; height-anchored uniform scale (character height is the scale anchor of record); azimuth search +…",
+          "Finish gate. A10.2 census on the exported GLB (Y-1 census tool) + bend gate (scripts/bend_gate.py): pose elbow/knee/neck/ shoulder, verify finite verts, unchanged counts, mean…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "827196defcb92b581c4c1baab0aa4dcaca5681fe4866b87fa194d817a1a6ae85",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 1,
+            "at": "scripts/wrap.py:190",
+            "text": "for az in range(0, 360, 15):"
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "scripts/run_recon.sh:1",
+            "text": "#!/bin/bash"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."
+      }
+    }
   }
 }

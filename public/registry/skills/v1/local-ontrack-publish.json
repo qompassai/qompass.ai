@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-ontrack-publish",
     "dir_name": "local-ontrack-publish",
     "home": "custom-skills",
     "description": "Publish the Owner's ONTrack app (ai.qompass.ontrack) to Google Play and F-Droid: build/sign flow, its networked-app Data Safety posture, and its fdroiddata recipe. Use when asked to publish, release, ship, or check release readiness for ONTrack / ontrack. Companion to light-show-publish; generic F-Droid mechanics live in fdroid-publish.",
-    "version": "43d1864d9e5c",
-    "content_sha256": "43d1864d9e5c6a2b21b2d73e5761a6e57b0392254875a0eebabc050a0db06301",
+    "version": "5b8706c92c9a",
+    "content_sha256": "5b8706c92c9ae94d22e440500014e1b63aa4001efd00c4606e1260ee3c793810",
     "token_cost": {
       "body": 2595,
       "references": 0,
@@ -33,13 +33,80 @@
     },
     "history": [
       {
-        "version": "b09d79fc2d0050402148766d8db3578feb50da3b0d64dd62ebc6f5ba5de1ec49",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "43d1864d9e5c6a2b21b2d73e5761a6e57b0392254875a0eebabc050a0db06301",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "43d1864d9e5c6a2b21b2d73e5761a6e57b0392254875a0eebabc050a0db06301",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "5b8706c92c9ae94d22e440500014e1b63aa4001efd00c4606e1260ee3c793810",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "publishing-release",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Toolchain per docs/PLAY_STORE.md §1 (rustup Android targets, cargo-ndk, SDK platform 36 + NDK 28, JDK 17; sdkmanager --licenses accepted).",
+          "Build: bash scripts/build-android.sh → crates/ontrack-mobile/android/app/build/outputs/bundle/release/app-release.aab (signed, per above).",
+          "scripts/test.sh (cargo test --workspace + device/emulator build) at least once before shipping; smoke-test the signed build on a real device or emulator — install, launch, plan a…",
+          "F-Droid proof still owed: run the recipe's sudo:/init:/build: steps from a fresh clone at the tag, nothing pre-installed, and confirm the output exists at exactly the recipe's…",
+          "Release gates read from the artifact, never from config (the light-show lesson, applied here):"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "bd6011d25270c5613f1fde0091582192494e3b62b5d65bdee9399a91f5cde38e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:82",
+            "text": "2. Build: `bash scripts/build-android.sh` →"
+          },
+          "credentials": {
+            "found": true,
+            "count": 11,
+            "at": "SKILL.md:52",
+            "text": "using credentials resolved env-first, then from"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 6,
+          "fail": 3,
+          "skip": 2,
+          "failed": [
+            "study-marker-where-forbidden",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Publishes to a live store or registry. Recording it would mean a real release."
+      }
+    }
   }
 }

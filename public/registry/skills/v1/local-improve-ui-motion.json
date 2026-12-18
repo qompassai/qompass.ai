@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-improve-ui-motion",
     "dir_name": "local-improve-ui-motion",
     "home": "custom-skills",
     "description": "Read-only audit of UI motion on Slint surfaces (torogao apps, MoonDeep mobile, rig editor, workbench) that emits brief-grade execution plans. Modes: audit (fix what is badly built), find (places that do not animate but should, via the frequency/purpose/speed/function gate; mandatory rejected-candidates section), remove (motion that should not exist — decorative, redundant, high-frequency, OE-1b-violating — never executed by the audit), measure (the record→recheck loop: capture realised motion as frame bursts and contact sheets, rank defects by frame cost, tune constants, re-measure to closure). Trigger when the Owner asks to \"audit the UI motion\", \"improve the animations in this app\", \"what should animate here\", \"make this feel better\", \"this feels over-animated / tone down the motion\", \"measure the running app's motion\", \"how does this actually animate\", or wants a roadmap of motion fixes across a Slint surface rather than a single-diff review (that gate is local-review-ui-motion).",
-    "version": "5ebace70990b",
-    "content_sha256": "5ebace70990b88265e0d5d470de8b169d12b207871d46c3314e18d8c7b4ebb6c",
+    "version": "e022a6d89dc1",
+    "content_sha256": "e022a6d89dc1817723828ddd42f10cf39d2ec972386a87e931c870715b97d475",
     "token_cost": {
       "body": 5201,
       "references": 7782,
@@ -33,17 +33,80 @@
     },
     "history": [
       {
-        "version": "3bd712e1b06d07e9e6c415193c8bf997fc366fff1b72d8540256ada568b5fb50",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "342c491cd99bea834ed21343366cb414d0f60e12c9c915133a484b639fb4dca9",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "5ebace70990b88265e0d5d470de8b169d12b207871d46c3314e18d8c7b4ebb6c",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "e022a6d89dc1817723828ddd42f10cf39d2ec972386a87e931c870715b97d475",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "ui-motion",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Record the scripted interactions on the running surface.",
+          "Screen for OE-1b flicker first — luminance swings are read before anything else; a violation routes out of the loop to remove mode and the gate, never to tuning.",
+          "Rank by measured frame cost — dropped frames + over-budget frame time per animation, with realised-vs- declared duration and pointer-follow drift tails beside it.",
+          "Tune as plans — tuned constants (Motion token values) or the structural fix the measurement points at, written as plans per references/PLAN-TEMPLATE.md, dispatched as lanes, gated…",
+          "Recheck with the identical trigger scripts and renderer; recompute the full ranking.",
+          "Close on measured convergence — zero dropped and zero over-budget frames in the defect's window, no new defect in the ranking."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "c3bd958797a0ed47de56069004e7404968069b7063f6325c371be24e0caaba04",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted from Emil Kowalski's improve-animations, find-animation-opportunities, and remove-animations skills (github.com/emilkowalski/skills, commit 64eb3deb, MIT licence — see the…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:246",
+            "text": "(`git rev-parse --short HEAD`)."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

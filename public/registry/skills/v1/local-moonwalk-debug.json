@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-moonwalk-debug",
     "dir_name": "local-moonwalk-debug",
     "home": "custom-skills",
     "description": "Debug any Lua work with Moonwalk (the Owner''s Lua DAP debugger) inside headless Neovim nightly running his latest diver config. Includes the self-improvement loop: fix Moonwalk itself when it is at fault, rebuild, reinstall, and re-run.",
-    "version": "e4b3c127d86d",
-    "content_sha256": "e4b3c127d86d7e0ff1bb4365ac83f63086ec254efa19703ffb40affbf8f3b3a5",
+    "version": "f66e8d82d2b8",
+    "content_sha256": "f66e8d82d2b8376c5dcc2bfbb3c68632a841d8d3434caeacc319ec37eb2a0cad",
     "token_cost": {
       "body": 1740,
       "references": 1254,
@@ -33,13 +33,81 @@
     },
     "history": [
       {
-        "version": "a008558c7aeedecdc2c31654e4ca70b90040e119f977f79742e757733932be7c",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "e4b3c127d86d7e0ff1bb4365ac83f63086ec254efa19703ffb40affbf8f3b3a5",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e4b3c127d86d7e0ff1bb4365ac83f63086ec254efa19703ffb40affbf8f3b3a5",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "f66e8d82d2b8376c5dcc2bfbb3c68632a841d8d3434caeacc319ec37eb2a0cad",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "diver-nvim",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Refresh the config first. Before any session, bring the local diver clone to the Owner's latest: ~/workspace/repos/refresh.sh (or git -C ~/workspace/repos/diver pull --ff-only).",
+          "Run inside Neovim nightly, headless. The debuggee executes under ~/workspace/tools/neovim-nightly/bin/nvim --headless with the diver repo on the runtimepath.",
+          "Drive Moonwalk over DAP. Adapter binary: ~/workspace/repos/moonwalk/publish/bin/moonwalk — renamed (corrected 2026-12-01, U-DIVER; verified by light read of both the sandbox tree…",
+          "Blame order when a session misbehaves. The 2026-09-27 lesson: a breakpoint that never fires is guilty debuggee until proven otherwise.",
+          "Self-improvement loop. When Moonwalk is genuinely at fault (missed breakpoint, wrong values, crash, hang):",
+          "Diver-failure rule. If Moonwalk genuinely fails while validating diver: pause diver work, repair and fully validate Moonwalk, rebuild it, then rerun the diver validation."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "532883d039fade3dac9083856ad7969f330c92468a5b425b2eeeb042fef4fb95",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 4,
+            "at": "SKILL.md:41",
+            "text": "is swallowed by `nvim -l` on the nightly."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "It needs a running service, desktop or device that the recording sandbox doesn't have."
+      }
+    }
   }
 }

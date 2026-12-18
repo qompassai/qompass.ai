@@ -1,0 +1,117 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-pose-grid-builder",
+    "dir_name": "local-pose-grid-builder",
+    "home": "custom-skills",
+    "description": "Builds a measured-position pose grid from keyframe PNGs: registers keyframes to the first frame by FFT phase correlation on the body, measures each frame's head position by normalised cross-correlation template matching, picks grid columns by measured head position rather than time, blends the selected frames onto one median plate with a feathered mask, and emits a debug contact sheet with a sidecar annotation JSON. Use when building a pose grid, a cursor rig, or a 2D companion rig or portrait rig whose keyframe grid must be spaced by measured head position, or when keyframes for a pose grid need body registration before compositing.",
+    "version": "de97a4c06b22",
+    "content_sha256": "de97a4c06b22e2fd5441f48bd5ae703d787ed9080bbd99d31eab93f008d9556f",
+    "token_cost": {
+      "body": 930,
+      "references": 883,
+      "total": 1813
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "f8d6d24f730d2806b0d09f138820ef41ab3fe5e1b76be1e775d539d30b657a15",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "de97a4c06b22e2fd5441f48bd5ae703d787ed9080bbd99d31eab93f008d9556f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Register each keyframe to the first by FFT phase correlation (parabolic subpixel peak fit) computed on the body strip below the head band — whole-frame correlation locks onto the…",
+          "Measure each registered frame's head position by normalised cross-correlation of the head template patch (FFT numerator, integral-image normalisation, parabolic subpixel fit)…",
+          "Choose columns: sort frames by measured head x; target positions are evenly spaced in measured-x between the min and max; greedily assign the nearest still-unused frame to each…",
+          "Blend each selected frame onto one plate (the per-pixel median of the registered frames, in which the moving head cancels) with a feathered (smoothstep) mask around the measured…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "c2b771c6cc1b90b08b27e4c6257d271deb0b6ac273e07fbf14202d5db5f1255e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:57",
+            "text": "python3 scripts/pose_grid.py --frames DIR --out DIR \\"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-pose-grid-builder.gif",
+        "poster": "local-pose-grid-builder.webp",
+        "bytes": 21285,
+        "sha256": "d953f9cf30dabda80ce510450113439855ff3d884079f35f11a921d05f9e38db",
+        "seconds": 8.1,
+        "recorded": "2026-12-17",
+        "caption": "The skill's fixture frames turned into one measured pose grid.",
+        "network": false
+      }
+    }
+  }
+}

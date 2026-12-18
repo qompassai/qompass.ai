@@ -1,0 +1,107 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-maintain-verification-skill",
+    "dir_name": "local-maintain-verification-skill",
+    "home": "custom-skills",
+    "description": "Upkeep pass for an app verification skill and its feature map: read every mapped feature from source, drive every feature live at least once, then fix only proven drift in the skill, the map, or its harness. Use when asked to audit a verify skill, when an app changed after its feature map was written, or when a verify skill's steps stopped working.",
+    "version": "7b5b4af885ba",
+    "content_sha256": "7b5b4af885ba0c4645cb67d4b8bde5a71fe913f3220a2591d0b58fb70acd0ba4",
+    "token_cost": {
+      "body": 961,
+      "references": 0,
+      "total": 961
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "7b5b4af885ba0c4645cb67d4b8bde5a71fe913f3220a2591d0b58fb70acd0ba4",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [
+          "measurement-gates"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Locate the target. Several candidates: ask. None: stop and point at local-create-verification-skill.",
+          "Check the index. Compare the feature index with its sibling files. Fix missing, extra, duplicate, and dead entries.",
+          "Read from source. For each feature: how it works, where it starts in the code, likely drift with a file:line, and one live recipe.",
+          "Drive it live, even when the source looks clean. Merge recipes into few app states and exercise every feature once. Hold three rules throughout:",
+          "Sort what you found.",
+          "Finish. Re-read each changed file. Tear down after the last drive, including the re-proofs."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "1acc959c17519c1bbf17fed1750c93903cc00b3d1b248c09204dccb26c1ee4c6",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "cursor/plugins"
+          ],
+          "basis": "Rewritten 2026-12-17 for the estate from cursor/plugins (https://github.com/cursor/plugins), pstack/skills/maintain-verification-skill, read at commit…",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "adapted",
+          "pass": 11,
+          "fail": 0,
+          "skip": 0,
+          "failed": []
+        },
+        "review": {
+          "date": "2026-12-17",
+          "skill_md_sha256": "1acc959c17519c1bbf17fed1750c93903cc00b3d1b248c09204dccb26c1ee4c6",
+          "verdict": "Read in full against its source during adaptation. Not tested with an agent, so it has no rating."
+        },
+        "status": "reviewed"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

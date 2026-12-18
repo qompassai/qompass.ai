@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-hlsl",
     "dir_name": "local-tiger-style-hlsl",
     "home": "custom-skills",
     "description": "Write or review HLSL and ShaderLab for Unity URP in the Owner's Tiger Style: safety-first shader authoring with the Properties block as the public contract, SRP Batcher compatibility as a compile-checked contract, bounded GPU work, and half/float precision discipline for toon ramps. Use when writing, regenerating, refactoring, reviewing, or debugging .shader / .hlsl / .cginc files, URP custom lighting or toon shaders, Shader Graph HLSL, or when reading studied Unity-game shaders (Live3D class) under static-only RE rules. This skill is shader authoring only: the Unity CLI and Editor batchmode belong to local-tiger-style-unity, which this skill cross-references and never duplicates. Toolchain pairing: HLSL compiles through Unity itself; clang-format for hlsl, but HLSL has no live LSP in Diver (shader-ls config disabled as outdated); RenderDoc is Diver's DAP module for the hlsl filetype. Trigger keywords: ShaderLab, HLSL, URP, SRP Batcher, UnityPerMaterial, CBUFFER, Shader Graph, toon ramp.",
-    "version": "0e03fec6200c",
-    "content_sha256": "0e03fec6200c33e2213796a95e67c08452d9edc785a6a652da7255c845314b62",
+    "version": "f5cf67a2e265",
+    "content_sha256": "f5cf67a2e26563ad970a526135809a4d7fcbe389820803441decea82b2d1cea0",
     "token_cost": {
       "body": 3083,
       "references": 7634,
@@ -33,17 +33,83 @@
     },
     "history": [
       {
-        "version": "8e9b26fd1f7b02424b85ad82c02f443155fc672dd69261fa89116bcd8cbec5e5",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "958313f1f8f5132e1bc3b4d7123a85f15e42056a69e774df19f6cf7d7c6f5bb8",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "0e03fec6200c33e2213796a95e67c08452d9edc785a6a652da7255c845314b62",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "f5cf67a2e26563ad970a526135809a4d7fcbe389820803441decea82b2d1cea0",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Name the target before writing code: pipeline (URP), the project's pinned Editor/URP versions (read from the project, per tiger-style-unity), the #pragma target floor, and the…",
+          "Write the Properties block first — it is the public contract.",
+          "Mirror the contract into CBUFFER_START(UnityPerMaterial): every per-material property appears there with matching name and type, in the same order.",
+          "Write passes one job each, each with a named LightMode tag and an explicit #pragma target.",
+          "Compile through the Editor batchmode route (tiger-style-unity) and judge by the log: zero errors, zero new warnings, SRP Batcher compatibility asserted."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "27fb1643f6b340eb86b981ebf2438b01519604a545021b601775178ea6dd6630",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-hlsl.gif",
+        "poster": "local-tiger-style-hlsl.webp",
+        "bytes": 18104,
+        "sha256": "0216e03548271f58de9812ce9fcbc41ff29d9e274bf50fc34d3437247883a172",
+        "seconds": 8.8,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

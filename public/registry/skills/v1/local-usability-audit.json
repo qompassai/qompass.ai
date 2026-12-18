@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-usability-audit",
     "dir_name": "local-usability-audit",
     "home": "custom-skills",
     "description": "Structured usability + accessibility audit for estate interfaces (Slint apps, qompass.ai web, editor surfaces): Nielsen's ten heuristics with severity ratings, plus a WCAG-anchored accessibility pass (semantics, keyboard, focus, contrast computed from tokens, zoom, reduced motion). Use when auditing a screen or flow for usability problems, before shipping UI, or as the validation step after generating UI. Adapted clean-room from Uxcel's heuristics audit and MAX-DESIGN's accessibility audit (design-skills review, 2026-12-09).",
-    "version": "17929ca4b541",
-    "content_sha256": "17929ca4b5416f6d29ccddb43133f15b70dc10c3c119fd9ef9b86cc3664f2698",
+    "version": "06f39a941d1d",
+    "content_sha256": "06f39a941d1d3e7dd1d3d9209e16b5fd77ecd6a584a632b1d491207a1189548d",
     "token_cost": {
       "body": 1154,
       "references": 1166,
@@ -34,8 +34,77 @@
     "history": [
       {
         "version": "17929ca4b5416f6d29ccddb43133f15b70dc10c3c119fd9ef9b86cc3664f2698",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "06f39a941d1d3e7dd1d3d9209e16b5fd77ecd6a584a632b1d491207a1189548d",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [
+          "ui-motion"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Fix the scope and the evidence. Name the screens/flows, and what will actually be inspected: running app, rendered pages, or source.",
+          "Heuristics pass (references/heuristics.md): work all ten, in order. For each issue: heuristic, severity, what's wrong (observed, not hypothesised), the fix.",
+          "Accessibility pass (references/accessibility-pass.md) when in scope: semantics and names first, keyboard end-to-end, then contrast — computed from the actual token values against…",
+          "Check platform conformance. Estate surfaces are Wayland-first.",
+          "Layer the verification honestly. Automated checks find the detectable subset; manual keyboard flow finds another; assistive technology finds what neither can.",
+          "Prioritise and hand off. Barriers blocking core tasks first."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "71ce7b239c49520ba82a9378c48a6b6a3e94fa08fc4194447a952dd5aa579713",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 4,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

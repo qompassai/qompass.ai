@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-kenney-sourcing",
     "dir_name": "local-kenney-sourcing",
     "home": "custom-skills",
     "description": "Source Kenney game-asset kits (kenney.nl — 2D sprites, 3D kits, UI, audio) with a mandatory verification gate: search results are UNVERIFIED licence claims (leads), and a kit becomes usable only when kenney_fetch.py confirms the CC0 assertion on that kit's OWN page, downloads that one kit through the site's own free-download flow, cross-checks the zip's bundled licence file, and writes a per-item terms ledger entry with the SHA-256. Use when the Owner wants coherent shippable kits for build-ahead trial titles (torogao/lumen/ardor) or meister example content. Kenney also hosts/sells non-CC0 content (the paid All-in-1 bundle, the Kenney logo) — never ship, download into a title tree, or catalogue a kit on the site-wide CC0 position alone.",
-    "version": "63134e776f80",
-    "content_sha256": "63134e776f80c3a45635f1705c4a6878db18579c812ff4c880620461d75920b3",
+    "version": "b855fbac74b4",
+    "content_sha256": "b855fbac74b4c52c690fdb78bbd09b6fe6f95ffe33afc4879d0d0bed6b5917d5",
     "token_cost": {
       "body": 1814,
       "references": 0,
@@ -33,13 +33,86 @@
     },
     "history": [
       {
-        "version": "c2201291f2ac59b2a616b20246679212ec3d31b5ce179fbcd2bc28fa2e3608fb",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "63134e776f80c3a45635f1705c4a6878db18579c812ff4c880620461d75920b3",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "63134e776f80c3a45635f1705c4a6878db18579c812ff4c880620461d75920b3",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "b855fbac74b4c52c690fdb78bbd09b6fe6f95ffe33afc4879d0d0bed6b5917d5",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "corpus-research",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Name the consumer first. A named trial title or meister example need — kits are banked per consumer, with the ledger filed beside that title/project's records.",
+          "Search. Read the leads as claims: kit name, category, the site position. Shortlist deliberately; kits are coherent sets, so one right kit beats five near ones.",
+          "Fetch the selected kit through the gate. Only a VERIFIED ledger entry proceeds, under CC0, with the kit's bundled License.txt kept beside the kit wherever it lands (the…",
+          "REFUSED and HELD items stop there. A refusal is final for that kit (its page contradicted CC0)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9d646f66fa5a8e6c2ed8670685806ad1eeafecf007da92096701a61db1571355",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 7,
+            "at": "scripts/kenney_fetch.py:56",
+            "text": "import urllib.request"
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:137",
+            "text": "python3 $F fixture-bypack --page-file fixtures/page-noncc0.html --outdir /tmp/k --ledger /tmp/l.md # REFUSED, exit 1"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 7,
+          "fail": 3,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-kenney-sourcing.gif",
+        "poster": "local-kenney-sourcing.webp",
+        "bytes": 26976,
+        "sha256": "851bfdb5532a464ebd59189870bae8363dce29c5d69b41fd68212fc2f9f405de",
+        "seconds": 5.0,
+        "recorded": "2026-12-17",
+        "caption": "A catalogue search that returns leads. Nothing is downloaded.",
+        "network": true
+      }
+    }
   }
 }

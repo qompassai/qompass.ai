@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-iced",
+    "dir_name": "local-iced",
+    "home": "custom-skills",
+    "description": "Work on Iced 0.14.0 desktop applications in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins iced at =0.14.0, owns the Elm-style new/update/view triplet wired through the documented iced::application builder, and is exercised headlessly by driving update directly and through the documented iced_test Simulator. Covers the core types and entry points, the Task/Subscription model, the iced::Error startup-error model, the full feature graph (default features only), and checked procedures for creating a desktop app from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing an Iced app, a Message enum, an update/view pair, or a headless GUI test. Trigger keywords: iced, Element, Message, Task, Subscription, iced_test, Simulator, desktop-app, Elm architecture.",
+    "version": "6b08db8ffac1",
+    "content_sha256": "6b08db8ffac13c67bd989cd1fdbf64a88aa0a5da7e410bd580cdd865fc089c76",
+    "token_cost": {
+      "body": 2431,
+      "references": 3105,
+      "total": 5536
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w3-iced-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "6b08db8ffac13c67bd989cd1fdbf64a88aa0a5da7e410bd580cdd865fc089c76",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the domain in the core crate first (types, validation, bounded store, typed errors) with its tests; the core must build and test with no Iced present: cargo test --locked -p…",
+          "Author the app in the surface: the state struct wrapping the core store, the Message enum, new/update/view in the documented builder shape.",
+          "Wire the entry point: main.rs calls iced::application(App::new, App::update, App::view).run().",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "850f6cecc1986695c079edbf9ebe72557379c48623255f30af65c12cf522ba6e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 7,
+            "at": "SKILL.md:32",
+            "text": "`iced_test` `Simulator` in plain `cargo test`, and an Iced upgrade"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

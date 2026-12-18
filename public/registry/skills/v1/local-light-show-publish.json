@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-light-show-publish",
     "dir_name": "local-light-show-publish",
     "home": "custom-skills",
     "description": "Publish the Owner's Light Show game (ai.qompass.lightshow) to Google Play, F-Droid, and Windows: the release build, artifact-level verification, signing split, and the F-Droid channel split. Use when asked to publish, release, ship, or check the release readiness of light-show / the game on any of the three channels.",
-    "version": "77f7e1c9b30c",
-    "content_sha256": "77f7e1c9b30c3bf7dfcf9911c8dfcfc9df39d9dfb508963d1e7197bb99b412d8",
+    "version": "23c487a805dd",
+    "content_sha256": "23c487a805dd55c91a707ddc7c1a8fc89d8e1234daab9b4f7846ef8a6043fd6b",
     "token_cost": {
       "body": 2812,
       "references": 1406,
@@ -33,13 +33,78 @@
     },
     "history": [
       {
-        "version": "9bae73758a0bf11caa3fece69c0734a261f3ee172ebde8918a98d761aad1eef0",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "77f7e1c9b30c3bf7dfcf9911c8dfcfc9df39d9dfb508963d1e7197bb99b412d8",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "77f7e1c9b30c3bf7dfcf9911c8dfcfc9df39d9dfb508963d1e7197bb99b412d8",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "23c487a805dd55c91a707ddc7c1a8fc89d8e1234daab9b4f7846ef8a6043fd6b",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "publishing-release",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Build: scripts/publish/play-build-aab.sh --live on primo.",
+          "Verify from the artifact, never from config.",
+          "16 KB page size (P2): every .so in the bundle, every ABI, must show LOAD-segment alignment 0x4000 (2¹⁴) under readelf -lW.",
+          "The AAB comes out unsigned, on purpose. Record its byte size and SHA-256 in the release notes.",
+          "Listing images: every screenshot and the feature graphic in fastlane/metadata/android/en-US/images/ must be JPEG or 24-bit PNG — IHDR color type 2, bit depth 8, no alpha channel."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "812b95204014aff74ffe0af881c039eee53f4b91230c335acc69305433a4d0f4",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 13,
+            "at": "SKILL.md:27",
+            "text": "`tbr-keystore.sh`, `tbr-play-console.md`, `tbr-fdroid-submit.sh`,"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Publishes to a live store or registry. Recording it would mean a real release."
+      }
+    }
   }
 }

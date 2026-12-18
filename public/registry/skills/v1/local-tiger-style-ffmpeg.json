@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-ffmpeg",
     "dir_name": "local-tiger-style-ffmpeg",
     "home": "custom-skills",
     "description": "Drive ffmpeg/ffprobe media pipelines in the Owner's Tiger Style: safety-first standard where every conversion is a deterministic converter with declared contracts, ffprobe evidence before and after, explicit quality settings, and hashes recorded. Use when writing, regenerating, refactoring, or reviewing ffmpeg/ffprobe commands - especially study extractions (frame grids, contact sheets), GIF assembly from sprite strips, img2video finishing, and README media. Toolchain pairing: ffmpeg + ffprobe, wrapper scripts follow tiger-style-bash; no LSP, formatter, or DAP exists for ffmpeg command lines themselves. Covers converter contracts, determinism and its encoder limits, colour/range discipline, measurement honesty (scene/blackdetect thresholds stated with every claim), the audio silence rule, and half-adversarial testing. Trigger keywords: ffmpeg, ffprobe, transcode, frame extraction, contact sheet, palettegen, paletteuse, GIF assembly, loudnorm, blackdetect, stream copy, CRF, pix_fmt, converter contract.",
-    "version": "78de9dbf60e9",
-    "content_sha256": "78de9dbf60e96cd1fe7dbc37220b8f10d9579167ebb80d596d7ff153b101cc3a",
+    "version": "ced7c8cb8bb8",
+    "content_sha256": "ced7c8cb8bb8540d45fd7ebc555904943f351ced3f77668834417728e627b369",
     "token_cost": {
       "body": 2433,
-      "references": 17403,
-      "total": 19836
+      "references": 16440,
+      "total": 18873
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,88 @@
     },
     "history": [
       {
-        "version": "9b7a4c5345b3d3962b3cd9820c1e223601a69649ce929254015a6e8c61d33d7e",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "e040903a7d435c64ee503337a3eaaf75126e463d40ef731affe9294c5bc3e1e9",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "78de9dbf60e96cd1fe7dbc37220b8f10d9579167ebb80d596d7ff153b101cc3a",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "ced7c8cb8bb8540d45fd7ebc555904943f351ced3f77668834417728e627b369",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [
+          "media-generation"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Probe the machine that will run the job: ffmpeg -version | head -1, plus the encoder/filter census for anything the command names. Record the version line in the run record.",
+          "Probe the input with ffprobe (streams, codec, pix_fmt, colour metadata, frame rate, duration, rotation). No conversion is written against an unprobed input.",
+          "Name the converter and write its contract: input contract, output contract, bounds, failure behaviour (see Operating Rules).",
+          "Run the converter as an argv array from a Tiger Style Bash wrapper — never an interpolated shell string, never a pasted one-liner that leaves no record.",
+          "Probe the output with ffprobe, hash it (sha256sum), and compare against the output contract.",
+          "Delete scratch (grids, WAV pulls, proxy decodes, palette temp files) at task end; keep deliverables, cited frames, and measurement artefacts."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "6113933d8103e1183ffa3f1a933700e0a5a7c5c872e5ee6504beb8a842c5460d",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:57",
+            "text": "1. Probe the machine that will run the job: `ffmpeg -version | head -1`,"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-ffmpeg.gif",
+        "poster": "local-tiger-style-ffmpeg.webp",
+        "bytes": 34009,
+        "sha256": "eccae42095d0e84a8245f61ae2ce0e27ee88375ee4795aee9cc57d1922c6894d",
+        "seconds": 7.7,
+        "recorded": "2026-12-17",
+        "caption": "The skill's delivery check on a generated clip: the wrong shape and no audio track, so it refuses.",
+        "network": false
+      }
+    }
   }
 }

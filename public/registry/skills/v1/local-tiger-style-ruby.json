@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-ruby",
     "dir_name": "local-tiger-style-ruby",
     "home": "custom-skills",
     "description": "Write or review Ruby code in the Owner's Tiger Style: safety-first Ruby standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Ruby - especially scripts, CLIs, services, Rake tasks, and Chef cookbooks. Toolchain pairing: ruby-lsp for LSP (diagnostics, completion, code actions, RuboCop integration), RuboCop for linting and autocorrect formatting (rubyfmt and standardrb also catalogued in Diver), rdbg (the debug gem) for DAP debugging. Covers frozen string literals everywhere, exception discipline (never rescue Exception), nil-vs-false absence semantics, pattern matching without fallthrough surprises, bounded I/O and retries, GVL-aware concurrency, and half-adversarial test splits. Trigger keywords: frozen_string_literal, RuboCop, rescue, GVL, Ractor, pattern matching, Data.define, Prism. See references/TIGER_STYLE_RUBY.md for the full guide.",
-    "version": "d3402bd3529b",
-    "content_sha256": "d3402bd3529bb5b984a6411d5a8b2146bc339678ae05605d51fe25568a4935ee",
+    "version": "2c1ee179c26d",
+    "content_sha256": "2c1ee179c26dae7aa803f24ab250cc1d6dc7a99ec962379d4f1c3be7ceda2d36",
     "token_cost": {
       "body": 1560,
-      "references": 11275,
-      "total": 12835
+      "references": 7547,
+      "total": 9107
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "c7071cb44b76ba9510a9a7e02ff39d1599f6811df6d55c072aeec4e595cd3db8",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "d3402bd3529bb5b984a6411d5a8b2146bc339678ae05605d51fe25568a4935ee",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "d3402bd3529bb5b984a6411d5a8b2146bc339678ae05605d51fe25568a4935ee",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "2c1ee179c26dae7aa803f24ab250cc1d6dc7a99ec962379d4f1c3be7ceda2d36",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the runtime up front: Ruby 3.4 (Prism is the default parser; --parser=parse.y is a compatibility escape hatch, not a target).",
+          "Lay the file out top-to-bottom: # frozen_string_literal: true, requires (stdlib, then external, then internal, alphabetical), constants, public API, private helpers.",
+          "Validate external input by raising a precise domain error; reserve raise for caller-visible failures and keep internal invariants in explicit checks — Ruby has no removable…",
+          "Bound everything with named UPPER_SNAKE_CASE constants: input bytes, item counts, retries, queue sizes, captured output, deadlines.",
+          "Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "2422ae1f576c15075a9d5325328658581ea9e0adbf7f68b0f4b2ddbdd7c48645",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-ruby.gif",
+        "poster": "local-tiger-style-ruby.webp",
+        "bytes": 26487,
+        "sha256": "1f0620e323e7bd0ed2fc196af0fcdbe92fe60d111a620a8bca98df90b5612466",
+        "seconds": 8.4,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

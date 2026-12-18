@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-iostore-rung",
     "dir_name": "local-iostore-rung",
     "home": "custom-skills",
     "description": "Read and extract Unreal IoStore containers (TOC version 8, UE 5.x) with fathom: full .utoc parse (chunk directory, compression blocks, chunk metas) and .ucas chunk extraction with per-chunk BLAKE3 verify-before- write. Native decode for stored/Zlib/Gzip/LZ4 blocks; Oodle blocks decode through the pinned external ooz decoder behind the ooz_decoder config key — absent decoder means decoder_unavailable, never faked. Commissioned by D-1638 (2026-11-16) to close the IoStore UNKNOWNs in the D-1563 remake programme's disassembly rung. Trigger keywords: iostore, utoc, ucas, unreal container, TOC version 8, oodle, ooz, chunk extraction, iostore rung, extract_iostore_chunks, inspect_iostore_container.",
-    "version": "af0214b3e447",
-    "content_sha256": "af0214b3e447f4de987b9cab264b1134d32d8d6b1d92bd316cb7fb57b257fa26",
+    "version": "120c04b1032e",
+    "content_sha256": "120c04b1032e731af35cacaee603a0157b73fb9720286b9a1b8b48a6c653a857",
     "token_cost": {
       "body": 2331,
       "references": 0,
@@ -34,8 +34,78 @@
     "history": [
       {
         "version": "af0214b3e447f4de987b9cab264b1134d32d8d6b1d92bd316cb7fb57b257fa26",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "120c04b1032e731af35cacaee603a0157b73fb9720286b9a1b8b48a6c653a857",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Parse counts against ground truth. For the Detailed Cowgirl Simulator corpus (UE 5.5): game container 3,871 chunks / 20,110 blocks / 1 partition (type counts 1:1693, 2:852, 3:1…",
+          "Full-length extraction check — no sampling.",
+          "Twin-run determinism. Two extraction runs produce byte-identical manifests and an identical aggregate SHA-256 over all chunk files (corpus: e1e97f84…).",
+          "Code gates. cargo test --workspace (803 passed at landing), clippy -D warnings, cargo fmt --check, and the theodolite copy-route record with the planted-error control (0 → planted…",
+          "Adversarial suite (in iostore.rs tests, all passing): bad magic refused, wrong version refused by the full parse, truncated block section errors, chunk-count overflow errors…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "45885f54022fba29eba4c3e281897bf0c46fc43453d89f5c4d69127699f6e1d9",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:117",
+            "text": "4. **Code gates.** `cargo test --workspace` (803 passed at landing),"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
   }
 }

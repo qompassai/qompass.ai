@@ -1,0 +1,109 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-verified-move",
+    "dir_name": "local-verified-move",
+    "home": "custom-skills",
+    "description": "The estate's safe tree-move and governed-banking discipline: move or copy a tree only through verified-move (manifest written first, destination verified against it before the source is removed, foreign destination content is a hard stop, failed runs quarantine by rename and are never unlinked), and complete any act that designates content as governed — KEEP, evidence-of-record, reference-of-record, sole-copy, preservation store, never-touch — with a banked survival copy under E-22 bank-at-designation: dual-enumeration SHA-256 manifest, bank verified AGREE by whole-tree re-hash, bank set read-only, governed-registry entry filed. Use when moving a tree whose loss would matter, when a lane record designates content as governed, when writing a brief with a designation scope, or when restoring from a bank. Trigger keywords: verified-move, verified move, bank-at-designation, E-22, governed bank, preservation bank, governed registry, quarantine rename, manifest-first move.",
+    "version": "b900361f9853",
+    "content_sha256": "b900361f98530376d1d4cc4be63009c1202c9aa72a3eaf1f7a758d46d279773f",
+    "token_cost": {
+      "body": 1470,
+      "references": 0,
+      "total": 1470
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "vanish-r1-bank-at-designation-20261216",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "self-reported",
+        "supporting-families": "0",
+        "maturity": "unrated"
+      }
+    },
+    "history": [
+      {
+        "version": "b900361f98530376d1d4cc4be63009c1202c9aa72a3eaf1f7a758d46d279773f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [
+          "systems-admin"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Manifest. Whole-tree SHA-256 manifest of the designated tree, from two independent NUL-delimited enumerations reconciled before hashing (the census standard — one enumeration is…",
+          "Bank. Copy into the preservation home for the content's machine/filesystem: bulk2 content → primo /mnt/bulk2/_preservation/; other primo content → primo…",
+          "Verify. Re-hash the bank whole-tree against the manifest. AGREE is required; a bank that does not verify is not a bank — re-bank it, never patch it.",
+          "Freeze. Set the bank read-only (files 0444 / dirs 0555). Proven at R1 by adversarial test: rm on banked files in both primo bank homes → Permission denied, files intact.",
+          "Register. File the entry in primo ~/.local/share/bloch/governed.json carrying: the designating record's path, its seal state, the exact designation line, and the designation…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "efb45a228a4bd6356a44d06ab03f019ac8d47dacb2e945d7b433d807a372c340",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:152",
+            "text": "`~/workspace/bin/skill-trust.py record` (self-reported unless"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

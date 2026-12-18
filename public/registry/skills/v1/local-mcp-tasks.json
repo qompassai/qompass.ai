@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-mcp-tasks",
     "dir_name": "local-mcp-tasks",
     "home": "custom-skills",
     "description": "Author MCP Tasks surfaces (the io.modelcontextprotocol/tasks extension, SEP-2663, Stable 2026-07-28) on estate MCP servers: task-augmented tools/call returning CreateTaskResult with resultType \"task\", server-sole-decider negotiation, the -32021 missing-capability refusal, the five-state lifecycle driven by tasks/get, tasks/update and tasks/cancel, ttlMs and pollIntervalMs discipline, and status notifications. Conversion of an existing synchronous call to task-shape is never a default: it requires the standing rule's recorded trial-and-compare on the same workload first. Use when adding, reviewing, or ruling fit for a Tasks surface on any fleet MCP server, or when a call's duration or approval-wait shape is being considered for task conversion. Trigger keywords: MCP Tasks, SEP-2663, io.modelcontextprotocol/tasks, CreateTaskResult, task-augmented, tasks/get, long-running tool call.",
-    "version": "cb182bad6b51",
-    "content_sha256": "cb182bad6b51f0e615fe6fe1a1935e3d0c8183b47cec810d17226a7a2821eee6",
+    "version": "8d732f12f990",
+    "content_sha256": "8d732f12f99021f0b6c5a7ae2bbb3c263e51663fede4516f8a3f24a8acc72ec8",
     "token_cost": {
-      "body": 3478,
+      "body": 3648,
       "references": 1760,
-      "total": 5238
+      "total": 5408
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "e5b0305db91dde7386e14eb4d835b3f537bc349a0f750ef47cdb116b95f695ea",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "cb182bad6b51f0e615fe6fe1a1935e3d0c8183b47cec810d17226a7a2821eee6",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "cb182bad6b51f0e615fe6fe1a1935e3d0c8183b47cec810d17226a7a2821eee6",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "8d732f12f99021f0b6c5a7ae2bbb3c263e51663fede4516f8a3f24a8acc72ec8",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Advertise the extension. The server declares io.modelcontextprotocol/tasks support; the client declares the extension on the request it wants task-eligible.",
+          "The server is the sole decider, per request.",
+          "Never leak task-shape to a non-declaring client.",
+          "Refuse honestly when the capability is required.",
+          "Drive the lifecycle through the dedicated methods.",
+          "Carry the TTL/poll discipline on every task.",
+          "Emit status notifications on transitions, so a listening client learns of input_required / terminal states without waiting for its next poll.",
+          "Compose, don't collide. Tasks compose with the sibling extensions: a task's RESULT, when it completes, is the same tool result the synchronous call returns — including an Apps…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "465370367c2ed3e13f4626159162358f6199c906a824268729fedcaf40f3e96c",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:239",
+            "text": "named — and clippy `-D warnings` clean, `cargo fmt --check`"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-dimensional-attribution",
     "dir_name": "local-dimensional-attribution",
     "home": "custom-skills",
     "description": "Attribute a clip's per-joint residual field to its cause — rig dimensions vs source-track error vs solver/IK behaviour vs unexplained — and convert only the proven dimensional part into a rig adjustment sheet, using the dimfit.py + scenespec.py fitter in the mocap validity toolchain. Trigger when a replica/retarget residual needs a cause, not just a size; a rig adjustment is proposed from a photographic track; or a validity verdict rests on analyst elimination and should be a measurement instead.",
-    "version": "042ebe84da40",
-    "content_sha256": "042ebe84da40bbd285401b0bde505a7523c35f03c4de48c7a854bf7da88118bd",
+    "version": "73184b8786c9",
+    "content_sha256": "73184b8786c9d1927e9eb81d560b849ffdd5a466442bc56d8f1b767352f80872",
     "token_cost": {
       "body": 1624,
       "references": 0,
@@ -34,8 +34,74 @@
     "history": [
       {
         "version": "042ebe84da40bbd285401b0bde505a7523c35f03c4de48c7a854bf7da88118bd",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "73184b8786c9d1927e9eb81d560b849ffdd5a466442bc56d8f1b767352f80872",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Noise model from the source itself. If the source loops, per-phase cross-loop disagreement is the estimator noise — derive per-joint σ from it and weight 1/σ².",
+          "Nuisance inside the fit. Alignment (scale/rotation), frame offsets, and any registration the pipeline applies are columns of the joint design, never a preprocessing step —…",
+          "Parameterization. M1: per-segment length scales, fitted cycle-folded (primary) and unfolded (cross-check).",
+          "Gates. Visibility gate stated up front; dof = count(w>0) − npar (zero-weight rows in dof silently shrink every SE)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "aab13ba0c88e181bffc1dd79f5fca9eb7b9e6935c4474b1049a9dfd712fbdd8f",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

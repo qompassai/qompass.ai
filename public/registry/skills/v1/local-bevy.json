@@ -1,0 +1,112 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-bevy",
+    "dir_name": "local-bevy",
+    "home": "custom-skills",
+    "description": "Work on Bevy 0.20.1 game scenes in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins bevy at =0.20.1 with a minimal headless feature set (default-features off, default_app collection), owns the Plugin, the Resource wrapping the core store, and systems that spawn/sync item entities, exercised headlessly through MinimalPlugins plus counted App::update() calls asserting on ECS world state. Covers ECS model (Component / Resource / system / schedule), Plugin app shape, error model (systems return nothing — validation lives in the core), feature graph the headless set is chosen against, and procedures for creating a scene from the ardor scaffold / wannier cell, adding a surface system, and upgrading the pinned version. Use when writing or reviewing a Bevy App, Plugin, system, Resource, or headless ECS test. Trigger keywords: bevy, ECS, App, Plugin, MinimalPlugins, Resource, Component, system, schedule, game-scene, headless.",
+    "version": "bd9c101cfefd",
+    "content_sha256": "bd9c101cfefd3e3e6d250b135c241012404fd3426aa99f93326f59f8586fe2e3",
+    "token_cost": {
+      "body": 2173,
+      "references": 2358,
+      "total": 4531
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w4-bevy-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "ecff362e2ff8b02abd9c511e31ca537d699915a1620c6e94d911d62033954b8e",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "bd9c101cfefd3e3e6d250b135c241012404fd3426aa99f93326f59f8586fe2e3",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [
+          "game-engines-makers"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the domain in the core crate first (types, validation, bounded store, typed errors) with its tests; the core must build and test with no Bevy present: cargo test --locked -p…",
+          "Author the surface: components for per-entity data, a Resource wrapping the core store, systems as plain functions, and one Plugin whose build inserts resources and adds systems.",
+          "Wire the entry point: main.rs builds the App with MinimalPlugins + the plugin and drives it by counted updates (headless) — a windowed game swaps in DefaultPlugins and run() as a…",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "1f527d9dbf1e26547b1381572fd2b5255fce10617cfdcebde039e152ca1b7407",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 7,
+            "at": "SKILL.md:31",
+            "text": "`app.update()` calls in plain `cargo test` with no window or GPU,"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

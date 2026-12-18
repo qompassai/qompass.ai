@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-rotoscope-route",
     "dir_name": "local-rotoscope-route",
     "home": "custom-skills",
     "description": "Run the drawn-over-3D production route (the Guilty Gear / ZZZ method): a 3D performance blocked pose-to-pose, retimed stepped as data (ones/twos/threes, held extremes), hand-adjusted by cheat and smear delta layers, rendered through the torogao-render3d toon model, finished with a drawn overlay pass (hand-placed shadow shapes, line, FX) and composited. Artefacts of record are data at every stage — retime spec, take clip + frame_map, overlay spec — never a baked video. Use when a take must read as hand-drawn animation over a 3D armature. Trigger keywords: rotoscope route, drawn-over-3D, stepped retime, GG method, ZZZ method, smear frame, cheat layer, take clip.",
-    "version": "fee6d2d3cd98",
-    "content_sha256": "fee6d2d3cd98846d34d44b131ce02a57ddcd521e03a5b3816392cf22511383b1",
+    "version": "6017aaec3732",
+    "content_sha256": "6017aaec37320374eafca06c44afb47ac73780c2e6e3bb636974a55183499bff",
     "token_cost": {
       "body": 1210,
       "references": 0,
@@ -34,8 +34,75 @@
     "history": [
       {
         "version": "fee6d2d3cd98846d34d44b131ce02a57ddcd521e03a5b3816392cf22511383b1",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "6017aaec37320374eafca06c44afb47ac73780c2e6e3bb636974a55183499bff",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Stepped retime — rotoscope-retime with a rotoscope-retime/1 spec (segments at step 1/2/3 + explicit holds) → take clip: keys carried at key level with interpolation rewritten…",
+          "Cheats — hand adjustments beyond the pose (rotation / translation / scale deltas per bone per take-frame range), declared in the same spec → delta layer rotoscope-cheats.",
+          "Smears — single-frame stretch/scale deltas on named take frames → delta layer rotoscope-smears. Bone scale is a first-class channel; a smear is data, never a baked mesh.",
+          "Drawn overlay — rotoscope-overlay with a rotoscope-overlay/1 spec (polygon/ellipse/line shapes, roles shadow|line|fx, per-shape frame ranges) → transparent RGBA overlay sequence…",
+          "Composite — ffmpeg overlay + encode: H.264 High, yuv420p, AAC-LC, +faststart. The MP4 is a presentation of the artefacts, never the artefact of record."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "d6e4f4dca71d52ca5c2770e91a12a5d752d7a6ac6becc4e18257ea10f6bde930",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
   }
 }

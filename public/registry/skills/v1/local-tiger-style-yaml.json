@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-yaml",
     "dir_name": "local-tiger-style-yaml",
     "home": "custom-skills",
     "description": "Write or review YAML documents in the Owner's Tiger Style: safety-first YAML standard with explicit schemas, disciplined quoting, bounded anchors, and deterministic structure. Use when writing, regenerating, refactoring, reviewing, or debugging YAML - especially GitHub Actions workflows, Kubernetes and Compose manifests, and application configuration. Toolchain pairing: yaml-language-server for LSP (schema-aware diagnostics and completion), yamlfmt for formatting (prettier where yamlfmt is not the stack), yamllint for linting; no debug adapter applies to a data format. Covers the YAML 1.2 core schema as the house dialect, schema validation as the assertion system, duplicate-key rejection, safe loaders only, Actions expression-injection discipline, and half-adversarial test splits. Trigger keywords: Norway problem, duplicate keys, anchors, merge keys, script injection, kubeconform, yamllint, safe_load. See references/TIGER_STYLE_YAML.md for the full guide.",
-    "version": "855504ac792a",
-    "content_sha256": "855504ac792a7bac3452f6ff21fd51fa234e27ce1ac64a66962ab1a3a640cedb",
+    "version": "a7804d6f1904",
+    "content_sha256": "a7804d6f19040663406de2c2620577a34b43d6b60dcb58cadf361d73f7205911",
     "token_cost": {
       "body": 1725,
-      "references": 14352,
-      "total": 16077
+      "references": 9326,
+      "total": 11051
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,87 @@
     },
     "history": [
       {
-        "version": "37fa7073705543f19e5c8b1cbcae216f10425c160a228496a9aa0c992dd74830",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "855504ac792a7bac3452f6ff21fd51fa234e27ce1ac64a66962ab1a3a640cedb",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "855504ac792a7bac3452f6ff21fd51fa234e27ce1ac64a66962ab1a3a640cedb",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "a7804d6f19040663406de2c2620577a34b43d6b60dcb58cadf361d73f7205911",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the dialect and the consumers up front: YAML 1.2 with the core schema is the house dialect.",
+          "Lay the document out top-to-bottom: schema line, identity/metadata keys, bounded data, nothing executable. One purpose per file; split by consumer boundary, not by size alone.",
+          "Validate with the assertion system: yamllint for syntax and style, a schema (JSON Schema, or the consumer's own — kubeconform for Kubernetes) for semantics.",
+          "Bound everything with named limits: document bytes, keys per mapping, nesting depth, alias count, and the expanded size after alias resolution — the expanded document, not the…",
+          "Review against the checklist below before calling the document done.",
+          "Run the pinned toolchain per the guide's recipes: yamllint --strict, the formatter in check mode, and the schema gate for the document's class (actionlint and zizmor for…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "54b9567e663fc9c130b487e5b4c91c1f1b64bdc49046fd9b1c852401875ab128",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:104",
+            "text": "- **Secrets never live in YAML.** No plaintext credentials, tokens, or"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-yaml.gif",
+        "poster": "local-tiger-style-yaml.webp",
+        "bytes": 20994,
+        "sha256": "a8cbd57a2af9536aa830e4b110672b7c4b97bbafc08ff399640d1b8ad501246a",
+        "seconds": 7.1,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

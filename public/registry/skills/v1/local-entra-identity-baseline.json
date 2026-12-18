@@ -1,0 +1,110 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-entra-identity-baseline",
+    "dir_name": "local-entra-identity-baseline",
+    "home": "custom-skills",
+    "description": "Build and verify an Entra ID identity baseline for a small cloud-only healthcare nonprofit: the Conditional Access policy set (legacy-auth block, MFA for admins and all users, device trust, risk policies), break-glass discipline, privileged-access hygiene (separate admin accounts, PIM or compensating review), joiner/mover/leaver lifecycle, guest and service-principal inventories, and quarterly access reviews — all proven with reports, not impressions. Use when baselining a tenant, auditing MFA coverage, or preparing identity evidence for a risk assessment. Companion to bacchetta curriculum Module 06.",
+    "version": "5565ac98f12f",
+    "content_sha256": "5565ac98f12fab8c2bdb4f1ed05a9ee532931ed00b854b9fb6c3351cf21490db",
+    "token_cost": {
+      "body": 1026,
+      "references": 0,
+      "total": 1026
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "5565ac98f12fab8c2bdb4f1ed05a9ee532931ed00b854b9fb6c3351cf21490db",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Purpose. In a cloud-only organisation, identity is the perimeter: every other control eventually asks Entra \"who is this and should they?\" This skill makes that evaluation…",
+          "Licence reality first. Verify the tenant's actual SKUs before designing: Conditional Access needs Entra ID P1 (in Microsoft 365 Business Premium/E3/E5); risk-based policies and…",
+          "The baseline policy set. Roll out in report-only mode, watch a week of sign-in logs, then enforce.",
+          "Break-glass discipline. Two cloud-only .onmicrosoft.com emergency-access accounts, permanent Global Admin, phishing-resistant credentials stored sealed/offline, excluded from…",
+          "Privileged access",
+          "Lifecycle & hygiene (where small orgs actually fail)",
+          "Verification, not vibes",
+          "Gates"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "b12b587e43e87e106dcda23c4d9d2539cd4bf9302d0cb91ed690834e395d50bb",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:52",
+            "text": "| CA-06 | Sign-in risk | High risk → block or MFA + password change | P2 |"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
+      }
+    }
+  }
+}

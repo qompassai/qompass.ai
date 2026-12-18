@@ -1,0 +1,113 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-mcp-server-instructions",
+    "dir_name": "local-mcp-server-instructions",
+    "home": "custom-skills",
+    "description": "Author and wire the MCP server `instructions` string on estate MCP servers: front-load the single most important rule into a self-sufficient first line of at most 250 chars, keep the whole string at or under the 2,048-char client truncation ceiling, plain prose for purpose and short imperative lines for rules, call rules paired with skip rules, embed the text with include_str! from src/instructions.md and set it in get_info, and ship the limits test (non-empty / total ≤2,048 / first line ≤250 / no nonexistent tool names). Use when wiring MCP instructions, drafting or redrafting a server's instructions string, fixing an over-limit or single-line instructions string, or reviewing a capability doc's §1 draft. Trigger keywords: MCP instructions, server instructions, get_info instructions, wire MCP instructions, instructions.md, include_str!, 2048 chars, first line 250, Context7, deferred server.",
+    "version": "01635940aa8f",
+    "content_sha256": "01635940aa8f216fdc6d6b02518b13255d4d5e218f6938881f01e7f518e87383",
+    "token_cost": {
+      "body": 2269,
+      "references": 1991,
+      "total": 4260
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "independent",
+        "supporting-families": "3",
+        "maturity": "corroborated"
+      }
+    },
+    "history": [
+      {
+        "version": "01635940aa8f216fdc6d6b02518b13255d4d5e218f6938881f01e7f518e87383",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Read the server's capability doc §1 if one exists — the wave's drafts live there, with their two counts recorded.",
+          "Write line 1 first. Test it alone: shown nothing else, would a model call the right tool, skip it correctly, and respect the server's hardest rule?",
+          "Add the purpose prose (one short paragraph at most), then one imperative line per remaining rule: ordering, semantics, environment facts, failure behaviour.",
+          "Count: total chars and first-line chars, mechanically. Both counts are recorded in the capability doc §1 (\"Counts: N chars total; first line M chars\").",
+          "Wire via include_str!, add the three tests, run them.",
+          "Probe the live server (server/discover / initialize result) and confirm the served string is byte-identical to the file."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "6aee1f3831bb2d26e254e21d5fd07462bd4d50468e72307806ec34b7b397b30f",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 6,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-mcp-server-instructions.gif",
+        "poster": "local-mcp-server-instructions.webp",
+        "bytes": 28084,
+        "sha256": "a0b9b6109db6bb1f63decda586b883affecb77b6074eb508aa6f73c02a52971d",
+        "seconds": 4.4,
+        "recorded": "2026-12-17",
+        "caption": "Reading the instructions a live server sends at discovery.",
+        "network": false
+      }
+    }
+  }
+}

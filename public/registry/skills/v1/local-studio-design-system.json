@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-studio-design-system",
     "dir_name": "local-studio-design-system",
     "home": "custom-skills",
     "description": "Author or revise a Game Design Document (GDD) for one game system in the studio pipeline's systems-design phase. Builds the systems map first (every system, its dependencies, the pillar it serves), then writes the per-system GDD in required sections and checks alignment against the pillars. Use when the Owner asks to design a system, write or extend a GDD, map the game's systems, or propagate a design change across systems. Do NOT use for the concept or pillars themselves (local-studio-brainstorm) or for breaking an approved GDD into work (local-studio-create-epics).",
-    "version": "c3ffb5ead985",
-    "content_sha256": "c3ffb5ead98548a0ffbf59a1a8141e16bb4f6a1c3a5f01059765b8efe1d29891",
+    "version": "a2343f7961be",
+    "content_sha256": "a2343f7961bef73559348736852c8f938f6c9c3ba4b8c14ad73cab7e99433986",
     "token_cost": {
       "body": 1054,
       "references": 0,
@@ -34,8 +34,78 @@
     "history": [
       {
         "version": "c3ffb5ead98548a0ffbf59a1a8141e16bb4f6a1c3a5f01059765b8efe1d29891",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "a2343f7961bef73559348736852c8f938f6c9c3ba4b8c14ad73cab7e99433986",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "studio-pipeline",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Systems map first. If no map exists, build it before any GDD: every system the concept implies, one line each — name, what it owns, what it consumes from other systems, the pillar…",
+          "Read by section, never whole-file. When revising, load only the sections the change touches.",
+          "Write the GDD in required sections:",
+          "Check cross-system effects before finishing.",
+          "Escalate by domain. Design conflicts → design-authority.",
+          "Small changes take the short path. A tuning change or a single rule clarification is a delta section appended to the GDD with a date, not a rewrite.",
+          "Draft, approval, write, record — the same collaboration order as every studio skill; decisions land in the decision log."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4f841e50dacd2bb613936bce00bd4f489723ac2de6aa790728d5181882ed7571",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

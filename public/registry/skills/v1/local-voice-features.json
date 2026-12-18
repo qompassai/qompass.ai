@@ -1,0 +1,109 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-voice-features",
+    "dir_name": "local-voice-features",
+    "home": "custom-skills",
+    "description": "Add voice features to an estate app or surface — dictation (speech-to-text), read-aloud (text-to-speech), voice notes, and voice mode — on estate routes, local first. Route table: whisper STT for dictation and transcription, Kokoro and Phonon for utility read-aloud, Qwen3-TTS through torori for locked character voices (Aria discipline), the spoken-audio surface for conversational voice notes. The Grok realtime leg from the source plugin is carried as a designed, unverified route — the estate holds no xAI API key of record — and realtime duplex, streaming STT, and diarization are named gaps, never back-filled with a paid signup. Adapted from grok-voice (MIT) with the hosted xAI APIs replaced by local serving. Use when adding dictation, transcription, read-aloud, narration, or voice output, or when choosing a voice route. Trigger keywords: dictation, transcribe, STT, read aloud, TTS, voice mode, narration, voice route.",
+    "version": "2d7b1e7a1d1f",
+    "content_sha256": "2d7b1e7a1d1f35ae6627551066fb8978c0c4c49a584cfed9babacacebba22265",
+    "token_cost": {
+      "body": 3244,
+      "references": 0,
+      "total": 3244
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "2d7b1e7a1d1f35ae6627551066fb8978c0c4c49a584cfed9babacacebba22265",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "media-generation",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Map the surface. Where the mic button or upload lives, where the text lands (insert at cursor vs replace), and whether the input is a live mic, a recording, or an existing…",
+          "Batch is the default (the source's default too): record or take the file, transcribe whole, insert the text.",
+          "Run the whisper lane per local-chunked-transcription: bounded chunks for long media, resume without restarting.",
+          "Timestamps and subtitles come from whisper's segment/word timing: emit WebVTT/SRT from the same pass when the surface needs captions; do not re-run transcription to get them.",
+          "Interim text while speaking is GAP G-2. If the UX truly needs live captions, say so in the work record as an unmet requirement — do not wire the Grok streaming relay as if it were…",
+          "Diarization is GAP G-3. For meeting-shaped input, the estate answer today is one transcript, speakers unseparated; offer the meeting_follow_up skill's structure on top of the…",
+          "Smoke: transcribe a short known recording; check the text against the source by eye, check timestamps land inside the audio, and confirm no audio or transcript left the estate."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "882e8d098851d642f55a1a8889461df488ab4bdb29c69a77e9d2d7bb6cffbbf3",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Provenance: adapted 2026-12-17 from grok-voice (Eric Zakariasson, MIT, cursor/plugins) under the Owner's ruling of the same day.",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 6,
+            "at": "SKILL.md:11",
+            "text": "unverified route — the estate holds no xAI API key of record — and"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 10,
+          "fail": 1,
+          "skip": 0,
+          "failed": [
+            "links-resolve"
+          ]
+        },
+        "review": {
+          "date": "2026-12-17",
+          "skill_md_sha256": "882e8d098851d642f55a1a8889461df488ab4bdb29c69a77e9d2d7bb6cffbbf3",
+          "verdict": "Updated and read against its source. Not tested with an agent, so it has no rating."
+        },
+        "status": "reviewed"
+      },
+      "demo": {
+        "none": "Its result is generated media. Nothing was generated for this page."
+      }
+    }
+  }
+}

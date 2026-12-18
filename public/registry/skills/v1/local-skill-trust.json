@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-skill-trust",
     "dir_name": "local-skill-trust",
     "home": "custom-skills",
     "description": "Record and use skill outcome evidence: verification-strength labels, maturity tiers with Wilson-interval trust, and outcome-ranked skill retrieval (D-1068, from the Zep Agent Skills adaptation pass). Use when finishing a task that used a skill (record the outcome), when choosing between candidate skills (re-rank by verified outcomes), when a learned skill is admitted or promoted (set its evidence block), or when auditing whether frontmatter maturity still matches the recorded evidence.",
-    "version": "d9300ee50d06",
-    "content_sha256": "d9300ee50d062c15326d5e2a1b3c8bc03a2dfb79bf5a327369b8a9fe0e50caa2",
+    "version": "e1b3582f22b2",
+    "content_sha256": "e1b3582f22b26a0bee589bd5d9d3d1ba52493d51b14c43d9be46cd360c384416",
     "token_cost": {
       "body": 1629,
       "references": 8618,
@@ -33,17 +33,76 @@
     },
     "history": [
       {
-        "version": "88b12875ee66de58feb4adaa9bfc62b915c89a3a8b9eaa37a899af404ff81ab5",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "c210c498c9d6d7bf2a5e1c82577ec032061dae7245f4ca20370a3e9009082576",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "d9300ee50d062c15326d5e2a1b3c8bc03a2dfb79bf5a327369b8a9fe0e50caa2",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "e1b3582f22b26a0bee589bd5d9d3d1ba52493d51b14c43d9be46cd360c384416",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "agent-ops",
+        "secondary": [
+          "process-craft"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "After using a skill on a task, the finishing agent records the outcome before reporting done: skill-trust.py record --skill id --outcome o --verification v --family task-id…",
+          "When choosing between skills, run muse.skill_search as usual, save the candidate names in order to a JSON file ([{\"name\": \"...\"}] — or include numeric \"lexical\" scores if a future…",
+          "Weekly, the two-pass skill-review cycle (Pax-owned cron skill-two-pass-review, shape in references/TWO-PASS-REVIEW.md) runs skill-trust.py audit: it compares each declared…",
+          "At admission of a new skill, set its evidence block from the candidate record: strength from the admission evidence's verifier, supporting-families from the log, maturity…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "25cbda69f662d24d7b267e4629698d95a0e59542865dc6c5f9e889d871167eb5",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 6,
+          "fail": 4,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "record-reference",
+            "dependency-manifest"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its script needs a file that isn't shipped with the skill or installed on the recording machine."
+      }
+    }
   }
 }

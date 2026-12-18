@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-weather-systems",
+    "dir_name": "local-weather-systems",
+    "home": "custom-skills",
+    "description": "Treat weather as a deterministic state system, not a pile of effects: a frustum-anchored rain volume, a storm that is the same rain leaned and driven harder, lightning on its own light with thunder scheduled by distance, snow that blows into blizzards and settles into ground cover, wet ground as a ground-state consequence, and seamless looping ambience. Trigger when a scene needs clear, rain, storm, or snow as a named state a viewer or a title can turn — or when weather is being added as separate one-off effects that share nothing.",
+    "version": "750a4142564e",
+    "content_sha256": "750a4142564e36f3b5a6508c4f53c09bdac8372e70582aefea506178712e57f4",
+    "token_cost": {
+      "body": 4105,
+      "references": 0,
+      "total": 4105
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "750a4142564e36f3b5a6508c4f53c09bdac8372e70582aefea506178712e57f4",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "One system, parameter state. Rain, storm, and blizzard are parameter positions of a single precipitation system. A second system for any of them is a defect, not an optimisation.",
+          "Deterministic by construction (frozen-spec, D-1397).",
+          "Parameters are data for other surfaces. ambient-life and environments consume the record; they do not fork it.",
+          "Allocate the worst case once. Density is always a draw range over a pre-allocated pool. State changes never allocate.",
+          "Slow variables are state, not effects. Snow pack, ground wetness, and puddle level persist across state changes and decay on their own timers.",
+          "Lightning stays in its OE-1b bounded form (Mechanism 4): slow, smooth-decaying, intensity-capped, widely spaced. No strobing, in any surface, under any state.",
+          "Relight on change, not on frame. The gated-refresh rule (Mechanism 8) is part of the system, not a later optimisation.",
+          "Reduced motion and quiet apply. A global weather-scale factor can still precipitation and ambience without changing the record's named state; the ground-state consequences (wet…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4be4decd7fc27d7534959d7c710cda53a0aa1c08b263a0a241c6122bc6ae5ef5",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 7,
+          "fail": 3,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

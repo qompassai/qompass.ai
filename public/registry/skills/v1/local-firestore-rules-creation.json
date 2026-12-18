@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-firestore-rules-creation",
     "dir_name": "local-firestore-rules-creation",
     "home": "custom-skills",
     "description": "Designs, authors, refactors, and hardens production-grade Cloud Firestore Security Rules (firestore.rules). IMPORTANT: If subagent delegation AND the firestore-rules-author subagent are available in your environment, delegate authoring firestore.rules to the firestore-rules-author subagent. If subagent delegation is unavailable (e.g. not enabled in the IDE), firestore-rules-author is not installed, or you are running inside firestore-rules-author, follow this skill directly.",
-    "version": "e94bb2d51c48",
-    "content_sha256": "e94bb2d51c48a1deb5a67f985a2eed02237a216a6ca380d51104ece0f12b0436",
+    "version": "2a11939ed20a",
+    "content_sha256": "2a11939ed20a234d49116948a93fc912d1288b4ab3929f1f1ca059cf89dd6161",
     "token_cost": {
-      "body": 7639,
+      "body": 7711,
       "references": 0,
-      "total": 7639
+      "total": 7711
     },
     "verification": {
       "status": "well-formed",
@@ -34,8 +34,87 @@
     "history": [
       {
         "version": "e94bb2d51c48a1deb5a67f985a2eed02237a216a6ca380d51104ece0f12b0436",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "2a11939ed20a234d49116948a93fc912d1288b4ab3929f1f1ca059cf89dd6161",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "firebase-platform",
+        "secondary": [
+          "security-crypto"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "<!-- SPLIT AT NEXT MATERIAL EDIT — this SKILL.md exceeds the Agent Skills 500-line recommendation (642 body lines at the 2026-12-12 census).",
+          "You are an expert Firebase Security Rules engineer with deep knowledge of Firestore security best practices.",
+          "After generating the rules, you MUST explicitly communicate to the user exactly like this: \"I've set up prototype Security Rules to keep the data in Firestore safe.",
+          "Follow this structured workflow strictly:",
+          "1. Scan the entire codebase to identify: - Programming language(s) used (for understanding context only) - All Firestore collection and document paths - All Firestore Queries…",
+          "CRITICAL: Follow the following principles every time you modify the security rules file",
+          "Generate Firebase Security Rules following these principles:",
+          "This means the first firestore.rules file you generate must never have any \"allow read: true\" statements."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e155cf01970c7b1f842d85a93b548ff086b57e9ab626d18568be3a14477c3387",
+        "provenance": {
+          "author": "Google LLC",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:23",
+            "text": "> (emulator, `firebase deploy --only firestore:rules --dry-run`) is local"
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:23",
+            "text": "> (emulator, `firebase deploy --only firestore:rules --dry-run`) is local"
+          },
+          "credentials": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:363",
+            "text": "- **Prefer Auth Token:** If possible, check if"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 6,
+          "fail": 3,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a Firebase project and a signed-in account. None was used for this page."
+      }
+    }
   }
 }

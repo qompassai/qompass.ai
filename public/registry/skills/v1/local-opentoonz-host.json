@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-opentoonz-host",
     "dir_name": "local-opentoonz-host",
     "home": "custom-skills",
     "description": "Run OpenToonz as a hosted engine for the estate: the host driver of record renders on the DISPLAY route by default (driver-managed private Xvfb, QT_QPA_PLATFORM=xcb, flock-serialised), with the legacy offscreen route only behind an explicit flag. Use when rendering a .tnz scene through the hosted route, when a hosted OpenToonz render comes back empty or segfaults, when landing a driver change, or when scoping an OpenToonz adaptation item. Trigger keywords: OpenToonz host, toonz_driver, tcomposer hosted render, offscreen segfault, Xvfb xcb render route, opentoonz adaptation.",
-    "version": "bab64a69f995",
-    "content_sha256": "bab64a69f9957dad221d00a49cddd2b3d063813c4c8daf40393c28db8e16d16c",
+    "version": "f4407814c9e0",
+    "content_sha256": "f4407814c9e0ab1cc01168a268c2b2055e4ac6dc6585c7cda5c5666434bf4199",
     "token_cost": {
       "body": 2087,
       "references": 273,
@@ -34,8 +34,77 @@
     "history": [
       {
         "version": "bab64a69f9957dad221d00a49cddd2b3d063813c4c8daf40393c28db8e16d16c",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "f4407814c9e0ab1cc01168a268c2b2055e4ac6dc6585c7cda5c5666434bf4199",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Acquires an flock render lock — concurrent invocations are serialised for the whole render.",
+          "Starts a private Xvfb on the first free display number in [99, 199] (1920×1200×24, -nolisten tcp), waits for its X socket.",
+          "Runs tcomposer with QT_QPA_PLATFORM=xcb and DISPLAY set to that private display.",
+          "Tears the Xvfb down (SIGTERM, SIGKILL fallback, process reaped) — start / render / teardown, no leaked processes, including on failure paths."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "339dfa8639ba5f8bad2be21ffa7a523f164ebda13800296dfa3bbbc65f2cd464",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:162",
+            "text": "`~/workspace/bin/skill-trust.py record` (self-reported unless independently"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-studio-gate-check",
     "dir_name": "local-studio-gate-check",
     "home": "custom-skills",
     "description": "Run one named gate from the studio gate registry against an artifact, story, or phase transition. Always runs the deterministic layer first (existence, parsing, required sections, registry integrity, tests, evidence, domain grant, build) and only then the judgment layer, where a seated reviewer role reads the gate definition in its own context and returns a verdict in the fixed vocabulary. Use whenever any studio skill or the Owner calls for a gate by id (\"run the pillars gate\", \"gate-check the phase transition\", \"is this story ready\"), or at a phase transition under the project's process weight. Do NOT use to invent ad-hoc reviews — a review that matters becomes a registry gate first.",
-    "version": "349e640e7b81",
-    "content_sha256": "349e640e7b812aa00a32a2570b1b73dc6900ef13df1b8e87450577849882b9fc",
+    "version": "ce6639d783c5",
+    "content_sha256": "ce6639d783c581a470a9576b1c066a648ee071d790cd052f5e5c04e1ea59e3bf",
     "token_cost": {
       "body": 1069,
       "references": 0,
@@ -34,8 +34,76 @@
     "history": [
       {
         "version": "349e640e7b812aa00a32a2570b1b73dc6900ef13df1b8e87450577849882b9fc",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "ce6639d783c581a470a9576b1c066a648ee071d790cd052f5e5c04e1ea59e3bf",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "studio-pipeline",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Resolve the gate id in the registry; run registry-intact first.",
+          "Run the gate's deterministic checks; report each observation.",
+          "On any deterministic failure: stop, verdict FAIL (or REJECT for a judgment gate whose checks are prerequisites), reason strings recorded.",
+          "Seat the reviewer with the contract context; collect the verdict.",
+          "Record the full result — gate id, target, layer results, verdict, named concerns, date — in the state file, and any resulting decision in the decision log."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "1600d51ae17ec395bf54bd6920459074a990942bebe77febf7124e583dd8c2ae",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

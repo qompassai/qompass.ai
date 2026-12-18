@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-soql",
     "dir_name": "local-tiger-style-soql",
     "home": "custom-skills",
     "description": "Write or review SOQL queries in the Owner's Tiger Style: safety-first Salesforce Object Query Language standard with declared result contracts, bounded rows, and disciplined bind-variable use. Use when writing, regenerating, refactoring, reviewing, or debugging SOQL - in Apex classes, dynamic queries, .soql files, or sf CLI scripts. Toolchain pairing: no standalone SOQL server exists in the estate - statement completion lives inside apex_ls (the Apex language server), and queries execute through the sf CLI and the org APIs. Covers contract-first query design (projection, cardinality, ordering), governor-limit budgets, selectivity and the Query Plan tool, SOQL injection defence, USER_MODE/SYSTEM_MODE discipline, relationship traversal, and half-adversarial test splits. Trigger keywords: SOQL injection, governor limits, selective query, dynamic SOQL, bind variable, relationship query, aggregate query, keyset pagination, USER_MODE.",
-    "version": "2ba6982953da",
-    "content_sha256": "2ba6982953da1f35931427eef5471743c0bdc8cc7aff103188f215fc50f4450d",
+    "version": "38f9d9fe2c67",
+    "content_sha256": "38f9d9fe2c6747505a054d041fc764a6eae429abaf6c47c1c6cad58928bb2301",
     "token_cost": {
       "body": 1698,
-      "references": 16647,
-      "total": 18345
+      "references": 15586,
+      "total": 17284
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,85 @@
     },
     "history": [
       {
-        "version": "0b75f4a237f1988e768db20c5e9c21bdf6661b4b9f57ae7457387acab379bd1c",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "1d7caeccb690bc404a628de98a7b9d65aab3e679cabae31aa4244593059b593a",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "2ba6982953da1f35931427eef5471743c0bdc8cc7aff103188f215fc50f4450d",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "38f9d9fe2c6747505a054d041fc764a6eae429abaf6c47c1c6cad58928bb2301",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [
+          "salesforce"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the execution surface and version up front: Apex class (its own apiVersion decides which security defaults apply), REST/SOAP query, Bulk API 2.0 query job, or sf data…",
+          "Write the contract before the query text: source object, exact projection, expected cardinality (0, 0..1, 1, or bounded n), ordering (or \"unordered\" said out loud), and the row…",
+          "Bind every value. Static SOQL takes :binds; dynamic SOQL takes a binds map through Database.queryWithBinds plus an access level.",
+          "Bound the rows: a selective filter first, then LIMIT, a query locator, or keyset pagination. Check Limits headroom on any path that can run per-record or in a loop.",
+          "Name the security mode deliberately: WITH USER_MODE (or the API 67.0+ default it names), WITH SYSTEM_MODE only with a written reason.",
+          "Review against the checklist below before calling the query done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "eb5118d7a62924d0914872a4781560a68ad125126cda02c151dfa526bd12e1f5",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:48",
+            "text": "query, Bulk API 2.0 query job, or `sf data query` against a named"
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:48",
+            "text": "query, Bulk API 2.0 query job, or `sf data query` against a named"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
+      }
+    }
   }
 }

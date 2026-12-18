@@ -1,0 +1,109 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-rtic",
+    "dir_name": "local-rtic",
+    "home": "custom-skills",
+    "description": "Work on RTIC 2.4.0 embedded applications in the estate shape: a framework-free, no_std core crate holding the domain store, and a surface crate that alone pins rtic at =2.4.0 (thumbv7-backend), owns the #[rtic::app] module for the book's lm3s6965 device class, and shares the core store as an RTIC resource between producer/consumer tasks using the documented .lock() pattern. Covers the core types and entry points (app, shared/local resources, Mutex, pend, spawn), the SRP model, the error model, the full feature graph (one backend feature, none by default), and checked procedures for creating an embedded app from the ardor scaffold / wannier cell, adding a task, and upgrading the pinned version. Use when writing or reviewing an RTIC app, a #[task], a shared resource, or an embedded build gate. Trigger keywords: rtic, #[rtic::app], SRP, shared resource, Mutex lock, dispatcher, lm3s6965, thumbv7m-none-eabi, embedded-task.",
+    "version": "3ad3eb1eb549",
+    "content_sha256": "3ad3eb1eb5490cb52a5ca6bf7636f9056a52931d800c610602e51f657f81037c",
+    "token_cost": {
+      "body": 2505,
+      "references": 2933,
+      "total": 5438
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w4-rtic-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "3ad3eb1eb5490cb52a5ca6bf7636f9056a52931d800c610602e51f657f81037c",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Add the embedded target to the pinned toolchain: rustup target add thumbv7m-none-eabi --toolchain nightly-2026-09-25.",
+          "State the domain in the core crate first (types, validation, bounded store, typed errors) with its tests; the core must build and test with no RTIC present: cargo test --locked -p…",
+          "Author the app in the surface: task-logic helpers in the lib, the #[rtic::app] module in main.rs (device, dispatchers, resources, init spawning the first task, producer/consumer…",
+          "Run the two-legged gate: host core tests + surface target build; then the QEMU run of the built ELF asserting the semihosting output lines and the success exit."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "56c46b4f0356ec699b11b629efbbcba97bc8006610ee8c9a4e9ed5bd8e2624eb",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 10,
+            "at": "SKILL.md:100",
+            "text": "tests on the host (`cargo test --locked -p <name>-core`); the"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:80",
+            "text": "`rustup target add thumbv7m-none-eabi --toolchain nightly-2026-09-25`)."
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

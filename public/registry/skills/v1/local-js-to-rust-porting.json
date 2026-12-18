@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-js-to-rust-porting",
+    "dir_name": "local-js-to-rust-porting",
+    "home": "custom-skills",
+    "description": "Port JavaScript/TypeScript to Tiger Style Rust, estate shape: fathom census first (analyze_javascript_application/source trees; census_js_bundle/build output; census_combined_app/JS frontend + Python backend); framework semantics from frameworks tracker (incl. Python-combination classes a-e); per-module wannier port (framework-free core + pinned surface crate) via phlow planner/coder/reviewer loop; oracle differential vs original. Idiom mapping; framework mapping (React/Vue/Angular/Svelte/SvelteKit/Next.js/Nuxt, Express-class, htmx/Alpine templates, PyScript/Brython/Transcrypt Python-in-browser); contract checklist; failure modes: silent semantic drift, transliteration without behaviour, dependency substitution without crates.io availability check. Use: porting/rewriting/reviewing such ports (app/frontend/server/Electron) to Rust. Trigger keywords: javascript to rust, typescript to rust, port js, port ts, react rust, node rust, census_js_bundle, oracle differential, wannier cell port.",
+    "version": "db3361ef15e8",
+    "content_sha256": "db3361ef15e8e378eb79b03740fddae1abd7f2fa10e444c5911caff45d6e03c1",
+    "token_cost": {
+      "body": 4251,
+      "references": 4193,
+      "total": 8444
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "porting-skills-20261215",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "db3361ef15e8e378eb79b03740fddae1abd7f2fa10e444c5911caff45d6e03c1",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [
+          "fathom-re"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Source tree present: analyze_javascript_application (per-module imports/exports, the module graph, Electron IPC where present).",
+          "Only build output present: census_js_bundle over the output directory — file inventory (path, kind, bytes, SHA-256); entry points from HTML script/modulepreload references and the…",
+          "Python backend + JS frontend: also census_combined_app; its seam report (template references resolved or named unresolved, shared static manifests checked entry by entry, API…",
+          "Record the census's stated limits in the port record: manifest coverage is the four formats above (an unrecognised JSON manifest is named an unknown, never guessed at); the string…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "48a7a1d1260a61a24c7848251d34721b5772504f1b54bb0092b10bd74069d50a",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Source: estate-original.",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:259",
+            "text": "Full gate in the cell: `cargo build --locked`,"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 7,
+          "fail": 2,
+          "skip": 2,
+          "failed": [
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

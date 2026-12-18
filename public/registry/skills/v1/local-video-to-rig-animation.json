@@ -1,0 +1,107 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-video-to-rig-animation",
+    "dir_name": "local-video-to-rig-animation",
+    "home": "custom-skills",
+    "description": "Turn a reference video into a measured, code-authored animation on an estate Blender rig: measure the reference first (HSV/blob tracking for a distinctive prop, MediaPipe pose for body points, visual grounding for anchors — each validated or rejected with numbers), freeze a hashed motion spec, synthesize joint targets, drive the rig with analytic two-bone IK through a primo broker seat, verify driver FK against Blender's evaluated pose (0.0 m or the round does not count), calibrate composition from projection dumps (numbers govern, never camera intuition), and score the result with the fluidity instruments of record (seco_position position-form + velocity companion + HF share). Use when asked to match, replicate, or author an animation from a reference video or clip. Trigger keywords: match this video, reference video animation, video to rig, motion spec, pose estimation lane, two-bone IK driver, seco_position match.",
+    "version": "950e4f6c0bfd",
+    "content_sha256": "950e4f6c0bfdf8b6eed7806e409c653bbccc70aa2a2c44faf539f8b86a49fa3c",
+    "token_cost": {
+      "body": 1272,
+      "references": 0,
+      "total": 1272
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "blender-prima-arm-anim-20261216",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "self-reported",
+        "supporting-families": "0",
+        "maturity": "unrated"
+      }
+    },
+    "history": [
+      {
+        "version": "950e4f6c0bfdf8b6eed7806e409c653bbccc70aa2a2c44faf539f8b86a49fa3c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Extract frames into the lane, never /tmp (hatch /tmp is a 512 MB tmpfs). 15 fps is enough for spec work; keep a 60 fps montage for cycle-phase checks.",
+          "Measure with the cheapest instrument that can carry the claim, and validate it before trusting it:",
+          "Freeze the spec: canonical JSON (sorted keys, compact separators); freeze hash = sha256 of the canonical form.",
+          "Drive the rig code-first (D-1397): analytic two-bone IK.",
+          "Calibrate composition from projection dumps (world_to_camera_view per joint at anchor times), compared numerically against the reference anchors scaled to the render frame.",
+          "Render QA on the route that works: Eevee on primo WEDGED the NVIDIA driver on 2026-12-16 (SIGKILL-immune process, nvidia-smi hangs; estate history has the same failure).",
+          "Score with the instruments of record: seco_position (znorm, signed peak cross-correlation over ±0.5 s lags, min overlap 16) ported definition-for-definition from the estate gate…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9824d1edb2b620b00e134c8b779b5887b132e5eb0d020d21e568c0ddea39b897",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

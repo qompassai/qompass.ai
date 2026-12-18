@@ -1,0 +1,102 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-vfx-ice",
+    "dir_name": "local-vfx-ice",
+    "home": "custom-skills",
+    "description": "Ice and frost as one visual language for 3D skill effects: frost grown as a real dendritic tree from a seed and baked into a distance field the shader reveals by arrival time, faceted ice spikes ray-traced against their own half-space planes, shattering into convex pieces that tumble and rest, freezing mist marched in banks, and diamond dust. Trigger when authoring frost novas, ice spikes or walls, glacial eruptions, shattering ice, blizzards or frozen ground for an estate title.",
+    "version": "bfe1a6db3de3",
+    "content_sha256": "bfe1a6db3de3610362531075fc446ed616478f8f14d328a25a63385615f954d5",
+    "token_cost": {
+      "body": 1201,
+      "references": 0,
+      "total": 1201
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "bfe1a6db3de3610362531075fc446ed616478f8f14d328a25a63385615f954d5",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Grow the frost field for the scene's ground area from the brief's seed point, direction and reach; bake and inspect the distance field alone before any ice exists.",
+          "Place spikes on the spine; build the obstacle map the mist and snow read.",
+          "Add mist banks, the column, diamond dust; calibrate in the mist-only view.",
+          "Shatter test: every spike's pieces must come to rest on faces.",
+          "Verify growth reads at playing distance: freeze the frost clock at several arrival times and confirm the front is legible in stills."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "d6e7e0c257f6b840ed39dbf5078e773e65ba4e3b504aeb73f086a596e4b9854e",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "MengTo/Skills"
+          ],
+          "basis": "Adapted clean-room from the technique ice-frost-skill-vfx in MengTo/Skills (MIT, © 2026 Meng To, https://github.com/MengTo/Skills).",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 9,
+          "fail": 1,
+          "skip": 1,
+          "failed": [
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

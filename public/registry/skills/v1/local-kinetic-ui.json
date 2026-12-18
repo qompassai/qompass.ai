@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-kinetic-ui",
     "dir_name": "local-kinetic-ui",
     "home": "custom-skills",
     "description": "Give interface text a pulse: typewriter dialogue with punctuation timing, RPG dialogue panels, installer-style progress bars with personality, glitch text, and text-to-particle disintegration. Trigger when the Owner wants UI copy — dialogue, loading screens, announcements, subtitles — to feel like part of the animation, not pasted on top.",
-    "version": "e030aa4a2bf3",
-    "content_sha256": "e030aa4a2bf3540d3fe8f34f66d613a9ecd6668dd03a9d0257f5f8ea168c3935",
+    "version": "262b266acdfb",
+    "content_sha256": "262b266acdfb5763138fba747f373f17326a8e5959714d3ba746efe926eaa22f",
     "token_cost": {
       "body": 2522,
       "references": 31976,
@@ -33,17 +33,80 @@
     },
     "history": [
       {
-        "version": "f75c5df76ac43c43793ae42bb6cad0bbe5d465eedfc0440b7aca71781959dd59",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "5c4f7e3417c75a4bdfa6aa54c5df5a58fd55c843e33999c7fd363671f88ca361",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "e030aa4a2bf3540d3fe8f34f66d613a9ecd6668dd03a9d0257f5f8ea168c3935",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "262b266acdfb5763138fba747f373f17326a8e5959714d3ba746efe926eaa22f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "ui-motion",
+        "secondary": [
+          "animation-grammar"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Readability is the floor. No effect may drop comprehension — test every performance at phone scale, at speed, once.",
+          "Punctuation has timing. A typewriter without comma/period pauses is just a slow label. Encode the pauses.",
+          "One voice per line. Don't stack typewriter + glitch + disintegration on the same copy; pick the performance that fits who's \"speaking.\"",
+          "Stalls must resolve. A 99% stall longer than ~2.5 s stops being charming and starts being a bug report. Cap it.",
+          "Disintegration is punctuation, not decoration. Melt the subtitle at the emotional beat (the run, the reveal) — random melts are noise.",
+          "Never write to a game repo as part of this skill. Deliver technique guidance and sketches; integration is a separate authorized task.",
+          "OE-1b fence — binds in the body and techniques, not only in P5 (D-785)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "46a94c25731b1d1af769c5ad6961cf1ae2bb962039faedae3cb14a441bc9d088",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Clean-room boundary (source is GPL-3): parameters, values and organisation crossed; no code, no graph topology, no font or texture assets.",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "study-marker-where-forbidden",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its test data isn't shipped with the skill, so its script could not run on real input."
+      }
+    }
   }
 }

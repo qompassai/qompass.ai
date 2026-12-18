@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-sf-org-workflows",
     "dir_name": "local-sf-org-workflows",
     "home": "custom-skills",
     "description": "Run Salesforce hands-on work from the terminal with the `sf` CLI against the Owner's orgs — inventory and target the right org, deploy/retrieve metadata in an SFDX project, run Apex tests, query with SOQL, and move data — the loop used to complete Trailhead hands-on challenges in a Trailhead Playground up to (never past) the graded Check Challenge click. Use when the user asks to \"do the hands-on part\", \"deploy this to the playground\", \"run the module challenge in the org\", \"query the org\", or is working a Trailhead module with an org-based unit. Companion to apex-dev (the in-editor Apex loop) and salesforce-trailblazer (the module queue).",
-    "version": "b285b6c01523",
-    "content_sha256": "b285b6c0152335c532585813920a158d4e7eb7917a2cb17bd609353391b7f59b",
+    "version": "a4cbd2c7bf41",
+    "content_sha256": "a4cbd2c7bf415ac04fe4a33af37073c4a70eabd427433f8fa1fac9cae53d4c5d",
     "token_cost": {
       "body": 1455,
       "references": 0,
@@ -33,13 +33,87 @@
     },
     "history": [
       {
-        "version": "6e6b34f58f4e30c9dabef2494d60a9d94670bda958b88660f5a574490aa14115",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "b285b6c0152335c532585813920a158d4e7eb7917a2cb17bd609353391b7f59b",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "b285b6c0152335c532585813920a158d4e7eb7917a2cb17bd609353391b7f59b",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "a4cbd2c7bf415ac04fe4a33af37073c4a70eabd427433f8fa1fac9cae53d4c5d",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "salesforce",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Read the unit's requirements literally. Note every object, field, value, name, and picklist value it demands — challenge checkers match strings exactly, including API names and…",
+          "Build in a project. Work inside an SFDX project (sfdx-project.json at the root; scaffold with sf template generate project -n name only if none exists.",
+          "Author metadata as files, not Setup clicks: custom objects/fields as .object-meta.xml / .field-meta.xml, Apex as .cls + -meta.xml, flows as .flow-meta.xml.",
+          "Deploy to the playground: sf project deploy start -o trailheadPlayground -d force-app (narrow -d to the changed paths for iteration speed).",
+          "Verify org-side — never trust a successful deploy alone:",
+          "Record and park. Update the module status file (~/workspace/salesforce-mcp/trailblazer/MODULE-STATUS.md): what was deployed, the verification evidence, and the exact remaining…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "fa98dfdeda207329afdb293db2912a718169c60ff70d15a48b9f486edfcad119",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 20,
+            "at": "SKILL.md:19",
+            "text": "challenge checks against it. Read-only `sf org list` / describe-level"
+          },
+          "shell": {
+            "found": true,
+            "count": 20,
+            "at": "SKILL.md:19",
+            "text": "challenge checks against it. Read-only `sf org list` / describe-level"
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:39",
+            "text": "which is the Owner's step. Report the exact blocker; do not attempt credential"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
+      }
+    }
   }
 }

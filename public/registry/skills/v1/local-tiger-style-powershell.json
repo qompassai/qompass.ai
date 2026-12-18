@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-powershell",
     "dir_name": "local-tiger-style-powershell",
     "home": "custom-skills",
     "description": "Write or review PowerShell in the Owner's Tiger Style: safety-first PowerShell standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging PowerShell - especially Windows automation, build/release scripts, and cross-platform tooling for the light-show and phlow Windows targets. Toolchain pairing: PowerShell Editor Services for LSP, PSScriptAnalyzer for linting (zero findings), Invoke-Formatter for formatting, the PowerShell Editor Services debug adapter for DAP debugging. Covers contract-first design, strict mode with a Stop error contract, pipeline object discipline, null and unwrapping discipline, bounded jobs and parallel work, native-command exit discipline, and half-adversarial test splits. Trigger keywords: pwsh, Set-StrictMode, ErrorActionPreference, LASTEXITCODE, splatting, pipeline unwrapping, PSScriptAnalyzer, Pester, ShouldProcess. See references/TIGER_STYLE_POWERSHELL.md for the full guide.",
-    "version": "2ba8f869184a",
-    "content_sha256": "2ba8f869184a6c4897b2206b32afd5de27b81525621cbeb763432b53e770ac35",
+    "version": "c4aa77f491d9",
+    "content_sha256": "c4aa77f491d9ec05d1fa37c1c5c3f900b9ada6472e5a26ac37b8c42371c7bffa",
     "token_cost": {
       "body": 1988,
-      "references": 16746,
-      "total": 18734
+      "references": 12338,
+      "total": 14326
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,79 @@
     },
     "history": [
       {
-        "version": "0a2d86252a66fd701aa5650aa29352bc66672013689cc786a745bf949f3a7317",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "2ba8f869184a6c4897b2206b32afd5de27b81525621cbeb763432b53e770ac35",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "2ba8f869184a6c4897b2206b32afd5de27b81525621cbeb763432b53e770ac35",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "c4aa77f491d9ec05d1fa37c1c5c3f900b9ada6472e5a26ac37b8c42371c7bffa",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Target pwsh 7.x (Core edition, 7.6 LTS) by default: declare it in the script header and enforce it with #Requires -Version / #Requires -PSEdition Core.",
+          "Lay the script out top-to-bottom: comment-based help, #Requires, [CmdletBinding()] param(...), Set-StrictMode -Version Latest, $ErrorActionPreference = 'Stop', bound constants…",
+          "Validate external input with explicit guards that throw a terminating error.",
+          "Bound everything with named constants: item counts, file bytes, recursion depth, job and runspace counts, retries, timeouts, captured output.",
+          "Review against the checklist below before calling the code done, with PSScriptAnalyzer at zero findings and the formatter applied."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "caa32e919a72982f80a25e7f885d05a5b081d7d4d6b5879b47a608d0003f4f9d",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:107",
+            "text": "`Invoke-Expression` on untrusted input is banned. Credentials travel as"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

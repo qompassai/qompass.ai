@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-skill-search",
     "dir_name": "local-skill-search",
     "home": "custom-skills",
     "description": "Search the derived skill catalog and NOMINATE candidate skills for a task: the catalog is a sharded artefact generated from the fleet skill census (276 canonical skills), split into SFW and NSFW scopes that are never merged (Bloch law — an NSFW-classified skill never appears in the SFW shard). A search reads a small index plus one to three category shards and returns a ranked nomination list carrying the census's own metadata (name, description, member, side classification, path). This skill nominates only: it never executes, loads, or edits a skill. Zero-dependency Rust tool (skill-catalog). Use when starting a task and the right estate skill is not already known, when several skills are confusable, or when checking whether a capability exists in the fleet at all. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
-    "version": "3048cf2c6c00",
-    "content_sha256": "3048cf2c6c0020886eb29c33783887aa37b403c2ca5b283ffa7908c94a899c55",
+    "version": "79252763bf39",
+    "content_sha256": "79252763bf397bc0165b9a0fa644f0a4e659c3bbc0425cc54d0523ae5a8a07a3",
     "token_cost": {
       "body": 1882,
       "references": 0,
@@ -33,13 +33,86 @@
     },
     "history": [
       {
-        "version": "31357fa85516084bc4de1b7746d382953f721afae0a4089ee718928a37e839af",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "3048cf2c6c0020886eb29c33783887aa37b403c2ca5b283ffa7908c94a899c55",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "3048cf2c6c0020886eb29c33783887aa37b403c2ca5b283ffa7908c94a899c55",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "79252763bf397bc0165b9a0fa644f0a4e659c3bbc0425cc54d0523ae5a8a07a3",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Recall battery (tests/recall_battery.json, fixed): 24 task descriptions — half obvious matches, half near-miss confusable pairs.",
+          "Token cost: estimated tokens (ceil(chars/4)) of everything a search reads (index + shards), measured across the battery.",
+          "Bloch separation: per-scope shard contents equal the census classification's scope sets, with zero overlap.",
+          "Staleness (T2.1): a planted description change is flagged by the desc-hash predicate and an unmodified entry verifies fresh.",
+          "Heads (T2.1): every census skill has a head artefact; the mean head (614 est."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "f9bb8657184f10b3fc33efbcf114bb549e52b118e75904c88fbc5c445867e41d",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 4,
+            "at": "SKILL.md:61",
+            "text": "`cargo build --release`, hatch shells need"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference",
+            "dependency-manifest"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-skill-search.gif",
+        "poster": "local-skill-search.webp",
+        "bytes": 14770,
+        "sha256": "bcfe8082eefacccab05713daee772dcf0008ffb3f8f5eac2315d40a917488ed4",
+        "seconds": 9.6,
+        "recorded": "2026-12-17",
+        "caption": "The skill's search over its own shipped catalogue, SFW scope only.",
+        "network": false
+      }
+    }
   }
 }

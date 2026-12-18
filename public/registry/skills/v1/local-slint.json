@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-slint",
+    "dir_name": "local-slint",
+    "home": "custom-skills",
+    "description": "Work on Slint 1.19.1 user interfaces in the estate shape: Slint is the estate's one game face, and every Slint surface follows the core/surface split — a framework-free deterministic core crate, and a surface crate that alone depends on Slint, pins slint and slint-build at =1.19.1, compiles its .slint window through build.rs, and binds core state to the generated component through properties (core to surface) and callbacks (surface to core). Covers the .slint language essentials, the generated-code Rust API, the build integration, the Royalty-free-2.0 licence duties, and the checked procedures for creating a game shell from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Slint UI, a .slint file, a build.rs using slint-build, or a game shell for torogao, lumen, or any estate title. Trigger keywords: slint, .slint, slint-build, game shell, game face, include_modules, AboutSlint, royalty-free.",
+    "version": "c489886a49df",
+    "content_sha256": "c489886a49dfd8e0c4e7617329e77716fcaa6c424a4ff124a58f4dc4622c2dcf",
+    "token_cost": {
+      "body": 2265,
+      "references": 2287,
+      "total": 4552
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-p1-slint-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "c489886a49dfd8e0c4e7617329e77716fcaa6c424a4ff124a58f4dc4622c2dcf",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the title's game state in the core crate first (states, inputs, the bounded step function) with its tests; the core must build and test with no Slint present: cargo test…",
+          "Author the window in ui/app-window.slint: root properties for every core value the UI shows, one callback per user intent.",
+          "Bind in main.rs: construct core state, construct the generated component, register one on_callback per intent, push initial property values, run().",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9a8df8af73222785d56014cbd90d6f945b0880c03e892bc4a90db0aed2d1c798",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 7,
+            "at": "SKILL.md:99",
+            "text": "test with no Slint present: `cargo test --locked -p <name>-core`."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "study-marker-where-forbidden",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

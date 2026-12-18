@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-cmake",
     "dir_name": "local-tiger-style-cmake",
     "home": "custom-skills",
     "description": "Write or review CMake build definitions in the Owner's Tiger Style: safety-first CMake standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging CMake - especially C/C++ project builds, native dependency wiring, and cross-platform shipping. Toolchain pairing: neocmakelsp for LSP (diagnostics, completions, definitions), cmake-format for formatting, CMake's built-in debugger (cmake --debugger, 3.27+) for DAP script debugging. Covers target-based discipline with usage requirements as contracts, presets as the reproducible entry point, a pinned per-class dependency policy, install/export rules, and half-adversarial build testing. Trigger keywords: CMakeLists, target_link_libraries, FetchContent, CMakePresets, toolchain file, CTest, generator expression, file sets. See references/TIGER_STYLE_CMAKE.md for the full guide.",
-    "version": "06b61079436f",
-    "content_sha256": "06b61079436f8b2c5e7e3fb456334cc0e5e84b9b79aa5dec104ab5de94915741",
+    "version": "3eb8df647c65",
+    "content_sha256": "3eb8df647c65f7b60983fca6f1f96528e9353486dc8aedefa5e23ca1c4de7deb",
     "token_cost": {
       "body": 1593,
-      "references": 20299,
-      "total": 21892
+      "references": 10552,
+      "total": 12145
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,86 @@
     },
     "history": [
       {
-        "version": "3a4a32df85307387cb55081efe04e7e49278b5e290138fcab5daefc630b1e909",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "06b61079436f8b2c5e7e3fb456334cc0e5e84b9b79aa5dec104ab5de94915741",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "06b61079436f8b2c5e7e3fb456334cc0e5e84b9b79aa5dec104ab5de94915741",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "3eb8df647c65f7b60983fca6f1f96528e9353486dc8aedefa5e23ca1c4de7deb",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the floor and policy range (cmake_minimum_required(VERSION 3.25...max)), the generator, and the build types up front — in the presets, not in prose.",
+          "Lay the root listfile out top-to-bottom: minimum required, project(), options, dependencies, add_subdirectory targets, tests, install/export, packaging.",
+          "Validate configuration inputs at configure time with message(FATAL_ERROR) naming the offending value and the legal values.",
+          "Bound everything: explicit source lists (no globbing), a TIMEOUT on every test and execute_process, job pools for parallel memory, and a hash or full-commit pin on every download.",
+          "Review against the checklist below before calling the build done; validate with the guide's recipes (fresh preset configure, full CTest, staged install, consumer find_package…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "be5e29e077cda85ed35bd0dd700057f4ceac99fe24675f7a4f5a4107d46549ff",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:92",
+            "text": "- **Security:** listfiles are code executing with the user's credentials."
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-cmake.gif",
+        "poster": "local-tiger-style-cmake.webp",
+        "bytes": 26085,
+        "sha256": "c13e66bca94cdbde1319ba6bedd70436c65a5d78779a416da597113fbf42c6db",
+        "seconds": 7.7,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

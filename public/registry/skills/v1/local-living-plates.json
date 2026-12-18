@@ -1,0 +1,104 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-living-plates",
+    "dir_name": "local-living-plates",
+    "home": "custom-skills",
+    "description": "Make a painted or pixel background plate live as environments Route E data: an alive table written from the plate before any effect, depth bands with parallax and a breathing camera, rain in three depths, sway-from-anchor strips lifted out of the painting, breathing light shafts, flicker sources, and a light post pass — all consumed by the plate compositor under a fixed-step deterministic update. Trigger when a Route E environment plate needs to feel alive instead of static.",
+    "version": "bf248f4c7c0e",
+    "content_sha256": "bf248f4c7c0eb5d442f4c3ba49c9bf991baf0122c0163500f32e877b75cf9270",
+    "token_cost": {
+      "body": 1441,
+      "references": 0,
+      "total": 1441
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "bf248f4c7c0eb5d442f4c3ba49c9bf991baf0122c0163500f32e877b75cf9270",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "The alive table comes first. Before any effect is written, read the plate and write its alive table as data, in plate pixels (the painting's own coordinates, never the screen's)…",
+          "The ambient-layer parameter record. The plate's ambient layer is one record the compositor consumes:",
+          "Frame order (back to front). Backdrop plate → sky (cloud decks, bolt, glow, masked to sky) → backdrop sway strips → backdrop lights → lightning-lit backdrop → shafts → far water…",
+          "Pixel discipline",
+          "Post (minimal). Bloom from a bright pass plus the emissive layer, a little aberration, cool desaturation, an s-curve, vignette, grain.",
+          "Validation. A future lane proves this procedure by: (a) building one plate's ambient layer from this skill alone, driven by the deterministic step function — capture stills at…",
+          "Provenance. Adapted clean-room from the technique animated-pixel-backgrounds in MengTo/Skills (MIT, © 2026 Meng To, https://github.com/MengTo/Skills), re-derived as environments…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "5560346fb2202ff652ca25c860754f8696655a1163a842599275717bc3508258",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "MengTo/Skills"
+          ],
+          "basis": "Adapted clean-room from the technique animated-pixel-backgrounds in MengTo/Skills (MIT, © 2026 Meng To, https://github.com/MengTo/Skills), re-derived as environments Route E data…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 9,
+          "fail": 1,
+          "skip": 1,
+          "failed": [
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

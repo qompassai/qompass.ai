@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-godot-performance-optimization",
+    "dir_name": "local-godot-performance-optimization",
+    "home": "custom-skills",
+    "description": "The estate performance skill: profile before optimising, name the bottleneck class (CPU logic, physics, draw calls, memory, load hitches), then apply the matching cure — pooling, visibility-gated processing, instanced/batched rendering, staggered expensive queries, simplified collision, worker-thread offload, texture compression. Written for torogao/lumen titles and for judging the performance of decompiled Godot projects under census. Use when a title drops frames, a budget is blown, or an optimisation is proposed. Trigger keywords: profiling, bottleneck, frame budget, object pooling, culling, draw calls, instancing, staggered updates, MultiMesh.",
+    "version": "c9e754324237",
+    "content_sha256": "c9e754324237aae5897615d893934cda7a882d4ef886bb197bd6b3cd03daabc7",
+    "token_cost": {
+      "body": 1049,
+      "references": 0,
+      "total": 1049
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-adaptation-20261216/tranche2-godot",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "c9e754324237aae5897615d893934cda7a882d4ef886bb197bd6b3cd03daabc7",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the budget. Frame time at the target rate, memory ceiling, load-hitch tolerance — numbers, before any measurement.",
+          "Profile the real scene. Use the engine's profiler/monitors on the workload that actually drops frames, not a synthetic best case.",
+          "Name one bottleneck and its evidence. \"Physics broadphase, 6 ms of a 16.6 ms frame, profiler capture attached\" — not \"physics feels slow\".",
+          "Apply the matching cure below. One cure, re-profile, compare.",
+          "Bank the before/after numbers in the task record. An optimisation claim without both numbers is unverified."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "ca5b8bdd4edc1ff25aaf1492d084409d5296965de53718ece7186b8ef8547cd4",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted in the estate's own words from the godot-performance-optimization skill in the primo Godot skills pack (~/.godot/skills on primo, a primo path), reviewed in hatch…",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 6,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

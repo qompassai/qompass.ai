@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-agent-guardrails",
     "dir_name": "local-agent-guardrails",
     "home": "custom-skills",
     "description": "Deterministic pre-execution guard for catastrophic shell commands, built from one ERE denylist of estate incident patterns covering destructive git, recursive deletes of root or home, disk and device writes, credential store reads and exfiltration shapes, self-matching process kills, and fork bombs. The guard fails closed when its patterns file is missing or invalid. Use when asked to guard this command, when asked whether a command is safe to run, when writing worker briefs that include destructive or destructive-adjacent steps, and alongside local-git-wip-guard as its deterministic complement.",
-    "version": "12d5d55ea1c0",
-    "content_sha256": "12d5d55ea1c0651f0b95d0a3139b3fcc41537c0b82ea641e55de163e07333dd7",
+    "version": "723243e8652f",
+    "content_sha256": "723243e8652f771712174ae104537768826d2ae052291105ee677507d7c5ef0c",
     "token_cost": {
       "body": 2977,
       "references": 21668,
@@ -34,8 +34,90 @@
     "history": [
       {
         "version": "12d5d55ea1c0651f0b95d0a3139b3fcc41537c0b82ea641e55de163e07333dd7",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "723243e8652f771712174ae104537768826d2ae052291105ee677507d7c5ef0c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Destructive git — reset --hard, clean with force, checkout/restore discarding paths or ., force-push (including +refspec), branch -D, worktree remove --force.",
+          "Recursive deletes — rm recursive against /, /, ~ / $HOME and one level below them, absolute ~ at the same depths, top-level system dirs, bare , .",
+          "Disk and device writes — dd of=/dev/block device, mkfs, wipefs/shred on devices, redirection into a device.",
+          "Credential access and exfiltration shapes — pass show (agents never read the store; the standing rule is degrade to \"secret unavailable\"), reads/copies of .password-store, .ssh…",
+          "Process traps — pgrep/pkill -f (the primo self-match trap: a waiter whose own command line contains the pattern matches itself and can never exit; wait on a PID or a done-file)…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "29ebdfa4f5f3c3fd1a8bb60798a7c113ca6ef3a1c99c71eba75c7d77f2245eed",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:146",
+            "text": "The mechanical half of the 2026-12-08 amendment below."
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:118",
+            "text": "(`python3 -c \"shutil.rmtree(...)\"`), and encoded payloads"
+          },
+          "credentials": {
+            "found": true,
+            "count": 5,
+            "at": "SKILL.md:3",
+            "text": "description: \"Deterministic pre-execution guard for catastrophic shell commands, built from one ERE denylist of estate…"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 6,
+          "fail": 4,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-agent-guardrails.gif",
+        "poster": "local-agent-guardrails.webp",
+        "bytes": 24891,
+        "sha256": "158ea35e16a305455edcf7e20ae59831e2af1b9ff07a67eb73a853e2506ca0f3",
+        "seconds": 13.4,
+        "recorded": "2026-12-17",
+        "caption": "The skill's guard and its test battery.",
+        "network": false
+      }
+    }
   }
 }

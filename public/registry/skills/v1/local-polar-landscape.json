@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-polar-landscape",
+    "dir_name": "local-polar-landscape",
+    "home": "custom-skills",
+    "description": "Environment craft for 3D scene authoring: a landscape that stays quiet behind a subject — a noise heightfield on a polar grid so resolution follows the lens, ground coloured by slope and moisture rather than texture, instanced grass whose wind costs nothing on the CPU, scattered stones from the same height function, a six-stop sky, a star field confined to the reachable band, and time of day as interpolation between full states. Trigger when a scene needs terrain that makes a subject look like it is somewhere.",
+    "version": "61949fccb8b6",
+    "content_sha256": "61949fccb8b697959233369942c69a2ae58ca3074f58e4467224e2efcf6ccdb2",
+    "token_cost": {
+      "body": 1379,
+      "references": 0,
+      "total": 1379
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "61949fccb8b697959233369942c69a2ae58ca3074f58e4467224e2efcf6ccdb2",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "mesh-3d-pipeline",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Ring the camera with a polar grid. Do not build a square heightfield.",
+          "One height function, warped domain. Keep the analytic height function separate from the mesh; grass, stones, fog and anything scattered sample the same function or they float and…",
+          "Colour by what the ground is doing. A tiled ground texture always announces itself.",
+          "Grass: one ribbon, shaped in the vertex stage.",
+          "Stones from the same height function. Scatter with rejection sampling against slope, instance them, and sink them (flattened, translated down) so they read as embedded rather than…",
+          "Sky and stars",
+          "Time of day is interpolation, not a switch.",
+          "Checks before calling it done. Orbit below the horizon (winding); look at the far ring (ridge scaling); switch time of day mid-transition twice (no jumps); check on a high-density…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "a8fca0e67b98b9e46dbfd25562b2271802f8c42cad08724cfb1dfef29ee2879c",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "MengTo/Skills"
+          ],
+          "basis": "Adapted clean-room from the technique threejs-landscape in MengTo/Skills (MIT, © 2026 Meng To, https://github.com/MengTo/Skills), re-derived for the estate's native 3D scene…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 9,
+          "fail": 1,
+          "skip": 1,
+          "failed": [
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page."
+      }
+    }
+  }
+}

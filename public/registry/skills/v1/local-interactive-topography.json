@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-interactive-topography",
+    "dir_name": "local-interactive-topography",
+    "home": "custom-skills",
+    "description": "Dressed data surfaces from one reproducible height field: thin elevation contours (marching-triangles line extraction or the GPU fract-level stroke) and a raised relief view shaded from the SAME heights, so plan and relief can never disagree; localised highlight within a soft radius; and a press-triggered seismic wave — a distance-timed impulse front over seeded grains that advance, crest, recoil and settle back to their exact rest positions. Use for map-like surfaces, timeline atlases, topographic backdrops, museum / briefing surfaces in 3D scene authoring, or any scene that shows terrain as data. Trigger keywords: topography, contours, isolines, relief map, height field, seismic wave, dressed data surface.",
+    "version": "3ea339aef739",
+    "content_sha256": "3ea339aef7390580f63d8378984d911a3527570ac63ccf0d93c6195d883d2b54",
+    "token_cost": {
+      "body": 1284,
+      "references": 0,
+      "total": 1284
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "mengto-adapt-cluster-a-20261215",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "3ea339aef7390580f63d8378984d911a3527570ac63ccf0d93c6195d883d2b54",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "mesh-3d-pipeline",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Provenance. Adapted clean-room from MengTo's interactive-topography (MengTo/ Skills, MIT, © 2026 Meng To; census of record ~/workspace/mengto-census-lane-20261215/CENSUS.md, 3d…",
+          "The mechanism. One height field, three readings.",
+          "Contours. Two equivalent constructions; pick per surface:",
+          "The two views",
+          "The seismic wave. On a trigger (press in the source; an authored event in estate form): capture the origin in normalised surface coordinates; set the maximum radius to the…",
+          "Rules, each with the failure it prevents",
+          "Validation note (the gate a future lane runs).",
+          "Borders. This skill dresses data surfaces — maps, atlases, relief."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "b63af302a84dd6236f3c1ca773fb9b09aeb1d4c0523720579bc0447f4b164d6f",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted clean-room from MengTo's interactive-topography (MengTo/ Skills, MIT, © 2026 Meng To; census of record ~/workspace/mengto-census-lane-20261215/CENSUS.md, 3d category…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 7,
+          "fail": 3,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page."
+      }
+    }
+  }
+}

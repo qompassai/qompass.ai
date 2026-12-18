@@ -1,0 +1,103 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-particle-dissolve",
+    "dir_name": "local-particle-dissolve",
+    "home": "custom-skills",
+    "description": "A surface breaks into grains around a brush point and reassembles when the brush leaves: area-weighted surface sampling (cumulative area table, barycentric placement, stable per-grain seeds) and ONE erosion function evaluated at rest positions, shared by the solid pass and the point pass, so the solid clips and the grains fade over the same threshold; picking always against the intact mesh. Estate form replaces the pointer with the engine's picking (cursor, gaze, timeline driver) and the live loop with a frozen exposure parameter. Use for inspect/specimen surfaces in 3D scene authoring, reveal and examination interactions, or any surface that should shed and regrow material. Trigger keywords: particle dissolve, surface sampling, erosion function, grains, specimen inspect, brush dissolve.",
+    "version": "20fb589235af",
+    "content_sha256": "20fb589235aff5ed26eb9bd9388568eb326512af28cfd9a18b61e9f07d45f830",
+    "token_cost": {
+      "body": 1411,
+      "references": 0,
+      "total": 1411
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "mengto-adapt-cluster-a-20261215",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "20fb589235aff5ed26eb9bd9388568eb326512af28cfd9a18b61e9f07d45f830",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Provenance. Adapted clean-room from MengTo's hover-particle-dissolve (MengTo/ Skills, MIT, © 2026 Meng To; census of record ~/workspace/mengto-census-lane-20261215/CENSUS.md, 3d…",
+          "The mechanism. Two ideas carry the whole effect:",
+          "Estate form",
+          "Rules, each with the failure it prevents",
+          "Validation note (the gate a future lane runs).",
+          "Borders. The sampling half (area-weighted, seeded) is reusable far beyond this effect — scattering, stipple, specimen coverage — but those are their own commissions; this skill…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "6360fee22a7f9a4882710c65716e794128d18b4eadaa6de6366bbd57912e1fda",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted clean-room from MengTo's hover-particle-dissolve (MengTo/ Skills, MIT, © 2026 Meng To; census of record ~/workspace/mengto-census-lane-20261215/CENSUS.md, 3d category…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 7,
+          "fail": 3,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

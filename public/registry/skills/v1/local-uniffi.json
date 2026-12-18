@@ -1,0 +1,104 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-uniffi",
+    "dir_name": "local-uniffi",
+    "home": "custom-skills",
+    "description": "Work on UniFFI 0.33.0 bindings in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins uniffi at =0.33.0, owns the proc-macro FFI surface (setup_scaffolding!, #[uniffi::export], Record/Error/Object derives), builds as a cdylib, and generates foreign-language bindings with the documented uniffi-bindgen library-mode route (Python is the language of record). Covers the proc-macro model, the feature graph (default features + cli only for bindgen), the error model, and checked procedures for creating a bindings crate from the ardor scaffold / wannier cell, adding an exported unit, and upgrading the pinned version. Use when writing or reviewing a UniFFI surface, an exported function/object, or a generated binding. Trigger keywords: uniffi, setup_scaffolding, uniffi::export, uniffi-bindgen, FFI bindings, cdylib, bindings.",
+    "version": "45e7abc5a0a4",
+    "content_sha256": "45e7abc5a0a40ab2a1e172003da8a778d4055a66ec977d78fcca593b6d96630e",
+    "token_cost": {
+      "body": 2679,
+      "references": 2340,
+      "total": 5019
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w3-uniffi-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "45e7abc5a0a40ab2a1e172003da8a778d4055a66ec977d78fcca593b6d96630e",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the domain in the core crate first (types, validation, bounded store, typed errors) with its tests; the core must build and test with no UniFFI present: cargo test --locked…",
+          "Mirror the domain at the surface: a Record per returned struct, an Error-derive mirror per error enum, one Object per stateful service; translate with From impls at the boundary…",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates, then the bindgen gate (below)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4f897869d9f18b7a5d74a3f88b9a6f562969cd10b02a05c839d06986ad39d293",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 8,
+            "at": "SKILL.md:108",
+            "text": "`cargo test --locked -p <name>-core`."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

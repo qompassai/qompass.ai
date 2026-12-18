@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-python-to-rust-porting",
+    "dir_name": "local-python-to-rust-porting",
+    "home": "custom-skills",
+    "description": "Port a Python app to Tiger Style Rust, estate shape: fathom census first (census_python_app / census_combined_app — .pyc inventory, module graph, distribution metadata, entry points, Flask/FastAPI/Django route literals); framework semantics from Python frameworks tracker; per-module port into wannier cell (framework-free core + pinned surface crate, edition 2024, workspace.package inheritance) via phlow planner/coder/reviewer loop; oracle differential vs original. Python idiom mapping; framework mapping (Flask, FastAPI, Django, Celery, Click/Typer, Pydantic, SQLAlchemy, pytest); Tiger Style contract checklist; failure modes: silent semantic drift, transliteration without behaviour, dependency substitution without crates.io availability check. Use: porting/rewriting/reviewing such a port (app, service, CLI, library) to Rust. Trigger keywords: python to rust, port python, flask rust, fastapi rust, django rust, census_python_app, oracle differential, wannier cell port.",
+    "version": "d9eb3d44282b",
+    "content_sha256": "d9eb3d44282bae49a293b3db8b402974643e83dfb17103a5c48f2e4bd1175e24",
+    "token_cost": {
+      "body": 3862,
+      "references": 3588,
+      "total": 7450
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "porting-skills-20261215",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "d9eb3d44282bae49a293b3db8b402974643e83dfb17103a5c48f2e4bd1175e24",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [
+          "fathom-re"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "census_python_app over the application root.",
+          "inspect_python_artifact for any single artefact the tree census flags (a lone .pyc with no source sibling, a PyInstaller archive — CArchive + PYZ census).",
+          "If the app ships a built JS frontend, also run census_combined_app and follow local-js-to-rust-porting for the frontend; the combined census's seam report (template references…",
+          "Record the census's stated limits in the port record, because they bound what the census can prove: import and route scans are lexical — computed imports, dynamically registered…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9f1039aa844b28ba7f30ed7c69dd8fcbad210b1c0663c6b69ce015bbc0b60eff",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Source: estate-original.",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 4,
+            "at": "SKILL.md:81",
+            "text": "dual-surface app), never from a blank `cargo new` layout; the"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 7,
+          "fail": 2,
+          "skip": 2,
+          "failed": [
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

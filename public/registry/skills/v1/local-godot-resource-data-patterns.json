@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-godot-resource-data-patterns",
+    "dir_name": "local-godot-resource-data-patterns",
+    "home": "custom-skills",
+    "description": "Read and lower Godot Resource data in estate terms: shared (flyweight) definitions versus per-instance copies, local-to-scene duplication, nested resource serialisation in .tres files, typed collections, and the string-ID / path discipline that census_godot_project surfaces and the estate-scene-spec/1 lowering must preserve. Use when reading a studied Godot project's data, designing data containers for an ardor title, or deciding whether a value is a shared definition, a copy, or runtime-only state. Trigger keywords: Resource, RefCounted, .tres, local_to_scene, duplicate, flyweight, nested resource, item database.",
+    "version": "92ae506b9d1f",
+    "content_sha256": "92ae506b9d1f614cb1404dea79c34dc57ef25cff00173093ccf1970629e8ba58",
+    "token_cost": {
+      "body": 1151,
+      "references": 0,
+      "total": 1151
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-adaptation-20261216/tranche2-godot",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "92ae506b9d1f614cb1404dea79c34dc57ef25cff00173093ccf1970629e8ba58",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Census first (fathom census_godot_project); list resource files, their classes, and their external references before reading bodies.",
+          "Build the sharing graph: which resources are referenced more than once, and which carry a local-to-scene flag.",
+          "For each multi-referenced resource, decide: shared definition (flyweight — one estate record, referenced) or template for copies (one definition record plus per-instance state…",
+          "Record absent fields as defaults, not gaps.",
+          "Report cycles, untyped collections, and per-frame values stored in resources as findings with file paths."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e4cb42c3991ece659df7c7775771af40dce324f412706285dbb550474f038934",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted in the estate's own words from the godot-resource-data-patterns skill in the primo Godot skills pack (~/.godot/skills on primo, a primo path), reviewed in hatch…",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 6,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

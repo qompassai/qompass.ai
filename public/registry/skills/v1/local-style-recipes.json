@@ -1,0 +1,113 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-style-recipes",
+    "dir_name": "local-style-recipes",
+    "home": "custom-skills",
+    "description": "Finds, shows, and adapts a proven look from the estate style library when a user asks for a style recipe, a look recipe, or a style library entry, when a torogao-motion-clip or lumen style needs a proven starting look, or when a user says find a look for a scene, beat, or render.",
+    "version": "e3f88e596cd9",
+    "content_sha256": "e3f88e596cd9524ab4299b5d6e8f22ad1af4631638e7835bea00199826a04e5b",
+    "token_cost": {
+      "body": 808,
+      "references": 1066,
+      "total": 1874
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "e3f88e596cd9524ab4299b5d6e8f22ad1af4631638e7835bea00199826a04e5b",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "ui-motion",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Suggest at most three candidates from find; the Owner picks one.",
+          "Adapt under the recipe's keep/change contract — entry.keep sites do not change, entry.change sites are the expected edit surface, entry.shared helpers are ridden on, not forked.",
+          "Test the hardest beat in motion first, at the recipe's stated timing, before polishing easy beats.",
+          "Render the adapted look.",
+          "Review independently: run the recipe's named check, and render the bypass variant — if the bypass is indistinguishable from the adapted look, the signature did not survive and the…",
+          "Hand over the playable artefact plus the editable spec (the extracted recipe, updated if the adaptation proved a new variant worth banking as its own recipe)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0966efadc98ff1bd89f506c5c896435b5e712fcc9d5e86d3c2b9b3464fef45b4",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 6,
+            "at": "SKILL.md:49",
+            "text": "python3 scripts/style_recipes.py find \"wet night streets\" # ≤3 candidates"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 6,
+          "fail": 3,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-style-recipes.gif",
+        "poster": "local-style-recipes.webp",
+        "bytes": 12444,
+        "sha256": "3e1c6b14844463f95145c958e0fe566dbd47813dbffae6fa022531b37a23ad02",
+        "seconds": 4.5,
+        "recorded": "2026-12-17",
+        "caption": "The skill's lookup tool.",
+        "network": false
+      }
+    }
+  }
+}

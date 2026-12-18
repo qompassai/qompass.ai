@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-fathom",
     "dir_name": "local-fathom",
     "home": "custom-skills",
-    "description": "Drive fathom, the estate's reverse-engineering MCP server, from its /opt install: profile-based tool surfaces (core 15 tools by default; apple/art/games/ghidra/js/managed/media/observe/web packs; full = 272 tools), the folded-in model-intake gates (scan_gguf_artifact, scan_model_artifact), and the handshake discipline for its modern-era-only rmcp face. Use when a lane needs fathom's census, extraction, disassembly, or intake-scan tools, or needs to know which profile a surface lives in. Trigger keywords: fathom, fathom serve, --profile, scan_gguf_artifact, scan_model_artifact, tools/list census.",
-    "version": "815ae94c2f5e",
-    "content_sha256": "815ae94c2f5ee284c6896887956025a71005826d4506c3e7e5e012c7451bb11a",
+    "description": "Drive fathom, the estate's reverse-engineering MCP server, from its /opt install: profile-based tool surfaces (core 17 tools by default; apple/art/games/ghidra/js/managed/media/observe/web packs; full = 292 tools), the folded-in model-intake gates (scan_gguf_artifact, scan_model_artifact), and the handshake discipline for its modern-era-only rmcp face. Use when a lane needs fathom's census, extraction, disassembly, or intake-scan tools, or needs to know which profile a surface lives in. Trigger keywords: fathom, fathom serve, --profile, scan_gguf_artifact, scan_model_artifact, tools/list census.",
+    "version": "0af94fa18a42",
+    "content_sha256": "0af94fa18a427b7fd121f04be374312477360a42712cd1f1db29dada9c1220d6",
     "token_cost": {
-      "body": 900,
+      "body": 1192,
       "references": 0,
-      "total": 900
+      "total": 1192
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,79 @@
     },
     "history": [
       {
-        "version": "9e07f446a3b645f0f9db6fb06f5723697e02889fc44fcbdb3862ea3025452980",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "815ae94c2f5ee284c6896887956025a71005826d4506c3e7e5e012c7451bb11a",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "815ae94c2f5ee284c6896887956025a71005826d4506c3e7e5e012c7451bb11a",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "0af94fa18a427b7fd121f04be374312477360a42712cd1f1db29dada9c1220d6",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [
+          "fathom-re"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Install of record (/opt) — 2026-12-10",
+          "Surface — verified 2026-12-08 from the /opt binary.",
+          "Surface — refreshed 2026-12-10 (supersedes the counts above).",
+          "Handshake discipline. Modern era only. Open with initialize at protocolVersion 2026-07-28 carrying the _meta protocol fields; the server answers with the era-guard error object…",
+          "Surface — refreshed 2026-12-16 (supersedes the counts above).",
+          "Adjacent skills. local-fathom-dyn-census (the gdb dynamic-census lane) and local-fathom-game-extract (game extraction) are procedure skills that run on top of this surface; this…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "8214007dc549584c8856b2095abf1f06c8419669a31a1e6985f751907ef8becc",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."
+      }
+    }
   }
 }

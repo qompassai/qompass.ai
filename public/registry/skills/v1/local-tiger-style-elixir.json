@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-elixir",
     "dir_name": "local-tiger-style-elixir",
     "home": "custom-skills",
     "description": "Write or review Elixir code in the Owner's Tiger Style: safety-first Elixir standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Elixir - especially services, OTP processes, and data pipelines on the BEAM. Toolchain pairing: ElixirLS for LSP, mix format for formatting (Diver's mix_format adapter), Credo as the catalogued linter (run as the mix credo project task; no standalone binary), and the ElixirLS debug adapter for DAP. Covers contract-first design with {:ok, _}/{:error, _} results, pattern-match validation, atom-exhaustion discipline, bounded process and message work, supervision as a failure contract, and half-adversarial test splits. Trigger keywords: Elixir, OTP, GenServer, supervision, pattern matching, pipe, mix format, Credo, atom exhaustion. See references/TIGER_STYLE_ELIXIR.md for the full guide.",
-    "version": "2831ba967994",
-    "content_sha256": "2831ba96799409f5b3799fa3654bdf9f336629d08ca1cac6cfc9cc1393a1f0ff",
+    "version": "a8d1bca871e8",
+    "content_sha256": "a8d1bca871e869a1331657ba7fca92006322af438a001d4355bfce9e387a01a8",
     "token_cost": {
       "body": 1400,
-      "references": 10820,
-      "total": 12220
+      "references": 6782,
+      "total": 8182
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "eb9e6baaeee836ec2a354f18b8bcb9cf77abbdae14cc0fd7cd388881ae9aca4e",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "2831ba96799409f5b3799fa3654bdf9f336629d08ca1cac6cfc9cc1393a1f0ff",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "2831ba96799409f5b3799fa3654bdf9f336629d08ca1cac6cfc9cc1393a1f0ff",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "a8d1bca871e869a1331657ba7fca92006322af438a001d4355bfce9e387a01a8",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the runtime up front: Elixir and OTP versions (reference: Elixir 1.20.4 on OTP 29) and the project shape — a Mix project, or a bare script that this guide will push you to…",
+          "Lay the code out top-to-bottom: @moduledoc carrying the contract, types and specs, public functions, private helpers.",
+          "Validate external input where it enters — function heads with guards and explicit matches, returning {:error, reason}.",
+          "Bound everything with named module attributes: item counts, byte sizes, message rates, queue depths, timeouts on every call.",
+          "Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "da76c42299b7e97dbf87f86834afebbf0c84fa243fb507ec90bd618cdbd15ec1",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-elixir.gif",
+        "poster": "local-tiger-style-elixir.webp",
+        "bytes": 20550,
+        "sha256": "6ded2a613e0ba8aba7010e80d70c991a4d53bc6c92373b854c9d171e0c3f8987",
+        "seconds": 8.5,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

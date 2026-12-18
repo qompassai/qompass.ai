@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-godot",
     "dir_name": "local-tiger-style-godot",
     "home": "custom-skills",
     "description": "Drive Godot from the CLI and GDScript in the Owner's Tiger Style: headless imports, exports and tool scripts with explicit contracts, exact exit-code discipline (runtime errors can hang, not fail), named deterministic converters, blend-shape/skeleton discipline measured against FACIAL-RIGGING.md, static-only RE rules for studied Godot games, and version guards. Use when working with Godot projects, project.godot, .tscn/.tres files, GDScript tool scripts, .pck packs, studied-game Godot assets, or the diver Godot LSP/DAP wiring. See references/TIGER_STYLE_GODOT.md for the full guide and references/godot-cli.md and references/godot-gdscript-api.md for the flag and API tables.",
-    "version": "f7ff0d444f43",
-    "content_sha256": "f7ff0d444f4333363914b6608b81e600d5bea3536f30bea56f6e11e4d4f3e59f",
+    "version": "dc32a1a88cee",
+    "content_sha256": "dc32a1a88ceeaa4012c72ef6a5ab3efc208655e28e15cd13048f9c38a4ddfd53",
     "token_cost": {
       "body": 3225,
-      "references": 21153,
-      "total": 24378
+      "references": 21109,
+      "total": 24334
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,89 @@
     },
     "history": [
       {
-        "version": "c76409678eba5324760492ce2794286619eaa268c8f914c79783c9d2279398bc",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "f7ff0d444f4333363914b6608b81e600d5bea3536f30bea56f6e11e4d4f3e59f",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f7ff0d444f4333363914b6608b81e600d5bea3536f30bea56f6e11e4d4f3e59f",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "dc32a1a88ceeaa4012c72ef6a5ab3efc208655e28e15cd13048f9c38a4ddfd53",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [
+          "game-engines-makers"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Detect the binary and probe it. Never assume godot is installed, on PATH, or the right version.",
+          "Classify the job with the CLI census (full guide). If the job is GUI-ONLY, hand it to the Owner. Agents never click through it.",
+          "Prefer direct CLI flags when they cover the job (--import, --check-only, --export-pack, the dumps). Reach for --script only when structure-level work is required.",
+          "Work on a scratch copy of the project. Any Godot pass writes into the project (.godot/, .gd.uid sidecars) — a look is never read-only.",
+          "Run everything headless under timeout, in an argv array. Check the exit code and the OK job sentinel and stderr for SCRIPT ERROR/ERROR: lines. All three, every time.",
+          "Verify outputs after a zero exit: every promised output exists with the promised shape (census, dimensions, hashes).",
+          "Append the run record (full guide → Agent use) to the task report."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "21016530fd2d28f187c385937eccaf59537b975bd00535eb0a8dcbf5fc383374",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:32",
+            "text": "Version basis: **Godot 4.7.2.stable** (Arch package `godot 4.7.2-2`,"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-godot.gif",
+        "poster": "local-tiger-style-godot.webp",
+        "bytes": 14839,
+        "sha256": "8985662ec56cb0927374d9703fd3560d7509c19e2d8fc46f72cb11969ef9716c",
+        "seconds": 7.6,
+        "recorded": "2026-12-17",
+        "caption": "A Godot project opened headless and its scene tree asserted from a script.",
+        "network": false
+      }
+    }
   }
 }

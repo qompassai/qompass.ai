@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-media-qa-gate",
     "dir_name": "local-media-qa-gate",
     "home": "custom-skills",
     "description": "Run the estate's deterministic media-QA gate over finished audio, video or still files before delivery: loudness against named presets (podcast/youtube/ebu/…), true peak, loudness range, dead air, clipping, truncation, missing/silent track, black frames, frozen frames, stream alignment, caption↔audio offset, narration pace, presenter-name check, format and audio-format conformance, blank-still detection, and a conservative lip-sync correlation check. Per-check PASS/FAIL/SKIP with measured values, fail-closed (an unprobable file fails; a run that measured nothing exits non-zero). Fully local: ffmpeg/ffprobe + stdlib Python, no network, no API keys. Use when a podcast episode, trailer, img2video clip, festival audio file or verdict-pack media is about to ship, or when asked to QA, check or validate a media file's levels, silence, captions, sync or format.",
-    "version": "06e40c7199ea",
-    "content_sha256": "06e40c7199ea9a052570fd5c73565f0ecd32ac622574f536b4ad7bf4d23d237b",
+    "version": "1db4c93f050b",
+    "content_sha256": "1db4c93f050bf54118c8291f9817d7ebd222ef84427f55aeb58404af2f55b82e",
     "token_cost": {
       "body": 1205,
       "references": 1698,
@@ -34,8 +34,88 @@
     "history": [
       {
         "version": "06e40c7199ea9a052570fd5c73565f0ecd32ac622574f536b4ad7bf4d23d237b",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "1db4c93f050bf54118c8291f9817d7ebd222ef84427f55aeb58404af2f55b82e",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Pick the preset for the destination, not a magic LUFS number: podcast (−16 ±1, −1 dBTP), youtube (−14 ±1, −1 dBTP), ebu (−23 ±1), web (−16 ±2, no peak ceiling — the default), sfx…",
+          "Run the gate, resolved relative to this SKILL.md. It runs where ffmpeg and the media are — on primo for estate media:",
+          "Read exit code first: 0 clean-and-measured, 1 defect or nothing measured, 2 path missing. Then read the per-check lines.",
+          "File the JSON report with the deliverable (verdict pack, episode folder, festival submission dir). A delivery claim without its gate report is an unverified claim.",
+          "A FAIL is a defect in the media, not in the gate — until the positive controls say otherwise. If a result surprises you, re-run the control set (below) before touching thresholds."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "cc90eba41ad30689ee6f0cc3cbf468f621c2be5fd5e8f2b959dfd5f0ece13a98",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted 2026-11-27 from rogermsc/rendercheck (MIT; read in full via the estate's MCP-registry render review), with estate hardening: fail-closed probe semantics throughout, named…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 22,
+            "at": "SKILL.md:57",
+            "text": "python3 <skill-dir>/scripts/media_qa.py check FILE_OR_DIR \\"
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:3",
+            "text": "description: \"Run the estate's deterministic media-QA gate over finished audio, video or still files before delivery…"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-media-qa-gate.gif",
+        "poster": "local-media-qa-gate.webp",
+        "bytes": 33279,
+        "sha256": "cbdee810964e692b6c85a42e64790d0737b503a48f5728d1357ea7d639fea877",
+        "seconds": 25.8,
+        "recorded": "2026-12-17",
+        "caption": "The skill's controls, then its gate on a file that is only silence.",
+        "network": false
+      }
+    }
   }
 }

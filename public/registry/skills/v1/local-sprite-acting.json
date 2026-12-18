@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-sprite-acting",
     "dir_name": "local-sprite-acting",
     "home": "custom-skills",
     "description": "Direct 2D character performance so a sprite reads as a living actor instead of a sliding cutout: three motion layers running at once — primary (what the body is doing), secondary (what drags behind: antennae, hair, held items), and ambient (breathing, blinking, weight shifts) — from timing and layered transform math over existing sprites, with no new art.",
-    "version": "f487bc92798f",
-    "content_sha256": "f487bc92798fbc26f42d6b6b9e119163864104d062f7f5af57e88472e85f60a6",
+    "version": "ae20e918299c",
+    "content_sha256": "ae20e918299c5a62b426e400bf0b1365c66883be9902a49248e09371896a6201",
     "token_cost": {
       "body": 1481,
       "references": 2488,
@@ -33,13 +33,75 @@
     },
     "history": [
       {
-        "version": "5f971f1bab9aa625cf7871155ffd1972139a7f4cc5519c5c1cda3455b32c7407",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "f487bc92798fbc26f42d6b6b9e119163864104d062f7f5af57e88472e85f60a6",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f487bc92798fbc26f42d6b6b9e119163864104d062f7f5af57e88472e85f60a6",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "ae20e918299c5a62b426e400bf0b1365c66883be9902a49248e09371896a6201",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Support-chain first. The chain that carries the weight is posed first; feet are finished as their own late pass.",
+          "Mid-build distance read before hands (T8).",
+          "Contact terminal (T10), prop-to-body. Hands and contacts are finished last, against the final body — the comparison's best hand registration (pose 4, −2.0 cm vs the estate run).",
+          "Chain-scoped partial capture. Poses are saved as full + chain-scoped partials during the session and verified by re-application to a reset figure (library practice, Pass 1…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4b30218e4736155e8962cf6c6a01d4d92e1d748e8442582053da5b1707eb9713",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
   }
 }

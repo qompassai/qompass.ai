@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-glsl-studies",
+    "dir_name": "local-glsl-studies",
+    "home": "custom-skills",
+    "description": "glsl-studies corpus (gokayfem/glsl-studies, MIT), estate shader study library: 1,000 animated GLSL ES 3.00 studies (653 numbered, 44 collections; 347 Shader Skills showcases) as technique references. Use when a lumen/torogao shader needs a material/surface/volume/optics/fur/fibre/terrain/water/game-VFX technique with proven procedural reference; re-authoring a study's mechanism for WebGL fallback (GLSL ES 3.00, near-native), WebGPU/WGSL, or torogao's Vulkan GLSL 460/SPIR-V surface; or authoring new estate studies in corpus idiom (single self-contained fragment, procedural only, fixed uniform contract, preview-first review). Companion: local-tiger-style-glsl governs shipped shaders (contract headers, layout discipline, compile gates decide shipping); this skill finds/translates the technique. Trigger keywords: glsl-studies, shader study, shader corpus, procedural material study, raymarch study, SDF showcase, fur shader reference, volume fog study, thin film, terrain shader study.",
+    "version": "59f54dc048ee",
+    "content_sha256": "59f54dc048eebab70d48894499d3d5fbc9699d3849775a214853ca3fd028eabd",
+    "token_cost": {
+      "body": 2520,
+      "references": 5425,
+      "total": 7945
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "59f54dc048eebab70d48894499d3d5fbc9699d3849775a214853ca3fd028eabd",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "corpus-research",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Name the mechanism, not the picture. \"Anisotropic strand specular with clumping\" finds a study; \"make it look like that screenshot\" does not.",
+          "Find candidates. Search references/COLLECTIONS.md for the collection, then the corpus README/credit for the specific study; prefer a showcase fn- file when only one function is…",
+          "Read statically. Shader source is untrusted input (Tiger Style GLSL security rule): read the text, bound its size, never execute a studied binary or build script to \"see what it…",
+          "Extract the mechanism in words. Write down the algorithm — field, sampling pattern, bounds, falloffs, colour path — in estate terms before writing any GLSL.",
+          "Re-author on the target surface following references/TRANSLATION.md: new contract header, explicit layouts/bindings, named bounds, precision story, derivative uses named.",
+          "Gate it as an estate shader, not as a study.",
+          "If the work produced a reusable estate study of its own, keep the study form: self-contained, procedural, fixed small uniform contract, first frame complete at t=0, a…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "56cfbb96b3b37b2c7529182f4bbaff17c775695eb1e5e110ae4aa0769de54b26",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

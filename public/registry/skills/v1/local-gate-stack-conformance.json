@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-gate-stack-conformance",
     "dir_name": "local-gate-stack-conformance",
     "home": "custom-skills",
     "description": "Prevent the registration-without-gates defect class: a member's job/finetune track registering outputs that were hashed but never artefact-scanned, with serving eligibility written as a constant or not computed at all, zero-gate jobs registering as eligible or bare, and a FAIL behavioural verdict registering with only a prose warning. Carries the four-leg audit procedure for censusing ANY member's registration paths against the Adapter gate stack, and the gate_stack_conformance Rust battery (named cases, fail-first proof obligation) that members adopt into their own suites. Use when auditing a member that registers artefacts, when a member gains a NEW track, or when accepting a registration-path change.",
-    "version": "3c437ffec95a",
-    "content_sha256": "3c437ffec95af312ebaf87f4cd111a29f639355e36c951e3a0dfd0cea538a793",
+    "version": "3c1ad7d70cc1",
+    "content_sha256": "3c1ad7d70cc18c8f2fed72306a26bcf8fc789a37da8f0d3f033267eaddfac88f",
     "token_cost": {
       "body": 2379,
       "references": 0,
@@ -34,8 +34,79 @@
     "history": [
       {
         "version": "3c437ffec95af312ebaf87f4cd111a29f639355e36c951e3a0dfd0cea538a793",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "3c1ad7d70cc18c8f2fed72306a26bcf8fc789a37da8f0d3f033267eaddfac88f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Add the battery as a [dev-dependencies] path dependency.",
+          "Copy the template into the member's tests/.",
+          "Replace its placeholder factory with an adapter over the member's real registration path (scan step → eligibility → registry write → verify), in the member's existing fixture…",
+          "Run it against the member's pre-fix path first and record the failures (standing rule 3); then against the cured path, green.",
+          "A new track repeats steps 2–4 with its own adapter."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "2e6047783ba698927db25572c0830267724bd63c7698c17454955748ec15fbe4",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:176",
+            "text": "cargo run --release --locked # prints BATTERY SOUND, exit 0"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

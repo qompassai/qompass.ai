@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-blender",
     "dir_name": "local-tiger-style-blender",
     "home": "custom-skills",
     "description": "Drive Blender from the CLI and bpy in the Owner's Tiger Style: headless census, conversion, renders and rigging gates with explicit contracts, the two-build rule (Arch build segfaults on IK/Rigify; official build pinned for rigging), autoexec discipline (-Y always, -y never), named deterministic converters, static-only RE rules, and the FACIAL-RIGGING cross-reference for facial work. Use when working with .blend or GLB files, Blender scripts, rigs, shape keys, studied-game 3D assets, the custom.blender connector, or the diver games/blender module. See references/TIGER_STYLE_BLENDER.md for the full guide and references/blender-cli.md and references/bpy-scripting-api.md for the flag and API tables.",
-    "version": "e1f49b1a85ae",
-    "content_sha256": "e1f49b1a85ae592e45275be6a43d75f5d3396878a9927bdd64d4f09a9fba76af",
+    "version": "ccf6789ef082",
+    "content_sha256": "ccf6789ef082f4ad9151262104bed96bd93608623ec1c571b89c7c28323ebe90",
     "token_cost": {
-      "body": 3174,
-      "references": 37334,
-      "total": 40508
+      "body": 3217,
+      "references": 31437,
+      "total": 34654
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,88 @@
     },
     "history": [
       {
-        "version": "0a3b9cbbc6191c7c0a814d28e8888088f8be6495e799bf950920f2dc842c0e98",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "e1f49b1a85ae592e45275be6a43d75f5d3396878a9927bdd64d4f09a9fba76af",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e1f49b1a85ae592e45275be6a43d75f5d3396878a9927bdd64d4f09a9fba76af",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "ccf6789ef082f4ad9151262104bed96bd93608623ec1c571b89c7c28323ebe90",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [
+          "character-art-rigging"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Detect the binary and probe it (--version, bounded). Decide the build by job class (Operating Rules → Binary choice) and record which build ran.",
+          "Classify the job with the CLI census (full guide). GUI-ONLY work goes to the Owner by name; agents never click through it.",
+          "Prefer the connector's routes (census, image extraction, one frame) when they cover the job. Reach for a bpy script when they do not.",
+          "Run everything headless under the canonical argv, on a scratch copy of any input, with outputs in a scratch directory.",
+          "Check the exit contract: exit 0 and the OK name sentinel and every expected output present (plus golden comparison where one exists).",
+          "For facial work, read references/FACIAL-RIGGING.md (Leg 0, restored into this package 2026-12-01 — see the provenance note at its head) first — its Blender section is the…",
+          "Append the run record (full guide → Agent use) to the task report."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "dd417dfd9e3a40629be00c0ad8801976affe4c58880930384b6a1a1f4bbf249b",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:52",
+            "text": "system-package Blender (`pacman -Q blender` returns nothing),"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 6,
+          "fail": 3,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-blender.gif",
+        "poster": "local-tiger-style-blender.webp",
+        "bytes": 17002,
+        "sha256": "466f6ee85f827f54a14f141b7266386991da22ffaee8ec709a643fac2c4f0785",
+        "seconds": 6.6,
+        "recorded": "2026-12-17",
+        "caption": "Blender in background mode building a small scene from a script, with the checks inside the script.",
+        "network": false
+      }
+    }
   }
 }

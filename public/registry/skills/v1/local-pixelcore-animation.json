@@ -1,0 +1,104 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-pixelcore-animation",
+    "dir_name": "local-pixelcore-animation",
+    "home": "custom-skills",
+    "description": "Pixel frames from primitives, not sprite sheets: frames are depth planes; surfaces: shape (which pixels), form (facing/depth), material (composition, light response), lit by computed deferred-2D operators (key, fill, lamps, cast/contact shadow, occlusion, haze, reflection, gloss, bloom, palette snap) moved by motion operators (rigid parts on pivots, warps from a held edge, shared fields, cycles/states), never painted shading/pasted bitmaps. frame spec; gated workflow (clock>blockout>test strip>light one-by-one>motion>look rounds>capture>handover); debug views; pixel laws (whole-pixel held steps, clusters not speckle, seeded determinism, byte-identical loop closure). Use making/reviewing pixel art, pixel loops/films/stills, parallax scenes, character sheets, or 2D computed lighting for lumen/torogao 2D emission. Trigger keywords: pixel animation, pixel art composition, depth planes, deferred 2D lighting, light operators, motion operators, no sprite sheets, look rounds, palette snap.",
+    "version": "4c41fc0ed3d8",
+    "content_sha256": "4c41fc0ed3d805c2f6092d58434f24f5c1f2551c5e2505cdd0a5eb0d374b43b2",
+    "token_cost": {
+      "body": 3726,
+      "references": 0,
+      "total": 3726
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "4c41fc0ed3d805c2f6092d58434f24f5c1f2551c5e2505cdd0a5eb0d374b43b2",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "One art pixel = one internal pixel, shown at whole-number scales only. Resampling makes unequal pixels: a blurry upscale, not pixel art.",
+          "No sprite sheets, no pre-drawn bitmaps as the composition route — a pasted image carries painted light and no normals or depth: a sticker.",
+          "Light is computed, never painted (§2). Albedo stays flat mid-tone.",
+          "Every surface has shape + form + material. A flat fill gives light nothing to model. Any mass over ~2.5% of the frame shows a lit side and a shade side in the light-only view.",
+          "Clusters, not speckle. Marks are ≥2 px; lone pixels stay under ~1% of the frame (stars, sparks, glints excepted); no outlines on world art unless the chosen style has them…",
+          "Emissive accents are few, small, and real lights, each with something to land on.",
+          "Motion in whole pixels, in held steps, from shared causes, on a fixed tick (1/60 s reference). Sub-pixel motion shimmers; per-frame noise boils; uneven holds stutter.",
+          "Deterministic. Seeded randomness only; the same seed + time give the same bytes; a still captured twice compares identical."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "6537a50b4fb6de4bce18171f09373d4ee007927f41bb35b7d775c19c0ce90c0a",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Provenance. Adapted clean-room from xikhar/pixelcore (github.com/xikhar/pixelcore, MIT, © 2026 Shikhar; seat LICENSE verified 2026-12-16 in the linkwalk2 tranche-1 build — see the…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 8,
+          "fail": 2,
+          "skip": 1,
+          "failed": [
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

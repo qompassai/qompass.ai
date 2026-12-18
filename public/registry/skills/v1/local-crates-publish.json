@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-crates-publish",
     "dir_name": "local-crates-publish",
     "home": "custom-skills",
     "description": "Publish an estate Rust crate to crates.io the way that actually shipped: cargo publish on primo, with the account token read only inside the primo shell from pass (crates.io/ntranch-token for the NTRanch account) into CARGO_REGISTRY_TOKEN in the same invocation, a name-availability Gate 0 with positive controls, tree re-confirmation against the live head (never a stale mirror), a dry-run before the real publish, and independent API read-back (crate record, sole-owner check, not-yanked). Use when publishing a crate to crates.io, preparing a first publish (name claim), or verifying what crates.io carries for an estate crate. Trigger keywords: crates.io publish, cargo publish, CARGO_REGISTRY_TOKEN, ntranch-token, dry-run publish, sole owner, name claim, duenna 0.1.1.",
-    "version": "839eb23977bb",
-    "content_sha256": "839eb23977bbb4c3556d158728de79937355387a8af3bba411898e499dc7ff69",
+    "version": "6f287d31b1e9",
+    "content_sha256": "6f287d31b1e90b50dd59cd45f64e005e627af2cbfbfdaf6b41041667d59a9a06",
     "token_cost": {
       "body": 1710,
       "references": 0,
@@ -33,13 +33,82 @@
     },
     "history": [
       {
-        "version": "b320dba86774c3ab8bbed15750498dc94bd05a16b72415f04d034ad7c6840183",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "839eb23977bbb4c3556d158728de79937355387a8af3bba411898e499dc7ff69",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "839eb23977bbb4c3556d158728de79937355387a8af3bba411898e499dc7ff69",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "6f287d31b1e90b50dd59cd45f64e005e627af2cbfbfdaf6b41041667d59a9a06",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "publishing-release",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Gate 0 — name availability (first publishes only).",
+          "Re-confirm the tree against the live head.",
+          "Metadata sanity. Name, version, description, and license present in Cargo.toml.",
+          "Publish once, token in-shell per above. Record cargo's own confirmation (\"Uploaded … to registry crates-io\", availability wait completed, \"Published … at registry crates-io\").",
+          "Independent read-back (unauthenticated crates.io API)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "6f9ae46dcbea65442cf64d82f4c9db974bbda3f8740544d73baf09769fd262d7",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 6,
+            "at": "SKILL.md:39",
+            "text": "publish. The route is `cargo publish` on primo with the pass"
+          },
+          "credentials": {
+            "found": true,
+            "count": 5,
+            "at": "SKILL.md:7",
+            "text": "NTRanch account) into CARGO_REGISTRY_TOKEN in the same invocation,"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Publishes to a live store or registry. Recording it would mean a real release."
+      }
+    }
   }
 }

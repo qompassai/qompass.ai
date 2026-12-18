@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-distance-trail-emitter",
+    "dir_name": "local-distance-trail-emitter",
+    "home": "custom-skills",
+    "description": "The general form of every estate trail: emit motes per unit of distance travelled rather than on a timer, so spacing along the path is constant at any driver speed — a flick draws the same continuous ribbon as a crawl. Covers sub-segment placement, the ring-buffer ordering trap, emitter lag, coasting, scatter expressed against the hanging plane's extent, camera-anchored 3D trails, and the rare idle breath. Trigger when authoring cursor wisps, pointer sparks, embers, magic trails, comet tails or any mote trail whose density must not follow the clock.",
+    "version": "b4dd6e20c3e6",
+    "content_sha256": "b4dd6e20c3e62278020b1c990cdadd4395b14246be9f5fa156f617beb0e4e83d",
+    "token_cost": {
+      "body": 1445,
+      "references": 0,
+      "total": 1445
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "b4dd6e20c3e62278020b1c990cdadd4395b14246be9f5fa156f617beb0e4e83d",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Emit by distance, not by time. Accumulate the distance the emitter has moved and spend it in fixed steps:",
+          "Place each mote where it is owed. Spawning every mote of a frame at the driver's current position clumps them at one end of the segment — a flick reads as a blob with a gap behind…",
+          "Take the ring-buffer slot before advancing it.",
+          "Lag, coast, scatter",
+          "Anchor 3D trails to the screen. For an in-scene 3D trail, parent the points to the camera and work in camera space, mapping the driver through the frustum's own half-height.",
+          "Keep a breath when the driver is still. Distance emission means a stationary driver emits nothing — the trail dies under a resting hand.",
+          "Starting numbers (scale spatial values by your plane extent)",
+          "Lifecycle. The per-mote update is free; the cost is additive fill, so the levers are sprite size and count, in that order — and any cost or regression claim comes from a profile…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9a7420c28f91e12d03a6d0525baa43dfa4d468c1094f01e2c8a49c1e8fbd9fcf",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "MengTo/Skills"
+          ],
+          "basis": "Adapted clean-room from the technique pointer-trail-emitter in MengTo/Skills (MIT, © 2026 Meng To, https://github.com/MengTo/Skills), generalised from pointer trails to the…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 9,
+          "fail": 1,
+          "skip": 1,
+          "failed": [
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

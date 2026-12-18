@@ -90,6 +90,24 @@
   "kind": "MCP Server"
  },
  {
+  "title": "ghost (MCP server)",
+  "url": "/solutions/mcp/ghost",
+  "summary": "Ghost host control plane — observe freely, act under the guard",
+  "kind": "MCP Server"
+ },
+ {
+  "title": "glass-face (MCP server)",
+  "url": "/solutions/mcp/glass-face",
+  "summary": "Fleet faces for Qompass AI Glass — server status, doctor probes, and a render/compute capability report",
+  "kind": "MCP Server"
+ },
+ {
+  "title": "gunsmith (MCP server)",
+  "url": "/solutions/mcp/gunsmith",
+  "summary": "Fleet skill/agent-card manager — census, card verification, and card regeneration",
+  "kind": "MCP Server"
+ },
+ {
   "title": "lumen (MCP server)",
   "url": "/solutions/mcp/lumen",
   "summary": "Deterministic conversion between 2D, 3D, and engine packages",
@@ -102,9 +120,21 @@
   "kind": "MCP Server"
  },
  {
+  "title": "maglia (MCP server)",
+  "url": "/solutions/mcp/maglia",
+  "summary": "Multi-node post-quantum VPN — WireGuard data plane, Rosenpass hybrid key plane, coordination plane",
+  "kind": "MCP Server"
+ },
+ {
   "title": "meister (MCP server)",
   "url": "/solutions/mcp/meister",
   "summary": "SFW game maker — authoring and project state for SFW games",
+  "kind": "MCP Server"
+ },
+ {
+  "title": "ontrack (MCP server)",
+  "url": "/solutions/mcp/ontrack",
+  "summary": "Route optimization — stop lists, geocoding, distance matrices, optimized routes, CSV export",
   "kind": "MCP Server"
  },
  {
@@ -138,15 +168,45 @@
   "kind": "MCP Server"
  },
  {
+  "title": "qonfig (MCP server)",
+  "url": "/solutions/mcp/qonfig",
+  "summary": "Dotfile manager — parse, validate, plan, and apply link/clean/create/shell configs",
+  "kind": "MCP Server"
+ },
+ {
+  "title": "qudit (MCP server)",
+  "url": "/solutions/mcp/qudit",
+  "summary": "PC/laptop builder — parts catalog, repairability lookup, build-sheet generation",
+  "kind": "MCP Server"
+ },
+ {
+  "title": "qxet (MCP server)",
+  "url": "/solutions/mcp/qxet",
+  "summary": "Content-addressed store for large binary artifacts — FastCDC chunking, deduplicated, hash-verified",
+  "kind": "MCP Server"
+ },
+ {
   "title": "seahawk (MCP server)",
   "url": "/solutions/mcp/seahawk",
   "summary": "Automation broker for engines and GUIs — Unreal and Blender today, curated surface, computer use",
   "kind": "MCP Server"
  },
  {
+  "title": "sinfonia (MCP server)",
+  "url": "/solutions/mcp/sinfonia",
+  "summary": "Wireless GPU platform contract core — device capabilities, session requests, deterministic host admission",
+  "kind": "MCP Server"
+ },
+ {
   "title": "slipway (MCP server)",
   "url": "/solutions/mcp/slipway",
   "summary": "Release certification — builds, bundles, and device verification",
+  "kind": "MCP Server"
+ },
+ {
+  "title": "spina (MCP server)",
+  "url": "/solutions/mcp/spina",
+  "summary": "Spine skeleton/animation transcoder to the estate rig format and torogao-motion-clip/2",
   "kind": "MCP Server"
  },
  {
@@ -282,15 +342,45 @@
   "kind": "Skill"
  },
  {
+  "title": "arch-provision (skill)",
+  "url": "/solutions/skills/arch-provision",
+  "summary": "Provisions a fresh Arch Linux machine end-to-end: full system update, bootstraps the AUR helper, configures snapper BTRFS snapshots, enables multilib, installs the display manager and KDE Plasma, installs the NVIDIA driver, applies the cura",
+  "kind": "Skill"
+ },
+ {
+  "title": "arch-system-update (skill)",
+  "url": "/solutions/skills/arch-system-update",
+  "summary": "Matt's full Arch Linux system update ritual: snapper pre/post BTRFS snapshots, pacman repo refresh and system upgrade, AUR updates via paru, flatpak updates, conditional bun/dotnet/uv tool upgrades, orphan removal, snapshot pruning to the n",
+  "kind": "Skill"
+ },
+ {
+  "title": "aur-malware-scan (skill)",
+  "url": "/solutions/skills/aur-malware-scan",
+  "summary": "Incident-response scan for the June 2026 atomic-lockfile AUR supply-chain attack (1600+ compromised packages shipping an infostealer + eBPF rootkit). Uses Matt's local copy of the lenucksi/aur-malware-check detection toolkit (aur_check-v2.s",
+  "kind": "Skill"
+ },
+ {
   "title": "github-personal (skill)",
   "url": "/solutions/skills/github-personal",
   "summary": "Call the GitHub REST API on the user's personal account: read and write repos, files, PRs, and issues.",
   "kind": "Skill"
  },
  {
+  "title": "hyprland-session (skill)",
+  "url": "/solutions/skills/hyprland-session",
+  "summary": "Hyprland session operations on Matt's workstation — wake monitors after sleep, reload Hyprland with the quickshell bar, toggle tile/free layout mode, and diagnose the compositor state. Trigger phrases: \"monitors won't wake\", \"reload hyprlan",
+  "kind": "Skill"
+ },
+ {
   "title": "local-acp-diver (skill)",
   "url": "/solutions/skills/local-acp-diver",
   "summary": "ACP in Diver — Agent Context Protocol structure. Use when resuming or extending a project that carries an agent/ context tree in diver, when working on diver's lua/ai/acp/ implementation, or when the Agent Context Protocol (prmichaelsen) mu",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-actix (skill)",
+  "url": "/solutions/skills/local-actix",
+  "summary": "Work on Actix Web 4.23.0 services in the estate shape: every Actix service follows the core/surface split — a framework-free core crate holding the domain service (validation, storage, invariants), and a surface crate that alone depends on ",
   "kind": "Skill"
  },
  {
@@ -348,9 +438,51 @@
   "kind": "Skill"
  },
  {
+  "title": "local-asvs-review (skill)",
+  "url": "/solutions/skills/local-asvs-review",
+  "summary": "Plan and commission an external application security review against OWASP ASVS: set the target level (L2 for healthcare data, L3 selectively for authentication, access control, cryptography and audit logging), make the developer's evidence ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-audit-calendar (skill)",
+  "url": "/solutions/skills/local-audit-calendar",
+  "summary": "Run the audit & assessment calendar for a small cloud-only healthcare nonprofit: keep every dated external obligation (annual penetration test, HIPAA risk assessment, application security reviews, OCR readiness) owned, scheduled, evidenced ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-axum (skill)",
+  "url": "/solutions/skills/local-axum",
+  "summary": "Work on Axum 0.8.9 web services in the estate shape: every Axum service follows the core/surface split — a framework-free core crate owning the domain logic and its typed errors, and a surface crate that alone depends on Axum, pins axum at ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-azure-hipaa-baseline (skill)",
+  "url": "/solutions/skills/local-azure-hipaa-baseline",
+  "summary": "Verify an Azure tenant against the HIPAA baseline, service by service: BAA in-scope verification, Azure SQL (Serverless), Blob Storage, Functions (Flex Consumption), VPN Gateway, Key Vault, resource-group governance with Azure Policy and De",
+  "kind": "Skill"
+ },
+ {
   "title": "local-bacchetta (skill)",
   "url": "/solutions/skills/local-bacchetta",
   "summary": "Work on Bacchetta, Qompass AI's remote device provisioning MCP server (ai.qompass/bacchetta): device inventory and diagnostics across Android, Windows and iOS, package install/update and reboot only through the pure decide() operator-approv",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-bevy (skill)",
+  "url": "/solutions/skills/local-bevy",
+  "summary": "Work on Bevy 0.20.1 game scenes in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins bevy at =0.20.1 with a minimal headless feature set (default-features off, default_app collection",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-blast-radius (skill)",
+  "url": "/solutions/skills/local-blast-radius",
+  "summary": "Find what a change could break somewhere else before it lands, then prove the one fact its safety rests on by running real code. Use when asked what a change could break, when reviewing a small diff that feels too easy, or before changing s",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-blender-authoring-loop (skill)",
+  "url": "/solutions/skills/local-blender-authoring-loop",
+  "summary": "Drive one character artefact through the estate's Blender pipeline end to end: intake census of the mesh, the producing lane's correction applied by hash, measured joints and deterministic capsule-field weights, a rotation-from-rest battery",
   "kind": "Skill"
  },
  {
@@ -363,6 +495,12 @@
   "title": "local-bloch (skill)",
   "url": "/solutions/skills/local-bloch",
   "summary": "Operate bloch, the estate's fleet memory CLI+MCP: codebase maps plus cross-repo memory (propose / promote / reclassify) under Bloch lane law — birth metadata from birth, content labels from the closed set, the lane wall at memory_promote, h",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-boundary-card (skill)",
+  "url": "/solutions/skills/local-boundary-card",
+  "summary": "Author and revise a Vase Test boundary card for an ardor/torogao persona: the eight fields of DESIGN.md §2.2, vase selection per §2.1, the boundary-sentence rule, the over-breadth review, the in-character voice check, the card_check form ga",
   "kind": "Skill"
  },
  {
@@ -402,6 +540,24 @@
   "kind": "Skill"
  },
  {
+  "title": "local-clap (skill)",
+  "url": "/solutions/skills/local-clap",
+  "summary": "Work on clap 4.6.10 command-line interfaces in the estate shape: every CLI follows the core/surface split — a framework-free core crate holding the domain service, and a surface crate that alone depends on clap, pins clap at =4.6.10 with th",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-cli-for-agents (skill)",
+  "url": "/solutions/skills/local-cli-for-agents",
+  "summary": "Design or review a command-line tool so an agent can run it without getting stuck: flags before prompts, layered --help with real examples, errors that show the correct command, safe retries, a dry run before destructive acts, and machine-r",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-clip-export (skill)",
+  "url": "/solutions/skills/local-clip-export",
+  "summary": "Export a torogao-motion-clip/2 clip with a loss report that reconciles: the gated clip-export tool (torogao-format, branch pax/h4-exporters-g8-20261211) writes a glTF GLB or Unity Humanoid muscle-curve JSON (torogao-unity-humanoid/1), and e",
+  "kind": "Skill"
+ },
+ {
   "title": "local-companion-idle-animation (skill)",
   "url": "/solutions/skills/local-companion-idle-animation",
   "summary": "Generate and gate 12-frame idle animation strips for game companions: discipline-specific story arcs (fiber meter, tone test, Wi-Fi signal story, RJ45 crimp), the two-halves generation method, prop-persistence wording, strip splitting, GIF ",
@@ -426,9 +582,27 @@
   "kind": "Skill"
  },
  {
+  "title": "local-create-verification-skill (skill)",
+  "url": "/solutions/skills/local-create-verification-skill",
+  "summary": "Generate a project-local skill that drives a real app the way a user does (launch, doctor, drive, evidence, cleanup) plus a feature map that names every user entry point and the end state that proves it works. Use when a repo has no scripte",
+  "kind": "Skill"
+ },
+ {
   "title": "local-cubism-inochi2d-authoring (skill)",
   "url": "/solutions/skills/local-cubism-inochi2d-authoring",
   "summary": "Author Live2D-class 2D puppets on the estate route — Inochi2D in production (INP format, Torogao INP native), Live2D/Cubism studied read-only: PSD/layer separation discipline (every part drawn complete under its overlaps, with margin), per-",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-depth-mapped-layers (skill)",
+  "url": "/solutions/skills/local-depth-mapped-layers",
+  "summary": "Image-to-scene: build a camera-projected 2.5D scene from one still plus REGISTERED passes — decoded depth, normals, object-ID mattes, authored roughness — all sharing the reference camera's UV rectangle, split into layers wherever depth jum",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-design-dna (skill)",
+  "url": "/solutions/skills/local-design-dna",
+  "summary": "Quantified design identity for estate surfaces: capture a reference design as a three-layer JSON profile (measurable tokens, qualitative style, special-rendering effects), measure its colours deterministically instead of estimating them by ",
   "kind": "Skill"
  },
  {
@@ -462,6 +636,24 @@
   "kind": "Skill"
  },
  {
+  "title": "local-dioxus (skill)",
+  "url": "/solutions/skills/local-dioxus",
+  "summary": "Work on Dioxus 0.7.10 web apps in the estate shape: every Dioxus app follows the core/surface split — a framework-free core crate owning the domain logic and its typed errors, and a surface crate that alone depends on Dioxus, pins dioxus at",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-distance-trail-emitter (skill)",
+  "url": "/solutions/skills/local-distance-trail-emitter",
+  "summary": "The general form of every estate trail: emit motes per unit of distance travelled rather than on a timer, so spacing along the path is constant at any driver speed — a flick draws the same continuous ribbon as a crawl. Covers sub-segment pl",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-distilly-profiles (skill)",
+  "url": "/solutions/skills/local-distilly-profiles",
+  "summary": "The transferable machinery behind generated agent profiles, stripped of any profiling product: a schema-validated profile writer as the only write path (versioned metadata schema, deterministic portable slugs, safe path segments with contai",
+  "kind": "Skill"
+ },
+ {
   "title": "local-diver-docs (skill)",
   "url": "/solutions/skills/local-diver-docs",
   "summary": "Query versioned language-reference metadata instead of curling docs. Use before fetching any language documentation, stdlib reference, or syntax guide — the local store is version-accurate and costs no network.",
@@ -486,9 +678,33 @@
   "kind": "Skill"
  },
  {
+  "title": "local-egui (skill)",
+  "url": "/solutions/skills/local-egui",
+  "summary": "Work on egui 0.38.0 native/desktop apps in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins egui at =0.38.0 (arriving through eframe =0.38.0), owns the eframe::App implementation an",
+  "kind": "Skill"
+ },
+ {
   "title": "local-eigenstyle (skill)",
   "url": "/solutions/skills/local-eigenstyle",
   "summary": "Operate the eigenstyle MCP server — the Owner's measured writing fingerprint as a tool: check_draft (CLOSE / DRIFTING / OFF-VOICE / UNRELIABLE verdicts with source number/URL accounting), get_exemplars, get_profile, ingest_sample, list_corp",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-embassy (skill)",
+  "url": "/solutions/skills/local-embassy",
+  "summary": "Work on Embassy embedded-task apps, estate shape: framework-free core crate (domain store) + surface crate alone pinning embassy-executor =0.10.0 (host route: platform-std + executor-thread), owning Executor bootstrap and #[task] producer/c",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-engine-capture-traps (skill)",
+  "url": "/solutions/skills/local-engine-capture-traps",
+  "summary": "Use when capturing deterministic screenshots or video from a Godot or Bevy game, when a Godot scene builds cleanly but nodes, properties, or shadows silently go missing, or when preparing small media utilities: Godot headless capture, Godot",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-entra-identity-baseline (skill)",
+  "url": "/solutions/skills/local-entra-identity-baseline",
+  "summary": "Build and verify an Entra ID identity baseline for a small cloud-only healthcare nonprofit: the Conditional Access policy set (legacy-auth block, MFA for admins and all users, device trust, risk policies), break-glass discipline, privileged",
   "kind": "Skill"
  },
  {
@@ -516,9 +732,15 @@
   "kind": "Skill"
  },
  {
+  "title": "local-falling-leaves (skill)",
+  "url": "/solutions/skills/local-falling-leaves",
+  "summary": "Falling leaves, petals, blossom or ash that read as leaves rather than confetti: each leaf tumbles on its own axis (face, edge, face again) and its sideways slip is driven by that same tumble, ninety degrees out of phase; both faces are bak",
+  "kind": "Skill"
+ },
+ {
   "title": "local-fathom (skill)",
   "url": "/solutions/skills/local-fathom",
-  "summary": "Drive fathom, the estate's reverse-engineering MCP server, from its /opt install: profile-based tool surfaces (core 15 tools by default; apple/art/games/ghidra/js/managed/media/observe/web packs; full = 272 tools), the folded-in model-intak",
+  "summary": "Drive fathom, the estate's reverse-engineering MCP server, from its /opt install: profile-based tool surfaces (core 17 tools by default; apple/art/games/ghidra/js/managed/media/observe/web packs; full = 292 tools), the folded-in model-intak",
   "kind": "Skill"
  },
  {
@@ -570,9 +792,39 @@
   "kind": "Skill"
  },
  {
+  "title": "local-first-weeks-verification (skill)",
+  "url": "/solutions/skills/local-first-weeks-verification",
+  "summary": "Run the first-two-weeks verification programme when starting an IT role in a small cloud-only healthcare nonprofit: replace questionnaire assertions with verified facts in the order an auditor would ask — penetration test status and the unn",
+  "kind": "Skill"
+ },
+ {
   "title": "local-flow-agent (skill)",
   "url": "/solutions/skills/local-flow-agent",
   "summary": "Work on phlow, the Owner''s agent runtime (Rust workspace; legacy Python tree is history): bounded planner→coder→reviewer workflows with a shared safe runtime for CLI, TUI, MCP, and the A2A face, plus operator-approved checks. Use when edit",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-frame-exact-capture (skill)",
+  "url": "/solutions/skills/local-frame-exact-capture",
+  "summary": "Use when capturing a web surface — a page, web view, or browser-rendered scene — as an exact frame sequence: frame-exact capture at a fixed rate (60 fps recording by construction, not by wall clock), driven by a virtual clock injected befor",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-framework-chooser (skill)",
+  "url": "/solutions/skills/local-framework-chooser",
+  "summary": "Choose the estate framework surface for a new Rust build and start it in the estate shape: a decision table over the 25 code-frameworks skills (axum, actix, loco, rocket, poem, warp, salvo; leptos, dioxus, yew, sycamore; slint, egui, iced, ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-frontend-design (skill)",
+  "url": "/solutions/skills/local-frontend-design",
+  "summary": "Distinctive visual design for Matt's HTML report briefs, review packs, and rose UI surfaces — the artifacts he reads on his phone. Replaces templated AI-slop defaults (purple gradients, stock Inter, identical rounded cards, centered-everyth",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-fyrox (skill)",
+  "url": "/solutions/skills/local-fyrox",
+  "summary": "Work on Fyrox 1.0.1 game scenes in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins fyrox at =1.0.1, owns a Fyrox Scene whose node graph mirrors the core store, and carries a plugin",
   "kind": "Skill"
  },
  {
@@ -608,13 +860,79 @@
  {
   "title": "local-git-wip-guard (skill)",
   "url": "/solutions/skills/local-git-wip-guard",
-  "summary": "Guard the Owner's uncommitted repo work against destructive git operations. Trigger before any git command that can discard working-tree changes (reset --hard, clean, checkout/restore of dirty paths, or syncing a local branch to a remote re",
+  "summary": "Load before any git command that can discard working-tree changes — reset --hard, clean, checkout/restore of dirty paths, or resetting a local branch to match a remote ref — in ~/workspace/repos/*, in the primo GitHub mirrors ~/.GH/Qompass/",
   "kind": "Skill"
  },
  {
   "title": "local-glass (skill)",
   "url": "/solutions/skills/local-glass",
   "summary": "Glass — the secure remote portal's fleet faces (install of record). Use when working on Qompass AI Glass (the hbbs rendezvous / hbbr relay server, qompassai/glass) or its glass-face crate: MCP + A2A + TUI + GUI faces, server status/doctor o",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-glsl-studies (skill)",
+  "url": "/solutions/skills/local-glsl-studies",
+  "summary": "glsl-studies corpus (gokayfem/glsl-studies, MIT), estate shader study library: 1,000 animated GLSL ES 3.00 studies (653 numbered, 44 collections; 347 Shader Skills showcases) as technique references. Use when a lumen/torogao shader needs a ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-godot-composition (skill)",
+  "url": "/solutions/skills/local-godot-composition",
+  "summary": "Entity composition discipline for ardor/torogao/lumen authoring: an entity is an orchestrator root plus single-responsibility components (health, velocity, hitbox, status, input, visual sync); components report up by events and receive work",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-godot-genre-party (skill)",
+  "url": "/solutions/skills/local-godot-genre-party",
+  "summary": "Party / minigame-collection template for ardor and boudoir: minigames as data definitions, tournament state held outside minigame scenes, a dynamic input router that maps physical devices to player slots at runtime (joins and dropouts handl",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-godot-genre-survival (skill)",
+  "url": "/solutions/skills/local-godot-genre-survival",
+  "summary": "Survival-genre template for ardor and boudoir: activity-scaled needs decay with gradual (never instant) starvation consequences, tiered tool yields, stack-and-weight inventory discipline, recipe discovery instead of recipe guessing, spawn s",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-godot-genre-tower-defense (skill)",
+  "url": "/solutions/skills/local-godot-genre-tower-defense",
+  "summary": "Tower-defense template for ardor and boudoir: waves as data, towers as small state machines with named targeting priorities (first, last, strongest, weakest, closest) ranked by path progress, projectile lead prediction, throttled target acq",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-godot-mcp-scene-builder (skill)",
+  "url": "/solutions/skills/local-godot-mcp-scene-builder",
+  "summary": "Build scenes from a written spec, never by improvisation: draft the node/entity tree first, create the container, add children in order, set every required property explicitly (collision shapes are never left null), use project-relative pat",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-godot-performance-optimization (skill)",
+  "url": "/solutions/skills/local-godot-performance-optimization",
+  "summary": "The estate performance skill: profile before optimising, name the bottleneck class (CPU logic, physics, draw calls, memory, load hitches), then apply the matching cure — pooling, visibility-gated processing, instanced/batched rendering, sta",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-godot-resource-data-patterns (skill)",
+  "url": "/solutions/skills/local-godot-resource-data-patterns",
+  "summary": "Read and lower Godot Resource data in estate terms: shared (flyweight) definitions versus per-instance copies, local-to-scene duplication, nested resource serialisation in .tres files, typed collections, and the string-ID / path discipline ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-godot-shaders-basics (skill)",
+  "url": "/solutions/skills/local-godot-shaders-basics",
+  "summary": "Portable shader-effect recipes rewritten for the estate's WGSL/GLSL surfaces: alpha-scissor and alpha-hash dissolve, per-instance hit-flash without breaking batching, triplanar projection for UV-less geometry, wind sway in the vertex stage,",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-godot-signal-architecture (skill)",
+  "url": "/solutions/skills/local-godot-signal-architecture",
+  "summary": "Typed-event discipline for Godot-shaped systems and for the estate's shared event-graph work (G5): signals travel up, calls travel down, events are past-tense facts, buses are scoped by reach, one-shot and deferred connections are explicit,",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-gpui (skill)",
+  "url": "/solutions/skills/local-gpui",
+  "summary": "Work on GPUI 0.3.0 desktop apps in the estate dual-surface shape: a framework-free core crate holding the domain logic, and TWO surface crates over it — a GPUI surface that alone pins gpui/gpui_platform at =0.3.0 and owns the root view, and",
   "kind": "Skill"
  },
  {
@@ -636,6 +954,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-hipaa-risk-assessment (skill)",
+  "url": "/solutions/skills/local-hipaa-risk-assessment",
+  "summary": "Run a HIPAA Security Rule risk analysis end to end on the NIST SP 800-30 Rev. 1 method for a small cloud-only healthcare nonprofit: charter, asset inventory built from systems of record, data-flow map, threat/vulnerability analysis, the ris",
+  "kind": "Skill"
+ },
+ {
   "title": "local-hotel-tales-grammar (skill)",
   "url": "/solutions/skills/local-hotel-tales-grammar",
   "summary": "Apply the Hotel Tales visual grammar as MoonDeep's whole-game art direction: painterly airbrushed anime rendering, glossy skin highlights, ornate costuming, blurred warm interiors, the dollhouse cross-section map, and the duality chromatic ",
@@ -645,6 +969,12 @@
   "title": "local-hyperfine-bench (skill)",
   "url": "/solutions/skills/local-hyperfine-bench",
   "summary": "The estate bench convention: any timing or peak-memory number cited as gate evidence (model trials, gate timings, ingest/census timings, before/after comparisons) is a hyperfine 2.0.0 run — warmup, ≥10 runs, JSON export with per-run peak me",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-iced (skill)",
+  "url": "/solutions/skills/local-iced",
+  "summary": "Work on Iced 0.14.0 desktop applications in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins iced at =0.14.0, owns the Elm-style new/update/view triplet wired through the documented",
   "kind": "Skill"
  },
  {
@@ -672,6 +1002,24 @@
   "kind": "Skill"
  },
  {
+  "title": "local-integration-custody (skill)",
+  "url": "/solutions/skills/local-integration-custody",
+  "summary": "Custody third-party API integrations as standing credentials with a blast radius: inventory each integration, answer the five custody questions (what connects, what credential, what scope, where secrets live, who can revoke and how fast), a",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-interactive-topography (skill)",
+  "url": "/solutions/skills/local-interactive-topography",
+  "summary": "Dressed data surfaces from one reproducible height field: thin elevation contours (marching-triangles line extraction or the GPU fract-level stroke) and a raised relief view shaded from the SAME heights, so plan and relief can never disagre",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-internal-comms (skill)",
+  "url": "/solutions/skills/local-internal-comms",
+  "summary": "Internal communications for Qompass AI in Matt's plain, evidence-based voice. Covers 3P updates (Progress/Plans/Problems), project status reports, incident reports, program briefs, leadership updates, and FAQs. Reach for this whenever Matt ",
+  "kind": "Skill"
+ },
+ {
   "title": "local-iostore-rung (skill)",
   "url": "/solutions/skills/local-iostore-rung",
   "summary": "Read and extract Unreal IoStore containers (TOC version 8, UE 5.x) with fathom: full .utoc parse (chunk directory, compression blocks, chunk metas) and .ucas chunk extraction with per-chunk BLAKE3 verify-before- write. Native decode for sto",
@@ -684,6 +1032,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-js-to-rust-porting (skill)",
+  "url": "/solutions/skills/local-js-to-rust-porting",
+  "summary": "Port JavaScript/TypeScript to Tiger Style Rust, estate shape: fathom census first (analyze_javascript_application/source trees; census_js_bundle/build output; census_combined_app/JS frontend + Python backend); framework semantics from frame",
+  "kind": "Skill"
+ },
+ {
   "title": "local-kenney-sourcing (skill)",
   "url": "/solutions/skills/local-kenney-sourcing",
   "summary": "Source Kenney game-asset kits (kenney.nl — 2D sprites, 3D kits, UI, audio) with a mandatory verification gate: search results are UNVERIFIED licence claims (leads), and a kit becomes usable only when kenney_fetch.py confirms the CC0 asserti",
@@ -693,6 +1047,12 @@
   "title": "local-kinetic-ui (skill)",
   "url": "/solutions/skills/local-kinetic-ui",
   "summary": "Give interface text a pulse: typewriter dialogue with punctuation timing, RPG dialogue panels, installer-style progress bars with personality, glitch text, and text-to-particle disintegration. Trigger when the Owner wants UI copy — dialogue",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-lane-action-audit (skill)",
+  "url": "/solutions/skills/local-lane-action-audit",
+  "summary": "The behavioural lane audit: a deterministic check over lane ACTION logs (dispatches, tool calls, file touches, timing) that catches coordination faults transcript review structurally misses — duplicate dispatches, uncoordinated write overla",
   "kind": "Skill"
  },
  {
@@ -726,6 +1086,18 @@
   "kind": "Skill"
  },
  {
+  "title": "local-living-plates (skill)",
+  "url": "/solutions/skills/local-living-plates",
+  "summary": "Make a painted or pixel background plate live as environments Route E data: an alive table written from the plate before any effect, depth bands with parallax and a breathing camera, rain in three depths, sway-from-anchor strips lifted out ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-loco (skill)",
+  "url": "/solutions/skills/local-loco",
+  "summary": "Loco (loco-rs) 1.4.0 web services in the estate shape: a framework-free core crate holding the domain service, and a surface crate that alone depends on Loco, pinned loco-rs = \"=1.4.0\" with default features off (DB-free services select cli ",
+  "kind": "Skill"
+ },
+ {
   "title": "local-lumen (skill)",
   "url": "/solutions/skills/local-lumen",
   "summary": "Drive lumen, the estate's SFW game engine and torogao's SFW sibling, from its /opt install: the lumen MCP face, lumen-factory, the GeoFunc geometry host (geofunc_probe, registry at /opt/lumen/specs/geofunc), and the host-state caveat that b",
@@ -750,6 +1122,24 @@
   "kind": "Skill"
  },
  {
+  "title": "local-macroquad (skill)",
+  "url": "/solutions/skills/local-macroquad",
+  "summary": "Work on macroquad 0.4.16 game loops in the estate shape: a framework-free core crate holding the game state (validated, bounded entity store with a per-frame step transition), and a surface crate that alone pins macroquad at =0.4.16, owns t",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-maintain-formal-verification-skill (skill)",
+  "url": "/solutions/skills/local-maintain-formal-verification-skill",
+  "summary": "Bring a formal check back in line with code that changed without it: find the commits that touched verified code, update the model, harness, or properties from the code, rerun, prove the updated check can still fail, and say whether each fa",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-maintain-verification-skill (skill)",
+  "url": "/solutions/skills/local-maintain-verification-skill",
+  "summary": "Upkeep pass for an app verification skill and its feature map: read every mapped feature from source, drive every feature live at least once, then fix only proven drift in the skill, the map, or its harness. Use when asked to audit a verify",
+  "kind": "Skill"
+ },
+ {
   "title": "local-manga-pages (skill)",
   "url": "/solutions/skills/local-manga-pages",
   "summary": "Produce manga/doujin pages with the estate's deterministic page pipeline — a structured page spec (JSON) drives panel-art generation (wai on primo; identity anchored on the admitted keeper — img2img from keeper crops for close-ups, identity",
@@ -768,6 +1158,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-mcp-builder (skill)",
+  "url": "/solutions/skills/local-mcp-builder",
+  "summary": "Build and harden MCP (Model Context Protocol) servers and clients for a Neovim-first stack: the phlow agent runtime's MCP server (Python now, Rust nightly port), the rose Lua stdio client, and new servers in Rust (rmcp), TypeScript (MCP SDK",
+  "kind": "Skill"
+ },
+ {
   "title": "local-mcp-contract-testing (skill)",
   "url": "/solutions/skills/local-mcp-contract-testing",
   "summary": "Validate an MCP server's tool surface as a contract: probe the live server, diff its tools/list against the declared surface (server.json, registry record, census entry), check declared-vs-detected access, and grade the release on a stated ",
@@ -780,9 +1176,21 @@
   "kind": "Skill"
  },
  {
+  "title": "local-mcp-lifecycle (skill)",
+  "url": "/solutions/skills/local-mcp-lifecycle",
+  "summary": "Take an estate MCP server from intake to a landed, probed, card-agreeing, registry-published release: enrolment and repo standard; estate-shape build; install; live probe and contract diff; Agent Card agreement; registry, catalogue, and cli",
+  "kind": "Skill"
+ },
+ {
   "title": "local-mcp-publish-verify (skill)",
   "url": "/solutions/skills/local-mcp-publish-verify",
   "summary": "Verify that every published surface of an estate MCP agrees on name and version before a release is called landed, covering crates, the MCP Registry, agent cards, server.json and the installed binary.",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-mcp-server-instructions (skill)",
+  "url": "/solutions/skills/local-mcp-server-instructions",
+  "summary": "Author and wire the MCP server `instructions` string on estate MCP servers: front-load the single most important rule into a self-sufficient first line of at most 250 chars, keep the whole string at or under the 2,048-char client truncation",
   "kind": "Skill"
  },
  {
@@ -795,6 +1203,12 @@
   "title": "local-mcp-tasks (skill)",
   "url": "/solutions/skills/local-mcp-tasks",
   "summary": "Author MCP Tasks surfaces (the io.modelcontextprotocol/tasks extension, SEP-2663, Stable 2026-07-28) on estate MCP servers: task-augmented tools/call returning CreateTaskResult with resultType \"task\", server-sole-decider negotiation, the -3",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-mcp-tool-annotations (skill)",
+  "url": "/solutions/skills/local-mcp-tool-annotations",
+  "summary": "Profile and cure MCP tool annotations on estate MCP servers: the four hints (readOnlyHint, destructiveHint, idempotentHint, openWorldHint) with their spec meanings and defaults when omitted (readOnly false, destructive true, idempotent fals",
   "kind": "Skill"
  },
  {
@@ -822,15 +1236,39 @@
   "kind": "Skill"
  },
  {
+  "title": "local-mesh-avatar (skill)",
+  "url": "/solutions/skills/local-mesh-avatar",
+  "summary": "Turn one illustration into a live 2D mesh avatar the estate way: a coordinate-accuracy self-check before any rig placement, zoomed-grid rig drafting in source-image coordinates, layered mesh construction (inpainted base, per-part layers, ha",
+  "kind": "Skill"
+ },
+ {
   "title": "local-mesh-trial-repair-qa (skill)",
   "url": "/solutions/skills/local-mesh-trial-repair-qa",
   "summary": "Give an STL or 3MF file a fail-closed repairability verdict before any print or use decision: a full defect census (degenerate/duplicate faces, boundary edges, holes, non-manifold edges and vertices, winding conflicts, inside-out shells, st",
   "kind": "Skill"
  },
  {
+  "title": "local-mhy1-payload-rung (skill)",
+  "url": "/solutions/skills/local-mhy1-payload-rung",
+  "summary": "Read miHoYo mhy1 .blk containers end-to-end via fathom tools: inspect_mhy1_container (index census, accounting verdicts), decode_mhy1_payload (payload stage: Oodle Kraken / Mermaid-Selkie / Leviathan decompressors in crates/fathom-native/sr",
+  "kind": "Skill"
+ },
+ {
   "title": "local-midi-generation (skill)",
   "url": "/solutions/skills/local-midi-generation",
   "summary": "Generate MIDI files as chart-source music for the estate's games: compose melodies, chord progressions, and rhythm patterns with proper music theory using the vendored, audited MIDI Generation bundle (MIT, tubone24 via mcprush). Use when cr",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-mocap-pipeline (skill)",
+  "url": "/solutions/skills/local-mocap-pipeline",
+  "summary": "End-to-end estate character pipeline from an admitted concept to a gated, mocap-animated GLB: concept confirmation gate, mesh intake and clean-up, binding to the 66-bone humanoid rig of record, Mixamo-class FBX retargeting with T-pose to A-",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-modder-recon (skill)",
+  "url": "/solutions/skills/local-modder-recon",
+  "summary": "Reconnaissance before extraction: a short, written recon loop that fingerprints an unfamiliar game (install layout, engine and version, managed or native code, protection, loaders and community route, saves and config locations, host compat",
   "kind": "Skill"
  },
  {
@@ -852,6 +1290,18 @@
   "kind": "Skill"
  },
  {
+  "title": "local-motion-design (skill)",
+  "url": "/solutions/skills/local-motion-design",
+  "summary": "Motion-design judgement: estate-normalised duration/easing tables (milliseconds and frames at 60 fps, distances as stage fractions), twelve Disney principles per estate medium (2D rig, sprite/pixel art, 3D skeletal, cel, GIF, composite), mo",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-motion-library (skill)",
+  "url": "/solutions/skills/local-motion-library",
+  "summary": "Grow an estate library of measured motion moves from studied reference films and clips, then recombine them into original work: the move-library data model (a move is a name, a technique family, measured parameters, job tags, and full sourc",
+  "kind": "Skill"
+ },
+ {
   "title": "local-muse-linkedin-learning (skill)",
   "url": "/solutions/skills/local-muse-linkedin-learning",
   "summary": "Use Muse together with LinkedIn Learning as a study system: turn a learning goal into a short list of candidate courses, convert a chosen course's syllabus and material into mechanism-level study notes and drills (flashcards, self-quizzes, ",
@@ -867,6 +1317,12 @@
   "title": "local-nanolize-run (skill)",
   "url": "/solutions/skills/local-nanolize-run",
   "summary": "Run a nano-freeze/1 rewrite: a repository rewritten from scratch into a compact implementation whose selected behavior is proven against checks frozen on the original, under a deterministic verifier neither the author nor the test designer ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-ocean-water (skill)",
+  "url": "/solutions/skills/local-ocean-water",
+  "summary": "Open-ocean water for estate 3D scenes: a deep-water Gerstner spectrum (ocean-spec/1) shaded per pixel from its analytic derivatives, each wave faded at its own pixel footprint, Jacobian crest foam, Fresnel sky reflection plus a half-resolut",
   "kind": "Skill"
  },
  {
@@ -900,6 +1356,24 @@
   "kind": "Skill"
  },
  {
+  "title": "local-paper-cinder-transition (skill)",
+  "url": "/solutions/skills/local-paper-cinder-transition",
+  "summary": "A burn transition class for the dream-transitions catalogue: one composite pass over a frozen old frame and a live new scene, where a ragged ember front — bright beading thread, luminous ember gradient, torn porous charcoal — sweeps the fra",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-particle-dissolve (skill)",
+  "url": "/solutions/skills/local-particle-dissolve",
+  "summary": "A surface breaks into grains around a brush point and reassembles when the brush leaves: area-weighted surface sampling (cumulative area table, barycentric placement, stable per-grain seeds) and ONE erosion function evaluated at rest positi",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-penetration-test-programme (skill)",
+  "url": "/solutions/skills/local-penetration-test-programme",
+  "summary": "Run a penetration test engagement end to end for a small cloud-only healthcare nonprofit: vendor selection and hygiene, scoping that targets identity/Azure configuration/perimeter rather than a generic network test, the statement of work, s",
+  "kind": "Skill"
+ },
+ {
   "title": "local-periscope (skill)",
   "url": "/solutions/skills/local-periscope",
   "summary": "Work on Periscope, the MCP server that brokers to a real Neovim running the user's actual diver config (ai.qompass/periscope): MCP clients query the same language servers, formatter and linter registries and DAP tree the user edits with, in",
@@ -912,9 +1386,45 @@
   "kind": "Skill"
  },
  {
+  "title": "local-pixel-post-chain (skill)",
+  "url": "/solutions/skills/local-pixel-post-chain",
+  "summary": "Specify a 2D/pixel post-processing chain as event-driven data for the estate's 2D render surfaces: shockwave ripples with a ripple history buffer, lens bends, chromatic aberration with event kicks, bloom from a bright pass plus an emissive ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-pixelcore-animation (skill)",
+  "url": "/solutions/skills/local-pixelcore-animation",
+  "summary": "Pixel frames from primitives, not sprite sheets: frames are depth planes; surfaces: shape (which pixels), form (facing/depth), material (composition, light response), lit by computed deferred-2D operators (key, fill, lamps, cast/contact sha",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-pixelfx (skill)",
+  "url": "/solutions/skills/local-pixelfx",
+  "summary": "Deterministic code-authored pixel effects asset-free: pure/fixed-step functions of t into colour (hard ramp-stepped, dithered/truly translucent alpha) + additive light (glow, pools, impact), composited over scene: colour + light. `act` bloc",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-poem (skill)",
+  "url": "/solutions/skills/local-poem",
+  "summary": "Work on Poem 3.1.12 web services in the estate shape: every Poem surface follows the core/surface split — a framework-free core crate (domain model, validated in-memory store, typed errors, serde DTOs) and a surface crate that alone depends",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-polar-landscape (skill)",
+  "url": "/solutions/skills/local-polar-landscape",
+  "summary": "Environment craft for 3D scene authoring: a landscape that stays quiet behind a subject — a noise heightfield on a polar grid so resolution follows the lens, ground coloured by slope and moisture rather than texture, instanced grass whose w",
+  "kind": "Skill"
+ },
+ {
   "title": "local-polyhaven-sourcing (skill)",
   "url": "/solutions/skills/local-polyhaven-sourcing",
   "summary": "Source CC0 HDRIs, PBR textures, and 3D models from Poly Haven by per-asset ingest through the official API: search the catalogue for a named need (results are UNVERIFIED-CLAIM leads), then fetch ONE selected asset through a fail-closed gate",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-pose-grid-builder (skill)",
+  "url": "/solutions/skills/local-pose-grid-builder",
+  "summary": "Builds a measured-position pose grid from keyframe PNGs: registers keyframes to the first frame by FFT phase correlation on the body, measures each frame's head position by normalised cross-correlation template matching, picks grid columns ",
   "kind": "Skill"
  },
  {
@@ -936,6 +1446,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-python-to-rust-porting (skill)",
+  "url": "/solutions/skills/local-python-to-rust-porting",
+  "summary": "Port a Python app to Tiger Style Rust, estate shape: fathom census first (census_python_app / census_combined_app — .pyc inventory, module graph, distribution metadata, entry points, Flask/FastAPI/Django route literals); framework semantics",
+  "kind": "Skill"
+ },
+ {
   "title": "local-qonfig (skill)",
   "url": "/solutions/skills/local-qonfig",
   "summary": "Use qonfig, the estate's dotfile manager (Rust port): parse, validate, plan, and apply link/clean/create/shell configs in YAML, JSON, or JSONC via its CLI, MCP server (modern era only), or A2A face; view a config as a 3D scene in its TUI. U",
@@ -945,6 +1461,36 @@
   "title": "local-qxet (skill)",
   "url": "/solutions/skills/local-qxet",
   "summary": "Qxet — the fleet's content-addressed store for large binary artifacts (model weights, datasets, checkpoints): FastCDC chunking, SHA-256-addressed deduplicated chunks, canonical-JSON manifests, hash-verified fail-closed reads. Faces: the qxe",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-ratatui (skill)",
+  "url": "/solutions/skills/local-ratatui",
+  "summary": "Work on ratatui 0.30.2 terminal user interfaces in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins ratatui at =0.30.2, owns the app struct and its widget tree (list + status bar) o",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-re-cleanroom (skill)",
+  "url": "/solutions/skills/local-re-cleanroom",
+  "summary": "Run a clean-room rebuild as a specifier/porter split: a source-visible specifier writes a neutral behaviour contract and keeps its evidence in a separate ledger, and a source-blind porter implements from an allow-listed, hash-manifested pac",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-re-evidence-labels (skill)",
+  "url": "/solutions/skills/local-re-evidence-labels",
+  "summary": "Label every reverse-engineering claim with how it is known — observed, measured, inferred, or unknown — and the evidence behind it, so RE findings entering estate records, bloch, and clean-room contracts never carry more certainty than they",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-re-pipeline (skill)",
+  "url": "/solutions/skills/local-re-pipeline",
+  "summary": "Take a studied game from intake to a landed clean-room rebuild: intake, census, extraction, measurement, behaviour specification, source-blind build, tiered verification, and landing, run on the estate's own surfaces (game-intake, fathom an",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-re-verify-tiers (skill)",
+  "url": "/solutions/skills/local-re-verify-tiers",
+  "summary": "Verify a reimplementation against its original in risk-matched tiers: compared/excluded state lists written before comparing, bit-level comparison with ULP diagnosis, random draw-order diffing, checkpoint-digest determinism, fuzzing from re",
   "kind": "Skill"
  },
  {
@@ -966,15 +1512,27 @@
   "kind": "Skill"
  },
  {
+  "title": "local-relm4 (skill)",
+  "url": "/solutions/skills/local-relm4",
+  "summary": "Work on Relm4 0.11.0 desktop apps in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins relm4 at =0.11.0, owns the model, the message enum, and a manual SimpleComponent implementation",
+  "kind": "Skill"
+ },
+ {
   "title": "local-repo-standard (skill)",
   "url": "/solutions/skills/local-repo-standard",
-  "summary": "Apply the estate repo standard (adopted 2026-12-08): tiered per-repo file requirements — AGENTS.md and the Bloch .ai/ memory tree (base), server.json + .well-known/agent-card.json for MCP servers, the ACP agent/ tree kept separate, CITATION",
+  "summary": "Apply the estate repo standard (adopted 2026-12-08): tiered per-repo file requirements — AGENTS.md and the Bloch .agents/ memory tree (base), server.json + .well-known/agent-card.json for MCP servers, the ACP agent/ tree kept separate, CITA",
   "kind": "Skill"
  },
  {
   "title": "local-review-ui-motion (skill)",
   "url": "/solutions/skills/local-review-ui-motion",
   "summary": "Block/Approve gate for application-UI motion in Slint: review .slint diffs (menus, panels, sheets, toasts, drawers, in torogao apps, MoonDeep mobile, the rig editor, the desktop workbench) against ten motion standards with exact Slint value",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-rocket (skill)",
+  "url": "/solutions/skills/local-rocket",
+  "summary": "Work on Rocket 0.5.4 web services in the estate shape: a framework-free core crate holding the domain service and its typed errors, and a surface crate that alone depends on Rocket, pins rocket at =0.5.4, owns the Rocket builder, managed st",
   "kind": "Skill"
  },
  {
@@ -1002,9 +1560,21 @@
   "kind": "Skill"
  },
  {
+  "title": "local-rtic (skill)",
+  "url": "/solutions/skills/local-rtic",
+  "summary": "Work on RTIC 2.4.0 embedded applications in the estate shape: a framework-free, no_std core crate holding the domain store, and a surface crate that alone pins rtic at =2.4.0 (thumbv7-backend), owns the #[rtic::app] module for the book's lm",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-salvo (skill)",
+  "url": "/solutions/skills/local-salvo",
+  "summary": "Work on Salvo 1.3.0 web services in the estate shape: every Salvo service follows the core/surface split — a framework-free core crate holding the domain state, validation, and bounds, and a surface crate that alone depends on Salvo, pins s",
+  "kind": "Skill"
+ },
+ {
   "title": "local-sam3rs (skill)",
   "url": "/solutions/skills/local-sam3rs",
-  "summary": "Operate the sam3rs seat at /opt/sam3rs: the estate's SAM 3 segmentation rung (Rust seat over the pinned model weights), its CLI (run/selfcheck/segment-text), the CUDA device law for primo (PCI_BUS_ID order, verify the device BY NAME), and t",
+  "summary": "sam3rs, the estate's SAM 3 segmentation rung (Rust seat over the pinned model weights) — RETIRED from primo /opt on 2026-12-16 and published whole to Hugging Face (qompass/sam3rs). This skill is the revival path: fetch the seat + weights fr",
   "kind": "Skill"
  },
  {
@@ -1035,6 +1605,12 @@
   "title": "local-section-tour-animation (skill)",
   "url": "/solutions/skills/local-section-tour-animation",
   "summary": "Build chaptered WebGL section-tour animations in the estate grammar reverse-engineered from a reference tour (study: ~/workspace/mobbin-anim-templates-20261210/RECORD.md): clay diorama kit with one saturated accent and one warning accent us",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-sector-overlays (skill)",
+  "url": "/solutions/skills/local-sector-overlays",
+  "summary": "Work the overlays above HIPAA for a Washington healthcare nonprofit: the WA My Health My Data Act (where it applies despite HIPAA — the carve-out is data-level, not entity-level), HUD HMIS privacy/security standards and the applicability de",
   "kind": "Skill"
  },
  {
@@ -1080,6 +1656,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-skill-creator (skill)",
+  "url": "/solutions/skills/local-skill-creator",
+  "summary": "Guides the creation, modification, and improvement of Agent Skills for a Neovim-centered workflow. Reach for it when drafting a new SKILL.md from scratch, when an existing skill needs sharper triggering or clearer instructions, when skills-",
+  "kind": "Skill"
+ },
+ {
   "title": "local-skill-search (skill)",
   "url": "/solutions/skills/local-skill-search",
   "summary": "Search the derived skill catalog and NOMINATE candidate skills for a task: the catalog is a sharded artefact generated from the fleet skill census (276 canonical skills), split into SFW and NSFW scopes that are never merged (Bloch law — an ",
@@ -1089,6 +1671,12 @@
   "title": "local-skill-trust (skill)",
   "url": "/solutions/skills/local-skill-trust",
   "summary": "Record and use skill outcome evidence: verification-strength labels, maturity tiers with Wilson-interval trust, and outcome-ranked skill retrieval (D-1068, from the Zep Agent Skills adaptation pass). Use when finishing a task that used a sk",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-slint (skill)",
+  "url": "/solutions/skills/local-slint",
+  "summary": "Work on Slint 1.19.1 user interfaces in the estate shape: Slint is the estate's one game face, and every Slint surface follows the core/surface split — a framework-free deterministic core crate, and a surface crate that alone depends on Sli",
   "kind": "Skill"
  },
  {
@@ -1113,6 +1701,12 @@
   "title": "local-spring-gesture-physics (skill)",
   "url": "/solutions/skills/local-spring-gesture-physics",
   "summary": "Spring and gesture physics for Slint UI surfaces: which primitive to use for drags, sheets, swipes, and dismissals — damping-ratio/response springs, velocity handoff, momentum projection to snap points, and rubber-banding — with the paramet",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-springs-authoring (skill)",
+  "url": "/solutions/skills/local-springs-authoring",
+  "summary": "Author and evaluate aux chains (hair / skirt / breast) with the estate's deterministic springs runtime: the torogao-springs crate (branch pax/animation-g6-springs-20261211) evaluates ai.qompass.torogao.softbody v1 payloads as per-segment an",
   "kind": "Skill"
  },
  {
@@ -1182,9 +1776,27 @@
   "kind": "Skill"
  },
  {
+  "title": "local-style-recipes (skill)",
+  "url": "/solutions/skills/local-style-recipes",
+  "summary": "Finds, shows, and adapts a proven look from the estate style library when a user asks for a style recipe, a look recipe, or a style library entry, when a torogao-motion-clip or lumen style needs a proven starting look, or when a user says f",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-sycamore (skill)",
+  "url": "/solutions/skills/local-sycamore",
+  "summary": "Work on Sycamore 0.9.4 web frontends in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins sycamore at =0.9.4, owns the #[component] tree and view! markup, and is exercised headlessly",
+  "kind": "Skill"
+ },
+ {
   "title": "local-tackle (skill)",
   "url": "/solutions/skills/local-tackle",
   "summary": "Operate tackle, the live game-editor broker MCP: a running Unity editor connects to tackle's local bridge (ws://127.0.0.1:9770/editor) and tackle exposes its scene and objects over stdio — U1 read core, U2 write core. Use when an agent need",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-tauri (skill)",
+  "url": "/solutions/skills/local-tauri",
+  "summary": "Tauri 2.13.1 desktop apps in the estate shape: a framework-free core crate owning domain logic/typed errors, and a surface crate that alone depends on Tauri, pins tauri at =2.13.1 and tauri-build at =2.8.1, follows the documented src-tauri ",
   "kind": "Skill"
  },
  {
@@ -1197,6 +1809,12 @@
   "title": "local-theodolite (skill)",
   "url": "/solutions/skills/local-theodolite",
   "summary": "Use theodolite, the estate's headless LSP bridge MCP: pinned language-server sessions exposed as 13 closed read tools (session_status, diagnostics, hover, definition, references, document_symbols, workspace_symbols, code_actions listing-onl",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-threejs-game-pack (skill)",
+  "url": "/solutions/skills/local-threejs-game-pack",
+  "summary": "The organisation of a director-and-specialist game skill pack, re-expressed engine-neutrally for estate packs in ardor and Loaf: one director skill that owns scope, routing, and the consolidated verification pass; phase-named specialist ski",
   "kind": "Skill"
  },
  {
@@ -1644,9 +2262,39 @@
   "kind": "Skill"
  },
  {
+  "title": "local-timeline-semantics (skill)",
+  "url": "/solutions/skills/local-timeline-semantics",
+  "summary": "Timeline semantics for the estate timeline compiler and motion-clip authoring: GSAP's model in estate vocabulary — placement expressions (append, absolute, relative, label, previous-start/end anchors), nested clips, label markers, defaults ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-topology-scan (skill)",
+  "url": "/solutions/skills/local-topology-scan",
+  "summary": "Reveal geometry with a scan sampled from the mesh's actual topology: dots and wireframe travel across the surface, driven by one signed distance field, before the solid resolves — for city survey pulses, staged construction reveals and char",
+  "kind": "Skill"
+ },
+ {
   "title": "local-twilight (skill)",
   "url": "/solutions/skills/local-twilight",
   "summary": "Work on twilight, the local-engines front desk: a Rust MCP server that detects, catalogs and drives the local model engines on a machine (the 0.2.0 tracks surface: twilight_info, engine_detect, engine_health, model_census, track_plan, datas",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-underwater-god-rays (skill)",
+  "url": "/solutions/skills/local-underwater-god-rays",
+  "summary": "Volumetric underwater light shafts for estate 3D scenes: one drifting swell field sampled across the sun direction and integrated along every view ray at half resolution, so shafts are parallel columns in the world that converge on the sun,",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-uniffi (skill)",
+  "url": "/solutions/skills/local-uniffi",
+  "summary": "Work on UniFFI 0.33.0 bindings in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins uniffi at =0.33.0, owns the proc-macro FFI surface (setup_scaffolding!, #[uniffi::export], Record/",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-unifi-site-networks (skill)",
+  "url": "/solutions/skills/local-unifi-site-networks",
+  "summary": "Design and run a five-site network on UniFi Dream Machine Pro/Pro Max gateways: a non-overlapping subnet plan, zone-based firewall segmentation that isolates IoT/guest from clinical traffic, per-site IPsec tunnels to Azure, an explicit site",
   "kind": "Skill"
  },
  {
@@ -1656,15 +2304,45 @@
   "kind": "Skill"
  },
  {
+  "title": "local-verified-move (skill)",
+  "url": "/solutions/skills/local-verified-move",
+  "summary": "The estate's safe tree-move and governed-banking discipline: move or copy a tree only through verified-move (manifest written first, destination verified against it before the source is removed, foreign destination content is a hard stop, f",
+  "kind": "Skill"
+ },
+ {
   "title": "local-verify-current-state (skill)",
   "url": "/solutions/skills/local-verify-current-state",
-  "summary": "Verify current state before deciding: check the remote tip, the local checkout, and the live machine or service directly, rather than trusting an implementer log, a finish-up record, or an earlier session note.",
+  "summary": "Verify current state before deciding: check the remote tip, the local checkout, and the live machine or service directly, rather than trusting an implementer log, a finish-up record, or an earlier session note. Use before calling a machine,",
   "kind": "Skill"
  },
  {
   "title": "local-versemend (skill)",
   "url": "/solutions/skills/local-versemend",
   "summary": "Author and gate versemend, the fantasy RPG that teaches real Tiger Style Lua: the 14-domain curriculum, commission and inscription-repair authoring (planting the seam), guild-trial gate suites split half validation / half adversarial, the t",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-vfx-fire (skill)",
+  "url": "/solutions/skills/local-vfx-fire",
+  "summary": "Fire and smoke as one visual language for 3D skill effects: ray-marched flame volumes whose turbulence rises with buoyancy instead of scrolling, a temperature field that drives colour, occlusion and soot, smoke lit only by the fire that mad",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-vfx-ice (skill)",
+  "url": "/solutions/skills/local-vfx-ice",
+  "summary": "Ice and frost as one visual language for 3D skill effects: frost grown as a real dendritic tree from a seed and baked into a distance field the shader reveals by arrival time, faceted ice spikes ray-traced against their own half-space plane",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-vfx-lightning (skill)",
+  "url": "/solutions/skills/local-vfx-lightning",
+  "summary": "Lightning and energy as one visual language for 3D skill effects, and the family head for the estate elemental VFX languages: channel trees (trunk, forks of forks, hair branchlets) that reach out as stepped leaders, flare on connect, hold, ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-vfx-water-crystal (skill)",
+  "url": "/solutions/skills/local-vfx-water-crystal",
+  "summary": "Water and crystal as one visual language for 3D skill effects: a ray-marched water orb that refracts the frame with an inverted horizon, beaded stream ropes, a whipping lash ending in a torn splash crown, crystals traced against their own h",
   "kind": "Skill"
  },
  {
@@ -1686,6 +2364,24 @@
   "kind": "Skill"
  },
  {
+  "title": "local-video-to-rig-animation (skill)",
+  "url": "/solutions/skills/local-video-to-rig-animation",
+  "summary": "Turn a reference video into a measured, code-authored animation on an estate Blender rig: measure the reference first (HSV/blob tracking for a distinctive prop, MediaPipe pose for body points, visual grounding for anchors — each validated o",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-voice-debug (skill)",
+  "url": "/solutions/skills/local-voice-debug",
+  "summary": "Debug an estate voice integration from logs, not guesses: propose the instrumentation plan and stop for alignment, install a dev-only NDJSON log pipeline (client logger to a local sink, audio reduced to byte counts — never raw audio, tokens",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-voice-features (skill)",
+  "url": "/solutions/skills/local-voice-features",
+  "summary": "Add voice features to an estate app or surface — dictation (speech-to-text), read-aloud (text-to-speech), voice notes, and voice mode — on estate routes, local first. Route table: whisper STT for dictation and transcription, Kokoro and Phon",
+  "kind": "Skill"
+ },
+ {
   "title": "local-vongola (skill)",
   "url": "/solutions/skills/local-vongola",
   "summary": "Operate vongola-mcp, the read-only operator instrumentation for the vongola TLS gateway: cert_status, log_counters, routes_list, tls_stats, upstream_health. Use when checking gateway certificate state, route/upstream health, or TLS statisti",
@@ -1695,6 +2391,24 @@
   "title": "local-wannier (skill)",
   "url": "/solutions/skills/local-wannier",
   "summary": "Work with wannier, the SFW sibling of boudoir: a deterministic CLI scaffolder over the SFW template catalogue (flake + templates + lib + overlays, consolidated 2026-12-08) AND an rmcp MCP server (the boudoir-pattern five tools over wannier'",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-warp (skill)",
+  "url": "/solutions/skills/local-warp",
+  "summary": "Work on Warp 0.4.4 web services in the estate shape: every Warp surface follows the core/surface split — a framework-free core crate holding the domain logic (validated, bounded, in-memory), and a surface crate that alone depends on Warp, p",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-weather-system (skill)",
+  "url": "/solutions/skills/local-weather-system",
+  "summary": "Weather as a state system for ambient-life and environments, not a pile of effects: rain anchored inside the frustum, a storm that is the same rain leaned on rather than a second system, lightning on its own light with thunder scheduled by ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-weather-systems (skill)",
+  "url": "/solutions/skills/local-weather-systems",
+  "summary": "Treat weather as a deterministic state system, not a pile of effects: a frustum-anchored rain volume, a storm that is the same rain leaned and driven harder, lightning on its own light with thunder scheduled by distance, snow that blows int",
   "kind": "Skill"
  },
  {
@@ -1728,9 +2442,81 @@
   "kind": "Skill"
  },
  {
+  "title": "local-yew (skill)",
+  "url": "/solutions/skills/local-yew",
+  "summary": "Work on Yew 0.23.0 web frontends in the estate shape: a framework-free core crate owning a validated in-memory item store and its typed error, and a surface crate that alone pins yew at =0.23.0 with the ssr feature, renders the store throug",
+  "kind": "Skill"
+ },
+ {
+  "title": "love2d-audio (skill)",
+  "url": "/solutions/skills/love2d-audio",
+  "summary": "Sound and assets in LÖVE — sound effects, streaming music, volume control, and loading files with love.filesystem. Use when adding audio to a LÖVE game, organizing assets, or handling save data.",
+  "kind": "Skill"
+ },
+ {
+  "title": "love2d-basics (skill)",
+  "url": "/solutions/skills/love2d-basics",
+  "summary": "Start a LÖVE game from zero — project folder layout, conf.lua options, and the love.load / love.update / love.draw game loop. Use when creating a new LÖVE project, explaining how a LÖVE game fits together, or fixing startup and configuratio",
+  "kind": "Skill"
+ },
+ {
+  "title": "love2d-distribute (skill)",
+  "url": "/solutions/skills/love2d-distribute",
+  "summary": "Package and ship a LÖVE game — .love files, fused Windows executables, macOS app bundles, Linux builds, Android APK/AAB, and iOS via Xcode. Use when turning a finished LÖVE project into something players can download and run on a specific p",
+  "kind": "Skill"
+ },
+ {
+  "title": "love2d-graphics (skill)",
+  "url": "/solutions/skills/love2d-graphics",
+  "summary": "Draw with LÖVE — shapes, images, text, transforms, canvases, and resolution/DPI handling for desktop and phones. Use when drawing anything in a LÖVE game, handling window resizing or rotation, supporting high-DPI and phone screens, or worki",
+  "kind": "Skill"
+ },
+ {
+  "title": "love2d-input (skill)",
+  "url": "/solutions/skills/love2d-input",
+  "summary": "Input in LÖVE — keyboard, mouse, gamepad, and phone touch, unified behind semantic game actions. Use when handling any player input, supporting both desktop and touch, or adding multitouch and gamepads.",
+  "kind": "Skill"
+ },
+ {
+  "title": "love2d-physics (skill)",
+  "url": "/solutions/skills/love2d-physics",
+  "summary": "2D physics in LÖVE with love.physics (Box2D) — worlds, bodies, shapes, fixtures, joints, and collision callbacks. Use when a LÖVE game needs rigid-body physics, collisions, or joints; skip it for simple arcade movement (use love.math + love",
+  "kind": "Skill"
+ },
+ {
+  "title": "love2d-platforms (skill)",
+  "url": "/solutions/skills/love2d-platforms",
+  "summary": "Run-time platform alignment in LÖVE — Windows, macOS, Linux desktop vs Android and iOS phones. OS detection with love.system.getOS, safe areas and notches, rotation, memory pressure, and per-platform config. Use when a game must behave corr",
+  "kind": "Skill"
+ },
+ {
+  "title": "love2d-scaffold (skill)",
+  "url": "/solutions/skills/love2d-scaffold",
+  "summary": "Start a new LÖVE game interactively — a plain-language questionnaire (game name, genre, desktop/phone targets) plus a runnable Lua prompt script that generates conf.lua, main.lua, and README.md. Use when deciding what to make, scaffolding a",
+  "kind": "Skill"
+ },
+ {
   "title": "luarocks (skill)",
   "url": "/solutions/skills/luarocks",
   "summary": "Upload and manage LuaRocks packages on luarocks.org using the Owner's stored API key via the custom.luarocks connector: pack, upload (moonrocks protocol), and verify public listings. Use when asked to publish, upload, or check rocks on luar",
+  "kind": "Skill"
+ },
+ {
+  "title": "mature-avatar-pipeline (skill)",
+  "url": "/solutions/skills/mature-avatar-pipeline",
+  "summary": "Build mature-appearance full-body sprite variants with Aseprite-native Lua: write and gate the Lua helpers first, trial on one character with pixel-identical round-trip and adversarial cases, compare honestly against the reference implement",
+  "kind": "Skill"
+ },
+ {
+  "title": "rosenpass-pqc-vpn (skill)",
+  "url": "/solutions/skills/rosenpass-pqc-vpn",
+  "summary": "Post-quantum-secure WireGuard tunnel setup with Rosenpass. Adds a post-quantum key exchange in front of WireGuard so a future quantum computer cannot retroactively break recorded handshakes (harvest-now-decrypt-later). Covers: installing ro",
+  "kind": "Skill"
+ },
+ {
+  "title": "sprite-sheet-animator (skill)",
+  "url": "/solutions/skills/sprite-sheet-animator",
+  "summary": "Animate 2D character sprite sheets: derive visually consistent animation frames (idle loops, mood variants) with the vs-lightshow VoidSprite plugin or pixel editing, pack cell-grid sheets with aseprite's batch CLI, and keep the game's Textu",
   "kind": "Skill"
  },
  {

@@ -1,0 +1,113 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-engine-capture-traps",
+    "dir_name": "local-engine-capture-traps",
+    "home": "custom-skills",
+    "description": "Use when capturing deterministic screenshots or video from a Godot or Bevy game, when a Godot scene builds cleanly but nodes, properties, or shadows silently go missing, or when preparing small media utilities: Godot headless capture, Godot silent failure traps, Bevy capture from an offscreen render target, Bevy silent failure traps, grid slice of a sprite sheet into cells, finding a loop frame in a frame sequence, and cutting a seamless loop audio file. Trigger keywords: Godot headless capture, write-movie, silent failure traps, owner chain, SCRIPT ERROR gate, Bevy capture, offscreen render target, screenshot binary, grid slice, sprite sheet slice, loop frame, find loop point, loop audio, seamless loop, crossfade loop.",
+    "version": "e8f2f368e73e",
+    "content_sha256": "e8f2f368e73e5e19d78caabb9dab314cce980436b1341d2cbd8445edc6745e15",
+    "token_cost": {
+      "body": 1076,
+      "references": 3433,
+      "total": 4509
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "x-adoptions-bundle-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "e8f2f368e73e5e19d78caabb9dab314cce980436b1341d2cbd8445edc6745e15",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "References index",
+          "When to load what",
+          "The rules that matter most (operational core). Godot:",
+          "Scripts. All three live in scripts/, run on Python 3 with only the standard library plus numpy/Pillow, print one JSON object to stdout, and operate on files only (nothing is…",
+          "Provenance. Checklists and script behaviours are adapted from the godogen project (MIT) — full licence, source commit, and the list of material that was deliberately not carried…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "fa98388fd8791a3cb854ca8dd4eff71cd5f6b7e3235b9ff74a4e6c1a17b95eb1",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Checklists and script behaviours are adapted from the godogen project (MIT) — full licence, source commit, and the list of material that was deliberately not carried over are in…",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:81",
+            "text": "| `grid_slice.py` | Cut a grid image (sprite sheet) into one PNG per cell, row-major, numbered or named | `python3…"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-engine-capture-traps.gif",
+        "poster": "local-engine-capture-traps.webp",
+        "bytes": 14305,
+        "sha256": "427a57c01019e4449a0eec518c0271f64879ae1a108a4784bfde118951972fc3",
+        "seconds": 7.0,
+        "recorded": "2026-12-17",
+        "caption": "The skill's sheet slicer and loop finder on generated frames.",
+        "network": false
+      }
+    }
+  }
+}

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-readonly-db-role",
     "dir_name": "local-readonly-db-role",
     "home": "custom-skills",
     "description": "Provision and verify a SELECT-only PostgreSQL role for agent read access: SELECT grants with default privileges covering future tables, denylist revokes for sensitive schemas and tables, read-only transaction default with a bounded statement timeout, credential hand-off through primo pass, idempotent reconcile with drift reporting, and two-layer verification (catalog metadata checks plus live-fire probes run as the role). Use when giving an agent standing read access to a project database, when auditing whether an existing reader role is still exactly SELECT-only, when a new sensitive table must be denylisted, or when rotating the reader credential. Trigger keywords: read-only role, agent_reader, SELECT-only, default privileges, denylist revoke, statement_timeout, default_transaction_read_only, pg_roles, has_table_privilege.",
-    "version": "fe624aae6ab8",
-    "content_sha256": "fe624aae6ab84376c959b67ec8b4b0a475bfa1a193d9545fcbb0581aac8fb15f",
+    "version": "24c0eea0bd5f",
+    "content_sha256": "24c0eea0bd5f2a81912ac8821729d89f33a052e9b3e3e9bc603a2ec6c8ec2fdd",
     "token_cost": {
       "body": 2002,
       "references": 6534,
@@ -33,13 +33,82 @@
     },
     "history": [
       {
-        "version": "0f89f46259bf9b2d88468d29d07fb9af8bbd8541fd28eb733e6352738b19f8c5",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "fe624aae6ab84376c959b67ec8b4b0a475bfa1a193d9545fcbb0581aac8fb15f",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "fe624aae6ab84376c959b67ec8b4b0a475bfa1a193d9545fcbb0581aac8fb15f",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "24c0eea0bd5f2a81912ac8821729d89f33a052e9b3e3e9bc603a2ec6c8ec2fdd",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Render the SQL. Copy references/create_role.sql into the target project's database docs folder, substitute every __TOKEN__, keep its comments (what changes, why, how to apply…",
+          "Set the credential in pass first. pass generate db/project/role >/dev/null — pass generate echoes the new password on stdout, so discard it; the applier later sets it on the role…",
+          "Apply. Agents apply ONLY to scratch/dev databases they own. Production application is the Owner's hands, always. Muse record databases: never, under any circumstances.",
+          "Layer A — metadata verification. Run references/verify_metadata.sql as a privileged role.",
+          "Layer B — live-fire verification. Run references/verify_live.sh (it pulls the credential from pass and connects AS the role): SELECT on an allowed table returns a count…",
+          "Verdict. Both layers fully green → the role is VERIFIED; report the check/probe counts and the manifest location.",
+          "Reconcile / audit re-runs. Re-running the rendered create_role.sql is idempotent: its reconcile step (section 2, right after role creation) strips existing object grants first, so…",
+          "Rotation. Owner (or applier) generates the new password in pass, applies the ALTER ROLE ..."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "1f04bebfa965059cf5aac2037dbd19d9c11a89f19c676ffa0ed5b0ca0e978a68",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted 2026-11-10 (Owner ruling D-1158) from davidondrej's create-readonly-db-role, hardened to estate standard: the source's verification battery (which already distinguished…",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 12,
+            "at": "SKILL.md:3",
+            "text": "description: \"Provision and verify a SELECT-only PostgreSQL role for agent read access: SELECT grants with default…"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its check runs against a live database, which the recording sandbox doesn't have."
+      }
+    }
   }
 }

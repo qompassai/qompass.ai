@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-desperado",
     "dir_name": "local-desperado",
     "home": "custom-skills",
     "description": "Work on Desperado, the Godot 4.7 space-western arena-duel jam title for GitHub Game Off 2026: its headless gates (tests/selftest.gd full-loop playthrough, tools/smoke.gd scroller-slice smoke), the tools/*.py generation and gate toolchain (gen_art, gen_music, gen_sfx, grade_plates, flash_gate, build_records), the single Linux export preset, La Forma / Shift design law, and jam submission and AI-disclosure discipline. Use when building, testing, generating assets for, exporting, or submitting Desperado. Trigger keywords: desperado, La Forma, selftest.gd, smoke.gd, Game Off 2026, San Aurelia, grade_plates, flash_gate.",
-    "version": "5f885b2603cd",
-    "content_sha256": "5f885b2603cdc7ab4ffec7019bab6fad160916e5412c2278dd42895f6c5a71b2",
+    "version": "e1a57e2442c7",
+    "content_sha256": "e1a57e2442c76790c1416acfdd239dea07a50802ef87ca00ef9ac6d1c65b52f9",
     "token_cost": {
-      "body": 1113,
+      "body": 1157,
       "references": 0,
-      "total": 1113
+      "total": 1157
     },
     "verification": {
       "status": "well-formed",
@@ -34,8 +34,78 @@
     "history": [
       {
         "version": "5f885b2603cdc7ab4ffec7019bab6fad160916e5412c2278dd42895f6c5a71b2",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "e1a57e2442c76790c1416acfdd239dea07a50802ef87ca00ef9ac6d1c65b52f9",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-titles",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "La Forma (the mechanic is the theme). A last-instant dodge/parry earns a Beat; Beats are spent to Shift — morph the gun Desperado mid-combo between Vengeance (dual pistols →…",
+          "Headless gates — run these, cite their output.",
+          "tools/.py — generation + gate toolchain. All generation is files-only (AUDIO SILENCE RULE: music/SFX are written, never played).",
+          "Export and jam discipline",
+          "Engine capture recipes. For Godot headless capture recipes and silent-failure traps (owner chain, pack validation, SCRIPT ERROR gating), use local-engine-capture-traps."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "8905808695d257db1c6f565dc0ff03c5ea9c2120309cdb72b537747bdce8670b",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:60",
+            "text": "godot --headless --audio-driver Dummy res://tests/selftest.tscn"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works inside one game's private project, which isn't shown here."
+      }
+    }
   }
 }

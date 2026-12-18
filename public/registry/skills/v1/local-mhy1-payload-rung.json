@@ -1,0 +1,104 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-mhy1-payload-rung",
+    "dir_name": "local-mhy1-payload-rung",
+    "home": "custom-skills",
+    "description": "Read miHoYo mhy1 .blk containers end-to-end via fathom tools: inspect_mhy1_container (index census, accounting verdicts), decode_mhy1_payload (payload stage: Oodle Kraken / Mermaid-Selkie / Leviathan decompressors in crates/fathom-native/src/kraken.rs, no oracle in the loop), and the seam handing decoded bundles to census_unityfs_clips as in-memory sources. Covers container anatomy (concatenated sub-containers, AES-128 + RC4-variant header transform, Oodle-coded index segment, entry tiling over uncompressed space, independent 128 KiB payload blocks with self-describing headers), per-block accounting, named-refusal discipline, and differential-gate method (ooz: oracle of record, never a dependency). Use when meeting a .blk / mhy0 / mhy1 artefact, needing bundle payloads from a container, or extending the mhy1 reader/codecs. Trigger keywords: mhy1, mhy0, blk container, decode_mhy1_payload, inspect_mhy1_container, kraken, mermaid, selkie, leviathan, oodle, mihoyo container, zzz blocks.",
+    "version": "e62571ee32a2",
+    "content_sha256": "e62571ee32a254abf872f64308a6bdd8a839fb533c4a1dbc80bc0175987c33d4",
+    "token_cost": {
+      "body": 4103,
+      "references": 0,
+      "total": 4103
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "independent",
+        "supporting-families": "3",
+        "maturity": "corroborated"
+      }
+    },
+    "history": [
+      {
+        "version": "e62571ee32a254abf872f64308a6bdd8a839fb533c4a1dbc80bc0175987c33d4",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Mermaid far-offset exhaustion is checked at the true array end; the oracle's end-pointer arithmetic (+ size 4 on a uint32) lets over-consumption read the 32 dummy bytes and beyond.",
+          "Mermaid raw off16 array is bounds-checked against the chunk end; the oracle reads it in place unchecked.",
+          "Multi-array output capacity is modelled from the estate's avail counter, not the oracle's scratch-pointer geometry; only near-limit adversarial streams could tell them apart.",
+          "Leviathan array selection (SubAnd3/SubAndF, multi-command) is modelled chunk-relative, which equals the oracle's pointer arithmetic whenever the output base is 16-aligned modulo…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4bb9edc58fe36c3415ed0d635ad2e850641d7304f82b6f6fe2c959e95c475394",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
+  }
+}

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-just",
     "dir_name": "local-tiger-style-just",
     "home": "custom-skills",
     "description": "Write or review justfiles in the Owner's Tiger Style: safety-first standard for the just command runner with explicit contracts, guards, bounded work, and disciplined side effects. Use when writing, regenerating, reviewing, or debugging justfiles and just recipes. Toolchain pairing: just-lsp for LSP, just's own formatter (`just --fmt --unstable`, as Diver invokes it) for formatting; no DAP - a command runner has no debugger. Covers settings discipline (explicit shell, no ambient dotenv), parameters and variables as the input contract, guard assertions with failure messages, dependency and module structure, quoting and injection discipline, destructive-recipe confirmation, working-directory semantics, and half-adversarial test splits. Trigger keywords: just, justfile, recipe, just --fmt, just-lsp, set shell, mod, import, confirm, dry-run. See references/TIGER_STYLE_JUST.md for the full guide.",
-    "version": "d1e37ba3422c",
-    "content_sha256": "d1e37ba3422c94c61cfe1e2deeee46608ba12b89a95b150ead9e60adae67f136",
+    "version": "41937028a299",
+    "content_sha256": "41937028a2996d2a9b28fa657a2a0352a6c9bc2b4b050523f1157a667c163558",
     "token_cost": {
       "body": 1360,
-      "references": 11988,
-      "total": 13348
+      "references": 10857,
+      "total": 12217
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,76 @@
     },
     "history": [
       {
-        "version": "b5bbb38d8fb1812011d6399edc8266de1317330729b6a11e9fe9e57b596eda48",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "d1e37ba3422c94c61cfe1e2deeee46608ba12b89a95b150ead9e60adae67f136",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "d1e37ba3422c94c61cfe1e2deeee46608ba12b89a95b150ead9e60adae67f136",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "41937028a2996d2a9b28fa657a2a0352a6c9bc2b4b050523f1157a667c163558",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the floor up front: the minimum just version the file relies on (features are version-gated — modules stabilised in 1.31, and newer attributes/settings arrive per release…",
+          "Lay the justfile out top-to-bottom: settings first, then exported and plain variables, then the default/listing recipe, public recipes grouped, private helpers last (marked…",
+          "Guard every recipe that can do harm or take unbounded input: a first body line (or a dependency guard recipe) that checks its parameters and fails with a message naming the bound…",
+          "Bound everything with named variables: counts, sizes, retry numbers, timeouts, parallelism.",
+          "Review against the checklist below before calling the justfile done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "76ac83655aa16a013d883bbbec1abbb0f3e08876fd9e457f8472eb36e2dfbbd8",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

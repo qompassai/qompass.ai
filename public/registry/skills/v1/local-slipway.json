@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-slipway",
     "dir_name": "local-slipway",
     "home": "custom-skills",
     "description": "Operate slipway, the deterministic release MCP for the Owner's own Android apps: 15 tools in class order — read (slipway_status, toolchain, inspect, verify, release_check, certify, bundle_check), execute (build, install, device_open, device_verify, device_close, drive_app), consequential (sign, release) gated by the signed-authority chain, every action on the slipway.receipt log. Use when building, verifying, signing, or preparing a release of an estate Android app, or checking certification verdicts. Trigger keywords: slipway, release MCP, slipway_sign, slipway_release, certify, not_certified, receipt log, signed-authority.",
-    "version": "45417b9bcd4c",
-    "content_sha256": "45417b9bcd4c36e245a24d82d3878fcf5d2c8d09154d774885bc8274d85e1612",
+    "version": "5919b6c908c9",
+    "content_sha256": "5919b6c908c92771fe68a676aa49d48b7553fabad1ab153b9da8316aed89feca",
     "token_cost": {
       "body": 543,
       "references": 0,
@@ -34,8 +34,76 @@
     "history": [
       {
         "version": "45417b9bcd4c36e245a24d82d3878fcf5d2c8d09154d774885bc8274d85e1612",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "5919b6c908c92771fe68a676aa49d48b7553fabad1ab153b9da8316aed89feca",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "publishing-release",
+        "secondary": [
+          "mcp-fleet"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Read class first: slipway_status, slipway_toolchain, slipway_inspect — establish the project and toolchain before any execute call.",
+          "Gate: slipway_verify, slipway_release_check, slipway_bundle_check.",
+          "Certify: slipway_certify — the four D-121 verdicts of record are not_certified solely on Owner-side items; report the verdict as returned, never upgrade it.",
+          "Execute/consequential only on the Owner's word for that stage, then read the receipt log back as the evidence."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "8701a7bb5389fa003cf8e1cc21216c4b7bdaec5b8a7e8dd1e2383be21008faca",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Publishes to a live store or registry. Recording it would mean a real release."
+      }
+    }
   }
 }

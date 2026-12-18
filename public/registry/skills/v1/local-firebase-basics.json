@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-firebase-basics",
     "dir_name": "local-firebase-basics",
     "home": "custom-skills",
     "description": "Provides foundational Firebase CLI setup, CLI installation, version checks (`firebase-tools@latest --version`), CLI login (including --no-localhost), project creation, project selection (`firebase use`), and app config file downloads (`google-services.json`, `GoogleService-Info.plist`). Use ONLY for CLI login, project creation/switching, or downloading app config files. Don't use for Firebase Hosting deploy, Firestore, Auth, App Hosting, Data Connect, Crashlytics, or Remote Config.",
-    "version": "ae8c68583408",
-    "content_sha256": "ae8c68583408a215ed0746369399136a4c1bf1ae20dd0e0321a359b111787da9",
+    "version": "72d5a6b4d1d1",
+    "content_sha256": "72d5a6b4d1d13011e0491ffe446ec5ff369d1ea44e2e3ac8c4faa24d7ea6d16f",
     "token_cost": {
       "body": 2151,
       "references": 13056,
@@ -34,8 +34,87 @@
     "history": [
       {
         "version": "ae8c68583408a215ed0746369399136a4c1bf1ae20dd0e0321a359b111787da9",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "72d5a6b4d1d13011e0491ffe446ec5ff369d1ea44e2e3ac8c4faa24d7ea6d16f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "firebase-platform",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Complete these setup steps before proceeding:",
+          "1. Local Environment Setup: Verify the environment is properly set up so we can use Firebase tools:",
+          "1. Authentication: Ensure you are logged in to Firebase so that commands have the correct permissions.",
+          "1. Active Project: Most Firebase tasks require an active project context.",
+          "1. Check the current project with npx -y firebase-tools@latest use (if firebase.json is missing at the project root, create {} first).",
+          "1. If the command outputs Active Project: project-id, confirm with the user if this is the intended project.",
+          "1. If not, or if no project is active, set the project provided by the user:",
+          "Note: The project-id must be 6-30 characters, lowercase, and can contain digits and hyphens. It must be globally unique."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "d548aa06f657b535c5306093188e771d812417e9f6c56916b27ba9c808a824fd",
+        "provenance": {
+          "author": "Google LLC",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:4",
+            "text": "Provides foundational Firebase CLI setup, CLI installation, version checks (`firebase-tools@latest --version`), CLI…"
+          },
+          "shell": {
+            "found": true,
+            "count": 17,
+            "at": "SKILL.md:4",
+            "text": "Provides foundational Firebase CLI setup, CLI installation, version checks (`firebase-tools@latest --version`), CLI…"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": true,
+            "count": 16,
+            "at": "SKILL.md:26",
+            "text": "> supersedes upstream Principle 1 and every `npx -y firebase-tools@latest`"
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a Firebase project and a signed-in account. None was used for this page."
+      }
+    }
   }
 }

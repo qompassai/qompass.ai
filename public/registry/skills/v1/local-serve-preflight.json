@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-serve-preflight",
     "dir_name": "local-serve-preflight",
     "home": "custom-skills",
     "description": "Baseline validity for engine/model/serving comparisons: before any comparison battery runs, the baseline arm's binary identity, GPU residency on the named device, backend log evidence, and throughput floor are proven in the same run, and the run writes a terminal VALID/INVALID verdict artefact (serve-verdict/1). Ships serve_gate, a zero-dependency Rust checker that adjudicates a run's verdict artefact against its brief's declared floors (serve-gate/1 manifest). Use when commissioning, running, or reporting any brokered GPU engine/model comparison smoke or battery (llama.cpp vs SGLang, GGUF quant comparisons, serving-stack evaluations), when a smoke's numbers are about to be reported, or when a previous run's validity is in question. Explicitly NOT an MCP tool: no state, no enforcement daemon.",
-    "version": "3c46c3c2aeaf",
-    "content_sha256": "3c46c3c2aeaf72f31a78d328c8b9708bf86799a7030a13ac66398c46a0a4da90",
+    "version": "34e41d23acc2",
+    "content_sha256": "34e41d23acc2a395e66932da8c8dd052d84c460df735d953e4fedcc28d503053",
     "token_cost": {
       "body": 1433,
       "references": 0,
@@ -34,8 +34,81 @@
     "history": [
       {
         "version": "3c46c3c2aeaf72f31a78d328c8b9708bf86799a7030a13ac66398c46a0a4da90",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "34e41d23acc2a395e66932da8c8dd052d84c460df735d953e4fedcc28d503053",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Identity (P-1). Hash the binary about to be launched; refuse unless path + sha256 match the brief-declared incumbent (or the brief names a deliberate alternate).",
+          "Residency (P-2). After health, sum the server process tree's per-pid GPU memory on the declared device (pid → GPU-UUID mapping, never magnitude alone).",
+          "Log scan (P-3). The server log must contain the intended backend's device-init evidence and no fallback indicator.",
+          "Throughput floor (P-4). One fixed probe generation (temp 0, 64 tokens) must clear the brief's floor (default 10 tok/s for the 14B class on the A6000) before the battery; battery…",
+          "Sentinel (P-5). run-state-engine.json (serve-run-state/1) at launch, updated per phase; verdict-engine.json (serve-verdict/1) on every exit path."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "399ab7996859b41844bb0be1f3ec85e032f6c528158498f2ffb4a7a8e27e2bf9",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:90",
+            "text": "`cargo build --release` here). Usage:"
+          },
+          "credentials": {
+            "found": true,
+            "count": 6,
+            "at": "src/manifest.rs:189",
+            "text": "let (directive, rest) = split_token(line);"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a GPU model run, and none was made for this page."
+      }
+    }
   }
 }

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-spina",
     "dir_name": "local-spina",
     "home": "custom-skills",
     "description": "Drive spina, the estate's Spine-format transcoder (reader/writer crate of record, qompassai/spina), from its /opt install: the census/transcode/verify/oracle/selftest CLI, the version-gated reader surface (4.2 binary primary; 4.3 binary a narrowed refusal), and the corpus census of record. Use when transcoding or verifying Spine skeleton artefacts, censusing a Spine corpus, or checking what spina will and will not read. Trigger keywords: spina, spine-transcode, spine skeleton, SPN-READ, selftest, census 249/253.",
-    "version": "a5f4ed3bf86f",
-    "content_sha256": "a5f4ed3bf86f8e9332341745828a431d9e5ecd5d1ba11768b138238aeb846912",
+    "version": "b574babc96ad",
+    "content_sha256": "b574babc96ad5e55cc6841f16932c325814bfaec06156f0d1d098bafa11c591b",
     "token_cost": {
       "body": 471,
       "references": 0,
@@ -34,8 +34,83 @@
     "history": [
       {
         "version": "a5f4ed3bf86f8e9332341745828a431d9e5ecd5d1ba11768b138238aeb846912",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "b574babc96ad5e55cc6841f16932c325814bfaec06156f0d1d098bafa11c591b",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [
+          "animation-production"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Install of record (/opt) — 2026-12-08",
+          "Surface. CLI subcommands: census, transcode, verify, oracle, selftest.",
+          "Census integrity. Filenames are data: enumeration is NUL-delimited only; a filename never passes through an unquoted shell expansion; where a count is a gate figure — the corpus…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "75376ea1a0ce928e8d3f1cb89500ee7b084b6ecd9f62cbbbd57b5e90e33202bc",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-spina.gif",
+        "poster": "local-spina.webp",
+        "bytes": 27521,
+        "sha256": "15b3836ed21facfba8f5360e58a95916a03816a000fcb2e4c16277aa1b8db704",
+        "seconds": 6.1,
+        "recorded": "2026-12-17",
+        "caption": "spina's positive controls on skeletons it builds itself.",
+        "network": false
+      }
+    }
   }
 }

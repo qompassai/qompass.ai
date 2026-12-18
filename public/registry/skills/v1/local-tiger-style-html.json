@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-html",
     "dir_name": "local-tiger-style-html",
     "home": "custom-skills",
     "description": "Write or review HTML documents in the Owner's Tiger Style: safety-first HTML standard with explicit document contracts, validation as a gate, bounded document weight, and disciplined semantics. Use when writing, regenerating, refactoring, reviewing, or debugging HTML - especially hand-authored pages, templates that render to complete documents, and generated markup. Toolchain pairing: vscode-html-language-server (html_ls) for LSP, superhtml for strict spec validation, its LSP, and formatting, Firefox Debug Adapter; the Nu Html Checker (vnu) is the validation gate, with htmlhint and html-validate for accessibility lint. Covers contract-first document structure, landmarks and heading order, alt text as the null discipline of images, output encoding by context, CSP-compatible markup, forms as the state boundary, and half-adversarial test splits. Trigger keywords: doctype, landmarks, alt text, escaping, CSP, dialog, popover, form validation, semantic elements, target blank, iframe sandbox.",
-    "version": "6f88e94fd7a3",
-    "content_sha256": "6f88e94fd7a33d47e759dff5f530cc5941ea52f48187e5eaf550c74a2ed67b43",
+    "version": "5a2c675caa30",
+    "content_sha256": "5a2c675caa30aea0845b1d995e99b8c4989120f53d19c0431f2455e9ff7663f7",
     "token_cost": {
       "body": 1515,
-      "references": 16775,
-      "total": 18290
+      "references": 14221,
+      "total": 15736
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,82 @@
     },
     "history": [
       {
-        "version": "bab202253084865941b7525d9b2fb861a1020eb97106a29ccd7124776a5c8665",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "43368e10aa98de12342959ca4022aa0ba7a56583f82fc8e1f1d925ac014da2b0",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "6f88e94fd7a33d47e759dff5f530cc5941ea52f48187e5eaf550c74a2ed67b43",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "5a2c675caa30aea0845b1d995e99b8c4989120f53d19c0431f2455e9ff7663f7",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the document contract up front: page purpose, the landmark outline (header/nav/main/footer), the heading order, and the named weight budgets (document bytes, DOM nodes…",
+          "Author in semantic elements. Landmarks first, headings in order, lists for groups, tables only for tabular data, a real button for every action and a real a for every navigation.",
+          "Validate: the Nu Html Checker reports zero errors, SuperHTML check passes, and the semantic lint (htmlhint / html-validate) is clean.",
+          "Check absence and security: every img carries an alt attribute (empty only when deliberately decorative), every control has a label, all interpolated content is encoded for its…",
+          "Review against the checklist below before calling the document done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "465f7750b2172cdb20a46b374888affad2af52c309a3bf981fabf224a0b0d506",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-html.gif",
+        "poster": "local-tiger-style-html.webp",
+        "bytes": 13240,
+        "sha256": "dab078bf4bf0c4bd13e966ec3de8a51250665649a338d2fb5e982615ddcec289",
+        "seconds": 5.2,
+        "recorded": "2026-12-17",
+        "caption": "HTML Tidy on a small sample. The tool this guide names, superhtml, is not installed here.",
+        "network": false
+      }
+    }
   }
 }

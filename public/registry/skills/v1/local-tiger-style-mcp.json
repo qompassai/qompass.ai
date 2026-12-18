@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-mcp",
     "dir_name": "local-tiger-style-mcp",
     "home": "custom-skills",
     "description": "Write or review MCP servers and tools in the Owner's Tiger Style: safety-first MCP standard with bounded tool surfaces, complete schemas, annotations from birth, and explicit error, timeout, and security contracts. Use when writing, regenerating, refactoring, or reviewing MCP servers — tool counts, tool schemas, annotations, error contracts — for any estate MCP (ardor, atelier, bloch, broadside, eigenstyle, fathom, lovense, lumen, lupin, neemu, periscope, phaedrus, phlow, seahawk, slipway, theodolite, torogao, torori). Trigger keywords: MCP, Model Context Protocol, tools/list, inputSchema, outputSchema, tool annotations, readOnlyHint, MCP Inspector, trigger-scoped loading, EFLO. See references/TIGER_STYLE_MCP.md for the full guide.",
-    "version": "f219e909280b",
-    "content_sha256": "f219e909280b46461cd4ee50334bc5e7791ea522a7238e7d08f1f4da7363a3c3",
+    "version": "6dc917e8a516",
+    "content_sha256": "6dc917e8a516a96efa4cb27e59cf01fd5321489ae5171e1290e122e64a0d6d6f",
     "token_cost": {
       "body": 3819,
       "references": 6520,
@@ -33,13 +33,90 @@
     },
     "history": [
       {
-        "version": "ea44a21acacdecbb46f9f2eaa52065dfaddc1614ced357a72da7917bb49885c8",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "f219e909280b46461cd4ee50334bc5e7791ea522a7238e7d08f1f4da7363a3c3",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f219e909280b46461cd4ee50334bc5e7791ea522a7238e7d08f1f4da7363a3c3",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "6dc917e8a516a96efa4cb27e59cf01fd5321489ae5171e1290e122e64a0d6d6f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [
+          "mcp-fleet"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Fix the domain first. Name the server's one coherent domain in its program document before writing a tool.",
+          "Budget the surface. Count planned tools against the 25-tool soft budget (Rule 1) and the ~40-tool session ceiling for the surfaces it will realistically be co-loaded with (Rule 2).",
+          "Draft schemas before implementations. Every tool gets a full object inputSchema with an explicit properties key (Rule 3) and behaviour annotations (Rule 5) in the same first…",
+          "Bound the behaviour. Pagination and result caps (Rule 4), per-tool timeout behaviour, and the error split between execution failure and protocol failure (Rule 6) are part of the…",
+          "Group for scoping. Record the role-shaped tool groupings in the program document so trigger-scoped loading can select them (Rule 8).",
+          "Gate the release. Run the contract-testing gate against the client-tolerance matrix (Rule 7) and write the per-release EFLO record from that evidence (Rule 9)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e93299a9bd63ac7ec1a7c40d1fb3ccc8e0dbe647fc7f84ffcea29e83fcdce234",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 5,
+            "at": "SKILL.md:209",
+            "text": "code paths. Credentials never ride in URLs: no credential, token, or"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-mcp.gif",
+        "poster": "local-tiger-style-mcp.webp",
+        "bytes": 14178,
+        "sha256": "1cccd445cf1c8324c7ef53da33dd3accc974a55ad6b342dbf8205f5fbbe305f3",
+        "seconds": 6.1,
+        "recorded": "2026-12-17",
+        "caption": "One raw MCP request each way: discovery, then a refusal that names its code, against a live server.",
+        "network": false
+      }
+    }
   }
 }

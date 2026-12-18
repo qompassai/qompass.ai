@@ -1,0 +1,101 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-vfx-fire",
+    "dir_name": "local-vfx-fire",
+    "home": "custom-skills",
+    "description": "Fire and smoke as one visual language for 3D skill effects: ray-marched flame volumes whose turbulence rises with buoyancy instead of scrolling, a temperature field that drives colour, occlusion and soot, smoke lit only by the fire that made it, embers cooling on a curl field, and a world-space heat map the ground remembers. Trigger when authoring fireballs, flame walls, fire whirls, burning ground, wildfire fronts, smoke columns or smouldering aftermath for an estate title.",
+    "version": "dcdc05e5fb9f",
+    "content_sha256": "dcdc05e5fb9f197761645356f2ebd057e8e373349f67187694d0a42cf22d8482",
+    "token_cost": {
+      "body": 1599,
+      "references": 0,
+      "total": 1599
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "dcdc05e5fb9f197761645356f2ebd057e8e373349f67187694d0a42cf22d8482",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Cut the brief into beats (held flame → thrown front → whirl → burst → smoulder). Each beat names its shapes, lights claimed, heat left behind.",
+          "Build shapes from the one flame field; never write a second flame shader for a new shape.",
+          "Wire smoke kinds and ember pools per beat; ease every size and intensity through its own curve — nothing pops on a beat change.",
+          "Verify with the failure switches on and off, at playing distance and at phone scale."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "2bb575d90f470f758b6b4ec5c64defc58467a3f3bf974930ee149b84229c71a3",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "MengTo/Skills"
+          ],
+          "basis": "Adapted clean-room from the technique fire-smoke-skill-vfx in MengTo/Skills (MIT, © 2026 Meng To, https://github.com/MengTo/Skills).",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 9,
+          "fail": 1,
+          "skip": 1,
+          "failed": [
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

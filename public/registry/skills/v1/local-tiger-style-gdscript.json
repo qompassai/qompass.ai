@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-gdscript",
     "dir_name": "local-tiger-style-gdscript",
     "home": "custom-skills",
     "description": "Write or review GDScript code in the Owner's Tiger Style: safety-first GDScript standard with explicit contracts, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging GDScript - especially gameplay logic, tools, and data code in Godot 4 projects that must behave identically in the editor and in exported builds. Toolchain pairing: the Godot editor's built-in language server for LSP (TCP, port from GDScript_Port, default 6005), gdformat for formatting and gdlint for linting (both from the godot-gdscript-toolkit; neither is installed on the reference machine, so format/lint gates there are honestly absent), and the Godot editor's built-in DAP server (default port 6006) for debugging. Covers static-typing discipline, assert-is-debug-only validation, bounded frame work and loops, signal and scene-tree ownership, and half-adversarial test splits. Trigger keywords: GDScript, Godot 4, class_name, signals, _process, typed arrays, gdformat, queue_free.",
-    "version": "797e1d9f0488",
-    "content_sha256": "797e1d9f0488306c2b7cb344a1abf984b95959518fcd11d38044f28f807a64a0",
+    "version": "2c38ee56ccf6",
+    "content_sha256": "2c38ee56ccf6a9623ae7c6ce839e512c481cc4d42cec61e4dcc2f590bb2111d7",
     "token_cost": {
-      "body": 1441,
-      "references": 10292,
-      "total": 11733
+      "body": 2253,
+      "references": 8172,
+      "total": 10425
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,86 @@
     },
     "history": [
       {
-        "version": "8145be07d37d358ac42a4ec26ee73cb7d1dde36d1201b631362fcb5a7474e160",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "e5c9cde089cf7e81da5a6aa0f4b8800b576a73508077eb442a08643a6f49aa33",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "797e1d9f0488306c2b7cb344a1abf984b95959518fcd11d38044f28f807a64a0",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "2c38ee56ccf6a9623ae7c6ce839e512c481cc4d42cec61e4dcc2f590bb2111d7",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the target up front: Godot 4 minor version (reference: 4.7.2) and whether the file runs in the editor (@tool), in game, or both.",
+          "Lay the file out in the official order: @tool, class_name, extends, docstring, signals, enums, constants, @export variables, member variables, @onready variables, methods.",
+          "Validate external input (save data, network payloads, user text, level data) with explicit checks that return or error visibly.",
+          "Bound everything with named constants: loop counts, entities per frame, string sizes, dictionary keys, physics queries per tick.",
+          "Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "759096c646e0c670a82fa939871b215596577a036aaa01e541e6487d3ab28d92",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:122",
+            "text": "`godot --headless --check-only`, carry static types on its public"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-gdscript.gif",
+        "poster": "local-tiger-style-gdscript.webp",
+        "bytes": 24255,
+        "sha256": "95c6588417b836ed9dd88e0db4e14efd29a6b67e0307e3704e182a9cbca6df73",
+        "seconds": 11.3,
+        "recorded": "2026-12-17",
+        "caption": "Godot's own parser checking a script headless, before and after a typed fix.",
+        "network": false
+      }
+    }
   }
 }

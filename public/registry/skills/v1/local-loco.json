@@ -1,0 +1,110 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-loco",
+    "dir_name": "local-loco",
+    "home": "custom-skills",
+    "description": "Loco (loco-rs) 1.4.0 web services in the estate shape: a framework-free core crate holding the domain service, and a surface crate that alone depends on Loco, pinned loco-rs = \"=1.4.0\" with default features off (DB-free services select cli + cache_inmem; testing in dev-dependencies), with a Hooks impl booting via the no-DB create_app, controllers assembled as Routes and mounted through AppRoutes::with_default_routes, config/<env>.yaml per environment, a cli::main binary, and headless request tests via loco_rs::testing::request with #[serial]. Covers the Hooks trait, Routes/AppRoutes model, Error status mapping, feature discipline, and procedures for creating a service from the ardor scaffold / wannier cell, adding a controller, and upgrading the pinned version. Use when writing/reviewing a Loco app, a Hooks impl, a Loco controller, or a loco-rs dependency. Trigger keywords: loco, loco-rs, Hooks, AppRoutes, Routes, create_app, boot_test, testing::request, cargo loco, web service.",
+    "version": "9febc3439880",
+    "content_sha256": "9febc34398805130dedeac379e4aa3a734e9e4a7455259affbc6063501523dda",
+    "token_cost": {
+      "body": 2858,
+      "references": 2870,
+      "total": 5728
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w1-loco-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "f39d56d4f6fdcef2a48cfd9a96842a07671db6138401183d688ed2585e52d5f0",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "9febc34398805130dedeac379e4aa3a734e9e4a7455259affbc6063501523dda",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the domain in the core crate first (types, validation, bounded store, typed errors) with its tests; the core must build and test with no Loco present: cargo test --locked -p…",
+          "Write the controller in the surface crate: handlers over the core service, routes() -> Routes, error mapping per the discipline above; register it in app.rs's Hooks::routes with…",
+          "Adjust config/.yaml for the service's environments (the test config is what the request tests boot).",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "cc31648bbcde95922449febfa5830393d3335770633bb43ae0091bbd14470436",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 7,
+            "at": "SKILL.md:122",
+            "text": "`cargo test --locked -p <name>-core`."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

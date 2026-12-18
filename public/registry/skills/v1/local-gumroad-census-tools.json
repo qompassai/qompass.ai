@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-gumroad-census-tools",
     "dir_name": "local-gumroad-census-tools",
     "home": "custom-skills",
     "description": "Pure-Rust structural censuses for the three container formats the extraction programme meets in third-party/asset-pack material: .blend (incl. gzip-compressed), binary FBX (all field-width generations), and .unitypackage. Use when triaging a .blend, .fbx, or .unitypackage before deciding which extraction rung opens it — counts and structure only, no Blender, no FBX SDK, no Unity, payloads never parsed.",
-    "version": "7322e3b41320",
-    "content_sha256": "7322e3b4132080d57a0bc21ed5a60f731617765255d3f456d6523519bcc4ab60",
+    "version": "d3a603bb96b2",
+    "content_sha256": "d3a603bb96b24925cb528cc0bb6d8f0cc86097d698c9eaa7e74c6cef0ed91946",
     "token_cost": {
       "body": 1227,
       "references": 0,
@@ -33,13 +33,76 @@
     },
     "history": [
       {
-        "version": "9bdec06d7ad2e7daa634f51fb43bac80ef4c443985eb0469f4d73688fa011a6a",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "7322e3b4132080d57a0bc21ed5a60f731617765255d3f456d6523519bcc4ab60",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "7322e3b4132080d57a0bc21ed5a60f731617765255d3f456d6523519bcc4ab60",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "version": "d3a603bb96b24925cb528cc0bb6d8f0cc86097d698c9eaa7e74c6cef0ed91946",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Tools (homes of record)",
+          "Contract (all three). tool path → one JSON document on stdout.",
+          "When to use",
+          "Gates of record (2026-12-08)",
+          "Boundaries"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "b474b534345b484c3ba26d8e4a3d0b05754cf0be62fbaa058e9da08b29564a99",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Clean-room: built from the public format documentation of each container; no code, assets, or text from any studied product was copied.",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
   }
 }

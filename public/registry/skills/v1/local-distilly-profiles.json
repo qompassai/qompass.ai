@@ -1,0 +1,104 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-distilly-profiles",
+    "dir_name": "local-distilly-profiles",
+    "home": "custom-skills",
+    "description": "The transferable machinery behind generated agent profiles, stripped of any profiling product: a schema-validated profile writer as the only write path (versioned metadata schema, deterministic portable slugs, safe path segments with containment checks, a manifest built from the same metadata), a single host table as the one source of install locations, and per-host install tests that prove a generated profile lands where each host actually looks. Use when authoring or generating estate agent profiles or skill bundles that must be written once and installed, tested, and updated across several agent hosts without hand-edited files. Trigger keywords: profile writer, generated skill, schema-validated profile, per-host install, host table, skill manifest, portable slug.",
+    "version": "31a512a65474",
+    "content_sha256": "31a512a6547406cb79a16890072a11c4d324e686b0722b2452a74fff7ee89df5",
+    "token_cost": {
+      "body": 1809,
+      "references": 0,
+      "total": 1809
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "31a512a6547406cb79a16890072a11c4d324e686b0722b2452a74fff7ee89df5",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "agent-ops",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Install from the manifest. The installer reads the generated manifest for entrypoints and artefact names; it does not glob the profile directory and guess.",
+          "Every host route has a test. The test suite builds a profile with the real writer in a temporary root, installs it per host, and asserts the resolved directory for every…",
+          "Legacy inputs are test fixtures. A profile written by an older schema generation (missing manifest fields, older name shapes) is installed in tests and must still land correctly…",
+          "Schema and writer have their own tests. Slug normalisation, path-segment rejection, containment, and metadata enrichment each carry cases, including the hostile ones (reserved…",
+          "Docs are tested too. The entry document's claims about invocation per host are checked against the table, so a host rename breaks a test instead of misleading an operator."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "55ba417f00f9b5e1a0798a0614a0f17d2db87f9a46dc191cc34eeef6c97a03f1",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Provenance. Adapted clean-room from titanwings/distilly (github.com/titanwings/distilly, MIT, (c) 2026 titanwings; seat LICENSE verified 2026-12-16 in the linkwalk2 tranche-4…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:45",
+            "text": "content, no source-material collectors, no credential handling, and"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 8,
+          "fail": 2,
+          "skip": 1,
+          "failed": [
+            "attribution-present",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

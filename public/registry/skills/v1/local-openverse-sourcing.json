@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-openverse-sourcing",
     "dir_name": "local-openverse-sourcing",
     "home": "custom-skills",
     "description": "Source openly licensed media (images and audio) through Openverse with a mandatory verification gate: search results are UNVERIFIED licence claims (leads), and an item becomes usable only when openverse_verify.py confirms the licence on the work's own page at the source provider and writes a per-item terms ledger entry. Use when the Owner wants reference photos, textures, trailer stills, or affirmatively licensed SFX/music discovered beside torori. Openverse does NOT verify licensing itself — never ship, download into a title tree, or catalogue anything on an Openverse claim alone. No video exists in Openverse; audio is thin (Wikimedia Commons, Jamendo, Freesound only).",
-    "version": "8d1d4860cb0e",
-    "content_sha256": "8d1d4860cb0e4b524a8d7ab557e6e8fc5c5ff936e6b3358ebaccdab4b7cb3037",
+    "version": "f694181b074d",
+    "content_sha256": "f694181b074d7a343a76225d3b014cd3ddbe163ca9023fa7db9bd0fa256841f9",
     "token_cost": {
       "body": 2081,
       "references": 0,
@@ -33,13 +33,88 @@
     },
     "history": [
       {
-        "version": "267b292d22f725440827627c8c4dd6efef4023ff9877d35ae798e47f8dadc35a",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "8d1d4860cb0e4b524a8d7ab557e6e8fc5c5ff936e6b3358ebaccdab4b7cb3037",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "8d1d4860cb0e4b524a8d7ab557e6e8fc5c5ff936e6b3358ebaccdab4b7cb3037",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "f694181b074d7a343a76225d3b014cd3ddbe163ca9023fa7db9bd0fa256841f9",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "corpus-research",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Name the consumer and the provenance class first.",
+          "Search. Keep the licence filter at the default posture unless the task names a reason to widen it.",
+          "Verify. Run the gate over the shortlist. Only VERIFIED items proceed, under the confirmed licence, with the entry's attribution string of record carried wherever the item is used.",
+          "File the ledger with the work. The ledger the gate appended to lives beside the consuming title/project's records — it is that title's per-item terms ledger for this route.",
+          "REFUSED and HELD items stop there. A refusal is final for that item (the source contradicted the claim)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "3266cf9db2f82ef24b9bb06549822e8a72a63376c1ad5286d7c2db52413d3f6a",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 6,
+            "at": "scripts/openverse_search.py:17",
+            "text": "import urllib.request"
+          },
+          "shell": {
+            "found": true,
+            "count": 4,
+            "at": "SKILL.md:151",
+            "text": "python3 $V fixtures/leads-contradiction.json --ledger /tmp/l.md # REFUSED, exit 1"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 6,
+          "fail": 4,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-openverse-sourcing.gif",
+        "poster": "local-openverse-sourcing.webp",
+        "bytes": 36746,
+        "sha256": "3d389d3212e87de7db82ee8078fe985959945b459965f907a207a340e0a660d6",
+        "seconds": 4.7,
+        "recorded": "2026-12-17",
+        "caption": "A catalogue search that returns unverified leads. Nothing is downloaded.",
+        "network": true
+      }
+    }
   }
 }

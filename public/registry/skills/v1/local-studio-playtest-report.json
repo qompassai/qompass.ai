@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-studio-playtest-report",
     "dir_name": "local-studio-playtest-report",
     "home": "custom-skills",
     "description": "Turn a playtest session into a structured findings report for a studio game project. Normalizes raw session notes into findings — each an observation with reproduction steps, frequency, evidence, affected system, and an observed-impact severity — and keeps verdicts out of the findings: impressions go in a marked annex, and readiness judgments belong to gates and the Owner. Use after any playtest session, when the Owner says \\\"write up the playtest\\\", \\\"playtest report\\\", or during the polish phase when a build needs structured findings to feed the phase gate. Do NOT use for automated test results (those are checks, reported by the skills that run them) or for a ship/no-ship recommendation.",
-    "version": "6814c05dace1",
-    "content_sha256": "6814c05dace10338aedd34b59f01b02eab0f2fd64ad608bb23f8a9df1b40b8e3",
+    "version": "e93c3292aefc",
+    "content_sha256": "e93c3292aefc5d454ac363b4ceccbc6474ad062b5fb2a5ba70022d9bde9659ec",
     "token_cost": {
       "body": 1036,
       "references": 0,
@@ -34,8 +34,76 @@
     "history": [
       {
         "version": "6814c05dace10338aedd34b59f01b02eab0f2fd64ad608bb23f8a9df1b40b8e3",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "e93c3292aefc5d454ac363b4ceccbc6474ad062b5fb2a5ba70022d9bde9659ec",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "studio-pipeline",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Normalize the raw material into findings.",
+          "Quarantine verdict language. Anything of the form \"the game is ready / not ready,\" \"this pillar works,\" \"players will hate this\" is moved, verbatim, into a clearly marked tester…",
+          "Aggregate counts by severity and by affected system — counts are observations and may be stated plainly.",
+          "File and route. The report lands in the project's QA evidence area; findings are summarized into the state file, and the report is handed to the producer for triage into stories.",
+          "A zero-finding session still gets a report. \"Nothing observed\" across a stated build, duration, and scope is a fact future gates deserve to have on record."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "eb3bee1cf1d3296289c982a4eb9eedc36ea972423a3deb343f009e279957a6a8",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

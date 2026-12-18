@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-json",
     "dir_name": "local-tiger-style-json",
     "home": "custom-skills",
     "description": "Write or review JSON documents, schemas, and pipelines in the Owner's Tiger Style: safety-first standard treating JSON as a contract format (RFC 8259, I-JSON profile) with schema-first discipline, bounded parsing, and deterministic emission. Use when writing, regenerating, reviewing, or debugging JSON artifacts, JSON Schema, jq filters, NDJSON streams, config files, or lockfiles. Toolchain pairing: jsonls (vscode-json-language-server) for LSP with schema association, jq for terminal validation, canonicalization, and filters; no DAP - a data format has no debugger. Covers closed-object schemas on JSON Schema Draft 2020-12, missing-vs-null-vs-empty discipline, number precision limits (2^53, money as strings or minor units), duplicate-key rejection, JCS (RFC 8785) canonicalization for hashed or signed documents, parser-differential security, and half-adversarial test splits. Trigger keywords: JSON Schema, $schema, jq, canonical, JCS, NDJSON, JSONC, JSON5, duplicate keys, prototype pollution.",
-    "version": "9a1130fdb4c5",
-    "content_sha256": "9a1130fdb4c5f34376d775aade6a9b23be4ffe5dbe66302ab623a56236c0181e",
+    "version": "88066830a5e2",
+    "content_sha256": "88066830a5e256555bc81be2b2f5d615b9f8b042549817b41bea7a2f2cc85bfe",
     "token_cost": {
       "body": 1364,
-      "references": 12737,
-      "total": 14101
+      "references": 10479,
+      "total": 11843
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,83 @@
     },
     "history": [
       {
-        "version": "8e10f93188ecad674d371baaf17ad1f7544d2326206adaeb264f56c1c60c696b",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "acc19dd6c42a4a3b82d3b741c3b67c9b449d4cbc417737915a4f43e9a887f3a8",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "9a1130fdb4c5f34376d775aade6a9b23be4ffe5dbe66302ab623a56236c0181e",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "88066830a5e256555bc81be2b2f5d615b9f8b042549817b41bea7a2f2cc85bfe",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the lane before touching a document: wire, config, or storage.",
+          "Lay out the contract: schema beside the data it governs, schemas closed with additionalProperties: false, generated artifacts carrying their schema name/version, record streams as…",
+          "Assert with the schema: write it before or with the producer, never fitted to current output.",
+          "Bound everything with named constants: document bytes, nesting depth, object keys, array items, string length. A bound exceeded is a rejection, never a silent truncation.",
+          "Review against the checklist below before calling the document done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "64641afed61d8e423071befa8d2ff40f322fdf865b30de3edee13246056dba85",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-json.gif",
+        "poster": "local-tiger-style-json.webp",
+        "bytes": 12858,
+        "sha256": "8254a1da70f104791c95f4d965a7ecd70f45cc37a900c19c43bb0ba53a2bec74",
+        "seconds": 9.2,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

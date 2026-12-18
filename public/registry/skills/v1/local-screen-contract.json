@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-screen-contract",
     "dir_name": "local-screen-contract",
     "home": "custom-skills",
     "description": "Before implementing any estate screen from a brief, sketch, screenshot, or prior product, produce a structural screen contract — regions, component mapping, token bindings, and the full state matrix — and get it confirmed; generation proceeds only against the contract. Applies to Slint screens and web pages. Use when asked to build a screen from a design input, or when a UI lane keeps drifting from the intended structure. Adapted clean-room from cosmefae's screen-contract and chudarin's flow/state planning (design-skills review, 2026-12-09).",
-    "version": "d021975b92d1",
-    "content_sha256": "d021975b92d14b050db9d2943c05e62ff509a1965a902e8ab128855c2eb476e5",
+    "version": "f3add69e44ec",
+    "content_sha256": "f3add69e44ecde9c6c240464f91dfca356cfefd5a96543165c7dede6df01bd0f",
     "token_cost": {
       "body": 982,
       "references": 769,
@@ -34,8 +34,77 @@
     "history": [
       {
         "version": "d021975b92d14b050db9d2943c05e62ff509a1965a902e8ab128855c2eb476e5",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "f3add69e44ecde9c6c240464f91dfca356cfefd5a96543165c7dede6df01bd0f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "ui-motion",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Load the surface context. The surface's design lock (local-design-lock) names the token source and component catalogue.",
+          "Identify the input. Brief (text), screenshot/sketch (visual), or existing screen (port). Ambiguous input is clarified before extraction, in one question.",
+          "Extract regions and anatomy. Split the screen into semantic regions (header, list-area, cta-area — never layer names).",
+          "Map components. Every region maps to an existing component from the catalogue, or is explicitly marked new with the reason no existing component covers it.",
+          "Bind tokens. Each region/component lists the semantic tokens it uses (see the binding table in the schema).",
+          "Declare platform services. For each screen, enumerate every OS-provided service it invokes — file chooser, sharing, notifications, or an explicit none.",
+          "Write the state matrix. Every screen in the contract carries its states (default, loading, empty, error, success, disabled, focus, and the flow's entry/exit/interruption paths)…",
+          "Confirm, then build. The contract is presented (Owner or the commissioning lane's gate) and confirmed before code."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0d5925c09b2091c983c24b41cc35cc2883110893959558c92ce4adf45368ad28",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 4,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

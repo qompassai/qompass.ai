@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-dioxus",
+    "dir_name": "local-dioxus",
+    "home": "custom-skills",
+    "description": "Work on Dioxus 0.7.10 web apps in the estate shape: every Dioxus app follows the core/surface split — a framework-free core crate owning the domain logic and its typed errors, and a surface crate that alone depends on Dioxus, pins dioxus at =0.7.10 and dioxus-ssr at =0.7.10, declares the component tree with rsx!, takes core data in as component props, and is tested headlessly through the documented SSR route (VirtualDom + dioxus_ssr::render). Covers the component / render model, the signals state model, the CapturedError error model, the feature graph the scaffold's feature set is chosen against, the idiomatic bootstrap, and checked procedures for creating a web app from the ardor scaffold / wannier cell, adding a component, and upgrading the pinned version. Use when writing or reviewing a Dioxus app, rsx! components, VirtualDom rendering, or a Rust web frontend. Trigger keywords: dioxus, rsx, component, VirtualDom, use_signal, dioxus-ssr, SSR, web app, launch.",
+    "version": "7e2be785ef96",
+    "content_sha256": "7e2be785ef967b4345a26b10b2cc1b47c6c41419db7d8a674184d11c2200930b",
+    "token_cost": {
+      "body": 2335,
+      "references": 2729,
+      "total": 5064
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w2-dioxus-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "7e2be785ef967b4345a26b10b2cc1b47c6c41419db7d8a674184d11c2200930b",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the domain in the core crate first (types, validation bounds, the typed error enum) with its tests; the core must build and test with no Dioxus present: cargo test --locked…",
+          "Bind the page in the surface library: the root component takes the core snapshot as props and renders it; add child components under #[component] as the tree grows.",
+          "Wire main.rs: construct core state, call the library's render entry (SSR shape) — or, for a live platform target, add exactly one platform feature and call dioxus::launch(app)…",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "489c26aace5fbefd4315f2f1a5490ae653431762c408e77f891cc53155d4ba09",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 6,
+            "at": "SKILL.md:112",
+            "text": "`cargo test --locked -p <name>-core`."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

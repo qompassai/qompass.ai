@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-face-plausibility-gate",
     "dir_name": "local-face-plausibility-gate",
     "home": "custom-skills",
     "description": "Gate animated or rigged faces on anatomical possibility: a vision evaluator answers a five-item checklist — singularity, layer order, positional possibility, state possibility, temporal consistency — on crops taken from the FINAL encoded artifact at viewing size and at ≥6x, including expression extremes and mid-transition frames. Catches the failures the Owner's eye catches instantly: eyelids floating above the eyes, ghost pupils — configurations no real lid/iris/sclera arrangement can produce. One impossibility fails the artifact outright, regardless of other scores. Complements local-face-state-measurement (where things are), the D-216 face-legibility gate, and the D-221 expected-vs-seen doctrine. Use before delivering any animated, rigged, or composited face — avatar rigs, idle strips, img2video output. Trigger keywords: plausibility, impossible eyes, superimposed, ghost eye, doubled pupil, lid above the eye, detached lid, face gate, pre-delivery.",
-    "version": "b112c1da3df3",
-    "content_sha256": "b112c1da3df3da7ff095b0ebb39c7e072f4736676914c5bcd423ada9dad261a0",
+    "version": "5bdf789dd1b3",
+    "content_sha256": "5bdf789dd1b36242ceddd293cdcc08c3e51f1ce6495d1ce9281d9434667f17b1",
     "token_cost": {
       "body": 4651,
       "references": 0,
@@ -33,13 +33,77 @@
     },
     "history": [
       {
-        "version": "e1ad9da445752264c413501c601dd28fa1d8fb8512dac2f0fe51b11b7ece6e30",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "b112c1da3df3da7ff095b0ebb39c7e072f4736676914c5bcd423ada9dad261a0",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "b112c1da3df3da7ff095b0ebb39c7e072f4736676914c5bcd423ada9dad261a0",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "version": "5bdf789dd1b36242ceddd293cdcc08c3e51f1ce6495d1ce9281d9434667f17b1",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Source = the final encoded artifact (the delivered mp4/GIF/file), never the pre-encode frames, the rig preview, or the source still.",
+          "Crop the face from that artifact at two scales: (a) the size the face will actually be viewed at, and (b) ≥6x enlargement.",
+          "Frame selection must include: each expression extreme (peak aperture, peak roll, deepest blink), at least one mid-transition frame per transition (superimposition and layer…",
+          "A vision evaluator answers the §2 checklist per crop, in writing, per item, PASS or FAIL with the observed evidence named (\"two heart highlights stacked in the left iris\" — not…",
+          "Flat pass — judge the delivered representation too (D-731, T-3).",
+          "Results go in the gate report beside the measurement and legibility results for the same artifact, including the flat-pass verdicts."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "ed7dd2ea15378cc307540119e24811de955dee38b3b7da91be90df19904307a9",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

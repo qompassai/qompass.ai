@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-memory-curation",
     "dir_name": "local-memory-curation",
     "home": "custom-skills",
     "description": "Curate the estate's durable memory: decide what earns long-term storage, promote validated findings from daily notes and inbox files into the curated record, propagate corrections so superseded claims stop being cited, and keep provenance on every promoted fact. Use when a work session produced decisions or findings worth keeping, when a correction lands, when daily notes are reviewed for promotion, or when a stored claim is challenged. Do NOT use to store secrets, transient status, or anything the user has asked to forget.",
-    "version": "4b38d38e64fe",
-    "content_sha256": "4b38d38e64fe6f53cb2c2da8bbf8ef4ab9a6192bfb3e596ac9e88aa4010e9f0d",
+    "version": "239315357617",
+    "content_sha256": "239315357617393337ed7dff1a733068139a7da730e316ed1f939a02b68cf004",
     "token_cost": {
       "body": 1260,
       "references": 940,
@@ -34,8 +34,79 @@
     "history": [
       {
         "version": "4b38d38e64fe6f53cb2c2da8bbf8ef4ab9a6192bfb3e596ac9e88aa4010e9f0d",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "239315357617393337ed7dff1a733068139a7da730e316ed1f939a02b68cf004",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Search before writing. Search the existing memory for the claim first.",
+          "Land in the daily note first. New findings enter through the dated daily note / inbox with their source attached (who said it, what evidence, what date).",
+          "Promote on validation. A claim is promoted to the curated record when it has been verified (primary source, machine check, or the Owner's own confirmation) — or explicitly marked…",
+          "Propagate corrections. When a claim is corrected: write the replacement, mark what it supersedes, and sweep the places the old claim propagated to (curated record, person/group…",
+          "Show provenance on demand. Any stored claim can be explained: where it came from, what it replaced, what replaced it."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "cc7f901d2de28b5566c2255410e7cf82c897ab394a2761065e42a27095ca689e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:50",
+            "text": "- **Secret values never enter memory.** Credential entry *names* may be"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

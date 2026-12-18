@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-systemd",
     "dir_name": "local-tiger-style-systemd",
     "home": "custom-skills",
     "description": "Write or review systemd units in the Owner's Tiger Style: safety-first standard for service, timer, and companion unit files with explicit contracts, bounded work, and disciplined ownership. Applies whenever units are written, regenerated, refactored, reviewed, or debugged - from user services and timers on the workstation to system services on servers. Toolchain pairing: systemd-analyze (verify + security) as the gate toolchain, systemd_ls for LSP (diagnostics, completions) in Neovim; no canonical formatter and no DAP adapter exist for unit files, and this guide says so rather than inventing one. Covers unit anatomy and dependency contracts, ExecStart honesty, restart budgets, the sandboxing checklist as measured by systemd-analyze security, resource bounds, journal logging discipline, timer correctness, and half-adversarial test splits. Trigger keywords: unit file, drop-in, daemon-reload, sandboxing, ProtectSystem, DynamicUser, OnCalendar. See references/TIGER_STYLE_SYSTEMD.md for the full guide.",
-    "version": "4bf5b186a7d7",
-    "content_sha256": "4bf5b186a7d775717449f882de229c4d9fba4ea49bc483d6c0674a52046f709a",
+    "version": "578e18588512",
+    "content_sha256": "578e18588512e717e2ed4642ad62e5c1822d9f0ccaa598fd4d3d415b6ea2f497",
     "token_cost": {
       "body": 2323,
-      "references": 19774,
-      "total": 22097
+      "references": 21895,
+      "total": 24218
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "e82d7df3c4d0339c14677fc60d7984dd049217e8af75530aa98f37109e3ea75f",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "4bf5b186a7d775717449f882de229c4d9fba4ea49bc483d6c0674a52046f709a",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "4bf5b186a7d775717449f882de229c4d9fba4ea49bc483d6c0674a52046f709a",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "578e18588512e717e2ed4642ad62e5c1822d9f0ccaa598fd4d3d415b6ea2f497",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the target first: system manager or user manager, the systemd version on that host (systemctl --version), and the cgroup version.",
+          "Lay the unit out in section order — [Unit], then the unit-type section ([Service], [Timer], …), then [Install] — one directive per line, directives alphabetized within a section…",
+          "State the dependency contract explicitly: ordering (After=/Before=) and requirement (Wants=/Requires=) are separate axes; never let one stand in for the other.",
+          "Write ExecStart= honestly: an absolute path, no shell unless the shell is itself the documented requirement, contract checks in ExecStartPre=, and a Type= that matches how the…",
+          "Bound everything and sandbox by default: restart budget (StartLimitBurst=/StartLimitIntervalSec=), resource ceilings (MemoryMax=, CPUQuota=, TasksMax=), and the sandboxing block…",
+          "Gate before shipping: systemd-analyze verify clean (with --recursive-errors= so warnings bite), systemd-analyze security exposure at or below the unit's agreed threshold…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4f5c9121f3ce0df7f3e7c778e3010f9cb6d097e55b9f59687b2e0b2d705b5f20",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:36",
+            "text": "version on that host (`systemctl --version`), and the cgroup version."
+          },
+          "credentials": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:86",
+            "text": "(bad config, missing credential) named — those must fail and stay"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Changes the machine it runs on, so it was not run for a recording."
+      }
+    }
   }
 }

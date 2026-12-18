@@ -1,0 +1,68 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "arch-system-update",
+    "dir_name": "arch-system-update",
+    "home": "repo:Diver",
+    "description": "Matt's full Arch Linux system update ritual: snapper pre/post BTRFS snapshots, pacman repo refresh and system upgrade, AUR updates via paru, flatpak updates, conditional bun/dotnet/uv tool upgrades, orphan removal, snapshot pruning to the newest 100, and a reboot prompt when the kernel changed. Use when the user asks to \"update my system\", \"run updates\", \"run the update ritual\", \"update everything\", \"update arch\", or when \"paru failed\", \"AUR update broke\", or any update step reports an error.",
+    "version": "5118923bed92",
+    "content_sha256": "5118923bed92e0de506a53cfc5348d0700f8364122db55b6198972c54e86399e",
+    "token_cost": {
+      "body": 1879,
+      "references": 0,
+      "total": 1879
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "5118923bed92e0de506a53cfc5348d0700f8364122db55b6198972c54e86399e",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "systems-admin",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "none",
+        "items": []
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-14",
+        "skill_md_sha256": null,
+        "provenance": null,
+        "flags": null,
+        "adapt": null,
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Changes the machine it runs on, so it was not run for a recording."
+      }
+    }
+  }
+}

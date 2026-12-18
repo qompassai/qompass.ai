@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-acp-diver",
     "dir_name": "local-acp-diver",
     "home": "custom-skills",
     "description": "ACP in Diver — Agent Context Protocol structure. Use when resuming or extending a project that carries an agent/ context tree in diver, when working on diver's lua/ai/acp/ implementation, or when the Agent Context Protocol (prmichaelsen) must be kept distinct from the Agent Client Protocol.",
-    "version": "fa48c99d9254",
-    "content_sha256": "fa48c99d9254883294c9fdd4321c9ea37159f834006eccf5a5927649691f823d",
+    "version": "7aae9b73c27a",
+    "content_sha256": "7aae9b73c27abe5bc07d25382cd2e81782d303ced924ef953b5e3f14a39b25c8",
     "token_cost": {
       "body": 591,
       "references": 0,
@@ -34,8 +34,75 @@
     "history": [
       {
         "version": "fa48c99d9254883294c9fdd4321c9ea37159f834006eccf5a5927649691f823d",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "7aae9b73c27abe5bc07d25382cd2e81782d303ced924ef953b5e3f14a39b25c8",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "diver-nvim",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "The two protocols — never conflate them",
+          "Agent Context Protocol structure (what diver carries)",
+          "Diver implementation map (primo ~/.GH/Qompass/Diver).",
+          "Working rules"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e4cf401b7a5c49eecba7f215891dd1e9dd86872b9712c37397b76316ef3eefe4",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs Neovim with this configuration loaded, which the recording sandbox does not have."
+      }
+    }
   }
 }

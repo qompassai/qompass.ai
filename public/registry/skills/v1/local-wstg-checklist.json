@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-wstg-checklist",
     "dir_name": "local-wstg-checklist",
     "home": "custom-skills",
     "description": "Run an application-security testing pass over the estate's own network-facing surfaces (phlow's MCP/A2A faces, rose's gRPC face, the MCP server fleet), scoped from a pinned OWASP WSTG ID index: estate applicability map, estate-authored RPC/tool-call procedure deltas for APIT + ATHZ, and versioned WSTG citations as finding labels (incl. the buccaneer/HackerOne reporting taxonomy). Use when scoping or running a WSTG-anchored pass, labelling an application-security finding, or checking whether a WSTG category applies to an estate surface. Upstream WSTG prose is CC BY-SA 4.0 and is never vendored here -- IDs, titles, and citations only; procedure text is estate-authored or linked.",
-    "version": "311016ee7a81",
-    "content_sha256": "311016ee7a81195fe6545119f346e1e933393fc22f34264bd8be4735c807777b",
+    "version": "994bd20e08e8",
+    "content_sha256": "994bd20e08e8c464f19bf5fbf6defeed657d7e01c32d5b704a796f4540a9bc32",
     "token_cost": {
       "body": 2491,
       "references": 21894,
@@ -34,8 +34,75 @@
     "history": [
       {
         "version": "311016ee7a81195fe6545119f346e1e933393fc22f34264bd8be4735c807777b",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "994bd20e08e8c464f19bf5fbf6defeed657d7e01c32d5b704a796f4540a9bc32",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Scope the pass. Choose categories from the index and surfaces from the applicability map (S1 phlow faces, S2 rose gRPC, S3 MCP fleet, S4 hackerone-mcp as fleet member).",
+          "Re-validate the instruments first (controls, below): index check clean, prose scan clean with its planted-quote self-test tripped. A pass run on a drifted index is void.",
+          "Run the deltas. For APIT and ATHZ, execute the estate-authored procedures in references/rpc-deltas.md.",
+          "Record every in-scope test as PASS, FAIL, or N/A-with-reason.",
+          "File findings to their owners. A finding against a SemFW property is also filed against the relevant hand-off (H1--H6) record -- the deltas name which hand-off each family indicts.",
+          "Amend the map when reality moves. If a ruling's expiry condition occurred (a face gained accounts, federation, GraphQL, WebSockets, a browser client, or Wasm), the map is amended…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "45cafa991d9f8f918f22e543e875ad9ff55f589d4a3fb948ab170186dd687372",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "OWASP/wstg"
+          ],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 7,
+          "fail": 2,
+          "skip": 2,
+          "failed": [
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its test data isn't shipped with the skill, so its script could not run on real input."
+      }
+    }
   }
 }

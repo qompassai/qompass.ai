@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-teach",
     "dir_name": "local-teach",
     "home": "custom-skills",
     "description": "Teach the Owner a topic across multiple sessions with no course behind it, driven by a mission file, numbered learning records, and leak-proof quizzes. Use when the Owner says teach me X, I want to learn X, start a study topic, quiz me on what I have been studying, or resumes a self-directed learning track.",
-    "version": "9bb6483727c6",
-    "content_sha256": "9bb6483727c6023285e36c3c25ee6ebc07f1ab42744588727831d524fb6e5501",
+    "version": "639097b9329c",
+    "content_sha256": "639097b9329c94579a20f88528187dc6f78ce00251d17e6f8248358b16bb962c",
     "token_cost": {
       "body": 1768,
       "references": 4070,
@@ -33,13 +33,79 @@
     },
     "history": [
       {
-        "version": "a0a24bf91ef3882cc1dbda672a42eafb876049ef143d63ddce48d219441cbd9e",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "9bb6483727c6023285e36c3c25ee6ebc07f1ab42744588727831d524fb6e5501",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "9bb6483727c6023285e36c3c25ee6ebc07f1ab42744588727831d524fb6e5501",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "639097b9329c94579a20f88528187dc6f78ce00251d17e6f8248358b16bb962c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Ground the mission. If MISSION.md is missing or vague, interview the Owner before teaching anything: why this topic, what changes when he has it, what does done look like as…",
+          "Populate resources first. Before the first lesson, find high-quality primary sources (official docs, foundational texts, recognised experts) and record them in RESOURCES.md per…",
+          "Teach one lesson at a time, in the zone of proximal development.",
+          "Practice with a tight feedback loop. Quizzes and exercises follow references/QUIZ-CONSTRUCTION.md — the anti-leak rule is absolute: every answer option the same length and format…",
+          "Record learning, not coverage. After a session, write a learning record per references/LEARNING-RECORD-FORMAT.md only when there is evidence: a concept used correctly, prior…",
+          "Resume from the records. At the start of every session, read MISSION.md and the records and state the position before new work: what he has demonstrated, where the floor is, what…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "a1454cb19a45f0c5110976649a0b8524b87191a0227d7a929dc824df1a4d9618",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "mattpocock/skills"
+          ],
+          "basis": "Adapted from the teach skill originally created by Matt Pocock — see the Credit section at the bottom and references/ATTRIBUTION.md.",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

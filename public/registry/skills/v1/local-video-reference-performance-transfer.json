@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-video-reference-performance-transfer",
     "dir_name": "local-video-reference-performance-transfer",
     "home": "custom-skills",
     "description": "Transfer a dance/performance from a reference video onto an estate character rig as a frozen torogao-motion-clip/2: BlazePose stage extraction + guarded leg patch, RTMW/DWPose donor for hands and face (MediaPipe is a measured zero on stylized footage), rig extension-to-parity with its census gates, cleanup/retarget, VRMC-discipline spring secondary motion for hair/cloth, the estate face-binding map (mocapface -> Fac_), epsilon-decimation for the 16 MiB envelope, twin-run freeze, the F_b-law Blender bake, a hoyo_toon presentation build, and the hand-finishing op set (torso/root instruments first). All scripts parameterized by a per-character config. Use when asked to mocap a video onto a character, close fidelity gaps in an existing transfer, hand-finish a frozen clip, or run this route for a new character. For code-authored (not extracted) animation see local-animate-a-character.",
-    "version": "b056fd3fd7ae",
-    "content_sha256": "b056fd3fd7ae4372db82dfbd5628a820ffe34e8a73baffe6bb9c3706031b39bb",
+    "version": "4733e419b0c6",
+    "content_sha256": "4733e419b0c676a847a2ad1d8b19f1f1a23fda03e284fb47942088ea16d77fce",
     "token_cost": {
       "body": 2849,
       "references": 0,
@@ -34,8 +34,82 @@
     "history": [
       {
         "version": "b056fd3fd7ae4372db82dfbd5628a820ffe34e8a73baffe6bb9c3706031b39bb",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "4733e419b0c676a847a2ad1d8b19f1f1a23fda03e284fb47942088ea16d77fce",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "spike-smooth — prominence-detected torso spikes blended toward span-edge slerp arcs (a global threshold catches real choreography; prominence is the honest detector).",
+          "translation-repair — Hips translation craters (5-frame median, deviation > 0.05 m).",
+          "torso-smooth — quaternion moving average (11-frame ×2; Neck/Head 7×1) against frame-scale solve jitter.",
+          "root-levelling — Hips vertical floored at rolling 91-frame p90 baseline − 0.18 m (genuine crouches preserved).",
+          "span-reconstruction — boundary-slerp replacement over a measured solve-failure span, logged as RECONSTRUCTION.",
+          "de-lean — constant pitch correction at Hips (measured: clip median tilt vs donor apparent tilt; cap 18°), legs counter-rotated (feet stay), Head partially countered (gaze).",
+          "groove — BPM-keyed bounce on the config's beat grid added to Hips-Y in the groove sections; amplitude measured from the donor pelvis track (px → m via subject height).",
+          "anticipation — counter-yaw dips (≤ 4.5°, 4 frames) before the spins, direction from measured yaw rate."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "ce9488f64ea1ff6bd462435a9fde70c44ea3491be07e36355f5a8cd8b83903f9",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 2,
+            "at": "scripts/assemble_v2.py:133",
+            "text": "\"projected flexion; out-of-plane curl under-read); spread \""
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."
+      }
+    }
   }
 }

@@ -104,6 +104,7 @@ ship.
 | `provenance.content_label` | SKILL.md frontmatter `content_label` — `sfw` for every published entry (§5) |
 | `provenance.evidence` | SKILL.md frontmatter `metadata.evidence` (`strength`, `supporting-families`, `maturity`), verbatim |
 | `history[]` | prior snapshots (§6) |
+| `profile` | `registry/skill-profiles.json` (§3.1) |
 
 **The estate counter** (token cost): `ceil(chars / 4)` over
 character counts. The body is the SKILL.md content after
@@ -115,6 +116,31 @@ delimiter line; counters from other splitters may differ
 by one token on a boundary, which is a derivation
 convention, not drift: `content_sha256` is the drift
 instrument).
+
+### 3.1 The profile (`skill-profile/1`)
+
+Built by `scripts/build-skill-profiles.py`; the pages and the
+per-entry documents both read it.
+
+- `category` — `primary`, `secondary[]`, and `source`: `taxonomy`
+  when carried from the estate skill taxonomy, `registry` when
+  assigned in `registry/skill-categories.json` because the
+  taxonomy does not list the skill yet.
+- `steps` — up to eight shortened lines of the skill's own
+  instructions.
+- `audit` — `skill_md_sha256` (SKILL.md alone, unlike
+  `content_sha256`), the format verdict and its date, the
+  `adapt-verify` counts, `provenance`, four safety `flags`,
+  `review` and `status`. Each flag found carries its file, line
+  and text. It is a text scan: not found does not mean safe.
+  `status` is `reviewed` only while a review in
+  `registry/skill-reviews.json` names the current
+  `skill_md_sha256`; otherwise it is `unaudited`.
+- `demo` — a recording (at most `demo_cap_bytes`, 300 KiB, with
+  its sha256), or `none` with the reason.
+
+A skill whose files are not on the census machine has null
+`provenance`, `flags` and `skill_md_sha256`.
 
 ## 4. The content hash (version of record)
 
@@ -144,10 +170,11 @@ report**, never silently dropped:
 
 - **Scope.** Only a skill whose frontmatter
   `content_label` is `sfw` enters the entry list. The
-  adapter applies the filter while building the snapshot;
-  every other censused skill is named in the snapshot's
-  `excluded` list with its reason (the label it carries,
-  or the absence of one). A skill's census home does not
+  adapter applies the filter while building the snapshot.
+  An unlabelled skill is named in the snapshot's `excluded`
+  list. A skill labelled for the other lane is counted in
+  `excluded_adult` and never named, because each lane's
+  skills are listed on its own registry only. A skill's census home does not
   exempt it: a fleet repo's skill without an SFW label is
   excluded exactly like any other. The generator
   independently refuses — failing the build by name — any
@@ -160,6 +187,10 @@ report**, never silently dropped:
   in the generation report with its issues. The census
   keeps the malformed entry; the fix is commissioned
   against the census, not the registry.
+- **Profile.** Generation fails, naming the skill, when a
+  published entry has no profile or category, has neither a
+  demo nor a reason, or has a demo file that is missing,
+  altered or over the cap.
 - **Removal.** A snapshot that would remove a previously
   published entry fails generation unless a human names
   the removal (`--allow-removal`). An entry that moved to
@@ -187,7 +218,8 @@ report**, never silently dropped:
   one summary object per published skill —
   `{name, description, version, content_sha256,
   token_cost (the total, a number), verification (the
-  status string)}` — sorted by name.
+  status string), category (the primary key), audit
+  (`reviewed` or `unaudited`), demo (a boolean)}` — sorted by name.
 - **Per-entry** (`<name>.json`): `{format, snapshot,
   entry}` with the full entry of §3.
 - **Shared-field rule:** the fields the index summary and
@@ -201,7 +233,8 @@ report**, never silently dropped:
 ## 8. Consumers and the serving surface (alignment)
 
 - The **human pages** (`/solutions/skills`,
-  `/solutions/skills/<name>`) render from the same
+  `/solutions/skills/<name>`,
+  `/solutions/skills/category/<key>`) render from the same
   snapshot via the generated data module; every registry
   page carries the envelope's snapshot id and generation
   date (DESIGN §3.2).

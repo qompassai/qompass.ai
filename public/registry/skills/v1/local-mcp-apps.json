@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-mcp-apps",
     "dir_name": "local-mcp-apps",
     "home": "custom-skills",
     "description": "Author MCP Apps surfaces (the io.modelcontextprotocol/ui extension, SEP-1865) on estate MCP servers, following the gunsmith pilot pattern of record: advertise the extension with mimeTypes [\"text/html;profile=mcp-app\"], enable resources, serve ONE ui:// surface per server rendered at read time from live data, link it from the backing tool's _meta.ui.resourceUri, keep the tool's text result byte-identical with or without the extension (structural degradation), CSP with no external origins and no host permissions, the modern-era guard fix for resources methods, and the two-session protocol proof as the acceptance gate. Reconciled 2026-12-09 against the primary sources (ext-apps Stable specification 2026-01-26 and the eleven sibling MCP repositories); see references/primary-sources.md. Use when adding, reviewing, or ruling fit for an Apps surface on any fleet MCP server, or when running a Phase-2 rollout lane. Trigger keywords: MCP Apps, SEP-1865, io.modelcontextprotocol/ui, ui://, mcp-app, census dashboard.",
-    "version": "6df6266e296d",
-    "content_sha256": "6df6266e296d5ec82287a43cb02a2ce455e66cc670d0fd4bdeff2b22bb43f587",
+    "version": "cb536ad25d09",
+    "content_sha256": "cb536ad25d093a3409b2053e5bab0e11c9093d0004dff92efe7dafa63f44b9dd",
     "token_cost": {
       "body": 5655,
       "references": 7309,
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "dba822c9efdc8830e49f9fd99f10dbdf54f6597b2c3dc3ceb1f4c88318703bc0",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "6df6266e296d5ec82287a43cb02a2ce455e66cc670d0fd4bdeff2b22bb43f587",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "6df6266e296d5ec82287a43cb02a2ce455e66cc670d0fd4bdeff2b22bb43f587",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "cb536ad25d093a3409b2053e5bab0e11c9093d0004dff92efe7dafa63f44b9dd",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Advertise the extension. In the server's capabilities, insert io.modelcontextprotocol/ui into the extensions map with settings {\"mimeTypes\": [\"text/html;profile=mcp-app\"]} —…",
+          "Enable the resources capability alongside tools (ServerCapabilities::builder().enable_tools() .enable_resources() in rmcp terms).",
+          "Serve ONE ui:// surface per server. One resource, one URI (ui://server/surface; the pilot: ui://gunsmith/census-dashboard), listed by resources/list with the Apps MIME type…",
+          "Render at read time from live data. resources/read computes the page from a fresh snapshot of the server's real state at the moment of the read (the pilot renders from a live…",
+          "Link from the backing tool's definition. The tool whose data the App renders carries _meta.ui.resourceUri pointing at the ui:// URI on its tool definition (the tools/list entry —…",
+          "The bridge is enhancement only. The page may carry the SEP-1865 postMessage bridge (ui/initialize, then host tools/call refresh, ui/notifications/tool-result pushes) so a…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "79db6ff3121204c1cc8d99b0e0626665a4c3b2de373efe4a770c8d363aebe6cb",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:289",
+            "text": "3. **Clippy `-D warnings` clean and `cargo fmt --check` clean.**"
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:209",
+            "text": "OAuth callbacks, CORS, or API-key allowlists, none of which a"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

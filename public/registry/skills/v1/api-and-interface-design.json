@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "api-and-interface-design",
     "dir_name": "api-and-interface-design",
     "home": "custom-skills",
     "description": "Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.",
-    "version": "19cc39ffc1a4",
-    "content_sha256": "19cc39ffc1a4184626679edd65f7949fdb61b116b267daf8fd5d8bb301bf12ee",
+    "version": "7b861e5cd837",
+    "content_sha256": "7b861e5cd837b37ae0a17f829e227e74fbbc4db67f0bfce55ddf29dbb6d78877",
     "token_cost": {
       "body": 3693,
       "references": 0,
@@ -34,8 +34,78 @@
     "history": [
       {
         "version": "19cc39ffc1a4184626679edd65f7949fdb61b116b267daf8fd5d8bb301bf12ee",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "7b861e5cd837b37ae0a17f829e227e74fbbc4db67f0bfce55ddf29dbb6d78877",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Overview. Design stable, well-documented interfaces that are hard to misuse.",
+          "When to Use",
+          "Core Principles. This means: every public behavior — including undocumented quirks, error message text, timing, and ordering — becomes a de facto contract once users depend on it.",
+          "REST API Patterns. Paginate list endpoints:",
+          "TypeScript Interface Patterns",
+          "Common Rationalizations",
+          "Red Flags",
+          "Verification. After designing an API:"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "dc2b5fbd923d08e782b0e5744b19c0cea9e54987d2ccefc83e2a9e0bbc915819",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "addyosmani/agent-skills"
+          ],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 7,
+          "fail": 3,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

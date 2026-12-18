@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-writing-plans",
     "dir_name": "local-writing-plans",
     "home": "custom-skills",
     "description": "Write an implementation plan for an implementer with no context — a fresh lane worker, a future session after compaction, or the Owner himself working by hand — from a spec or requirements for a multi-step task, before touching code. Map the file structure first, right-size tasks to the smallest unit with its own test cycle and a reviewer's gate, give each task exact Files and Interfaces and checkbox steps with exact commands and expected outputs, name the Review Focus the spec implies but no task yet exercises, and self-review for coverage and proportion. Use whenever a spec, design, or commissioned multi-step task needs a plan or lane brief in this estate.",
-    "version": "5da88e9538dd",
-    "content_sha256": "5da88e9538dda168076f65611fb099ff704a6278cd6058bfe250a7bb9f09292b",
+    "version": "a5fff358ebc5",
+    "content_sha256": "a5fff358ebc561e93b291d961a776906921cba03e5a749df9794affb94c9653a",
     "token_cost": {
       "body": 4334,
       "references": 0,
@@ -33,13 +33,77 @@
     },
     "history": [
       {
-        "version": "9298ea2563af1c27a2570258a4b1af35f176eb94c355344bb23854209a1a101a",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "5da88e9538dda168076f65611fb099ff704a6278cd6058bfe250a7bb9f09292b",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "5da88e9538dda168076f65611fb099ff704a6278cd6058bfe250a7bb9f09292b",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "a5fff358ebc561e93b291d961a776906921cba03e5a749df9794affb94c9653a",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Spec coverage: Skim each section / requirement in the spec. Can you point to a task that implements it? List any gaps.",
+          "Step scan: Every step must let the implementer write exactly one reasonable thing, and no step may carry more than that: a line that decides nothing is a gap, a function body the…",
+          "Type consistency: Do the types, method signatures, and property names used in later tasks match what earlier tasks defined?",
+          "Review Focus coverage: For each input class or failure mode the spec implies, is there a task whose tests exercise it?",
+          "Proportion: Compare the plan's length to the spec's.",
+          "Estate clauses: Header complete — bloch origin_lane and content_label present, verifier named (or UNVERIFIED stated), canon pin present where generation/editing is involved, push…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "d3bf636ef857e8738d8ba438afe36b700a78a9ebc643a5b69a40267920a69bcc",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "obra/superpowers"
+          ],
+          "basis": "Adapted for this estate from writing-plans in obra/superpowers at commit 22f0b463e7a5e579904dd6211a520321035526f7 (read 2026-12-01), under the MIT License:",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 7,
+          "fail": 3,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

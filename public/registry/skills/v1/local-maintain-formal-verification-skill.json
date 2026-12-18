@@ -1,0 +1,107 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-maintain-formal-verification-skill",
+    "dir_name": "local-maintain-formal-verification-skill",
+    "home": "custom-skills",
+    "description": "Bring a formal check back in line with code that changed without it: find the commits that touched verified code, update the model, harness, or properties from the code, rerun, prove the updated check can still fail, and say whether each failure is drift in the verification or a bug in the code. Use after merges or refactors that touched verified code, when a verify skill's sync commit is behind HEAD, or when asked whether a model is still true to the code.",
+    "version": "b4e1c68ed605",
+    "content_sha256": "b4e1c68ed605f11557eb9697f7e8617b3d0dad6d1f822e18189c45a81c333df5",
+    "token_cost": {
+      "body": 1336,
+      "references": 0,
+      "total": 1336
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "b4e1c68ed605f11557eb9697f7e8617b3d0dad6d1f822e18189c45a81c333df5",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [
+          "measurement-gates"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Find the checks. For each, collect the property, the covered files and functions, the bounds and assumptions, the rerun command, and the sync commit.",
+          "Run it untouched. Record the result. A pass means the old description still holds, not that the code is right. A failure may be drift or a bug; do not decide before step 5.",
+          "Read every change to covered code from the sync commit to the commit under check.",
+          "Update from the code, not from the result.",
+          "Rerun and judge.",
+          "Update the verify skill: coverage, command, bounds, assumptions, and the sync commit."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "efe919b200679c9ead24cc17b078db7ef964f09f0d801100108e2b068e22f28f",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "cursor/plugins"
+          ],
+          "basis": "Rewritten 2026-12-17 for the estate from cursor/plugins (https://github.com/cursor/plugins), pstack/skills/maintain-formal-verification-skill, read at commit…",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "adapted",
+          "pass": 11,
+          "fail": 0,
+          "skip": 0,
+          "failed": []
+        },
+        "review": {
+          "date": "2026-12-17",
+          "skill_md_sha256": "efe919b200679c9ead24cc17b078db7ef964f09f0d801100108e2b068e22f28f",
+          "verdict": "Read in full against its source during adaptation. Not tested with an agent, so it has no rating."
+        },
+        "status": "reviewed"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-motion-library",
+    "dir_name": "local-motion-library",
+    "home": "custom-skills",
+    "description": "Grow an estate library of measured motion moves from studied reference films and clips, then recombine them into original work: the move-library data model (a move is a name, a technique family, measured parameters, job tags, and full source provenance), the study → measure → recombine workflow that feeds the animation-grammar atlas and the reference-frame intake pattern, the 45-family / 10-principle / 8-operator taxonomy, and the zero-dependency Rust checker that validates a library file against the model — a move with missing provenance, no real measurement, or an unknown family is refused by name. Use when breaking down a reference film or clip into reusable moves, growing or auditing a move library, or picking measured moves for a beat before authoring. Explicitly NOT an MCP tool.",
+    "version": "8e727bc7812a",
+    "content_sha256": "8e727bc7812ac824b3e34d2a343a58d30f5960eafcbe7c71bbe0f4ca5cc49851",
+    "token_cost": {
+      "body": 1924,
+      "references": 4222,
+      "total": 6146
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "8e727bc7812ac824b3e34d2a343a58d30f5960eafcbe7c71bbe0f4ca5cc49851",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Study one reference. Run the atlas pipeline on the film or clip and write its breakdown record (atlas §6: shot table, measured summary, spirit spec).",
+          "Distil moves. For each distinct piece of motion the breakdown supports, write one move: name it for what it does, assign its family and the uses it was measured doing, tag its…",
+          "Gate the library. Every edit to a library file is gated before the file is cited anywhere:",
+          "Recombine for a beat. Name the beat's use; pick the two principles the moment needs; pick one or two moves whose family and jobs fit; run the remix operators (swap-actor…",
+          "Score the recreation with the atlas §7 battery against its reference under a written spec, as the atlas prescribes.",
+          "Grow deliberately. New families or principles are taxonomy amendments: edit references/TAXONOMY.md and the checker's canonical sets in the same act, with the study that justifies…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4a739088e743929b005e41c1c91adbbf318811e95519e5a725043c9e85270ccd",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "The method is adapted clean-room from ronkenx9's motion-library-skill (MIT; see references/TAXONOMY.md for the attribution and what was carried over).",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:102",
+            "text": "<skill-dir>/scripts/move-library-check check LIBRARY.json"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 9,
+          "fail": 1,
+          "skip": 1,
+          "failed": [
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-motion-library.gif",
+        "poster": "local-motion-library.webp",
+        "bytes": 25160,
+        "sha256": "4ee4ad1fb7700c4eedf0582464d45925aba85384025d415cd1004e7d34dbec75",
+        "seconds": 9.8,
+        "recorded": "2026-12-17",
+        "caption": "The skill's check on its example library, then on a copy with the provenance removed.",
+        "network": false
+      }
+    }
+  }
+}

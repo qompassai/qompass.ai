@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-rose-nvim",
     "dir_name": "local-rose-nvim",
     "home": "custom-skills",
     "description": "Work on the Owner''s rose.nvim plugin: local in-Neovim AI chat and bounded planner→coder→validation→reviewer workflows, Ollama backend, MCP/flow integration. Use when editing rose.nvim Lua, config, docs, or tests, or when debugging the rose↔flow link.",
-    "version": "86fdc3f7484f",
-    "content_sha256": "86fdc3f7484fc131fd250b917f14b9f91e4507142a7a2653b0b9875e161b4469",
+    "version": "239ef276d114",
+    "content_sha256": "239ef276d11443d957812f1e96b9d588ebef68b7a7555d9c0542c9a6bdfc7ea0",
     "token_cost": {
       "body": 1152,
       "references": 0,
@@ -33,13 +33,77 @@
     },
     "history": [
       {
-        "version": "221bece51cecfe2ca89513e6677022c341c7167d404d5d7afd1ed99bc46bef4d",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "86fdc3f7484fc131fd250b917f14b9f91e4507142a7a2653b0b9875e161b4469",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "86fdc3f7484fc131fd250b917f14b9f91e4507142a7a2653b0b9875e161b4469",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "239ef276d11443d957812f1e96b9d588ebef68b7a7555d9c0542c9a6bdfc7ea0",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "diver-nvim",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "In-diver module — lua/ai/rose/ inside Diver (primo ~/.GH/Qompass/Diver @ 63bc481b).",
+          "Rust serving tree — primo ~/.GH/Qompass/rose @ 9ff29677 (2026-11-27, llama.cpp b11556): the serving backend, separate from both Lua trees.",
+          "Standalone plugin clone — ~/workspace/repos/rose.nvim (sandbox HEAD f2de502, 2026-09-30; primo mirror 2c75128, 2026-10-04)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "cf1ea78f8b9228fa38b91c4cc0610c6891fed867d1cb445216873fd3583fade6",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:48",
+            "text": "git -C ~/workspace/repos/rose.nvim pull --ff-only"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs Neovim with this configuration loaded, which the recording sandbox does not have."
+      }
+    }
   }
 }

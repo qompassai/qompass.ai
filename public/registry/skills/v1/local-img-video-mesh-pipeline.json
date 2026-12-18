@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-img-video-mesh-pipeline",
     "dir_name": "local-img-video-mesh-pipeline",
     "home": "custom-skills",
     "description": "Convert a locked design view, a TRELLIS.2 blockout, or video frames into a gated, animatable canonical GLB through torogao-meshfit: S0 fail-closed intake/freeze, per-part topology disposition, skeleton fitting by hash-bound anchor sets, weight transfer, canonical morph carry-over, and the gate battery (identity, Chamfer, bend battery, export census, twin-run).",
-    "version": "9bb274051db6",
-    "content_sha256": "9bb274051db6f120d9f9d22a77a4c8232fa1a3efa3e97b1989943562946e81e0",
+    "version": "9188e51b787a",
+    "content_sha256": "9188e51b787a78bd97519919714e19b30939ae47f82c3f07434b414cbd9f6dc5",
     "token_cost": {
       "body": 6558,
       "references": 0,
@@ -33,13 +33,77 @@
     },
     "history": [
       {
-        "version": "1267c5d67c84a6df8972548bd7a25118f66d442c7f6adcfeaf332957a9794ac2",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "version": "9bb274051db6f120d9f9d22a77a4c8232fa1a3efa3e97b1989943562946e81e0",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "9bb274051db6f120d9f9d22a77a4c8232fa1a3efa3e97b1989943562946e81e0",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "9188e51b787a78bd97519919714e19b30939ae47f82c3f07434b414cbd9f6dc5",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mesh-3d-pipeline",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Lightmap UV authoring — an append-only authored lightmap set.",
+          "AO bake — baked occlusion on that UV set, bound as occlusionTexture on the bare-factor materials by append-only GLB surgery; the baked AO must contain real contact structure…",
+          "Rig preservation — finish is a surface act: the finished GLB's geometry, skins, joints, morph targets, and weights are byte-identical to the pin's, accessor for accessor; only…",
+          "Per-girl hair audit (D-H1) — every girl's front-lock/fringe set is measured against her own keeper's hairline before her finish tranche; the defect lives in each hair build, not…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4e05148e7ac143c834c2ec59b62c2cd34036b4b268e38cd03681ee436ba36457",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:87",
+            "text": "(line withheld)"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 4,
+          "skip": 3,
+          "failed": [
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page."
+      }
+    }
   }
 }

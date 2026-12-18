@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-mate-ladder",
     "dir_name": "local-mate-ladder",
     "home": "custom-skills",
     "description": "Govern the stepwise promotion of the MATE automation (primo focus registry + deterministic shadow scorer) toward a local-model digest that eventually owns the reading/watch role: stage gates D0-D4, the failure taxonomy F1-F5, promotion/demotion rules, and the remediation ladder (deterministic hooks first, then agent cards, then skills, retraining last). Use when assessing MATE shadow annotations, building or reviewing the local-model digest, responding to a mate-ladder-watch hook event, deciding a stage promotion/demotion, or routing a digest failure to its fix. Trigger keywords: MATE, shadow score, digest, graduation window, holder-inversion, stale break, focus registry.",
-    "version": "3f79968971b4",
-    "content_sha256": "3f79968971b476226c1acd5220ec2c2847bf70f5eded0238b070874193002fa6",
+    "version": "4523463711c0",
+    "content_sha256": "4523463711c02c8bfa7d3a7d11ff6e38130089fba0d4936d70b8dba148374e06",
     "token_cost": {
-      "body": 2717,
+      "body": 2718,
       "references": 0,
-      "total": 2717
+      "total": 2718
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,76 @@
     },
     "history": [
       {
-        "version": "1c28743ba35fcec3a703724c3492ee6f6054df7b534fe587d9afc5af9584c3eb",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "3f79968971b476226c1acd5220ec2c2847bf70f5eded0238b070874193002fa6",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "3f79968971b476226c1acd5220ec2c2847bf70f5eded0238b070874193002fa6",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "4523463711c02c8bfa7d3a7d11ff6e38130089fba0d4936d70b8dba148374e06",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "agent-ops",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Hooks (deterministic guards) — always first.",
+          "Agent cards. The digest agent works from a versioned card: role, inputs, output contract, forbidden moves, escalation rules.",
+          "Skills. This skill carries the class definitions and the failure museum (every failure, its window, its cure).",
+          "Retraining — last resort only. Trigger: the same class fails >=3 times after routes 1-3, or an F1 reaches a graduation draft."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "aa53bd97f82b8b2288ac5b7073d34f910d2fb940e1dc88fe7a4dba52e9adc44d",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 6,
+          "skip": 2,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

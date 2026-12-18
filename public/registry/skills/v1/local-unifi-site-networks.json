@@ -1,0 +1,110 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-unifi-site-networks",
+    "dir_name": "local-unifi-site-networks",
+    "home": "custom-skills",
+    "description": "Design and run a five-site network on UniFi Dream Machine Pro/Pro Max gateways: a non-overlapping subnet plan, zone-based firewall segmentation that isolates IoT/guest from clinical traffic, per-site IPsec tunnels to Azure, an explicit site-to-site decision, and the firmware/configuration discipline (staged updates, off-box backups, change log) that survives a one-person IT shop. Use when baselining a site, planning segmentation or VPN changes, or running the monthly firmware window. Companion to bacchetta curriculum Module 08.",
+    "version": "efc80f84cabd",
+    "content_sha256": "efc80f84cabdfb33b2cc34cb930b68ee5011bb96c63dcbeae01ad0974b352725",
+    "token_cost": {
+      "body": 1259,
+      "references": 0,
+      "total": 1259
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "efc80f84cabdfb33b2cc34cb930b68ee5011bb96c63dcbeae01ad0974b352725",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "systems-admin",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Purpose. Each site's UDM Pro/Max is router, firewall, and controller in one box — and a single point of failure.",
+          "Know the platform's ceiling",
+          "Subnet plan (write it once, centrally). One non-overlapping block per site, same VLAN pattern inside each (staff / clinical systems / printers+scanners / IoT+building / guest /…",
+          "Zone policy (the segmentation that matters clinically).",
+          "VPN topology",
+          "Firmware & configuration discipline",
+          "Gates"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "268447e364f5396bafcda64dd161606cb0b4d72eadf12af97e3298323afcdd9c",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:72",
+            "text": "minimum is WPA3-personal with a per-site rotated passphrase for"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
+      }
+    }
+  }
+}

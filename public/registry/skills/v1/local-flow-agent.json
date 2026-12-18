@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-flow-agent",
     "dir_name": "local-flow-agent",
     "home": "custom-skills",
-    "description": "Work on phlow, the Owner''s agent runtime (Rust workspace; legacy Python tree is history): bounded planner→coder→reviewer workflows with a shared safe runtime for CLI, TUI, MCP, and the A2A face, plus operator-approved checks. Use when editing phlow crates or its MCP surface (the seven flow_* tools), the legacy Python tree, or when debugging the flow↔rose MCP/editor link.",
-    "version": "0c52e0d4ba3e",
-    "content_sha256": "0c52e0d4ba3e68db28706bb31c6f4e6d30afc2e873477dbec2a43abd12522ff4",
+    "description": "Work on phlow, the Owner''s agent runtime (Rust workspace; legacy Python tree is history): bounded planner→coder→reviewer workflows with a shared safe runtime for CLI, TUI, MCP, and the A2A face, plus operator-approved checks. Use when editing phlow crates or its MCP surface (the eight flow_* tools), the legacy Python tree, or when debugging the flow↔rose MCP/editor link.",
+    "version": "290b3003a4e6",
+    "content_sha256": "290b3003a4e630c15813de11b09e70accd590eaf055c6e8d117833f1261415bd",
     "token_cost": {
-      "body": 2274,
+      "body": 2460,
       "references": 0,
-      "total": 2274
+      "total": 2460
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,89 @@
     },
     "history": [
       {
-        "version": "60e8dc178734c7b02726860d5ec285660f21227fc6f83dec5e2ccbb6b24f8493",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "0c52e0d4ba3e68db28706bb31c6f4e6d30afc2e873477dbec2a43abd12522ff4",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "0c52e0d4ba3e68db28706bb31c6f4e6d30afc2e873477dbec2a43abd12522ff4",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "290b3003a4e630c15813de11b09e70accd590eaf055c6e8d117833f1261415bd",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "What it is. Local, bounded planner → coder → reviewer agent workflows with real file tools and a host-enforced verification gate.",
+          "Repo location. Updated 2026-12-01 (U-DIVER, pin: A-DIVER). The old path ~/workspace/repos/flow no longer exists — do not use it. Phlow's homes:",
+          "Before editing. Read the repo's AGENTS.md and the applicable SKILLS.md procedure. They are authoritative. Hard invariants:",
+          "Architecture notes. Phlow is now primarily a Rust workspace (MEMORY.md: \"agent runtime ported Python→Rust\").",
+          "The MCP surface (phlow-mcp, census 2026-12-02).",
+          "Validation in this environment. No uv, pytest, ruff, or Ollama here, so the repo's gates (.venv/bin/python -m pytest -q, ruff check ., ruff format --check .) cannot run.",
+          "Output contract. Surgical diffs against the clone. Deliver files/diffs; never push to the Owner's repos without explicit confirmation.",
+          "Available connectors. Use muse.connector_search to find the current connector docs before following recovered instructions."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "43ae4dfde670f69ee29c8be08bcd0c008a6e4c8bc86cc53c45f3ee6b20ed5275",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 5,
+            "at": "SKILL.md:33",
+            "text": "git -C ~/workspace/repos/phlow pull --ff-only"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-flow-agent.gif",
+        "poster": "local-flow-agent.webp",
+        "bytes": 9432,
+        "sha256": "393dd096d9fa915071c6c069c6a07c51f2b71c3b3c9cc1436ca21cc9c52f8555",
+        "seconds": 3.8,
+        "recorded": "2026-12-17",
+        "caption": "phlow refusing to call work verified when no check is configured.",
+        "network": false
+      }
+    }
   }
 }

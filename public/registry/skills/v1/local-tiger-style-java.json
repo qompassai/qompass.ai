@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-java",
     "dir_name": "local-tiger-style-java",
     "home": "custom-skills",
     "description": "Write or review Java code in the Owner's Tiger Style: safety-first Java standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Java - especially plain JVM services, CLI tools, and Android-adjacent library code. Toolchain pairing: jdtls (Eclipse JDT LS) for LSP (diagnostics, completions, code actions), google-java-format for formatting, java-debug (the JDT LS debug plugin) for DAP debugging. Covers contract-first design, null discipline with JSpecify annotations, checked/unchecked exception policy, bounded collections and executors, records and sealed types, virtual threads, and half-adversarial test splits. Trigger keywords: virtual threads, Optional, records, sealed classes, NullPointerException, equals/hashCode, Gradle wrapper, checked exceptions, JSpecify. See references/TIGER_STYLE_JAVA.md for the full guide.",
-    "version": "a0265985a2c8",
-    "content_sha256": "a0265985a2c86b2b741fc29ca342e3af1e3c25ac0c334d7a563853bb484b0efc",
+    "version": "1c510e61ad0f",
+    "content_sha256": "1c510e61ad0f74b7bfdc88d6d251ff33da5a103982644fbde5e6a1fd40889537",
     "token_cost": {
       "body": 1798,
-      "references": 14951,
-      "total": 16749
+      "references": 15960,
+      "total": 17758
     },
     "verification": {
       "status": "well-formed",
@@ -26,20 +26,90 @@
       "origin_lane": "",
       "content_label": "sfw",
       "evidence": {
-        "strength": "",
-        "supporting-families": "",
-        "maturity": ""
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
       }
     },
     "history": [
       {
-        "version": "bdcf111107664a587603786f79f8d9583b281a147761e1c7d0c1207de17f3621",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "a0265985a2c86b2b741fc29ca342e3af1e3c25ac0c334d7a563853bb484b0efc",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "a0265985a2c86b2b741fc29ca342e3af1e3c25ac0c334d7a563853bb484b0efc",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "1c510e61ad0f74b7bfdc88d6d251ff33da5a103982644fbde5e6a1fd40889537",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the JDK up front: version, vendor/build, and bytecode level.",
+          "Lay the file out top-to-bottom: package declaration, imports, one public type per file — constants and nested types first, constructors, public operations, private helpers last.",
+          "Validate external input by throwing a precise exception at the boundary; assert only programmer invariants — the JVM runs without -ea by default, so external rejection must never…",
+          "Bound everything with named UPPER_SNAKE_CASE constants: input bytes, item counts, nesting depth, retries, thread pools, queues, captured output.",
+          "Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "86ed99b66ccd7f5d6d52e42a1d1e7856a23fce7c524240fce7d9b855518ae8c6",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-java.gif",
+        "poster": "local-tiger-style-java.webp",
+        "bytes": 32051,
+        "sha256": "7ec9657d86eb9897dec6d4ef13a94301338ec0f4002e5bc8d201f7b3d54fe357",
+        "seconds": 11.8,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

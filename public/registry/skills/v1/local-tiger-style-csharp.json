@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-csharp",
     "dir_name": "local-tiger-style-csharp",
     "home": "custom-skills",
     "description": "Write or review C# code in the Owner's Tiger Style: safety-first C# standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging C# - especially engine-facing libraries and gameplay code (Unity/Godot export targets) and plain .NET tools and services. Toolchain pairing: the Roslyn language server (Microsoft.CodeAnalysis.LanguageServer) for LSP (diagnostics, completions, code actions), CSharpier for formatting, netcoredbg for DAP debugging. Covers contract-first design, nullable-reference-type discipline, bounded async work, exception policy, and half-adversarial test splits. Trigger keywords: nullable, async, ConfigureAwait, IDisposable, LINQ, record, pattern matching, Span. See references/TIGER_STYLE_CSHARP.md for the full guide.",
-    "version": "5932a8771bb7",
-    "content_sha256": "5932a8771bb7212f596ffa2762664e1b39e425f14721eac58694381b53e74508",
+    "version": "6977d018c190",
+    "content_sha256": "6977d018c1908948a900bc562cdbe428a795f59727b7fe01e1a4c02a582270b6",
     "token_cost": {
       "body": 1827,
-      "references": 16201,
-      "total": 18028
+      "references": 16518,
+      "total": 18345
     },
     "verification": {
       "status": "well-formed",
@@ -27,19 +27,82 @@
       "content_label": "sfw",
       "evidence": {
         "strength": "independent",
-        "supporting-families": "1",
-        "maturity": "provisional"
+        "supporting-families": "2",
+        "maturity": "corroborated"
       }
     },
     "history": [
       {
-        "version": "1227c8676884b48a6411ee81eda8f88b3de7f88a834e3af6ed15209bf2c5df02",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "5932a8771bb7212f596ffa2762664e1b39e425f14721eac58694381b53e74508",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "5932a8771bb7212f596ffa2762664e1b39e425f14721eac58694381b53e74508",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "6977d018c1908948a900bc562cdbe428a795f59727b7fe01e1a4c02a582270b6",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the target framework, language version, and SDK up front: net10.0 / C# 14 for plain .NET, an explicit LangVersion pin (never latest in shipped code), and a global.json SDK…",
+          "Put shared build policy in Directory.Build.props, not per-project folklore: Nullableenable/Nullable, TreatWarningsAsErrors in CI, AnalysisLevel at the current recommended level…",
+          "Lay the file out top-to-bottom: usings, one file-scoped namespace, one primary type per file named after the file, constants and fields, constructors, public API, private helpers.",
+          "Validate external input by throwing a precise exception (ArgumentNullException.ThrowIfNull and its siblings, or a domain exception); assert only programmer invariants with…",
+          "Bound everything with named constants: item counts, byte sizes, queue depths, retries, timeouts. Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "01cd8072462ea1d7bd71f1873db9ce068c23d2e763ba6a8700510534945c9d59",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-lupin-phaedrus",
     "dir_name": "local-lupin-phaedrus",
     "home": "custom-skills",
     "description": "Run the estate revenue pipeline pair: phaedrus (research feed — finding_list, finding_get, research_submit, watchlist_list, capability_context, revenue_candidate_draft, feed_summary) drafts revenue-shaped findings one-way into lupin (revenue ledger — opportunity_list, opportunity_get, opportunity_submit, capability_list, capability_match, pipeline_summary), both lane-scoped and write-narrow by design. Use when filing a research finding, drafting a revenue candidate, checking the opportunity pipeline, or matching text against the capability registry. Trigger keywords: lupin, phaedrus, opportunity_submit, revenue_candidate_draft, pipeline_summary, capability_match, lane scope, research feed.",
-    "version": "ce53fecce125",
-    "content_sha256": "ce53fecce125be85e101546b2cd394b2358a1d1274504c5c22e0d2a96b7ec96b",
+    "version": "95dcbd9b3700",
+    "content_sha256": "95dcbd9b37003fad0447bb6882d4ec3e21372673f4886ad6bec2f9a0beed77d5",
     "token_cost": {
       "body": 631,
       "references": 0,
@@ -34,8 +34,75 @@
     "history": [
       {
         "version": "ce53fecce125be85e101546b2cd394b2358a1d1274504c5c22e0d2a96b7ec96b",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "95dcbd9b37003fad0447bb6882d4ec3e21372673f4886ad6bec2f9a0beed77d5",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Survey: phaedrus feed_summary (expect systems_watched) and lupin pipeline_summary (expect by_status) — the two smoke tools of record.",
+          "Research side: finding_list/finding_get for curated findings; watchlist_list for venues/terms; capability_context for lupin's vocabulary (read-only).",
+          "Draft: revenue_candidate_draft on a revenue-shaped finding; read the draft before filing anything.",
+          "File: lupin opportunity_submit (inbox only), then confirm with opportunity_list under the same lane scope."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "cfbdbfcc05ddc0cd52f3a620c3431a8cc1f2f29a2803a85e65fb91adfc57b95d",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."
+      }
+    }
   }
 }

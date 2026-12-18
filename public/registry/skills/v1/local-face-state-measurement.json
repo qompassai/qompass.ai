@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-face-state-measurement",
     "dir_name": "local-face-state-measurement",
     "home": "custom-skills",
     "description": "Measure and gate generated character faces deterministically: the face-state metric set (lid aperture per eye, iris centroid fx/fy, crossing displacement, heart-pupil mass/solidity, pupil-visibility grade, mouth and fluid census), the grid-read manual method with automated-segmentation warning, the display-size small-read gate (wink test, pupil findability, set differentiation), the candidate selection protocol (measure all, reject by spec, name runner-up and swap condition), and the failure-mode diagnosis table mapping wrong reads to channel cause and recipe fix. The 3D method of record: panelbar / key-travel on the 56-key Fac_ panel. Companion to local-nsfw-face-states, which owns the state specs. Use when selecting keepers from a generation series, reviewing face candidates, or diagnosing why a face reads wrong. Trigger keywords: face measurement, aperture, iris centroid, heart mass, small read, 480px, wink test, candidate selection, face gate, panelbar, key travel, Fac_ panel, 3D face measurement.",
-    "version": "a51491ce0089",
-    "content_sha256": "a51491ce0089279d3dd6009f6b9af383bc5dc33fe250004daeb5b77a2e218ee9",
+    "version": "9e9170000ffc",
+    "content_sha256": "9e9170000ffc5daa16697855dfe1543994ed366792681579d0cdf7e0faf6b768",
     "token_cost": {
       "body": 2516,
       "references": 0,
@@ -34,8 +34,74 @@
     "history": [
       {
         "version": "a51491ce0089279d3dd6009f6b9af383bc5dc33fe250004daeb5b77a2e218ee9",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "9e9170000ffc5daa16697855dfe1543994ed366792681579d0cdf7e0faf6b768",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "measurement-gates",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Measure ALL candidates in the series; no pre-filtering by thumbnail vibe.",
+          "Name the runner-up and its swap condition (\"14206 if the no-fluid line is held absolute\") — every selection ships with its alternative already measured.",
+          "Record the keeper chain: seed, recipe, measured values, file hash. Unmeasured faces are not presented to the Owner as candidates."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "ef58e97a7d0ee625319ab4ec3e347224031e1e1f8af33d50aa60259381168b6b",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-primo-dispatch",
     "dir_name": "local-primo-dispatch",
     "home": "custom-skills",
     "description": "Dispatch one primo Claude worker at a time with preflight uptake, phase signalling, drift checks and checkpoint handover so chained build work does not die silently or burn the session limit.",
-    "version": "d68630d9ab09",
-    "content_sha256": "d68630d9ab09df049a6e2cf559dbe5aa3f79e0a434a072cdc8d8e6448344d2ad",
+    "version": "90cd2e4288ff",
+    "content_sha256": "90cd2e4288ff79ad28d4e0ea3e17b400115d5005f09d3d7850cdfcebafa57dd8",
     "token_cost": {
-      "body": 3343,
+      "body": 3618,
       "references": 0,
-      "total": 3343
+      "total": 3618
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,85 @@
     },
     "history": [
       {
-        "version": "443fc72d32201b7c6abf5e21b8d9798d345475bc9fbe172b87de8fbd248ca68a",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "69a3e46b18d3f087c1c8a722e4f80ecf31abe3365f9a7dd7c26bfed1e8d6aaff",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "d68630d9ab09df049a6e2cf559dbe5aa3f79e0a434a072cdc8d8e6448344d2ad",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "90cd2e4288ff79ad28d4e0ea3e17b400115d5005f09d3d7850cdfcebafa57dd8",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "agent-ops",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Lane-killers of record (added 2026-12-01, U-DIVER; source: ~/AGENTS.md).",
+          "Run preflight before dispatch",
+          "Toolchain-of-record clause (added 2026-12-08, Night Hardening T-B).",
+          "Missing-artefact clause (added 2026-12-08, Engram walk item 5).",
+          "Acquire the single focus",
+          "Signal phases and watch for drift",
+          "Confirm pickup, not just delivery",
+          "Detached processes"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "f4d558cd8547936f617dea1c4578c10c2c127bcb30bf79e809bdc2062da0c162",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:97",
+            "text": "the guide's severity (e.g. `cargo clippy -- -D warnings`, `shellcheck`,"
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:47",
+            "text": "lane cue as a passphrase attempt**. Recovery: Ctrl+C the pinentry"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

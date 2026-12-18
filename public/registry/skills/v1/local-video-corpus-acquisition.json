@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-video-corpus-acquisition",
     "dir_name": "local-video-corpus-acquisition",
     "home": "custom-skills",
     "description": "Acquire a video tutorial / technique corpus for reverse-engineering study: census a creator's live platform catalogue and its archive.org mirrors completely before downloading anything, dedupe the two surfaces into unique works on title + duration (never on platform id), classify scope by title-level evidence, route each work to its archive.org twin where one exists, choose one verified file per work from archive.org metadata, tier the set under a volume cap computed before any download, and verify every file by size + md5 + sha1 into a ledger. Born in the NTRanch lane (the Anime Nyan programme, 2026-11-02) but the method is lane-neutral corpus engineering and applies to any creator / platform pair. Use when building a video RE corpus, censusing a creator catalogue across platforms, or planning archive.org acquisition for a tutorial set. Trigger keywords: tutorial corpus acquisition, archive.org census, cross-platform dedupe, creator catalogue census, video RE corpus.",
-    "version": "a1eac71c7de8",
-    "content_sha256": "a1eac71c7de82ffd0f5ec9d3833b1e723d2184ad5fb60cf0a8fcced6af167598",
+    "version": "db13e7054045",
+    "content_sha256": "db13e7054045db8fedd0e178989380b90965cb1c94ca5c50c761492bac073fde",
     "token_cost": {
       "body": 2484,
       "references": 0,
@@ -34,8 +34,77 @@
     "history": [
       {
         "version": "a1eac71c7de82ffd0f5ec9d3833b1e723d2184ad5fb60cf0a8fcced6af167598",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "db13e7054045db8fedd0e178989380b90965cb1c94ca5c50c761492bac073fde",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "corpus-research",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "1. Program shape. Five stages, in order, never merged: Census both surfaces (§2); Dedupe into unique WORKS (§3); Classify scope by title (§4); Plan route, file choice, and volume…",
+          "2. Census both surfaces completely before acquiring anything. Nothing is downloaded until both listings are exhausted.",
+          "3. Dedupe into WORKS on title + duration, never on platform id",
+          "4. Classify scope by title-level evidence",
+          "5. Route per work, and choose one file per work",
+          "6. Volume cap with tiers — compute before downloading",
+          "7. Verification per file, in a ledger",
+          "8. Execution discipline"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "789fec73a9a1f2e16d4d696ed37755d68d4588a751e1c6816b0ba31f075582fc",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 4,
+          "skip": 4,
+          "failed": [
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

@@ -1,0 +1,101 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-re-verify-tiers",
+    "dir_name": "local-re-verify-tiers",
+    "home": "custom-skills",
+    "description": "Verify a reimplementation against its original in risk-matched tiers: compared/excluded state lists written before comparing, bit-level comparison with ULP diagnosis, random draw-order diffing, checkpoint-digest determinism, fuzzing from real captured states, and real-save round trips — with compared-case counts so a test that checked nothing cannot pass. Use after any rebuilt slice (reader, mechanic, system) and before it lands. Trigger keywords: verify parity, bit-exact, bit exact, ULP, draw order, determinism check, fuzz from real states, save round trip, test tiers, compared cases.",
+    "version": "a26ff739b93e",
+    "content_sha256": "a26ff739b93e036e7c34a1b99106f9a793d48cc0b04a7bd837061cee05d4dbda",
+    "token_cost": {
+      "body": 1883,
+      "references": 0,
+      "total": 1883
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "a26ff739b93e036e7c34a1b99106f9a793d48cc0b04a7bd837061cee05d4dbda",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Capture real states at the fragment's start, from the original actually running (seat run, emulator, dynamic census).",
+          "Mutate only the inputs the fragment reads: plant a random record, set random mode flags.",
+          "Run the original fragment on the mutated state; drop cases where the original never finishes, and report how many were dropped.",
+          "Replay the surviving cases through the same comparison as the recorded ones; report which inputs the passing cases covered."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "dc0770d8cd29645066fe6bd0e47fe769d19c85f25dcbd81c27a4d7f1b78a0688",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted from the GameFrame reverse-engineering framework (tanepiper/game-frame): its verify step contributes the risk-matched effort table, the compared/excluded list discipline…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 3,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
+  }
+}

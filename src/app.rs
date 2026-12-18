@@ -13,7 +13,7 @@ use crate::pages::{
     projects::Projects,
     re_history::ReHistory,
     research::Research,
-    skills_pages::{SkillDispatch, SkillsIndex},
+    skills_pages::{SkillCategoryPage, SkillDispatch, SkillsIndex},
     solution_groups::{AppsPage, McpServersPage, PackagesPage},
     tiger_style::{TigerStyle, TigerStyleDispatch},
 };
@@ -240,6 +240,7 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/standards/:slug") view=TigerStyleDispatch />
                     <Route path=path!("/solutions/mcp") view=McpIndex />
                     <Route path=path!("/solutions/skills") view=SkillsIndex />
+                    <Route path=path!("/solutions/skills/category/:key") view=SkillCategoryPage />
                     <Route path=path!("/solutions/skills/:name") view=SkillDispatch />
                     <Route path=path!("/solutions/mcp/fathom/re-history") view=ReHistory />
                     <Route path=path!("/solutions/mcp/:name") view=McpDispatch />

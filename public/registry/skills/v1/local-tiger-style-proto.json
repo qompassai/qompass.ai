@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-proto",
     "dir_name": "local-tiger-style-proto",
     "home": "custom-skills",
     "description": "Write or review Protocol Buffers schemas in the Owner's Tiger Style: safety-first standard treating .proto files as wire contracts with explicit presence semantics, reserved-number discipline, and bounded message shapes. Use when writing, regenerating, reviewing, or debugging .proto schemas, buf workspaces, or generated-code boundaries. Toolchain pairing: proto for LSP (per Diver's LANG_TODO tracker; server support for proto is young, so the compiler is the gate), buf format for formatting (clang-format also catalogued in Diver), buf lint and protolint for linting; no DAP - a schema language has no debugger. Covers proto3 house dialect with editions awareness, field-number allocation and reservation, implicit vs explicit presence, packed repeated fields, map and oneof discipline, breaking-change gates with buf breaking, and half-adversarial test splits. Trigger keywords: proto3, editions, field number, reserved, oneof, buf lint, buf breaking, protoc, wire compatibility.",
-    "version": "a460d30fc24f",
-    "content_sha256": "a460d30fc24f886eca649613033b70b89c3319e25a04ac2de534c223713d46e6",
+    "version": "de8cd629a92e",
+    "content_sha256": "de8cd629a92e55f6dfa4afd7545d7b957921abbaa49d4001f3ddb9b93d96f289",
     "token_cost": {
       "body": 1412,
-      "references": 12169,
-      "total": 13581
+      "references": 8924,
+      "total": 10336
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,83 @@
     },
     "history": [
       {
-        "version": "aeeee15108d87d98295b2884f3a3611ab6e03960fb60426c20c637e459d3c61a",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "54a99fdd65eb7aa0d2982e2e8857a0a628c84aa7496ea0204dc78d1484edc674",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "a460d30fc24f886eca649613033b70b89c3319e25a04ac2de534c223713d46e6",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "de8cd629a92e55f6dfa4afd7545d7b957921abbaa49d4001f3ddb9b93d96f289",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the dialect before editing: house default is proto3 with a syntax line; editions files declare edition and pin features explicitly.",
+          "Lay out the file in canonical order: syntax/edition, package, imports, file options, then messages, enums, and services in dependency-light alphabetical order within each group.",
+          "Allocate field numbers deliberately: 1–15 for the hottest fields (one-byte tags), never reuse a retired number, and reserve every removed number and name in the same commit that…",
+          "Bound every shape: cap repeated-field counts and map sizes in the contract prose and in consumer validation; the wire format itself will happily carry a 2 GiB length prefix.",
+          "Review against the checklist below, then run the gates: protoc compile, buf format check, buf lint, and buf breaking against the recorded baseline."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "b97d03dd30921d87d3e60768adc460e6b0f92b588b1c0c65478dff2d0857b397",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-proto.gif",
+        "poster": "local-tiger-style-proto.webp",
+        "bytes": 18338,
+        "sha256": "0ecdb1148c4e58bcf75839aad04aa6f98f8b1ade5532a0d62aea8900eb0e4ec0",
+        "seconds": 8.4,
+        "recorded": "2026-12-17",
+        "caption": "protoc on a small schema, before and after a fix. The formatter this guide names is not installed here.",
+        "network": false
+      }
+    }
   }
 }

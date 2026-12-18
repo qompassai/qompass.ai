@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-readme-media-refresh",
     "dir_name": "local-readme-media-refresh",
     "home": "custom-skills",
     "description": "Regenerate light-show README companion media: animated GIFs from the sprite sheets, 64x64 profile PNGs, consistent sizing, transparency cleanup, blank-image detection, and table updates. Trigger when README companion art looks wrong, has blank images, or needs new GIFs.",
-    "version": "c2f8f4f87cdf",
-    "content_sha256": "c2f8f4f87cdf6e5fd285e194ff0d3ee8cbca285b68ad40d595991fb6f6e765b9",
+    "version": "b9dc7634d61f",
+    "content_sha256": "b9dc7634d61f135a1b1277563973e4c650f7045fd2497a9454d7937a296d021a",
     "token_cost": {
       "body": 1106,
       "references": 0,
@@ -33,13 +33,81 @@
     },
     "history": [
       {
-        "version": "5c2137d7b66e921390f3d4e553e53fab783fbbebed437ca921b62d70267ab9d2",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "c2f8f4f87cdf6e5fd285e194ff0d3ee8cbca285b68ad40d595991fb6f6e765b9",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "c2f8f4f87cdf6e5fd285e194ff0d3ee8cbca285b68ad40d595991fb6f6e765b9",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "b9dc7634d61f135a1b1277563973e4c650f7045fd2497a9454d7937a296d021a",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "media-generation",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "1. Sheet layout",
+          "2. Generate GIFs from sheets. Output set of record (verified against the light-show tree, 2026-12-01): assets/art/companions/ contains only the legacy _animated.gif files (plus…",
+          "3. Profile images (64×64). Extract the head from the mature sheet's first frame. The head is NOT at the top of the frame — find it programmatically:",
+          "4. README table. One row (verified against README.md in the light-show tree, 2026-12-01), using the legacy GIFs, one-word tech labels:",
+          "5. Commit and push. Stage README.md + assets/art/companions/, show git diff --cached --stat, commit, push, verify git ls-remote origin main matches local HEAD.",
+          "Available connectors. Use muse.connector_search to find the current connector docs before following recovered instructions."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "cc3444971dde722ccca82ae477c27368bd4fcd64584ddf0834b95fc201068fdd",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:112",
+            "text": "Stage `README.md` + `assets/art/companions/`, show `git diff --cached --stat`,"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is generated media. Nothing was generated for this page."
+      }
+    }
   }
 }

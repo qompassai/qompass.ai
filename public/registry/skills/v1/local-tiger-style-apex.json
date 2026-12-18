@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-apex",
     "dir_name": "local-tiger-style-apex",
     "home": "custom-skills",
     "description": "Write or review Salesforce Apex code in the Owner's Tiger Style: safety-first Apex standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Apex - especially triggers, bulk data services, integrations, and asynchronous processing. Toolchain pairing: apex_ls (the Jorje-based Apex Language Server) for LSP; apexfmt for formatting; Salesforce Code Analyzer v5 (PMD plus the SFGE graph engine for data-flow analysis) and lightning-flow-scanner, both driven through the sf CLI, for static analysis; the Salesforce Apex debugger adapters for DAP debugging. Covers governor-limit budgeting with headroom, bulkification as law, one-trigger-per-object handler architecture, user-mode CRUD/FLS enforcement and sharing discipline, and half-adversarial test splits. Trigger keywords: governor limits, bulkify, trigger handler, Queueable, Batchable, with sharing, USER_MODE, SOQL injection, Named Credentials, Test.startTest.",
-    "version": "c779fc49e21e",
-    "content_sha256": "c779fc49e21e527df418bdc7b4df37b03dcb8bc11e52bf196ea35e789d0da748",
+    "version": "cf4476be010d",
+    "content_sha256": "cf4476be010dd1fbfa1c26fd89940841cd823ac22f9242ed0dcd2f20d47b5e1b",
     "token_cost": {
       "body": 2000,
-      "references": 19266,
-      "total": 21266
+      "references": 9655,
+      "total": 11655
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,82 @@
     },
     "history": [
       {
-        "version": "8f8429f80e4013cb16cae21d0e542aa0637f74adafbfd2c69ce1bbb12dfa862c",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "dbc37deb0144c166d3af291be55e28ce7653cd1a5162318a84f5305544858b0e",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "c779fc49e21e527df418bdc7b4df37b03dcb8bc11e52bf196ea35e789d0da748",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "cf4476be010dd1fbfa1c26fd89940841cd823ac22f9242ed0dcd2f20d47b5e1b",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [
+          "salesforce"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the target org and API version up front: sourceApiVersion in sfdx-project.json, apiVersion in every .cls-meta.xml.",
+          "Lay the code out as thin trigger → handler → service. Selectors own SOQL; services own logic and writes. One class per file, file named after the class.",
+          "Budget the transaction before writing it: expected SOQL, DML, callouts, heap, and CPU at the largest realistic bulk size (a 200-record trigger chunk), with headroom per the…",
+          "Set the security posture deliberately: with sharing on every class, user-mode database operations (or another guide §18 mechanism) for user-facing data access.",
+          "Bulkify by construction: collections in, collections out; no SOQL, DML, or callouts inside loops. Write the 200-record test before the single-record happy path feels finished.",
+          "Review against the checklist below; the done gate is apexfmt clean plus Code Analyzer clean at the project's severity threshold."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "f4968fa856f7f6f0d35cedd9607016a9e7b1d666adda3054d3a4f1115ae1aaa9",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 4,
+            "at": "SKILL.md:17",
+            "text": "sharing, USER_MODE, SOQL injection, Named Credentials, Test.startTest."
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
+      }
+    }
   }
 }

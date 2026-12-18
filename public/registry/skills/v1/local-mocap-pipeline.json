@@ -1,0 +1,102 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-mocap-pipeline",
+    "dir_name": "local-mocap-pipeline",
+    "home": "custom-skills",
+    "description": "End-to-end estate character pipeline from an admitted concept to a gated, mocap-animated GLB: concept confirmation gate, mesh intake and clean-up, binding to the 66-bone humanoid rig of record, Mixamo-class FBX retargeting with T-pose to A-pose compensation, weapon-hand mirroring, off-axis yaw re-zeroing, per-clip loop/death handling and size-scaled walk tuning, Verlet secondary-motion baking for cloth and tails, a socket-transform tuner pattern, and a deterministic GLB contract gate (required clips, bones, active rotation channels, clean action names) before any character ships. Use when taking a new character from concept or raw mesh to a rigged, retargeted, contract-gated GLB, or when a retargeted clip clips the torso, swings the wrong hand, faces off-axis, or collapses wrongly on death. Trigger keywords: mocap pipeline, retarget, Mixamo, 66-bone rig, GLB contract, cloth bake, weapon socket, T-pose A-pose compensation.",
+    "version": "8c7c5df7585e",
+    "content_sha256": "8c7c5df7585ebe11d89e63a3e077f55da2e662ce09a96e31bec7816d3e5c1a59",
+    "token_cost": {
+      "body": 3124,
+      "references": 0,
+      "total": 3124
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "8c7c5df7585ebe11d89e63a3e077f55da2e662ce09a96e31bec7816d3e5c1a59",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "T-pose → A-pose compensation. Source clips are authored on a T-pose skeleton; estate rigs rest in A-pose.",
+          "Weapon-hand mirroring. Compare the source clip's dominant swinging arm against the target rig's armed hand.",
+          "Off-axis yaw re-zeroing. Some source clips start angled.",
+          "Loop closure vs one-shot endings. Looping clips blend back to frame 0 over the final ~12% of the clip.",
+          "Size-scaled walk tuning. Walk cadence scales with character size by pendulum physics (period grows with the square root of leg length / height); stride, arm swing, torso lean, and…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "398b65b5c77b037e0819ccb41b35793419d4094c68e1c5d35fd1715f03a9ee25",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Provenance. Adapted clean-room from henney1000's 3d-character-mocap-pipeline (github.com/henney1000/3d-character-mocap-pipeline, MIT, © 2026 henney1000; seat read 2026-12-16…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 7,
+          "fail": 3,
+          "skip": 1,
+          "failed": [
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

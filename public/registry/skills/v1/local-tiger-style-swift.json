@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-swift",
     "dir_name": "local-tiger-style-swift",
     "home": "custom-skills",
     "description": "Write or review Swift code in the Owner's Tiger Style: safety-first standard with explicit contracts, bounded work, and disciplined ownership - for Swift 6 with complete strict concurrency. Use when writing, regenerating, refactoring, reviewing, or debugging Swift - especially SwiftPM packages, command-line tools, Linux services, and library code that must be correct without an Objective-C runtime. Toolchain pairing: sourcekit-lsp for LSP, swift-format for formatting, lldb-dap for DAP debugging. Covers contract-first design, Optional discipline (no force-unwrap or force-try on production paths), typed throws, value semantics vs ARC class ownership, actors and Sendable boundaries, bounded async work (task groups with caps, cancellation), SwiftPM pinning (Package.resolved), swiftly toolchain pinning, and half-adversarial test splits. Trigger keywords: Sendable, actor, MainActor, typed throws, force unwrap, Package.swift, swiftly, sourcekit-lsp, swift-format, ARC.",
-    "version": "7a7c5bd1cb01",
-    "content_sha256": "7a7c5bd1cb01da22162eb5a34e1701f731f414237934bf67138bb23bbc72c30a",
+    "version": "f8bacec59327",
+    "content_sha256": "f8bacec59327f6c2d60e53ec8aa67427cb2eb34cbbc2439c3b31b20cbb305cfe",
     "token_cost": {
       "body": 1477,
-      "references": 11034,
-      "total": 12511
+      "references": 8471,
+      "total": 9948
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,76 @@
     },
     "history": [
       {
-        "version": "673c5200d34434c468b22b3df07118c576aa6394d93b3566bd4b0570d83e7779",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "d2c7ff9363d9f77d3148b619d8895ccff5fe92b0ccf0795a73f610146c61fde0",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "7a7c5bd1cb01da22162eb5a34e1701f731f414237934bf67138bb23bbc72c30a",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "f8bacec59327f6c2d60e53ec8aa67427cb2eb34cbbc2439c3b31b20cbb305cfe",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Pin the toolchain first: Swift version (house target: 6.2), language mode (.swiftLanguageMode(.v6) in Package.swift), and package dependencies (Package.resolved committed).",
+          "Design value-first: structs and enums with named cases carry the domain; classes appear only where identity or ARC-managed shared lifetime is the point, and say so in a comment.",
+          "State contracts in the signature: Optional means absent (not \"maybe invalid\"), typed throws names the error type, Sendable conformance is deliberate at every concurrency boundary.",
+          "Bound everything the types cannot: collection counts, byte buffers, retry and task fan-out, decode depth.",
+          "Gate on the real toolchain where one exists: swift build, swift test (Swift Testing and/or XCTest), swift-format check, zero warnings under complete strict concurrency."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "293b97c2f9410df1ea571dffd601654daee58453d19cb025c02a22ffdda7a810",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

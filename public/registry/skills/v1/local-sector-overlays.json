@@ -1,0 +1,104 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-sector-overlays",
+    "dir_name": "local-sector-overlays",
+    "home": "custom-skills",
+    "description": "Work the overlays above HIPAA for a Washington healthcare nonprofit: the WA My Health My Data Act (where it applies despite HIPAA — the carve-out is data-level, not entity-level), HUD HMIS privacy/security standards and the applicability determination for a grant-tracking application, and the grant-compliance register (funder terms, retention reconciliation, single-audit readiness). Use when scoping a data-mapping exercise, answering an HMIS applicability question, or building the grant register. Companion to bacchetta curriculum Module 09.",
+    "version": "384696093534",
+    "content_sha256": "384696093534fae2e54647be2e001fae889087cd72bb6fe4932017e4b89c977a",
+    "token_cost": {
+      "body": 1243,
+      "references": 0,
+      "total": 1243
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "384696093534fae2e54647be2e001fae889087cd72bb6fe4932017e4b89c977a",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Identify the funder(s). If homeless-services money is HUD / Continuum of Care money, the app may be the HMIS, feed the HMIS, or be purely internal — three different answers.",
+          "If HMIS applies: HUD's Data Standards define the universal data elements and data-quality expectations (completeness and timeliness are monitored and affect funding); the privacy/…",
+          "Add the applicable standards to the Module 04 review checklist (unique IDs, role-based access, audit trails, privacy-notice alignment).",
+          "Domestic-violence carve-out: victim service providers are prohibited from entering personally identifying information into HMIS and use a comparable database instead."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "f1363216f9c1ef06304664b0acd7886e5cf85b236e61c66d8de5a09096d8d05e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
+      }
+    }
+  }
+}

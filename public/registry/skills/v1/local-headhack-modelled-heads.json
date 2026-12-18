@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-headhack-modelled-heads",
     "dir_name": "local-headhack-modelled-heads",
     "home": "custom-skills",
     "description": "HISTORICAL record skill: the retired headhack route — grafting a modelled donor head onto a Daz Genesis 8 body in Blender, fusing armatures with Fuse-Skeletons, and fixing face, jaw, and eye bones. The route is RETIRED: the standing route is parametric, and donor/statue material is measurement evidence only, never a registration target. Load this only for the history of why donor grafting was abandoned and the grafting failure modes it taught (stray donor bones, UV-name join failure, the priced correspondence choice, the crease hunt) — not to build a head. Trigger keywords: headhack history, modelled head route retired, donor head grafting, armature fusion, Fuse-Skeletons, why not donor heads.",
-    "version": "06897d36d140",
-    "content_sha256": "06897d36d14079c863f4b675e6bf48c779227a6acd3d92539217e0cef00485e4",
+    "version": "9fe295d2fa43",
+    "content_sha256": "9fe295d2fa4310f6ea3cecd5eeb07d0bcaf3609a21174b98e7cf16a98dedb180",
     "token_cost": {
       "body": 2297,
       "references": 1643,
@@ -34,8 +34,76 @@
     "history": [
       {
         "version": "06897d36d14079c863f4b675e6bf48c779227a6acd3d92539217e0cef00485e4",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "9fe295d2fa4310f6ea3cecd5eeb07d0bcaf3609a21174b98e7cf16a98dedb180",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "character-art-rigging",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Status — retired route, kept as history (2026-12-01).",
+          "Why this route existed — and why it ended.",
+          "Evidence status of the historical method",
+          "The historical method — five steps (do not run as a production route).",
+          "Reusable craft — the grafting failure modes (the reason this file survives).",
+          "Acceptance — unchanged, and it binds any head however built",
+          "Historical review checklist (for reading old headhack records, not for new builds)"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "8ece2016435e4493a55052c4d63603f495f3f13d9d908535144f2e628d7eacb7",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 3,
+          "fail": 4,
+          "skip": 4,
+          "failed": [
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
+      }
+    }
   }
 }

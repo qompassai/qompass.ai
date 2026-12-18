@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-fathom-dyn-census",
     "dir_name": "local-fathom-dyn-census",
     "home": "custom-skills",
     "description": "Run fathom's dynamic census over a core file: the scripted plain-gdb lane (dyn_census.py driver + fathom-dyn.sh wrapper on primo) that censuses a core's regions and searches declared patterns, emitting fathom-dyn-census 1 JSON where NT_FILE is the mapping truth and PT_LOAD is the content truth, elided regions are first-class, and every hit is stamped via core or backing-file. Use when a core file needs a dynamic census for fathom RE work, when setting up or re-running the fathom-dyn gate battery, or when asked about launch/attach routes for a title (those are refusals without a per-title Owner execution ruling). Trigger keywords: fathom-dyn, dynamic census, dyn_census.py, core file census, NT_FILE, PT_LOAD, elided region, FATHOMDYN-ENV, FATHOMDYN-RULING, ptrace_scope, gcore.",
-    "version": "2d1ed3aef662",
-    "content_sha256": "2d1ed3aef662bb9b2022e70fe99fea502bc9b19982355d05f4a025310dbbe22c",
+    "version": "a079e346e73e",
+    "content_sha256": "a079e346e73eb88423f8a7367b43db38bae3ed7c2c861e10ff54a94b72ec2016",
     "token_cost": {
       "body": 2053,
       "references": 0,
@@ -34,8 +34,79 @@
     "history": [
       {
         "version": "2d1ed3aef662bb9b2022e70fe99fea502bc9b19982355d05f4a025310dbbe22c",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "a079e346e73eb88423f8a7367b43db38bae3ed7c2c861e10ff54a94b72ec2016",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Home and shape (primo). ~/.local/share/pax/fathom-dyn-20261201/",
+          "Environment discipline — refuse, don't adapt",
+          "The census — what the JSON means. Format tag fathom-dyn-census 1.",
+          "Launch and attach — refusals, by design",
+          "Patterns",
+          "GEF — not sourced, and why. The shipped lane is 100% native plain gdb Python on the core route; GEF is not sourced.",
+          "Honest remainders — state them, don't smooth them",
+          "Gates — re-run, don't trust. Before citing any census from this lane, run run-gates.sh in the same session and record each gate TRIPPED / HELD-UNTESTED / NOT RUN with its…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "c65ca31bd7b98be801955d8f9486d88253b25699cffcb08d5faa8becc28068e8",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
   }
 }

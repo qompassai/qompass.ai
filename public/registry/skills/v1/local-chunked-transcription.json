@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-chunked-transcription",
     "dir_name": "local-chunked-transcription",
     "home": "custom-skills",
     "description": "Transcribe long video and audio on primo with the estate's two proven routes (whisper.cpp CPU and GPU torch large-v3): pre-flight against the 3,600 s single-pass cap, chunk media over the cap into ~3,300 s WAV segments with a recorded chunk map, transcribe chunk by chunk with whisper-cli and the large-v3-turbo model, stitch with timestamp offsets and seam marks, and ship every transcript with a full provenance block. File processing only under the AUDIO SILENCE RULE — nothing is ever played aloud. Use when transcribing a video or audio file, especially one over an hour, when a single pass is refused, or when a transcript needs to stand as a record. Trigger keywords: transcribe long video, whisper chunked, large-v3-turbo, transcript lane, 3600 second cap.",
-    "version": "fc2c73c6937c",
-    "content_sha256": "fc2c73c6937c2925807e995f5c32ddb096a78ae4f1e1cdaf5da15afbe6bc379d",
+    "version": "bd69af9bb2d4",
+    "content_sha256": "bd69af9bb2d424d141309011046611d6af16172a635997dab06d2e9544f7d024",
     "token_cost": {
       "body": 3252,
       "references": 0,
@@ -34,8 +34,76 @@
     "history": [
       {
         "version": "fc2c73c6937c2925807e995f5c32ddb096a78ae4f1e1cdaf5da15afbe6bc379d",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "bd69af9bb2d424d141309011046611d6af16172a635997dab06d2e9544f7d024",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "media-generation",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Extract. One 16 kHz mono WAV from the media (ffmpeg). Keep the source media untouched; the WAV is scratch that may be cleaned at task end once transcripts are verified.",
+          "Chunk (over-cap media only). Split the WAV into chunks of at most ~3,300 s — under the cap with margin; the D-607 headhack brief used the ~55-minute rule of thumb.",
+          "Transcribe. Run each chunk through the chosen §1 route, one chunk at a time (one heavy job at a time on primo; on Route B, one A6000 queue at a time).",
+          "Stitch. Concatenate chunk transcripts in chunk-map order, offsetting every timestamp by its chunk's source start.",
+          "Verify silently. Spot-check the stitched text against chunk boundaries and the duration math (last timestamp ≤ media duration).",
+          "Census the loops. Run the loop census (§5) over the per-chunk outputs and the stitched transcript, and record its lines in the manifest beside the stitch verify."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9ea4e324863cd3168a45e7399c5355318d36523adcb8ca44257a96cd765e2a90",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its test data isn't shipped with the skill, so its script could not run on real input."
+      }
+    }
   }
 }

@@ -1,0 +1,110 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-tauri",
+    "dir_name": "local-tauri",
+    "home": "custom-skills",
+    "description": "Tauri 2.13.1 desktop apps in the estate shape: a framework-free core crate owning domain logic/typed errors, and a surface crate that alone depends on Tauri, pins tauri at =2.13.1 and tauri-build at =2.8.1, follows the documented src-tauri app shape (build.rs, tauri.conf.json, capabilities/), exposes the core through #[tauri::command] handlers over managed state, and is tested headlessly through the tauri::test mock-runtime route. Covers the command/IPC model, managed-state model, command error model, the feature graph the scaffold's feature set is chosen against, the idiomatic bootstrap, and procedures for creating a desktop app from the ardor scaffold / wannier cell, adding a command, and upgrading the pinned version. Use when writing/reviewing a Tauri app, tauri commands, tauri.conf.json, capabilities, or a Rust desktop frontend/backend. Trigger keywords: tauri, command, invoke, generate_handler, generate_context, capabilities, MockRuntime, tauri::test, desktop app, src-tauri.",
+    "version": "259cdfd8d1cb",
+    "content_sha256": "259cdfd8d1cbba2598e6d2ad59555581ccb68015c269e0780c12b109e212387f",
+    "token_cost": {
+      "body": 3194,
+      "references": 4181,
+      "total": 7375
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w3-tauri-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "a98c7b43ad11aec7c6ad15865b1bd774884d3e5946670c027ba87e3a94266160",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "259cdfd8d1cbba2598e6d2ad59555581ccb68015c269e0780c12b109e212387f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the domain in the core crate first (types, validation bounds, the typed error enum) with its tests; the core must build and test with no Tauri present: cargo test --locked…",
+          "Check the host's Linux prerequisites against digest §9 (pkg-config: webkit2gtk-4.1, gtk+-3.0, libsoup-3.0, javascriptcoregtk-4.1, openssl, librsvg-2.0).",
+          "Bind the surface: commands over the managed core store, registered in generate_handler![...]; keep build.rs, tauri.conf.json, capabilities/ and the frontend asset consistent…",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "88fa7af01edc7bad0c4aea536d4a26153ad4536992e92b293125929ff106c45c",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 5,
+            "at": "SKILL.md:130",
+            "text": "`cargo test --locked -p <name>-core`."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

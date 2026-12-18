@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-re-cleanroom",
+    "dir_name": "local-re-cleanroom",
+    "home": "custom-skills",
+    "description": "Run a clean-room rebuild as a specifier/porter split: a source-visible specifier writes a neutral behaviour contract and keeps its evidence in a separate ledger, and a source-blind porter implements from an allow-listed, hash-manifested packet in a fresh lane — so estate rebuilds of studied behaviour are independent implementations, not transcriptions. Use when clean-room building a game system, mechanic, format reader, or behaviour slice for the corpus end-state, or when a rebuild's independence is questioned. Trigger keywords: clean-room, clean room, specifier, porter, behaviour contract, behavior contract, source-blind, packet, independent reimplementation.",
+    "version": "7d41353a3b95",
+    "content_sha256": "7d41353a3b9513f4a56129362aa32f838bfd2bd1ddbde29551b28c413e417c08",
+    "token_cost": {
+      "body": 1341,
+      "references": 0,
+      "total": 1341
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "7d41353a3b9513f4a56129362aa32f838bfd2bd1ddbde29551b28c413e417c08",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Bound the slice; record the source artefact version and the desired result.",
+          "Specifier studies and writes contract + ledger (separate files, separate homes; the ledger stays on the study side).",
+          "Leakage review of the contract.",
+          "Build the packet; record its manifest.",
+          "Fresh porter lane implements from the packet alone; unknowns stay visible in the code as named gaps, never filled with guesses.",
+          "Verifier compares behaviour per local-re-verify-tiers; failures return as inputs and values.",
+          "Lander seals the record: contract revision, packet manifest, verification result and limits, and the boundary's honest class (procedural or packet-only)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "a0c0956b5ef09b81c530f1cbdadce052aae1349024449535d05bd99b67e905e4",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted from the GameFrame reverse-engineering framework (tanepiper/game-frame): its clean-room workflow separates a source-visible specifier (neutral contract, private evidence…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 6,
+          "fail": 4,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "attribution-present",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
+  }
+}

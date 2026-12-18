@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-slint",
     "dir_name": "local-tiger-style-slint",
     "home": "custom-skills",
     "description": "Write or review Slint in the Owner's Tiger Style: safety-first standard for the estate's one game face (Slint 1.19.1) with explicit contracts, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging .slint files and their Rust hosts — app shells, game faces, editor surfaces (rig editor, workbench, lumen editors), menus, panels, and dialogs. Covers the exact version pin, component structure, property/state discipline (view state vs document state, host owns logic), globals for app-wide settings, the editor command-stack standard, software-renderer limits, and dual-usability (hand use plus surgical code drive). Motion values are NOT here: motion review is local-review-ui-motion (gate) and motion audit is local-improve-ui-motion — this skill owns Slint language/surface style only. Trigger keywords: Slint, .slint, component, AppWindow, slint-build, animate block, callback, global, software renderer, command stack editor.",
-    "version": "7d5275268e45",
-    "content_sha256": "7d5275268e45f264c5b9ba58359318abecdc7d603e8d3f395ce4fbb761ef380b",
+    "version": "3d72cac4ad63",
+    "content_sha256": "3d72cac4ad63d5ac2816958edb37735ae35e59452d7fa7b6f66551270bf5ea5a",
     "token_cost": {
       "body": 2376,
       "references": 1736,
@@ -33,17 +33,79 @@
     },
     "history": [
       {
-        "version": "9f1e8ed36bebccf4988650b8c164dd557a579baa30af16096fbe5e6be00af75f",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "918149f4a63b1db967e6e447b712360226d3c72c4a7d56aa3e084a0a91a87508",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "7d5275268e45f264c5b9ba58359318abecdc7d603e8d3f395ce4fbb761ef380b",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "3d72cac4ad63d5ac2816958edb37735ae35e59452d7fa7b6f66551270bf5ea5a",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [
+          "game-engines-makers"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Pin the face exactly: slint = \"=1.19.1\" and slint-build = \"=1.19.1\" in the crate, build.rs running slint_build::compile(...) (the fg-dialoguepanel proof harness shape).",
+          "Decide the state split before writing markup: what is document state (owned by the Rust core), what is view state (selection, form edits, panel visibility — owned by the surface)…",
+          "Lay the surface out as components that map to that split: the root window composes; child components receive data through properties and report intent through callbacks.",
+          "Wire the host so the core is the only logic: the .slint side declares structure and presentation; the Rust side owns data, validation, and every effect.",
+          "Review against the checklist below before calling the surface done. Any motion in the diff then goes through local-review-ui-motion; this checklist does not approve motion."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "7c4e79bf28d8e692ee8b2f8719e8bf8c281d29adc39aa810123bd661cc3b5b7d",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 6,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

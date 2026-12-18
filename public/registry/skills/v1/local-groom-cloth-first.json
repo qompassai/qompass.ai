@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-groom-cloth-first",
     "dir_name": "local-groom-cloth-first",
     "home": "custom-skills",
     "description": "Groom discipline (scalp→guides→clumps→baked hair cards) and cloth-first costume construction (2D pattern→sew→simulate→skin) for estate characters, Blender local route. Proven end-to-end on Sadie in industry-methods lane 9 (2026-12-04). Use when building hair as a groom, baking hair cards, or drafting/sewing/simulating a garment instead of modelling it.",
-    "version": "54ec6beaf42f",
-    "content_sha256": "54ec6beaf42f42ddea1c61e4ea244f1d2015cc7c3aae0158a1eb474c5d630770",
+    "version": "667e15a0b0b6",
+    "content_sha256": "667e15a0b0b6e84b79dcb22adacdcfe35377741c3ed9a370d054f7d98e7c1841",
     "token_cost": {
       "body": 1267,
       "references": 4941,
@@ -34,8 +34,76 @@
     "history": [
       {
         "version": "54ec6beaf42f42ddea1c61e4ea244f1d2015cc7c3aae0158a1eb474c5d630770",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "667e15a0b0b6e84b79dcb22adacdcfe35377741c3ed9a370d054f7d98e7c1841",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "character-art-rigging",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Scalp first. Fit a scalp surface to the head (Sadie: ellipsoid from her foundry head sections). No strands without a scalp.",
+          "Guides are the groom. ~56 guides for a bob, grouped into clumps (8 × 7). Guides are a kept asset (curve object), not a build intermediate.",
+          "Interpolate + clump. 12 children/guide; children spread at root, converge and pull toward the clump centroid curve toward the tip (clump pull 0.18 at tip in the proven build).",
+          "Bake to cards. One ribbon card per child; width tapers root→tip (17 mm → ~5 mm at 672-card density for a bob); UV v: root = 0, tip = 1 on every card; card_id + clump_id INT point…",
+          "COLOR_0 is mandatory. Factory materials read palette via vertex colour.",
+          "Skin 100% Head (estate hair convention: Head-dominant), Armature modifier on the estate armature.",
+          "Known limits (do not oversell): flat ribbons without an alpha strand texture read as strips at keeper distance; hairline coverage is NOT total (temple gaps) — the kensyouen shell…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "18c7537c7c7a6f58c38eb8cb697122748d36c7cb60db2fb860dd5a4680ee4738",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 6,
+          "fail": 4,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."
+      }
+    }
   }
 }

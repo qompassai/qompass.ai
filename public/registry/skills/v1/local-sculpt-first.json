@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-sculpt-first",
     "dir_name": "local-sculpt-first",
     "home": "custom-skills",
     "description": "Sculpt-first hero character pipeline in Blender (the estate's local route for the industry ZBrush-class workflow): blockout -> high-res sculpt (primary/secondary/tertiary) -> manual retopology with authored loop clusters -> authored UV seams -> high-to-low bake (normal/AO/albedo) -> texture -> rig/skin -> estate gates. Use when a hero character needs sculpted form the parametric factory cannot author, when distilling a sculpt's lessons into factory spec (generative-first), or when diagnosing sculpt/bake/retopo failures. Proven end-to-end on Wrenna (industry-methods programme Lane 3, 2026-12-04); every rule below names the build moment and gate that proved it.",
-    "version": "1ff80cf88301",
-    "content_sha256": "1ff80cf883014aa9b865bdefd40078914983162f061c5f6933a693f906e6fe36",
+    "version": "90b3ac84b849",
+    "content_sha256": "90b3ac84b849b47b7590fae0bafb4b48268098f91dfe3e24c8ced388bcc6e83e",
     "token_cost": {
       "body": 1303,
       "references": 0,
@@ -34,8 +34,78 @@
     "history": [
       {
         "version": "1ff80cf883014aa9b865bdefd40078914983162f061c5f6933a693f906e6fe36",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "90b3ac84b849b47b7590fae0bafb4b48268098f91dfe3e24c8ced388bcc6e83e",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "character-art-rigging",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Blockout — primitives/lathe profiles at keeper proportions.",
+          "Sculpt — primary (proportion masses) → secondary (named feature strokes: nose, brow, sockets, cheeks, lips, chin) → tertiary (fold ridges, micro-noise).",
+          "Voxel remesh unifies the sculpt — then de-terrace: voxel remesh terraces, and a normal bake transfers the terracing as visible strata (run10 render).",
+          "Retopology — authored clean quads; loop rings CLUSTER at eyes/mouth bands, neck, waist, shoulder/elbow/wrist, knee.",
+          "UV — authored seams (cylindrical body/limbs, spherical head), deterministic; no smart-project in a gated build.",
+          "Bake — see Bake law below. Normal + AO selected-to-active from the de-terraced high; albedo by EMIT self-bake.",
+          "Texture — palette from the keeper census; face albedo painted in UV space at computed feature coordinates.",
+          "Rig + skin — band/proximity weights; DISPOSE census (entropy, max influences ≤4, weight sums), A10.1 bend battery, A10.2 census, twin-run at 1e-6 tolerance (byte-identity is NOT…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "04c5fe5d7ab11ee8ff242c7ce8453a658db8566bbb763d78f8e6bd5419dfdca4",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
+      }
+    }
   }
 }

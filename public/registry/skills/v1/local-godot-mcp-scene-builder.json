@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-godot-mcp-scene-builder",
+    "dir_name": "local-godot-mcp-scene-builder",
+    "home": "custom-skills",
+    "description": "Build scenes from a written spec, never by improvisation: draft the node/entity tree first, create the container, add children in order, set every required property explicitly (collision shapes are never left null), use project-relative paths only, then run the result to verify. Written for torogao's estate-scene-spec/1 loader as the write-side mirror of fathom's Godot census. Use when generating a scene from a spec in any estate tool, or reviewing an agent-built scene. Trigger keywords: scene builder, plan tree, build from spec, create scene, add node, scene manifest, run to verify.",
+    "version": "220372663209",
+    "content_sha256": "22037266320930dcd4039c0142135bf198e2baa5169f6ee4431344e67a646ed5",
+    "token_cost": {
+      "body": 877,
+      "references": 0,
+      "total": 877
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-adaptation-20261216/tranche2-godot",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "22037266320930dcd4039c0142135bf198e2baa5169f6ee4431344e67a646ed5",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Draft the tree on paper first. Root type, every child, every child's role, in order.",
+          "Create the container before its contents. No step may reference a scene, parent, or resource that an earlier step has not created. Order the build steps so this holds mechanically.",
+          "Add children in tree order, one spec entry per node: name, type, parent path, and the complete property set for that node.",
+          "Set required properties explicitly. A collision shape with no shape resource, a sprite with no texture decision, an area with no layer/mask decision — each is an unfinished node…",
+          "Project-relative paths only. Assets are referenced by their in-project path (res:// in Godot terms; the spec's own asset IDs in estate terms).",
+          "Attach behaviour last, after structure verifies, and under the relevant style skill (for GDScript, local-tiger-style-gdscript).",
+          "Run to verify. Load or run the built scene through the real consumer (the estate scene loader; a headless Godot run under local-tiger-style-godot for Godot output) and gate on its…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "b9dd52acd87020ad9af16ca4fe536c44c2e2d648086e7a47bd8679b4cf64d58f",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted in the estate's own words from the godot-mcp-scene-builder skill in the primo Godot skills pack (~/.godot/skills on primo, a primo path), reviewed in hatch…",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

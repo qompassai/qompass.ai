@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-visualforce",
     "dir_name": "local-tiger-style-visualforce",
     "home": "custom-skills",
     "description": "Write or review Visualforce in the Owner's Tiger Style: safety-first Visualforce standard with explicit page contracts, a budgeted view state, and disciplined output encoding. Use when writing, regenerating, refactoring, reviewing, or debugging Visualforce pages, components, and email templates - especially pages exposed to guest users, PDF output, and pages coexisting with Lightning. Toolchain pairing: the Salesforce CLI (sf) for deploy and test, Salesforce Code Analyzer (PMD carries the VfUnescapeEl and VfCsrf security rules) for static checks, and visualforce_ls in the Owner's diver config. Covers context-correct escaping (HTMLENCODE, JSENCODE, JSINHTMLENCODE, URLENCODE), the escape=\"false\" hazard, no-DML-on-GET CSRF discipline, view-state minimization with transient state, apex:inputField field-level-security binding, and half-adversarial test splits. Apex, SOQL, and sharing rules live in the sibling Tiger Style Apex and SOQL guides; LWC work belongs to the Tiger Style TypeScript guide.",
-    "version": "59229eacd860",
-    "content_sha256": "59229eacd860ad6a89c3ce873fa6b707133f6e6c16b5f51509c32346b4fe791b",
+    "version": "5f0128477bc0",
+    "content_sha256": "5f0128477bc0aa5e154741d4d98aaef6adc2366235baf6f23c7231f7704fce6c",
     "token_cost": {
       "body": 1882,
-      "references": 19833,
-      "total": 21715
+      "references": 16860,
+      "total": 18742
     },
     "verification": {
       "status": "well-formed",
@@ -33,17 +33,78 @@
     },
     "history": [
       {
-        "version": "82d44ce37bea8dc910658e955d87b4880c0f418b395cdc6096b1002273a142f7",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "3430eb627c827a7e72ac46fcc63fa4f6b68a22fb04a67f320e1500ef6ec9ca70",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "59229eacd860ad6a89c3ce873fa6b707133f6e6c16b5f51509c32346b4fe791b",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "5f0128477bc0aa5e154741d4d98aaef6adc2366235baf6f23c7231f7704fce6c",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [
+          "salesforce"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the page contract before markup: audience (named users, or the site guest user), inputs (page parameters, form fields), the record scope the controller may touch, and the…",
+          "Lay the page out top-to-bottom: apex:page with deliberate attributes, one apex:form when the page posts back, composition from components (apex:component, apex:composition)…",
+          "Budget the view state on paper before building: list every non-transient controller property, estimate its serialized size, and keep the total far under the 170 KB platform ceiling.",
+          "Bind every sObject field through apex:inputField so rendering honors field-level security, and trigger every mutation from a user-initiated POST action - never from a constructor…",
+          "Review against the checklist below, scan with Code Analyzer, and test per the guide's 50/50 split before calling the page done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "b89b39f73d44505c52a46fdc426b06bb14c0fc420c94a5bd0b667f53b3ad3b90",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
+      }
+    }
   }
 }

@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-framework-chooser",
+    "dir_name": "local-framework-chooser",
+    "home": "custom-skills",
+    "description": "Choose the estate framework surface for a new Rust build and start it in the estate shape: a decision table over the 25 code-frameworks skills (axum, actix, loco, rocket, poem, warp, salvo; leptos, dioxus, yew, sycamore; slint, egui, iced, tauri, relm4, gpui; ratatui; bevy, fyrox, macroquad; clap; uniffi; embassy, rtic), selection criteria in stated order, the core+surface scaffold gate, and each member's pinned version and headless test route. Trigger when starting a new Rust service, app, site, tool, game scene, or embedded build; when the request names a job but no framework — \"build me a service\", \"I need a small app for this\", \"what should this be written in\", \"make a tool that…\" — or when two framework skills both seem to fit and the choice needs criteria, not taste.",
+    "version": "555c25c91e12",
+    "content_sha256": "555c25c91e12ec852986e3db2e276df0f818ce3563c7e3a28f024a32f7449b1e",
+    "token_cost": {
+      "body": 2237,
+      "references": 0,
+      "total": 2237
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-pilot-b-20261216",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "555c25c91e12ec852986e3db2e276df0f818ce3563c7e3a28f024a32f7449b1e",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [
+          "process-craft"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Selection recorded. The record names JOB, TARGET, the criterion (1–4) that decided, and the member chosen. A pick without its deciding criterion fails this gate.",
+          "Pin agreement. The surface crate pins the framework at exactly the version in §3 / the member skill.",
+          "Estate shape. Framework-free core crate (domain logic, typed errors, no framework names); the surface crate alone depends on the framework.",
+          "Headless test route green. The member skill's documented headless route (oneshot / SSR render / Context::run_ui / counted App::update / try_parse_from, per member) runs and passes…",
+          "One framework per job. The workspace contains no second framework pin for the same job; a deliberate migration names the old surface's removal in the same act."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "c22b0c6e72e6117ef8b6ef561a24cbf2f34483eb899279935d244c79688a19a8",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

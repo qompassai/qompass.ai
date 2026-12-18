@@ -1,0 +1,118 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-mcp-lifecycle",
+    "dir_name": "local-mcp-lifecycle",
+    "home": "custom-skills",
+    "description": "Take an estate MCP server from intake to a landed, probed, card-agreeing, registry-published release: enrolment and repo standard; estate-shape build; install; live probe and contract diff; Agent Card agreement; registry, catalogue, and client-config publication; landing verification. Trigger when building, landing, releasing, probing, enrolling, or bringing a new or changed MCP server into the fleet; when a server's tools, card, server.json, registry entry, or client configs disagree; or when the request is vague — \"the new server needs checking\", \"get this MCP ready\", \"make the fleet see it\".",
+    "version": "ec368fd629b9",
+    "content_sha256": "ec368fd629b9fa91ec1a5039ba2fc55e0489a4253df84296ed9cae0530e35581",
+    "token_cost": {
+      "body": 3198,
+      "references": 0,
+      "total": 3198
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "ec368fd629b9fa91ec1a5039ba2fc55e0489a4253df84296ed9cae0530e35581",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Current-state gate. Before changing anything, verify the remote tip, the local checkout, and the live service directly (local-verify-current-state).",
+          "Repo-standard gate. The repo satisfies its tier under local-repo-standard; server.json parses and names the release the code is about to become.",
+          "Build gate. The server's own battery is green with zero new failures against the pristine baseline, clippy/fmt clean where the repo's standard requires them, and the build follows…",
+          "Install gate. The installed binary reports the release's version and hash; a stale /opt binary is a failed gate, not a footnote.",
+          "Probe / contract gate. local-mcp-contract-testing: the live tools/list is diffed against server.json, the registry record, and the census entry; declared-vs-detected access is…",
+          "Card gate. local-agent-cards: the Agent Card is spec-valid under the current A2A standard and the fleet profile, and agrees with server.json and the live surface on name, version…",
+          "Publish-verify gate. local-mcp-publish-verify: every published surface — crates, MCP Registry, Agent Cards, server.json, installed binary — agrees on name and version, each…",
+          "Client gate. Each client in CLIENTS loads the server from its real config and answers a live probe through that config. A config that merely parses is not a pass."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "7996bee9068f59ccbbc884d666abb6930b51426787f03187ca3cebf390292ec3",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:163",
+            "text": "MCP server is being connected to the estate (credential flow, connector"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-mcp-lifecycle.gif",
+        "poster": "local-mcp-lifecycle.webp",
+        "bytes": 15855,
+        "sha256": "bed451b2f1c817772feaf3718c450c41f10b02ab6788c292ace9fc96d0c61f50",
+        "seconds": 4.0,
+        "recorded": "2026-12-17",
+        "caption": "A discovery request answered by a live server: version, capabilities and server name.",
+        "network": false
+      }
+    }
+  }
+}

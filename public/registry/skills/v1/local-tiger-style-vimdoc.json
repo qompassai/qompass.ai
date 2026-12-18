@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-vimdoc",
     "dir_name": "local-tiger-style-vimdoc",
     "home": "custom-skills",
     "description": "Write or review Vim help files (vimdoc) in the Owner's Tiger Style: safety-first standard for plugin documentation with a verified tag graph, bounded width, and deterministic indexes. Use when writing, regenerating, reviewing, or debugging doc/*.txt help files, help tags, or plugin documentation for Vim or Neovim. Toolchain pairing: vimdoc-language-server for LSP (catalogued in Diver; binary not installed on the reference machine at verification time), :helptags in Vim/Neovim as the index gate; no formatter is catalogued for vimdoc - the 78-column format and the modeline discipline in this guide are the format. No DAP - a document format has no debugger. Covers tag grammar and namespacing, the link graph as an assertion system, section anatomy, code blocks, the tw=78 modeline footer, Neovim's strict vimdoc subset, and half-adversarial test splits (duplicate tags, dead links, width violations). Trigger keywords: vimdoc, help file, doc/*.txt, helptags, *tag*, |link|, ft=help.",
-    "version": "9aba1f55775f",
-    "content_sha256": "9aba1f55775fa969509a8aa320f7e452f3c08761146d311ccd22bebd532945ee",
+    "version": "149ebdef554c",
+    "content_sha256": "149ebdef554cc6a13e6e11f370d50818dc9a2ad436452e42407c0e50d5c708f7",
     "token_cost": {
       "body": 1312,
       "references": 8192,
@@ -33,17 +33,83 @@
     },
     "history": [
       {
-        "version": "dbe9ec2f8b0e7cd6d748800cf164537ebd4940bf0909844c2a8f357c6eff3c22",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "e2537ba7f0476063671cab755e50fd810cb472b53f65d3f4878ac515a7a3cc51",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "9aba1f55775fa969509a8aa320f7e452f3c08761146d311ccd22bebd532945ee",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "149ebdef554cc6a13e6e11f370d50818dc9a2ad436452e42407c0e50d5c708f7",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the target before writing: Vim runtime style, Neovim (which documents against a strict vimdoc subset for its HTML rendering), or dual-target plugin docs.",
+          "Lay the file out by the runtime anatomy: header line with the file's own tag, a contents list of |links|, sections in reading order with namespaced tags, and the tw=78 modeline as…",
+          "Assert with the format's assertion systems: :helptags for the index (watching its output — it reports E154 duplicate tags without failing the command), and a link check that every…",
+          "Bound everything: 78-column display width (per the runtime's own style rule), one topic per section, a file a reader can search, tags unique across the whole doc/ directory — not…",
+          "Review against the checklist below before calling the docs done. Ship the help with the code it documents, in the same change."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "f67a74f25a970f8a67aad92cc632f989a70749f918016fb0a23665085c03c1fa",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-vimdoc.gif",
+        "poster": "local-tiger-style-vimdoc.webp",
+        "bytes": 21317,
+        "sha256": "3c9f65715dd37b642eddd4736c0b60c7bc6b0381b23df3935145bc4856c4bc68",
+        "seconds": 10.6,
+        "recorded": "2026-12-17",
+        "caption": "Vim building a help index from a small page, and refusing a duplicate tag.",
+        "network": false
+      }
+    }
   }
 }

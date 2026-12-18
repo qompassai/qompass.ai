@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-bloch",
     "dir_name": "local-bloch",
     "home": "custom-skills",
     "description": "Operate bloch, the estate's fleet memory CLI+MCP: codebase maps plus cross-repo memory (propose / promote / reclassify) under Bloch lane law — birth metadata from birth, content labels from the closed set, the lane wall at memory_promote, hash-bound proposals, and signet principal attestation. Use when filing, promoting, or reclassifying a lesson/memory, when a candidate is refused by name, or when checking what may cross lanes. SFW mechanism only in this skill. Trigger keywords: bloch, memory_propose, memory_promote, lane wall, birth metadata, content_label, origin_lane, reclassification, owner tap, signet attestation, content_sha256.",
-    "version": "6981ac752bde",
-    "content_sha256": "6981ac752bde067f67498310398657724882ecea9324cb96b2eee2bc9ef8c9cf",
+    "version": "ab379b67b7ce",
+    "content_sha256": "ab379b67b7ce6f90cc54969edb480a61c30a89f8478f2271633abcf6ae7d5347",
     "token_cost": {
-      "body": 1349,
+      "body": 1752,
       "references": 0,
-      "total": 1349
+      "total": 1752
     },
     "verification": {
       "status": "well-formed",
@@ -34,8 +34,81 @@
     "history": [
       {
         "version": "6981ac752bde067f67498310398657724882ecea9324cb96b2eee2bc9ef8c9cf",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "ab379b67b7ce6f90cc54969edb480a61c30a89f8478f2271633abcf6ae7d5347",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "mcp-fleet",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Propose with complete birth metadata; keep the returned content_sha256.",
+          "Read every refusal by name — a refusal is the gate working, not an obstacle to route around.",
+          "Promote only through memory_promote; never hand-copy a candidate into a target repo (that bypasses hash, wall, and attestation in one move).",
+          "Reclassification: declare reclassify_to, expect the tap scope to bind, and record the ruling that authorized it."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9d51ce2e61d03eaa4a4e0fb3b7bb4239f0f07ec22c85308262f74aa987d62d94",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-bloch.gif",
+        "poster": "local-bloch.webp",
+        "bytes": 16209,
+        "sha256": "d48c700c4f7f7f746ddbf7e343f47e6972b0e22287fde8efd588d67a56cac96a",
+        "seconds": 6.4,
+        "recorded": "2026-12-17",
+        "caption": "A write refused because the caller isn't authorised, then the status of the still-empty store.",
+        "network": false
+      }
+    }
   }
 }

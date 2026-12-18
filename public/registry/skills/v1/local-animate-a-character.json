@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-animate-a-character",
     "dir_name": "local-animate-a-character",
     "home": "custom-skills",
     "description": "Take a character from \"animate this\" to a gated, shippable result: route selection across code-authored motion clips (torogao-motion-clip/2), the model workflow (canonical-base rig, Blender bench, A10.1 bend battery, A10.2 export census), the sprite/2D route, and hybrids; the reference-frame intake pattern (provenance, never shipped pixels); per-route procedures with their gates (identity lock Step 0, D-1397 determinism, Rule 10 expression proof, verdict-pack discipline); and the estate failure-mode catalogue. Trigger when the Owner asks to animate a character, build a clip, pose a rig, make an idle loop, or add motion to any estate character in any medium.",
-    "version": "9e96b184ab5f",
-    "content_sha256": "9e96b184ab5f2aff4b211977f04cbbd42babf7912c27bb36465961f59caeccf4",
+    "version": "b9cc565a5c0e",
+    "content_sha256": "b9cc565a5c0e87dac34f960fe6fac57c7fb91163cf56c4bdaf03e9f8b614b547",
     "token_cost": {
-      "body": 6982,
+      "body": 7437,
       "references": 11608,
-      "total": 18590
+      "total": 19045
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,78 @@
     },
     "history": [
       {
-        "version": "bab16c4eb1620c8ec6cf4f62fd091869cd0cd32fc8b8b0e5f73a3a03f359601f",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "9e96b184ab5f2aff4b211977f04cbbd42babf7912c27bb36465961f59caeccf4",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "9e96b184ab5f2aff4b211977f04cbbd42babf7912c27bb36465961f59caeccf4",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "b9cc565a5c0e87dac34f960fe6fac57c7fb91163cf56c4bdaf03e9f8b614b547",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Identity lock (Step 0). Locked references on file; the work names them. Unlocked character, no work.",
+          "SHOULD statement (D-221). Before authoring, write what should be seen: poses, beats, expression, loop behaviour.",
+          "Bend battery (A10.1, 3D routes). The rig is batteried per derived character — elbow, knee, shoulder, hip, spine at the battery angles, rendered at judging size and measured —…",
+          "Freeze. Tangents resolved, presets baked, document canonicalised and hashed. The hash is the artefact's name in every later record.",
+          "Export census (A10.2). On the exported GLB/VRM: bone census against the source armature; clip census (presence, duration, frame count as authored — exact under integer frames)…",
+          "Twin criterion (D-1397). Double-render byte-identical on the same target, judged after stripping Blender Date and RenderTime PNG chunks, with a measured last-bit GPU noise floor…",
+          "Loop closure. For looping clips the compiler compares evaluated pose at the loop range's ends; the mismatch is a number in the gate record.",
+          "Expression proof (Rule 10). Judged-size stills; the mechanism named from the channel list; face claims measured with local-face-state-measurement against the state spec in…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "056bf65f34ff7de6ea120df1682e60ddc12c3b8c174495cd1b74c3653515ee23",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
   }
 }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-typst",
     "dir_name": "local-tiger-style-typst",
     "home": "custom-skills",
     "description": "Write or review Typst documents and templates in the Owner's Tiger Style: safety-first typesetting standard with explicit contracts, bounded computation, and deterministic output. Use when writing, regenerating, reviewing, or debugging Typst documents, templates, packages, or document-generation pipelines - especially records, reports, and papers produced from data. Toolchain pairing: tinymist for LSP (diagnostics, preview, export), typstyle for formatting (Diver also catalogues typstfmt; one formatter per project), no DAP is catalogued - a typesetting language has no step debugger, the compile is the gate. Covers set/show rule discipline, assert-driven contracts in functions, unit-typed values (lengths, angles, ratios), state and counter discipline, package pinning in the @preview namespace, and half-adversarial test splits via compile and typst-eval gates. Trigger keywords: Typst, .typ, tinymist, set rule, show rule, context, @preview, template. See references/TIGER_STYLE_TYPST.md for the full guide.",
-    "version": "7935d22d71ac",
-    "content_sha256": "7935d22d71aca6bd455427c1bfa10e655feafc2a5fd1d7db2e191033fda04f60",
+    "version": "1a3dd2b08498",
+    "content_sha256": "1a3dd2b084984ca5fea4825e35e50f93f1eb0d767a091127b73b5e65679338da",
     "token_cost": {
       "body": 1437,
-      "references": 10703,
-      "total": 12140
+      "references": 6571,
+      "total": 8008
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "caf9857c30abca637328a257f33e1a1bed44e87a969240669cdde41fcf596ab9",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "7935d22d71aca6bd455427c1bfa10e655feafc2a5fd1d7db2e191033fda04f60",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "7935d22d71aca6bd455427c1bfa10e655feafc2a5fd1d7db2e191033fda04f60",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "1a3dd2b084984ca5fea4825e35e50f93f1eb0d767a091127b73b5e65679338da",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the lane before writing: prose document (paper, record, letter), reusable template/package, or generated document produced by a pipeline.",
+          "Lay the document out top-to-bottom: imports and package pins, document data (the facts, as values), contract-checked helper functions, set/show rules, then the content itself.",
+          "Assert with the language's mechanisms: assert(...) at function boundaries for input contracts, argument types by construction, and a compile that must succeed — a document that…",
+          "Bound everything with named constants: loop counts, table rows from data, recursion through helper functions, page counts a template will emit.",
+          "Review against the checklist below before calling the document done. The rendered page is the deliverable: read it, don't just compile it."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "d76e313b8640edf4db2645e0c2b59842d1c90dfec2bf05279b3ef9aba0a7bbec",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-typst.gif",
+        "poster": "local-tiger-style-typst.webp",
+        "bytes": 18054,
+        "sha256": "2974b7b094b52ac5d3eea741bc733ebc3be115e605921bf72eafc21656ac2ebb",
+        "seconds": 7.6,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

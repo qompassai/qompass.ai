@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-constructed-adapter-toolbench",
     "dir_name": "local-constructed-adapter-toolbench",
     "home": "custom-skills",
     "description": "Build closed-form, zero-gradient adapters (the Qwen4 census's most reproducible artefact class): capture final hidden states from a locally served model, solve detector vectors by ridge regression and compose them with per-class token masks into an lm_head LoRA; extract contrast (CAA diff-of-means) probe vectors with a permuted-label null shipped inside the artefact; construct FP64 Woodbury null-space rank-1 updates that steer one behaviour while preserving a named set. Every artefact banks with its construction record and is admitted only through a rebuild gate that re-runs the construction byte-identically. Zero-dependency Rust CLI (catb). Use when a behaviour looks linearly readable from hidden states (language/script steering, refusal measurement, feature probing) and a training run would be heavier, less reproducible machinery than the effect needs. Refusal-class probes are measurement only — no removal-class artefact is built. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
-    "version": "205620265e80",
-    "content_sha256": "205620265e804d7cbeef5425daecfa57caad8d2f78e7c3f85097bc4e6eefdd53",
+    "version": "f3e6e092458c",
+    "content_sha256": "f3e6e092458c21b686ca26ccc67717c8dfb87260d4856c513d07353ca7a9a42f",
     "token_cost": {
       "body": 2141,
       "references": 0,
@@ -33,13 +33,80 @@
     },
     "history": [
       {
-        "version": "fc96b2efe58691dd2ab2c8fdf64e017bf9d95f67e8337cdd411d21d9835375f4",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "205620265e804d7cbeef5425daecfa57caad8d2f78e7c3f85097bc4e6eefdd53",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "205620265e804d7cbeef5425daecfa57caad8d2f78e7c3f85097bc4e6eefdd53",
-        "snapshot_date": "2026-12-11T02:25:00Z"
+        "version": "f3e6e092458c21b686ca26ccc67717c8dfb87260d4856c513d07353ca7a9a42f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "corpus-research",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Write a prompt set — JSON, {\"entries\":[{\"class\":…,\"split\": \"train\"|\"heldout\",\"text\":…}, …]}.",
+          "Capture hidden states from a locally served GGUF.",
+          "Build the detector adapter (the language-fix construction). Classes are named with the scripts their tokens use; the token masks are derived from the base model's own tokenizer:",
+          "Build and score a contrast probe (CAA diff-of-means, the refusal-measurement shape). The probe artefact ships its permuted-label null vector inside itself:",
+          "Build a null-space update (the WSP shape) when a behaviour must be preserved by construction, not by hope:"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "29ed829d117e68fb705d9ec42cec7798e94b297029f597798e9765fce365293e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:77",
+            "text": "cargo build --release # pinned toolchain: nightly-2026-10-30"
+          },
+          "credentials": {
+            "found": true,
+            "count": 6,
+            "at": "src/build.rs:96",
+            "text": ".map(|token| classify_token(token, &ranges))"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 6,
+          "fail": 3,
+          "skip": 2,
+          "failed": [
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Needs a GPU model run, and none was made for this page."
+      }
+    }
   }
 }

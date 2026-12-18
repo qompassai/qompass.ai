@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-astro",
     "dir_name": "local-tiger-style-astro",
     "home": "custom-skills",
     "description": "Write or review Astro code in the Owner's Tiger Style: safety-first Astro standard with explicit contracts, bounded build work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Astro - especially content sites, docs, and hybrid apps where pages must ship zero JavaScript by default and every byte of client code is a deliberate island. Toolchain pairing: the Astro language server for LSP, prettierd/prettier for formatting with the project's prettier-plugin-astro (Prettier cannot parse .astro without it), and astro check as the type/diagnostics gate; no DAP is catalogued for Astro in Diver. Covers frontmatter contract discipline, content-collection schema validation, island and hydration budgets, request-state isolation in server endpoints, set:html injection discipline, and half-adversarial test splits. Trigger keywords: Astro, islands, content collections, frontmatter, getStaticPaths, astro check, prettier-plugin-astro, set:html.",
-    "version": "ecedcb05a7f2",
-    "content_sha256": "ecedcb05a7f28e80d61aea2250d078d5f2b13b9129169c3d409d1b79c5904fe8",
+    "version": "f86ce87b112d",
+    "content_sha256": "f86ce87b112dc82f2c2a957ee45d12cac208d46a28d054ac1a4fd867ccbdd730",
     "token_cost": {
       "body": 1440,
       "references": 9959,
@@ -33,17 +33,76 @@
     },
     "history": [
       {
-        "version": "04a7de8f72cbca20f18676a7515430ef5fe5fe36d5d38a287f2aa8d6007c409f",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "2091804ffdc210ea0fbabc59cf771839c4218fb17ee84ffcf1ec5e5218512cb8",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "ecedcb05a7f28e80d61aea2250d078d5f2b13b9129169c3d409d1b79c5904fe8",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "f86ce87b112dc82f2c2a957ee45d12cac208d46a28d054ac1a4fd867ccbdd730",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the target up front: Astro major (reference: 7.4), the output mode (static by default; server/hybrid only with an adapter and a named reason), and the Node version (22 LTS).",
+          "Lay the project out canonically: src/pages routes, src/content collections with schemas, src/components, src/layouts.",
+          "Validate at the boundaries: content frontmatter against its collection schema, endpoint input against explicit checks, props against their Props interface and a runtime bound.",
+          "Bound everything with named constants: collection sizes rendered, paths generated, image variants, island count per page.",
+          "Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0946e051b52ba1c79e52bb9a2c6bab310052b4bbb3899b870d7d3f743ad35a8c",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

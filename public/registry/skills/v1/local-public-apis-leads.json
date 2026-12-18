@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-public-apis-leads",
     "dir_name": "local-public-apis-leads",
     "home": "custom-skills",
     "description": "Amendment to the custom_connector_setup skill: when sourcing a service to connect, query the marcelscruz/public-apis index live (db/resources.json) as a lead source via scripts/public_apis_leads.py. Results are UNVERIFIED leads only — the index validates format and link reachability, and records no licence, pricing, rate limits, or terms; verify all of those from the provider's own pages before building anything. The index is never ingested or vendored.",
-    "version": "d430db7a7a6a",
-    "content_sha256": "d430db7a7a6a4d03b86b0d06e26116433df1fe24e9eaf78cf9d1c4dd9e46f9dd",
+    "version": "ea8c59e07700",
+    "content_sha256": "ea8c59e077002f44760fcdd5052584b6b2f45e97b0ea5702af39f1e26ffa2c8b",
     "token_cost": {
       "body": 892,
       "references": 0,
@@ -34,8 +34,90 @@
     "history": [
       {
         "version": "d430db7a7a6a4d03b86b0d06e26116433df1fe24e9eaf78cf9d1c4dd9e46f9dd",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "ea8c59e077002f44760fcdd5052584b6b2f45e97b0ea5702af39f1e26ffa2c8b",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "corpus-research",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "The step: query the public-apis index for leads.",
+          "The caveat — a lead is not evidence (load-bearing).",
+          "Never ingest the index. Do not copy, vendor, snapshot, or sync resources.json (or the README tables) into estate files, connector docs, or records.",
+          "Worked example. Sourcing question: is there a public API for currency exchange rates?"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4d7afd69bbda51311c43654d10b5929643f1ca96ad9349848d3eba55920fe6e4",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 3,
+            "at": "scripts/public_apis_leads.py:24",
+            "text": "import urllib.request"
+          },
+          "shell": {
+            "found": true,
+            "count": 4,
+            "at": "SKILL.md:22",
+            "text": "python3 ~/workspace/custom-skills/local-public-apis-leads/scripts/public_apis_leads.py --query \"<keyword>\""
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:48",
+            "text": "and auth guide read firsthand, credential through the secure flow, first"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "study-marker-where-forbidden",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-public-apis-leads.gif",
+        "poster": "local-public-apis-leads.webp",
+        "bytes": 34928,
+        "sha256": "6b4673a4a70fe5b5a531b3acf2a457d5b5bd82acff43f4f880ca67453b765b46",
+        "seconds": 4.7,
+        "recorded": "2026-12-17",
+        "caption": "A live lookup that returns unverified leads.",
+        "network": true
+      }
+    }
   }
 }

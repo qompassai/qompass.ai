@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-ambient-life",
     "dir_name": "local-ambient-life",
     "home": "custom-skills",
     "description": "Make every scene breathe: twinkling star/sparkle fields, drifting dust motes, flickering lights, floating debris, parallax drift, animated light beams, rotating rune rings, and day/night lighting grades. Trigger when the Owner says a scene feels dead, static, or empty — or wants that dense, lived-in 'Claude Dreaming' look.",
-    "version": "e6f3df857549",
-    "content_sha256": "e6f3df8575497b8be3485f467de6941a494189f3401423e59e839e1e7c2cd5d6",
+    "version": "e46e82e4d762",
+    "content_sha256": "e46e82e4d762a137150884291be1498f1322cd44ac8dc6005bc759191818ebdd",
     "token_cost": {
       "body": 973,
       "references": 3618,
@@ -33,13 +33,80 @@
     },
     "history": [
       {
-        "version": "e0b013a2e123055be23da956cfd08adf6a59cd20dbc408ce32bdd544a0ea1712",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "e6f3df8575497b8be3485f467de6941a494189f3401423e59e839e1e7c2cd5d6",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e6f3df8575497b8be3485f467de6941a494189f3401423e59e839e1e7c2cd5d6",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "e46e82e4d762a137150884291be1498f1322cd44ac8dc6005bc759191818ebdd",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-grammar",
+        "secondary": [
+          "mesh-3d-pipeline"
+        ],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Ambient never carries information. If the player must notice it, it's UI or juice, not ambient — keep amplitudes below the attention threshold.",
+          "Detune everything. Same rate + same phase = marching ants. Randomize phase always; jitter rates ±20%.",
+          "Additive for light, alpha for matter. Glows, beams, sparkles use additive blending; dust and debris use normal alpha. Mixing them up makes light look like dirt.",
+          "One system per class. A single twinkle_system over N entities beats N timers. Ambient scales by count, not by code paths.",
+          "Respect reduced motion. Provide a global ambient-scale factor (0 = off); gameplay must survive at 0.",
+          "Never write to a game repo as part of this skill. Deliver technique guidance and sketches; integration is a separate authorized task."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "fc2c9de545f214a6d3dec0a533b091e58bd92224d3218a910a35073856accb67",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 1,
+          "fail": 6,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its result is a finished animation. No piece was made with the skill for this page."
+      }
+    }
   }
 }

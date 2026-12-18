@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-lane-record-gate",
     "dir_name": "local-lane-record-gate",
     "home": "custom-skills",
     "description": "The record gate: a lane is complete only when its record exists at the brief-named path and carries its gate verdicts. Ships lane_record_check, a zero-dependency Rust checker that classifies an expected record (or a manifest of them) as PRESENT (exists, gate section + verdict tokens, required sections found), MISSING (no file at the path), or HOLLOW (a file exists but records no gate outcome — the silent-completion shape). Use when accepting a lane's completion, writing a consolidated/coordinator accounting, closing out a fan-out, or auditing whether finished work can actually be claimed. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
-    "version": "0ab6950d8356",
-    "content_sha256": "0ab6950d83566d333ed4101e18edf2958424846c920646d363f053cdfab7f48e",
+    "version": "f6ea942a0f42",
+    "content_sha256": "f6ea942a0f4274cb51bd223b0d9c0d1814aecf7871eb13dd16f646c314fb8073",
     "token_cost": {
-      "body": 1324,
+      "body": 1808,
       "references": 0,
-      "total": 1324
+      "total": 1808
     },
     "verification": {
       "status": "well-formed",
@@ -34,8 +34,85 @@
     "history": [
       {
         "version": "0ab6950d83566d333ed4101e18edf2958424846c920646d363f053cdfab7f48e",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "f6ea942a0f4274cb51bd223b0d9c0d1814aecf7871eb13dd16f646c314fb8073",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "agent-ops",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Build once (zero dependencies; offline build; the pinned toolchain is in rust-toolchain.toml):",
+          "Check one lane's record, resolved relative to this SKILL.md:",
+          "Check a whole fan-out before writing the accounting — the coordinator's close-out step:",
+          "Read the verdicts literally. Output is one line per record — PRESENT path, MISSING path — why, HOLLOW path — why — then a summary (record-gate: … — COMPLETE|INCOMPLETE)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9f9bb101cfaab70d034f471b4511cd6eed4141fd314b4921daad6f15b0390bff",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 12,
+            "at": "src/lib.rs:258",
+            "text": "saw_verdict_token: bool,"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 6,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-lane-record-gate.gif",
+        "poster": "local-lane-record-gate.webp",
+        "bytes": 17863,
+        "sha256": "231a452fb98876eee90ac2b017ed8cbc8b2129d042ee8aa4100a4c7815ad5d46",
+        "seconds": 7.6,
+        "recorded": "2026-12-17",
+        "caption": "The skill's checker, built from its own source, on a finished record and an unfinished one.",
+        "network": false
+      }
+    }
   }
 }

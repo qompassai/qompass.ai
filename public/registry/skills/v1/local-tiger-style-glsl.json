@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-glsl",
     "dir_name": "local-tiger-style-glsl",
     "home": "custom-skills",
     "description": "Write or review GLSL shaders (desktop GLSL 330/450/460 core and GLSL ES 3.0/3.1; all stages) in the Owner's Tiger Style: safety-first standard with explicit stage-interface contracts, std140/std430 layout discipline, and bounded GPU work. Use when writing, regenerating, refactoring, reviewing, or debugging GLSL — especially the torogao-render3d toon model (painted face SDF, per-ID ramp, packed lightmap), lumen shaders, and static-only reading of studied-game shaders. Toolchain pairing: glsl_analyzer for LSP, clang-format for formatting, glslangValidator and glslc as compile gates, spirv-val on the SPIR-V output; no DAP is catalogued for GLSL in Diver. Covers the contract header (#version + extensions + stage interface up front), precision discipline (mediump traps, contraction variance), derivative use named per shader, frozen hashed shader builds, and half-adversarial test splits (compile matrix, negative shaders). Trigger keywords: glsl, glslangValidator, glslc, spirv-val, std140, #version, toon ramp.",
-    "version": "d594aecf1fc1",
-    "content_sha256": "d594aecf1fc19e4cbd609f581a3dcc149104ec295b2917730b47dec3bbb3e77d",
+    "version": "f26ce8900547",
+    "content_sha256": "f26ce8900547b17a83e83d8d9376d96f8d04bdf2590f581237cc4b17aa7306b7",
     "token_cost": {
       "body": 1932,
       "references": 8973,
@@ -33,17 +33,83 @@
     },
     "history": [
       {
-        "version": "e895681c7da6eece25c3cf253ee83f03a2a8b4dbba1c026792a7af36a36ebedd",
-        "snapshot_date": "2026-12-10T21:26:00Z"
-      },
-      {
-        "version": "90741abb4057c06f0d38ba4ec2d5d4a653eb635ec980eded9f42aa4daa76db41",
-        "snapshot_date": "2026-12-11T02:25:00Z"
-      },
-      {
         "version": "d594aecf1fc19e4cbd609f581a3dcc149104ec295b2917730b47dec3bbb3e77d",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "f26ce8900547b17a83e83d8d9376d96f8d04bdf2590f581237cc4b17aa7306b7",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the target set before writing code: desktop core profile (330 / 450 / 460) and/or GLSL ES (3.0 / 3.1), the stages in the pipeline, and the host API that will consume the…",
+          "Write the contract header first: #version, every #extension the shader needs, and a comment block naming the stage interface (ins, outs, blocks with layouts and bindings), the…",
+          "Lay the file out top-to-bottom: contract header, constants with units, block declarations, helper functions, main last.",
+          "Bound everything: loop bounds constant or clamped by a named uniform maximum, texture-dependency chains counted in the header, compute dispatch and workgroup sizes named with…",
+          "Run the compile gates: glslangValidator (and glslc where the project builds with shaderc) across the full target matrix, then spirv-val on every SPIR-V artifact the build ships.",
+          "Review against the checklist below before calling the shader done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "1216973fa3ca5466231462e7eb198a2a20a1a82ad6d3a4383fd0efb6b0fcdc86",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 6,
+          "fail": 4,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-glsl.gif",
+        "poster": "local-tiger-style-glsl.webp",
+        "bytes": 22306,
+        "sha256": "a91ba09ae839b741b39cc164ef679512f8c6fd0768ae6c388f48fb856c9e848b",
+        "seconds": 10.2,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

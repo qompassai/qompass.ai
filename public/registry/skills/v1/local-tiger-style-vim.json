@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-vim",
     "dir_name": "local-tiger-style-vim",
     "home": "custom-skills",
     "description": "Write or review Vim script in the Owner's Tiger Style: safety-first standard for Vim 9 and legacy dialects with explicit contracts, bounded work, and disciplined side effects. Use when writing, regenerating, refactoring, reviewing, or debugging Vim script - plugins, autoload libraries, commands, mappings, or editor automation - for Vim itself or for files that must also load in Neovim. Toolchain pairing: vim-language-server for LSP (diagnostics, completion), vint for linting; no formatter is catalogued for Vim script in Diver - the editor's own indent files and this guide's layout rules are the format. No DAP is catalogued for Vim script. Covers the Vim9-vs-legacy dialect decision (Neovim does not run Vim9), function! abort discipline, scope prefixes, ==# and is comparison discipline, autoload contracts, and half-adversarial test splits. Trigger keywords: Vim script, Vim9, vim9script, autoload, plugin, function!, abort, vint, .vim. See references/TIGER_STYLE_VIM.md for the full guide.",
-    "version": "c333c3e9e21e",
-    "content_sha256": "c333c3e9e21e156e9aab9713681789f43e54c4df552e9b4330dc05506d7013f4",
+    "version": "9321234cdc6b",
+    "content_sha256": "9321234cdc6ba9b396a5606a8f516e6d68ff04bccf429886d8c30e8c07470238",
     "token_cost": {
       "body": 1417,
-      "references": 10983,
-      "total": 12400
+      "references": 7036,
+      "total": 8453
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "0bcddb473920360515ef089f3e6ca35d218a54326ab0401ecdcf293ee71b6b8b",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "c333c3e9e21e156e9aab9713681789f43e54c4df552e9b4330dc05506d7013f4",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "c333c3e9e21e156e9aab9713681789f43e54c4df552e9b4330dc05506d7013f4",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "9321234cdc6ba9b396a5606a8f516e6d68ff04bccf429886d8c30e8c07470238",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the target before writing: Vim 9 only (Vim9 dialect is available and preferred), Neovim also (legacy dialect — Neovim does not implement Vim9), or legacy maintenance…",
+          "Lay the file out by Vim's own loading contract: guard and cpoptions save at the top for plugin/ files, scriptencoding where non-ASCII appears, definitions in dependency order…",
+          "Assert with the mechanisms the dialect has: abort on every function that can meet an error, explicit argument validation at command boundaries, and assert_ functions in the test…",
+          "Bound everything with named script-local constants: lines scanned, items collected, system() output, recursion through mappings or autocmds.",
+          "Review against the checklist below before calling the file done. The gate is a headless load (vim -Nu NONE -es) plus vint, on the real file, not a reading of it."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "dbae2ff754eff5439c0ea0737c3e7806981d1354d62e943017df03bfc6206d6c",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-vim.gif",
+        "poster": "local-tiger-style-vim.webp",
+        "bytes": 17147,
+        "sha256": "21bee7ca1580ec7ebb5745162d7efe7f6281ed6a49a6f15854b36865b57c417d",
+        "seconds": 7.9,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

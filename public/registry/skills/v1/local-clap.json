@@ -1,0 +1,113 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-clap",
+    "dir_name": "local-clap",
+    "home": "custom-skills",
+    "description": "Work on clap 4.6.10 command-line interfaces in the estate shape: every CLI follows the core/surface split — a framework-free core crate holding the domain service, and a surface crate that alone depends on clap, pins clap at =4.6.10 with the derive feature, defines the CLI with the documented derive API (Parser struct, Subcommand enum), delegates every operation to the core, and is exercised headlessly in-process through CommandFactory's debug_assert() checks and Parser::try_parse_from argument vectors. Covers the derive API surface, the Error/ErrorKind model, the feature graph, and the checked procedures for creating a CLI tool from the ardor scaffold / wannier cell, adding a subcommand, and upgrading the pinned version. Use when writing or reviewing a Rust CLI, a clap Parser/Subcommand definition, or a command-line tool for any estate project. Trigger keywords: clap, derive, Parser, Subcommand, try_parse_from, debug_assert, CLI tool, command line.",
+    "version": "472ec99a1618",
+    "content_sha256": "472ec99a1618de8e69172dc3b5183ee2d089d35f5fec4a16a307c930b6f6c296",
+    "token_cost": {
+      "body": 2050,
+      "references": 2082,
+      "total": 4132
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w4-clap-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "472ec99a1618de8e69172dc3b5183ee2d089d35f5fec4a16a307c930b6f6c296",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the tool's domain in the core crate first (types, the bounded service, typed errors) with its tests; the core must build and test with no clap present: cargo test --locked…",
+          "Define the CLI in the surface library: the Parser struct, the Subcommand enum, one variant per core operation.",
+          "Wire dispatch: each variant calls the core and returns the value to print; main parses with Cli::parse(), prints the dispatch result, and maps a core error to a printed message +…",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "82a96293ce1d838f0d18a72b6983363be435a877afec9a7320778da04dbd867a",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 7,
+            "at": "SKILL.md:105",
+            "text": "`cargo test --locked -p <name>-core`."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-clap.gif",
+        "poster": "local-clap.webp",
+        "bytes": 19638,
+        "sha256": "5b825ca9a62c87aa7edf5d909eb65810406988d83d3b9f073eabdc1a7e0753b1",
+        "seconds": 7.2,
+        "recorded": "2026-12-17",
+        "caption": "A small command built from source, refusing a bad value and taking a good one.",
+        "network": false
+      }
+    }
+  }
+}

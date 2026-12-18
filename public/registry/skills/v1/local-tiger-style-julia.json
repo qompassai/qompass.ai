@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-julia",
     "dir_name": "local-tiger-style-julia",
     "home": "custom-skills",
     "description": "Write or review Julia code in the Owner's Tiger Style: safety-first Julia standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Julia - especially numerical code, data pipelines, and packages. Toolchain pairing: LanguageServer.jl for LSP (launched through the julia binary in Diver's config), JuliaFormatter.jl's jlfmt for formatting, no DAP adapter catalogued (DebugAdapter.jl is an opt-in candidate only). Covers contract-first design, type stability as the performance contract, multiple-dispatch discipline (no type piracy), nothing/missing/NaN three-way absence, bounds-checked indexing with axes, bounded tasks and channels, Project/Manifest and [compat] discipline, and half-adversarial test splits. Trigger keywords: Julia, type stability, multiple dispatch, @assert, @inbounds, missing, JuliaFormatter, LanguageServer, Pkg, compat. See references/TIGER_STYLE_JULIA.md for the full guide.",
-    "version": "1c396cd28b93",
-    "content_sha256": "1c396cd28b93353b0dcb7a2ac5de6f32dc3605f35b2b4a237190e33ff7a706c7",
+    "version": "130aa8dbfc75",
+    "content_sha256": "130aa8dbfc756d9f7d3aadaca65218dc498d6093d3cb62828ea100679e1c0377",
     "token_cost": {
       "body": 1508,
-      "references": 12613,
-      "total": 14121
+      "references": 11041,
+      "total": 12549
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,76 @@
     },
     "history": [
       {
-        "version": "d6b44e90122b1e85b3415aeccc96a15f954cb5d929b065357fa7795626e666ce",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "1c396cd28b93353b0dcb7a2ac5de6f32dc3605f35b2b4a237190e33ff7a706c7",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "1c396cd28b93353b0dcb7a2ac5de6f32dc3605f35b2b4a237190e33ff7a706c7",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "130aa8dbfc756d9f7d3aadaca65218dc498d6093d3cb62828ea100679e1c0377",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the runtime up front: Julia version (1.13 current; 1.10 LTS is the floor a package's [compat] may claim), the project environment (Project.toml is mandatory — no code runs…",
+          "Lay the code out top-to-bottom: module declaration, constants, types, constructors, public functions, private helpers, and an explicit entry point for scripts (main() called at…",
+          "Validate external input by throwing a precise exception type (ArgumentError, or a domain exception); @assert states programmer invariants only.",
+          "Bound everything with named constants: input bytes, element counts, iteration counts, task counts, channel sizes, output sizes.",
+          "Review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "e1b11944a7423774a79f34731d5a1db588754871a593f0f779f6f686e432a4cd",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

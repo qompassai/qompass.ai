@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-re-pipeline",
+    "dir_name": "local-re-pipeline",
+    "home": "custom-skills",
+    "description": "Take a studied game from intake to a landed clean-room rebuild: intake, census, extraction, measurement, behaviour specification, source-blind build, tiered verification, and landing, run on the estate's own surfaces (game-intake, fathom and its extract lane, the reader rungs, the clean-room split, verify tiers, the night-school tracker). Gates are evidence labels on every claim, population-complete decoders, parity evidence per slice, and a sealed record per stage. Trigger when the Owner asks to reverse engineer a game end-to-end, rebuild a title or system clean-room, start RE on a new title, or when the request is vague — \"study this game\", \"make this ours\", \"extract and rebuild it\".",
+    "version": "e95b8ccf5a43",
+    "content_sha256": "e95b8ccf5a437bed3de9edd740fc9f9ed1acaed4e0db694baa393686f83f15ba",
+    "token_cost": {
+      "body": 1952,
+      "references": 0,
+      "total": 1952
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "e95b8ccf5a437bed3de9edd740fc9f9ed1acaed4e0db694baa393686f83f15ba",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "§3 gate — the title's determination of record stands before any extraction. Fail closed: unruled means unextracted.",
+          "Evidence gate — every claim in every stage artefact carries its label (local-re-evidence-labels); a stage whose findings are unlabelled does not land.",
+          "Population gate — a decoder is done when it reads every file of its type to the last byte; single-sample decoders are prototypes and are recorded as such.",
+          "Originals gate — originals are never modified; corpus binaries run only in the isolated seat, only for named gaps.",
+          "Clean-room gate — for rebuild slices, the specifier/porter split ran as specified (local-re-cleanroom): contract reviewed for leakage, packet manifested, porter fresh and…",
+          "Parity gate — verification at the slice's tier with counts (local-re-verify-tiers); parity-or-better (D-456) for engine surfaces; zero-compared runs fail.",
+          "Landing gate — sealed record, tracker row truthful, bloch ingest done; at the corpus end-state, three-target build proof banked and E-21 preflight clean before any removal."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0f8cf69b91b373518a30af7a578a46f915587eb838cf9cac298170cda33eb0b4",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 3,
+          "fail": 5,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-modder-recon",
+    "dir_name": "local-modder-recon",
+    "home": "custom-skills",
+    "description": "Reconnaissance before extraction: a short, written recon loop that fingerprints an unfamiliar game (install layout, engine and version, managed or native code, protection, loaders and community route, saves and config locations, host compatibility) and ends in a written plan naming the chosen route; a library of per-engine playbooks the recon points into; and an agent-written field-note knowledge base — templated notes with versioned frontmatter, gotchas in symptom-cause-fix form, an index, and a check — that mirrors bloch discipline so the next lane starts from recorded versions and dead ends instead of rediscovering them. Use at the start of work on an unfamiliar title, before choosing an extraction route. Trigger keywords: game recon, modding plan, engine fingerprint, field notes, per-engine playbook, has anyone studied this game.",
+    "version": "e577a3b814b9",
+    "content_sha256": "e577a3b814b956a90e31d95424454363dfb71f615df088e14e5344f17219464d",
+    "token_cost": {
+      "body": 2506,
+      "references": 0,
+      "total": 2506
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "reviewer",
+        "supporting-families": "1",
+        "maturity": "provisional"
+      }
+    },
+    "history": [
+      {
+        "version": "e577a3b814b956a90e31d95424454363dfb71f615df088e14e5344f17219464d",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "a two-to-four-sentence summary: what was done, in which game, by which route, and whether it was verified in the real game, and how that is known;",
+          "setup — the versions, in full; \"latest\" helps nobody;",
+          "the route, and why the alternatives were not taken;",
+          "how the game works — the engine facts learned: formats, key symbols, coordinate and data layouts, hard limits — described in the writer's own words, naming symbols, never pasting…",
+          "build or study steps, the shortest reproducible path, in order;",
+          "verification — the oracle used, and what was not verified;",
+          "gotchas — numbered, each in symptom, cause, fix form; the most valuable section of any note;",
+          "assets, when relevant — how art or audio was produced;"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "918cc2f9acc4b82b90a6d626731fd266e182c592f98ec6d2bc0ed4c9b0f52eba",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Provenance. Adapted clean-room from rehan-remade/universal-modder (github.com/rehan-remade/universal-modder, MIT, (c) 2026 Rehan and universal-modder contributors; seat LICENSE…",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:52",
+            "text": "entirely** under the estate's no-spend rule; no paid route, API key,"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 7,
+          "fail": 3,
+          "skip": 1,
+          "failed": [
+            "attribution-present",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Works on a game's own files, which can't be republished."
+      }
+    }
+  }
+}

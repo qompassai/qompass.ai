@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "luarocks",
     "dir_name": "luarocks",
     "home": "custom-skills",
     "description": "Upload and manage LuaRocks packages on luarocks.org using the Owner's stored API key via the custom.luarocks connector: pack, upload (moonrocks protocol), and verify public listings. Use when asked to publish, upload, or check rocks on luarocks.org.",
-    "version": "ff3cab3fbaa6",
-    "content_sha256": "ff3cab3fbaa6a927be17287f00d08f23ff177d20f22eba37648187ad78a89268",
+    "version": "de48aac18b8e",
+    "content_sha256": "de48aac18b8e3ffa9bd6c8b30209ae5a37eeb078370b8a704ded129c9b1c2238",
     "token_cost": {
       "body": 1057,
       "references": 0,
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "f9123d1b10941ce834e1e2badb4d44b5160cd07e52564081016fa260fc4c9327",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "ff3cab3fbaa6a927be17287f00d08f23ff177d20f22eba37648187ad78a89268",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "ff3cab3fbaa6a927be17287f00d08f23ff177d20f22eba37648187ad78a89268",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "de48aac18b8e3ffa9bd6c8b30209ae5a37eeb078370b8a704ded129c9b1c2238",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "publishing-release",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Gate first: a rock is uploaded only after a standalone test pass on primo (fresh scratch tree, install in dependency order, every declared module required in bare nvim -u NONE…",
+          "Pack on primo from the repo root layout: luarocks pack group/spec (rockspecs use source.dir = 'luarocks/group' — the git-clone layout; plain 'group' only works with luarocks make…",
+          "Upload with bin/upload.py rockspec src.rock — moonrocks two-step (rockspec, then rock file against the returned version id).",
+          "Verify each rock publicly after upload: https://luarocks.org/modules/account/package returns 200 and luarocks search package (against the live manifest) finds it."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9938e7593484336492edc723cbae84e92ca60679695631a71e090b06d317e01a",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 3,
+            "at": "bin/upload.py:33",
+            "text": "import urllib.request"
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:37",
+            "text": "required in bare `nvim -u NONE`, shipped tests run). See the gate pattern"
+          },
+          "credentials": {
+            "found": true,
+            "count": 16,
+            "at": "SKILL.md:3",
+            "text": "description: \"Upload and manage LuaRocks packages on luarocks.org using the Owner's stored API key via the…"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 5,
+          "fail": 4,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Publishes or changes something under a real account, so it was not run for a recording."
+      }
+    }
   }
 }

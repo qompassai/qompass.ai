@@ -1,0 +1,114 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-voice-debug",
+    "dir_name": "local-voice-debug",
+    "home": "custom-skills",
+    "description": "Debug an estate voice integration from logs, not guesses: propose the instrumentation plan and stop for alignment, install a dev-only NDJSON log pipeline (client logger to a local sink, audio reduced to byte counts — never raw audio, tokens, or keys), then run the fix loop: match the reported symptom to a log signature, fix one thing, re-test, and append the confirmed row. Hook points and the starter symptom table cover the estate's stacks — whisper transcription, Kokoro and torori/Qwen3-TTS generation, app mic and playback wiring — plus the designed-unverified Grok realtime leg. Adapted from grok-voice's debug-voice (MIT), whose log contract is stack-portable. Use when voice mode, dictation, or read-aloud misbehaves, when a voice feature has no debug logging yet, or when a voice session must be reconstructed after the fact. Trigger keywords: debug voice, voice logs, NDJSON, voice session, dictation broken, read-aloud broken.",
+    "version": "ce6d75b54898",
+    "content_sha256": "ce6d75b54898c024a06f6639a99abccc6e2527aa01be9c29ccbd5cf80d78c601",
+    "token_cost": {
+      "body": 3262,
+      "references": 0,
+      "total": 3262
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "ce6d75b54898c024a06f6639a99abccc6e2527aa01be9c29ccbd5cf80d78c601",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "media-generation",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Instrument (§§1–4) if the pipeline does not exist yet.",
+          "User tests (or the lane re-runs the failing input) and describes the run.",
+          "Read the log around the failing t.",
+          "Match symptom → signature → fix (table below). No matching signature: add logging first, re-test, then fix.",
+          "Fix one thing, re-test, confirm the signature is gone in a fresh log.",
+          "Write it down: append a confirmed row under \"Confirmed from sessions\". If the fix changes how voice should be built, update local-voice-features too."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "191ad704ba996d64194ae7d162c8d166490984d5fb3a104a2d89335f728e3633",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Provenance: adapted 2026-12-17 from debug-voice in grok-voice (Eric Zakariasson, MIT, cursor/plugins).",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:169",
+            "text": "curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST localhost:<port>/api/voice/log \\"
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:169",
+            "text": "curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST localhost:<port>/api/voice/log \\"
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:93",
+            "text": "Never: tokens, API keys, raw audio, strings over 400 chars."
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 9,
+          "fail": 1,
+          "skip": 1,
+          "failed": [
+            "links-resolve"
+          ]
+        },
+        "review": {
+          "date": "2026-12-17",
+          "skill_md_sha256": "191ad704ba996d64194ae7d162c8d166490984d5fb3a104a2d89335f728e3633",
+          "verdict": "Updated and read against its source. Not tested with an agent, so it has no rating."
+        },
+        "status": "reviewed"
+      },
+      "demo": {
+        "none": "Its result is generated media. Nothing was generated for this page."
+      }
+    }
+  }
+}

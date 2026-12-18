@@ -1,0 +1,105 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-godot-genre-party",
+    "dir_name": "local-godot-genre-party",
+    "home": "custom-skills",
+    "description": "Party / minigame-collection template for ardor and boudoir: minigames as data definitions, tournament state held outside minigame scenes, a dynamic input router that maps physical devices to player slots at runtime (joins and dropouts handled as events), standardised controls across every minigame, one-sentence instruction screens, 1v3 asymmetric balance, and per-player viewports for split-screen. Use when scaffolding a minigame collection or a local-multiplayer party title. Trigger keywords: party game, minigame, local multiplayer, dynamic input router, player join, dropout, 1v3, tournament scoring, split-screen.",
+    "version": "d7692a5007b8",
+    "content_sha256": "d7692a5007b803284cb5d2b1a373e990c2109417923615e8e3f6d67feed8612a",
+    "token_cost": {
+      "body": 963,
+      "references": 0,
+      "total": 963
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-adaptation-20261216/tranche2-godot",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "d7692a5007b803284cb5d2b1a373e990c2109417923615e8e3f6d67feed8612a",
+        "snapshot_date": "2026-12-18T01:08:01Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Source. Adapted in the estate's own words from the godot-genre-party skill in the primo Godot skills pack (~/.godot/skills on primo, a primo path), reviewed in hatch…",
+          "The loop. Lobby (join, pick identity) → meta layer (board or vote) → short minigame (roughly 30 s – 2 min) → scoring → repeat until a round or score limit ends the tournament.",
+          "Architecture",
+          "Balance and presentation rules",
+          "Review checklist"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "0062edf18f0c7a8da7264a77b69a3add2e22599250768216e21441788ebe55ea",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "Adapted in the estate's own words from the godot-genre-party skill in the primo Godot skills pack (~/.godot/skills on primo, a primo path), reviewed in hatch…",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 6,
+          "skip": 1,
+          "failed": [
+            "source-named",
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

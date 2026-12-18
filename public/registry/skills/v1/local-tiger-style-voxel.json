@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-voxel",
     "dir_name": "local-tiger-style-voxel",
     "home": "custom-skills",
     "description": "Write or review voxel data and tooling in the Owner's Tiger Style: safety-first voxel standard with explicit asset contracts, palette discipline, deterministic meshing, and bounded chunk work. Use when writing, regenerating, refactoring, or reviewing voxel work — especially MagicaVoxel .vox interchange, Goxel authoring, chunk storage and meshing (naive, face-culled, greedy), SVO/octree structures, and Bevy voxel pipelines for games and lumen. Toolchain pairing: Goxel 0.15.1 (verified installed on primo) as the open authoring tool, MagicaVoxel as the format's reference editor (freeware, Windows/macOS; not installed on primo), meshing and runtime code in Rust per local-tiger-style-rust; no voxel LSP, formatter, or DAP is catalogued in diver. See references/TIGER_STYLE_VOXEL.md for the full guide.",
-    "version": "d0b3432acd16",
-    "content_sha256": "d0b3432acd16bfef998d2b5c98b9575acb5a9f5be1fcb29bd805abbf95404fe6",
+    "version": "a819e0132aed",
+    "content_sha256": "a819e0132aed8aea4580861051ecde4d44187aab7b77584c6a84e031114dfe4f",
     "token_cost": {
       "body": 1534,
       "references": 7730,
@@ -33,13 +33,76 @@
     },
     "history": [
       {
-        "version": "dd38b5f56025bd9d5e1c10f873f5c307017965ac81d3a80fcd632dea5fc66dc4",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "d0b3432acd16bfef998d2b5c98b9575acb5a9f5be1fcb29bd805abbf95404fe6",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "d0b3432acd16bfef998d2b5c98b9575acb5a9f5be1fcb29bd805abbf95404fe6",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "a819e0132aed8aea4580861051ecde4d44187aab7b77584c6a84e031114dfe4f",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Intake the asset against the asset contract (§4 of the guide): grid dimensions, palette, pivot/origin, voxels-per-metre.",
+          "Convert with a named, deterministic converter (e.g. vox_to_chunk, chunk_to_mesh_greedy). Same input bytes in → same output out, hashed. Never hand-edit converter output.",
+          "Mesh with the cheapest algorithm the budget allows: face-culled by default, greedy only where the atlas contract holds, naive only in tests and tools.",
+          "Run the census gate: voxel count, bounds, and palette usage of the converted data must match the source .vox exactly.",
+          "Run the adversarial set (palette overflow, empty chunk, non-power- of-two grid, pivot trap, colour-index off-by-one) before calling the asset or the mesher done.",
+          "Review against the checklist below."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "cce46860d0e3ce90c7a68984f8085566e706160ad231e72552ad36e67539268b",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 6,
+          "fail": 4,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

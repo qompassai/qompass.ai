@@ -1,0 +1,106 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-18T01:08:01Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
+  },
+  "entry": {
+    "name": "local-poem",
+    "dir_name": "local-poem",
+    "home": "custom-skills",
+    "description": "Work on Poem 3.1.12 web services in the estate shape: every Poem surface follows the core/surface split — a framework-free core crate (domain model, validated in-memory store, typed errors, serde DTOs) and a surface crate that alone depends on Poem, pins poem at =3.1.12, assembles one Route table, shares state through Data + EndpointExt::data, maps core errors to HTTP statuses at the handler boundary, and exercises its routes headlessly through poem::test::TestClient (feature \"test\"). Covers the handler / extractor / routing model, the error model, the documented test route, and the checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Poem service, a #[handler] function, a Route table, or a Rust web-service backend. Trigger keywords: poem, #[handler], Route, TestClient, extractor, web-service, poem-web-service.",
+    "version": "f4cff420cfa7",
+    "content_sha256": "f4cff420cfa7e71464b954fd17415095c39fc305b826526be64067a063016306",
+    "token_cost": {
+      "body": 2424,
+      "references": 2341,
+      "total": 4765
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w1-poem-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "f4cff420cfa7e71464b954fd17415095c39fc305b826526be64067a063016306",
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "code-frameworks",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "State the domain in the core crate first (model, validation, store bounds, error enum) with its tests; the core must build and test with no Poem present: cargo test --locked -p…",
+          "Add handlers in the surface lib.rs: one #[handler] per operation, extractors in, core call, status mapping out; register every route in the single build_app Route table.",
+          "Keep main.rs to: build the core, build_app, bind TcpListener, Server::new(...).run(app).await.",
+          "Run the full gate: cargo build --locked + cargo test --locked for both crates (on primo: under the heavy broker, cargo/test class, declared peak 12 GiB)."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4ae5f5e6dda9a8abfdde9fe59fe39ce62f978ce54a834fbc92b78fb75de0c91e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 7,
+            "at": "SKILL.md:104",
+            "text": "test with no Poem present: `cargo test --locked -p <name>-core`."
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
+      }
+    }
+  }
+}

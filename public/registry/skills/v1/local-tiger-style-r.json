@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-r",
     "dir_name": "local-tiger-style-r",
     "home": "custom-skills",
     "description": "Write or review R code in the Owner's Tiger Style: safety-first R standard with explicit contracts, bounded vectorised work, and disciplined handling of NA, recycling, and lazy evaluation. Use when writing, regenerating, refactoring, reviewing, or debugging R - especially analysis scripts, data pipelines, and packages. Toolchain pairing: air for LSP and formatting (Posit's air is both the R language server and formatter; Diver's LANG_TODO names air, and Diver catalogues air plus the styler package as formatters), vscDebugger for DAP debugging (attach-only), no linter is catalogued for R in Diver. Covers contract-first function design with explicit shape checks, NA/NaN/NULL absence discipline, recycling and drop traps, vapply over sapply, environment and search-path hygiene, seed discipline, and half-adversarial test splits. Trigger keywords: NA, recycling, vapply, data.frame, stopifnot, Rscript, air format, lazy evaluation. See references/TIGER_STYLE_R.md for the full guide.",
-    "version": "172638fa06f8",
-    "content_sha256": "172638fa06f8155c52d68b5a409d39c72cd7cd9294e0c94de94d68706f1b5ed9",
+    "version": "744f33d6edf4",
+    "content_sha256": "744f33d6edf4fa0b5e3d9437327e4fea7397b959b29116c592747081634bcfec",
     "token_cost": {
       "body": 1514,
-      "references": 11523,
-      "total": 13037
+      "references": 8010,
+      "total": 9524
     },
     "verification": {
       "status": "well-formed",
@@ -33,13 +33,76 @@
     },
     "history": [
       {
-        "version": "8d62ec3ae9d7c5dcaec35d2b068231c84ec113a8781c6eb87eb8d61bdd3f0536",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "172638fa06f8155c52d68b5a409d39c72cd7cd9294e0c94de94d68706f1b5ed9",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "172638fa06f8155c52d68b5a409d39c72cd7cd9294e0c94de94d68706f1b5ed9",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "744f33d6edf4fa0b5e3d9437327e4fea7397b959b29116c592747081634bcfec",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the runtime up front: R version (4.6.1 at census), whether the code is a script (run by Rscript) or a package (checked by R CMD check), and the packages it depends on with…",
+          "Lay the file out top-to-bottom: purpose comment, constants, validation helpers, leaf functions, orchestration, and — for scripts — a main()-style entry guarded so sourcing the…",
+          "Validate external input with explicit checks that stop() with a precise message; use stopifnot only for programmer invariants, and remember warnings in R are not errors unless the…",
+          "Bound everything with named constants in the language's own units: vector lengths, row counts, file bytes, retry counts, connection counts.",
+          "Review against the checklist below before calling the code done, and run the gates: Rscript parse, the reference checks, and air format --check."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "31eda1f31d54a1992e8350281f4afe0c982a5247884218604940b20660c33c3f",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 4,
+          "fail": 5,
+          "skip": 2,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
+      }
+    }
   }
 }

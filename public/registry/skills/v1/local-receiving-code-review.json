@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-receiving-code-review",
     "dir_name": "local-receiving-code-review",
     "home": "custom-skills",
     "description": "Receive code review feedback — a Pax gate verdict on lane work, reviewer comments on a pull request (upstream projects, NUR, F-Droid/fdroiddata), or the Owner's corrections — without implementing any of it blind. Verify each finding against the code or artefact before acting, clarify everything unclear up front, push back with evidence when a finding is wrong, and answer reviewers factually: what was checked, what changed, what was verified. Use whenever review feedback, a gate verdict, or reviewer comments land on work in this estate.",
-    "version": "40c856d0806d",
-    "content_sha256": "40c856d0806df9d83482ec7fb8239a5744eb1544aa368bb4a24c581233090b04",
+    "version": "1610c5b4dba7",
+    "content_sha256": "1610c5b4dba78f792c98add6d7b60ac6cc7cba9c35abce239b628242aeb59dbc",
     "token_cost": {
       "body": 2047,
       "references": 0,
@@ -34,8 +34,77 @@
     "history": [
       {
         "version": "40c856d0806df9d83482ec7fb8239a5744eb1544aa368bb4a24c581233090b04",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "1610c5b4dba78f792c98add6d7b60ac6cc7cba9c35abce239b628242aeb59dbc",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "process-craft",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Read all of it before reacting. Take in the complete feedback — every comment, every verdict line — before implementing or replying to any part of it.",
+          "Restate and clarify everything unclear, up front.",
+          "Verify each finding against the artefact. For every suggestion, check it against this codebase, not against plausibility:",
+          "Run the YAGNI check on \"implement it properly\" suggestions.",
+          "Respond factually. Replies to reviewers state what was checked, what changed, and what verified the change — nothing else.",
+          "Implement one item at a time, in order, testing each."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "b29a82cab2e1805c8d1ffb24fc569a9f01b9bfd6cd486369df20bc83f950374e",
+        "provenance": {
+          "author": "",
+          "upstream": [
+            "obra/superpowers"
+          ],
+          "basis": "Adapted for this estate from receiving-code-review in obra/superpowers at commit 22f0b463e7a5e579904dd6211a520321035526f7 (read 2026-12-01), under the MIT License:",
+          "licence": "MIT"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 6,
+          "fail": 4,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
   }
 }

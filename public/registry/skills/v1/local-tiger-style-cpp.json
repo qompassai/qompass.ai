@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-11T04:26:06Z",
+    "generated_at": "2026-12-18T01:08:01Z",
     "census_tool": "gunsmith",
-    "census_version": "0.5.0",
-    "source_snapshot_id": "sha256:9b0a9d1958226deec66b3efbb414c0b4f24e6749ea5235a9ae99644b6b2d7213"
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98"
   },
   "entry": {
     "name": "local-tiger-style-cpp",
     "dir_name": "local-tiger-style-cpp",
     "home": "custom-skills",
     "description": "Write or review C++ code in the Owner's Tiger Style: safety-first C++ standard with explicit contracts, assertions, bounded work, and disciplined RAII ownership. Use when writing, regenerating, refactoring, reviewing, or debugging C++ - especially C++23 with std::expected, services, and performance-sensitive libraries. Toolchain pairing: clangd for LSP (diagnostics, completions, code actions), clang-format for formatting, clang-tidy for static analysis (cppcoreguidelines-*, bugprone-*, cert-*, clang-analyzer-* checks, including the Clang Static Analyzer checks), lldb-dap for DAP debugging. Covers contract-first design, error handling via std::expected, no exceptions across boundaries, bounded containers, and half-adversarial test splits. Trigger keywords: RAII, move semantics, std::expected, exception safety, templates, data race, C++23. See references/TIGER_STYLE_CPP.md for the full guide.",
-    "version": "1a09e4f7588a",
-    "content_sha256": "1a09e4f7588a6a6364c880b19a38ca41ca7f9bc67271316b90ab286cd88fc02f",
+    "version": "3146497341f4",
+    "content_sha256": "3146497341f4e1975a71d054f51c613c8cf2e1709bfdcc8c4977a056ff750872",
     "token_cost": {
       "body": 1550,
       "references": 9239,
@@ -33,13 +33,83 @@
     },
     "history": [
       {
-        "version": "8e5d9feb6be334b1d273494c4917e58d8a1e16c3620d1b69f660c61369b54175",
-        "snapshot_date": "2026-12-10T21:26:00Z"
+        "version": "1a09e4f7588a6a6364c880b19a38ca41ca7f9bc67271316b90ab286cd88fc02f",
+        "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "1a09e4f7588a6a6364c880b19a38ca41ca7f9bc67271316b90ab286cd88fc02f",
-        "snapshot_date": "2026-12-11T04:26:06Z"
+        "version": "3146497341f4e1975a71d054f51c613c8cf2e1709bfdcc8c4977a056ff750872",
+        "snapshot_date": "2026-12-18T01:08:01Z"
       }
-    ]
+    ],
+    "profile": {
+      "category": {
+        "primary": "tiger-style-languages",
+        "secondary": [],
+        "source": "taxonomy"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Declare the profile up front: language standard (C++23 reference; C++20 needs an explicit expected-result alternative), compiler, standard library, exception policy…",
+          "Lay the module out top-to-bottom: purpose comment, narrow public header with domain types and contracts first, private implementation helpers, Rule-of-Zero value types where…",
+          "Validate external input with std::expectedT, E; assert internal invariants with static_assert (compile-time) and assert() (runtime — remember NDEBUG removes it).",
+          "Bound everything with named constexpr constants: item counts, byte sizes, nesting depth, retries, queues, captured output.",
+          "Run clang-tidy with the pinned check set (cppcoreguidelines-, bugprone-, cert-, clang-analyzer-), then review against the checklist below before calling the code done."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "38a19ba2977b16981744e1f3d7859bbc2d495009ed6f629b7b8c3c3702c66a38",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 5,
+          "fail": 5,
+          "skip": 1,
+          "failed": [
+            "adaptation-basis-stated",
+            "attribution-present",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-tiger-style-cpp.gif",
+        "poster": "local-tiger-style-cpp.webp",
+        "bytes": 25683,
+        "sha256": "8eec82b01682e15f6d7b0a55b2c447ba075029a1a23e6faab25a8d4691315ef2",
+        "seconds": 9.2,
+        "recorded": "2026-12-17",
+        "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
+        "network": false
+      }
+    }
   }
 }

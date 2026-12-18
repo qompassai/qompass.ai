@@ -1,14 +1,15 @@
 # Skills Registry — generation report
 
-- Snapshot: `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47`
-- Generated at: 2026-12-14T03:23:07Z
-- Census tool: gunsmith 0.7.0 (gunsmith census export, `gunsmith-census-export/1`)
-- Census export sha256: `5c4ec9aa3cc8ee466e88012cd5deaf5fdd39066344309d69e16f7f61b43daf3c`
-- Census export generated at: 2026-12-11T04:26:06Z
+- Snapshot: `sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98`
+- Generated at: 2026-12-18T01:08:01Z
+- Census tool: gunsmith 0.13.0 (gunsmith census export, `gunsmith-census-export/1`)
+- Census export sha256: `58d0a33d357d425985477b2c35c8caa0885025a0dcc7be80eeb3dcdc27a71f18`
+- Census export generated at: 2026-12-18T01:08:01Z
 - Adapter: build-skill-snapshot-from-export.py 1 — trees staged from primo (the census host), at the paths the census names; verbatim assertions held per skill (name, description byte length, issue lists).
-- Entries published: 295
-- Directories excluded by the SFW scope filter: 55
-- Entries withheld (not well-formed): 0
+- Carried verbatim from the prior snapshot, because the census host does not hold repo:Diver (19): `arch-provision`, `arch-system-update`, `aur-malware-scan`, `hyprland-session`, `local-frontend-design`, `local-internal-comms`, `local-mcp-builder`, `local-skill-creator`, `love2d-audio`, `love2d-basics`, `love2d-distribute`, `love2d-graphics`, `love2d-input`, `love2d-physics`, `love2d-platforms`, `love2d-scaffold`, `mature-avatar-pipeline`, `rosenpass-pqc-vpn`, `sprite-sheet-animator`
+- Entries published: 364
+- Directories excluded by the SFW scope filter: 88 (10 named below; 78 on the other lane, counted only)
+- Entries withheld (not well-formed): 2
 - Prior entries removed by naming: 0
 
 ## Method
@@ -25,95 +26,694 @@ in its local form; `token_cost` is the estate counter
 (ceil(chars/4)) over the SKILL.md body plus the
 `references/` inventory, itemised. Scope: only skills
 whose frontmatter `metadata.content_label` is `sfw` enter the
-registry; the filter is applied by the adapter and every
-exclusion is named below. Malformed entries are withheld
+registry; the filter is applied by the adapter. Unlabelled
+skills are named below; other-lane skills are only counted. Malformed entries are withheld
 by this generator and named below (DESIGN §4.2).
+
+## Supersession
+
+This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47` (generated 2026-12-14T03:23:07Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47; this snapshot: gunsmith census export sha256:148d6724bda54a2a041f5f086c755ab5d99f5406c5d5abfb0ef79638395e1e98). 0 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
 
 ## Exclusions (named, per DESIGN §4.2)
 
-- `local-ache` — content_label: nsfw (home: custom-skills)
-- `local-animation-grammar-atlas` — no content_label in frontmatter (home: custom-skills)
-- `local-ardor` — content_label: nsfw (home: custom-skills)
-- `local-boudoir-templates` — content_label: nsfw (home: custom-skills)
-- `local-cinematic-locked-3d` — content_label: nsfw-pure (home: custom-skills)
-- `local-cups-measurement` — content_label: nsfw (home: custom-skills)
-- `local-daddy-style` — content_label: nsfw (home: custom-skills)
-- `local-dialogue-ensemble-scenes` — content_label: nsfw-pure (home: custom-skills)
-- `local-doujin-corpus` — no content_label in frontmatter (home: custom-skills)
-- `local-drawn-pose-cadence` — content_label: nsfw-pure (home: custom-skills)
-- `local-emissive-3d` — content_label: nsfw-pure (home: custom-skills)
-- `local-finish-tranches` — content_label: nsfw (home: custom-skills)
-- `local-fleet-parametric-builds` — content_label: nsfw (home: custom-skills)
-- `local-frame-exact-long-loop` — content_label: nsfw-pure (home: custom-skills)
-- `local-full-cadence-scenes` — content_label: nsfw-pure (home: custom-skills)
-- `local-hands-on` — content_label: nsfw (home: custom-skills)
-- `local-held-cel-animation` — content_label: nsfw-pure (home: custom-skills)
-- `local-held-composition-2d` — content_label: nsfw-pure (home: custom-skills)
-- `local-house-style-3d-ensemble` — content_label: nsfw-pure (home: custom-skills)
-- `local-hypno-technique` — no content_label in frontmatter (home: custom-skills)
-- `local-image-chain-sequences` — content_label: nsfw-pure (home: custom-skills)
-- `local-kotama-style` — content_label: nsfw (home: custom-skills)
-- `local-long-cycle-full-cadence` — content_label: nsfw-pure (home: custom-skills)
-- `local-lovense-api` — no content_label in frontmatter (home: custom-skills)
-- `local-mature-avatar-pipeline` — no content_label in frontmatter (home: custom-skills)
-- `local-mesmer` — content_label: nsfw (home: custom-skills)
-- `local-moondeep` — content_label: nsfw (home: custom-skills)
-- `local-moondeep-animation` — content_label: nsfw (home: custom-skills)
-- `local-multi-animator-3d-set` — content_label: nsfw-pure (home: custom-skills)
-- `local-netorare` — content_label: nsfw (home: custom-skills)
-- `local-night-school-study` — content_label: nsfw (home: custom-skills)
-- `local-nsfw-face-states` — no content_label in frontmatter (home: custom-skills)
-- `local-ntr-corpus` — content_label: nsfw (home: custom-skills)
-- `local-opennsfw-library` — no content_label in frontmatter (home: custom-skills)
-- `local-pattern-cards` — content_label: nsfw-pure (home: custom-skills)
-- `local-phorge-pipeline` — content_label: nsfw (home: custom-skills)
-- `local-pixel-art-micro-loops` — content_label: nsfw-pure (home: custom-skills)
-- `local-pixel-staging` — content_label: nsfw-pure (home: custom-skills)
-- `local-plate-level-packages` — content_label: nsfw (home: custom-skills)
-- `local-remake-a-game` — no content_label in frontmatter (home: custom-skills)
-- `local-seamless-micro-loops` — content_label: nsfw-pure (home: custom-skills)
-- `local-short-cycle-vignettes` — content_label: nsfw-pure (home: custom-skills)
-- `local-smooth-3d-interpolation` — content_label: nsfw-pure (home: custom-skills)
-- `local-smutbase-census` — no content_label in frontmatter (home: custom-skills)
-- `local-strobe-asset-intake` — no content_label in frontmatter (home: custom-skills)
-- `local-strobe-game` — content_label: nsfw (home: custom-skills)
-- `local-strobe-publish` — content_label: nsfw (home: custom-skills)
-- `local-torogao-cli` — content_label: nsfw (home: custom-skills)
-- `local-torogao-editor` — content_label: nsfw (home: custom-skills)
-- `local-torori-catalogue` — content_label: nsfw (home: custom-skills)
-- `local-tweened-panel-motion` — content_label: nsfw-pure (home: custom-skills)
-- `local-tweened-puppet-loops` — content_label: nsfw-pure (home: custom-skills)
-- `local-voice-pipeline` — content_label: nsfw (home: custom-skills)
-- `local-voiced-long-form-scenes` — content_label: nsfw-pure (home: custom-skills)
-- `local-wan-native-parity` — content_label: nsfw (home: custom-skills)
+- `bloch` — no content_label under metadata: in frontmatter (home: repo:bloch)
+- `meister-build-and-gate` — no content_label under metadata: in frontmatter (home: repo:meister)
+- `meister-genre-packs` — no content_label under metadata: in frontmatter (home: repo:meister)
+- `meister-lane-law` — no content_label under metadata: in frontmatter (home: repo:meister)
+- `meister-tool-surface` — no content_label under metadata: in frontmatter (home: repo:meister)
+- `qxet-integrity` — no content_label under metadata: in frontmatter (home: repo:qxet)
+- `qxet-store` — no content_label under metadata: in frontmatter (home: repo:qxet)
+- `spina-census` — no content_label under metadata: in frontmatter (home: repo:spina)
+- `spina-transcode` — no content_label under metadata: in frontmatter (home: repo:spina)
+- `spina-verify` — no content_label under metadata: in frontmatter (home: repo:spina)
 
 ## Entries withheld — not well-formed (named, per DESIGN §4.2)
 
-- None.
+- `local-motion-grammar-census` — description exceeds 1024 chars (1150)
+- `local-scenario-animation-workflows` — description exceeds 1024 chars (1067)
 
 ## Prior entries removed by naming (per DESIGN §4.2)
 
 - None.
 
-## Card layer (folded presentation layer, 2026-12-12)
+## Categories
 
-Population: the live skill corpus (6 skill directories with a SKILL.md). Listing rule: a skill is listed iff its SKILL.md frontmatter carries `content_label: sfw` under `metadata:` — 0 listed, 6 excluded (0 nsfw, 0 nsfw-pure, 6 unlabelled, 0 other). Card fields are derived mechanically from each skill's own SKILL.md (frontmatter + named body sections) — never hand-written per skill; a field whose source section does not exist falls back to a plain "not recorded" sentence.
+- Agent operations: 13
+- Animation grammar: 5
+- Animation production: 29
+- Character art and rigging: 12
+- Code frameworks: 26
+- Corpus and research: 10
+- Editor tooling: 6
+- Reverse engineering: 17
+- Firebase: 5
+- Game engines and makers: 24
+- Game titles: 3
+- MCP servers: 23
+- Measurement and gates: 17
+- Media and audio: 8
+- 3D and mesh pipelines: 9
+- Process and craft: 30
+- Publishing and release: 9
+- Salesforce: 4
+- Security and compliance: 17
+- Studio pipeline: 9
+- Systems administration: 6
+- Language style guides: 73
+- Interface design and motion: 9
 
-Eval coverage: the gunsmith `skill_verify` verdicts of the skill-validation observe run of  — 0 of 0 listed skills carry a verdict; the other 0 print "no eval recorded". Verdicts are carried verbatim, including a malformed verdict where the run recorded one.
+## No recorded review (355 of 364)
 
-Categories: .
+The format check ran on 2026-12-17. These skills have no recorded review of their current text, and their pages say unaudited.
 
-## Card-layer exclusions (named)
+- `api-and-interface-design`
+- `arch-provision` (files not on the census machine, so no file hash or safety scan)
+- `arch-system-update` (files not on the census machine, so no file hash or safety scan)
+- `aur-malware-scan` (files not on the census machine, so no file hash or safety scan)
+- `github-personal`
+- `hyprland-session` (files not on the census machine, so no file hash or safety scan)
+- `local-acp-diver`
+- `local-actix`
+- `local-agent-cards`
+- `local-agent-file-intake`
+- `local-agent-guardrails`
+- `local-agentscript-dev`
+- `local-ai-surface-ux-eval`
+- `local-ambient-life`
+- `local-animate-a-character`
+- `local-art-direction-loop`
+- `local-assetripper-rung`
+- `local-asvs-review`
+- `local-audit-calendar`
+- `local-axum`
+- `local-azure-hipaa-baseline`
+- `local-bacchetta`
+- `local-bevy`
+- `local-blender-authoring-loop`
+- `local-blender-rigify`
+- `local-bloch`
+- `local-boundary-card`
+- `local-brainstorming`
+- `local-bundle-native-reader`
+- `local-bunker`
+- `local-census-reconcile`
+- `local-character-art-production`
+- `local-chunked-transcription`
+- `local-clap`
+- `local-clip-export`
+- `local-companion-idle-animation`
+- `local-constructed-adapter-toolbench`
+- `local-crates-publish`
+- `local-cubism-inochi2d-authoring`
+- `local-depth-mapped-layers`
+- `local-design-dna`
+- `local-design-drift-check`
+- `local-design-lock`
+- `local-desperado`
+- `local-diagnosing-sessions`
+- `local-dimensional-attribution`
+- `local-dioxus`
+- `local-distance-trail-emitter`
+- `local-distilly-profiles`
+- `local-diver-docs`
+- `local-diver-lsp-config`
+- `local-domain-checker`
+- `local-dream-transitions`
+- `local-egui`
+- `local-eigenstyle`
+- `local-embassy`
+- `local-engine-capture-traps`
+- `local-entra-identity-baseline`
+- `local-environments`
+- `local-f3d-verdict-render`
+- `local-face-plausibility-gate`
+- `local-face-state-measurement`
+- `local-falling-leaves`
+- `local-fathom`
+- `local-fathom-dyn-census`
+- `local-fathom-game-extract`
+- `local-fdroid-publish`
+- `local-firebase-ai-logic-basics`
+- `local-firebase-basics`
+- `local-firebase-firestore`
+- `local-firebase-security-rules-auditor`
+- `local-firestore-rules-creation`
+- `local-first-weeks-verification`
+- `local-flow-agent`
+- `local-frame-exact-capture`
+- `local-framework-chooser`
+- `local-frontend-design` (files not on the census machine, so no file hash or safety scan)
+- `local-fyrox`
+- `local-game-feel-juice`
+- `local-game-intake`
+- `local-game-lessons-harvest`
+- `local-gate-stack-conformance`
+- `local-gguf-radar`
+- `local-git-wip-guard`
+- `local-glass`
+- `local-glsl-studies`
+- `local-godot-composition`
+- `local-godot-genre-party`
+- `local-godot-genre-survival`
+- `local-godot-genre-tower-defense`
+- `local-godot-mcp-scene-builder`
+- `local-godot-performance-optimization`
+- `local-godot-resource-data-patterns`
+- `local-godot-shaders-basics`
+- `local-godot-signal-architecture`
+- `local-gpui`
+- `local-groom-cloth-first`
+- `local-gumroad-census-tools`
+- `local-headhack-modelled-heads`
+- `local-hipaa-risk-assessment`
+- `local-hotel-tales-grammar`
+- `local-iced`
+- `local-il2cpp-native-rung`
+- `local-img-video-mesh-pipeline`
+- `local-img2video-pipeline`
+- `local-improve-ui-motion`
+- `local-integration-custody`
+- `local-interactive-topography`
+- `local-internal-comms` (files not on the census machine, so no file hash or safety scan)
+- `local-iostore-rung`
+- `local-job-guards`
+- `local-js-to-rust-porting`
+- `local-kenney-sourcing`
+- `local-kinetic-ui`
+- `local-lane-action-audit`
+- `local-lane-record-gate`
+- `local-leptos`
+- `local-level-construction`
+- `local-light-show-publish`
+- `local-live-measurement-gate`
+- `local-living-plates`
+- `local-loco`
+- `local-lumen`
+- `local-lumen-sfw-pipes`
+- `local-lumen-sprite-to-3d`
+- `local-lupin-phaedrus`
+- `local-macroquad`
+- `local-manga-pages`
+- `local-mate-ladder`
+- `local-mcp-apps`
+- `local-mcp-builder` (files not on the census machine, so no file hash or safety scan)
+- `local-mcp-contract-testing`
+- `local-mcp-extensions`
+- `local-mcp-lifecycle`
+- `local-mcp-publish-verify`
+- `local-mcp-server-instructions`
+- `local-mcp-skills`
+- `local-mcp-tasks`
+- `local-mcp-tool-annotations`
+- `local-md-table-format`
+- `local-media-qa-gate`
+- `local-meister`
+- `local-memory-curation`
+- `local-mesh-avatar`
+- `local-mesh-trial-repair-qa`
+- `local-mhy1-payload-rung`
+- `local-midi-generation`
+- `local-mocap-pipeline`
+- `local-modder-recon`
+- `local-model-gate`
+- `local-model-route-ladder`
+- `local-moonwalk-debug`
+- `local-motion-design`
+- `local-motion-library`
+- `local-muse-linkedin-learning`
+- `local-mvmz-decrypt-rung`
+- `local-nanolize-run`
+- `local-ocean-water`
+- `local-ontrack-publish`
+- `local-opentoonz-host`
+- `local-openverse-sourcing`
+- `local-owner-voice`
+- `local-p3-production`
+- `local-paper-cinder-transition`
+- `local-particle-dissolve`
+- `local-penetration-test-programme`
+- `local-periscope`
+- `local-phlow-patterns`
+- `local-pixel-post-chain`
+- `local-pixelcore-animation`
+- `local-pixelfx`
+- `local-poem`
+- `local-polar-landscape`
+- `local-polyhaven-sourcing`
+- `local-pose-grid-builder`
+- `local-pratique`
+- `local-primo-dispatch`
+- `local-public-apis-leads`
+- `local-python-to-rust-porting`
+- `local-qonfig`
+- `local-qxet`
+- `local-ratatui`
+- `local-re-cleanroom`
+- `local-re-evidence-labels`
+- `local-re-pipeline`
+- `local-re-verify-tiers`
+- `local-readme-media-refresh`
+- `local-readonly-db-role`
+- `local-receiving-code-review`
+- `local-relm4`
+- `local-repo-standard`
+- `local-review-ui-motion`
+- `local-rocket`
+- `local-rose`
+- `local-rose-nvim`
+- `local-rotoscope-route`
+- `local-router-fingerprint`
+- `local-rtic`
+- `local-salvo`
+- `local-sam3rs`
+- `local-scan-wrap`
+- `local-screen-contract`
+- `local-sculpt-first`
+- `local-seahawk`
+- `local-section-tour-animation`
+- `local-sector-overlays`
+- `local-semantic-search`
+- `local-serve-preflight`
+- `local-sf-code-analyzer`
+- `local-sf-mcp`
+- `local-sf-org-workflows`
+- `local-signal-from-expert`
+- `local-signet`
+- `local-skill-creator` (files not on the census machine, so no file hash or safety scan)
+- `local-skill-search`
+- `local-skill-trust`
+- `local-slint`
+- `local-slipway`
+- `local-source-mdl-rung`
+- `local-spina`
+- `local-spring-gesture-physics`
+- `local-springs-authoring`
+- `local-sprite-acting`
+- `local-strict-clippy-burndown`
+- `local-studio-brainstorm`
+- `local-studio-create-epics`
+- `local-studio-create-stories`
+- `local-studio-design-system`
+- `local-studio-dev-story`
+- `local-studio-gate-check`
+- `local-studio-playtest-report`
+- `local-studio-start`
+- `local-studio-story-done`
+- `local-style-recipes`
+- `local-sycamore`
+- `local-tackle`
+- `local-tauri`
+- `local-teach`
+- `local-theodolite`
+- `local-threejs-game-pack`
+- `local-tiger-style-apex`
+- `local-tiger-style-aseprite`
+- `local-tiger-style-astro`
+- `local-tiger-style-awk`
+- `local-tiger-style-bash`
+- `local-tiger-style-blender`
+- `local-tiger-style-c`
+- `local-tiger-style-cmake`
+- `local-tiger-style-cpp`
+- `local-tiger-style-csharp`
+- `local-tiger-style-css`
+- `local-tiger-style-cuda`
+- `local-tiger-style-d`
+- `local-tiger-style-dockerfile`
+- `local-tiger-style-elixir`
+- `local-tiger-style-ffmpeg`
+- `local-tiger-style-fish`
+- `local-tiger-style-gdscript`
+- `local-tiger-style-glsl`
+- `local-tiger-style-go`
+- `local-tiger-style-godot`
+- `local-tiger-style-graphql`
+- `local-tiger-style-groovy`
+- `local-tiger-style-hcl`
+- `local-tiger-style-hlsl`
+- `local-tiger-style-html`
+- `local-tiger-style-java`
+- `local-tiger-style-json`
+- `local-tiger-style-julia`
+- `local-tiger-style-just`
+- `local-tiger-style-kotlin`
+- `local-tiger-style-lua`
+- `local-tiger-style-maintenance`
+- `local-tiger-style-mcp`
+- `local-tiger-style-mdx`
+- `local-tiger-style-mojo`
+- `local-tiger-style-nginx`
+- `local-tiger-style-nix`
+- `local-tiger-style-odin`
+- `local-tiger-style-opengl`
+- `local-tiger-style-php`
+- `local-tiger-style-powershell`
+- `local-tiger-style-proto`
+- `local-tiger-style-python`
+- `local-tiger-style-r`
+- `local-tiger-style-rego`
+- `local-tiger-style-ron`
+- `local-tiger-style-ruby`
+- `local-tiger-style-rust`
+- `local-tiger-style-scala`
+- `local-tiger-style-slang`
+- `local-tiger-style-slint`
+- `local-tiger-style-soql`
+- `local-tiger-style-spirv`
+- `local-tiger-style-sql`
+- `local-tiger-style-starlark`
+- `local-tiger-style-swift`
+- `local-tiger-style-systemd`
+- `local-tiger-style-terraform`
+- `local-tiger-style-toml`
+- `local-tiger-style-triton`
+- `local-tiger-style-typescript`
+- `local-tiger-style-typst`
+- `local-tiger-style-unity`
+- `local-tiger-style-unreal`
+- `local-tiger-style-verse`
+- `local-tiger-style-vim`
+- `local-tiger-style-vimdoc`
+- `local-tiger-style-visualforce`
+- `local-tiger-style-voxel`
+- `local-tiger-style-vulkan`
+- `local-tiger-style-wgsl`
+- `local-tiger-style-yaml`
+- `local-tiger-style-zig`
+- `local-timeline-semantics`
+- `local-topology-scan`
+- `local-twilight`
+- `local-underwater-god-rays`
+- `local-uniffi`
+- `local-unifi-site-networks`
+- `local-usability-audit`
+- `local-verified-move`
+- `local-verify-current-state`
+- `local-versemend`
+- `local-vfx-fire`
+- `local-vfx-ice`
+- `local-vfx-lightning`
+- `local-vfx-water-crystal`
+- `local-video-census`
+- `local-video-corpus-acquisition`
+- `local-video-reference-performance-transfer`
+- `local-video-to-rig-animation`
+- `local-vongola`
+- `local-wannier`
+- `local-warp`
+- `local-weather-system`
+- `local-weather-systems`
+- `local-weighted-mesh-puppet`
+- `local-wgsl-bevy-shader`
+- `local-writing-plans`
+- `local-writing-skills`
+- `local-wstg-checklist`
+- `local-yew`
+- `love2d-audio` (files not on the census machine, so no file hash or safety scan)
+- `love2d-basics` (files not on the census machine, so no file hash or safety scan)
+- `love2d-distribute` (files not on the census machine, so no file hash or safety scan)
+- `love2d-graphics` (files not on the census machine, so no file hash or safety scan)
+- `love2d-input` (files not on the census machine, so no file hash or safety scan)
+- `love2d-physics` (files not on the census machine, so no file hash or safety scan)
+- `love2d-platforms` (files not on the census machine, so no file hash or safety scan)
+- `love2d-scaffold` (files not on the census machine, so no file hash or safety scan)
+- `luarocks`
+- `mature-avatar-pipeline` (files not on the census machine, so no file hash or safety scan)
+- `rosenpass-pqc-vpn` (files not on the census machine, so no file hash or safety scan)
+- `sprite-sheet-animator` (files not on the census machine, so no file hash or safety scan)
 
-- `ardor-name-clearance` — metadata.content_label class: unlabelled (dir: ardor-name-clearance)
-- `local-mcp-apps` — metadata.content_label class: unlabelled (dir: local-mcp-apps)
-- `local-mcp-extensions` — metadata.content_label class: unlabelled (dir: local-mcp-extensions)
-- `local-mcp-skills` — metadata.content_label class: unlabelled (dir: local-mcp-skills)
-- `local-mcp-tasks` — metadata.content_label class: unlabelled (dir: local-mcp-tasks)
-- `local-section-tour-animation` — metadata.content_label class: unlabelled (dir: local-section-tour-animation)
+## No demo (273 of 364)
 
-## Layer reconciliation (by name)
-
-- Listed on the card layer but not in the census snapshot's entry list (0): none. These carry a card (and a card page) but no census facts of record — no content hash, token cost, or census verification is shown for them until the census next reaches them.
-- Excluded on the card layer but not in the census snapshot's excluded list (6): `ardor-name-clearance`, `local-mcp-apps`, `local-mcp-extensions`, `local-mcp-skills`, `local-mcp-tasks`, `local-section-tour-animation`.
-- Excluded in the census snapshot but not on the card layer (55): `local-ache`, `local-animation-grammar-atlas`, `local-ardor`, `local-boudoir-templates`, `local-cinematic-locked-3d`, `local-cups-measurement`, `local-daddy-style`, `local-dialogue-ensemble-scenes`, `local-doujin-corpus`, `local-drawn-pose-cadence`, `local-emissive-3d`, `local-finish-tranches`, `local-fleet-parametric-builds`, `local-frame-exact-long-loop`, `local-full-cadence-scenes`, `local-hands-on`, `local-held-cel-animation`, `local-held-composition-2d`, `local-house-style-3d-ensemble`, `local-hypno-technique`, `local-image-chain-sequences`, `local-kotama-style`, `local-long-cycle-full-cadence`, `local-lovense-api`, `local-mature-avatar-pipeline`, `local-mesmer`, `local-moondeep`, `local-moondeep-animation`, `local-multi-animator-3d-set`, `local-netorare`, `local-night-school-study`, `local-nsfw-face-states`, `local-ntr-corpus`, `local-opennsfw-library`, `local-pattern-cards`, `local-phorge-pipeline`, `local-pixel-art-micro-loops`, `local-pixel-staging`, `local-plate-level-packages`, `local-remake-a-game`, `local-seamless-micro-loops`, `local-short-cycle-vignettes`, `local-smooth-3d-interpolation`, `local-smutbase-census`, `local-strobe-asset-intake`, `local-strobe-game`, `local-strobe-publish`, `local-torogao-cli`, `local-torogao-editor`, `local-torori-catalogue`, `local-tweened-panel-motion`, `local-tweened-puppet-loops`, `local-voice-pipeline`, `local-voiced-long-form-scenes`, `local-wan-native-parity`.
+- `api-and-interface-design`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `arch-provision`: Changes the machine it runs on, so it was not run for a recording.
+- `arch-system-update`: Changes the machine it runs on, so it was not run for a recording.
+- `aur-malware-scan`: Changes the machine it runs on, so it was not run for a recording.
+- `github-personal`: Publishes or changes something under a real account, so it was not run for a recording.
+- `hyprland-session`: Changes the machine it runs on, so it was not run for a recording.
+- `local-acp-diver`: Needs Neovim with this configuration loaded, which the recording sandbox does not have.
+- `local-actix`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-agent-file-intake`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-agentscript-dev`: Needs a Salesforce org and a signed-in account. None was used for this page.
+- `local-ai-surface-ux-eval`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-ambient-life`: Its result is a finished animation. No piece was made with the skill for this page.
+- `local-animate-a-character`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-art-direction-loop`: Its result is generated media. Nothing was generated for this page.
+- `local-assetripper-rung`: Works on a game's own files, which can't be republished.
+- `local-asvs-review`: Needs the organisation's own tenant, network or records, which can't be shown publicly.
+- `local-audit-calendar`: Needs the organisation's own tenant, network or records, which can't be shown publicly.
+- `local-azure-hipaa-baseline`: Needs the organisation's own tenant, network or records, which can't be shown publicly.
+- `local-bevy`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-blast-radius`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-blender-authoring-loop`: Its result is finished art or a rig. Nothing was made with the skill for this page.
+- `local-blender-rigify`: Its result is finished art or a rig. Nothing was made with the skill for this page.
+- `local-boundary-card`: Its result is finished art or a rig. Nothing was made with the skill for this page.
+- `local-brainstorming`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-bundle-native-reader`: Works on a game's own files, which can't be republished.
+- `local-bunker`: Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result.
+- `local-character-art-production`: Its result is finished art or a rig. Nothing was made with the skill for this page.
+- `local-chunked-transcription`: Its test data isn't shipped with the skill, so its script could not run on real input.
+- `local-cli-for-agents`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-clip-export`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-companion-idle-animation`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-constructed-adapter-toolbench`: Needs a GPU model run, and none was made for this page.
+- `local-crates-publish`: Publishes to a live store or registry. Recording it would mean a real release.
+- `local-create-formal-verification-skill`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-cubism-inochi2d-authoring`: Its result is finished art or a rig. Nothing was made with the skill for this page.
+- `local-depth-mapped-layers`: Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page.
+- `local-design-dna`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-design-drift-check`: Its test data isn't shipped with the skill, so its script could not run on real input.
+- `local-design-lock`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-desperado`: Works inside one game's private project, which isn't shown here.
+- `local-diagnosing-sessions`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-dimensional-attribution`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-dioxus`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-distance-trail-emitter`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-distilly-profiles`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-diver-docs`: Needs Neovim with this configuration loaded, which the recording sandbox does not have.
+- `local-diver-lsp-config`: Needs Neovim with this configuration loaded, which the recording sandbox does not have.
+- `local-dream-transitions`: Its result is a finished animation. No piece was made with the skill for this page.
+- `local-egui`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-embassy`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-entra-identity-baseline`: Needs the organisation's own tenant, network or records, which can't be shown publicly.
+- `local-environments`: Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page.
+- `local-face-plausibility-gate`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-face-state-measurement`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-falling-leaves`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-fathom`: Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result.
+- `local-fathom-dyn-census`: Works on a game's own files, which can't be republished.
+- `local-fathom-game-extract`: Works on a game's own files, which can't be republished.
+- `local-fdroid-publish`: Publishes to a live store or registry. Recording it would mean a real release.
+- `local-firebase-ai-logic-basics`: Needs a Firebase project and a signed-in account. None was used for this page.
+- `local-firebase-basics`: Needs a Firebase project and a signed-in account. None was used for this page.
+- `local-firebase-firestore`: Needs a Firebase project and a signed-in account. None was used for this page.
+- `local-firebase-security-rules-auditor`: Needs a Firebase project and a signed-in account. None was used for this page.
+- `local-firestore-rules-creation`: Needs a Firebase project and a signed-in account. None was used for this page.
+- `local-first-weeks-verification`: Needs the organisation's own tenant, network or records, which can't be shown publicly.
+- `local-frame-exact-capture`: Its script needs a real project, page or photo set to work on, and none was set up for this page.
+- `local-framework-chooser`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-frontend-design`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-fyrox`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-game-feel-juice`: Its result is a finished animation. No piece was made with the skill for this page.
+- `local-game-intake`: Works on a game's own files, which can't be republished.
+- `local-game-lessons-harvest`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-gate-stack-conformance`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-git-wip-guard`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-glsl-studies`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-godot-composition`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-godot-genre-party`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-godot-genre-survival`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-godot-genre-tower-defense`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-godot-mcp-scene-builder`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-godot-performance-optimization`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-godot-resource-data-patterns`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-godot-shaders-basics`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-godot-signal-architecture`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-gpui`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-groom-cloth-first`: Its script needs a real project, page or photo set to work on, and none was set up for this page.
+- `local-gumroad-census-tools`: Works on a game's own files, which can't be republished.
+- `local-headhack-modelled-heads`: Its result is finished art or a rig. Nothing was made with the skill for this page.
+- `local-hipaa-risk-assessment`: Needs the organisation's own tenant, network or records, which can't be shown publicly.
+- `local-hotel-tales-grammar`: Works inside one game's private project, which isn't shown here.
+- `local-hyperfine-bench`: Its installed wrapper depends on files that are missing on the recording machine, so it fails to start.
+- `local-iced`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-il2cpp-native-rung`: Works on a game's own files, which can't be republished.
+- `local-img-video-mesh-pipeline`: Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page.
+- `local-improve-ui-motion`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-integration-custody`: Needs the organisation's own tenant, network or records, which can't be shown publicly.
+- `local-interactive-topography`: Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page.
+- `local-internal-comms`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-iostore-rung`: Works on a game's own files, which can't be republished.
+- `local-job-guards`: Its test data isn't shipped with the skill, so its script could not run on real input.
+- `local-js-to-rust-porting`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-kinetic-ui`: Its test data isn't shipped with the skill, so its script could not run on real input.
+- `local-leptos`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-level-construction`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-light-show-publish`: Publishes to a live store or registry. Recording it would mean a real release.
+- `local-live-measurement-gate`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-living-plates`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-loco`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-lumen-sfw-pipes`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-lumen-sprite-to-3d`: Its result is finished art or a rig. Nothing was made with the skill for this page.
+- `local-lupin-phaedrus`: Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result.
+- `local-macroquad`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-maintain-formal-verification-skill`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-maintain-verification-skill`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-manga-pages`: Its script needs a real project, page or photo set to work on, and none was set up for this page.
+- `local-mate-ladder`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-mcp-apps`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-mcp-builder`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-mcp-extensions`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-mcp-publish-verify`: Publishes to a live store or registry. Recording it would mean a real release.
+- `local-mcp-skills`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-mcp-tasks`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-memory-curation`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-mesh-avatar`: Its result is finished art or a rig. Nothing was made with the skill for this page.
+- `local-mhy1-payload-rung`: Works on a game's own files, which can't be republished.
+- `local-midi-generation`: Its script needs a file that isn't shipped with the skill or installed on the recording machine.
+- `local-mocap-pipeline`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-modder-recon`: Works on a game's own files, which can't be republished.
+- `local-model-route-ladder`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-moonwalk-debug`: It needs a running service, desktop or device that the recording sandbox doesn't have.
+- `local-motion-design`: Its result is a finished animation. No piece was made with the skill for this page.
+- `local-muse-linkedin-learning`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-mvmz-decrypt-rung`: Works on a game's own files, which can't be republished.
+- `local-nanolize-run`: Its test data isn't shipped with the skill, so its script could not run on real input.
+- `local-ocean-water`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-ontrack-publish`: Publishes to a live store or registry. Recording it would mean a real release.
+- `local-opentoonz-host`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-p3-production`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-paper-cinder-transition`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-particle-dissolve`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-penetration-test-programme`: Needs the organisation's own tenant, network or records, which can't be shown publicly.
+- `local-periscope`: Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result.
+- `local-pixel-post-chain`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-pixelcore-animation`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-pixelfx`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-poem`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-polar-landscape`: Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page.
+- `local-pratique`: Its server gave no output in the recording sandbox.
+- `local-primo-dispatch`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-python-to-rust-porting`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-re-cleanroom`: Works on a game's own files, which can't be republished.
+- `local-re-evidence-labels`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-re-pipeline`: Works on a game's own files, which can't be republished.
+- `local-re-verify-tiers`: Works on a game's own files, which can't be republished.
+- `local-readme-media-refresh`: Its result is generated media. Nothing was generated for this page.
+- `local-readonly-db-role`: Its check runs against a live database, which the recording sandbox doesn't have.
+- `local-receiving-code-review`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-relm4`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-repo-standard`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-review-ui-motion`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-rocket`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-rose`: It needs a running service, desktop or device that the recording sandbox doesn't have.
+- `local-rose-nvim`: Needs Neovim with this configuration loaded, which the recording sandbox does not have.
+- `local-rotoscope-route`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-rtic`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-salvo`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-sam3rs`: The tool it describes is retired.
+- `local-scan-wrap`: Its script needs a real project, page or photo set to work on, and none was set up for this page.
+- `local-screen-contract`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-sculpt-first`: Its result is finished art or a rig. Nothing was made with the skill for this page.
+- `local-seahawk`: It needs a running service, desktop or device that the recording sandbox doesn't have.
+- `local-section-tour-animation`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-sector-overlays`: Needs the organisation's own tenant, network or records, which can't be shown publicly.
+- `local-semantic-search`: Its script needs a file that isn't shipped with the skill or installed on the recording machine.
+- `local-serve-preflight`: Needs a GPU model run, and none was made for this page.
+- `local-sf-code-analyzer`: Needs a Salesforce org and a signed-in account. None was used for this page.
+- `local-sf-mcp`: Needs a Salesforce org and a signed-in account. None was used for this page.
+- `local-sf-org-workflows`: Needs a Salesforce org and a signed-in account. None was used for this page.
+- `local-signal-from-expert`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-signet`: It needs a running service, desktop or device that the recording sandbox doesn't have.
+- `local-skill-creator`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-skill-trust`: Its script needs a file that isn't shipped with the skill or installed on the recording machine.
+- `local-slint`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-slipway`: Publishes to a live store or registry. Recording it would mean a real release.
+- `local-source-mdl-rung`: Works on a game's own files, which can't be republished.
+- `local-spring-gesture-physics`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-springs-authoring`: Its result is finished art or a rig. Nothing was made with the skill for this page.
+- `local-sprite-acting`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-studio-brainstorm`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-studio-create-epics`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-studio-create-stories`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-studio-design-system`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-studio-dev-story`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-studio-gate-check`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-studio-playtest-report`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-studio-start`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-studio-story-done`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-sycamore`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-tackle`: Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result.
+- `local-tauri`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-teach`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-theodolite`: It needs a running service, desktop or device that the recording sandbox doesn't have.
+- `local-threejs-game-pack`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-tiger-style-apex`: Needs a Salesforce org and a signed-in account. None was used for this page.
+- `local-tiger-style-aseprite`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-astro`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-csharp`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-dockerfile`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-graphql`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-julia`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-just`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-maintenance`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-tiger-style-mdx`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-mojo`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-nginx`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-odin`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-powershell`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-r`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-ron`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-scala`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-slang`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-slint`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-soql`: Needs a Salesforce org and a signed-in account. None was used for this page.
+- `local-tiger-style-starlark`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-swift`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-systemd`: Changes the machine it runs on, so it was not run for a recording.
+- `local-tiger-style-unity`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-unreal`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-verse`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-visualforce`: Needs a Salesforce org and a signed-in account. None was used for this page.
+- `local-tiger-style-voxel`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-tiger-style-wgsl`: Its compiler, formatter or runtime isn't available in the offline recording sandbox.
+- `local-timeline-semantics`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-topology-scan`: Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page.
+- `local-twilight`: Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result.
+- `local-underwater-god-rays`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-uniffi`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-unifi-site-networks`: Needs the organisation's own tenant, network or records, which can't be shown publicly.
+- `local-usability-audit`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-verified-move`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-verify-current-state`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-versemend`: Works inside one game's private project, which isn't shown here.
+- `local-vfx-fire`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-vfx-ice`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-vfx-lightning`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-vfx-water-crystal`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-video-corpus-acquisition`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-video-reference-performance-transfer`: Its script needs a real project, page or photo set to work on, and none was set up for this page.
+- `local-video-to-rig-animation`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-voice-debug`: Its result is generated media. Nothing was generated for this page.
+- `local-voice-features`: Its result is generated media. Nothing was generated for this page.
+- `local-vongola`: Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result.
+- `local-wannier`: Its server gave no output in the recording sandbox.
+- `local-warp`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-weather-system`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-weather-systems`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-weighted-mesh-puppet`: Its result is a finished animation. No piece was made with the skill for this page.
+- `local-wgsl-bevy-shader`: Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page.
+- `local-writing-plans`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-wstg-checklist`: Its test data isn't shipped with the skill, so its script could not run on real input.
+- `local-yew`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `love2d-audio`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `love2d-basics`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `love2d-distribute`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `love2d-graphics`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `love2d-input`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `love2d-physics`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `love2d-platforms`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `love2d-scaffold`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `luarocks`: Publishes or changes something under a real account, so it was not run for a recording.
+- `mature-avatar-pipeline`: Its result is finished art or a rig. Nothing was made with the skill for this page.
+- `rosenpass-pqc-vpn`: Changes the machine it runs on, so it was not run for a recording.
+- `sprite-sheet-animator`: Its result is a finished animation or effect. No piece was made with the skill for this page.
