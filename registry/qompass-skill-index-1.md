@@ -238,6 +238,10 @@ report**, never silently dropped:
   snapshot via the generated data module; every registry
   page carries the envelope's snapshot id and generation
   date (DESIGN §3.2).
+- **`/llms.txt`** lists every skill once, with its trigger,
+  the neighbours it is mistaken for and the known gaps.
+  `scripts/skill_llms.py` builds it from the snapshot, the
+  profiles and the hand-written `registry/llms-notes.json`.
 - The **gunsmith skills-serving surface** (the MCP-side
   delivery layer: paginated list, per-skill get, bytes via
   resources) is a separate consumer-facing mechanism over

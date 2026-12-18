@@ -17,14 +17,16 @@ Both instruction sets together, without this file. Binary recordings count as fi
 
 | Path | Files | Added | Removed |
 |---|---|---|---|
+| `end2end/tests/llms.spec.ts` | 1 | 38 | 0 |
 | `end2end/tests/skills.spec.ts` | 1 | 161 | 0 |
 | `public/js/skills-search.js` | 1 | 23 | 3 |
-| `public/llms.txt` | 1 | 137 | 5 |
+| `public/llms.txt` | 1 | 1430 | 246 |
 | `public/registry/skills/demos/` | 196 | 0 | 0 |
 | `public/registry/skills/v1/` | 377 | 35705 | 3193 |
 | `public/search-index.json` | 1 | 863 | 5 |
 | `registry/category-review.md` | 1 | 205 | 0 |
-| `registry/qompass-skill-index-1.md` | 1 | 39 | 6 |
+| `registry/llms-notes.json` | 1 | 711 | 0 |
+| `registry/qompass-skill-index-1.md` | 1 | 43 | 6 |
 | `registry/skill-categories.json` | 1 | 2104 | 0 |
 | `registry/skill-demos.json` | 1 | 1267 | 0 |
 | `registry/skill-profiles.json` | 1 | 24648 | 0 |
@@ -33,9 +35,13 @@ Both instruction sets together, without this file. Binary recordings count as fi
 | `registry/skills-snapshot.json` | 1 | 4357 | 2475 |
 | `scripts/build-skill-profiles.py` | 1 | 298 | 0 |
 | `scripts/build-skill-snapshot-from-export.py` | 1 | 42 | 6 |
+| `scripts/generate-llms-txt.py` | 1 | 26 | 16 |
 | `scripts/generate-skill-registry.py` | 1 | 308 | 376 |
 | `scripts/prerender.sh` | 1 | 3 | 3 |
+| `scripts/skill_llms.py` | 1 | 152 | 0 |
+| `scripts/test-generate-llms-txt.py` | 1 | 16 | 7 |
 | `scripts/test-generate-skill-registry.py` | 1 | 189 | 5 |
+| `scripts/test_skill_llms.py` | 1 | 81 | 0 |
 | `src/app.rs` | 1 | 2 | 1 |
 | `src/pages/mod.rs` | 1 | 1 | 0 |
 | `src/pages/skill_card_data.rs` | 1 | 3290 | 2647 |
@@ -43,7 +49,7 @@ Both instruction sets together, without this file. Binary recordings count as fi
 | `src/pages/skill_registry_data.rs` | 1 | 3465 | 938 |
 | `src/pages/skills_pages.rs` | 1 | 441 | 262 |
 | `style/main.css` | 1 | 76 | 28 |
-| **All** | 597 | 88023 | 10033 |
+| **All** | 603 | 90344 | 10297 |
 
 ## Failures that were there before
 

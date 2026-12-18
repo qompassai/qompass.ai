@@ -1,0 +1,711 @@
+{
+ "format": "skill-llms-notes/1",
+ "note": "Hand-written decisions behind the skills part of llms.txt. scopes: what a skill is for, in one phrase, printed on its neighbours. Neighbours themselves are found by scripts/skill_llms.py. A gap is checked: none of its absent terms may appear in a listed skill.",
+ "added_pairs": [
+  [
+   "local-ambient-life",
+   "local-weather-systems"
+  ],
+  [
+   "local-asvs-review",
+   "local-penetration-test-programme"
+  ],
+  [
+   "local-asvs-review",
+   "local-wstg-checklist"
+  ],
+  [
+   "local-axum",
+   "local-loco"
+  ],
+  [
+   "local-azure-hipaa-baseline",
+   "local-hipaa-risk-assessment"
+  ],
+  [
+   "local-bevy",
+   "local-macroquad"
+  ],
+  [
+   "local-bevy",
+   "local-wgsl-bevy-shader"
+  ],
+  [
+   "local-blender-authoring-loop",
+   "local-blender-rigify"
+  ],
+  [
+   "local-brainstorming",
+   "local-studio-brainstorm"
+  ],
+  [
+   "local-clap",
+   "local-cli-for-agents"
+  ],
+  [
+   "local-design-dna",
+   "local-design-lock"
+  ],
+  [
+   "local-design-drift-check",
+   "local-usability-audit"
+  ],
+  [
+   "local-design-lock",
+   "local-screen-contract"
+  ],
+  [
+   "local-face-plausibility-gate",
+   "local-face-state-measurement"
+  ],
+  [
+   "local-fathom",
+   "local-fathom-dyn-census"
+  ],
+  [
+   "local-firebase-security-rules-auditor",
+   "local-firestore-rules-creation"
+  ],
+  [
+   "local-glsl-studies",
+   "local-tiger-style-glsl"
+  ],
+  [
+   "local-godot-composition",
+   "local-godot-signal-architecture"
+  ],
+  [
+   "local-godot-composition",
+   "local-tiger-style-godot"
+  ],
+  [
+   "local-lumen",
+   "local-lumen-sprite-to-3d"
+  ],
+  [
+   "local-mate-ladder",
+   "local-model-route-ladder"
+  ],
+  [
+   "local-mcp-builder",
+   "local-mcp-lifecycle"
+  ],
+  [
+   "local-mcp-builder",
+   "local-tiger-style-mcp"
+  ],
+  [
+   "local-mcp-contract-testing",
+   "local-mcp-lifecycle"
+  ],
+  [
+   "local-mcp-lifecycle",
+   "local-mcp-publish-verify"
+  ],
+  [
+   "local-mcp-tool-annotations",
+   "local-tiger-style-mcp"
+  ],
+  [
+   "local-media-qa-gate",
+   "local-video-census"
+  ],
+  [
+   "local-ocean-water",
+   "local-vfx-water-crystal"
+  ],
+  [
+   "local-python-to-rust-porting",
+   "local-tiger-style-rust"
+  ],
+  [
+   "local-re-cleanroom",
+   "local-re-evidence-labels"
+  ],
+  [
+   "local-re-pipeline",
+   "local-re-verify-tiers"
+  ],
+  [
+   "local-rose",
+   "local-rose-nvim"
+  ],
+  [
+   "local-router-fingerprint",
+   "local-skill-search"
+  ],
+  [
+   "local-seahawk",
+   "local-tiger-style-unreal"
+  ],
+  [
+   "local-semantic-search",
+   "local-skill-search"
+  ],
+  [
+   "local-sf-org-workflows",
+   "local-tiger-style-soql"
+  ],
+  [
+   "local-skill-creator",
+   "local-writing-skills"
+  ],
+  [
+   "local-slint",
+   "local-tiger-style-slint"
+  ],
+  [
+   "local-sprite-acting",
+   "sprite-sheet-animator"
+  ],
+  [
+   "local-studio-gate-check",
+   "local-studio-story-done"
+  ],
+  [
+   "local-tiger-style-aseprite",
+   "sprite-sheet-animator"
+  ],
+  [
+   "local-tiger-style-c",
+   "local-tiger-style-zig"
+  ],
+  [
+   "local-tiger-style-glsl",
+   "local-tiger-style-hlsl"
+  ],
+  [
+   "local-tiger-style-glsl",
+   "local-tiger-style-opengl"
+  ],
+  [
+   "local-tiger-style-json",
+   "local-tiger-style-ron"
+  ],
+  [
+   "local-tiger-style-json",
+   "local-tiger-style-toml"
+  ],
+  [
+   "local-tiger-style-json",
+   "local-tiger-style-yaml"
+  ],
+  [
+   "local-tiger-style-lua",
+   "local-tiger-style-vim"
+  ],
+  [
+   "local-tiger-style-soql",
+   "local-tiger-style-sql"
+  ],
+  [
+   "local-tiger-style-spirv",
+   "local-tiger-style-vulkan"
+  ],
+  [
+   "local-tiger-style-vim",
+   "local-tiger-style-vimdoc"
+  ]
+ ],
+ "rejected_pairs": [
+  {
+   "pair": [
+    "local-actix",
+    "local-dioxus"
+   ],
+   "reason": "One runs on a server and the other in a browser or desktop window; they look alike only because both are Rust."
+  },
+  {
+   "pair": [
+    "local-axum",
+    "local-dioxus"
+   ],
+   "reason": "One runs on a server and the other in a browser or desktop window; they look alike only because both are Rust."
+  },
+  {
+   "pair": [
+    "local-axum",
+    "local-tauri"
+   ],
+   "reason": "One runs on a server and the other in a browser or desktop window; they look alike only because both are Rust."
+  },
+  {
+   "pair": [
+    "local-egui",
+    "local-ratatui"
+   ],
+   "reason": "A desktop window and a terminal interface."
+  },
+  {
+   "pair": [
+    "local-fdroid-publish",
+    "local-mcp-publish-verify"
+   ],
+   "reason": "An app release and an MCP server release share little beyond the word publish."
+  },
+  {
+   "pair": [
+    "local-firebase-ai-logic-basics",
+    "local-firebase-firestore"
+   ],
+   "reason": "An AI model client and a database, alike only in being Firebase."
+  },
+  {
+   "pair": [
+    "local-firebase-basics",
+    "local-firebase-security-rules-auditor"
+   ],
+   "reason": "Command-line setup and a rules review, alike only in being Firebase."
+  },
+  {
+   "pair": [
+    "local-light-show-publish",
+    "local-mcp-publish-verify"
+   ],
+   "reason": "An app release and an MCP server release share little beyond the word publish."
+  },
+  {
+   "pair": [
+    "local-macroquad",
+    "local-ratatui"
+   ],
+   "reason": "A game window and a terminal interface; nobody choosing one is choosing the other."
+  },
+  {
+   "pair": [
+    "local-mcp-publish-verify",
+    "local-ontrack-publish"
+   ],
+   "reason": "An app release and an MCP server release share little beyond the word publish."
+  },
+  {
+   "pair": [
+    "local-relm4",
+    "local-sycamore"
+   ],
+   "reason": "A Linux desktop toolkit and a browser frontend."
+  },
+  {
+   "pair": [
+    "local-rocket",
+    "local-tauri"
+   ],
+   "reason": "One runs on a server and the other in a browser or desktop window; they look alike only because both are Rust."
+  },
+  {
+   "pair": [
+    "local-tiger-style-aseprite",
+    "local-tiger-style-blender"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  },
+  {
+   "pair": [
+    "local-tiger-style-aseprite",
+    "local-tiger-style-godot"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  },
+  {
+   "pair": [
+    "local-tiger-style-blender",
+    "local-tiger-style-godot"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  },
+  {
+   "pair": [
+    "local-tiger-style-blender",
+    "local-tiger-style-unity"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  },
+  {
+   "pair": [
+    "local-tiger-style-d",
+    "local-tiger-style-lua"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  },
+  {
+   "pair": [
+    "local-tiger-style-d",
+    "local-tiger-style-rust"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  },
+  {
+   "pair": [
+    "local-tiger-style-go",
+    "local-tiger-style-python"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  },
+  {
+   "pair": [
+    "local-tiger-style-godot",
+    "local-tiger-style-unity"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  },
+  {
+   "pair": [
+    "local-tiger-style-godot",
+    "local-tiger-style-unreal"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  },
+  {
+   "pair": [
+    "local-tiger-style-lua",
+    "local-tiger-style-rust"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  },
+  {
+   "pair": [
+    "local-tiger-style-mojo",
+    "local-tiger-style-rust"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  },
+  {
+   "pair": [
+    "local-tiger-style-odin",
+    "local-tiger-style-rust"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  },
+  {
+   "pair": [
+    "local-tiger-style-unity",
+    "local-tiger-style-unreal"
+   ],
+   "reason": "Different languages or tools. The file being edited decides, and each guide names its own."
+  }
+ ],
+ "scopes": {
+  "arch-provision": "setting up a fresh Arch machine from nothing",
+  "arch-system-update": "the routine update of an Arch machine that already runs",
+  "bloch": "making a ranked map of one codebase with the bloch CLI",
+  "local-actix": "an Actix Web service built on its App and actor model",
+  "local-agentscript-dev": "writing and testing Agentforce agents in AgentScript",
+  "local-ambient-life": "adding small constant motion so a scene feels alive",
+  "local-assetripper-rung": "checking a Unity extraction against AssetRipper as the second opinion",
+  "local-asvs-review": "commissioning an outside application review against OWASP ASVS",
+  "local-audit-calendar": "keeping dated compliance duties scheduled and evidenced",
+  "local-axum": "the default Rust HTTP service, on axum and tower",
+  "local-azure-hipaa-baseline": "checking Azure services against the HIPAA baseline",
+  "local-bevy": "a game scene in Bevy's entity system",
+  "local-blender-authoring-loop": "driving one character through the whole Blender pipeline",
+  "local-blender-rigify": "rigging a character in Blender",
+  "local-bloch": "filing, promoting or reclassifying shared memory under the lane rules",
+  "local-brainstorming": "settling the design of ordinary software before building it",
+  "local-bundle-native-reader": "the default Unity bundle reader, for serialized values",
+  "local-character-art-production": "a game's full character-art set",
+  "local-clap": "parsing a Rust program's arguments with clap",
+  "local-cli-for-agents": "designing a command line an agent can run without getting stuck",
+  "local-companion-idle-animation": "12-frame idle strips for a companion character",
+  "local-crates-publish": "publishing a Rust crate to crates.io",
+  "local-create-formal-verification-skill": "setting up a new formal check for risky code",
+  "local-create-verification-skill": "scripting how to drive a real app the way a user does, for the first time",
+  "local-design-dna": "measuring a reference design into a numeric profile",
+  "local-design-drift-check": "checking a built surface against its own design lock",
+  "local-design-lock": "fixing the design direction before any code is written",
+  "local-dioxus": "a full web app in one Dioxus component tree",
+  "local-egui": "an immediate-mode desktop tool window",
+  "local-embassy": "async firmware on Embassy",
+  "local-engine-capture-traps": "capturing from a Godot or Bevy game",
+  "local-entra-identity-baseline": "sign-in policy and privileged access in Entra ID",
+  "local-face-plausibility-gate": "judging whether an animated face is anatomically possible",
+  "local-face-state-measurement": "measuring eyes, mouth and gaze in a generated face",
+  "local-fathom": "running fathom as a whole: install, profiles and handshake",
+  "local-fathom-dyn-census": "counting and searching the memory regions of a core file",
+  "local-fathom-game-extract": "calling fathom's extraction tools on a shipped game",
+  "local-fdroid-publish": "submitting any Android app to F-Droid",
+  "local-firebase-ai-logic-basics": "calling Gemini models from app code through Firebase",
+  "local-firebase-basics": "installing the Firebase CLI, signing in and creating a project",
+  "local-firebase-firestore": "modelling, indexing and querying a Firestore database",
+  "local-firebase-security-rules-auditor": "reviewing existing Firebase rules for holes",
+  "local-firestore-rules-creation": "writing new Firestore rules",
+  "local-frame-exact-capture": "capturing a web page as exact frames",
+  "local-fyrox": "a game scene in Fyrox",
+  "local-gguf-radar": "scanning a GGUF file before first load",
+  "local-glsl-studies": "looking up a shader technique in a library of GLSL studies",
+  "local-godot-composition": "building entities from single-purpose components",
+  "local-godot-signal-architecture": "deciding how events and calls travel between systems",
+  "local-gpui": "a GPU-drawn desktop tool that also has a terminal face",
+  "local-hipaa-risk-assessment": "the HIPAA risk analysis itself",
+  "local-iced": "a desktop app in iced's update-and-view shape",
+  "local-il2cpp-native-rung": "reading the native code of a Unity IL2CPP game",
+  "local-improve-ui-motion": "finding what to fix across an app's motion and planning it",
+  "local-iostore-rung": "reading Unreal IoStore containers",
+  "local-js-to-rust-porting": "porting JavaScript or TypeScript to Rust",
+  "local-kenney-sourcing": "getting Kenney game kits with the licence confirmed",
+  "local-lane-action-audit": "checking what lanes did for collisions and skipped gates",
+  "local-lane-record-gate": "checking that a lane's record file exists and is complete",
+  "local-light-show-publish": "releasing the Light Show game",
+  "local-loco": "a full-stack Rust app that needs a database, sign-in and background jobs together",
+  "local-lumen": "running lumen from its installed copy",
+  "local-lumen-sfw-pipes": "running a content pipeline in lumen from freeze to proof",
+  "local-lumen-sprite-to-3d": "turning a 2D sprite into a 3D character with lumen",
+  "local-macroquad": "a small game loop in macroquad",
+  "local-maintain-formal-verification-skill": "bringing an existing formal check back in line with changed code",
+  "local-maintain-verification-skill": "refreshing an existing app-driving script and its feature map",
+  "local-mate-ladder": "promoting the MATE watch automation stage by stage",
+  "local-mcp-apps": "serving an interactive page from an MCP server",
+  "local-mcp-builder": "building an MCP server or client",
+  "local-mcp-contract-testing": "comparing a live MCP server with the tools it declares",
+  "local-mcp-lifecycle": "taking an MCP server from intake to a published release",
+  "local-mcp-publish-verify": "checking a released MCP server agrees on name and version everywhere",
+  "local-mcp-skills": "serving skills from an MCP server",
+  "local-mcp-tool-annotations": "setting the read-only, destructive and similar hints on MCP tools",
+  "local-media-qa-gate": "checking a finished audio or video file before delivery",
+  "local-meister": "working on meister as a whole",
+  "local-mesh-avatar": "rigging one illustration as a live 2D mesh",
+  "local-mhy1-payload-rung": "reading miHoYo mhy1 containers",
+  "local-model-gate": "scanning a model file that is not GGUF before first load",
+  "local-model-route-ladder": "reaching one exact pinned model, or reporting that it was not served",
+  "local-muse-linkedin-learning": "studying from LinkedIn Learning courses",
+  "local-ocean-water": "open sea in a 3D scene",
+  "local-ontrack-publish": "releasing the ONTrack app",
+  "local-openverse-sourcing": "getting openly licensed images or audio through Openverse",
+  "local-penetration-test-programme": "running a penetration test engagement with a vendor",
+  "local-poem": "a service built around its OpenAPI description, in poem",
+  "local-polyhaven-sourcing": "getting CC0 textures, HDRIs or models from Poly Haven",
+  "local-python-to-rust-porting": "porting a Python app to Rust",
+  "local-qxet": "working on or running the qxet store itself",
+  "local-ratatui": "a terminal user interface",
+  "local-re-cleanroom": "splitting a rebuild between a writer who sees the source and a builder who does not",
+  "local-re-evidence-labels": "marking how each reverse-engineering claim is known",
+  "local-re-pipeline": "running a studied game from intake to finished rebuild",
+  "local-re-verify-tiers": "proving a rebuild behaves like the original",
+  "local-relm4": "a native GTK4 desktop app",
+  "local-review-ui-motion": "approving or blocking one change to an app's motion",
+  "local-rocket": "a quick service on Rocket's macro routes and guards",
+  "local-rose": "running the rose agent server",
+  "local-rose-nvim": "working on the rose.nvim editor plugin",
+  "local-router-fingerprint": "narrowing the skill list to what one project can use",
+  "local-rtic": "interrupt-driven firmware on RTIC",
+  "local-salvo": "a service on salvo's router tree and depot middleware",
+  "local-scan-wrap": "turning photos of a subject into a clean mesh",
+  "local-screen-contract": "agreeing one screen's regions and states before building it",
+  "local-seahawk": "driving the Unreal editor and other programs through the seahawk broker",
+  "local-semantic-search": "finding a skill by meaning when the words differ",
+  "local-sf-code-analyzer": "scanning Salesforce code and fixing what the scan finds",
+  "local-sf-mcp": "editing or wiring the Neovim client for Salesforce's hosted MCP servers",
+  "local-sf-org-workflows": "deploying, testing and querying a Salesforce org from the terminal",
+  "local-skill-creator": "drafting or sharpening a skill file in a Neovim workflow",
+  "local-skill-search": "getting candidate skills for a task from the catalogue",
+  "local-slint": "building a Slint app",
+  "local-spina": "running or checking the installed spina tool as a whole",
+  "local-sprite-acting": "directing how a sprite performs",
+  "local-studio-brainstorm": "settling a game's concept and pillars",
+  "local-studio-create-epics": "splitting an approved game design into epics",
+  "local-studio-create-stories": "splitting one epic into stories",
+  "local-studio-design-system": "writing the design document for one game system",
+  "local-studio-dev-story": "doing the work of one ready story",
+  "local-studio-gate-check": "running one named studio gate",
+  "local-studio-story-done": "closing a finished story",
+  "local-sycamore": "a fine-grained reactive browser frontend in Sycamore",
+  "local-tauri": "a web frontend shipped inside a desktop window",
+  "local-teach": "being taught a topic with no course behind it",
+  "local-tiger-style-apex": "the style guide for Apex code",
+  "local-tiger-style-aseprite": "the style guide for Aseprite scripts",
+  "local-tiger-style-blender": "the style guide for Blender Python code",
+  "local-tiger-style-c": "the style guide for C",
+  "local-tiger-style-cpp": "the style guide for C++",
+  "local-tiger-style-cuda": "the style guide for CUDA kernels",
+  "local-tiger-style-gdscript": "the style guide for the GDScript language",
+  "local-tiger-style-glsl": "the style guide for GLSL shaders",
+  "local-tiger-style-godot": "the style guide for Godot projects and scenes",
+  "local-tiger-style-hcl": "the style guide for HCL files in general",
+  "local-tiger-style-hlsl": "the style guide for HLSL shaders",
+  "local-tiger-style-json": "the style guide for JSON",
+  "local-tiger-style-lua": "the style guide for Lua",
+  "local-tiger-style-mcp": "the style guide for MCP server code",
+  "local-tiger-style-opengl": "the style guide for code that calls OpenGL",
+  "local-tiger-style-ron": "the style guide for RON",
+  "local-tiger-style-rust": "the style guide for Rust",
+  "local-tiger-style-slint": "the style guide for Slint markup",
+  "local-tiger-style-soql": "the style guide for SOQL queries",
+  "local-tiger-style-spirv": "the style guide for SPIR-V modules",
+  "local-tiger-style-sql": "the style guide for SQL outside Salesforce",
+  "local-tiger-style-terraform": "the style guide for Terraform configurations",
+  "local-tiger-style-toml": "the style guide for TOML",
+  "local-tiger-style-triton": "the style guide for Triton kernels",
+  "local-tiger-style-unreal": "the style guide for Unreal C++",
+  "local-tiger-style-vim": "the style guide for Vimscript",
+  "local-tiger-style-vimdoc": "the style guide for Vim help files",
+  "local-tiger-style-visualforce": "the style guide for Visualforce pages",
+  "local-tiger-style-vulkan": "the style guide for code that calls Vulkan",
+  "local-tiger-style-wgsl": "the style guide for WGSL shaders",
+  "local-tiger-style-yaml": "the style guide for YAML",
+  "local-tiger-style-zig": "the style guide for Zig",
+  "local-topology-scan": "a visual effect where a scan sweeps over a mesh",
+  "local-usability-audit": "rating usability and accessibility problems",
+  "local-vfx-ice": "frost, ice spikes and shattering in 3D effects",
+  "local-vfx-water-crystal": "water orbs, streams and crystals in 3D effects",
+  "local-video-census": "counting shots, cuts and cadence in a source video",
+  "local-video-reference-performance-transfer": "copying a whole performance from video onto a rig",
+  "local-video-to-rig-animation": "measuring a reference video, then writing the animation in code",
+  "local-voice-debug": "finding what is wrong in a voice feature from its logs",
+  "local-voice-features": "adding dictation, read-aloud or voice notes to an app",
+  "local-warp": "a small service composed from warp filters",
+  "local-weather-system": "tuning how rain, storm and snow look and sound (a near-duplicate, adapted from the same source)",
+  "local-weather-systems": "defining the weather state record and its transitions (a near-duplicate, adapted from the same source)",
+  "local-wgsl-bevy-shader": "building one Bevy shader from source to picture",
+  "local-writing-skills": "writing an estate skill and proving that it changes behaviour",
+  "local-wstg-checklist": "testing this estate's own network services against OWASP WSTG",
+  "local-yew": "a browser frontend in Yew function components",
+  "love2d-audio": "sound in a LÖVE game",
+  "love2d-basics": "the LÖVE game loop and project layout",
+  "love2d-distribute": "packaging a LÖVE game for release",
+  "love2d-graphics": "drawing in a LÖVE game",
+  "love2d-input": "keyboard, mouse, touch and gamepad in a LÖVE game",
+  "love2d-physics": "collisions and bodies in a LÖVE game",
+  "love2d-platforms": "platform differences in a LÖVE game",
+  "love2d-scaffold": "starting a new LÖVE project from a template",
+  "mature-avatar-pipeline": "making older-looking sprite variants in Aseprite",
+  "meister-build-and-gate": "compiling meister and running its checks",
+  "meister-genre-packs": "choosing or writing a genre pack for a meister project",
+  "meister-lane-law": "meister's lane stamps and refusals",
+  "meister-tool-surface": "adding or changing a meister tool",
+  "qxet-integrity": "checking a qxet store for damage and clearing unused chunks",
+  "qxet-store": "putting files into a qxet store and getting them back",
+  "spina-census": "counting and inspecting what a Spine file holds",
+  "spina-transcode": "converting a Spine file into rig and clip files",
+  "spina-verify": "checking that a Spine read or conversion is correct",
+  "sprite-sheet-animator": "making the frames and packing the sprite sheet"
+ },
+ "gaps": [
+  {
+   "need": "Streaming speech-to-text or live captions",
+   "evidence": "`local-voice-features` names this as its own gap G-2",
+   "absent": [
+    "live captioning"
+   ]
+  },
+  {
+   "need": "Telling speakers apart in a recording (diarization)",
+   "evidence": "`local-voice-features` names this as its own gap G-3",
+   "absent": [
+    "speaker separation"
+   ]
+  },
+  {
+   "need": "Realtime two-way voice conversation",
+   "evidence": "`local-voice-features` names this as its own gap G-1",
+   "absent": [
+    "full-duplex"
+   ]
+  },
+  {
+   "need": "Word-level timing for generated speech, as karaoke text needs",
+   "evidence": "`local-voice-features` names this as its own gap G-5",
+   "absent": [
+    "karaoke"
+   ]
+  },
+  {
+   "need": "Decoding BC4, BC5, BC6H, ETC or ASTC game textures",
+   "evidence": "`local-fathom-game-extract` lists these formats as still open",
+   "absent": [
+    "bc6h",
+    "astc",
+    "etc2"
+   ]
+  },
+  {
+   "need": "Editing shared documents and spreadsheets in a hosted office suite",
+   "evidence": "the plugin review of 2026-12-17 looked at Google Docs, Google Sheets and OneDrive and added none",
+   "absent": [
+    "google docs",
+    "google sheets",
+    "onedrive"
+   ]
+  },
+  {
+   "need": "Customer records or sales outreach outside Salesforce",
+   "evidence": "the plugin review of 2026-12-17 looked at HubSpot, Zoho, Gong and Outreach and added none",
+   "absent": [
+    "hubspot",
+    "zoho",
+    "gong"
+   ]
+  },
+  {
+   "need": "Doing the bookkeeping, invoicing or paying itself",
+   "evidence": "the plugin review of 2026-12-17 looked at Xero, PayPal and FreshBooks and added none",
+   "absent": [
+    "xero",
+    "paypal",
+    "freshbooks"
+   ]
+  },
+  {
+   "need": "Help-desk and customer support systems",
+   "evidence": "the plugin review of 2026-12-17 looked at Intercom and Zendesk and added none",
+   "absent": [
+    "intercom",
+    "zendesk"
+   ]
+  },
+  {
+   "need": "Advertising, search ranking and marketing email",
+   "evidence": "the plugin review of 2026-12-17 looked at Google Ads, Semrush, Ahrefs, Mailchimp and Klaviyo and added none",
+   "absent": [
+    "google ads",
+    "semrush",
+    "ahrefs",
+    "mailchimp",
+    "klaviyo"
+   ]
+  },
+  {
+   "need": "Running an online shop",
+   "evidence": "the plugin review of 2026-12-17 looked at Shopify and Square and added none",
+   "absent": [
+    "shopify",
+    "square"
+   ]
+  },
+  {
+   "need": "Hiring, payroll and staff records",
+   "evidence": "the plugin review of 2026-12-17 looked at Ashby, Greenhouse, Workday and Gusto and added none",
+   "absent": [
+    "ashby",
+    "greenhouse",
+    "workday",
+    "gusto"
+   ]
+  },
+  {
+   "need": "Team chat and hosted meetings",
+   "evidence": "the plugin review of 2026-12-17 looked at Zoom, Webex and WhatsApp and added none",
+   "absent": [
+    "webex",
+    "whatsapp"
+   ]
+  },
+  {
+   "need": "Hosted task boards",
+   "evidence": "the plugin review of 2026-12-17 looked at Todoist, Smartsheet, Trello and Wrike and added none",
+   "absent": [
+    "todoist",
+    "smartsheet",
+    "trello",
+    "wrike"
+   ]
+  },
+  {
+   "need": "Trading and investment accounts",
+   "evidence": "the plugin review of 2026-12-17 looked at Robinhood, Coinbase and Polymarket and added none",
+   "absent": [
+    "robinhood",
+    "coinbase",
+    "polymarket"
+   ]
+  }
+ ]
+}

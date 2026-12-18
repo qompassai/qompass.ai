@@ -5,7 +5,7 @@ Cases:
   1. Fixture tree: every source class contributes its route —
      fixed (prerender.sh ROUTES), solution (SOLUTIONS), guide
      (ready app toml), MCP server (MCP_SERVERS), skill
-     (SKILL_ENTRIES), manuscript (ready toml + snapshot title),
+     (registry/*.json), manuscript (ready toml + snapshot title),
      Tiger Style reference, Field Notes entry — and the fathom
      re-history route rides along.
   2. A route whose sources carry no description is emitted
@@ -20,6 +20,7 @@ Cases:
 
 Run: python3 scripts/test-generate-llms-txt.py  (exit 0 = all pass)
 """
+import json
 import re
 import shutil
 import subprocess
@@ -56,10 +57,15 @@ def fixture_tree(base):
         base / "src/pages/registry_data.rs",
         'pub const MCP_SERVERS: [McpServer; 1] = [\n    mcp("Test Server", "Does tests.", "a", "b", None),\n];\n',
     )
-    write(
-        base / "src/pages/skill_registry_data.rs",
-        'skill("demo-skill", "demo-skill", "custom-skills", "A demo skill.", "x"),\n',
-    )
+    shutil.copy(ROOT / "scripts" / "skill_llms.py", base / "scripts" / "skill_llms.py")
+    entry = {"name": "demo-skill", "description": "A demo skill. Use when a demonstration of the registry is wanted."}
+    profile = {"category": {"primary": "demo", "secondary": []}, "audit": {"skill_md_sha256": "ab" * 32}}
+    write(base / "registry/skills-snapshot.json", json.dumps({"entries": [entry]}))
+    write(base / "registry/skill-profiles.json",
+          json.dumps({"categories": {"demo": {"name": "Demo"}}, "profiles": {"demo-skill": profile}}))
+    write(base / "registry/llms-notes.json", json.dumps({
+        "format": "skill-llms-notes/1", "added_pairs": [], "rejected_pairs": [], "scopes": {},
+        "gaps": [{"need": "Flying", "evidence": "nothing flies", "absent": ["aeroplane"]}]}))
     write(
         base / "src/manuscript_data.rs",
         'Manuscript { slug: "paper-one", title: "Paper One Title", },\n',
@@ -131,7 +137,8 @@ def main() -> int:
     sections = [line[3:] for line in lines if line.startswith("## ")]
     check(
         "real: sections of record, in order",
-        sections == ["Pages", "Solutions", "MCP Servers", "Skills Registry", "Research", "Standards", "Field Notes"],
+        sections[:7] == ["Selection rules", "Pages", "Solutions", "MCP Servers", "Research", "Standards", "Field Notes"]
+        and all(s.startswith("Skills: ") for s in sections[7:-1]) and sections[-1] == "No skill covers",
         str(sections),
     )
     link_re = re.compile(r"^- \[(.+)\]\((https://qompass\.ai/[^)]*)\)(: .+)?$")
@@ -148,7 +155,9 @@ def main() -> int:
             per_section[current] = 0
         elif line.startswith("- [") and current:
             per_section[current] += 1
-    check("real: every section non-empty", all(per_section.get(name, 0) > 0 for name in sections), str(per_section))
+    check("real: every section non-empty",
+          all(per_section[name] > 0 for name in sections if name not in ("Selection rules", "No skill covers")),
+          str(per_section))
     for url in ["/", "/solutions/skills", "/solutions/mcp/fathom", "/field-notes/notes/tia-598-color-code", "/standards/adapters"]:
         check(f"real: route listed {url}", f"](https://qompass.ai{url})" in text)
 
