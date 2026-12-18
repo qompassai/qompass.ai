@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-slipway",
     "dir_name": "local-slipway",
     "home": "custom-skills",
     "description": "Operate slipway, the deterministic release MCP for the Owner's own Android apps: 15 tools in class order — read (slipway_status, toolchain, inspect, verify, release_check, certify, bundle_check), execute (build, install, device_open, device_verify, device_close, drive_app), consequential (sign, release) gated by the signed-authority chain, every action on the slipway.receipt log. Use when building, verifying, signing, or preparing a release of an estate Android app, or checking certification verdicts. Trigger keywords: slipway, release MCP, slipway_sign, slipway_release, certify, not_certified, receipt log, signed-authority.",
-    "version": "5919b6c908c9",
-    "content_sha256": "5919b6c908c92771fe68a676aa49d48b7553fabad1ab153b9da8316aed89feca",
+    "version": "ef2c78a587c9",
+    "content_sha256": "ef2c78a587c9be539cb2b0c840cf42eb1fe2b9a019bcfdbf5e0105ada59eadff",
     "token_cost": {
       "body": 543,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "5919b6c908c92771fe68a676aa49d48b7553fabad1ab153b9da8316aed89feca",
+        "version": "ef2c78a587c9be539cb2b0c840cf42eb1fe2b9a019bcfdbf5e0105ada59eadff",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "211aecd11d75d65f4a2c3ff042a2ddcff262494b558140a1d33cca041ed4ad08",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "the slipway server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the slipway server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs the slipway server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "the slipway server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the slipway server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Publishes to a live store or registry. Recording it would mean a real release."

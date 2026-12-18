@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tackle",
     "dir_name": "local-tackle",
     "home": "custom-skills",
     "description": "Operate tackle, the live game-editor broker MCP: a running Unity editor connects to tackle's local bridge (ws://127.0.0.1:9770/editor) and tackle exposes its scene and objects over stdio — U1 read core, U2 write core. Use when an agent needs to inspect or modify a live Unity scene through the broker instead of batchmode, or when checking tackle's standardization state. Trigger keywords: tackle, live editor broker, U1 read core, U2 write core, editor bridge, 9770.",
-    "version": "b5fc89407db3",
-    "content_sha256": "b5fc89407db31334f8d0f7677a7114939d03fe369e9c4150ddeffb7bd0e9d3b1",
+    "version": "0a9ddc4cd907",
+    "content_sha256": "0a9ddc4cd90744d5f73d3814867ecda41f662911a8d41be5f2dd9a6cfd2fb9a3",
     "token_cost": {
       "body": 543,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "b5fc89407db31334f8d0f7677a7114939d03fe369e9c4150ddeffb7bd0e9d3b1",
+        "version": "0a9ddc4cd90744d5f73d3814867ecda41f662911a8d41be5f2dd9a6cfd2fb9a3",
         "snapshot_date": "null"
       }
     ],
@@ -97,6 +97,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b6bc7a1d71ee72ea3b61287edb799215e22fcd88ac3300a1fcde8045cd88ffd3",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "the tackle server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the tackle server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs the tackle server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "the tackle server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the tackle server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."

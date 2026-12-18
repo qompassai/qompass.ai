@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-blast-radius",
     "dir_name": "local-blast-radius",
     "home": "custom-skills",
     "description": "Find what a change could break somewhere else before it lands, then prove the one fact its safety rests on by running real code. Use when asked what a change could break, when reviewing a small diff that feels too easy, or before changing something other repos, generated files, or installed binaries consume: a card, schema, wire format, generator, shared crate, or file path baked in elsewhere.",
-    "version": "a58f13bec161",
-    "content_sha256": "a58f13bec161feda583b75e02cb4af830f7057da6fae9a7b320548ffc92a08c7",
+    "version": "bd31c50d1664",
+    "content_sha256": "bd31c50d16648f074a3f9118b70d0b5ed5d90f1e8de5a79fb92c416615a94f5e",
     "token_cost": {
       "body": 907,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "a58f13bec161feda583b75e02cb4af830f7057da6fae9a7b320548ffc92a08c7",
+        "version": "bd31c50d16648f074a3f9118b70d0b5ed5d90f1e8de5a79fb92c416615a94f5e",
         "snapshot_date": "null"
       }
     ],
@@ -97,6 +97,46 @@
           "verdict": "Read in full against its source during adaptation. Not tested with an agent, so it has no rating."
         },
         "status": "reviewed"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "cab8bbf28eb601e47bcc972f3f1bc75b6d40cecc55dc3edc91af8de1f8e868b9",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

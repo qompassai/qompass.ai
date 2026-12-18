@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-re-cleanroom",
     "dir_name": "local-re-cleanroom",
     "home": "custom-skills",
     "description": "Run a clean-room rebuild as a specifier/porter split: a source-visible specifier writes a neutral behaviour contract and keeps its evidence in a separate ledger, and a source-blind porter implements from an allow-listed, hash-manifested packet in a fresh lane — so estate rebuilds of studied behaviour are independent implementations, not transcriptions. Use when clean-room building a game system, mechanic, format reader, or behaviour slice for the corpus end-state, or when a rebuild's independence is questioned. Trigger keywords: clean-room, clean room, specifier, porter, behaviour contract, behavior contract, source-blind, packet, independent reimplementation.",
-    "version": "7d41353a3b95",
-    "content_sha256": "7d41353a3b9513f4a56129362aa32f838bfd2bd1ddbde29551b28c413e417c08",
+    "version": "a96b92162865",
+    "content_sha256": "a96b92162865bc0af1d6e491b92c750cdebd07e7735803ce35645031ee823c22",
     "token_cost": {
       "body": 1341,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "7d41353a3b9513f4a56129362aa32f838bfd2bd1ddbde29551b28c413e417c08",
+        "version": "a96b92162865bc0af1d6e491b92c750cdebd07e7735803ce35645031ee823c22",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "6bda866179700c18ee35aad78ac7dc6f363fd50db34ec49bc5988508039cfe0d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Works on a game's own files, which can't be republished."

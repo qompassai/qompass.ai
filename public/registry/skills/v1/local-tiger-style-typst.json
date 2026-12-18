@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-typst",
     "dir_name": "local-tiger-style-typst",
     "home": "custom-skills",
     "description": "Write or review Typst documents and templates in the Owner's Tiger Style: safety-first typesetting standard with explicit contracts, bounded computation, and deterministic output. Use when writing, regenerating, reviewing, or debugging Typst documents, templates, packages, or document-generation pipelines - especially records, reports, and papers produced from data. Toolchain pairing: tinymist for LSP (diagnostics, preview, export), typstyle for formatting (Diver also catalogues typstfmt; one formatter per project), no DAP is catalogued - a typesetting language has no step debugger, the compile is the gate. Covers set/show rule discipline, assert-driven contracts in functions, unit-typed values (lengths, angles, ratios), state and counter discipline, package pinning in the @preview namespace, and half-adversarial test splits via compile and typst-eval gates. Trigger keywords: Typst, .typ, tinymist, set rule, show rule, context, @preview, template. See references/TIGER_STYLE_TYPST.md for the full guide.",
-    "version": "1a3dd2b08498",
-    "content_sha256": "1a3dd2b084984ca5fea4825e35e50f93f1eb0d767a091127b73b5e65679338da",
+    "version": "633b1060c687",
+    "content_sha256": "633b1060c68784381d3a6a8d93a45cf63f9c832baca9c8e71a957ab51376a8e4",
     "token_cost": {
       "body": 1437,
       "references": 6571,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "1a3dd2b084984ca5fea4825e35e50f93f1eb0d767a091127b73b5e65679338da",
+        "version": "633b1060c68784381d3a6a8d93a45cf63f9c832baca9c8e71a957ab51376a8e4",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e8c22eb2fd0afe57ee3e7d914ad851c9e72d94592bc452a9af5917f353043f34",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "tinymist",
+          "typst",
+          "typstyle"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; tinymist, typst, typstyle; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "tinymist, typst, typstyle"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-typst.gif",

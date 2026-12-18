@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-firebase-security-rules-auditor",
     "dir_name": "local-firebase-security-rules-auditor",
     "home": "custom-skills",
     "description": "Audits Firebase (Firestore, Cloud Storage) security rules for vulnerabilities, privilege escalation, role bypasses, create vs update inconsistencies, resource exhaustion, type safety, size limits, and hasOnly ownership checks. Use when auditing/reviewing rules, running red-team rule assessments, or scoring against auditor checklists. Don't use for Firebase CLI (login, deploy), Auth, Crashlytics, Remote Config, or database queries.",
-    "version": "f73f66937f9f",
-    "content_sha256": "f73f66937f9fddcf7cc62caa2abbd8e78568008a795e817ff62105256b167302",
+    "version": "5c760a13d460",
+    "content_sha256": "5c760a13d46097376e066e5a1106823a6ddfc53bc1db02fb8c8be27b56c2d1f0",
     "token_cost": {
       "body": 1045,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f73f66937f9fddcf7cc62caa2abbd8e78568008a795e817ff62105256b167302",
+        "version": "5c760a13d46097376e066e5a1106823a6ddfc53bc1db02fb8c8be27b56c2d1f0",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "d24b8621642f3b869b16f9a221c24ae44c0e8187c3119fb80cae5ad7a2827fcf",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Needs a Firebase project and a signed-in account. None was used for this page."

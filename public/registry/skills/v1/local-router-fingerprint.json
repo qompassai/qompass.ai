@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-router-fingerprint",
     "dir_name": "local-router-fingerprint",
     "home": "custom-skills",
     "description": "Route estate skills by project fingerprint: declare a project's engine, languages, pipeline stages and Bloch lane in a project-fingerprint.toml (schema estate-project-fingerprint/1), scope the 250+ skill corpus to the candidates that can apply to that project before ranking, and fall back to the unscoped ranking when the scoped signal is weak. Use when starting work in a project tree and choosing which skills apply, when a lane brief needs its fingerprint admission block, when authoring or amending a project fingerprint, or when skill search returns skills that cannot apply to the project in front of you (Neovim skills inside a game title, RE skills inside an editor config). The router fingerprint is a deterministic pre-filter in front of skill search + skill-trust, never a replacement ranker.",
-    "version": "c49ef30a1057",
-    "content_sha256": "c49ef30a1057559d1e57ad4793de5fc9e77a20596acdf06cd82e5ad9d43e00ac",
+    "version": "db5de704f150",
+    "content_sha256": "db5de704f150804eeac9e9559e7e54d6ff3085475a9d0c9fcd612aed7bd966d5",
     "token_cost": {
       "body": 1741,
       "references": 2623,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "c49ef30a1057559d1e57ad4793de5fc9e77a20596acdf06cd82e5ad9d43e00ac",
+        "version": "db5de704f150804eeac9e9559e7e54d6ff3085475a9d0c9fcd612aed7bd966d5",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "27ff3e77e8703c88a222a6118fbc42e123b86ee69dad070966d18758b0818d39",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-router-fingerprint.gif",

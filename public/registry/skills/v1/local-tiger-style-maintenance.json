@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-maintenance",
     "dir_name": "local-tiger-style-maintenance",
     "home": "custom-skills",
     "description": "Maintain the fleet's 73 local-tiger-style-* guides with a recurring audit loop: a driver gathers each guide, live upstream/toolchain probes, and landed-practice evidence from AGENTS.md/MEMORY.md/TOOLS.md, then a capable LOCAL model served by rose on primo ONLY (rose-only serving rule — no cloud models, no llama-server, no external model APIs) reviews it. Mechanical drift (stale review dates, superseded validation evidence, dead tool names) is caught by the driver's checks and corrected with before/after listed; substantive doctrine changes are proposals for the Owner, never self-applied. Use when auditing, refreshing, or expanding a tiger-style guide, when a language/tool releases a new version, or when a tranche record must state whether the model step ran. The model step is a single named call site (rose_review) in the driver; if rose is unreachable the step is recorded NOT RUN with its cause — a model run is never fabricated.",
-    "version": "4f596f334d27",
-    "content_sha256": "4f596f334d27653b9ff66af957de3e218aded06019a42e2982ed39f5a78097f7",
+    "version": "4f3560dbe9d6",
+    "content_sha256": "4f3560dbe9d62f6877ba4ac47428e95b1dfb1bb927912152a2d292b49f70346a",
     "token_cost": {
       "body": 1197,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "4f596f334d27653b9ff66af957de3e218aded06019a42e2982ed39f5a78097f7",
+        "version": "4f3560dbe9d62f6877ba4ac47428e95b1dfb1bb927912152a2d292b49f70346a",
         "snapshot_date": "null"
       }
     ],
@@ -107,6 +107,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b733cc8ff2e1b46430849ea1f47a8f7da9bd00c961c0d7f3f4184d9ae20e0510",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3",
+          "rustc"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3, rustc; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3, rustc"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

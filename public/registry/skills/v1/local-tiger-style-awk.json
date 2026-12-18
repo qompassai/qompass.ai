@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-awk",
     "dir_name": "local-tiger-style-awk",
     "home": "custom-skills",
     "description": "Write or review AWK code in the Owner's Tiger Style: safety-first AWK standard with explicit contracts, bounded record processing, and disciplined field handling. Use when writing, regenerating, refactoring, reviewing, or debugging AWK - especially one-pass log filters, report generators, and text pipelines that must behave identically under gawk and portable awks. Toolchain pairing: awk-language-server for LSP, gawk --lint (Diver's catalogued linter) for diagnostics; no formatter is catalogued in Diver for AWK and no DAP exists. Covers contract-first pattern-action design, FS/RS discipline, numeric-string conversion traps, bounded getline and record counts, deterministic output ordering, and half-adversarial test splits. Trigger keywords: gawk, mawk, pattern-action, FS, RS, getline, OFMT, sorted_in, --lint. See references/TIGER_STYLE_AWK.md for the full guide.",
-    "version": "dcb9e75f81c7",
-    "content_sha256": "dcb9e75f81c7e0cd71dddfe2ec7447abf833d0aaa3fec4e1d1936a9cfb014a35",
+    "version": "2041e47a1c81",
+    "content_sha256": "2041e47a1c81119c1b9d4effbc75db13a7bf81a5e4a01b862f6fb7c59daa7bc0",
     "token_cost": {
       "body": 1351,
       "references": 10014,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "dcb9e75f81c7e0cd71dddfe2ec7447abf833d0aaa3fec4e1d1936a9cfb014a35",
+        "version": "2041e47a1c81119c1b9d4effbc75db13a7bf81a5e4a01b862f6fb7c59daa7bc0",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "0fd527b743209e89de4efdcbbc8e160afbb3bdd4b2fdcf35834670b62cc33e35",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "awk-language-server",
+          "gawk",
+          "mawk"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; awk-language-server, gawk, mawk; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "awk-language-server, gawk, mawk"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-awk.gif",

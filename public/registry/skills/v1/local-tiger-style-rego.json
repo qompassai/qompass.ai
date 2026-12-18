@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-rego",
     "dir_name": "local-tiger-style-rego",
     "home": "custom-skills",
     "description": "Write or review Rego policies in the Owner's Tiger Style: safety-first standard treating policies as pure, total decision functions with deny-by-default posture, bounded evaluation over untrusted input, and tests as part of the policy. Use when writing, regenerating, reviewing, or debugging Rego for Open Policy Agent (OPA), conftest, or admission control. Toolchain pairing: regal for LSP (Diver's LANG_TODO tracker names regal and rego; Regal ships the language server), opa fmt for formatting (Diver: formatters/opa_fmt), regal lint and opa check for linting (Diver also catalogues the conftest-based opa_checks Terraform-plan linter); no DAP is catalogued for Rego. Covers Rego v1 syntax (OPA 1.x), undefined versus false, partial rules and comprehensions, negation as failure, input/data contracts with JSON Schema, bundle discipline, and half-adversarial test splits. Trigger keywords: OPA, deny contains, undefined, partial rule, opa test, regal lint, bundle, admission control.",
-    "version": "bf51c17de97c",
-    "content_sha256": "bf51c17de97c10215047b73bf10c36b2f02f6c7bbe7c5739b2e0a2572f09320e",
+    "version": "0f2cf6bc2518",
+    "content_sha256": "0f2cf6bc25181ece99248023419c3b3fbcdb839af060a0ff947579882b88762e",
     "token_cost": {
       "body": 1259,
       "references": 8405,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "bf51c17de97c10215047b73bf10c36b2f02f6c7bbe7c5739b2e0a2572f09320e",
+        "version": "0f2cf6bc25181ece99248023419c3b3fbcdb839af060a0ff947579882b88762e",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "bb1baec1c6550b5233f3b99dae7e178e302492764995b49fab85728071e7e055",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "open-policy-agent",
+          "regal"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; open-policy-agent, regal; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "open-policy-agent, regal"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-rego.gif",

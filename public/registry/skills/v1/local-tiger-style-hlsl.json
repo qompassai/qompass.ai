@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-hlsl",
     "dir_name": "local-tiger-style-hlsl",
     "home": "custom-skills",
     "description": "Write or review HLSL and ShaderLab for Unity URP in the Owner's Tiger Style: safety-first shader authoring with the Properties block as the public contract, SRP Batcher compatibility as a compile-checked contract, bounded GPU work, and half/float precision discipline for toon ramps. Use when writing, regenerating, refactoring, reviewing, or debugging .shader / .hlsl / .cginc files, URP custom lighting or toon shaders, Shader Graph HLSL, or when reading studied Unity-game shaders (Live3D class) under static-only RE rules. This skill is shader authoring only: the Unity CLI and Editor batchmode belong to local-tiger-style-unity, which this skill cross-references and never duplicates. Toolchain pairing: HLSL compiles through Unity itself; clang-format for hlsl, but HLSL has no live LSP in Diver (shader-ls config disabled as outdated); RenderDoc is Diver's DAP module for the hlsl filetype. Trigger keywords: ShaderLab, HLSL, URP, SRP Batcher, UnityPerMaterial, CBUFFER, Shader Graph, toon ramp.",
-    "version": "f5cf67a2e265",
-    "content_sha256": "f5cf67a2e26563ad970a526135809a4d7fcbe389820803441decea82b2d1cea0",
+    "version": "739ee7fbff66",
+    "content_sha256": "739ee7fbff66ca13b16bbb00e3d60aa9e7166d050fa006daa26e19db24c4bedb",
     "token_cost": {
       "body": 3083,
       "references": 7634,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f5cf67a2e26563ad970a526135809a4d7fcbe389820803441decea82b2d1cea0",
+        "version": "739ee7fbff66ca13b16bbb00e3d60aa9e7166d050fa006daa26e19db24c4bedb",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "03c296f4a7e729e22b53ddeaa5655f151035183279f6321b622972200d138d4b",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "clang-tools",
+          "directx-shader-compiler"
+        ],
+        "outside": {
+          "Unity": "installed on this estate only",
+          "shader-ls": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Unity, shader-ls, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; clang-tools, directx-shader-compiler; also needs Unity, shader-ls; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "clang-tools, directx-shader-compiler"
+          ],
+          [
+            "Needs from the machine",
+            "Unity (installed on this estate only); shader-ls (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Unity, shader-ls, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-hlsl.gif",

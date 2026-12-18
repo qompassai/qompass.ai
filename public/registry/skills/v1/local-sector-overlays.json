@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-sector-overlays",
     "dir_name": "local-sector-overlays",
     "home": "custom-skills",
     "description": "Work the overlays above HIPAA for a Washington healthcare nonprofit: the WA My Health My Data Act (where it applies despite HIPAA — the carve-out is data-level, not entity-level), HUD HMIS privacy/security standards and the applicability determination for a grant-tracking application, and the grant-compliance register (funder terms, retention reconciliation, single-audit readiness). Use when scoping a data-mapping exercise, answering an HMIS applicability question, or building the grant register. Companion to bacchetta curriculum Module 09.",
-    "version": "384696093534",
-    "content_sha256": "384696093534fae2e54647be2e001fae889087cd72bb6fe4932017e4b89c977a",
+    "version": "2994c395ba8d",
+    "content_sha256": "2994c395ba8da34fcb9deecbea4b27f9574bdaf6a69a77dc3bfd86c544e33cdb",
     "token_cost": {
       "body": 1243,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "384696093534fae2e54647be2e001fae889087cd72bb6fe4932017e4b89c977a",
+        "version": "2994c395ba8da34fcb9deecbea4b27f9574bdaf6a69a77dc3bfd86c544e33cdb",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b42e179e687f3afce4b930bcf0a8fa0bf4a03651e3df5b06c2e4138ab215e4b7",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."

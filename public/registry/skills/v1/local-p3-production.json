@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-p3-production",
     "dir_name": "local-p3-production",
     "home": "custom-skills",
     "description": "Run an estate production unit — a goal, tracked item, lane, or adoption — with the micro.P3.express discipline adapted to estate machinery: name the decider and the hats before work starts, state explicit done-criteria on a unit card BEFORE execution, work in a short cycle with a peer-reviewed go/no-go at each cycle start, close deliverables only against their stated criteria with gate records as evidence, and finish with an explicit closure act that says what shipped, what was culled, and what was banked. Use when starting, scoping, reviewing, or closing any production unit for NTRanch/Qompass titles or estate tooling: opening a lane, running a decision walk item, closing a tranche, or writing up a completed unit. Names and tightens the existing goal/tracked-item/gate machinery; replaces nothing and adds no bookkeeping beyond the unit card.",
-    "version": "91d291ea0acf",
-    "content_sha256": "91d291ea0acf0ba4f637955914a7ff71f564faa55d6fd125f8e64ad07da694f6",
+    "version": "236ea9c809af",
+    "content_sha256": "236ea9c809afa46036d1d51cde71b5e30d147e91403eec7f4746d6b021bd8cf1",
     "token_cost": {
       "body": 2421,
       "references": 1861,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "91d291ea0acf0ba4f637955914a7ff71f564faa55d6fd125f8e64ad07da694f6",
+        "version": "236ea9c809afa46036d1d51cde71b5e30d147e91403eec7f4746d6b021bd8cf1",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "a76caa0b9b48c2e149f561d7bfb2edbc5db5841e6c9505dc3621f4fd1ac37e57",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

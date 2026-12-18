@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tauri",
     "dir_name": "local-tauri",
     "home": "custom-skills",
     "description": "Tauri 2.13.1 desktop apps in the estate shape: a framework-free core crate owning domain logic/typed errors, and a surface crate that alone depends on Tauri, pins tauri at =2.13.1 and tauri-build at =2.8.1, follows the documented src-tauri app shape (build.rs, tauri.conf.json, capabilities/), exposes the core through #[tauri::command] handlers over managed state, and is tested headlessly through the tauri::test mock-runtime route. Covers the command/IPC model, managed-state model, command error model, the feature graph the scaffold's feature set is chosen against, the idiomatic bootstrap, and procedures for creating a desktop app from the ardor scaffold / wannier cell, adding a command, and upgrading the pinned version. Use when writing/reviewing a Tauri app, tauri commands, tauri.conf.json, capabilities, or a Rust desktop frontend/backend. Trigger keywords: tauri, command, invoke, generate_handler, generate_context, capabilities, MockRuntime, tauri::test, desktop app, src-tauri.",
-    "version": "259cdfd8d1cb",
-    "content_sha256": "259cdfd8d1cbba2598e6d2ad59555581ccb68015c269e0780c12b109e212387f",
+    "version": "b5711a947fda",
+    "content_sha256": "b5711a947fdac04451e795d397a6e30ff9d5b49d272933b6fee985e010d687f7",
     "token_cost": {
       "body": 3194,
       "references": 4181,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "259cdfd8d1cbba2598e6d2ad59555581ccb68015c269e0780c12b109e212387f",
+        "version": "b5711a947fdac04451e795d397a6e30ff9d5b49d272933b6fee985e010d687f7",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "041732970d2eddc829636f6dac7aac9e791a7b5771498ed7954ce6a1f6299c94",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-09-25": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-09-25, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; also needs Rust nightly-2026-09-25; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-09-25 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-09-25, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."

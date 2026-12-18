@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-css",
     "dir_name": "local-tiger-style-css",
     "home": "custom-skills",
     "description": "Write or review CSS in the Owner's Tiger Style: safety-first CSS standard with explicit contracts, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging hand-authored CSS - especially production stylesheets for content sites and web applications, not framework-generated output. Toolchain pairing: vscode-css-language-server (css_ls) for LSP, stylelint for linting, prettier (prettierd) for formatting. Covers the cascade as a contract system with @layer architecture and specificity budgets, custom properties as the design-token layer, flex/grid layout with intrinsic sizing and container queries, state design including :focus-visible, compositor-only animation with reduced motion as law, and half-adversarial test splits. Trigger keywords: cascade, specificity, @layer, custom properties, container queries, :has(), stylelint, reduced motion, forced colors. See references/TIGER_STYLE_CSS.md for the full guide.",
-    "version": "6156e510ed7f",
-    "content_sha256": "6156e510ed7fcd689c175add55ced0d507c9a2e7b8ec906895ea74082f7ca632",
+    "version": "04ebf14ba6a5",
+    "content_sha256": "04ebf14ba6a59c01eeeb6b487daa812b673f26bc070624f8dce81c89716fad58",
     "token_cost": {
       "body": 1582,
       "references": 13178,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "6156e510ed7fcd689c175add55ced0d507c9a2e7b8ec906895ea74082f7ca632",
+        "version": "04ebf14ba6a59c01eeeb6b487daa812b673f26bc070624f8dce81c89716fad58",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "23b8b49f6e82561e132691ed63da01a4409eb24ad898b085a093f3b8ae279fc5",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "prettier",
+          "stylelint",
+          "vscode-langservers-extracted"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; prettier, stylelint, vscode-langservers-extracted; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "prettier, stylelint, vscode-langservers-extracted"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-css.gif",

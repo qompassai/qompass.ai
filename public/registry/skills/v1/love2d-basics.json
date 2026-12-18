@@ -4,7 +4,7 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "love2d-basics",
@@ -44,8 +44,15 @@
         "source": "registry"
       },
       "steps": {
-        "kind": "none",
-        "items": []
+        "kind": "sections",
+        "items": [
+          "A game is a folder. A LÖVE game is a folder whose root contains main.lua.",
+          "The game loop: three functions. LÖVE calls three functions you define. That is the whole loop:",
+          "conf.lua: configure before the window opens. Key facts:",
+          "Sharing a game: the .love file. A .love file is a ZIP of your game's files.",
+          "Minimal complete example",
+          "Where to go next"
+        ]
       },
       "audit": {
         "format": {
@@ -53,12 +60,72 @@
           "issues": []
         },
         "format_checked": "2026-12-14",
-        "skill_md_sha256": null,
-        "provenance": null,
-        "flags": null,
+        "skill_md_sha256": "e91a0537e63e66b045fe8fa5a2372916a8c668c32a0903f243716929c8db9051",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
         "adapt": null,
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "bc162720f1b6a20b20ab40f33bd2b381deacc9c2dfa94c50e805e76647a5d269",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "love"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; love; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "love"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

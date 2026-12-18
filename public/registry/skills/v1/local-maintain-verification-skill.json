@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-maintain-verification-skill",
     "dir_name": "local-maintain-verification-skill",
     "home": "custom-skills",
     "description": "Upkeep pass for an app verification skill and its feature map: read every mapped feature from source, drive every feature live at least once, then fix only proven drift in the skill, the map, or its harness. Use when asked to audit a verify skill, when an app changed after its feature map was written, or when a verify skill's steps stopped working.",
-    "version": "7b5b4af885ba",
-    "content_sha256": "7b5b4af885ba0c4645cb67d4b8bde5a71fe913f3220a2591d0b58fb70acd0ba4",
+    "version": "a7c203af4ac0",
+    "content_sha256": "a7c203af4ac04a7d3abe22ccb1c116248d94fa6f5594f244c131cdeb3cf3d36d",
     "token_cost": {
       "body": 961,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "7b5b4af885ba0c4645cb67d4b8bde5a71fe913f3220a2591d0b58fb70acd0ba4",
+        "version": "a7c203af4ac04a7d3abe22ccb1c116248d94fa6f5594f244c131cdeb3cf3d36d",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,46 @@
           "verdict": "Read in full against its source during adaptation. Not tested with an agent, so it has no rating."
         },
         "status": "reviewed"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "cbc22ee929f5da3b5192376e7a106f344a81ea8f8306188b656a0d3377f5eb9d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

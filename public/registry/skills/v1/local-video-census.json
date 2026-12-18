@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-video-census",
     "dir_name": "local-video-census",
     "home": "custom-skills",
     "description": "Take a deterministic census of a video file before any audit, adaptation, or production planning that depends on what the video actually is: stream/format facts from ffprobe, a cut census (shot count, shot-length distribution, cuts per minute), a cadence census (duplicate-frame ratio — full-cadence vs held-frame), active-area geometry over time (letterbox/pillarbox segments, black segments), an audio census (integrated LUFS, true peak, loudness range, silence map), and captioned evidence stills. Output is one structured census (JSON + Markdown): every number carries its method, anything unmeasurable is NOT MEASURED, never estimated. Fully local (ffmpeg/ffprobe + stdlib Python); nothing played aloud. Use when a video arrives for fathom-style audit (a reference video to learn from, a candidate for adaptation, a delivered cut to characterise), when a plan needs the reference's cut density / cadence / geometry / loudness, or when asked to census, characterise, or take the measure of a video file.",
-    "version": "3ffa4c9dc0f6",
-    "content_sha256": "3ffa4c9dc0f6556cfb6cad15e314868ff55291c62122edf059d20e3a86197880",
+    "version": "eb555926c9a5",
+    "content_sha256": "eb555926c9a570c9c9c59d56b4b2ddc5154b948ed7c89b530e04cf63dbb06b7e",
     "token_cost": {
       "body": 1572,
       "references": 732,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "3ffa4c9dc0f6556cfb6cad15e314868ff55291c62122edf059d20e3a86197880",
+        "version": "eb555926c9a570c9c9c59d56b4b2ddc5154b948ed7c89b530e04cf63dbb06b7e",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "4d5e7c796ba95bef361f4b0063f4e00bfc4f1a0a837a92e5beede42f7408bb60",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "ffmpeg",
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; ffmpeg, python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "ffmpeg, python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-video-census.gif",

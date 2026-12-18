@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-meister",
     "dir_name": "local-meister",
     "home": "custom-skills",
     "description": "Work on Meister, the Qompass lane's SFW game-maker MCP server (ai.qompass/meister): project spine above lumen — scaffold, canon, authored content, media handoff, playtest and release handoff for SFW titles as structured game data with provenance, behind a decide()-class gate on canonical writes. Use when editing meister code, docs or tests, adding or changing a meister tool, checking its bundled canon-core parity, syncing its version surfaces (Cargo.toml / server.json / agent-card), or deciding whether a capability belongs in meister, lumen, phlow or slipway. Trigger keywords: meister, ai.qompass/meister, SFW game maker, project spine, canon gate, meister-console.",
-    "version": "39962e995abd",
-    "content_sha256": "39962e995abd8d0e588159f76724bfe91113260cd30ee445ca3e6670ddd3344a",
+    "version": "58364c36d0df",
+    "content_sha256": "58364c36d0df56252fb3595e9e2061ea7b03aa8fe9803ecccc69403004a1c157",
     "token_cost": {
       "body": 1189,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "39962e995abd8d0e588159f76724bfe91113260cd30ee445ca3e6670ddd3344a",
+        "version": "58364c36d0df56252fb3595e9e2061ea7b03aa8fe9803ecccc69403004a1c157",
         "snapshot_date": "null"
       }
     ],
@@ -97,6 +97,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "3a8575925f5f230a836ed83c929970711116ce77c8d796fd1f6c46e2ab285177",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "/opt/meister/bin/meister": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/meister/bin/meister, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs /opt/meister/bin/meister; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/meister/bin/meister (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/meister/bin/meister, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-meister.gif",

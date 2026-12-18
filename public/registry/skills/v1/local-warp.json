@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-warp",
     "dir_name": "local-warp",
     "home": "custom-skills",
     "description": "Work on Warp 0.4.4 web services in the estate shape: every Warp surface follows the core/surface split — a framework-free core crate holding the domain logic (validated, bounded, in-memory), and a surface crate that alone depends on Warp, pins warp at =0.4.4 with the server and test features enabled, composes its routes as Filters, maps core errors to rejections/status codes at the boundary, and is exercised headlessly through warp::test (no server is started in tests). Covers the Filter composition model, the rejection error model, the idiomatic bootstrap on tokio, and the checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a route, and upgrading the pinned version. Use when writing or reviewing a warp service, a Filter chain, a rejection handler, or a warp::test test. Trigger keywords: warp, Filter, rejection, warp::test, web service, hyper.",
-    "version": "7ed9388a6d73",
-    "content_sha256": "7ed9388a6d73501e7e267dcc73d26544c1ddaca25e81ece0c941bcc1b7f6a7cd",
+    "version": "e81695276903",
+    "content_sha256": "e8169527690364b348a693eb7011caa864c04d826a6f82b1b0c71d62997cc1bb",
     "token_cost": {
       "body": 2444,
       "references": 2244,
@@ -35,6 +35,10 @@
       {
         "version": "7ed9388a6d73501e7e267dcc73d26544c1ddaca25e81ece0c941bcc1b7f6a7cd",
         "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "e8169527690364b348a693eb7011caa864c04d826a6f82b1b0c71d62997cc1bb",
+        "snapshot_date": "null"
       }
     ],
     "profile": {
@@ -99,6 +103,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "ca0b9a8e43efaad5af3789f0f0081ab8cf0af8687e13d9c93ca3556a51918d4d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-09-25": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-09-25, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; also needs Rust nightly-2026-09-25; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-09-25 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-09-25, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."

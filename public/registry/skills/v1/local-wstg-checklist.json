@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-wstg-checklist",
     "dir_name": "local-wstg-checklist",
     "home": "custom-skills",
     "description": "Run an application-security testing pass over the estate's own network-facing surfaces (phlow's MCP/A2A faces, rose's gRPC face, the MCP server fleet), scoped from a pinned OWASP WSTG ID index: estate applicability map, estate-authored RPC/tool-call procedure deltas for APIT + ATHZ, and versioned WSTG citations as finding labels (incl. the buccaneer/HackerOne reporting taxonomy). Use when scoping or running a WSTG-anchored pass, labelling an application-security finding, or checking whether a WSTG category applies to an estate surface. Upstream WSTG prose is CC BY-SA 4.0 and is never vendored here -- IDs, titles, and citations only; procedure text is estate-authored or linked.",
-    "version": "994bd20e08e8",
-    "content_sha256": "994bd20e08e8c464f19bf5fbf6defeed657d7e01c32d5b704a796f4540a9bc32",
+    "version": "31d8533c208a",
+    "content_sha256": "31d8533c208ae2245ec4677e27c3718cde10c414cd52c79d676200e5b7d1da79",
     "token_cost": {
       "body": 2491,
       "references": 21894,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "994bd20e08e8c464f19bf5fbf6defeed657d7e01c32d5b704a796f4540a9bc32",
+        "version": "31d8533c208ae2245ec4677e27c3718cde10c414cd52c79d676200e5b7d1da79",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "1e5ab2778a6ccd42300ee8c4a1ed490936c823a37a7f57230a4d109e9a135a68",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its test data isn't shipped with the skill, so its script could not run on real input."

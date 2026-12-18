@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-blender",
     "dir_name": "local-tiger-style-blender",
     "home": "custom-skills",
     "description": "Drive Blender from the CLI and bpy in the Owner's Tiger Style: headless census, conversion, renders and rigging gates with explicit contracts, the two-build rule (Arch build segfaults on IK/Rigify; official build pinned for rigging), autoexec discipline (-Y always, -y never), named deterministic converters, static-only RE rules, and the FACIAL-RIGGING cross-reference for facial work. Use when working with .blend or GLB files, Blender scripts, rigs, shape keys, studied-game 3D assets, the custom.blender connector, or the diver games/blender module. See references/TIGER_STYLE_BLENDER.md for the full guide and references/blender-cli.md and references/bpy-scripting-api.md for the flag and API tables.",
-    "version": "ccf6789ef082",
-    "content_sha256": "ccf6789ef082f4ad9151262104bed96bd93608623ec1c571b89c7c28323ebe90",
+    "version": "ee403dfe996c",
+    "content_sha256": "ee403dfe996c608a39ece3a1dae4364de4d14f0f6e2e4d743f947166a9cf3ab5",
     "token_cost": {
       "body": 3217,
       "references": 31437,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "ccf6789ef082f4ad9151262104bed96bd93608623ec1c571b89c7c28323ebe90",
+        "version": "ee403dfe996c608a39ece3a1dae4364de4d14f0f6e2e4d743f947166a9cf3ab5",
         "snapshot_date": "null"
       }
     ],
@@ -104,6 +104,56 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "99ac3a45f48836a81fed72375d58e624276e0f99ab30f7aa500b1a428c9390f9",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "blender",
+          "python3"
+        ],
+        "outside": {
+          "/opt/Blender/bin/blender": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/Blender/bin/blender, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; blender, python3; also needs /opt/Blender/bin/blender; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "blender, python3"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/Blender/bin/blender (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/Blender/bin/blender, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-blender.gif",

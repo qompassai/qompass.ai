@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-godot",
     "dir_name": "local-tiger-style-godot",
     "home": "custom-skills",
     "description": "Drive Godot from the CLI and GDScript in the Owner's Tiger Style: headless imports, exports and tool scripts with explicit contracts, exact exit-code discipline (runtime errors can hang, not fail), named deterministic converters, blend-shape/skeleton discipline measured against FACIAL-RIGGING.md, static-only RE rules for studied Godot games, and version guards. Use when working with Godot projects, project.godot, .tscn/.tres files, GDScript tool scripts, .pck packs, studied-game Godot assets, or the diver Godot LSP/DAP wiring. See references/TIGER_STYLE_GODOT.md for the full guide and references/godot-cli.md and references/godot-gdscript-api.md for the flag and API tables.",
-    "version": "dc32a1a88cee",
-    "content_sha256": "dc32a1a88ceeaa4012c72ef6a5ab3efc208655e28e15cd13048f9c38a4ddfd53",
+    "version": "e7afe4abb5a4",
+    "content_sha256": "e7afe4abb5a49127e159e824f3b40d74a8b30480f6be11103250283ea17e59ce",
     "token_cost": {
       "body": 3225,
       "references": 21109,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "dc32a1a88ceeaa4012c72ef6a5ab3efc208655e28e15cd13048f9c38a4ddfd53",
+        "version": "e7afe4abb5a49127e159e824f3b40d74a8b30480f6be11103250283ea17e59ce",
         "snapshot_date": "null"
       }
     ],
@@ -105,6 +105,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "ced86b729acd9fb20f0a623deb4f0775c0c03d6951b3c12b30338089beac17df",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "gnugrep",
+          "godot_4"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; coreutils, gnugrep, godot_4; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, gnugrep, godot_4"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-godot.gif",

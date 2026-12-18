@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-assetripper-rung",
     "dir_name": "local-assetripper-rung",
     "home": "custom-skills",
     "description": "Extract and census a held Unity title for clean-room remake work. Since 2026-12-02, the default extraction and census path is the estate-native bundle-native crate on primo; the AssetRipper rung (AssetRipper 2.0.0 binary, headless, web-API driven) is retained as the differential oracle (payloads of record, texture-codec differential). The rung produces a deterministic census of every bundle/SerializedFile object (per-collection, per-class, script identities resolved), a UnityProject primary-content export, and the spec-registered payloads. The asset-side complement to the native IL2CPP rung (D-1202): this rung reads serialized data; that one reads native code. Gated batch job under the primo heavy-compute policy, not an MCP tool. AssetRipper is GPL-3.0: tool use against RE material only, never linked into or shipped with estate code. Trigger keywords: assetripper, bundle-native, unity bundle census, hypnosis card tables, gdbox xml tables, unity asset export rung.",
-    "version": "ad58cca3ba88",
-    "content_sha256": "ad58cca3ba8894a857456adde3ff23ecc1384e71346241ee94159861a0d3e13c",
+    "version": "c0125e3b2c63",
+    "content_sha256": "c0125e3b2c6375e363bfd9cf47d265c871f82687962a0f1ef6b7691fe47da0ce",
     "token_cost": {
       "body": 3249,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "ad58cca3ba8894a857456adde3ff23ecc1384e71346241ee94159861a0d3e13c",
+        "version": "c0125e3b2c6375e363bfd9cf47d265c871f82687962a0f1ef6b7691fe47da0ce",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "100ee8abedb427c4b80d6ec5a09778c376734eb991efa4d4bbf08ff89fdd34ca",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "~/.local/share/pax/assetripper-r1-20261110/assetripper-r1.sh": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs ~/.local/share/pax/assetripper-r1-20261110/assetripper-r1.sh, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs ~/.local/share/pax/assetripper-r1-20261110/assetripper-r1.sh; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "~/.local/share/pax/assetripper-r1-20261110/assetripper-r1.sh (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs ~/.local/share/pax/assetripper-r1-20261110/assetripper-r1.sh, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Works on a game's own files, which can't be republished."

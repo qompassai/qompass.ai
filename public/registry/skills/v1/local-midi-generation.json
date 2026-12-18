@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-midi-generation",
     "dir_name": "local-midi-generation",
     "home": "custom-skills",
     "description": "Generate MIDI files as chart-source music for the estate's games: compose melodies, chord progressions, and rhythm patterns with proper music theory using the vendored, audited MIDI Generation bundle (MIT, tubone24 via mcprush). Use when creating or prototyping music for light-show (chart extraction), Strobe's D6 music layer (beat charts), or as design input to atelier S3 (Aria) — notation work, not rendered audio. Do NOT use for trailer-music selection (tabled) or for generating finished audio (that is ACE-Step/Aria's lane).",
-    "version": "afcf33675aeb",
-    "content_sha256": "afcf33675aeb893c88a7766673b25da25de3fc93e5a59e8237281ece1bd3e652",
+    "version": "eadf2f5dbc9e",
+    "content_sha256": "eadf2f5dbc9e67b7b410c2a6ce8333d2e71e29f55601acebe6a0d4a469fc9f0a",
     "token_cost": {
       "body": 760,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "afcf33675aeb893c88a7766673b25da25de3fc93e5a59e8237281ece1bd3e652",
+        "version": "eadf2f5dbc9e67b7b410c2a6ce8333d2e71e29f55601acebe6a0d4a469fc9f0a",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,52 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "539e49ea141fa6898c4f137508447173640489259b733d3e9f5c7bda33906d63",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "fluidsynth",
+          "python3",
+          "pip",
+          "uv",
+          "midiutil"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; fluidsynth, python3, pip, uv, midiutil; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "fluidsynth, python3, pip, uv, midiutil"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its script needs a file that isn't shipped with the skill or installed on the recording machine."

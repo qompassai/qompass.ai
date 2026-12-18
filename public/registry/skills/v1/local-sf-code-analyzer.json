@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-sf-code-analyzer",
     "dir_name": "local-sf-code-analyzer",
     "home": "custom-skills",
     "description": "Scan and fix Salesforce code with Salesforce Code Analyzer (v5) and the lightning-flow-scanner through the `sf` CLI: run scans over Apex, flows, and metadata from the terminal or from the Owner's Neovim (which wires the analyzer as a linter), read the results, triage violations by severity, and drive the fix-verify loop until the scan is clean or the remainder is consciously accepted. Use when the user asks to \"run code analyzer\", \"scan this apex\", \"check this flow\", \"fix the analyzer violations\", or mentions PMD, ESLint-for-LWC, RetireJS, DFA, or flow-scanner findings. Companion to apex-dev, which owns the edit/test/deploy loop this feeds.",
-    "version": "60e3491085e1",
-    "content_sha256": "60e3491085e1c0594202fe9d3f4152298a8dc12912bbda4a02a0456034484e1d",
+    "version": "105af228747e",
+    "content_sha256": "105af228747e96331e920d5b59e67451f3b2fdda267683642ccd446f3c62cc35",
     "token_cost": {
       "body": 1119,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "60e3491085e1c0594202fe9d3f4152298a8dc12912bbda4a02a0456034484e1d",
+        "version": "105af228747e96331e920d5b59e67451f3b2fdda267683642ccd446f3c62cc35",
         "snapshot_date": "null"
       }
     ],
@@ -107,6 +107,54 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "20ce31e4e8cb3cc438b9a11a854a213a2ef74ff7a7227590b53ad816f21c3682",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "code-analyzer": "not packaged in the pinned nixpkgs",
+          "sf": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs code-analyzer, sf, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs code-analyzer, sf; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "code-analyzer (not packaged in the pinned nixpkgs); sf (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs code-analyzer, sf, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Needs a Salesforce org and a signed-in account. None was used for this page."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-studio-create-epics",
     "dir_name": "local-studio-create-epics",
     "home": "custom-skills",
     "description": "Break an approved GDD (or, at lean weight, the one-page brief) into epics for the studio pipeline's pre-production phase. Each epic is one coherent player-visible capability with a player-terms goal, the pillar it serves, the systems it touches, an acceptance shape, and the gates that will apply to it. Use when entering pre-production, when the Owner asks to \"break this into epics\" or plan a milestone, or when a new approved system needs production planning. Do NOT use to write individual stories (local-studio-create-stories) or to rescue an unapproved design — unapproved systems route back to local-studio-design-system first.",
-    "version": "65ed11a656e4",
-    "content_sha256": "65ed11a656e4f4cb1323382ae4cb7894460a09dccf0846d8a03198bc79473acb",
+    "version": "796f8058ebe8",
+    "content_sha256": "796f8058ebe8e17ae353ecbe92eed84f078281070157cd824ad4f9ac24eac721",
     "token_cost": {
       "body": 929,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "65ed11a656e4f4cb1323382ae4cb7894460a09dccf0846d8a03198bc79473acb",
+        "version": "796f8058ebe8e17ae353ecbe92eed84f078281070157cd824ad4f9ac24eac721",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "d47fea708d4e685e25f3e808117f46e7ecf5099b83132e172b2e9499cda03fdd",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

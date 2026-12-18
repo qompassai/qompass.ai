@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-readonly-db-role",
     "dir_name": "local-readonly-db-role",
     "home": "custom-skills",
     "description": "Provision and verify a SELECT-only PostgreSQL role for agent read access: SELECT grants with default privileges covering future tables, denylist revokes for sensitive schemas and tables, read-only transaction default with a bounded statement timeout, credential hand-off through primo pass, idempotent reconcile with drift reporting, and two-layer verification (catalog metadata checks plus live-fire probes run as the role). Use when giving an agent standing read access to a project database, when auditing whether an existing reader role is still exactly SELECT-only, when a new sensitive table must be denylisted, or when rotating the reader credential. Trigger keywords: read-only role, agent_reader, SELECT-only, default privileges, denylist revoke, statement_timeout, default_transaction_read_only, pg_roles, has_table_privilege.",
-    "version": "24c0eea0bd5f",
-    "content_sha256": "24c0eea0bd5f2a81912ac8821729d89f33a052e9b3e3e9bc603a2ec6c8ec2fdd",
+    "version": "05449909e7e5",
+    "content_sha256": "05449909e7e5be6bde4d57d5cd6970dd4ecd468eaddb7f2a97ad909d1b0de546",
     "token_cost": {
       "body": 2002,
       "references": 6534,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "24c0eea0bd5f2a81912ac8821729d89f33a052e9b3e3e9bc603a2ec6c8ec2fdd",
+        "version": "05449909e7e5be6bde4d57d5cd6970dd4ecd468eaddb7f2a97ad909d1b0de546",
         "snapshot_date": "null"
       }
     ],
@@ -105,6 +105,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "a2d644023e78d9f350118859685b3380a4fb8753bb692c516139773e51efbdd1",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bash",
+          "pass",
+          "postgresql"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; bash, pass, postgresql; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bash, pass, postgresql"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its check runs against a live database, which the recording sandbox doesn't have."

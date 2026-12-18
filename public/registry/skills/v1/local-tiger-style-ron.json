@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-ron",
     "dir_name": "local-tiger-style-ron",
     "home": "custom-skills",
     "description": "Write or review RON (Rusty Object Notation) documents and their Rust loaders in the Owner's Tiger Style: safety-first standard treating RON as a typed contract format for the Serde data model, with schema-first discipline, bounded parsing, and deterministic emission. Use when writing, regenerating, reviewing, or debugging .ron configuration files, game/engine data, fixtures, or the Rust code that loads them. Toolchain pairing: ron-lsp for LSP (diagnostics, hover, completion); no formatter is catalogued in Diver for RON - canonical formatting is the ron crate's PrettyConfig output; no DAP - a data format has no debugger. Covers explicit struct names and field names over positional guessing, missing-vs-None-vs-default discipline, extension flags (implicit_some, unwrap_newtypes) as named contract decisions, duplicate-key and trailing-content rejection, bounded input sizes and nesting depth, and half-adversarial test splits. Trigger keywords: RON, Rusty Object Notation, ron crate, PrettyConfig, implicit_some.",
-    "version": "04343d7de1bb",
-    "content_sha256": "04343d7de1bbd53c8f9fb5168b688947dbfd2c7650162d1a286a3e8877a1fcfa",
+    "version": "e9775e37497d",
+    "content_sha256": "e9775e37497d22e78db259a537de8affbe52bad5427bfbdc873d2c090d8440ae",
     "token_cost": {
       "body": 1466,
       "references": 8408,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "04343d7de1bbd53c8f9fb5168b688947dbfd2c7650162d1a286a3e8877a1fcfa",
+        "version": "e9775e37497d22e78db259a537de8affbe52bad5427bfbdc873d2c090d8440ae",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "d34f0167ed4f8158402debae18e04ce7d01b2ced2ec7acf1e24133a1b28725c3",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "ron-lsp",
+          "rustc"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, ron-lsp, rustc; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, ron-lsp, rustc"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

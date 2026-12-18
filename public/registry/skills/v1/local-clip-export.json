@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-clip-export",
     "dir_name": "local-clip-export",
     "home": "custom-skills",
     "description": "Export a torogao-motion-clip/2 clip with a loss report that reconciles: the gated clip-export tool (torogao-format, branch pax/h4-exporters-g8-20261211) writes a glTF GLB or Unity Humanoid muscle-curve JSON (torogao-unity-humanoid/1), and every channel carries a predicted-vs-measured loss ledger — the gate refuses to write an artefact whose round-trip does not reconcile. Use when a clip must leave the estate format for an engine (glTF is the Bevy route), reviewing an export's fidelity, or interpreting a loss report. Trigger keywords: clip export, clip-export, loss report, H4, glTF export, unity humanoid, muscle curve, TG-EXPORT, reconciliation. Also carries video segment-list discipline: an edit over a media file is a list of (in, out, label, tags) segments, every export a pure function of that list, and stream-copy cuts declare their keyframe snap in the export record instead of hiding it. Trigger keywords: segment list, stream-copy, lossless cut, EDL, chapters, keyframe snap.",
-    "version": "0d1bcf580b69",
-    "content_sha256": "0d1bcf580b694a83d599adf4f03895c6d61fb37729e26a0be5a28e8ce306eb01",
+    "version": "85577d48fa04",
+    "content_sha256": "85577d48fa042a099086835ad64f74a41044efb59f869ea606a0f9e6f8d63c96",
     "token_cost": {
       "body": 2173,
       "references": 977,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "0d1bcf580b694a83d599adf4f03895c6d61fb37729e26a0be5a28e8ce306eb01",
+        "version": "85577d48fa042a099086835ad64f74a41044efb59f869ea606a0f9e6f8d63c96",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "05c60eeb5f25439beec79f14fdca82d5db5aa0f3bfa3bbb26f4a0be05e7a7b7a",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-toml",
     "dir_name": "local-tiger-style-toml",
     "home": "custom-skills",
     "description": "Write or review TOML documents and the loaders that consume them in the Owner's Tiger Style: safety-first standard treating TOML as a contract format (spec v1.0.0 baseline; v1.1.0 syntax only where every consumer is verified) with schema-first discipline, bounded parsing, and deterministic emission. Use when writing, regenerating, reviewing, or debugging TOML configuration files, Cargo and tool configuration, taplo setup, or TOML-generating pipelines. Toolchain pairing: taplo for LSP (diagnostics, schema association), taplo for formatting (taplo fmt) and validation (taplo lint); no DAP - a data format has no debugger. Covers absence-is-omission discipline (TOML has no null), dotted-key and table-definition traps, datetime kind discipline, 64-bit integer and float precision limits, and half-adversarial test splits. Trigger keywords: TOML, taplo, Cargo.toml, dotted keys, inline table, datetime, config file. See references/TIGER_STYLE_TOML.md for the full guide.",
-    "version": "fe72b402e3c8",
-    "content_sha256": "fe72b402e3c8c0fd53c5eb1954b1e6efe7637b3d1c02106a3b4cf815a2b8967e",
+    "version": "710f01680021",
+    "content_sha256": "710f0168002149a1933d6f6a55c8f0ffd160172b06f8838bb6b36c6cc97cfdbf",
     "token_cost": {
       "body": 1433,
       "references": 7039,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "fe72b402e3c8c0fd53c5eb1954b1e6efe7637b3d1c02106a3b4cf815a2b8967e",
+        "version": "710f0168002149a1933d6f6a55c8f0ffd160172b06f8838bb6b36c6cc97cfdbf",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "a8f260385e12bb80e3bd72d1cdbb8416fae1d5604f57c7258bdc9b3a28945627",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "taplo"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; taplo; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "taplo"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-toml.gif",

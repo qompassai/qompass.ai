@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mesh-trial-repair-qa",
     "dir_name": "local-mesh-trial-repair-qa",
     "home": "custom-skills",
     "description": "Give an STL or 3MF file a fail-closed repairability verdict before any print or use decision: a full defect census (degenerate/duplicate faces, boundary edges, holes, non-manifold edges and vertices, winding conflicts, inside-out shells, stored-normal mismatches, self-intersections) plus a four-way verdict — ok / repairable / partly_repairable / needs_manual_review — derived from an in-memory trial repair that never touches the original. A gated repair step writes a new binary STL only for ok/repairable verdicts and refuses to overwrite its input. Stdlib-only Python, fully local. Use when an STL/3MF surfaces in an intake, a download, or a print side path and someone must decide whether it is sound, fixable, or manual-review material. NOT for rigged game assets or .blend bodies — those stay with the Blender checker-report/1 and A10.1/A10.2 route.",
-    "version": "e68ec80cf320",
-    "content_sha256": "e68ec80cf320d82d09b5c587546eb056922912f2512815b2a746120e280bd6cb",
+    "version": "b372cf6f2486",
+    "content_sha256": "b372cf6f24863bcec0310fe1061d8bc9945ac70e67f2c9a547cc8733c9684cf2",
     "token_cost": {
       "body": 3503,
       "references": 456,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e68ec80cf320d82d09b5c587546eb056922912f2512815b2a746120e280bd6cb",
+        "version": "b372cf6f24863bcec0310fe1061d8bc9945ac70e67f2c9a547cc8733c9684cf2",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,59 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "9928752282f61ca197af24ac56bc7988e2351d0e92bd5d276302d70f0edd9d6d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "clippy",
+          "gcc",
+          "python3",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-10-30": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-10-30, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, clippy, gcc, python3, rustc; also needs Rust nightly-2026-10-30; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, clippy, gcc, python3, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-10-30 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-10-30, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-mesh-trial-repair-qa.gif",

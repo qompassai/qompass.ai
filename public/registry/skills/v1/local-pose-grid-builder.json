@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-pose-grid-builder",
     "dir_name": "local-pose-grid-builder",
     "home": "custom-skills",
     "description": "Builds a measured-position pose grid from keyframe PNGs: registers keyframes to the first frame by FFT phase correlation on the body, measures each frame's head position by normalised cross-correlation template matching, picks grid columns by measured head position rather than time, blends the selected frames onto one median plate with a feathered mask, and emits a debug contact sheet with a sidecar annotation JSON. Use when building a pose grid, a cursor rig, or a 2D companion rig or portrait rig whose keyframe grid must be spaced by measured head position, or when keyframes for a pose grid need body registration before compositing.",
-    "version": "de97a4c06b22",
-    "content_sha256": "de97a4c06b22e2fd5441f48bd5ae703d787ed9080bbd99d31eab93f008d9556f",
+    "version": "d0ed613c3ab0",
+    "content_sha256": "d0ed613c3ab08ef586dfd2989fa7a85056d899e845c79dd397d5d599617a10ad",
     "token_cost": {
       "body": 930,
       "references": 883,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "de97a4c06b22e2fd5441f48bd5ae703d787ed9080bbd99d31eab93f008d9556f",
+        "version": "d0ed613c3ab08ef586dfd2989fa7a85056d899e845c79dd397d5d599617a10ad",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "8bbcccd7a2d030b7bb64f56d5275e6dea61e05d0caf7b1d1d0df7cb464334a64",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3",
+          "numpy",
+          "pillow"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3, numpy, pillow; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3, numpy, pillow"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-pose-grid-builder.gif",

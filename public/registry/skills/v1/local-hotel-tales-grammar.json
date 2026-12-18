@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-hotel-tales-grammar",
     "dir_name": "local-hotel-tales-grammar",
     "home": "custom-skills",
     "description": "Apply the Hotel Tales visual grammar as MoonDeep's whole-game art direction: painterly airbrushed anime rendering, glossy skin highlights, ornate costuming, blurred warm interiors, the dollhouse cross-section map, and the duality chromatic law (warm register = parchment dialogue UI; teal register = minimal-bar UI; flattened painting is a defect). Grammar-level reverse engineering only — the negative test guarantees no character, composition, or costume from the reference survives. Use when generating, editing, or art-directing MoonDeep art, ardor keeper chains in this grammar, or any surface that must read in the warm/teal duality. Trigger keywords: Hotel Tales grammar, duality chromatic law, parchment register, minimal bar register, dollhouse cross-section, MoonDeep art bible, warm amber burgundy teal-glow palette.",
-    "version": "514c32433e5a",
-    "content_sha256": "514c32433e5a1cc045c3adb8f9daad273e308696850b1335bb283d1922ced7c3",
+    "version": "63c4fd7ccd90",
+    "content_sha256": "63c4fd7ccd903a98b1a302c5f2071ffd34fc4d4348c92667434c2a00fcef825f",
     "token_cost": {
       "body": 2459,
       "references": 4605,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "514c32433e5a1cc045c3adb8f9daad273e308696850b1335bb283d1922ced7c3",
+        "version": "63c4fd7ccd903a98b1a302c5f2071ffd34fc4d4348c92667434c2a00fcef825f",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "402f4d436a8f6051fb8576c7456a4c4561217019a07c559a3ddc3dd4a27fe62e",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Works inside one game's private project, which isn't shown here."

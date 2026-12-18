@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-diver-docs",
     "dir_name": "local-diver-docs",
     "home": "custom-skills",
     "description": "Query versioned language-reference metadata instead of curling docs. Use before fetching any language documentation, stdlib reference, or syntax guide — the local store is version-accurate and costs no network.",
-    "version": "74155a54a524",
-    "content_sha256": "74155a54a5248938ce9895ee879530e5642619da353c77cc73c2a8f5172e9a58",
+    "version": "fd9f06efa9cc",
+    "content_sha256": "fd9f06efa9cc0f9433281a07810af6f4839835ad09d07a9347aced8535f48070",
     "token_cost": {
       "body": 655,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "74155a54a5248938ce9895ee879530e5642619da353c77cc73c2a8f5172e9a58",
+        "version": "fd9f06efa9cc0f9433281a07810af6f4839835ad09d07a9347aced8535f48070",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,55 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e4750f326023fdc9eadd50e71c4c1b0c154b854419a5b90e8f5f9ce3cbfded50",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "go"
+        ],
+        "outside": {
+          "/opt/cuda/include": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/cuda/include, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; go; also needs /opt/cuda/include; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "go"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/cuda/include (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/cuda/include, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Needs Neovim with this configuration loaded, which the recording sandbox does not have."

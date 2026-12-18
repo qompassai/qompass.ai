@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-frame-exact-capture",
     "dir_name": "local-frame-exact-capture",
     "home": "custom-skills",
     "description": "Use when capturing a web surface — a page, web view, or browser-rendered scene — as an exact frame sequence: frame-exact capture at a fixed rate (60 fps recording by construction, not by wall clock), driven by a virtual clock injected before page scripts run. Applies to verdict pack frames, clip export from web-adjacent surfaces, parity checks of browser-rendered material, and any capture whose frames must be gated against a frozen spec. Replaces wall-clock screen recording, which drops and duplicates frames silently.",
-    "version": "d4bde1fd98cd",
-    "content_sha256": "d4bde1fd98cde800afa6d78d1a4d9bab97bfd679efea69c1809630118e58c0fb",
+    "version": "949b33f0d0a5",
+    "content_sha256": "949b33f0d0a57c78217b1c805ae7a20548cc716ccb960991eefd1a845518b827",
     "token_cost": {
       "body": 2027,
       "references": 2021,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "d4bde1fd98cde800afa6d78d1a4d9bab97bfd679efea69c1809630118e58c0fb",
+        "version": "949b33f0d0a57c78217b1c805ae7a20548cc716ccb960991eefd1a845518b827",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "04ddf35d99fc0092262c6b8e2004ffb2b67af8d59d55efaf79fd7b2a92facf75",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "blender",
+          "nodejs",
+          "python3",
+          "pillow"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; blender, nodejs, python3, pillow; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "blender, nodejs, python3, pillow"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-gumroad-census-tools",
     "dir_name": "local-gumroad-census-tools",
     "home": "custom-skills",
     "description": "Pure-Rust structural censuses for the three container formats the extraction programme meets in third-party/asset-pack material: .blend (incl. gzip-compressed), binary FBX (all field-width generations), and .unitypackage. Use when triaging a .blend, .fbx, or .unitypackage before deciding which extraction rung opens it — counts and structure only, no Blender, no FBX SDK, no Unity, payloads never parsed.",
-    "version": "d3a603bb96b2",
-    "content_sha256": "d3a603bb96b24925cb528cc0bb6d8f0cc86097d698c9eaa7e74c6cef0ed91946",
+    "version": "03da387ee39c",
+    "content_sha256": "03da387ee39c1f96eaa8fd418c6763e836f1afe0325fcc81546cb2a3887bc946",
     "token_cost": {
       "body": 1227,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "d3a603bb96b24925cb528cc0bb6d8f0cc86097d698c9eaa7e74c6cef0ed91946",
+        "version": "03da387ee39c1f96eaa8fd418c6763e836f1afe0325fcc81546cb2a3887bc946",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "127ced2efee3a4ab411c81e9576dca7ecaea9316a6ab0e0831c0abe1a2944ed6",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Works on a game's own files, which can't be republished."

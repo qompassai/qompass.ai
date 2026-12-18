@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-leptos",
     "dir_name": "local-leptos",
     "home": "custom-skills",
     "description": "Work on Leptos 0.8 sites in the estate's shape — above all qompass.ai: a cargo-leptos SSG prerendered to a static dist/ by an axum build-time binary. Covers the islands-first shape decision, the checked page-add procedure (page file, mod.rs registration, app.rs route, prerender reachability, nav entry, data module), CSP-hash discipline for the hydration bootstrap on Leptos upgrades, the split WASM profile, WASM-size measurement and budgets, and the hydration-complete contract plain-JS subtrees (orcid.js) depend on. Use when adding or changing a page on qompass.ai, scaffolding from the Rust × Leptos SSG wannier cell, upgrading Leptos, or chasing a WASM-size or CSP regression. Trigger keywords: leptos, qompass.ai, islands, hydrate, prerender, cargo-leptos, CSP hash, wasm bundle.",
-    "version": "d6d9bd3715cf",
-    "content_sha256": "d6d9bd3715cf09a43c4e7838ddfa4f75914b5f6efe31c6710ef71a595bff2ded",
+    "version": "e728ee99856b",
+    "content_sha256": "e728ee99856bfff394e0199a73b3d436938e621399e8a79faa7f4b3c81afcdf6",
     "token_cost": {
       "body": 4458,
       "references": 5464,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "d6d9bd3715cf09a43c4e7838ddfa4f75914b5f6efe31c6710ef71a595bff2ded",
+        "version": "e728ee99856bfff394e0199a73b3d436938e621399e8a79faa7f4b3c81afcdf6",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,59 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "6d1c117d7f4a06f4b8050cd7be899504106bab97e512cc7bda88a2fc8c461b73",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "cargo-leptos",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-09-25": "the pin has stable 1.98.1",
+          "Rust nightly-2026-10-30": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-09-25, Rust nightly-2026-10-30, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, cargo-leptos, gcc, rustc; also needs Rust nightly-2026-09-25, Rust nightly-2026-10-30; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, cargo-leptos, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-09-25 (the pin has stable 1.98.1); Rust nightly-2026-10-30 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-09-25, Rust nightly-2026-10-30, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."

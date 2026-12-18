@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-level-construction",
     "dir_name": "local-level-construction",
     "home": "custom-skills",
     "description": "Construct a playable level from pieces, across media: blockout/greybox first, then modular-kit assembly, tiles + tilemaps + collision, tile-room construction, 3D set dressing, and 2.5D layered construction (character parts × depth layers × stage pieces) — with the traversal half authored and gated as first-class artefacts (playable bounds, collision/blocking, entrances/spawns, camera bounds, interactive props), never implied by the picture. Route E plates (local-environments) are one route inside this skill, not the whole of it. Use when building, blocking out, tiling, dressing, or gating a level, room, arena, stage, or map for any estate game. Trigger keywords: level construction, blockout, greybox, modular kit, tileset, tilemap, tile room, collision authoring, spawn points, camera bounds, set dressing, 2.5D stage.",
-    "version": "cf0d5b83b962",
-    "content_sha256": "cf0d5b83b962bf9cb08b3cca274960af9fdfb648a4e957998536848979a873ac",
+    "version": "631e3295dab6",
+    "content_sha256": "631e3295dab6454be7c363e33815121ce77791b4a2e89c477dc9cc1d9cefbc56",
     "token_cost": {
       "body": 6972,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "cf0d5b83b962bf9cb08b3cca274960af9fdfb648a4e957998536848979a873ac",
+        "version": "631e3295dab6454be7c363e33815121ce77791b4a2e89c477dc9cc1d9cefbc56",
         "snapshot_date": "null"
       }
     ],
@@ -105,6 +105,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "25255bd98cdf91c1381b252dad2f3e655fd5294987e06dd5525f75530d43ef4e",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "~/workspace/bin/skill-trust.py": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs ~/workspace/bin/skill-trust.py, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs ~/workspace/bin/skill-trust.py; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "~/workspace/bin/skill-trust.py (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs ~/workspace/bin/skill-trust.py, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

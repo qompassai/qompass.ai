@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-underwater-god-rays",
     "dir_name": "local-underwater-god-rays",
     "home": "custom-skills",
     "description": "Volumetric underwater light shafts for estate 3D scenes: one drifting swell field sampled across the sun direction and integrated along every view ray at half resolution, so shafts are parallel columns in the world that converge on the sun, parallax against swimmers, and carry caustic streaks — plus the rippled surface underside and the same shaft light dappling bodies that cross the beams. Use for underwater scenes, oceans seen from below, reefs, wrecks, aquariums, schools of fish, or any scene where light must come down through water. Trigger keywords: underwater god rays, light shafts, caustics, sun through water, volumetric beams, dapple.",
-    "version": "329d1f9429e2",
-    "content_sha256": "329d1f9429e227689d5f9992084521c6da9b8b100ffc8f9c61efaefa7f1b3ea8",
+    "version": "661829e8d84a",
+    "content_sha256": "661829e8d84aef3b458cdcd3de43e1fc9e69264f4999ff7e37a15e265df9acbe",
     "token_cost": {
       "body": 1565,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "329d1f9429e227689d5f9992084521c6da9b8b100ffc8f9c61efaefa7f1b3ea8",
+        "version": "661829e8d84aef3b458cdcd3de43e1fc9e69264f4999ff7e37a15e265df9acbe",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "8dd9568f25772f9a4431b303fe75dde13171cd494596eb977f55c24988d7b02e",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

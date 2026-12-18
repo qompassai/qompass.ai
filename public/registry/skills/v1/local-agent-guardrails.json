@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-agent-guardrails",
     "dir_name": "local-agent-guardrails",
     "home": "custom-skills",
     "description": "Deterministic pre-execution guard for catastrophic shell commands, built from one ERE denylist of estate incident patterns covering destructive git, recursive deletes of root or home, disk and device writes, credential store reads and exfiltration shapes, self-matching process kills, and fork bombs. The guard fails closed when its patterns file is missing or invalid. Use when asked to guard this command, when asked whether a command is safe to run, when writing worker briefs that include destructive or destructive-adjacent steps, and alongside local-git-wip-guard as its deterministic complement.",
-    "version": "723243e8652f",
-    "content_sha256": "723243e8652f771712174ae104537768826d2ae052291105ee677507d7c5ef0c",
+    "version": "95863f8107ea",
+    "content_sha256": "95863f8107eaaa593060e1d665dcf0e001648a167bbc065e15a5c3a2b9c46d8e",
     "token_cost": {
       "body": 2977,
       "references": 21668,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "723243e8652f771712174ae104537768826d2ae052291105ee677507d7c5ef0c",
+        "version": "95863f8107eaaa593060e1d665dcf0e001648a167bbc065e15a5c3a2b9c46d8e",
         "snapshot_date": "null"
       }
     ],
@@ -107,6 +107,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "28c3dba7c7934a39217bb5772d90c77e165412f005ec30752d5fd3427f38d396",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "jq",
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; coreutils, jq, python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, jq, python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-agent-guardrails.gif",

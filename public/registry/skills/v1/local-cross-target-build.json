@@ -1,0 +1,156 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "null",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
+  },
+  "entry": {
+    "name": "local-cross-target-build",
+    "dir_name": "local-cross-target-build",
+    "home": "custom-skills",
+    "description": "Build and ship estate games/apps for Android, Linux, and Windows from one deterministic core: where the three targets genuinely differ (windowing and input, packaging, GPU API, perf budgets, filesystem rules) and where a single practice serves all three (spec-driven content, frozen deterministic artefacts, census-gated inventories). Includes the rustup cross-target std check and the freshness-no-op trap for cross-compile steps. Use when scaffolding a title's three-target build, reviewing a build battery, choosing a packaging route, or writing per-target UI/input guidance. Trigger keywords: cross-target, Android build, Windows PE, aarch64, rustup target, packaging, three-target proof.",
+    "version": "be4a1b3a1fce",
+    "content_sha256": "be4a1b3a1fce23089ff24651de0e54dd3e3d9da4e539eab5b4ec2b168e9d528d",
+    "token_cost": {
+      "body": 987,
+      "references": 0,
+      "total": 987
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "modapp-skills-mcp-20261217",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "be4a1b3a1fce23089ff24651de0e54dd3e3d9da4e539eab5b4ec2b168e9d528d",
+        "snapshot_date": "null"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "publishing-release",
+        "secondary": [
+          "game-engines-makers"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "The one practice that does not differ",
+          "Where the targets genuinely differ",
+          "The cross-compile checks (proven traps)",
+          "Failure classes"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "674457c12a722ae2a448a46ddc73aa6572ddff0da840007a7233c28aa355a49d",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:91",
+            "text": "and `rustup target add` the missing ones — record which were"
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 6,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "38d13d8767a12ede893fb0571e4d0e60bf76c4eedbae102cbb71e1861ae828f7",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "rustup": "downloads its own toolchains, which the lock cannot pin"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs rustup, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs rustup; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "rustup (downloads its own toolchains, which the lock cannot pin)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs rustup, which the flake does not supply."
+          ]
+        ]
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

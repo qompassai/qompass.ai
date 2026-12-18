@@ -4,7 +4,7 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "rosenpass-pqc-vpn",
@@ -44,8 +44,15 @@
         "source": "registry"
       },
       "steps": {
-        "kind": "none",
-        "items": []
+        "kind": "sections",
+        "items": [
+          "0. Verify the binaries first. Never assume the tools are installed.",
+          "1. Generate the keypair. rosenpass gen-keys writes a fresh secret key and derives its public key:",
+          "2. Write the config file. the owner's dotfiles template generator is ~/.GH/Rosenpass/rpconf.sh.",
+          "3. Run the daemon and verify. Rosenpass needs an existing WireGuard interface with the peer already configured (WireGuard does the transport; Rosenpass only supplies the PSK).",
+          "Safety rules (non-negotiable)",
+          "Activation. skill_resources manifest: files: [] note: SKILL.md only."
+        ]
       },
       "audit": {
         "format": {
@@ -53,12 +60,85 @@
           "issues": []
         },
         "format_checked": "2026-12-14",
-        "skill_md_sha256": null,
-        "provenance": null,
-        "flags": null,
+        "skill_md_sha256": "635543620b0ca530fc7224a4919dbeed325c334901547b22d12c2a1c0cceefee",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 7,
+            "at": "SKILL.md:21",
+            "text": "`paru -S rosenpass wireguard-tools`. Requires an existing WireGuard"
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:105",
+            "text": "**The secret key is a credential.** NEVER commit `rp-secret-key` (or any"
+          },
+          "installs": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:21",
+            "text": "`paru -S rosenpass wireguard-tools`. Requires an existing WireGuard"
+          }
+        },
         "adapt": null,
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "7a20ef16f1a87d7e98e78921fa40577438b15e8656d954c0270f0b45d72cf6d2",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bash",
+          "coreutils",
+          "gnugrep",
+          "rosenpass",
+          "wireguard-tools"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; bash, coreutils, gnugrep, rosenpass, wireguard-tools; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bash, coreutils, gnugrep, rosenpass, wireguard-tools"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Changes the machine it runs on, so it was not run for a recording."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-spirv",
     "dir_name": "local-tiger-style-spirv",
     "home": "custom-skills",
     "description": "Write or review SPIR-V build pipelines in the Owner's Tiger Style: safety-first standard treating SPIR-V as the estate's frozen shader interchange artefact between authoring languages and consumers. Use when writing, regenerating, refactoring, reviewing, or debugging shader build steps, .spv artefacts, or shader provenance records - especially the deterministic, hashed shader builds the scene-spec pipeline (D-1397) freezes. Toolchain pairing: glslangValidator / glslc as front ends, spirv-val as the hard validation gate, spirv-opt with a named ordered pass list, spirv-cross for cross-compilation and reflection, spirv-dis / spirv-as for inspection. Covers provenance manifests (source hash, compiler + version, flags, target env), capability/extension declaration, reflection-verified interfaces, pinned bounded optimization, byte-identical rebuilds, and half-adversarial module tests. Trigger keywords: SPIR-V, spirv, spirv-val, spirv-opt, spirv-cross, spirv-dis, glslangValidator, glslc, target env.",
-    "version": "120a30c1ab2d",
-    "content_sha256": "120a30c1ab2d9ab8bc9a3b39554020f9629d6991bbbc373e75fc71c3e5fecb58",
+    "version": "5ea6f01872e0",
+    "content_sha256": "5ea6f01872e0224ca4a36174a9f932f50520da12f24f2639830ca2782468f629",
     "token_cost": {
       "body": 1970,
       "references": 6185,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "120a30c1ab2d9ab8bc9a3b39554020f9629d6991bbbc373e75fc71c3e5fecb58",
+        "version": "5ea6f01872e0224ca4a36174a9f932f50520da12f24f2639830ca2782468f629",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,54 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "5bea76d59353bad944978fa7b73ece4daa55bf7d9c84f55712aa2b1eecd83b2d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "glslang",
+          "gnugrep",
+          "shader-slang",
+          "shaderc",
+          "spirv-cross",
+          "spirv-tools"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; coreutils, glslang, gnugrep, shader-slang, shaderc, spirv-cross, spirv-tools; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, glslang, gnugrep, shader-slang, shaderc, spirv-cross, spirv-tools"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-spirv.gif",

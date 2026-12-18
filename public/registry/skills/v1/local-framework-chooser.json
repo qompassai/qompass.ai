@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-framework-chooser",
     "dir_name": "local-framework-chooser",
     "home": "custom-skills",
     "description": "Choose the estate framework surface for a new Rust build and start it in the estate shape: a decision table over the 25 code-frameworks skills (axum, actix, loco, rocket, poem, warp, salvo; leptos, dioxus, yew, sycamore; slint, egui, iced, tauri, relm4, gpui; ratatui; bevy, fyrox, macroquad; clap; uniffi; embassy, rtic), selection criteria in stated order, the core+surface scaffold gate, and each member's pinned version and headless test route. Trigger when starting a new Rust service, app, site, tool, game scene, or embedded build; when the request names a job but no framework — \"build me a service\", \"I need a small app for this\", \"what should this be written in\", \"make a tool that…\" — or when two framework skills both seem to fit and the choice needs criteria, not taste.",
-    "version": "555c25c91e12",
-    "content_sha256": "555c25c91e12ec852986e3db2e276df0f818ce3563c7e3a28f024a32f7449b1e",
+    "version": "76073949ed8b",
+    "content_sha256": "76073949ed8b9a444b18df5bbc9e4b987e9718be8d2440170b9bdc2411714348",
     "token_cost": {
       "body": 2237,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "555c25c91e12ec852986e3db2e276df0f818ce3563c7e3a28f024a32f7449b1e",
+        "version": "76073949ed8b9a444b18df5bbc9e4b987e9718be8d2440170b9bdc2411714348",
         "snapshot_date": "null"
       }
     ],
@@ -97,6 +97,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "28588789c9aa0f61eff08fdc9df30f75da9b06dd782ab12db089f3223657d288",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."

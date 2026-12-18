@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-improve-ui-motion",
     "dir_name": "local-improve-ui-motion",
     "home": "custom-skills",
     "description": "Read-only audit of UI motion on Slint surfaces (torogao apps, MoonDeep mobile, rig editor, workbench) that emits brief-grade execution plans. Modes: audit (fix what is badly built), find (places that do not animate but should, via the frequency/purpose/speed/function gate; mandatory rejected-candidates section), remove (motion that should not exist — decorative, redundant, high-frequency, OE-1b-violating — never executed by the audit), measure (the record→recheck loop: capture realised motion as frame bursts and contact sheets, rank defects by frame cost, tune constants, re-measure to closure). Trigger when the Owner asks to \"audit the UI motion\", \"improve the animations in this app\", \"what should animate here\", \"make this feel better\", \"this feels over-animated / tone down the motion\", \"measure the running app's motion\", \"how does this actually animate\", or wants a roadmap of motion fixes across a Slint surface rather than a single-diff review (that gate is local-review-ui-motion).",
-    "version": "e022a6d89dc1",
-    "content_sha256": "e022a6d89dc1817723828ddd42f10cf39d2ec972386a87e931c870715b97d475",
+    "version": "d52b6c689e5f",
+    "content_sha256": "d52b6c689e5fc267a9a5685982751e2c1fc0d869d368178316b7c0374d77c34b",
     "token_cost": {
       "body": 5201,
       "references": 7782,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e022a6d89dc1817723828ddd42f10cf39d2ec972386a87e931c870715b97d475",
+        "version": "d52b6c689e5fc267a9a5685982751e2c1fc0d869d368178316b7c0374d77c34b",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "eace0634b9da7d714021e5fcd675208af9838dcec75b388c5657777b9f5a80e6",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "git",
+          "ripgrep"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; coreutils, git, ripgrep; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, git, ripgrep"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

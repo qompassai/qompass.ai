@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-mcp",
     "dir_name": "local-tiger-style-mcp",
     "home": "custom-skills",
     "description": "Write or review MCP servers and tools in the Owner's Tiger Style: safety-first MCP standard with bounded tool surfaces, complete schemas, annotations from birth, and explicit error, timeout, and security contracts. Use when writing, regenerating, refactoring, or reviewing MCP servers — tool counts, tool schemas, annotations, error contracts — for any estate MCP (ardor, atelier, bloch, broadside, eigenstyle, fathom, lovense, lumen, lupin, neemu, periscope, phaedrus, phlow, seahawk, slipway, theodolite, torogao, torori). Trigger keywords: MCP, Model Context Protocol, tools/list, inputSchema, outputSchema, tool annotations, readOnlyHint, MCP Inspector, trigger-scoped loading, EFLO. See references/TIGER_STYLE_MCP.md for the full guide.",
-    "version": "6dc917e8a516",
-    "content_sha256": "6dc917e8a516a96efa4cb27e59cf01fd5321489ae5171e1290e122e64a0d6d6f",
+    "version": "ac3f5c54550d",
+    "content_sha256": "ac3f5c54550db44601571513f4dfe639bdc976546084f9a8a14be734ad74796b",
     "token_cost": {
       "body": 3819,
       "references": 6520,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "6dc917e8a516a96efa4cb27e59cf01fd5321489ae5171e1290e122e64a0d6d6f",
+        "version": "ac3f5c54550db44601571513f4dfe639bdc976546084f9a8a14be734ad74796b",
         "snapshot_date": "null"
       }
     ],
@@ -106,6 +106,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "8e5ec0ed31b11c2f80f1bc6e4dec746bdfd6376482ec67739d9fddfbedb5e082",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run in full: it uses mcp, which the skill does not name",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-mcp.gif",

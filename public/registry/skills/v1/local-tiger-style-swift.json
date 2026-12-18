@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-swift",
     "dir_name": "local-tiger-style-swift",
     "home": "custom-skills",
     "description": "Write or review Swift code in the Owner's Tiger Style: safety-first standard with explicit contracts, bounded work, and disciplined ownership - for Swift 6 with complete strict concurrency. Use when writing, regenerating, refactoring, reviewing, or debugging Swift - especially SwiftPM packages, command-line tools, Linux services, and library code that must be correct without an Objective-C runtime. Toolchain pairing: sourcekit-lsp for LSP, swift-format for formatting, lldb-dap for DAP debugging. Covers contract-first design, Optional discipline (no force-unwrap or force-try on production paths), typed throws, value semantics vs ARC class ownership, actors and Sendable boundaries, bounded async work (task groups with caps, cancellation), SwiftPM pinning (Package.resolved), swiftly toolchain pinning, and half-adversarial test splits. Trigger keywords: Sendable, actor, MainActor, typed throws, force unwrap, Package.swift, swiftly, sourcekit-lsp, swift-format, ARC.",
-    "version": "f8bacec59327",
-    "content_sha256": "f8bacec59327f6c2d60e53ec8aa67427cb2eb34cbbc2439c3b31b20cbb305cfe",
+    "version": "c4b08a1a6bc4",
+    "content_sha256": "c4b08a1a6bc45432207f4197ed2e2765dc377f0d4602b566bdc3df5cc7160d3c",
     "token_cost": {
       "body": 1477,
       "references": 8471,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f8bacec59327f6c2d60e53ec8aa67427cb2eb34cbbc2439c3b31b20cbb305cfe",
+        "version": "c4b08a1a6bc45432207f4197ed2e2765dc377f0d4602b566bdc3df5cc7160d3c",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "9792f30ad52eb66dce399c6d7e97d589422e39b90157bc441eca791fd773b50b",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "sourcekit-lsp",
+          "swift",
+          "swift-format"
+        ],
+        "outside": {
+          "Swift 6.2": "the pin has 5.10.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Swift 6.2, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; sourcekit-lsp, swift, swift-format; also needs Swift 6.2; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "sourcekit-lsp, swift, swift-format"
+          ],
+          [
+            "Needs from the machine",
+            "Swift 6.2 (the pin has 5.10.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Swift 6.2, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

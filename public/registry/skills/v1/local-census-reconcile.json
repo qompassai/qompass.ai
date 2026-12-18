@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-census-reconcile",
     "dir_name": "local-census-reconcile",
     "home": "custom-skills",
     "description": "Reconcile a file count against an independent NUL-delimited enumeration before the count is reported: the driver counts a tree itself (filenames as data, never through a shell), takes the harness's count as an integer or from a shell-free command, and returns AGREE (exit 0) or DISAGREE (both counts printed, exit 1). Ships a hostile-name fixture generator (spaces, leading dashes, an embedded newline, a trailing space, unicode, flag-shaped names) that any census harness can be pointed at as a standing control. Zero-dependency Rust, no state. Use when a census or count will carry a verdict — corpus censuses, extraction totals, coverage counts — or when a count looks surprising. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
-    "version": "593eae71a1ff",
-    "content_sha256": "593eae71a1ffb0c6c8fc1315f4de5244a28cddcbf87d85197cfef9c19c89ad76",
+    "version": "99ce13e0ae0e",
+    "content_sha256": "99ce13e0ae0e25014cd76ecc598f702600eff3b90e76eae2c41b06b6345194e1",
     "token_cost": {
       "body": 1060,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "593eae71a1ffb0c6c8fc1315f4de5244a28cddcbf87d85197cfef9c19c89ad76",
+        "version": "99ce13e0ae0e25014cd76ecc598f702600eff3b90e76eae2c41b06b6345194e1",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,58 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "63cc2c5ac1361ece5e7233cec0ac187e82003d34f36be66b2357e62a2b37ad60",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "findutils",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-10-30": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-10-30, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, findutils, gcc, rustc; also needs Rust nightly-2026-10-30; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, findutils, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-10-30 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-10-30, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-census-reconcile.gif",

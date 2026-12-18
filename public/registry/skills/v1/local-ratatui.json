@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-ratatui",
     "dir_name": "local-ratatui",
     "home": "custom-skills",
     "description": "Work on ratatui 0.30.2 terminal user interfaces in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins ratatui at =0.30.2, owns the app struct and its widget tree (list + status bar) over a terminal backend, and is exercised headlessly through ratatui's documented TestBackend route (draw into a TestBackend terminal, assert on the buffer contents) in tests. Covers the immediate-rendering app model, the run()/init()/restore() entry points, the feature graph (defaults = crossterm 0.29 backend, all-widgets, macros, layout-cache), and checked procedures for creating a TUI app from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a ratatui app, a Terminal draw loop, a Frame render function, or a widget tree. Trigger keywords: ratatui, crossterm, TestBackend, Terminal, Frame, TUI, tui-app.",
-    "version": "08ec7f22b4d9",
-    "content_sha256": "08ec7f22b4d9865638674339197f632467bfd578b73b29c9e817b7ef6a194770",
+    "version": "dac102582ee2",
+    "content_sha256": "dac102582ee28c84336039872a843f5ee8f79a10694cbe3d1cf3722e2b51e62d",
     "token_cost": {
       "body": 2464,
       "references": 2290,
@@ -35,6 +35,10 @@
       {
         "version": "08ec7f22b4d9865638674339197f632467bfd578b73b29c9e817b7ef6a194770",
         "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "dac102582ee28c84336039872a843f5ee8f79a10694cbe3d1cf3722e2b51e62d",
+        "snapshot_date": "null"
       }
     ],
     "profile": {
@@ -97,6 +101,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "a84b66d0502588a0e423a237ff87d6e9f08d9bf22302dd4f2a3780fb59db7e53",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-09-25": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-09-25, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; also needs Rust nightly-2026-09-25; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-09-25 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-09-25, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-ratatui.gif",

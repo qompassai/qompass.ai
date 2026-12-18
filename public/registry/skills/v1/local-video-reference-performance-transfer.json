@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-video-reference-performance-transfer",
     "dir_name": "local-video-reference-performance-transfer",
     "home": "custom-skills",
     "description": "Transfer a dance/performance from a reference video onto an estate character rig as a frozen torogao-motion-clip/2: BlazePose stage extraction + guarded leg patch, RTMW/DWPose donor for hands and face (MediaPipe is a measured zero on stylized footage), rig extension-to-parity with its census gates, cleanup/retarget, VRMC-discipline spring secondary motion for hair/cloth, the estate face-binding map (mocapface -> Fac_), epsilon-decimation for the 16 MiB envelope, twin-run freeze, the F_b-law Blender bake, a hoyo_toon presentation build, and the hand-finishing op set (torso/root instruments first). All scripts parameterized by a per-character config. Use when asked to mocap a video onto a character, close fidelity gaps in an existing transfer, hand-finish a frozen clip, or run this route for a new character. For code-authored (not extracted) animation see local-animate-a-character.",
-    "version": "4733e419b0c6",
-    "content_sha256": "4733e419b0c676a847a2ad1d8b19f1f1a23fda03e284fb47942088ea16d77fce",
+    "version": "ad3e59b76b73",
+    "content_sha256": "ad3e59b76b730c2fd1356060a80548299c763c9f43ae8e6791f7ed2811d77fb4",
     "token_cost": {
       "body": 2849,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "4733e419b0c676a847a2ad1d8b19f1f1a23fda03e284fb47942088ea16d77fce",
+        "version": "ad3e59b76b730c2fd1356060a80548299c763c9f43ae8e6791f7ed2811d77fb4",
         "snapshot_date": "null"
       }
     ],
@@ -106,6 +106,60 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "0ce8d49bf98a299bf658314599487859a84fd73004483a3af3b57780796c7cbd",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "blender",
+          "python3",
+          "numpy",
+          "onnxruntime",
+          "opencv4",
+          "scipy"
+        ],
+        "outside": {
+          "mediapipe": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs mediapipe, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; blender, python3, numpy, onnxruntime, opencv4, scipy; also needs mediapipe; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "blender, python3, numpy, onnxruntime, opencv4, scipy"
+          ],
+          [
+            "Needs from the machine",
+            "mediapipe (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs mediapipe, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-gpui",
     "dir_name": "local-gpui",
     "home": "custom-skills",
     "description": "Work on GPUI 0.3.0 desktop apps in the estate dual-surface shape: a framework-free core crate holding the domain logic, and TWO surface crates over it — a GPUI surface that alone pins gpui/gpui_platform at =0.3.0 and owns the root view, and a ratatui TUI surface with the same factored operations over the same core — both exercised headlessly (GPUI through the TestAppContext route, the TUI through ratatui's TestBackend) and held to a parity battery. Covers the entity/context model, the gpui_platform bootstrap, the div builder and listener discipline, the feature graph, and checked procedures for creating a dual-surface app from the ardor scaffold / wannier cell, adding a surface unit to both surfaces, and upgrading the pinned version. Use when writing or reviewing a GPUI app, a root view, an Entity, a Render impl, or a dual-surface template. Trigger keywords: gpui, gpui_platform, Entity, TestAppContext, VisualTestContext, Render, dual-surface, dual-app, parity.",
-    "version": "595353e85433",
-    "content_sha256": "595353e854332a4d832bf487f470f132b52b02a03b9a9e584643744ce53c0591",
+    "version": "08582b5af972",
+    "content_sha256": "08582b5af97243bbde9800c874529f98957b65beb23c93b709570a13f3cee9ca",
     "token_cost": {
       "body": 3486,
       "references": 1821,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "595353e854332a4d832bf487f470f132b52b02a03b9a9e584643744ce53c0591",
+        "version": "08582b5af97243bbde9800c874529f98957b65beb23c93b709570a13f3cee9ca",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,58 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "1ad92a2bc359fb749ef2541bdd10dcca508155a51d2ecca651ba73d7f6c6ea94",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bash",
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-09-25": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-09-25, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; bash, cargo, gcc, rustc; also needs Rust nightly-2026-09-25; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bash, cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-09-25 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-09-25, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."

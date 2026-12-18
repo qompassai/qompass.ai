@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-sf-org-workflows",
     "dir_name": "local-sf-org-workflows",
     "home": "custom-skills",
     "description": "Run Salesforce hands-on work from the terminal with the `sf` CLI against the Owner's orgs — inventory and target the right org, deploy/retrieve metadata in an SFDX project, run Apex tests, query with SOQL, and move data — the loop used to complete Trailhead hands-on challenges in a Trailhead Playground up to (never past) the graded Check Challenge click. Use when the user asks to \"do the hands-on part\", \"deploy this to the playground\", \"run the module challenge in the org\", \"query the org\", or is working a Trailhead module with an org-based unit. Companion to apex-dev (the in-editor Apex loop) and salesforce-trailblazer (the module queue).",
-    "version": "a4cbd2c7bf41",
-    "content_sha256": "a4cbd2c7bf415ac04fe4a33af37073c4a70eabd427433f8fa1fac9cae53d4c5d",
+    "version": "633f31ada971",
+    "content_sha256": "633f31ada971f0f99e137b5a438ce53232a0802bafa9660c2a850aaf380c68de",
     "token_cost": {
       "body": 1455,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "a4cbd2c7bf415ac04fe4a33af37073c4a70eabd427433f8fa1fac9cae53d4c5d",
+        "version": "633f31ada971f0f99e137b5a438ce53232a0802bafa9660c2a850aaf380c68de",
         "snapshot_date": "null"
       }
     ],
@@ -110,6 +110,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "fc21e6761b17d80d711f4f921408de8e4408c842094040f5429c2cc12b70022d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "sf": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs sf, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs sf; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "sf (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs sf, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Needs a Salesforce org and a signed-in account. None was used for this page."

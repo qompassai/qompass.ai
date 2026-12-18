@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-dioxus",
     "dir_name": "local-dioxus",
     "home": "custom-skills",
     "description": "Work on Dioxus 0.7.10 web apps in the estate shape: every Dioxus app follows the core/surface split — a framework-free core crate owning the domain logic and its typed errors, and a surface crate that alone depends on Dioxus, pins dioxus at =0.7.10 and dioxus-ssr at =0.7.10, declares the component tree with rsx!, takes core data in as component props, and is tested headlessly through the documented SSR route (VirtualDom + dioxus_ssr::render). Covers the component / render model, the signals state model, the CapturedError error model, the feature graph the scaffold's feature set is chosen against, the idiomatic bootstrap, and checked procedures for creating a web app from the ardor scaffold / wannier cell, adding a component, and upgrading the pinned version. Use when writing or reviewing a Dioxus app, rsx! components, VirtualDom rendering, or a Rust web frontend. Trigger keywords: dioxus, rsx, component, VirtualDom, use_signal, dioxus-ssr, SSR, web app, launch.",
-    "version": "7e2be785ef96",
-    "content_sha256": "7e2be785ef967b4345a26b10b2cc1b47c6c41419db7d8a674184d11c2200930b",
+    "version": "c43efa2d921b",
+    "content_sha256": "c43efa2d921b207c0aa1057c52d3efc0543f37c757924139fcf0421cb558fed9",
     "token_cost": {
       "body": 2335,
       "references": 2729,
@@ -35,6 +35,10 @@
       {
         "version": "7e2be785ef967b4345a26b10b2cc1b47c6c41419db7d8a674184d11c2200930b",
         "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "c43efa2d921b207c0aa1057c52d3efc0543f37c757924139fcf0421cb558fed9",
+        "snapshot_date": "null"
       }
     ],
     "profile": {
@@ -97,6 +101,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "d278c842687cb2f6d4d696308bb411af43da149d612a42f2126a76c14ed940a2",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-09-25": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-09-25, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; also needs Rust nightly-2026-09-25; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-09-25 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-09-25, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."

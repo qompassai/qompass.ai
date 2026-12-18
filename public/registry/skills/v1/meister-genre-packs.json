@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "meister-genre-packs",
     "dir_name": "meister-genre-packs",
     "home": "repo:meister",
     "description": "Meister's genre categories and packs: the thirteen standalone categories, what a category pack is (specialised authoring verbs, media profile, systems templates, playtest generators, gate set), pack selection at project birth, the worked-example rule, and the teaching layer as the Educational category's cross-genre export. Use when scaffolding a project, selecting or adopting a genre pack, adding a pack, or reasoning about genre coverage.",
-    "version": "e76c939d554d",
-    "content_sha256": "e76c939d554db461a1aa479a73c3a13991adf72d8aaf2a4a91a2ac930a5af620",
+    "version": "27e9f4150ae5",
+    "content_sha256": "27e9f4150ae53126a9720bbdff83499e37c45279499e85def54b7da50b62d2a5",
     "token_cost": {
       "body": 851,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "e76c939d554db461a1aa479a73c3a13991adf72d8aaf2a4a91a2ac930a5af620",
+        "version": "27e9f4150ae53126a9720bbdff83499e37c45279499e85def54b7da50b62d2a5",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "d8f1c78181b80b069ad2523fbb888d6ef857c51794c89126a51c078f4e370f93",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "the meister server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the meister server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs the meister server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "the meister server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the meister server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

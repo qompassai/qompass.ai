@@ -4,7 +4,7 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "arch-provision",
@@ -44,8 +44,15 @@
         "source": "registry"
       },
       "steps": {
-        "kind": "none",
-        "items": []
+        "kind": "steps",
+        "items": [
+          "scripts/yay.sh — bootstraps yay from the AUR: installs git and base-devel via pacman, clones https://aur.archlinux.org/yay.git shallow into ~/Downloads/yay, runs makepkg -si…",
+          "scripts/snapper.sh — BTRFS only (see prerequisite 2).",
+          "scripts/sddm.sh — installs and enables the SDDM display manager.",
+          "scripts/kde.sh — installs KDE Plasma.",
+          "scripts/enable_multilib.sh — backs up /etc/pacman.conf to /etc/pacman.conf.bak.YYYY-MM-DD, uncomments the [multilib] section and its Include = /etc/pacman.d/mirrorlist line, then…",
+          "scripts/nvidia.sh — NVIDIA hardware only (see prerequisite 3)."
+        ]
       },
       "audit": {
         "format": {
@@ -53,12 +60,96 @@
           "issues": []
         },
         "format_checked": "2026-12-14",
-        "skill_md_sha256": null,
-        "provenance": null,
-        "flags": null,
+        "skill_md_sha256": "6fdec2e7d4436398790f8babc25d9e2b551ae470e15c464d8989f60f0848bc87",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:129",
+            "text": "`pacman -Qi yay`) and bun (`command -v bun`, else `yay -S bun-bin`)."
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:48",
+            "text": "without babysitting; do not hard-code passwords."
+          },
+          "installs": {
+            "found": true,
+            "count": 6,
+            "at": "SKILL.md:53",
+            "text": "sudo pacman -Syu --noconfirm"
+          }
+        },
         "adapt": null,
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e04ef42c8ff870406677f9a0e7a2746e888e72d1d0aa4c8d550112794ef1e9e4",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bun",
+          "gnugrep",
+          "gnused",
+          "pciutils",
+          "util-linux"
+        ],
+        "outside": {
+          "makepkg": "the Arch package manager acts on this host",
+          "nvidia-smi": "comes with the host GPU driver",
+          "pacman": "the Arch package manager acts on this host",
+          "snapper": "acts on this host",
+          "yay": "the Arch package manager acts on this host"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs makepkg, nvidia-smi, pacman, snapper, yay, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; bun, gnugrep, gnused, pciutils, util-linux; also needs makepkg, nvidia-smi, pacman, snapper, yay; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bun, gnugrep, gnused, pciutils, util-linux"
+          ],
+          [
+            "Needs from the machine",
+            "makepkg (the Arch package manager acts on this host); nvidia-smi (comes with the host GPU driver); pacman (the Arch package manager acts on this host); snapper (acts on this host); yay (the Arch package manager acts on this host)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs makepkg, nvidia-smi, pacman, snapper, yay, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Changes the machine it runs on, so it was not run for a recording."

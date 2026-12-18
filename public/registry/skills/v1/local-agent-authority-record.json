@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-agent-authority-record",
     "dir_name": "local-agent-authority-record",
     "home": "custom-skills",
     "description": "Write down what an agent may do without asking: one act, one target, who approved it, until when, how often, on what evidence, and how it is taken back. Ships a record format and a checker that answers allow or refuse. Use when an agent needs a standing or one-time permission, when deciding whether it has earned more freedom, or when reviewing who may do what. Not for choosing the safety layers around agents (local-agent-guardrails), the visible boundary an agent shows (local-boundary-card) or past performance (local-skill-trust).",
-    "version": "497841db0be6",
-    "content_sha256": "497841db0be6d6d1371a1b4fad12dfb62999b9e1efb1b2d55c01d5dcacbfb4df",
+    "version": "18b86e0bc471",
+    "content_sha256": "18b86e0bc471d060769e88b160e5a36e53653aca5b0791ca927f6daf89374bc9",
     "token_cost": {
       "body": 856,
       "references": 245,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "497841db0be6d6d1371a1b4fad12dfb62999b9e1efb1b2d55c01d5dcacbfb4df",
+        "version": "18b86e0bc471d060769e88b160e5a36e53653aca5b0791ca927f6daf89374bc9",
         "snapshot_date": "null"
       }
     ],
@@ -116,6 +116,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "090b9b293b275922065fb9e9856721d2922e353d61e4507d0c80037458efc864",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-agent-authority-record.gif",

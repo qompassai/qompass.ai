@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mcp-extensions",
     "dir_name": "local-mcp-extensions",
     "home": "custom-skills",
     "description": "The umbrella discipline for the MCP extension domains that do not stand alone as skills: Server Cards (SEP-2127, experimental), Events in poll mode, the ext-auth shapes (Enterprise-Managed Authorization and OAuth Client Credentials with JWT-assertion shape, Stable 2026-07-28; experimental DPoP and Workload Identity Federation), MCPB packaging (.mcpb zip + manifest.json, server.type \"binary\" for estate Rust servers), and the experimental vocabulary notes (trust/action annotations converging with verification.tool_classes, interceptors SEP-2624, variants SEP-2053 track-only). Carries the family standing rule (adoption additive; conversion only after a recorded trial-and-compare) and the family map across local-mcp-apps, local-mcp-tasks and local-mcp-skills. Use when a lane meets one of these domains or rules whether a domain graduates to its own skill. Trigger keywords: MCP extensions, Server Card, SEP-2127, MCPB, ext-auth, tool annotations, interceptors, variants, events poll mode.",
-    "version": "6cc796d1e0b8",
-    "content_sha256": "6cc796d1e0b84363bec1be88b2d962fe519dbdb1cc04dde8efa470405430fe6a",
+    "version": "672ea92eec23",
+    "content_sha256": "672ea92eec2330e97c55b56afa82962fbeb10ba36cfad44b3fcc8d527712d696",
     "token_cost": {
       "body": 2520,
       "references": 3094,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "6cc796d1e0b84363bec1be88b2d962fe519dbdb1cc04dde8efa470405430fe6a",
+        "version": "672ea92eec2330e97c55b56afa82962fbeb10ba36cfad44b3fcc8d527712d696",
         "snapshot_date": "null"
       }
     ],
@@ -104,6 +104,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "42dd967a7fe70d71560d5b70464fc936e8c620b9c871dea99fac02f41b8b847c",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "mcpb": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs mcpb, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs mcpb; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "mcpb (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs mcpb, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

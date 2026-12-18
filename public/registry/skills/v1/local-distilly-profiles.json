@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-distilly-profiles",
     "dir_name": "local-distilly-profiles",
     "home": "custom-skills",
     "description": "The transferable machinery behind generated agent profiles, stripped of any profiling product: a schema-validated profile writer as the only write path (versioned metadata schema, deterministic portable slugs, safe path segments with containment checks, a manifest built from the same metadata), a single host table as the one source of install locations, and per-host install tests that prove a generated profile lands where each host actually looks. Use when authoring or generating estate agent profiles or skill bundles that must be written once and installed, tested, and updated across several agent hosts without hand-edited files. Trigger keywords: profile writer, generated skill, schema-validated profile, per-host install, host table, skill manifest, portable slug.",
-    "version": "31a512a65474",
-    "content_sha256": "31a512a6547406cb79a16890072a11c4d324e686b0722b2452a74fff7ee89df5",
+    "version": "bc039e9f6115",
+    "content_sha256": "bc039e9f611500484cfe77f6787e59c206723aa0ed2f0dfaa993603f07f25240",
     "token_cost": {
       "body": 1809,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "31a512a6547406cb79a16890072a11c4d324e686b0722b2452a74fff7ee89df5",
+        "version": "bc039e9f611500484cfe77f6787e59c206723aa0ed2f0dfaa993603f07f25240",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "f6a9bd15e3d43124e19599099137c3be636bc6e183aeaa16c6f3413bbe91e94a",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

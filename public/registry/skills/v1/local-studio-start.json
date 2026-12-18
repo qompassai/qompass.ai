@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-studio-start",
     "dir_name": "local-studio-start",
     "home": "custom-skills",
     "description": "Detect where a game project stands in the studio pipeline and onboard it if it is not set up yet. Reads the project's pipeline catalog, resolved project config, gate registry, and state file, verifies the artifacts on disk against the catalog, and reports the current phase, what exists, what is missing, and the next step. Use when starting or resuming studio work on a game (\"where are we on Strobe\", \"start the studio workflow\", \"resume the game project\"), after a context reset or compaction, or before running any other studio skill on an unfamiliar project. Do NOT use for day-to-day story work on a project whose stage was detected this session.",
-    "version": "af797dd9954e",
-    "content_sha256": "af797dd9954ef15ec3d61cc8468042667168775369bf1eab8ac97e750c6c271d",
+    "version": "176a9fff026c",
+    "content_sha256": "176a9fff026c7dc7888d25b9bec586818158adeb7bd69c716f918259e14ba276",
     "token_cost": {
       "body": 950,
       "references": 2019,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "af797dd9954ef15ec3d61cc8468042667168775369bf1eab8ac97e750c6c271d",
+        "version": "176a9fff026c7dc7888d25b9bec586818158adeb7bd69c716f918259e14ba276",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "9dd399d6a54d317bcea17f01016f15a39a6be5ef4f3a5f9d362d6e8ca87cb776",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

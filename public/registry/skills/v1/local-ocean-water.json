@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-ocean-water",
     "dir_name": "local-ocean-water",
     "home": "custom-skills",
     "description": "Open-ocean water for estate 3D scenes: a deep-water Gerstner spectrum (ocean-spec/1) shaded per pixel from its analytic derivatives, each wave faded at its own pixel footprint, Jacobian crest foam, Fresnel sky reflection plus a half-resolution planar pass, HDR sun glitter, subsurface crest light, Kelvin wakes and buoyancy queries that invert the same spectrum the renderer draws — plus the sheltered-water (harbour) variant: depth-aware planar reflections, rain rings, four-probe hull flotation and turn-following wake trails. Use when a torogao/lumen scene, WebGL/WebGPU output, or verdict still needs a sea, a horizon, a harbour, boats that float, or water that stays sharp from 2 m above the waves to the horizon. Trigger keywords: ocean, Gerstner, sea state, foam, wake, buoyancy, harbour water, planar reflection.",
-    "version": "46abc4c876fd",
-    "content_sha256": "46abc4c876fdff4c848e5d616096df97956d61328f5764f60f98cdde972e627e",
+    "version": "d08a72eeb71e",
+    "content_sha256": "d08a72eeb71e7fddf9c491606a547e57e94bcda411eda6cb5bfbc3e1d1a01e93",
     "token_cost": {
       "body": 2505,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "46abc4c876fdff4c848e5d616096df97956d61328f5764f60f98cdde972e627e",
+        "version": "d08a72eeb71e7fddf9c491606a547e57e94bcda411eda6cb5bfbc3e1d1a01e93",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "55730bd50f028a3bcc132f37891a3aa6bf794e706b655a0046a8b538b7bbce0a",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

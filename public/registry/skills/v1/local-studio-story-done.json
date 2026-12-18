@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-studio-story-done",
     "dir_name": "local-studio-story-done",
     "home": "custom-skills",
     "description": "Close a completed studio story. Runs the closure checks (artifacts-out exist and parse, tests and build results on record, evidence present for visual stories, writes stayed inside the domain grant), collects any outstanding gate verdicts, stamps the story record with its evidence, updates the state file, and writes the decision log entries. Use when a dev-story run hands off for closure, or when the Owner says \"close story <id>\" or \"is this story done\". Do NOT use to close a story whose work is incomplete or whose deterministic checks fail — those return to local-studio-dev-story, and this skill will say so.",
-    "version": "6575d4b916d0",
-    "content_sha256": "6575d4b916d07848192c2e5682ef7a6e1b947ed85dbad6f5bc36f2a03d4a9fe1",
+    "version": "76e952864e4e",
+    "content_sha256": "76e952864e4ea9083d59b4caceb9aa31d04e0bc9d69e1418a11dc11c79761015",
     "token_cost": {
       "body": 931,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "6575d4b916d07848192c2e5682ef7a6e1b947ed85dbad6f5bc36f2a03d4a9fe1",
+        "version": "76e952864e4ea9083d59b4caceb9aa31d04e0bc9d69e1418a11dc11c79761015",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b95867437ea4a2d4cdc1feb9b5910fe6091d953fb04d00891c67ce1b32ef0be4",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

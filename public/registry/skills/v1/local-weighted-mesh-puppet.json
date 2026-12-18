@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-weighted-mesh-puppet",
     "dir_name": "local-weighted-mesh-puppet",
     "home": "custom-skills",
     "description": "Author animation in the weighted-mesh 2D skeletal puppet grammar — the Spine-class portrait/dialogue puppet: every body piece a separate weighted mesh on one atlas page, expression as pre-drawn face part-sets swapped over a shared base, the idle as one strict commensurate cycle of small rotations distributed across the body chain plus per-bone breathing scale, blinks baked as eye-bone scale pulses into the long idle only, and reactions as named animations over the same body cycle — on the estate route with grammar-timed face transitions, not a t=0 swap (see §5). Reference implementation measured from Elven Watcher's Elf_Queen (Spine 4.1, 122 bones). Use when building or animating a 2D puppet character for dialogue/portrait scenes in SFW or NSFW workflows, and when mapping this grammar onto torogao's puppet route, torogao-motion-clip/2, and torogao-facecurves/1. Trigger keywords: weighted-mesh puppet, Spine-class puppet, portrait puppet, dialogue puppet, part-set face, baked blink, attachment swap.",
-    "version": "296515a19548",
-    "content_sha256": "296515a19548a430f3be5ef0218008debf5bd4bb95770169c819d3556c9e5c25",
+    "version": "1df3533557de",
+    "content_sha256": "1df3533557de698dcb6d9f90bffc7f761736d4b19e554e0cd871a055764eff67",
     "token_cost": {
       "body": 5711,
       "references": 2825,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "296515a19548a430f3be5ef0218008debf5bd4bb95770169c819d3556c9e5c25",
+        "version": "1df3533557de698dcb6d9f90bffc7f761736d4b19e554e0cd871a055764eff67",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "3fc57a47a5d7ad46b834ea97460db6bb1533e838b5b7fd63bed1a1336dfe5e27",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation. No piece was made with the skill for this page."

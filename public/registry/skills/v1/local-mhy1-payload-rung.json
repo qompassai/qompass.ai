@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mhy1-payload-rung",
     "dir_name": "local-mhy1-payload-rung",
     "home": "custom-skills",
     "description": "Read miHoYo mhy1 .blk containers end-to-end via fathom tools: inspect_mhy1_container (index census, accounting verdicts), decode_mhy1_payload (payload stage: Oodle Kraken / Mermaid-Selkie / Leviathan decompressors in crates/fathom-native/src/kraken.rs, no oracle in the loop), and the seam handing decoded bundles to census_unityfs_clips as in-memory sources. Covers container anatomy (concatenated sub-containers, AES-128 + RC4-variant header transform, Oodle-coded index segment, entry tiling over uncompressed space, independent 128 KiB payload blocks with self-describing headers), per-block accounting, named-refusal discipline, and differential-gate method (ooz: oracle of record, never a dependency). Use when meeting a .blk / mhy0 / mhy1 artefact, needing bundle payloads from a container, or extending the mhy1 reader/codecs. Trigger keywords: mhy1, mhy0, blk container, decode_mhy1_payload, inspect_mhy1_container, kraken, mermaid, selkie, leviathan, oodle, mihoyo container, zzz blocks.",
-    "version": "e62571ee32a2",
-    "content_sha256": "e62571ee32a254abf872f64308a6bdd8a839fb533c4a1dbc80bc0175987c33d4",
+    "version": "a6663677c1d7",
+    "content_sha256": "a6663677c1d74b98c37b9488ff97681ff2b0bf0cbfb87b640df532f9cf3a43b0",
     "token_cost": {
       "body": 4103,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "e62571ee32a254abf872f64308a6bdd8a839fb533c4a1dbc80bc0175987c33d4",
+        "version": "a6663677c1d74b98c37b9488ff97681ff2b0bf0cbfb87b640df532f9cf3a43b0",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "726967fce146ae1e916e6ff4074ba44a89355c058b1ce778db91bc4e1df5a80a",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "/opt/fathom/tools/ooz": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/fathom/tools/ooz, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs /opt/fathom/tools/ooz; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/fathom/tools/ooz (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/fathom/tools/ooz, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Works on a game's own files, which can't be republished."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-azure-hipaa-baseline",
     "dir_name": "local-azure-hipaa-baseline",
     "home": "custom-skills",
     "description": "Verify an Azure tenant against the HIPAA baseline, service by service: BAA in-scope verification, Azure SQL (Serverless), Blob Storage, Functions (Flex Consumption), VPN Gateway, Key Vault, resource-group governance with Azure Policy and Defender for Cloud, and the web front end (App Service / Static Web Apps). Use when baselining a tenant, preparing SRA evidence, reviewing a new Azure service before it touches ePHI, or running the monthly monitoring report. Companion to bacchetta curriculum Module 05.",
-    "version": "335291b51d92",
-    "content_sha256": "335291b51d92b3ca5c499af537ad1eff54d0535bfef6da71ce414c56efb91ed0",
+    "version": "d814ef49107a",
+    "content_sha256": "d814ef49107a312ee78a794f030f0a500d09cb4331137881872371de470b6ea0",
     "token_cost": {
       "body": 1291,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "335291b51d92b3ca5c499af537ad1eff54d0535bfef6da71ce414c56efb91ed0",
+        "version": "d814ef49107a312ee78a794f030f0a500d09cb4331137881872371de470b6ea0",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "d7c8840ba80d56a4d8a560d20717258781fc433055c6586ac9ba1b38969ddb8c",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."

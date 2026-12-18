@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-dream-transitions",
     "dir_name": "local-dream-transitions",
     "home": "custom-skills",
     "description": "Move between scenes like a dream: particle-bloom opens, cross-dissolves through light or particle wash, iris wipes, match-cuts on motion peaks, and 2D-to-3D (or art-shift) dream transitions. Trigger when the Owner wants scene changes — level transitions, dream sequences, menu-to-game — that feel crafted instead of a hard cut.",
-    "version": "e6a7fb532111",
-    "content_sha256": "e6a7fb53211148a2cc8052c8c38839a9812da74b7c53346502185d8f37aa3e4a",
+    "version": "6e15d8a98579",
+    "content_sha256": "6e15d8a985796d706d12092f1be1289ec3fe540a04160a81dad7fbaf6cfe33da",
     "token_cost": {
       "body": 1247,
       "references": 2556,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e6a7fb53211148a2cc8052c8c38839a9812da74b7c53346502185d8f37aa3e4a",
+        "version": "6e15d8a985796d706d12092f1be1289ec3fe540a04160a81dad7fbaf6cfe33da",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "beeb4e16d3bed14621f9531dac883396670b2967e2cbc5b16f8ae29f68c04c5b",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation. No piece was made with the skill for this page."

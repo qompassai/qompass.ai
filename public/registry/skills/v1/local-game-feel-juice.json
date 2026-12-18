@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-game-feel-juice",
     "dir_name": "local-game-feel-juice",
     "home": "custom-skills",
     "description": "Add game-feel juice that makes 2D animation feel detailed and alive: the eight cheap techniques — anticipation, overshoot, particles, flash, shake, tumbling debris, hit-stop, warp streaks — layered over existing sprites in the 200 milliseconds around an event. None of them needs new art; they are motion, timing, and particles.",
-    "version": "8fbbbc042513",
-    "content_sha256": "8fbbbc04251300ab7e5b9c30c12d213d26e432524e3445e5a827349d85b10492",
+    "version": "36929e6df1d1",
+    "content_sha256": "36929e6df1d13879a2a5134d6d9422f73edec79e39770c50d9f76dc4c07b781f",
     "token_cost": {
       "body": 1336,
       "references": 3372,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "8fbbbc04251300ab7e5b9c30c12d213d26e432524e3445e5a827349d85b10492",
+        "version": "36929e6df1d13879a2a5134d6d9422f73edec79e39770c50d9f76dc4c07b781f",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b717a23869a42de5524d3008d9b923aa8311a44ab024678fc0fffc9a7f46edac",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation. No piece was made with the skill for this page."

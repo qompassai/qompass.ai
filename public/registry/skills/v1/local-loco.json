@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-loco",
     "dir_name": "local-loco",
     "home": "custom-skills",
     "description": "Loco (loco-rs) 1.4.0 web services in the estate shape: a framework-free core crate holding the domain service, and a surface crate that alone depends on Loco, pinned loco-rs = \"=1.4.0\" with default features off (DB-free services select cli + cache_inmem; testing in dev-dependencies), with a Hooks impl booting via the no-DB create_app, controllers assembled as Routes and mounted through AppRoutes::with_default_routes, config/<env>.yaml per environment, a cli::main binary, and headless request tests via loco_rs::testing::request with #[serial]. Covers the Hooks trait, Routes/AppRoutes model, Error status mapping, feature discipline, and procedures for creating a service from the ardor scaffold / wannier cell, adding a controller, and upgrading the pinned version. Use when writing/reviewing a Loco app, a Hooks impl, a Loco controller, or a loco-rs dependency. Trigger keywords: loco, loco-rs, Hooks, AppRoutes, Routes, create_app, boot_test, testing::request, cargo loco, web service.",
-    "version": "9febc3439880",
-    "content_sha256": "9febc34398805130dedeac379e4aa3a734e9e4a7455259affbc6063501523dda",
+    "version": "20a5c1ee3069",
+    "content_sha256": "20a5c1ee3069cf75d357ecdd396f5efc45218882a94607ea6ce9d743835b42f4",
     "token_cost": {
       "body": 2858,
       "references": 2870,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "9febc34398805130dedeac379e4aa3a734e9e4a7455259affbc6063501523dda",
+        "version": "20a5c1ee3069cf75d357ecdd396f5efc45218882a94607ea6ce9d743835b42f4",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "0dd5ace03488711b1b0b4d8be485e9c6558d08c1a61ecb71a1257d92887bee7c",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-09-25": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-09-25, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; also needs Rust nightly-2026-09-25; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-09-25 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-09-25, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mcp-skills",
     "dir_name": "local-mcp-skills",
     "home": "custom-skills",
     "description": "Serve Agent Skills over MCP (the io.modelcontextprotocol/skills extension, SEP-2640, Final SEP at Beta lifecycle stage): skills as resources under skill:// URIs, enumeration via skills/list, fetch via skills/get, optional directory reads via resources/directory/read, per-file SHA-256 digests in sha256:{hex} form, verbatim-frontmatter manifest entries, and the identity rule that a served skill is identified by the pair server-identity + URI, never the URI alone. This is the authoring skill for the registry T2 serving build. Use when building, reviewing, or ruling fit for skills-serving on any fleet MCP server. Trigger keywords: Skills over MCP, SEP-2640, io.modelcontextprotocol/skills, skill://, skills/list, skills/get, serve skills, registry T2.",
-    "version": "0b42728782ba",
-    "content_sha256": "0b42728782bab4a38f032eee2bd5c75f88c92ac2120cc47d94a2783de26d025b",
+    "version": "23f1776a5f41",
+    "content_sha256": "23f1776a5f41408967a6d358d0c5637064c29f7a7f37222599fb90fbb4d5d288",
     "token_cost": {
       "body": 3374,
       "references": 1500,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "0b42728782bab4a38f032eee2bd5c75f88c92ac2120cc47d94a2783de26d025b",
+        "version": "23f1776a5f41408967a6d358d0c5637064c29f7a7f37222599fb90fbb4d5d288",
         "snapshot_date": "null"
       }
     ],
@@ -105,6 +105,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "894ce6c51819b8bf35ad37d70a8afc51ceeb2602663b47e0936d59412b41c92d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc",
+          "rustfmt"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc, rustfmt; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc, rustfmt"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

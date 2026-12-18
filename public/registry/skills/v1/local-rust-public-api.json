@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-rust-public-api",
     "dir_name": "local-rust-public-api",
     "home": "custom-skills",
     "description": "Decide whether a change to a Rust library breaks the people who use it, and so whether the next version is major, minor or patch. Ships a probe that compiles a user's code against the old and the new library. Use before releasing a library crate, when adding a field, variant, trait method or bound to a public item, or when designing an API that must grow later. Not for the upload itself (local-crates-publish), choosing dependency versions (local-secure-cargo-manifest) or interfaces that are not Rust (api-and-interface-design).",
-    "version": "827d0eebe64a",
-    "content_sha256": "827d0eebe64abdf6da1a1d3e81feff0fb3a65a8c846a48ba14f229a0caa4b974",
+    "version": "ccffc6c24fc3",
+    "content_sha256": "ccffc6c24fc33ab05d86ced3cc5e0a3617c106714846c5c77a01bf16685313e8",
     "token_cost": {
       "body": 982,
       "references": 315,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "827d0eebe64abdf6da1a1d3e81feff0fb3a65a8c846a48ba14f229a0caa4b974",
+        "version": "ccffc6c24fc33ab05d86ced3cc5e0a3617c106714846c5c77a01bf16685313e8",
         "snapshot_date": "null"
       }
     ],
@@ -132,6 +132,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "1a219f7ec53114e6396687fa8b9ab224f1f4d26fdbb2d339a87d0bb7c6052591",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3",
+          "rustc"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3, rustc; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3, rustc"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-rust-public-api.gif",

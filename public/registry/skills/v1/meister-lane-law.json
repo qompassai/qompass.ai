@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "meister-lane-law",
     "dir_name": "meister-lane-law",
     "home": "repo:meister",
     "description": "Meister's lane law: born-classified records (origin_lane qompass, content_label sfw, evidence from birth), the live lane gate and its typed refusals (lane_mismatch, lane_unclassified), fail-closed intake, and what never crosses lanes. Use when touching envelopes, records, intake paths, classification, birth records, or any code that creates, accepts, or moves content or records for meister.",
-    "version": "b28d908c1ba1",
-    "content_sha256": "b28d908c1ba1d7c3ebe52fd3a0f3efa461e34780c46e1d815fe5f1b54e219e78",
+    "version": "918d24250acb",
+    "content_sha256": "918d24250acbe04df70e1739d9052cb4b5d68e4711221064febbcb1e5c5792c9",
     "token_cost": {
       "body": 533,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "b28d908c1ba1d7c3ebe52fd3a0f3efa461e34780c46e1d815fe5f1b54e219e78",
+        "version": "918d24250acbe04df70e1739d9052cb4b5d68e4711221064febbcb1e5c5792c9",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "c9f7826271d551268fd7c96ffd3ec33e33b9d1c0a3d5393d04f81f48229a1851",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "the meister server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the meister server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs the meister server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "the meister server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the meister server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "meister-lane-law.gif",

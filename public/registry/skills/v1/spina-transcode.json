@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "spina-transcode",
     "dir_name": "spina-transcode",
     "home": "repo:spina",
     "description": "Transcode a Spine skeleton file (.skel binary or .json, versions 3.6–4.3) into the estate rig format plus torogao-motion-clip/2 clips with the spina MCP server's transcode tool. Use when a Spine animation must become estate rig/clip artefacts, or when checking what a transcode loses (typed losses per animation).",
-    "version": "cdba9046a429",
-    "content_sha256": "cdba9046a429844229568cad2ad6952483d463bb05098054f595cf73b63f0943",
+    "version": "11d27bb89642",
+    "content_sha256": "11d27bb8964253bc393e7c2028d4e3517ffa8e28b560bb2f133bc02fdcd90640",
     "token_cost": {
       "body": 357,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "cdba9046a429844229568cad2ad6952483d463bb05098054f595cf73b63f0943",
+        "version": "11d27bb8964253bc393e7c2028d4e3517ffa8e28b560bb2f133bc02fdcd90640",
         "snapshot_date": "null"
       }
     ],
@@ -94,6 +94,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "3aa4f297b9f29c7a4575bfaf8d62a2f4f2e77bff03cae25cf92369621911b7f0",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "the spina server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the spina server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs the spina server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "the spina server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the spina server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "spina-transcode.gif",

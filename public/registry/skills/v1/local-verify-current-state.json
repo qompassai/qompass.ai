@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-verify-current-state",
     "dir_name": "local-verify-current-state",
     "home": "custom-skills",
     "description": "Verify current state before deciding: check the remote tip, the local checkout, and the live machine or service directly, rather than trusting an implementer log, a finish-up record, or an earlier session note. Use before calling a machine, tunnel or service down on a heartbeat or probe failure, and name the exact leg that failed.",
-    "version": "29fa34bae15f",
-    "content_sha256": "29fa34bae15ff6798f2463524e95cb758c8fd06dcb6b16a5598d2b93b416dc36",
+    "version": "eeb054a918b6",
+    "content_sha256": "eeb054a918b6c09de80c70aa4f3ec5a2317805ce5f1e496e9f72febed5398fef",
     "token_cost": {
       "body": 1451,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "29fa34bae15ff6798f2463524e95cb758c8fd06dcb6b16a5598d2b93b416dc36",
+        "version": "eeb054a918b6c09de80c70aa4f3ec5a2317805ce5f1e496e9f72febed5398fef",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "aa809a77a7d7a29463e6a6162ff90fb92b6feef83d45074fed72736efa03980a",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

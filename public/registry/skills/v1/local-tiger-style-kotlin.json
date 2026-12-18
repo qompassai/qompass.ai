@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-kotlin",
     "dir_name": "local-tiger-style-kotlin",
     "home": "custom-skills",
     "description": "Write or review Kotlin code in the Owner's Tiger Style: safety-first Kotlin standard with explicit contracts, assertions, bounded work, and disciplined resource ownership. Use when writing, regenerating, refactoring, or reviewing Kotlin — especially Android apps, Kotlin Multiplatform shared logic, and JVM services. Toolchain pairing: Kotlin LSP (kotlin-lsp, JetBrains — currently Alpha; pin v263.6379.0) for LSP (diagnostics, completions, code actions), ktlint (pin 2.0.0) for formatting, detekt (pin 1.23.8) for static analysis, with the Kotlin compiler's warnings-as-errors as the load-bearing gate. See references/TIGER_STYLE_KOTLIN.md for the full guide.",
-    "version": "2ec7681751bf",
-    "content_sha256": "2ec7681751bfe1474395ce528969b4ad6069e522cc224083a3d87d6de193f277",
+    "version": "8d74dc4475a2",
+    "content_sha256": "8d74dc4475a256b668407eca1a032f263831393dfc942373de34a4c2a1111881",
     "token_cost": {
       "body": 1341,
       "references": 9633,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "2ec7681751bfe1474395ce528969b4ad6069e522cc224083a3d87d6de193f277",
+        "version": "8d74dc4475a256b668407eca1a032f263831393dfc942373de34a4c2a1111881",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e5af0b2b61b1afe5ff4ea90fde2c8af02e8ed327ea2a6abe607688295859dbd6",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "jdk",
+          "kotlin"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; jdk, kotlin; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "jdk, kotlin"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-kotlin.gif",

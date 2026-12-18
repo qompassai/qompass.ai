@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-design-lock",
     "dir_name": "local-design-lock",
     "home": "custom-skills",
     "description": "Direction-before-code for estate UI surfaces (Slint apps, qompass.ai web, editor surfaces): classify the surface, set bounded design parameters, write the surface's DESIGN.md lock (token layers, motion allowances, Locked and Rejected sections) before implementation, and gate the build against the lock. Use when starting a new screen/surface, redesigning one, or when a UI task has no declared tokens or direction. Adapted clean-room from the ad-design-engine gate pipeline and MAX-DESIGN token-layer method (design-skills review, 2026-12-09).",
-    "version": "292fa08ec764",
-    "content_sha256": "292fa08ec7641c501edf5da6f665289943f86232c8180aa243a8e5d1b7c7bd73",
+    "version": "464c6abdbd16",
+    "content_sha256": "464c6abdbd16358fb294621626bb6611f443fbdb8a4b431bc30d57ff218ebc2b",
     "token_cost": {
       "body": 1175,
       "references": 820,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "292fa08ec7641c501edf5da6f665289943f86232c8180aa243a8e5d1b7c7bd73",
+        "version": "464c6abdbd16358fb294621626bb6611f443fbdb8a4b431bc30d57ff218ebc2b",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b6f53b424db2d25f551fa4a41835b902fa50cab9d477e6dc7b99a495fb2b12e3",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

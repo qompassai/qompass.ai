@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-ruby",
     "dir_name": "local-tiger-style-ruby",
     "home": "custom-skills",
     "description": "Write or review Ruby code in the Owner's Tiger Style: safety-first Ruby standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Ruby - especially scripts, CLIs, services, Rake tasks, and Chef cookbooks. Toolchain pairing: ruby-lsp for LSP (diagnostics, completion, code actions, RuboCop integration), RuboCop for linting and autocorrect formatting (rubyfmt and standardrb also catalogued in Diver), rdbg (the debug gem) for DAP debugging. Covers frozen string literals everywhere, exception discipline (never rescue Exception), nil-vs-false absence semantics, pattern matching without fallthrough surprises, bounded I/O and retries, GVL-aware concurrency, and half-adversarial test splits. Trigger keywords: frozen_string_literal, RuboCop, rescue, GVL, Ractor, pattern matching, Data.define, Prism. See references/TIGER_STYLE_RUBY.md for the full guide.",
-    "version": "2c1ee179c26d",
-    "content_sha256": "2c1ee179c26dae7aa803f24ab250cc1d6dc7a99ec962379d4f1c3be7ceda2d36",
+    "version": "a5b1a32dcf3d",
+    "content_sha256": "a5b1a32dcf3d4af7a898bb4087ee2d7794d27ee90c801e61aaa96ed8b70e3482",
     "token_cost": {
       "body": 1560,
       "references": 7547,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "2c1ee179c26dae7aa803f24ab250cc1d6dc7a99ec962379d4f1c3be7ceda2d36",
+        "version": "a5b1a32dcf3d4af7a898bb4087ee2d7794d27ee90c801e61aaa96ed8b70e3482",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "4f36fdd90c00b61def32034a8d855310d95cf75e06a2a5fe3c6eae9d3b5b514e",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "rubocop",
+          "ruby",
+          "ruby-lsp"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; rubocop, ruby, ruby-lsp; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "rubocop, ruby, ruby-lsp"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-ruby.gif",

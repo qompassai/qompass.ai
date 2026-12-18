@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-iostore-rung",
     "dir_name": "local-iostore-rung",
     "home": "custom-skills",
     "description": "Read and extract Unreal IoStore containers (TOC version 8, UE 5.x) with fathom: full .utoc parse (chunk directory, compression blocks, chunk metas) and .ucas chunk extraction with per-chunk BLAKE3 verify-before- write. Native decode for stored/Zlib/Gzip/LZ4 blocks; Oodle blocks decode through the pinned external ooz decoder behind the ooz_decoder config key — absent decoder means decoder_unavailable, never faked. Commissioned by D-1638 (2026-11-16) to close the IoStore UNKNOWNs in the D-1563 remake programme's disassembly rung. Trigger keywords: iostore, utoc, ucas, unreal container, TOC version 8, oodle, ooz, chunk extraction, iostore rung, extract_iostore_chunks, inspect_iostore_container.",
-    "version": "120c04b1032e",
-    "content_sha256": "120c04b1032e731af35cacaee603a0157b73fb9720286b9a1b8b48a6c653a857",
+    "version": "e991655bac3f",
+    "content_sha256": "e991655bac3fd463b045e9a22d362bf9eaff845e64ae255aa883c6e51877eaef",
     "token_cost": {
       "body": 2331,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "120c04b1032e731af35cacaee603a0157b73fb9720286b9a1b8b48a6c653a857",
+        "version": "e991655bac3fd463b045e9a22d362bf9eaff845e64ae255aa883c6e51877eaef",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "67f30f0aec86765f454d44be82d67d8cee2447ab8c45d99d9758d8378d7cd19d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc",
+          "rustfmt"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc, rustfmt; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc, rustfmt"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Works on a game's own files, which can't be republished."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-js-to-rust-porting",
     "dir_name": "local-js-to-rust-porting",
     "home": "custom-skills",
     "description": "Port JavaScript/TypeScript to Tiger Style Rust, estate shape: fathom census first (analyze_javascript_application/source trees; census_js_bundle/build output; census_combined_app/JS frontend + Python backend); framework semantics from frameworks tracker (incl. Python-combination classes a-e); per-module wannier port (framework-free core + pinned surface crate) via phlow planner/coder/reviewer loop; oracle differential vs original. Idiom mapping; framework mapping (React/Vue/Angular/Svelte/SvelteKit/Next.js/Nuxt, Express-class, htmx/Alpine templates, PyScript/Brython/Transcrypt Python-in-browser); contract checklist; failure modes: silent semantic drift, transliteration without behaviour, dependency substitution without crates.io availability check. Use: porting/rewriting/reviewing such ports (app/frontend/server/Electron) to Rust. Trigger keywords: javascript to rust, typescript to rust, port js, port ts, react rust, node rust, census_js_bundle, oracle differential, wannier cell port.",
-    "version": "db3361ef15e8",
-    "content_sha256": "db3361ef15e8e378eb79b03740fddae1abd7f2fa10e444c5911caff45d6e03c1",
+    "version": "37ec9a0dbf04",
+    "content_sha256": "37ec9a0dbf04439b659218398c0e579fa853172f8f7b544512ba071c3ebe8923",
     "token_cost": {
       "body": 4251,
       "references": 4193,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "db3361ef15e8e378eb79b03740fddae1abd7f2fa10e444c5911caff45d6e03c1",
+        "version": "37ec9a0dbf04439b659218398c0e579fa853172f8f7b544512ba071c3ebe8923",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "d672395083d0d60b978774febe554039c17d45cfe2c4db2b9dcdb4d3a4269904",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

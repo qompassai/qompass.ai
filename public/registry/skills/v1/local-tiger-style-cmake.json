@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-cmake",
     "dir_name": "local-tiger-style-cmake",
     "home": "custom-skills",
     "description": "Write or review CMake build definitions in the Owner's Tiger Style: safety-first CMake standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging CMake - especially C/C++ project builds, native dependency wiring, and cross-platform shipping. Toolchain pairing: neocmakelsp for LSP (diagnostics, completions, definitions), cmake-format for formatting, CMake's built-in debugger (cmake --debugger, 3.27+) for DAP script debugging. Covers target-based discipline with usage requirements as contracts, presets as the reproducible entry point, a pinned per-class dependency policy, install/export rules, and half-adversarial build testing. Trigger keywords: CMakeLists, target_link_libraries, FetchContent, CMakePresets, toolchain file, CTest, generator expression, file sets. See references/TIGER_STYLE_CMAKE.md for the full guide.",
-    "version": "3eb8df647c65",
-    "content_sha256": "3eb8df647c65f7b60983fca6f1f96528e9353486dc8aedefa5e23ca1c4de7deb",
+    "version": "7c2a9f9a08ff",
+    "content_sha256": "7c2a9f9a08ffb1f2ce7755f845d97fa784d151f77b042cb748143fb0004df8e5",
     "token_cost": {
       "body": 1593,
       "references": 10552,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "3eb8df647c65f7b60983fca6f1f96528e9353486dc8aedefa5e23ca1c4de7deb",
+        "version": "7c2a9f9a08ffb1f2ce7755f845d97fa784d151f77b042cb748143fb0004df8e5",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "83859ce207e6d1c8b06d1548e632504707cf40c62e928748b69b66c19cf38b52",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cmake",
+          "cmake-format",
+          "gersemi",
+          "neocmakelsp"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; cmake, cmake-format, gersemi, neocmakelsp; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cmake, cmake-format, gersemi, neocmakelsp"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-cmake.gif",

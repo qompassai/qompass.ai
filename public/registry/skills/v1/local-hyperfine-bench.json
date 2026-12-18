@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-hyperfine-bench",
     "dir_name": "local-hyperfine-bench",
     "home": "custom-skills",
     "description": "The estate bench convention: any timing or peak-memory number cited as gate evidence (model trials, gate timings, ingest/census timings, before/after comparisons) is a hyperfine 2.0.0 run — warmup, ≥10 runs, JSON export with per-run peak memory — never a single-sample `time` reading. Covers the pinned install (Nix flake, primo seat), the wrapper invocation, and the exact shape of a compliant citation in a lane record. Use when a lane measures how long or how much memory a command takes and intends to cite the number, or when reviewing a record whose timing claims need checking.",
-    "version": "6e622934c60b",
-    "content_sha256": "6e622934c60beeae27885c72ee33bf1dfbd9a340d591b3c114c5b7906cec4265",
+    "version": "5959ff45e1b2",
+    "content_sha256": "5959ff45e1b26a2fed32e98272e5c2da7a20bc89e4d10c0e4ab537b6b91add3b",
     "token_cost": {
       "body": 1831,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "6e622934c60beeae27885c72ee33bf1dfbd9a340d591b3c114c5b7906cec4265",
+        "version": "5959ff45e1b26a2fed32e98272e5c2da7a20bc89e4d10c0e4ab537b6b91add3b",
         "snapshot_date": "null"
       }
     ],
@@ -109,6 +109,49 @@
           "verdict": "Updated and read against its source. Not tested with an agent, so it has no rating."
         },
         "status": "reviewed"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "c1492d384fe83ce1d0c5192bf8164790d51c76370e8b69e0d754c925039e9773",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "hyperfine"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; coreutils, hyperfine; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, hyperfine"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its installed wrapper depends on files that are missing on the recording machine, so it fails to start."

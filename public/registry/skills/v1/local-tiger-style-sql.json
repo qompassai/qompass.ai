@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-sql",
     "dir_name": "local-tiger-style-sql",
     "home": "custom-skills",
     "description": "Write or review SQL in the Owner's Tiger Style: safety-first SQL standard with explicit result contracts, constraints as the schema-level assertion system, bounded queries, and disciplined transaction and migration ownership. Use when writing, regenerating, refactoring, reviewing, or debugging SQL - schema DDL, migrations, queries, and PL/pgSQL - with PostgreSQL as the house dialect. Toolchain pairing: postgres-language-server for LSP (schema-aware completion, EXPLAIN-backed type checking, safety linting), sqruff for linting and formatting (plus its connection-free LSP), psql for the terminal workflow. Covers contract-first query design, parameterization as the injection boundary, NULL three-valued-logic discipline, money-as-numeric typing, deterministic ordering, and half-adversarial test splits. Trigger keywords: migration, constraint, NULL, injection, EXPLAIN, transaction, index, upsert, search_path. See references/TIGER_STYLE_SQL.md for the full guide.",
-    "version": "4ff4951885dd",
-    "content_sha256": "4ff4951885dd1d243ff82ef4c77b20cdc6eeb6eb239a3e088d1be747a7b736b4",
+    "version": "dbefdeb2701d",
+    "content_sha256": "dbefdeb2701d04868adb22a57230e9347a28cdc672eae13049cd4c851f3f0d76",
     "token_cost": {
       "body": 1658,
       "references": 13407,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "4ff4951885dd1d243ff82ef4c77b20cdc6eeb6eb239a3e088d1be747a7b736b4",
+        "version": "dbefdeb2701d04868adb22a57230e9347a28cdc672eae13049cd4c851f3f0d76",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "5e6241bf0617bf7e2b22db618b736cb48d342136a2dbb57c7cd92e453d1b536d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "postgres-language-server",
+          "postgresql",
+          "rustc",
+          "sqruff"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run in full: it uses sqlfluff, sqlite3, which the skill does not name",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, postgres-language-server, postgresql, rustc, sqruff; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, postgres-language-server, postgresql, rustc, sqruff"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-sql.gif",

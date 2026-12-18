@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-repo-standard",
     "dir_name": "local-repo-standard",
     "home": "custom-skills",
     "description": "Apply the estate repo standard (adopted 2026-12-08): tiered per-repo file requirements — AGENTS.md and the Bloch .agents/ memory tree (base), server.json + .well-known/agent-card.json for MCP servers, the ACP agent/ tree kept separate, CITATION.cff as version home, and the derivation clause that keeps discovery metadata generated, never hand-rotted. Use when creating a repo, sweeping a repo for standard conformance, adding an agent card or server.json, seeding .agents/, or deciding whether an absence is drift or correct. Trigger keywords: repo standard, agent card, server.json, .well-known, .agents seed, bloch shape, tier, derivation clause, conformance sweep.",
-    "version": "19ef478f24c7",
-    "content_sha256": "19ef478f24c7c3e3964d28f6fc7fa9a747acc551762395e99c79c26ad37776f2",
+    "version": "967c0d06a6b1",
+    "content_sha256": "967c0d06a6b169bc858f5a3e92aa46e52224fd9cab3bf818054316acd2288ee3",
     "token_cost": {
       "body": 1244,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "19ef478f24c7c3e3964d28f6fc7fa9a747acc551762395e99c79c26ad37776f2",
+        "version": "967c0d06a6b169bc858f5a3e92aa46e52224fd9cab3bf818054316acd2288ee3",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "27ceadf0b571d80cf9ac6bcc347b46c225c2ed6f8e573ca6b4b89db662eafb33",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

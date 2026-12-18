@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-rotoscope-route",
     "dir_name": "local-rotoscope-route",
     "home": "custom-skills",
     "description": "Run the drawn-over-3D production route (the Guilty Gear / ZZZ method): a 3D performance blocked pose-to-pose, retimed stepped as data (ones/twos/threes, held extremes), hand-adjusted by cheat and smear delta layers, rendered through the torogao-render3d toon model, finished with a drawn overlay pass (hand-placed shadow shapes, line, FX) and composited. Artefacts of record are data at every stage — retime spec, take clip + frame_map, overlay spec — never a baked video. Use when a take must read as hand-drawn animation over a 3D armature. Trigger keywords: rotoscope route, drawn-over-3D, stepped retime, GG method, ZZZ method, smear frame, cheat layer, take clip.",
-    "version": "6017aaec3732",
-    "content_sha256": "6017aaec37320374eafca06c44afb47ac73780c2e6e3bb636974a55183499bff",
+    "version": "2d203cc4362a",
+    "content_sha256": "2d203cc4362aa7177e9b200c05f66f6048fa52e1528ca484c4ca494d37321b16",
     "token_cost": {
       "body": 1210,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "6017aaec37320374eafca06c44afb47ac73780c2e6e3bb636974a55183499bff",
+        "version": "2d203cc4362aa7177e9b200c05f66f6048fa52e1528ca484c4ca494d37321b16",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "03ef4bc4feac03c16eddb1bcc1f377fa57ecc8a098ef2f4737bde05ce51137ef",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

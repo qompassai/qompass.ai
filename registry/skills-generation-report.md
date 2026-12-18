@@ -1,14 +1,14 @@
 # Skills Registry — generation report
 
-- Snapshot: `sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0`
+- Snapshot: `sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43`
 - Generated at: null
 - Census tool: gunsmith 0.13.0 (gunsmith census export, `gunsmith-census-export/1`)
-- Census export sha256: `600407cc822d5912cdd1d763b29246094d5374bd3f0da7d8d06ec45c8afe3cbc`
-- Census export generated at: 2026-12-18T03:06:16Z
+- Census export sha256: `877e3459f7e4faa60ecc237d65d872c0cf84dfe0dae19683792284aa34575339`
+- Census export generated at: 2026-12-18T06:43:06Z
 - Adapter: build-skill-snapshot-from-export.py 1 — trees staged from primo (the census host), at the paths the census names; verbatim assertions held per skill (name, description byte length, issue lists).
 - Carried verbatim from the prior snapshot, because the census host does not hold repo:Diver (19): `arch-provision`, `arch-system-update`, `aur-malware-scan`, `hyprland-session`, `local-frontend-design`, `local-internal-comms`, `local-mcp-builder`, `local-skill-creator`, `love2d-audio`, `love2d-basics`, `love2d-distribute`, `love2d-graphics`, `love2d-input`, `love2d-physics`, `love2d-platforms`, `love2d-scaffold`, `mature-avatar-pipeline`, `rosenpass-pqc-vpn`, `sprite-sheet-animator`
-- Entries published: 384
-- Directories excluded by the SFW scope filter: 80 (0 named below; 80 on the other lane, counted only)
+- Entries published: 389
+- Directories excluded by the SFW scope filter: 82 (0 named below; 82 on the other lane, counted only)
 - Entries withheld (not well-formed): 0
 - Prior entries removed by naming: 0
 
@@ -32,7 +32,7 @@ by this generator and named below (DESIGN §4.2).
 
 ## Supersession
 
-This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47` (generated 2026-12-14T03:23:07Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47; this snapshot: gunsmith census export sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0). 0 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
+This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47` (generated 2026-12-14T03:23:07Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47; this snapshot: gunsmith census export sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43). 0 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
 
 ## Exclusions (named, per DESIGN §4.2)
 
@@ -50,21 +50,22 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 
 - Agent operations: 14
 - Animation grammar: 6
-- Animation production: 31
+- Animation production: 32
 - Character art and rigging: 12
 - Code frameworks: 26
 - Corpus and research: 10
 - Editor tooling: 6
-- Reverse engineering: 17
+- Reverse engineering: 18
 - Firebase: 5
-- Game engines and makers: 26
+- Game engines and makers: 27
 - Game titles: 3
 - MCP servers: 35
 - Measurement and gates: 17
 - Media and audio: 8
 - 3D and mesh pipelines: 8
+- Nix and flakes: 1
 - Process and craft: 29
-- Publishing and release: 10
+- Publishing and release: 11
 - Salesforce: 4
 - Security and compliance: 21
 - Studio pipeline: 9
@@ -72,17 +73,17 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 - Language style guides: 73
 - Interface design and motion: 9
 
-## No recorded review (375 of 384)
+## No recorded review (380 of 389)
 
 The format check ran on 2026-12-17. These skills have no recorded review of their current text, and their pages say unaudited.
 
 - `api-and-interface-design`
-- `arch-provision` (files not on the census machine, so no file hash or safety scan)
-- `arch-system-update` (files not on the census machine, so no file hash or safety scan)
-- `aur-malware-scan` (files not on the census machine, so no file hash or safety scan)
+- `arch-provision`
+- `arch-system-update`
+- `aur-malware-scan`
 - `bloch`
 - `github-personal`
-- `hyprland-session` (files not on the census machine, so no file hash or safety scan)
+- `hyprland-session`
 - `local-acp-diver`
 - `local-actix`
 - `local-agent-authority-record`
@@ -93,6 +94,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-ai-surface-ux-eval`
 - `local-ambient-life`
 - `local-animate-a-character`
+- `local-animation-authoring`
 - `local-art-direction-loop`
 - `local-assetripper-rung`
 - `local-asvs-review`
@@ -117,6 +119,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-compliance-scoping`
 - `local-constructed-adapter-toolbench`
 - `local-crates-publish`
+- `local-cross-target-build`
 - `local-cubism-inochi2d-authoring`
 - `local-depth-mapped-layers`
 - `local-design-dna`
@@ -145,6 +148,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-fathom`
 - `local-fathom-dyn-census`
 - `local-fathom-game-extract`
+- `local-fathom-packed-metadata`
 - `local-fdroid-publish`
 - `local-firebase-ai-logic-basics`
 - `local-firebase-basics`
@@ -152,10 +156,11 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-firebase-security-rules-auditor`
 - `local-firestore-rules-creation`
 - `local-first-weeks-verification`
+- `local-flake-input-bumps`
 - `local-flow-agent`
 - `local-frame-exact-capture`
 - `local-framework-chooser`
-- `local-frontend-design` (files not on the census machine, so no file hash or safety scan)
+- `local-frontend-design`
 - `local-fyrox`
 - `local-game-feel-juice`
 - `local-game-intake`
@@ -171,6 +176,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-godot-genre-tower-defense`
 - `local-godot-mcp-scene-builder`
 - `local-godot-performance-optimization`
+- `local-godot-pipeline`
 - `local-godot-resource-data-patterns`
 - `local-godot-shaders-basics`
 - `local-godot-signal-architecture`
@@ -187,7 +193,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-improve-ui-motion`
 - `local-integration-custody`
 - `local-interactive-topography`
-- `local-internal-comms` (files not on the census machine, so no file hash or safety scan)
+- `local-internal-comms`
 - `local-iostore-rung`
 - `local-job-guards`
 - `local-js-to-rust-porting`
@@ -209,7 +215,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-manga-pages`
 - `local-mate-ladder`
 - `local-mcp-apps`
-- `local-mcp-builder` (files not on the census machine, so no file hash or safety scan)
+- `local-mcp-builder`
 - `local-mcp-contract-testing`
 - `local-mcp-extensions`
 - `local-mcp-lifecycle`
@@ -300,7 +306,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-signal-from-expert`
 - `local-signet`
 - `local-skill-content-audit`
-- `local-skill-creator` (files not on the census machine, so no file hash or safety scan)
+- `local-skill-creator`
 - `local-skill-search`
 - `local-skill-trust`
 - `local-slint`
@@ -430,29 +436,29 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-writing-skills`
 - `local-wstg-checklist`
 - `local-yew`
-- `love2d-audio` (files not on the census machine, so no file hash or safety scan)
-- `love2d-basics` (files not on the census machine, so no file hash or safety scan)
-- `love2d-distribute` (files not on the census machine, so no file hash or safety scan)
-- `love2d-graphics` (files not on the census machine, so no file hash or safety scan)
-- `love2d-input` (files not on the census machine, so no file hash or safety scan)
-- `love2d-physics` (files not on the census machine, so no file hash or safety scan)
-- `love2d-platforms` (files not on the census machine, so no file hash or safety scan)
-- `love2d-scaffold` (files not on the census machine, so no file hash or safety scan)
+- `love2d-audio`
+- `love2d-basics`
+- `love2d-distribute`
+- `love2d-graphics`
+- `love2d-input`
+- `love2d-physics`
+- `love2d-platforms`
+- `love2d-scaffold`
 - `luarocks`
-- `mature-avatar-pipeline` (files not on the census machine, so no file hash or safety scan)
+- `mature-avatar-pipeline`
 - `meister-build-and-gate`
 - `meister-genre-packs`
 - `meister-lane-law`
 - `meister-tool-surface`
 - `qxet-integrity`
 - `qxet-store`
-- `rosenpass-pqc-vpn` (files not on the census machine, so no file hash or safety scan)
+- `rosenpass-pqc-vpn`
 - `spina-census`
 - `spina-transcode`
 - `spina-verify`
-- `sprite-sheet-animator` (files not on the census machine, so no file hash or safety scan)
+- `sprite-sheet-animator`
 
-## No demo (278 of 384)
+## No demo (282 of 389)
 
 - `api-and-interface-design`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `arch-provision`: Changes the machine it runs on, so it was not run for a recording.
@@ -467,6 +473,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-ai-surface-ux-eval`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `local-ambient-life`: Its result is a finished animation. No piece was made with the skill for this page.
 - `local-animate-a-character`: Its result is a finished animation or effect. No piece was made with the skill for this page.
+- `local-animation-authoring`: Its result is a finished animation or effect. No piece was made with the skill for this page.
 - `local-art-direction-loop`: Its result is generated media. Nothing was generated for this page.
 - `local-assetripper-rung`: Works on a game's own files, which can't be republished.
 - `local-asvs-review`: Needs the organisation's own tenant, network or records, which can't be shown publicly.
@@ -488,6 +495,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-constructed-adapter-toolbench`: Needs a GPU model run, and none was made for this page.
 - `local-crates-publish`: Publishes to a live store or registry. Recording it would mean a real release.
 - `local-create-formal-verification-skill`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-cross-target-build`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `local-cubism-inochi2d-authoring`: Its result is finished art or a rig. Nothing was made with the skill for this page.
 - `local-depth-mapped-layers`: Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page.
 - `local-design-dna`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
@@ -512,6 +520,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-fathom`: Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result.
 - `local-fathom-dyn-census`: Works on a game's own files, which can't be republished.
 - `local-fathom-game-extract`: Works on a game's own files, which can't be republished.
+- `local-fathom-packed-metadata`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `local-fdroid-publish`: Publishes to a live store or registry. Recording it would mean a real release.
 - `local-firebase-ai-logic-basics`: Needs a Firebase project and a signed-in account. None was used for this page.
 - `local-firebase-basics`: Needs a Firebase project and a signed-in account. None was used for this page.
@@ -535,6 +544,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-godot-genre-tower-defense`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `local-godot-mcp-scene-builder`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `local-godot-performance-optimization`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
+- `local-godot-pipeline`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `local-godot-resource-data-patterns`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `local-godot-shaders-basics`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `local-godot-signal-architecture`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.

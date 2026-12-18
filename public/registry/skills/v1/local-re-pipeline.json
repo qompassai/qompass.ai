@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-re-pipeline",
     "dir_name": "local-re-pipeline",
     "home": "custom-skills",
     "description": "Take a studied game from intake to a landed clean-room rebuild: intake, census, extraction, measurement, behaviour specification, source-blind build, tiered verification, and landing, run on the estate's own surfaces (game-intake, fathom and its extract lane, the reader rungs, the clean-room split, verify tiers, the night-school tracker). Gates are evidence labels on every claim, population-complete decoders, parity evidence per slice, and a sealed record per stage. Trigger when the Owner asks to reverse engineer a game end-to-end, rebuild a title or system clean-room, start RE on a new title, or when the request is vague — \"study this game\", \"make this ours\", \"extract and rebuild it\".",
-    "version": "e95b8ccf5a43",
-    "content_sha256": "e95b8ccf5a437bed3de9edd740fc9f9ed1acaed4e0db694baa393686f83f15ba",
+    "version": "e04fa2e37cf2",
+    "content_sha256": "e04fa2e37cf2bd89d2a73b741eaf99044fe2536938720888e0c28ad4c6cf50a4",
     "token_cost": {
       "body": 1952,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "e95b8ccf5a437bed3de9edd740fc9f9ed1acaed4e0db694baa393686f83f15ba",
+        "version": "e04fa2e37cf2bd89d2a73b741eaf99044fe2536938720888e0c28ad4c6cf50a4",
         "snapshot_date": "null"
       }
     ],
@@ -97,6 +97,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "1f63799a3b177797f14175402091b1bcc599282abacdd6db8f30abca47b91c1b",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "the fathom server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the fathom server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs the fathom server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "the fathom server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the fathom server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Works on a game's own files, which can't be republished."

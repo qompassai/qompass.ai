@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-screen-contract",
     "dir_name": "local-screen-contract",
     "home": "custom-skills",
     "description": "Before implementing any estate screen from a brief, sketch, screenshot, or prior product, produce a structural screen contract — regions, component mapping, token bindings, and the full state matrix — and get it confirmed; generation proceeds only against the contract. Applies to Slint screens and web pages. Use when asked to build a screen from a design input, or when a UI lane keeps drifting from the intended structure. Adapted clean-room from cosmefae's screen-contract and chudarin's flow/state planning (design-skills review, 2026-12-09).",
-    "version": "f3add69e44ec",
-    "content_sha256": "f3add69e44ecde9c6c240464f91dfca356cfefd5a96543165c7dede6df01bd0f",
+    "version": "ec3295c9dd3b",
+    "content_sha256": "ec3295c9dd3bd991a12a09c8733d5653c58b01d01affcb8fc64cb4973b026de6",
     "token_cost": {
       "body": 982,
       "references": 769,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f3add69e44ecde9c6c240464f91dfca356cfefd5a96543165c7dede6df01bd0f",
+        "version": "ec3295c9dd3bd991a12a09c8733d5653c58b01d01affcb8fc64cb4973b026de6",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "c8918105342b861826e03430c9c033e5593e1a3c5b99b598077d0a0763978ff7",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

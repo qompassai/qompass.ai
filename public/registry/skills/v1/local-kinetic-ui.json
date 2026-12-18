@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-kinetic-ui",
     "dir_name": "local-kinetic-ui",
     "home": "custom-skills",
     "description": "Give interface text a pulse: typewriter dialogue with punctuation timing, RPG dialogue panels, installer-style progress bars with personality, glitch text, and text-to-particle disintegration. Trigger when the Owner wants UI copy — dialogue, loading screens, announcements, subtitles — to feel like part of the animation, not pasted on top.",
-    "version": "262b266acdfb",
-    "content_sha256": "262b266acdfb5763138fba747f373f17326a8e5959714d3ba746efe926eaa22f",
+    "version": "9bc63ff3dacd",
+    "content_sha256": "9bc63ff3dacdc80c847043918b3253222a53680ac3681e35bd91792ada20959d",
     "token_cost": {
       "body": 2522,
       "references": 31976,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "262b266acdfb5763138fba747f373f17326a8e5959714d3ba746efe926eaa22f",
+        "version": "9bc63ff3dacdc80c847043918b3253222a53680ac3681e35bd91792ada20959d",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "aa50e59cc86c5229ea87e8c7174a859c218aede3cb92ebc8eb780ebc45264d63",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its test data isn't shipped with the skill, so its script could not run on real input."

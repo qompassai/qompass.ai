@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-cubism-inochi2d-authoring",
     "dir_name": "local-cubism-inochi2d-authoring",
     "home": "custom-skills",
     "description": "Author Live2D-class 2D puppets on the estate route — Inochi2D in production (INP format, Torogao INP native), Live2D/Cubism studied read-only: PSD/layer separation discipline (every part drawn complete under its overlaps, with margin), per-part mesh density, warp/rotation deformer hierarchy with named pivots, parameter design with keyforms at the extremes AND the corner combinations, clipping masks and glue, draw-order authoring, pendulum physics authoring (input/output parameter mapping), and exp3/motion + INP packaging QA, gated by a parameter-extremes sweep. Use when rigging a Live2D-style puppet, cutting a PSD for rigging, designing Cubism/Inochi2D parameters, deformers, physics, or draw order, or packaging a puppet for the Torogao/lumen puppet lane. Trigger keywords: Cubism authoring, Inochi2D rigging, Live2D puppet, ArtMesh, deformer hierarchy, keyforms, PSD separation, pendulum physics, draw order, clipping mask.",
-    "version": "4f1fc5f4e4df",
-    "content_sha256": "4f1fc5f4e4df15c8355f0d40511585eaf06e6d05e26701246bf05b5873270130",
+    "version": "50fc6846db5c",
+    "content_sha256": "50fc6846db5c0ce394fb59596f0a8f6ea40fa6718733637498408c42cfdb0d92",
     "token_cost": {
       "body": 5354,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "4f1fc5f4e4df15c8355f0d40511585eaf06e6d05e26701246bf05b5873270130",
+        "version": "50fc6846db5c0ce394fb59596f0a8f6ea40fa6718733637498408c42cfdb0d92",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "2aff63df8559cd2066b0a82cedb920ab7f7179066c536449f9ee3805e8a9a432",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."

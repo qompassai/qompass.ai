@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-f3d-verdict-render",
     "dir_name": "local-f3d-verdict-render",
     "home": "custom-skills",
     "description": "Render cheap, deterministic verdict-pack stills of a mesh with F3D (BSD-3-Clause, upstream binary, hash-pinned via the seat flake): named content-free camera presets (front, three-quarter, profiles, back, top), an 8-frame turntable set, and debug views (edges, normals-as-colour, normal glyphs, depth, armature) — headlessly, with every output PNG pixel-verified before it counts, because raw f3d can exit 0 having written nothing. Use when a torogao/lumen/meister mesh or rig needs a look-check, a verdict pack needs stills, or the Owner wants a fast by-hand viewer for a GLB/glTF/FBX/OBJ/STL/USD asset. This is the cheap first-look rung only: it does NOT replace Blender or the A10.1/A10.2 gates, does no rig/weight/bend analysis, and edits or exports nothing.",
-    "version": "da29b8d25171",
-    "content_sha256": "da29b8d251711911febb9d2a669624b1f7e3efe33548ab957e6b9c9178a6248c",
+    "version": "033f0a4a969b",
+    "content_sha256": "033f0a4a969ba750af4ddc324d6a603e96f2530b995b00ca1651de3d62e30a21",
     "token_cost": {
       "body": 2694,
       "references": 238348,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "da29b8d251711911febb9d2a669624b1f7e3efe33548ab957e6b9c9178a6248c",
+        "version": "033f0a4a969ba750af4ddc324d6a603e96f2530b995b00ca1651de3d62e30a21",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,59 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "d72719fa254826e8b45fdec655c6bb21b053c348be018ef7c51f1732931068c1",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bash",
+          "coreutils",
+          "f3d",
+          "nodejs",
+          "python3"
+        ],
+        "outside": {
+          "~/.local/share/pax/f3d-20261206/upstream/bin/f3d": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs ~/.local/share/pax/f3d-20261206/upstream/bin/f3d, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; bash, coreutils, f3d, nodejs, python3; also needs ~/.local/share/pax/f3d-20261206/upstream/bin/f3d; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bash, coreutils, f3d, nodejs, python3"
+          ],
+          [
+            "Needs from the machine",
+            "~/.local/share/pax/f3d-20261206/upstream/bin/f3d (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs ~/.local/share/pax/f3d-20261206/upstream/bin/f3d, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-f3d-verdict-render.gif",

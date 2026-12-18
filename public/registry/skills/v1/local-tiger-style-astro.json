@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-astro",
     "dir_name": "local-tiger-style-astro",
     "home": "custom-skills",
     "description": "Write or review Astro code in the Owner's Tiger Style: safety-first Astro standard with explicit contracts, bounded build work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Astro - especially content sites, docs, and hybrid apps where pages must ship zero JavaScript by default and every byte of client code is a deliberate island. Toolchain pairing: the Astro language server for LSP, prettierd/prettier for formatting with the project's prettier-plugin-astro (Prettier cannot parse .astro without it), and astro check as the type/diagnostics gate; no DAP is catalogued for Astro in Diver. Covers frontmatter contract discipline, content-collection schema validation, island and hydration budgets, request-state isolation in server endpoints, set:html injection discipline, and half-adversarial test splits. Trigger keywords: Astro, islands, content collections, frontmatter, getStaticPaths, astro check, prettier-plugin-astro, set:html.",
-    "version": "f86ce87b112d",
-    "content_sha256": "f86ce87b112dc82f2c2a957ee45d12cac208d46a28d054ac1a4fd867ccbdd730",
+    "version": "f2666ea4047d",
+    "content_sha256": "f2666ea4047d99c2611577cc23c784dbc681a564f9ae3cf62a4265fc09d83461",
     "token_cost": {
       "body": 1440,
       "references": 9959,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f86ce87b112dc82f2c2a957ee45d12cac208d46a28d054ac1a4fd867ccbdd730",
+        "version": "f2666ea4047d99c2611577cc23c784dbc681a564f9ae3cf62a4265fc09d83461",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "027e1fcaae63fc3a6b7048be09607e403858fcede4212f89123732f2c80eb080",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "astro-language-server",
+          "nodejs"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; astro-language-server, nodejs; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "astro-language-server, nodejs"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

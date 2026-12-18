@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-wgsl-bevy-shader",
     "dir_name": "local-wgsl-bevy-shader",
     "home": "custom-skills",
     "description": "Develop a Bevy WGSL shader end-to-end: write the WGSL, validate with naga, wire the Rust material, run portability tests, and verify visually. Use when creating a new custom shader for a Bevy game or modifying an existing one.",
-    "version": "7630a9201c1d",
-    "content_sha256": "7630a9201c1dc8a65872f28281ace2c6fd83478a01e444b7f6f21ee2c18093aa",
+    "version": "d7344517ac0d",
+    "content_sha256": "d7344517ac0d25b4ade5444f8956aaafec292614c0d35a6b14489f16bc490438",
     "token_cost": {
       "body": 875,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "7630a9201c1dc8a65872f28281ace2c6fd83478a01e444b7f6f21ee2c18093aa",
+        "version": "d7344517ac0d25b4ade5444f8956aaafec292614c0d35a6b14489f16bc490438",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,56 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e461210fb957fcfc8697b53bba0484b9ff815ff5cb313849f83372a8c9c23c53",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "gnugrep"
+        ],
+        "outside": {
+          "naga": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs naga, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; coreutils, gnugrep; also needs naga; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, gnugrep"
+          ],
+          [
+            "Needs from the machine",
+            "naga (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs naga, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page."

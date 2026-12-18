@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-writing-plans",
     "dir_name": "local-writing-plans",
     "home": "custom-skills",
     "description": "Write an implementation plan for an implementer with no context — a fresh lane worker, a future session after compaction, or the Owner himself working by hand — from a spec or requirements for a multi-step task, before touching code. Map the file structure first, right-size tasks to the smallest unit with its own test cycle and a reviewer's gate, give each task exact Files and Interfaces and checkbox steps with exact commands and expected outputs, name the Review Focus the spec implies but no task yet exercises, and self-review for coverage and proportion. Use whenever a spec, design, or commissioned multi-step task needs a plan or lane brief in this estate.",
-    "version": "a5fff358ebc5",
-    "content_sha256": "a5fff358ebc561e93b291d961a776906921cba03e5a749df9794affb94c9653a",
+    "version": "13da7463a659",
+    "content_sha256": "13da7463a659e75a231b7ea46ef1983c78c0835818b377b39ce6f75e707dd362",
     "token_cost": {
       "body": 4334,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "a5fff358ebc561e93b291d961a776906921cba03e5a749df9794affb94c9653a",
+        "version": "13da7463a659e75a231b7ea46ef1983c78c0835818b377b39ce6f75e707dd362",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e2800b201e2f31770d8438a1734c2659954cfd9d0c1b00f434a2853ec0161583",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

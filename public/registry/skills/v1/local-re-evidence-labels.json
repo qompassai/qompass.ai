@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-re-evidence-labels",
     "dir_name": "local-re-evidence-labels",
     "home": "custom-skills",
     "description": "Label every reverse-engineering claim with how it is known — observed, measured, inferred, or unknown — and the evidence behind it, so RE findings entering estate records, bloch, and clean-room contracts never carry more certainty than they earned. Use whenever a lane states what a studied program does, writes a census or extraction finding, drafts a behaviour contract, or reviews another lane's RE claims. Trigger keywords: evidence label, observed, measured, inferred, unknown, how do we know, claim provenance, static reading, ground truth.",
-    "version": "2e71407d4f54",
-    "content_sha256": "2e71407d4f5461ec40d9ddb464f5ce9734c13e8f20a905ed31ecec1773318aed",
+    "version": "695a45be181c",
+    "content_sha256": "695a45be181c3bb44b0cfa59c3a19c1f0394ae3899afb33016f9cec3173c7cc1",
     "token_cost": {
       "body": 1066,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "2e71407d4f5461ec40d9ddb464f5ce9734c13e8f20a905ed31ecec1773318aed",
+        "version": "695a45be181c3bb44b0cfa59c3a19c1f0394ae3899afb33016f9cec3173c7cc1",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e34f0051322d166d0ef26e6683e6525dfa56280a8077b2bb34d278c37c6e214b",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

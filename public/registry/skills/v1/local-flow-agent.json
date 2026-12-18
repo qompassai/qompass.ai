@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-flow-agent",
     "dir_name": "local-flow-agent",
     "home": "custom-skills",
     "description": "Work on phlow, the Owner''s agent runtime (Rust workspace; legacy Python tree is history): bounded planner→coder→reviewer workflows with a shared safe runtime for CLI, TUI, MCP, and the A2A face, plus operator-approved checks. Use when editing phlow crates or its MCP surface (the eight flow_* tools), the legacy Python tree, or when debugging the flow↔rose MCP/editor link.",
-    "version": "290b3003a4e6",
-    "content_sha256": "290b3003a4e630c15813de11b09e70accd590eaf055c6e8d117833f1261415bd",
+    "version": "3fe3b6b64753",
+    "content_sha256": "3fe3b6b64753bb715af8357e4acab5c2047b2dde1c7f4ffb253fcc97eb44297a",
     "token_cost": {
       "body": 2460,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "290b3003a4e630c15813de11b09e70accd590eaf055c6e8d117833f1261415bd",
+        "version": "3fe3b6b64753bb715af8357e4acab5c2047b2dde1c7f4ffb253fcc97eb44297a",
         "snapshot_date": "null"
       }
     ],
@@ -105,6 +105,60 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "6e8e1bb8b4b8b2c4aea22ad545bf1b592e340cf4fd5e38b515d1502fd6b25f24",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "git",
+          "python3",
+          "ruff",
+          "rustc"
+        ],
+        "outside": {
+          "/opt/phlow/bin/phlow": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/phlow/bin/phlow, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, git, python3, ruff, rustc; also needs /opt/phlow/bin/phlow; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, git, python3, ruff, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/phlow/bin/phlow (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/phlow/bin/phlow, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-flow-agent.gif",

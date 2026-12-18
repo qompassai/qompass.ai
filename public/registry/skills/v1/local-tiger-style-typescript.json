@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-typescript",
     "dir_name": "local-tiger-style-typescript",
     "home": "custom-skills",
     "description": "Write or review TypeScript code in the Owner's Tiger Style: safety-first TypeScript standard with explicit contracts, assertions, bounded work, and disciplined ownership. Applies whenever TypeScript is written, regenerated, refactored, reviewed, or debugged under the strict profile TypeScript 7.0+ (native compiler; 6.0 retained only as the API sidecar for tooling) and a current ES target (ES2025-era; set target/rootDir/types explicitly), for Node services and Deno projects alike. Toolchain pairing: ts_ls (against the 6.x API, or TypeScript 7's bundled native language server; deno_ls for Deno) for LSP, biome for formatting and linting, the Node DAP adapter for debugging. Covers contract-first design, strict null handling, exhaustive switches, bounded async work, and half-adversarial test splits. Catches any-casts, unhandled promises, and non-exhaustive narrowing. See references/TIGER_STYLE_TYPESCRIPT.md for the full guide.",
-    "version": "fbd036a015e5",
-    "content_sha256": "fbd036a015e5d4c2669a5c7a95c524c40b1297067b762068edb7c3bb07a49b4f",
+    "version": "eead5792c465",
+    "content_sha256": "eead5792c4655ee2ccf1e2389397b547135f54d2e8cda8db089a220b441ca0e5",
     "token_cost": {
       "body": 1506,
       "references": 9015,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "fbd036a015e5d4c2669a5c7a95c524c40b1297067b762068edb7c3bb07a49b4f",
+        "version": "eead5792c4655ee2ccf1e2389397b547135f54d2e8cda8db089a220b441ca0e5",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "786cab653dca48126c09cad6501b87fb43a7cf50d47e1dc89f96a830c1527b4c",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "biome",
+          "nodejs",
+          "typescript",
+          "typescript-language-server"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; biome, nodejs, typescript, typescript-language-server; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "biome, nodejs, typescript, typescript-language-server"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-typescript.gif",

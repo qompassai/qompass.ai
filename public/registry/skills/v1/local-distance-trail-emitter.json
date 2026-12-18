@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-distance-trail-emitter",
     "dir_name": "local-distance-trail-emitter",
     "home": "custom-skills",
     "description": "The general form of every estate trail: emit motes per unit of distance travelled rather than on a timer, so spacing along the path is constant at any driver speed — a flick draws the same continuous ribbon as a crawl. Covers sub-segment placement, the ring-buffer ordering trap, emitter lag, coasting, scatter expressed against the hanging plane's extent, camera-anchored 3D trails, and the rare idle breath. Trigger when authoring cursor wisps, pointer sparks, embers, magic trails, comet tails or any mote trail whose density must not follow the clock.",
-    "version": "b4dd6e20c3e6",
-    "content_sha256": "b4dd6e20c3e62278020b1c990cdadd4395b14246be9f5fa156f617beb0e4e83d",
+    "version": "7116a028c607",
+    "content_sha256": "7116a028c6076fb77db0d94c2915113a0d4ac1694a734c040329fa0d87d3d641",
     "token_cost": {
       "body": 1445,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "b4dd6e20c3e62278020b1c990cdadd4395b14246be9f5fa156f617beb0e4e83d",
+        "version": "7116a028c6076fb77db0d94c2915113a0d4ac1694a734c040329fa0d87d3d641",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "ec713adbd918dce6fb84e01cb7905f03f17de2555379d6a5b548322bf2f47ab8",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

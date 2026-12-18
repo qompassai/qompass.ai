@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-diagnosing-sessions",
     "dir_name": "local-diagnosing-sessions",
     "home": "custom-skills",
     "description": "Post-mortem a Muse/Pax session that went wrong — repeated work, ignored plans or briefs, stumbles and dead lanes, poor results, a skill that never fired, \"it took too long\", \"why is it so expensive\", \"what was it doing\" — for the current session or a past one identified by id, chat, or workdir. Pin a problem statement with the partner first, locate the session's records, dispatch parallel analyst subagents per dimension, and report with citations: every finding carries a record citation, every number comes from the records, never from memory. Ends — unlike its upstream — at a diagnosis and a recommended cure. Use whenever the Owner asks why a session, lane, or run went the way it did.",
-    "version": "da3fe25f6596",
-    "content_sha256": "da3fe25f6596af67658048f3d32b137a3f1b27b30032bf3feb21084b5630d3ea",
+    "version": "9654189f62bb",
+    "content_sha256": "9654189f62bbcdad12136a8535466341cfa683964a6c45b85dc86337798e1bcc",
     "token_cost": {
       "body": 3154,
       "references": 7204,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "da3fe25f6596af67658048f3d32b137a3f1b27b30032bf3feb21084b5630d3ea",
+        "version": "9654189f62bbcdad12136a8535466341cfa683964a6c45b85dc86337798e1bcc",
         "snapshot_date": "null"
       }
     ],
@@ -105,6 +105,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e363b91c222921b28173563a3ebd13c50b77f0b6c1a778f856ccd35911421bc3",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "gawk"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; coreutils, gawk; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, gawk"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

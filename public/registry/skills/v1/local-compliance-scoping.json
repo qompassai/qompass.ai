@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-compliance-scoping",
     "dir_name": "local-compliance-scoping",
     "home": "custom-skills",
     "description": "Work out which laws and standards apply to a product or service before doing any of them: GDPR, CCPA, the EU Cyber Resilience and AI Acts, NIS2, PCI DSS, SOC 2, ISO 27001 and 42001, NIST CSF and 800-171, CMMC, FedRAMP. Ships a dated question list with official sources and a checker for the answers. Use when a customer asks \"are you compliant\", when entering a market, or when planning an audit. Not for doing the HIPAA analysis (local-hipaa-risk-assessment), state health and sector laws (local-sector-overlays), audit dates (local-audit-calendar) or testing an app's security (local-asvs-review).",
-    "version": "9c7aff690757",
-    "content_sha256": "9c7aff690757b58d8efdea426e16f56e1dbe6334f34ca4f10fd327354e16200c",
+    "version": "998e3fdbbdc3",
+    "content_sha256": "998e3fdbbdc3387288258fa3777de6cca95d63cd06ffd4ba8244614f8db82aca",
     "token_cost": {
       "body": 905,
       "references": 3423,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "9c7aff690757b58d8efdea426e16f56e1dbe6334f34ca4f10fd327354e16200c",
+        "version": "998e3fdbbdc3387288258fa3777de6cca95d63cd06ffd4ba8244614f8db82aca",
         "snapshot_date": "null"
       }
     ],
@@ -243,6 +243,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "43df99ec0ad94793d9e22c4384d206b8b06f7f445ab58c73e3f64484cc0e2301",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-compliance-scoping.gif",

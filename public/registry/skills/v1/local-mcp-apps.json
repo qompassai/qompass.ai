@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mcp-apps",
     "dir_name": "local-mcp-apps",
     "home": "custom-skills",
     "description": "Author MCP Apps surfaces (the io.modelcontextprotocol/ui extension, SEP-1865) on estate MCP servers, following the gunsmith pilot pattern of record: advertise the extension with mimeTypes [\"text/html;profile=mcp-app\"], enable resources, serve ONE ui:// surface per server rendered at read time from live data, link it from the backing tool's _meta.ui.resourceUri, keep the tool's text result byte-identical with or without the extension (structural degradation), CSP with no external origins and no host permissions, the modern-era guard fix for resources methods, and the two-session protocol proof as the acceptance gate. Reconciled 2026-12-09 against the primary sources (ext-apps Stable specification 2026-01-26 and the eleven sibling MCP repositories); see references/primary-sources.md. Use when adding, reviewing, or ruling fit for an Apps surface on any fleet MCP server, or when running a Phase-2 rollout lane. Trigger keywords: MCP Apps, SEP-1865, io.modelcontextprotocol/ui, ui://, mcp-app, census dashboard.",
-    "version": "cb536ad25d09",
-    "content_sha256": "cb536ad25d093a3409b2053e5bab0e11c9093d0004dff92efe7dafa63f44b9dd",
+    "version": "26a139854852",
+    "content_sha256": "26a1398548528220351dab381793d84dc780ea706f3f702850463b2b7084a838",
     "token_cost": {
       "body": 5655,
       "references": 7309,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "cb536ad25d093a3409b2053e5bab0e11c9093d0004dff92efe7dafa63f44b9dd",
+        "version": "26a1398548528220351dab381793d84dc780ea706f3f702850463b2b7084a838",
         "snapshot_date": "null"
       }
     ],
@@ -106,6 +106,58 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "1c15725336427de4d9f940502c99805ce7e4f34cf94978ad43d8e771f5dc7f06",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc",
+          "rustfmt"
+        ],
+        "outside": {
+          "mcpb": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs mcpb, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc, rustfmt; also needs mcpb; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc, rustfmt"
+          ],
+          [
+            "Needs from the machine",
+            "mcpb (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs mcpb, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

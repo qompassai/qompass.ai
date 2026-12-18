@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-media-qa-gate",
     "dir_name": "local-media-qa-gate",
     "home": "custom-skills",
     "description": "Run the estate's deterministic media-QA gate over finished audio, video or still files before delivery: loudness against named presets (podcast/youtube/ebu/…), true peak, loudness range, dead air, clipping, truncation, missing/silent track, black frames, frozen frames, stream alignment, caption↔audio offset, narration pace, presenter-name check, format and audio-format conformance, blank-still detection, and a conservative lip-sync correlation check. Per-check PASS/FAIL/SKIP with measured values, fail-closed (an unprobable file fails; a run that measured nothing exits non-zero). Fully local: ffmpeg/ffprobe + stdlib Python, no network, no API keys. Use when a podcast episode, trailer, img2video clip, festival audio file or verdict-pack media is about to ship, or when asked to QA, check or validate a media file's levels, silence, captions, sync or format.",
-    "version": "1db4c93f050b",
-    "content_sha256": "1db4c93f050bf54118c8291f9817d7ebd222ef84427f55aeb58404af2f55b82e",
+    "version": "dc81ffc1d4b0",
+    "content_sha256": "dc81ffc1d4b0db1ae6d84b1760f4094811b56601b2a47e516c91c2133a5caa30",
     "token_cost": {
       "body": 1205,
       "references": 1698,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "1db4c93f050bf54118c8291f9817d7ebd222ef84427f55aeb58404af2f55b82e",
+        "version": "dc81ffc1d4b0db1ae6d84b1760f4094811b56601b2a47e516c91c2133a5caa30",
         "snapshot_date": "null"
       }
     ],
@@ -105,6 +105,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "dbebe1b83741332da637b43250dc0a351565144c3a33f002a7c1eb57f79c6b35",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "ffmpeg",
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; ffmpeg, python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "ffmpeg, python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-media-qa-gate.gif",

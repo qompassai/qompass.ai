@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-vimdoc",
     "dir_name": "local-tiger-style-vimdoc",
     "home": "custom-skills",
     "description": "Write or review Vim help files (vimdoc) in the Owner's Tiger Style: safety-first standard for plugin documentation with a verified tag graph, bounded width, and deterministic indexes. Use when writing, regenerating, reviewing, or debugging doc/*.txt help files, help tags, or plugin documentation for Vim or Neovim. Toolchain pairing: vimdoc-language-server for LSP (catalogued in Diver; binary not installed on the reference machine at verification time), :helptags in Vim/Neovim as the index gate; no formatter is catalogued for vimdoc - the 78-column format and the modeline discipline in this guide are the format. No DAP - a document format has no debugger. Covers tag grammar and namespacing, the link graph as an assertion system, section anatomy, code blocks, the tw=78 modeline footer, Neovim's strict vimdoc subset, and half-adversarial test splits (duplicate tags, dead links, width violations). Trigger keywords: vimdoc, help file, doc/*.txt, helptags, *tag*, |link|, ft=help.",
-    "version": "149ebdef554c",
-    "content_sha256": "149ebdef554cc6a13e6e11f370d50818dc9a2ad436452e42407c0e50d5c708f7",
+    "version": "16b6f10837b5",
+    "content_sha256": "16b6f10837b5c60114255cc125b4f198ef95ff6594ab7eaf0bcfe6e0a9b3de74",
     "token_cost": {
       "body": 1312,
       "references": 8192,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "149ebdef554cc6a13e6e11f370d50818dc9a2ad436452e42407c0e50d5c708f7",
+        "version": "16b6f10837b5c60114255cc125b4f198ef95ff6594ab7eaf0bcfe6e0a9b3de74",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e135f3b7630e020d4baba5f39af413a9881cd830c5419dd870c9bbdf46bf5d73",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "gnused",
+          "neovim",
+          "vim"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; coreutils, gnused, neovim, vim; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, gnused, neovim, vim"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-vimdoc.gif",

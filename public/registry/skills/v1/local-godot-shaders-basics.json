@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-godot-shaders-basics",
     "dir_name": "local-godot-shaders-basics",
     "home": "custom-skills",
     "description": "Portable shader-effect recipes rewritten for the estate's WGSL/GLSL surfaces: alpha-scissor and alpha-hash dissolve, per-instance hit-flash without breaking batching, triplanar projection for UV-less geometry, wind sway in the vertex stage, depth-based screen-space effects, and the cost rules behind them (branchless selection, vertex-before-fragment work, no macro toggles). Use when porting an effect seen in a Godot project, or authoring one of these effects for torogao/lumen. Extends local-vfx-* and local-particle-dissolve. Trigger keywords: dissolve, hit-flash, instance uniform, triplanar, alpha scissor, alpha hash, wind sway, screen-space effect, depth reconstruction.",
-    "version": "4ec5de62c8e1",
-    "content_sha256": "4ec5de62c8e1f0902f8020f6e7e7fbd26a88b4ee589b766d3ae7a055a56a409a",
+    "version": "da3d4ff413ec",
+    "content_sha256": "da3d4ff413ec2b97b348c6f3f70c82903440b5226944f5060c2586980bb40296",
     "token_cost": {
       "body": 982,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "4ec5de62c8e1f0902f8020f6e7e7fbd26a88b4ee589b766d3ae7a055a56a409a",
+        "version": "da3d4ff413ec2b97b348c6f3f70c82903440b5226944f5060c2586980bb40296",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "46a4c612fdd932bcfe9bdeca0922adadf9f2d217bba104d36b3ede089904c193",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

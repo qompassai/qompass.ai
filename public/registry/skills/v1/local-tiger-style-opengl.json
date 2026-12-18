@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-opengl",
     "dir_name": "local-tiger-style-opengl",
     "home": "custom-skills",
     "description": "Write or review OpenGL / OpenGL ES host code in the Owner's Tiger Style: safety-first standard for GL 3.3/4.x core profile and GLES 3.x: context creation as an explicit contract, core-profile-only new code, KHR_debug callbacks as the wired error channel, bind-to-modify discipline with named VAO/VBO ownership, per-frame draw-call and state-change budgets, no per-frame allocation in render loops. Use when writing, regenerating, refactoring, reviewing, or debugging OpenGL or GLES — especially legacy/interop paths, studied-game GL state reading under static-only RE rules, emulation-adjacent rendering, and tooling viewports where Vulkan/WGSL are overkill. Toolchain pairing: host code follows the C/C++ guides; GLSL sources follow the GLSL guide; frame debugging is RenderDoc and apitrace, both present on primo. Covers the when-NOT-to-choose-GL rule, driver-variance determinism limits, and half-adversarial test splits. Trigger keywords: opengl, gles, gl_core, khr_debug, bind-to-modify, apitrace, renderdoc.",
-    "version": "2e912c2d0771",
-    "content_sha256": "2e912c2d077140f827225f029714c44c39dd0951604d52c554bf83951b37af2b",
+    "version": "ad2f7da33563",
+    "content_sha256": "ad2f7da33563f1f4275d34e59022a8f54cd68a892edce5967dfe363e926f6fa6",
     "token_cost": {
       "body": 1756,
       "references": 6528,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "2e912c2d077140f827225f029714c44c39dd0951604d52c554bf83951b37af2b",
+        "version": "ad2f7da33563f1f4275d34e59022a8f54cd68a892edce5967dfe363e926f6fa6",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,56 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "0bcaf759271074bdf01f6a5bf96d137c35f5f0c9f590bc3f167d15780440ace1",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "glsl_analyzer",
+          "glslang"
+        ],
+        "outside": {
+          "an OpenGL driver": "comes with the host GPU setup"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs an OpenGL driver, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; glsl_analyzer, glslang; also needs an OpenGL driver; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "glsl_analyzer, glslang"
+          ],
+          [
+            "Needs from the machine",
+            "an OpenGL driver (comes with the host GPU setup)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs an OpenGL driver, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-opengl.gif",

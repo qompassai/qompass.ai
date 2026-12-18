@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-proto",
     "dir_name": "local-tiger-style-proto",
     "home": "custom-skills",
     "description": "Write or review Protocol Buffers schemas in the Owner's Tiger Style: safety-first standard treating .proto files as wire contracts with explicit presence semantics, reserved-number discipline, and bounded message shapes. Use when writing, regenerating, reviewing, or debugging .proto schemas, buf workspaces, or generated-code boundaries. Toolchain pairing: proto for LSP (per Diver's LANG_TODO tracker; server support for proto is young, so the compiler is the gate), buf format for formatting (clang-format also catalogued in Diver), buf lint and protolint for linting; no DAP - a schema language has no debugger. Covers proto3 house dialect with editions awareness, field-number allocation and reservation, implicit vs explicit presence, packed repeated fields, map and oneof discipline, breaking-change gates with buf breaking, and half-adversarial test splits. Trigger keywords: proto3, editions, field number, reserved, oneof, buf lint, buf breaking, protoc, wire compatibility.",
-    "version": "de8cd629a92e",
-    "content_sha256": "de8cd629a92e55f6dfa4afd7545d7b957921abbaa49d4001f3ddb9b93d96f289",
+    "version": "59c48f48ebc8",
+    "content_sha256": "59c48f48ebc82c45d7a012400b5ac311feb15eb9fe351247c44c4a043b3dce06",
     "token_cost": {
       "body": 1412,
       "references": 8924,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "de8cd629a92e55f6dfa4afd7545d7b957921abbaa49d4001f3ddb9b93d96f289",
+        "version": "59c48f48ebc82c45d7a012400b5ac311feb15eb9fe351247c44c4a043b3dce06",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "d5ea1ea48ba1952acebffe188e341186ffd263d4cf143860709abc48b7fd772d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "buf",
+          "protobuf"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; buf, protobuf; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "buf, protobuf"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-proto.gif",

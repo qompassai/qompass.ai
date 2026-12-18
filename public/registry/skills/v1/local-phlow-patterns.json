@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-phlow-patterns",
     "dir_name": "local-phlow-patterns",
     "home": "custom-skills",
     "description": "Consult the estate's phlow pattern catalogue: a registry (cookbook-shaped YAML grammar, estate-authored) of phlow workflow, gate, and MCP tool-use patterns — bounded planner/coder/reviewer, operator-approved checks, phlowgard decide() fold, narrowing-only passports, era guard, single-sourced tool specs — each entry tagged, with a pattern statement, applicability, and its worked estate instance. Includes the design-patterns annex (wannier-shape cells: circuit breaker, saga, CQRS, adapter, bulkhead, and more, each with estate instance and counter-instance) and the rebuild-candidates annex (build-your-own-x categories filtered to estate correspondence, as clean-room brief seeds). Use when designing a phlow workflow, choosing a gate shape, declaring an MCP tool surface, or checking whether a pattern already has an estate instance before inventing one.",
-    "version": "908bb111cdfb",
-    "content_sha256": "908bb111cdfbeb2a6260cb1a85edaf39210d604d0d0782664ce4fded1fe76cd3",
+    "version": "dfb2ca9c9003",
+    "content_sha256": "dfb2ca9c900383dc15c8895bc1055ec7e66154d5d116f75ba0890bc765039b36",
     "token_cost": {
       "body": 1209,
       "references": 5334,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "908bb111cdfbeb2a6260cb1a85edaf39210d604d0d0782664ce4fded1fe76cd3",
+        "version": "dfb2ca9c900383dc15c8895bc1055ec7e66154d5d116f75ba0890bc765039b36",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "9e25d1bd42daaa594e85cf115da4ae35e5ae3338a54a93bae1e45537703b8543",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3",
+          "pyyaml"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3, pyyaml; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3, pyyaml"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-phlow-patterns.gif",

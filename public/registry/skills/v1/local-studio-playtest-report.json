@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-studio-playtest-report",
     "dir_name": "local-studio-playtest-report",
     "home": "custom-skills",
     "description": "Turn a playtest session into a structured findings report for a studio game project. Normalizes raw session notes into findings — each an observation with reproduction steps, frequency, evidence, affected system, and an observed-impact severity — and keeps verdicts out of the findings: impressions go in a marked annex, and readiness judgments belong to gates and the Owner. Use after any playtest session, when the Owner says \\\"write up the playtest\\\", \\\"playtest report\\\", or during the polish phase when a build needs structured findings to feed the phase gate. Do NOT use for automated test results (those are checks, reported by the skills that run them) or for a ship/no-ship recommendation.",
-    "version": "e93c3292aefc",
-    "content_sha256": "e93c3292aefc5d454ac363b4ceccbc6474ad062b5fb2a5ba70022d9bde9659ec",
+    "version": "929a7fbac92d",
+    "content_sha256": "929a7fbac92d7bb465706485c3e08a7707f24ae9b73b8b50e2613c27457610a2",
     "token_cost": {
       "body": 1036,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e93c3292aefc5d454ac363b4ceccbc6474ad062b5fb2a5ba70022d9bde9659ec",
+        "version": "929a7fbac92d7bb465706485c3e08a7707f24ae9b73b8b50e2613c27457610a2",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "c492e79bf8db687b3d1ca3dae64b8c037c521503696a5d5086462bfc72d43a9d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

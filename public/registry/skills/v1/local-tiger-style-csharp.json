@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-csharp",
     "dir_name": "local-tiger-style-csharp",
     "home": "custom-skills",
     "description": "Write or review C# code in the Owner's Tiger Style: safety-first C# standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging C# - especially engine-facing libraries and gameplay code (Unity/Godot export targets) and plain .NET tools and services. Toolchain pairing: the Roslyn language server (Microsoft.CodeAnalysis.LanguageServer) for LSP (diagnostics, completions, code actions), CSharpier for formatting, netcoredbg for DAP debugging. Covers contract-first design, nullable-reference-type discipline, bounded async work, exception policy, and half-adversarial test splits. Trigger keywords: nullable, async, ConfigureAwait, IDisposable, LINQ, record, pattern matching, Span. See references/TIGER_STYLE_CSHARP.md for the full guide.",
-    "version": "6977d018c190",
-    "content_sha256": "6977d018c1908948a900bc562cdbe428a795f59727b7fe01e1a4c02a582270b6",
+    "version": "9d4faa9f2ed4",
+    "content_sha256": "9d4faa9f2ed485150fd803cbe95bc09bbf3d7d93ae0cb28d4580160fa37289a6",
     "token_cost": {
       "body": 1827,
       "references": 16518,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "6977d018c1908948a900bc562cdbe428a795f59727b7fe01e1a4c02a582270b6",
+        "version": "9d4faa9f2ed485150fd803cbe95bc09bbf3d7d93ae0cb28d4580160fa37289a6",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "5a3bce65d3a785b21f44277b601b2cd3da4317a6634c2f35bb9c03fd240dc835",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "csharpier",
+          "dotnet-sdk_10",
+          "netcoredbg",
+          "roslyn-ls"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; csharpier, dotnet-sdk_10, netcoredbg, roslyn-ls; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "csharpier, dotnet-sdk_10, netcoredbg, roslyn-ls"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

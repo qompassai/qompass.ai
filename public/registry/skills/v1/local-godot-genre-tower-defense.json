@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-godot-genre-tower-defense",
     "dir_name": "local-godot-genre-tower-defense",
     "home": "custom-skills",
     "description": "Tower-defense template for ardor and boudoir: waves as data, towers as small state machines with named targeting priorities (first, last, strongest, weakest, closest) ranked by path progress, projectile lead prediction, throttled target acquisition, pooled projectiles and enemies, mazing only with path-existence validation before placement, and an economy with interest and early-call bonuses that cannot death-spiral. Use when scaffolding a TD or lane-defense title or reviewing its wave/targeting design. Trigger keywords: tower defense, wave manager, targeting priority, path progress, mazing, lead prediction, early call, interest economy.",
-    "version": "ad82ff089b11",
-    "content_sha256": "ad82ff089b11c20918c472265011a2147583d865d2553db6a7a0bc7e2b0797e6",
+    "version": "9a8599063f40",
+    "content_sha256": "9a8599063f40c190e4784b3dd9af4ab3075c235c8185358f3ec016a0af437c50",
     "token_cost": {
       "body": 976,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "ad82ff089b11c20918c472265011a2147583d865d2553db6a7a0bc7e2b0797e6",
+        "version": "9a8599063f40c190e4784b3dd9af4ab3075c235c8185358f3ec016a0af437c50",
         "snapshot_date": "null"
       }
     ],
@@ -97,6 +97,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "4c43ee3e3d247b6405462a5d241ee2d8cceac977f111c2680f39fcb53c43b251",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

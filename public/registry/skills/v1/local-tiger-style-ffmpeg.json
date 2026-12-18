@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-ffmpeg",
     "dir_name": "local-tiger-style-ffmpeg",
     "home": "custom-skills",
     "description": "Drive ffmpeg/ffprobe media pipelines in the Owner's Tiger Style: safety-first standard where every conversion is a deterministic converter with declared contracts, ffprobe evidence before and after, explicit quality settings, and hashes recorded. Use when writing, regenerating, refactoring, or reviewing ffmpeg/ffprobe commands - especially study extractions (frame grids, contact sheets), GIF assembly from sprite strips, img2video finishing, and README media. Toolchain pairing: ffmpeg + ffprobe, wrapper scripts follow tiger-style-bash; no LSP, formatter, or DAP exists for ffmpeg command lines themselves. Covers converter contracts, determinism and its encoder limits, colour/range discipline, measurement honesty (scene/blackdetect thresholds stated with every claim), the audio silence rule, and half-adversarial testing. Trigger keywords: ffmpeg, ffprobe, transcode, frame extraction, contact sheet, palettegen, paletteuse, GIF assembly, loudnorm, blackdetect, stream copy, CRF, pix_fmt, converter contract.",
-    "version": "ced7c8cb8bb8",
-    "content_sha256": "ced7c8cb8bb8540d45fd7ebc555904943f351ced3f77668834417728e627b369",
+    "version": "20222fda7019",
+    "content_sha256": "20222fda7019fc7928392da53e605222e018ab6fb60ba682be90f45b810a3bd4",
     "token_cost": {
       "body": 2433,
       "references": 16440,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "ced7c8cb8bb8540d45fd7ebc555904943f351ced3f77668834417728e627b369",
+        "version": "20222fda7019fc7928392da53e605222e018ab6fb60ba682be90f45b810a3bd4",
         "snapshot_date": "null"
       }
     ],
@@ -104,6 +104,54 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "0387463b5d580c4df98f59ec2e7732958c98a9f7408e1bdece83d8cbbdac35d9",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bash",
+          "coreutils",
+          "ffmpeg",
+          "findutils",
+          "gawk",
+          "gnugrep",
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; bash, coreutils, ffmpeg, findutils, gawk, gnugrep, python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bash, coreutils, ffmpeg, findutils, gawk, gnugrep, python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-ffmpeg.gif",

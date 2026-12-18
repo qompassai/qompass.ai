@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-strict-clippy-burndown",
     "dir_name": "local-strict-clippy-burndown",
     "home": "custom-skills",
     "description": "Drive a Rust workspace to strict clippy green (`-D warnings`, all targets, all features) incrementally and reviewably — one full-workspace force-warn scan, a compact per-lint tracker, curative fixes by lint class, one lint per commit. Use when a workspace has accumulated clippy debt, when a repo's clippy gate is red or has named residual diagnostics, or when starting a new Rust workspace that should begin strict.",
-    "version": "081c158a7149",
-    "content_sha256": "081c158a7149160d42e76985c30709c1656e46411809c85e29df073479732d5e",
+    "version": "aca290e103f1",
+    "content_sha256": "aca290e103f12c7f6d980ddca6bd328427b5db2086a2a224dc9ea722cf97f495",
     "token_cost": {
       "body": 1871,
       "references": 1578,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "081c158a7149160d42e76985c30709c1656e46411809c85e29df073479732d5e",
+        "version": "aca290e103f12c7f6d980ddca6bd328427b5db2086a2a224dc9ea722cf97f495",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,63 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "c40115019de80092afe7ffbd963a02e5717aa2599f768938dd4afc42030eff43",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "clippy",
+          "coreutils",
+          "gcc",
+          "git",
+          "gnugrep",
+          "python3",
+          "rustc",
+          "rustfmt"
+        ],
+        "outside": {
+          "Rust nightly-2026-09-25": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-09-25, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, clippy, coreutils, gcc, git, gnugrep, python3, rustc, rustfmt; also needs Rust nightly-2026-09-25; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, clippy, coreutils, gcc, git, gnugrep, python3, rustc, rustfmt"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-09-25 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-09-25, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-strict-clippy-burndown.gif",

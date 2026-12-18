@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-signal-from-expert",
     "dir_name": "local-signal-from-expert",
     "home": "custom-skills",
     "description": "Diff the user's own corpus on a topic against a named expert's public work on the same topic: exact verbatim expert quotes with source links, the user's corresponding practice quoted from their own files, and at least one concrete named gap presented as an adopt, adapt, or reject decision item. Use when the user asks to compare their thinking, decisions, code, writing, or gate reports against an expert's published position, or says 'signal from expert', 'diff me against', or 'what would X say about my approach'. A run that finds no gap is a failed run, never a compliment.",
-    "version": "1ef705454a4c",
-    "content_sha256": "1ef705454a4ce7cdf6212477cd8d44486edfa65458cc5201ca5bc9aae3064660",
+    "version": "3d1bc6d90ff9",
+    "content_sha256": "3d1bc6d90ff93529deee1928fa17e7385ec680b6776966243448d6e56b7e98b6",
     "token_cost": {
       "body": 1783,
       "references": 1305,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "1ef705454a4ce7cdf6212477cd8d44486edfa65458cc5201ca5bc9aae3064660",
+        "version": "3d1bc6d90ff93529deee1928fa17e7385ec680b6776966243448d6e56b7e98b6",
         "snapshot_date": "null"
       }
     ],
@@ -104,6 +104,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "ae2e02ad8c9a4e7fa1a2d142a990817578e9de9377290a5ce9ca75f433488313",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

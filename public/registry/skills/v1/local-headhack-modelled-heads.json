@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-headhack-modelled-heads",
     "dir_name": "local-headhack-modelled-heads",
     "home": "custom-skills",
     "description": "HISTORICAL record skill: the retired headhack route — grafting a modelled donor head onto a Daz Genesis 8 body in Blender, fusing armatures with Fuse-Skeletons, and fixing face, jaw, and eye bones. The route is RETIRED: the standing route is parametric, and donor/statue material is measurement evidence only, never a registration target. Load this only for the history of why donor grafting was abandoned and the grafting failure modes it taught (stray donor bones, UV-name join failure, the priced correspondence choice, the crease hunt) — not to build a head. Trigger keywords: headhack history, modelled head route retired, donor head grafting, armature fusion, Fuse-Skeletons, why not donor heads.",
-    "version": "9fe295d2fa43",
-    "content_sha256": "9fe295d2fa4310f6ea3cecd5eeb07d0bcaf3609a21174b98e7cf16a98dedb180",
+    "version": "1f2f97c37576",
+    "content_sha256": "1f2f97c37576c190fa7d038ce1315f4c441e2b25c7dc748210afa8e5b475c32c",
     "token_cost": {
       "body": 2297,
       "references": 1643,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "9fe295d2fa4310f6ea3cecd5eeb07d0bcaf3609a21174b98e7cf16a98dedb180",
+        "version": "1f2f97c37576c190fa7d038ce1315f4c441e2b25c7dc748210afa8e5b475c32c",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "49991410eaf76280037db0faf835e94f248681d96d55fe15202ea987588f4381",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."

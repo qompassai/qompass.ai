@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-rust",
     "dir_name": "local-tiger-style-rust",
     "home": "custom-skills",
     "description": "Write or review Rust code in the Owner's Tiger Style: safety-first Rust standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing Rust — especially services, CLI tools, the phlow agent runtime, and Neovim helpers. See references/TIGER_STYLE_RUST.md for the full guide.",
-    "version": "c009f1b8f1b8",
-    "content_sha256": "c009f1b8f1b86e84462e074788c73b30ddaf8900c27b464a7f52052a104b1874",
+    "version": "cc220f2dc8f3",
+    "content_sha256": "cc220f2dc8f3fb262602360792d1da184b5f606e25e4d0b210878104d6d23b0f",
     "token_cost": {
       "body": 2389,
       "references": 9230,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "c009f1b8f1b86e84462e074788c73b30ddaf8900c27b464a7f52052a104b1874",
+        "version": "cc220f2dc8f3fb262602360792d1da184b5f606e25e4d0b210878104d6d23b0f",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,54 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "14f0d5332814303b7364fd391ff9ead840552475d1563c9eb39416a34b75c66b",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bacon",
+          "cargo",
+          "clippy",
+          "coreutils",
+          "gcc",
+          "rustc",
+          "rustfmt"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; bacon, cargo, clippy, coreutils, gcc, rustc, rustfmt; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bacon, cargo, clippy, coreutils, gcc, rustc, rustfmt"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-rust.gif",

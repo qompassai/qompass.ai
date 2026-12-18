@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mate-ladder",
     "dir_name": "local-mate-ladder",
     "home": "custom-skills",
     "description": "Govern the stepwise promotion of the MATE automation (primo focus registry + deterministic shadow scorer) toward a local-model digest that eventually owns the reading/watch role: stage gates D0-D4, the failure taxonomy F1-F5, promotion/demotion rules, and the remediation ladder (deterministic hooks first, then agent cards, then skills, retraining last). Use when assessing MATE shadow annotations, building or reviewing the local-model digest, responding to a mate-ladder-watch hook event, deciding a stage promotion/demotion, or routing a digest failure to its fix. Trigger keywords: MATE, shadow score, digest, graduation window, holder-inversion, stale break, focus registry.",
-    "version": "4523463711c0",
-    "content_sha256": "4523463711c02c8bfa7d3a7d11ff6e38130089fba0d4936d70b8dba148374e06",
+    "version": "ce050a7eb1e4",
+    "content_sha256": "ce050a7eb1e439b1d3f1427af21b99cd8f59a9c783c2728a7f7d74822435b987",
     "token_cost": {
       "body": 2718,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "4523463711c02c8bfa7d3a7d11ff6e38130089fba0d4936d70b8dba148374e06",
+        "version": "ce050a7eb1e439b1d3f1427af21b99cd8f59a9c783c2728a7f7d74822435b987",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "ae2255603c72dc248449a765b82ea62de9edcab2acb3f1a36a01ba1ddbd86ae4",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

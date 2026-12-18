@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-motion-grammar-census",
     "dir_name": "local-motion-grammar-census",
     "home": "custom-skills",
     "description": "Classify and census motion evidence with the typed motion grammar in motion-scene-core's `grammar` module (`motion-grammar/1`): held poses, steps (discrete ticks), continuous curves, expression vectors, whole-model swaps and runtime springs, with denominators and confidence preserved and no forced interpolation. Covers the channel classification rules and their tolerances, the census document, the spring-row admission independence law, and the spring-response comparison reading of record (Q-SECO, witnesses W1–W4) with its planted controls. Use when a lane must inventory what kinds of motion a corpus actually contains, emit the grammar rows the secondary-motion ladder consumes, reconcile held/step/continuous coverage across titles, or measure a chain's follower response. Trigger keywords: motion grammar, grammar census, held pose, step channel, discrete ticks, expression vector, whole-model swap, runtime spring census, seco_position, measure_response, motion-grammar/1.",
-    "version": "d3ae87368385",
-    "content_sha256": "d3ae87368385a407eae0d1943515439827ea637a864b49f05c743421a5919e97",
+    "version": "0244885d1c95",
+    "content_sha256": "0244885d1c9590851f2536a93669b4472bddcc92bcc878d2cf5dded9dc2edfa2",
     "token_cost": {
       "body": 1626,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "d3ae87368385a407eae0d1943515439827ea637a864b49f05c743421a5919e97",
+        "version": "0244885d1c9590851f2536a93669b4472bddcc92bcc878d2cf5dded9dc2edfa2",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b1f4afc5928dd40c455edd653c6316bb4d561806c8394ef93b21f7c45301723a",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation. No piece was made with the skill for this page."

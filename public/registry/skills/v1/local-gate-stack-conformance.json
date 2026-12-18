@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-gate-stack-conformance",
     "dir_name": "local-gate-stack-conformance",
     "home": "custom-skills",
     "description": "Prevent the registration-without-gates defect class: a member's job/finetune track registering outputs that were hashed but never artefact-scanned, with serving eligibility written as a constant or not computed at all, zero-gate jobs registering as eligible or bare, and a FAIL behavioural verdict registering with only a prose warning. Carries the four-leg audit procedure for censusing ANY member's registration paths against the Adapter gate stack, and the gate_stack_conformance Rust battery (named cases, fail-first proof obligation) that members adopt into their own suites. Use when auditing a member that registers artefacts, when a member gains a NEW track, or when accepting a registration-path change.",
-    "version": "3c1ad7d70cc1",
-    "content_sha256": "3c1ad7d70cc18c8f2fed72306a26bcf8fc789a37da8f0d3f033267eaddfac88f",
+    "version": "2392dee429af",
+    "content_sha256": "2392dee429afd9f6062d2072208927c50bfc0c42593216aac1e6092c4046d1b4",
     "token_cost": {
       "body": 2379,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "3c1ad7d70cc18c8f2fed72306a26bcf8fc789a37da8f0d3f033267eaddfac88f",
+        "version": "2392dee429afd9f6062d2072208927c50bfc0c42593216aac1e6092c4046d1b4",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,58 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "5c2869ac34692a0352b710a10bc889cb15a41da78f9e1c98931e580fffa5ee6c",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "ripgrep",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-10-30": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-10-30, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, ripgrep, rustc; also needs Rust nightly-2026-10-30; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, ripgrep, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-10-30 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-10-30, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

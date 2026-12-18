@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-constructed-adapter-toolbench",
     "dir_name": "local-constructed-adapter-toolbench",
     "home": "custom-skills",
     "description": "Build closed-form, zero-gradient adapters (the Qwen4 census's most reproducible artefact class): capture final hidden states from a locally served model, solve detector vectors by ridge regression and compose them with per-class token masks into an lm_head LoRA; extract contrast (CAA diff-of-means) probe vectors with a permuted-label null shipped inside the artefact; construct FP64 Woodbury null-space rank-1 updates that steer one behaviour while preserving a named set. Every artefact banks with its construction record and is admitted only through a rebuild gate that re-runs the construction byte-identically. Zero-dependency Rust CLI (catb). Use when a behaviour looks linearly readable from hidden states (language/script steering, refusal measurement, feature probing) and a training run would be heavier, less reproducible machinery than the effect needs. Refusal-class probes are measurement only — no removal-class artefact is built. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
-    "version": "f3e6e092458c",
-    "content_sha256": "f3e6e092458c21b686ca26ccc67717c8dfb87260d4856c513d07353ca7a9a42f",
+    "version": "aebad64f435c",
+    "content_sha256": "aebad64f435c2ad9504f70b9b62f5f4447b82a64ff053c8b8495beb9f770c0ff",
     "token_cost": {
       "body": 2141,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f3e6e092458c21b686ca26ccc67717c8dfb87260d4856c513d07353ca7a9a42f",
+        "version": "aebad64f435c2ad9504f70b9b62f5f4447b82a64ff053c8b8495beb9f770c0ff",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "8adf9f2efe3c5ab43a2606833ebc8044fec6774715ed1af92e9b4f4ffd356bee",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-10-30": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-10-30, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; also needs Rust nightly-2026-10-30; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-10-30 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-10-30, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Needs a GPU model run, and none was made for this page."

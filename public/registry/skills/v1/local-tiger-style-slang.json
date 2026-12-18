@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-slang",
     "dir_name": "local-tiger-style-slang",
     "home": "custom-skills",
     "description": "Write or review Slang shader code (the shader-slang language, .slang) in the Owner's Tiger Style: safety-first standard with explicit capability contracts, bounded GPU work, and target-verified compilation. Use when writing, regenerating, refactoring, reviewing, or debugging Slang shaders, shader libraries and slangc build steps - especially code that must also ship as GLSL/SPIR-V, HLSL, Metal, or WGSL. Toolchain pairing: slangd for LSP, clang-format for formatting, slangc for compilation; no DAP is configured for Slang - shader debugging is host-side and tool-specific. Covers capability declarations ([require]) as compile-checked contracts, entry-point and stage discipline, bounds-checked buffer access, derivative and wave-op determinism, autodiff (IDifferentiable) boundaries, __target_switch hygiene, and half-adversarial test splits (compile-matrix plus negative shaders). Trigger keywords: slangc, slangd, capability, [require], IDifferentiable, target_switch, SV_DispatchThreadID, numthreads.",
-    "version": "6073beb41942",
-    "content_sha256": "6073beb419422f35f8087854dbf8bdc80aca2f9de35ec9eb4954f2f852424611",
+    "version": "81bdd8d39f6e",
+    "content_sha256": "81bdd8d39f6eb9c69afa735cef21fe3421e86fd74afbf5174ba324c18383a582",
     "token_cost": {
       "body": 1560,
       "references": 6732,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "6073beb419422f35f8087854dbf8bdc80aca2f9de35ec9eb4954f2f852424611",
+        "version": "81bdd8d39f6eb9c69afa735cef21fe3421e86fd74afbf5174ba324c18383a582",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b66440b36cfd9d008296d052523a15d2b034549d5cee816997577391bee371fe",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "clang-tools",
+          "shader-slang"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; clang-tools, shader-slang; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "clang-tools, shader-slang"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

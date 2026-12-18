@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-skill-trust",
     "dir_name": "local-skill-trust",
     "home": "custom-skills",
     "description": "Record and use skill outcome evidence: verification-strength labels, maturity tiers with Wilson-interval trust, and outcome-ranked skill retrieval (D-1068, from the Zep Agent Skills adaptation pass). Use when finishing a task that used a skill (record the outcome), when choosing between candidate skills (re-rank by verified outcomes), when a learned skill is admitted or promoted (set its evidence block), or when auditing whether frontmatter maturity still matches the recorded evidence.",
-    "version": "e1b3582f22b2",
-    "content_sha256": "e1b3582f22b26a0bee589bd5d9d3d1ba52493d51b14c43d9be46cd360c384416",
+    "version": "084be6e6b373",
+    "content_sha256": "084be6e6b373f4f65c874211101b724bba8aeafc5fc5c815d53dcadbf940f086",
     "token_cost": {
       "body": 1629,
       "references": 8618,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e1b3582f22b26a0bee589bd5d9d3d1ba52493d51b14c43d9be46cd360c384416",
+        "version": "084be6e6b373f4f65c874211101b724bba8aeafc5fc5c815d53dcadbf940f086",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "3988f184d4abb92696b6b230ff8310107faef6ba1160fb5253f8c0be3f131c1c",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its script needs a file that isn't shipped with the skill or installed on the recording machine."

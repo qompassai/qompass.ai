@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-starlark",
     "dir_name": "local-tiger-style-starlark",
     "home": "custom-skills",
     "description": "Write or review Starlark (.bzl, BUILD, WORKSPACE, MODULE.bazel) in the Owner's Tiger Style: safety-first standard for a deterministic, hermetic configuration language - explicit load graphs, bounded evaluation, and fail-fast contracts. Use when writing, regenerating, refactoring, reviewing, or debugging Starlark - especially Bazel build logic, macros, and rules. Toolchain pairing: bzl and starlark language servers (both catalogued in Diver) for LSP, buildifier for formatting and linting; no DAP applies - Starlark is an evaluation language, not a debuggable process. Covers spec-vs-Bazel dialect discipline (32-bit ints, no floats, no recursion), frozen globals and load-time mutation rules, fail() as the only error channel, depset/provider layering as Bazel API (not language), deterministic evaluation, and half-adversarial tests (buildifier lint-clean plus starlark-rust eval smoke with negative cases). Trigger keywords: buildifier, bazel, depset, fail(), load(), frozen, MODULE.bazel, .bzl macro, hermetic.",
-    "version": "28b2b32edc42",
-    "content_sha256": "28b2b32edc4269d5dd1336b06c3fd8c66bb57284e006d8e624619d460f113815",
+    "version": "de7d393da15f",
+    "content_sha256": "de7d393da15f893815c5c67671f4420f36f7f586752337f271ceb4465e8ede62",
     "token_cost": {
       "body": 1413,
       "references": 9107,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "28b2b32edc4269d5dd1336b06c3fd8c66bb57284e006d8e624619d460f113815",
+        "version": "de7d393da15f893815c5c67671f4420f36f7f586752337f271ceb4465e8ede62",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b92bc08e87a3c2c2e873d60d6edbd0e066036f7bf56376065ffc3760a082c4d5",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bazel-buildtools",
+          "bazel_7",
+          "starlark-rust"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; bazel-buildtools, bazel_7, starlark-rust; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bazel-buildtools, bazel_7, starlark-rust"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

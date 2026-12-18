@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-weather-systems",
     "dir_name": "local-weather-systems",
     "home": "custom-skills",
     "description": "Treat weather as a deterministic state system, not a pile of effects: a frustum-anchored rain volume, a storm that is the same rain leaned and driven harder, lightning on its own light with thunder scheduled by distance, snow that blows into blizzards and settles into ground cover, wet ground as a ground-state consequence, and seamless looping ambience. Trigger when a scene needs clear, rain, storm, or snow as a named state a viewer or a title can turn — or when weather is being added as separate one-off effects that share nothing.",
-    "version": "750a4142564e",
-    "content_sha256": "750a4142564e36f3b5a6508c4f53c09bdac8372e70582aefea506178712e57f4",
+    "version": "b4e583bed7e6",
+    "content_sha256": "b4e583bed7e6fe1b9ea24c75d08eb6f7a3cc92c0f197fb5d0663030ed92716a1",
     "token_cost": {
       "body": 4105,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "750a4142564e36f3b5a6508c4f53c09bdac8372e70582aefea506178712e57f4",
+        "version": "b4e583bed7e6fe1b9ea24c75d08eb6f7a3cc92c0f197fb5d0663030ed92716a1",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "10ebcfa8f0e95807b703a505d0c2f0104a6155c470ce216dc68a78b7ae5cb824",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

@@ -521,6 +521,33 @@ fn SourceRows(source: Source) -> impl IntoView {
     }
 }
 
+/// The pinned shell the skill runs in, and whether it was checked.
+#[component]
+fn EnvironmentSection(rows: &'static [(&'static str, &'static str)]) -> impl IntoView {
+    view! {
+        <h2 id="environment">"Environment"</h2>
+        <figure class="bench mcp-facts">
+            <div class="bench-scroll">
+                <table class="bench-table skill-audit">
+                    <tbody>
+                        {rows
+                            .iter()
+                            .map(|&(label, value)| {
+                                view! {
+                                    <tr>
+                                        <td>{label}</td>
+                                        <td>{value}</td>
+                                    </tr>
+                                }
+                            })
+                            .collect_view()}
+                    </tbody>
+                </table>
+            </div>
+        </figure>
+    }
+}
+
 /// Where the skill came from, what was checked, and what was not.
 #[component]
 fn AuditSection(entry: &'static SkillEntry, profile: &'static SkillProfile) -> impl IntoView {
@@ -640,6 +667,7 @@ fn SkillPage(entry: &'static SkillEntry, card: &'static SkillCard, profile: &'st
                     }
                 })}
             <DemoSection profile=profile />
+            <EnvironmentSection rows=profile.environment />
             <AuditSection entry=entry profile=profile />
             <h2>"Get the record"</h2>
             <pre class="skill-get">

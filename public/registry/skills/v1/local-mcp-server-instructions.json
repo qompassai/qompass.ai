@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mcp-server-instructions",
     "dir_name": "local-mcp-server-instructions",
     "home": "custom-skills",
     "description": "Author and wire the MCP server `instructions` string on estate MCP servers: front-load the single most important rule into a self-sufficient first line of at most 250 chars, keep the whole string at or under the 2,048-char client truncation ceiling, plain prose for purpose and short imperative lines for rules, call rules paired with skip rules, embed the text with include_str! from src/instructions.md and set it in get_info, and ship the limits test (non-empty / total ≤2,048 / first line ≤250 / no nonexistent tool names). Use when wiring MCP instructions, drafting or redrafting a server's instructions string, fixing an over-limit or single-line instructions string, or reviewing a capability doc's §1 draft. Trigger keywords: MCP instructions, server instructions, get_info instructions, wire MCP instructions, instructions.md, include_str!, 2048 chars, first line 250, Context7, deferred server.",
-    "version": "01635940aa8f",
-    "content_sha256": "01635940aa8f216fdc6d6b02518b13255d4d5e218f6938881f01e7f518e87383",
+    "version": "f06855c39252",
+    "content_sha256": "f06855c392522de25c8b653011715b8a847912a713d12d53d35b12932fff6022",
     "token_cost": {
       "body": 2269,
       "references": 1991,
@@ -35,6 +35,10 @@
       {
         "version": "01635940aa8f216fdc6d6b02518b13255d4d5e218f6938881f01e7f518e87383",
         "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "f06855c392522de25c8b653011715b8a847912a713d12d53d35b12932fff6022",
+        "snapshot_date": "null"
       }
     ],
     "profile": {
@@ -97,6 +101,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "989bced1f04eee17b465178c774491b7d610aeea9e85b906ad8ec09d9a9db518",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run in full: it uses mcp-raw, which the skill does not name",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-mcp-server-instructions.gif",

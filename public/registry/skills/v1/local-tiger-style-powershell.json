@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-powershell",
     "dir_name": "local-tiger-style-powershell",
     "home": "custom-skills",
     "description": "Write or review PowerShell in the Owner's Tiger Style: safety-first PowerShell standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging PowerShell - especially Windows automation, build/release scripts, and cross-platform tooling for the light-show and phlow Windows targets. Toolchain pairing: PowerShell Editor Services for LSP, PSScriptAnalyzer for linting (zero findings), Invoke-Formatter for formatting, the PowerShell Editor Services debug adapter for DAP debugging. Covers contract-first design, strict mode with a Stop error contract, pipeline object discipline, null and unwrapping discipline, bounded jobs and parallel work, native-command exit discipline, and half-adversarial test splits. Trigger keywords: pwsh, Set-StrictMode, ErrorActionPreference, LASTEXITCODE, splatting, pipeline unwrapping, PSScriptAnalyzer, Pester, ShouldProcess. See references/TIGER_STYLE_POWERSHELL.md for the full guide.",
-    "version": "c4aa77f491d9",
-    "content_sha256": "c4aa77f491d9ec05d1fa37c1c5c3f900b9ada6472e5a26ac37b8c42371c7bffa",
+    "version": "f0fb4abea4ba",
+    "content_sha256": "f0fb4abea4ba8015ef3ce27a49b120bb13f0f0535ae33f93ff494e0e3c73ba78",
     "token_cost": {
       "body": 1988,
       "references": 12338,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "c4aa77f491d9ec05d1fa37c1c5c3f900b9ada6472e5a26ac37b8c42371c7bffa",
+        "version": "f0fb4abea4ba8015ef3ce27a49b120bb13f0f0535ae33f93ff494e0e3c73ba78",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "7721d641ea5b0c5486c2dbe6e88c530aa3a9f66243287e2d2ad17cd65687eb2d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "powershell",
+          "powershell-editor-services"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; powershell, powershell-editor-services; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "powershell, powershell-editor-services"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

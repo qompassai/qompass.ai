@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-threejs-game-pack",
     "dir_name": "local-threejs-game-pack",
     "home": "custom-skills",
     "description": "The organisation of a director-and-specialist game skill pack, re-expressed engine-neutrally for estate packs in ardor and Loaf: one director skill that owns scope, routing, and the consolidated verification pass; phase-named specialist skills loaded only when their phase begins; an evidence manifest that declares the captures a run must produce before any are taken; canvas-inspection QA that checks pixels, state hooks, and run identity rather than file existence; and a five-beat VFX choreography grammar with topology diversity and budget guardrails. Use when structuring a new estate skill pack for game production, or when a pack's QA needs declared, checkable evidence. Trigger keywords: skill pack structure, director skill, specialist routing, evidence manifest, canvas inspection, VFX choreography, five-beat effect.",
-    "version": "2b0da0d3eb9a",
-    "content_sha256": "2b0da0d3eb9afb72788f8165e94382400791ac6ee869f95f9d99aac859f71aac",
+    "version": "a2b510aafe77",
+    "content_sha256": "a2b510aafe773479340a324095539b81bbdbf85c5f0a4a8bfe0043f27033b390",
     "token_cost": {
       "body": 2400,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "2b0da0d3eb9afb72788f8165e94382400791ac6ee869f95f9d99aac859f71aac",
+        "version": "a2b510aafe773479340a324095539b81bbdbf85c5f0a4a8bfe0043f27033b390",
         "snapshot_date": "null"
       }
     ],
@@ -93,6 +93,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "6cea43a2051abe4d0ab4b947d13b489e4edda319c97d553585c25ce3efcebbe6",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

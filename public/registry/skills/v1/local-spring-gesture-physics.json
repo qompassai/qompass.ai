@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-spring-gesture-physics",
     "dir_name": "local-spring-gesture-physics",
     "home": "custom-skills",
     "description": "Spring and gesture physics for Slint UI surfaces: which primitive to use for drags, sheets, swipes, and dismissals — damping-ratio/response springs, velocity handoff, momentum projection to snap points, and rubber-banding — with the parameter values Apple ships and the failure modes that make gestures feel wrong. Use when building or fixing anything a user drags, flings, or dismisses in torogao-mobile, MoonDeep mobile, the rig editor, or any Slint surface, or when a gesture trails the finger, jumps on release, or can't be caught mid-animation.",
-    "version": "94387b025a28",
-    "content_sha256": "94387b025a2898803b6245f5d4be5826347d033e48350314855cabbb511c9d92",
+    "version": "99c02959f3e4",
+    "content_sha256": "99c02959f3e4773dfd454c064e1182e3063ae170257e6002fdb40727ec0f2476",
     "token_cost": {
       "body": 1870,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "94387b025a2898803b6245f5d4be5826347d033e48350314855cabbb511c9d92",
+        "version": "99c02959f3e4773dfd454c064e1182e3063ae170257e6002fdb40727ec0f2476",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "877402fcc4df448f74ed774b1bba364640b78d0ccc9a29af36031edd33edfac3",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mcp-tool-annotations",
     "dir_name": "local-mcp-tool-annotations",
     "home": "custom-skills",
     "description": "Profile and cure MCP tool annotations on estate MCP servers: the four hints (readOnlyHint, destructiveHint, idempotentHint, openWorldHint) with their spec meanings and defaults when omitted (readOnly false, destructive true, idempotent false, openWorld true — so an unannotated pure read presents as a destructive open-world write), deriving each tool's true profile from its handler (filesystem writes and overwrites, network reach, repeat-call effects), the fleet failure shapes (blanket write profiles marking deletes non-destructive, posture formulas whose idempotent rule degenerates, read-only tools that write), and the standing caveat that annotations are hints, never guarantees. Use when annotating MCP tools, auditing or curing a server's annotation profile, writing a capability doc's §3 table, or reviewing tools/list annotation output. Trigger keywords: annotate MCP tools, tool annotations, readOnlyHint, destructiveHint, idempotentHint, openWorldHint, ToolAnnotations, annotation profile, spec defaults.",
-    "version": "093b769a7349",
-    "content_sha256": "093b769a7349195e29c47204a56a4225edc98d90b4f5941eb38fe1ec61629040",
+    "version": "737e4eac875b",
+    "content_sha256": "737e4eac875b5574be2051f0538153441eb74c8c32fb5dd3cbca546f9052b890",
     "token_cost": {
       "body": 2913,
       "references": 1304,
@@ -35,6 +35,10 @@
       {
         "version": "093b769a7349195e29c47204a56a4225edc98d90b4f5941eb38fe1ec61629040",
         "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "737e4eac875b5574be2051f0538153441eb74c8c32fb5dd3cbca546f9052b890",
+        "snapshot_date": "null"
       }
     ],
     "profile": {
@@ -102,6 +106,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e92515c0e44f624af0f69751db9ece360b81395cde4afc5303e98633a622a215",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run in full: it uses mcp-raw, which the skill does not name",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-mcp-tool-annotations.gif",

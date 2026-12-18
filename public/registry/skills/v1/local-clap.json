@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-clap",
     "dir_name": "local-clap",
     "home": "custom-skills",
     "description": "Work on clap 4.6.10 command-line interfaces in the estate shape: every CLI follows the core/surface split — a framework-free core crate holding the domain service, and a surface crate that alone depends on clap, pins clap at =4.6.10 with the derive feature, defines the CLI with the documented derive API (Parser struct, Subcommand enum), delegates every operation to the core, and is exercised headlessly in-process through CommandFactory's debug_assert() checks and Parser::try_parse_from argument vectors. Covers the derive API surface, the Error/ErrorKind model, the feature graph, and the checked procedures for creating a CLI tool from the ardor scaffold / wannier cell, adding a subcommand, and upgrading the pinned version. Use when writing or reviewing a Rust CLI, a clap Parser/Subcommand definition, or a command-line tool for any estate project. Trigger keywords: clap, derive, Parser, Subcommand, try_parse_from, debug_assert, CLI tool, command line.",
-    "version": "472ec99a1618",
-    "content_sha256": "472ec99a1618de8e69172dc3b5183ee2d089d35f5fec4a16a307c930b6f6c296",
+    "version": "147cee27395c",
+    "content_sha256": "147cee27395c0082b9d76b1b868f9eb927a84023fff47d24f31da5ffb7ef15a7",
     "token_cost": {
       "body": 2050,
       "references": 2082,
@@ -35,6 +35,10 @@
       {
         "version": "472ec99a1618de8e69172dc3b5183ee2d089d35f5fec4a16a307c930b6f6c296",
         "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "147cee27395c0082b9d76b1b868f9eb927a84023fff47d24f31da5ffb7ef15a7",
+        "snapshot_date": "null"
       }
     ],
     "profile": {
@@ -97,6 +101,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "c990142dae74b2b258c9c7a2e480ede6222ef74087339edac0bf046f68fe64d9",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-09-25": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-09-25, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; also needs Rust nightly-2026-09-25; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-09-25 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-09-25, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-clap.gif",

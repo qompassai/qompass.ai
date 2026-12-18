@@ -62,6 +62,10 @@
    "name": "3D and mesh pipelines",
    "description": "Scans, images and video turned into meshes, plus repair and sculpting."
   },
+  "nix-flakes": {
+   "name": "Nix and flakes",
+   "description": "Pinned environments, flake inputs and lock files."
+  },
   "process-craft": {
    "name": "Process and craft",
    "description": "Planning, review, teaching, memory and writing skills."
@@ -192,6 +196,11 @@
    "primary": "animation-production",
    "secondary": [],
    "source": "taxonomy"
+  },
+  "local-animation-authoring": {
+   "primary": "animation-production",
+   "secondary": [],
+   "source": "registry"
   },
   "local-art-direction-loop": {
    "primary": "media-generation",
@@ -345,6 +354,13 @@
    ],
    "source": "registry"
   },
+  "local-cross-target-build": {
+   "primary": "publishing-release",
+   "secondary": [
+    "game-engines-makers"
+   ],
+   "source": "registry"
+  },
   "local-cubism-inochi2d-authoring": {
    "primary": "character-art-rigging",
    "secondary": [
@@ -491,6 +507,11 @@
    "secondary": [],
    "source": "taxonomy"
   },
+  "local-fathom-packed-metadata": {
+   "primary": "fathom-re",
+   "secondary": [],
+   "source": "registry"
+  },
   "local-fdroid-publish": {
    "primary": "publishing-release",
    "secondary": [],
@@ -528,6 +549,13 @@
   "local-first-weeks-verification": {
    "primary": "security-crypto",
    "secondary": [],
+   "source": "registry"
+  },
+  "local-flake-input-bumps": {
+   "primary": "nix-flakes",
+   "secondary": [
+    "systems-admin"
+   ],
    "source": "registry"
   },
   "local-flow-agent": {
@@ -631,6 +659,13 @@
   "local-godot-performance-optimization": {
    "primary": "game-engines-makers",
    "secondary": [],
+   "source": "registry"
+  },
+  "local-godot-pipeline": {
+   "primary": "game-engines-makers",
+   "secondary": [
+    "fathom-re"
+   ],
    "source": "registry"
   },
   "local-godot-resource-data-patterns": {
@@ -1671,7 +1706,9 @@
   },
   "local-tiger-style-nix": {
    "primary": "tiger-style-languages",
-   "secondary": [],
+   "secondary": [
+    "nix-flakes"
+   ],
    "source": "taxonomy"
   },
   "local-tiger-style-odin": {

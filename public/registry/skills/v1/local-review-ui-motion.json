@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-review-ui-motion",
     "dir_name": "local-review-ui-motion",
     "home": "custom-skills",
     "description": "Block/Approve gate for application-UI motion in Slint: review .slint diffs (menus, panels, sheets, toasts, drawers, in torogao apps, MoonDeep mobile, the rig editor, the desktop workbench) against ten motion standards with exact Slint values — frequency gate (never animate keyboard-initiated actions), sub-300ms duration budgets, strong ease-out cubic-bezier tokens, no ease-in on UI, no transform-scale from 0%, trigger-anchored transform-origin, interruptible animate blocks over Timer loops, render-only properties, reduced-motion honoured, OE-1b flicker safety. Also judges realised-motion evidence when supplied: frame-burst contact sheets compared against the motion the diff declares (realised duration, dropped frames, drift tails, luminance swings). Trigger when the Owner asks to review UI animation, check a Slint transition or easing, gate motion in an app screen, or audit durations in a diff. NOT character animation — that is local-animate-a-character; NOT animated text — that is local-kinetic-ui.",
-    "version": "960d5eae2271",
-    "content_sha256": "960d5eae22714a718368e7e690bcbcceda04c0fb3e3c4d4625776ce31be3ff1c",
+    "version": "e0d22ec152f6",
+    "content_sha256": "e0d22ec152f6cac1331b12563b690e7d57c138dbd5207af0cf3a93ff1ceb0389",
     "token_cost": {
       "body": 4874,
       "references": 6765,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "960d5eae22714a718368e7e690bcbcceda04c0fb3e3c4d4625776ce31be3ff1c",
+        "version": "e0d22ec152f6cac1331b12563b690e7d57c138dbd5207af0cf3a93ff1ceb0389",
         "snapshot_date": "null"
       }
     ],
@@ -105,6 +105,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "900d7fca045f38f7d17058347c18647944c7e3706d5113d0a832dbade7583570",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

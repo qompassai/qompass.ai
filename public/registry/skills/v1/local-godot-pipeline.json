@@ -1,0 +1,155 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "null",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
+  },
+  "entry": {
+    "name": "local-godot-pipeline",
+    "dir_name": "local-godot-pipeline",
+    "home": "custom-skills",
+    "description": "Run a Godot title through the estate pipeline: re-home census and inventory gates, PCK extraction, GST2 texture transcode to PNG via fathom decode_godot_textures under a seat config, the res://-path remap index, the three-target skeleton battery (Linux + Windows PE32+ + Android aarch64) with the freshness-no-op trap named, and the callable form of every step via the gantry MCP tools (pipeline_census, pipeline_transcode_textures, pipeline_skeleton_build, pipeline_inventory_validate). Proven end-to-end on Modification App 0.12.3 (6,999/6,999 textures, battery 9/9, checker --full CLEAN). Use when a Godot title enters the one-game-at-a-time pipeline, when a rung needs re-running, or when wiring a title's extraction outputs into its clean-room build. Trigger keywords: godot pipeline, GST2, ctex, scaledtex, decode_godot_textures, re-home, skeleton battery, remap index, check_game_home.",
+    "version": "cd22adb9eac4",
+    "content_sha256": "cd22adb9eac4a4e0e460bff83f47f6c0acc8aa552b25abc20b9cda7d9e95b4d2",
+    "token_cost": {
+      "body": 1014,
+      "references": 0,
+      "total": 1014
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "modapp-skills-mcp-20261217",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "cd22adb9eac4a4e0e460bff83f47f6c0acc8aa552b25abc20b9cda7d9e95b4d2",
+        "snapshot_date": "null"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "game-engines-makers",
+        "secondary": [
+          "fathom-re"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Shape of the run. One title at a time, in rung order: census → extraction → texture transcode → game-logic reimplementation → scene runtime → behavioural parity → removal…",
+          "Census before anything",
+          "Texture transcode (GST2 → PNG)",
+          "The three-target skeleton battery",
+          "Inventory validation",
+          "Failure classes (named in advance)"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "757408e00ee73b841212be400e49156daf4220b7da81dce62ae3c4e232e0d785",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 4,
+          "fail": 4,
+          "skip": 3,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "c2c7c189f2d03b26fe7a84e316dfdd5b2a8fee77372cea1a880e8a56938418df",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "rustup": "downloads its own toolchains, which the lock cannot pin",
+          "the fathom server": "an estate server, installed on this estate only",
+          "the gantry server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs rustup, the fathom server, the gantry server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs rustup, the fathom server, the gantry server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "rustup (downloads its own toolchains, which the lock cannot pin); the fathom server (an estate server, installed on this estate only); the gantry server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs rustup, the fathom server, the gantry server, which the flake does not supply."
+          ]
+        ]
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

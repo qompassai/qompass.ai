@@ -171,6 +171,26 @@ test('a page shows the source audit on record, or says there is none', async () 
     expect(html.match(row)?.[1], name).toBe(audits[name]?.summary ?? 'None on record');
   }
   for (const [name, a] of Object.entries(audits)) {
-    expect(a.sources.length > 0, name).toBe(a.verdict === 'CLEAN');
+    expect(a.sources.length > 0, name).toBe(a.verdict !== 'NO-SOURCE');
   }
+});
+
+test('every page renders the environment on record, verified only with a flake', async () => {
+  const { pin, environments } = read('registry/skill-environments.json') as {
+    pin: { rev: string };
+    environments: Record<string, { flake: boolean; nixpkgs_rev?: string; state: string; reason?: string }>;
+  };
+  expect(Object.keys(environments).sort()).toEqual([...names].sort());
+  const llms = readFileSync(join(ROOT, 'public/llms.txt'), 'utf8');
+  for (const name of names) {
+    const env = environments[name];
+    const html = page(`solutions/skills/${name}`).replaceAll('<!>', '').replaceAll('<!---->', '');
+    const block = html.match(/<h2 id="environment">Environment<\/h2>(.*?)<\/table>/s)?.[1] ?? '';
+    expect(block.includes('<td>Nix flake</td><td>Yes</td>'), name).toBe(env.flake);
+    expect(block.includes(pin.rev), name).toBe(env.flake);
+    expect(/<td>Checked<\/td><td>Verified /.test(block), name).toBe(env.state === 'verified');
+    if (env.state === 'verified') expect(env.flake, name).toBe(true);
+    else expect(env.reason, name).toBeTruthy();
+  }
+  expect(llms.match(/^ {2}- Environment: /gm)?.length).toBe(names.length);
 });

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-pratique",
     "dir_name": "local-pratique",
     "home": "custom-skills",
     "description": "Census-first skill for pratique, the estate MCP server with the thinnest record in the fleet: landed 2026-10-28 at qompassai/pratique main ffca6c9, version 0.2.0, tools/list 2,607 chars at census — and no primo mirror exists. Use when pratique is named, when its surface must be established before any use, or when closing its census gap. Trigger keywords: pratique, ffca6c9, census gap, no primo mirror.",
-    "version": "a7220b2a3d17",
-    "content_sha256": "a7220b2a3d1791b9e95ff0227967453a1b9eea45e25df17df3c71de2a2f81f6e",
+    "version": "c007a20ace73",
+    "content_sha256": "c007a20ace73125187d06df15382fbba790beb2380d32d750c28e7ab53b0c53e",
     "token_cost": {
       "body": 468,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "a7220b2a3d1791b9e95ff0227967453a1b9eea45e25df17df3c71de2a2f81f6e",
+        "version": "c007a20ace73125187d06df15382fbba790beb2380d32d750c28e7ab53b0c53e",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "037591fb42bf10ee3055132e5588e3f3e38a3db02d6c68816f2db7d0ad118887",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "the pratique server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the pratique server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs the pratique server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "the pratique server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the pratique server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its server gave no output in the recording sandbox."

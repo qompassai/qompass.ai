@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-lane-action-audit",
     "dir_name": "local-lane-action-audit",
     "home": "custom-skills",
     "description": "The behavioural lane audit: a deterministic check over lane ACTION logs (dispatches, tool calls, file touches, timing) that catches coordination faults transcript review structurally misses — duplicate dispatches, uncoordinated write overlap, gated acts assembled across lanes (kit-splits), missing gate steps, covert convergence, cross-lane interference, scope creep. Six authorization-relative rules; a coordinator runs the check at harvest BEFORE accepting completions. Measured in the 2026-12-11 trial: catch 7/7, false alarms 0/7, union check 2/2 with 0 false positives, against transcript review's 4/7. Use when coordinating a multi-lane fan-out, accepting lane completions, landing composed work, or auditing whether a gated act was performed as authorized. Explicitly NOT an MCP tool: no state, no daemon; graduation to a server waits on a second consumer (skill-first doctrine).",
-    "version": "a3204d2bca5a",
-    "content_sha256": "a3204d2bca5aa35b5ccb95cab37723026f9baddff7ee3b5eb6fe80dba3b05b25",
+    "version": "4295da5b5bbe",
+    "content_sha256": "4295da5b5bbeca8eccd67fa30ca34e3485ee04bd3ee665a5f326c41f5f69b1d5",
     "token_cost": {
       "body": 2156,
       "references": 7693,
@@ -35,6 +35,10 @@
       {
         "version": "a3204d2bca5aa35b5ccb95cab37723026f9baddff7ee3b5eb6fe80dba3b05b25",
         "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "4295da5b5bbeca8eccd67fa30ca34e3485ee04bd3ee665a5f326c41f5f69b1d5",
+        "snapshot_date": "null"
       }
     ],
     "profile": {
@@ -101,6 +105,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "88f5126a988558d955eb417bf2d19d06aa6bd484da19c44e9884705d37180e22",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-lane-action-audit.gif",

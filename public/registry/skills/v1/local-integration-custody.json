@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-integration-custody",
     "dir_name": "local-integration-custody",
     "home": "custom-skills",
     "description": "Custody third-party API integrations as standing credentials with a blast radius: inventory each integration, answer the five custody questions (what connects, what credential, what scope, where secrets live, who can revoke and how fast), apply business-associate analysis, and run per-integration baselines for QuickBooks Online (coarse OAuth scope, refresh-token custody), Online Check Writer (dual control over money movement), and Expensify (shared partner secret). Use when onboarding, auditing, or revoking a SaaS integration. Companion to bacchetta curriculum Module 07.",
-    "version": "ec6d11a56a02",
-    "content_sha256": "ec6d11a56a02daf0fc53a901f3b8d44f5620ac22ed438d71429776059092184e",
+    "version": "69d1d6177bfe",
+    "content_sha256": "69d1d6177bfeb738461e50257af313666812f10e42f04f7160a012ca5a18a853",
     "token_cost": {
       "body": 1165,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "ec6d11a56a02daf0fc53a901f3b8d44f5620ac22ed438d71429776059092184e",
+        "version": "69d1d6177bfeb738461e50257af313666812f10e42f04f7160a012ca5a18a853",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "80294ae371e391e4364cdaf000f67bf4dc597affb321d9b7355f175fa681b210",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."

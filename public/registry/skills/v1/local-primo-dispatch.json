@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-primo-dispatch",
     "dir_name": "local-primo-dispatch",
     "home": "custom-skills",
     "description": "Dispatch one primo Claude worker at a time with preflight uptake, phase signalling, drift checks and checkpoint handover so chained build work does not die silently or burn the session limit.",
-    "version": "90cd2e4288ff",
-    "content_sha256": "90cd2e4288ff79ad28d4e0ea3e17b400115d5005f09d3d7850cdfcebafa57dd8",
+    "version": "3e7899ee7e21",
+    "content_sha256": "3e7899ee7e218d19d96327b74a1aa860df7f5fabc91d11e0aeb1d8409cb09ed5",
     "token_cost": {
       "body": 3618,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "90cd2e4288ff79ad28d4e0ea3e17b400115d5005f09d3d7850cdfcebafa57dd8",
+        "version": "3e7899ee7e218d19d96327b74a1aa860df7f5fabc91d11e0aeb1d8409cb09ed5",
         "snapshot_date": "null"
       }
     ],
@@ -108,6 +108,56 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "eb4d3d4c1baaf9eb6216a4fb5ee0b02665c322d913b1e74daa2ad596d70c79b2",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bash",
+          "cargo",
+          "clippy",
+          "gcc",
+          "ruff",
+          "rustc",
+          "rustfmt",
+          "shellcheck",
+          "shfmt"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; bash, cargo, clippy, gcc, ruff, rustc, rustfmt, shellcheck, shfmt; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bash, cargo, clippy, gcc, ruff, rustc, rustfmt, shellcheck, shfmt"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-wgsl",
     "dir_name": "local-tiger-style-wgsl",
     "home": "custom-skills",
     "description": "Write or review WGSL shaders in the Owner's Tiger Style: safety-first shader standard with explicit contracts, backend portability (Vulkan/Metal/D3D12/GLES3), uniform alignment discipline, and Bevy integration. Use when writing, regenerating, refactoring, or reviewing WGSL — especially Bevy custom materials, visual effects, and shader portability work. See references/TIGER_STYLE_WGSL.md for the full guide.",
-    "version": "03dd9bab3699",
-    "content_sha256": "03dd9bab36992274d9c0c2316dbcbc9e343a095168d557a9679420763d388b87",
+    "version": "d141191d011e",
+    "content_sha256": "d141191d011e4032a74591707abe2b52719fe0f037fbbdf5a825943a141f0798",
     "token_cost": {
       "body": 955,
       "references": 4347,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "03dd9bab36992274d9c0c2316dbcbc9e343a095168d557a9679420763d388b87",
+        "version": "d141191d011e4032a74591707abe2b52719fe0f037fbbdf5a825943a141f0798",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,55 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "34e3e9851d64f9a6733443db46c80728ed0a0541e25fb0d0eca2538822c097aa",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "gnugrep"
+        ],
+        "outside": {
+          "naga": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs naga, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; gnugrep; also needs naga; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "gnugrep"
+          ],
+          [
+            "Needs from the machine",
+            "naga (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs naga, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

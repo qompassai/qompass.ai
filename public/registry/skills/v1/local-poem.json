@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-poem",
     "dir_name": "local-poem",
     "home": "custom-skills",
     "description": "Work on Poem 3.1.12 web services in the estate shape: every Poem surface follows the core/surface split — a framework-free core crate (domain model, validated in-memory store, typed errors, serde DTOs) and a surface crate that alone depends on Poem, pins poem at =3.1.12, assembles one Route table, shares state through Data + EndpointExt::data, maps core errors to HTTP statuses at the handler boundary, and exercises its routes headlessly through poem::test::TestClient (feature \"test\"). Covers the handler / extractor / routing model, the error model, the documented test route, and the checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Poem service, a #[handler] function, a Route table, or a Rust web-service backend. Trigger keywords: poem, #[handler], Route, TestClient, extractor, web-service, poem-web-service.",
-    "version": "f4cff420cfa7",
-    "content_sha256": "f4cff420cfa7e71464b954fd17415095c39fc305b826526be64067a063016306",
+    "version": "89bb0fcbda7d",
+    "content_sha256": "89bb0fcbda7d7f6b57af59a19a86000bee465429762e0e72f7b962ec9cdf7317",
     "token_cost": {
       "body": 2424,
       "references": 2341,
@@ -35,6 +35,10 @@
       {
         "version": "f4cff420cfa7e71464b954fd17415095c39fc305b826526be64067a063016306",
         "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "89bb0fcbda7d7f6b57af59a19a86000bee465429762e0e72f7b962ec9cdf7317",
+        "snapshot_date": "null"
       }
     ],
     "profile": {
@@ -97,6 +101,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "880ab5f5b9c0a557c6fc1d1ac7608313bd5b942f41e9b40bc26b99479f7aa7b0",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-09-25": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-09-25, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; also needs Rust nightly-2026-09-25; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-09-25 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-09-25, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."

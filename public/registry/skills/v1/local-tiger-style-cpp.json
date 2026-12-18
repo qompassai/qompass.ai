@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-cpp",
     "dir_name": "local-tiger-style-cpp",
     "home": "custom-skills",
     "description": "Write or review C++ code in the Owner's Tiger Style: safety-first C++ standard with explicit contracts, assertions, bounded work, and disciplined RAII ownership. Use when writing, regenerating, refactoring, reviewing, or debugging C++ - especially C++23 with std::expected, services, and performance-sensitive libraries. Toolchain pairing: clangd for LSP (diagnostics, completions, code actions), clang-format for formatting, clang-tidy for static analysis (cppcoreguidelines-*, bugprone-*, cert-*, clang-analyzer-* checks, including the Clang Static Analyzer checks), lldb-dap for DAP debugging. Covers contract-first design, error handling via std::expected, no exceptions across boundaries, bounded containers, and half-adversarial test splits. Trigger keywords: RAII, move semantics, std::expected, exception safety, templates, data race, C++23. See references/TIGER_STYLE_CPP.md for the full guide.",
-    "version": "3146497341f4",
-    "content_sha256": "3146497341f4e1975a71d054f51c613c8cf2e1709bfdcc8c4977a056ff750872",
+    "version": "69f55f67b2f9",
+    "content_sha256": "69f55f67b2f9496d98d46d6d283a648f6744bdbb72f0ebcb373c19d669e1b728",
     "token_cost": {
       "body": 1550,
       "references": 9239,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "3146497341f4e1975a71d054f51c613c8cf2e1709bfdcc8c4977a056ff750872",
+        "version": "69f55f67b2f9496d98d46d6d283a648f6744bdbb72f0ebcb373c19d669e1b728",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "c67a68987a3ffecae45a2cb358401268e68039d095d2fb9350ebb04c68cde798",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "clang-tools",
+          "coreutils",
+          "gcc",
+          "lldb"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; clang-tools, coreutils, gcc, lldb; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "clang-tools, coreutils, gcc, lldb"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-cpp.gif",

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-soql",
     "dir_name": "local-tiger-style-soql",
     "home": "custom-skills",
     "description": "Write or review SOQL queries in the Owner's Tiger Style: safety-first Salesforce Object Query Language standard with declared result contracts, bounded rows, and disciplined bind-variable use. Use when writing, regenerating, refactoring, reviewing, or debugging SOQL - in Apex classes, dynamic queries, .soql files, or sf CLI scripts. Toolchain pairing: no standalone SOQL server exists in the estate - statement completion lives inside apex_ls (the Apex language server), and queries execute through the sf CLI and the org APIs. Covers contract-first query design (projection, cardinality, ordering), governor-limit budgets, selectivity and the Query Plan tool, SOQL injection defence, USER_MODE/SYSTEM_MODE discipline, relationship traversal, and half-adversarial test splits. Trigger keywords: SOQL injection, governor limits, selective query, dynamic SOQL, bind variable, relationship query, aggregate query, keyset pagination, USER_MODE.",
-    "version": "38f9d9fe2c67",
-    "content_sha256": "38f9d9fe2c6747505a054d041fc764a6eae429abaf6c47c1c6cad58928bb2301",
+    "version": "7121514eb006",
+    "content_sha256": "7121514eb006ba9667093046ae3e371f520c1097bbd56cc2c9e6ef03bfbb9b8f",
     "token_cost": {
       "body": 1698,
       "references": 15586,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "38f9d9fe2c6747505a054d041fc764a6eae429abaf6c47c1c6cad58928bb2301",
+        "version": "7121514eb006ba9667093046ae3e371f520c1097bbd56cc2c9e6ef03bfbb9b8f",
         "snapshot_date": "null"
       }
     ],
@@ -108,6 +108,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "33794b36dda9e6ea19a26408827b3bffe994618fbd4c10d8dea2ee62bbfd4209",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "sf": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs sf, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs sf; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "sf (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs sf, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Needs a Salesforce org and a signed-in account. None was used for this page."

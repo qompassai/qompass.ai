@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-vfx-fire",
     "dir_name": "local-vfx-fire",
     "home": "custom-skills",
     "description": "Fire and smoke as one visual language for 3D skill effects: ray-marched flame volumes whose turbulence rises with buoyancy instead of scrolling, a temperature field that drives colour, occlusion and soot, smoke lit only by the fire that made it, embers cooling on a curl field, and a world-space heat map the ground remembers. Trigger when authoring fireballs, flame walls, fire whirls, burning ground, wildfire fronts, smoke columns or smouldering aftermath for an estate title.",
-    "version": "dcdc05e5fb9f",
-    "content_sha256": "dcdc05e5fb9f197761645356f2ebd057e8e373349f67187694d0a42cf22d8482",
+    "version": "f203624b8961",
+    "content_sha256": "f203624b8961df3e1fea1d30e23b0ae72f145eb78bf2a125a90bd8ed7a561dbd",
     "token_cost": {
       "body": 1599,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "dcdc05e5fb9f197761645356f2ebd057e8e373349f67187694d0a42cf22d8482",
+        "version": "f203624b8961df3e1fea1d30e23b0ae72f145eb78bf2a125a90bd8ed7a561dbd",
         "snapshot_date": "null"
       }
     ],
@@ -92,6 +92,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "37e2c13f9498397fab188e4988305a21d8a4fe891282623321cfe941870a52d0",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-studio-create-stories",
     "dir_name": "local-studio-create-stories",
     "home": "custom-skills",
     "description": "Break one epic into stories sized for a single bounded work session, each with explicit artifacts-in, artifacts-out, acceptance criteria, the role seat that will do the work, its domain grant, and its gate references. Use when an epic has passed epic-readiness and the Owner asks to \"write the stories\", plan the next sprint, or prepare work for local-studio-dev-story. Do NOT use to break down an epic that has not passed epic-readiness, and do not execute the stories here — execution is local-studio-dev-story.",
-    "version": "c61f32bb9f35",
-    "content_sha256": "c61f32bb9f35cd7b9e618fc71516b425d9516bc79c9203e49df6344c1ec4db75",
+    "version": "222f4e1126c1",
+    "content_sha256": "222f4e1126c1d34e3f06f472a94b57292b32e368160d49d56a1e48ac3d24a0a8",
     "token_cost": {
       "body": 1000,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "c61f32bb9f35cd7b9e618fc71516b425d9516bc79c9203e49df6344c1ec4db75",
+        "version": "222f4e1126c1d34e3f06f472a94b57292b32e368160d49d56a1e48ac3d24a0a8",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "c05b08b755ddac4ce08cee6bf770433c4afb541f7112702af8337378ac7da927",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

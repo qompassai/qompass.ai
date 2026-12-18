@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-scan-wrap",
     "dir_name": "local-scan-wrap",
     "home": "custom-skills",
     "description": "Carry a scanned subject into the estate's standard topology: local photogrammetry (Meshroom/AliceVision) from a photo set, then non-rigid wrapping of a factory standard-topology basemesh onto the scan (NICP with Laplacian-smoothed displacement field, shape-key field transfer), so the result keeps the basemesh's topology, UVs, weights, rig and expression panel while taking its form from the scan. Use when the Owner asks to scan-wrap a subject, fit a basemesh to a scan, build a digital double, or evaluate the MetaHuman/Wrap route locally. Local/free only; MetaHuman itself is grammar study, never a dependency (its licence bars AI training and it cannot carry estate titles).",
-    "version": "5bdee1c6dbe4",
-    "content_sha256": "5bdee1c6dbe484c4dc2b5afbd7a4cf82303b2b7201367030ef1970bbbfe1a018",
+    "version": "f97b8ba9cbd2",
+    "content_sha256": "f97b8ba9cbd2cf1049abfd1288cd3a672d21bf4cb6f73cd50686d658691b8490",
     "token_cost": {
       "body": 1478,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "5bdee1c6dbe484c4dc2b5afbd7a4cf82303b2b7201367030ef1970bbbfe1a018",
+        "version": "f97b8ba9cbd2cf1049abfd1288cd3a672d21bf4cb6f73cd50686d658691b8490",
         "snapshot_date": "null"
       }
     ],
@@ -105,6 +105,52 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "3765231122a19c8d50e98586996e6437c9c439fd0273886e31a6f9e611093c16",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bash",
+          "blender",
+          "coreutils",
+          "python3",
+          "numpy"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; bash, blender, coreutils, python3, numpy; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bash, blender, coreutils, python3, numpy"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."

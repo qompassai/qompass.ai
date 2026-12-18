@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-visualforce",
     "dir_name": "local-tiger-style-visualforce",
     "home": "custom-skills",
     "description": "Write or review Visualforce in the Owner's Tiger Style: safety-first Visualforce standard with explicit page contracts, a budgeted view state, and disciplined output encoding. Use when writing, regenerating, refactoring, reviewing, or debugging Visualforce pages, components, and email templates - especially pages exposed to guest users, PDF output, and pages coexisting with Lightning. Toolchain pairing: the Salesforce CLI (sf) for deploy and test, Salesforce Code Analyzer (PMD carries the VfUnescapeEl and VfCsrf security rules) for static checks, and visualforce_ls in the Owner's diver config. Covers context-correct escaping (HTMLENCODE, JSENCODE, JSINHTMLENCODE, URLENCODE), the escape=\"false\" hazard, no-DML-on-GET CSRF discipline, view-state minimization with transient state, apex:inputField field-level-security binding, and half-adversarial test splits. Apex, SOQL, and sharing rules live in the sibling Tiger Style Apex and SOQL guides; LWC work belongs to the Tiger Style TypeScript guide.",
-    "version": "5f0128477bc0",
-    "content_sha256": "5f0128477bc0aa5e154741d4d98aaef6adc2366235baf6f23c7231f7704fce6c",
+    "version": "809fb18f967d",
+    "content_sha256": "809fb18f967da8deafc0910bf7d3e3506276ee94770f3b808ef7d0754a474eb8",
     "token_cost": {
       "body": 1882,
       "references": 16860,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "5f0128477bc0aa5e154741d4d98aaef6adc2366235baf6f23c7231f7704fce6c",
+        "version": "809fb18f967da8deafc0910bf7d3e3506276ee94770f3b808ef7d0754a474eb8",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "3ded67303ee064a37f0227445f6b4cea15466a1bbc1be83d017e910ceda1946c",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "sf": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs sf, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs sf; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "sf (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs sf, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Needs a Salesforce org and a signed-in account. None was used for this page."

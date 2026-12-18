@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-scenario-animation-workflows",
     "dir_name": "local-scenario-animation-workflows",
     "home": "custom-skills",
     "description": "Clean-room animation-workflow families adapted from an expert-tool skill collection: a lead-plus-specialists pattern for Blender animation work (stepped blocking with pillars, late and partial splining, handle types as timing decisions, lip sync as rhythm before shapes, measurement-based review gates), sprite animation production (grid-spec sheets, frame-order verification, measured seam closure, one shared palette, baseline alignment), a concept-frame-locked 2D shot built from image cards in Blender (parallax layers, measured ground line), and video-to-motion capture treated as a rough, cleanup-needing motion source (choose the output form first, footage that captures well, multi-performer limits). Use when planning or reviewing character animation in Blender, producing sprite cycles, building a 2D card shot, or sourcing motion from reference video. Trigger keywords: blocking splining pillars, lead specialist animation, sprite sheet grid spec, seam closure, video to motion, mocap cleanup, parallax card shot.",
-    "version": "a6227ec4aea7",
-    "content_sha256": "a6227ec4aea754892064d095d8f83bfa640e1dc409db786e6e396714bc3371eb",
+    "version": "84a91bbf1d1c",
+    "content_sha256": "84a91bbf1d1cda0793066cec534eb1ad73d3be68ef62e78d25b333a8524327d6",
     "token_cost": {
       "body": 4348,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "a6227ec4aea754892064d095d8f83bfa640e1dc409db786e6e396714bc3371eb",
+        "version": "84a91bbf1d1cda0793066cec534eb1ad73d3be68ef62e78d25b333a8524327d6",
         "snapshot_date": "null"
       }
     ],
@@ -97,6 +97,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "3df2b68d372bfe820b9610d62d197f144798a9a83085505cd5e3410fb9b116ee",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

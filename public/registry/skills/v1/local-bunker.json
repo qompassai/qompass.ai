@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-bunker",
     "dir_name": "local-bunker",
     "home": "custom-skills",
     "description": "Work with bunker, the estate's Nix binary cache with post-quantum hybrid signing, from its landing state: the triple-sign law (Ed25519 compatibility arm, advertised hybrid Ed25519+ML-DSA identity, SPHINCS+ third arm), the classical_public_key rule for stock-Nix consumers, file-based key custody, and the /opt install (INSTALLED 2026-12-08: the four binaries from b21a678 plus bunker-mcp, 7 tools, from bb83388; an 8th tool, artifact_prune, is built and gated on its branch with its /opt refresh following). Use when a lane touches bunker caches, signing, custody, the bunker MCP face, or the /opt install. Trigger keywords: bunker, bunkerd, bunkeradm, bunker-proxy, triple-sign, classical_public_key, narinfo, hybrid signing, SPHINCS.",
-    "version": "25f5ae264d3d",
-    "content_sha256": "25f5ae264d3d89c5a0a1743f5cd35879d5c1cc3d4c323fe0a83a26239a96802d",
+    "version": "edecf8100fdd",
+    "content_sha256": "edecf8100fdd96bc7128375c31a62416bc24ca818dd719ad82678f6b3c9304d3",
     "token_cost": {
       "body": 526,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "25f5ae264d3d89c5a0a1743f5cd35879d5c1cc3d4c323fe0a83a26239a96802d",
+        "version": "edecf8100fdd96bc7128375c31a62416bc24ca818dd719ad82678f6b3c9304d3",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "a1d4beb5ed61b7355279d9315541b3e2e0e2cd2383bf33650ec1a8faa3795edf",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "/opt/bunker/bin": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/bunker/bin, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs /opt/bunker/bin; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/bunker/bin (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/bunker/bin, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."

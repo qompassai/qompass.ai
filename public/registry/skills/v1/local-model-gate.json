@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-model-gate",
     "dir_name": "local-model-gate",
     "home": "custom-skills",
     "description": "Run the estate model gate (model_gate.py) from its /opt install: static analysis of non-GGUF model artefacts (safetensors, PyTorch pickle/zip checkpoints, raw pickles, ONNX, CTranslate2, Parquet — single files or shard-set directories) BEFORE first load, the PASS/FAIL/SUSPICIOUS verdict law, quarantine by move, and the GGUF deferral to gguf-radar. Use when a model artefact enters the estate, when a gate verdict needs citing, or when checking the gate's version and control batteries. Trigger keywords: model-gate, model_gate.py, intake gate, SUSPICIOUS, quarantine, control battery.",
-    "version": "018bde208227",
-    "content_sha256": "018bde208227766f44b5d1d24cd5235ff62df3b5da82214d8d3e950eb0f317af",
+    "version": "b9c0b4532d62",
+    "content_sha256": "b9c0b4532d62dd74fde6f0050ef8b4c80d17c0e5c003211a1e2badc017935212",
     "token_cost": {
       "body": 663,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "018bde208227766f44b5d1d24cd5235ff62df3b5da82214d8d3e950eb0f317af",
+        "version": "b9c0b4532d62dd74fde6f0050ef8b4c80d17c0e5c003211a1e2badc017935212",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,55 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "89c64b17a3cd543637aedf233afc93f631100eace72978c73e1bf09ab93ec478",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3"
+        ],
+        "outside": {
+          "/opt/model-gate/bin/model_gate.py": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/model-gate/bin/model_gate.py, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; python3; also needs /opt/model-gate/bin/model_gate.py; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/model-gate/bin/model_gate.py (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/model-gate/bin/model_gate.py, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-model-gate.gif",

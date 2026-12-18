@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-chunked-transcription",
     "dir_name": "local-chunked-transcription",
     "home": "custom-skills",
     "description": "Transcribe long video and audio on primo with the estate's two proven routes (whisper.cpp CPU and GPU torch large-v3): pre-flight against the 3,600 s single-pass cap, chunk media over the cap into ~3,300 s WAV segments with a recorded chunk map, transcribe chunk by chunk with whisper-cli and the large-v3-turbo model, stitch with timestamp offsets and seam marks, and ship every transcript with a full provenance block. File processing only under the AUDIO SILENCE RULE — nothing is ever played aloud. Use when transcribing a video or audio file, especially one over an hour, when a single pass is refused, or when a transcript needs to stand as a record. Trigger keywords: transcribe long video, whisper chunked, large-v3-turbo, transcript lane, 3600 second cap.",
-    "version": "bd69af9bb2d4",
-    "content_sha256": "bd69af9bb2d424d141309011046611d6af16172a635997dab06d2e9544f7d024",
+    "version": "a6a49a976d7f",
+    "content_sha256": "a6a49a976d7fb64dcdd492ffab30cdc51a0bd92e24f0f86e2f726dd178bbd593",
     "token_cost": {
       "body": 3252,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "bd69af9bb2d424d141309011046611d6af16172a635997dab06d2e9544f7d024",
+        "version": "a6a49a976d7fb64dcdd492ffab30cdc51a0bd92e24f0f86e2f726dd178bbd593",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,56 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "231b60bd45cd16d1217efe79c16f6bdf702f872b1ffa6eaaf94409cfbd85ff2d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "ffmpeg",
+          "python3"
+        ],
+        "outside": {
+          "OpenChatCut's whisper-cli": "a bundled binary and its model, on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs OpenChatCut's whisper-cli, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; ffmpeg, python3; also needs OpenChatCut's whisper-cli; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "ffmpeg, python3"
+          ],
+          [
+            "Needs from the machine",
+            "OpenChatCut's whisper-cli (a bundled binary and its model, on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs OpenChatCut's whisper-cli, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its test data isn't shipped with the skill, so its script could not run on real input."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-video-to-rig-animation",
     "dir_name": "local-video-to-rig-animation",
     "home": "custom-skills",
     "description": "Turn a reference video into a measured, code-authored animation on an estate Blender rig: measure the reference first (HSV/blob tracking for a distinctive prop, MediaPipe pose for body points, visual grounding for anchors — each validated or rejected with numbers), freeze a hashed motion spec, synthesize joint targets, drive the rig with analytic two-bone IK through a primo broker seat, verify driver FK against Blender's evaluated pose (0.0 m or the round does not count), calibrate composition from projection dumps (numbers govern, never camera intuition), and score the result with the fluidity instruments of record (seco_position position-form + velocity companion + HF share). Use when asked to match, replicate, or author an animation from a reference video or clip. Trigger keywords: match this video, reference video animation, video to rig, motion spec, pose estimation lane, two-bone IK driver, seco_position match.",
-    "version": "950e4f6c0bfd",
-    "content_sha256": "950e4f6c0bfdf8b6eed7806e409c653bbccc70aa2a2c44faf539f8b86a49fa3c",
+    "version": "0792a53cc7ca",
+    "content_sha256": "0792a53cc7ca3dafdb8594d0f645d047e4823be64a6b7878e2ec8b54fa1807b1",
     "token_cost": {
       "body": 1272,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "950e4f6c0bfdf8b6eed7806e409c653bbccc70aa2a2c44faf539f8b86a49fa3c",
+        "version": "0792a53cc7ca3dafdb8594d0f645d047e4823be64a6b7878e2ec8b54fa1807b1",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "9da8e5889a9b96fbc903fed3064877665697a0fe72f1a621ebbf16d6dcb4ddf2",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-falling-leaves",
     "dir_name": "local-falling-leaves",
     "home": "custom-skills",
     "description": "Falling leaves, petals, blossom or ash that read as leaves rather than confetti: each leaf tumbles on its own axis (face, edge, face again) and its sideways slip is driven by that same tumble, ninety degrees out of phase; both faces are baked and differ; density is set by band area, not count; recycling is ahead of the camera in 3D and across the viewport in 2D. Trigger when an ambient-life scene needs drifting foliage, petals or snowfall shapes with a recognisable silhouette.",
-    "version": "88f854ab6e49",
-    "content_sha256": "88f854ab6e4942412d39040cb8a06b1bac9ca2eac23b1d0a8bef84b1916fdd22",
+    "version": "1b4eb07093a8",
+    "content_sha256": "1b4eb07093a880267efdcb7da63d619af596bb769fab32717e08ab0f8ab97543",
     "token_cost": {
       "body": 1252,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "88f854ab6e4942412d39040cb8a06b1bac9ca2eac23b1d0a8bef84b1916fdd22",
+        "version": "1b4eb07093a880267efdcb7da63d619af596bb769fab32717e08ab0f8ab97543",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "ef8912ca170f689cc52785bdc3ed85e9b193a6de62703f1d865517c0fb2bb873",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

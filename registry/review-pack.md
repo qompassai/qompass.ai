@@ -104,3 +104,17 @@ The diffstat and the expected counts above describe the branch below this one.
 
 Gates: build passes; unit tests 79 pass and the same 4 fail; Clippy the same 6 errors. Playwright 52 pass, 6 fail:
 the 5 listed above, and `site.spec.ts:283`, which hit its 30 second limit in the full run and passed twice alone.
+
+## Added by instruction set 8, 2026-12-17
+
+Branch `claude/skills-flakes-20261217`, stacked on `claude/skills-adopt-20261217`. 389 skills listed, 5 new, 107 recordings.
+
+- Every page has an Environment block, from `registry/skill-environments.json`: 389 flakes, 245 verified, 144 unverified with the reason.
+- New skill `local-flake-input-bumps` and new category "Nix and flakes". Four more skills came from another estate lane.
+- The 19 skills kept in the Diver repository now have their files read, so their pages show source, licence and safety scan.
+- The flakes themselves are in the skills' own folders, not in this repository.
+
+Gates: build passes; unit tests 79 pass and the same 4 fail; Clippy the same 6 errors; Playwright 54 pass and the same 5 fail;
+414 pages fit a phone; data, pages, `llms.txt` and flakes on disk agree for all 389.
+
+To check: `local-godot-pipeline` names the title it was proven on. Pax should say whether that name belongs on this site.

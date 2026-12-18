@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-versemend",
     "dir_name": "local-versemend",
     "home": "custom-skills",
     "description": "Author and gate versemend, the fantasy RPG that teaches real Tiger Style Lua: the 14-domain curriculum, commission and inscription-repair authoring (planting the seam), guild-trial gate suites split half validation / half adversarial, the three-route interpreter determinism proof (in-process mlua, system Lua, LuaJIT strand via jitrunner), and the nine root gate scripts. Use when building a versemend domain, writing a level/repair/trial, running its gates or proofs, or packaging its Android build. Distinct from local-tiger-style-lua (which teaches the agent to write Lua; this skill teaches authoring a curriculum that teaches it). Trigger keywords: versemend, domain authoring, guild trial, inscription repair, strand-proof, selftest, stage1-gates, gate2.sh, jitrunner, Spellwright.",
-    "version": "f39d99366c52",
-    "content_sha256": "f39d99366c52aa7b20c52bd358b04b07a20987a6c75e741e9a0a9eae429114b5",
+    "version": "e93ec6f3505b",
+    "content_sha256": "e93ec6f3505b561a760496b936298e92a694d9067fb5ea3ade8e7bbddd5a82b2",
     "token_cost": {
       "body": 1583,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f39d99366c52aa7b20c52bd358b04b07a20987a6c75e741e9a0a9eae429114b5",
+        "version": "e93ec6f3505b561a760496b936298e92a694d9067fb5ea3ade8e7bbddd5a82b2",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "f44a49c7c51331fef073bf699eae0762681217e608b25fd75e340897bc9534a4",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc",
+          "rustfmt"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc, rustfmt; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc, rustfmt"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Works inside one game's private project, which isn't shown here."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-create-verification-skill",
     "dir_name": "local-create-verification-skill",
     "home": "custom-skills",
     "description": "Generate a project-local skill that drives a real app the way a user does (launch, doctor, drive, evidence, cleanup) plus a feature map that names every user entry point and the end state that proves it works. Use when a repo has no scripted way to prove UI, CLI, TUI, MCP server, or service behaviour, or when each session re-discovers how to run and exercise the same app. Not for proving code properties; that is local-create-formal-verification-skill.",
-    "version": "727faa7f5387",
-    "content_sha256": "727faa7f53877574a785bc54d0764f7037f6a0e44750345c9e10ed4019d1412c",
+    "version": "21ffda36710c",
+    "content_sha256": "21ffda36710c7e51421d34f1c047dc68c0c3adb2d7558cd8155a4458d3e4ecc0",
     "token_cost": {
       "body": 1296,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "727faa7f53877574a785bc54d0764f7037f6a0e44750345c9e10ed4019d1412c",
+        "version": "21ffda36710c7e51421d34f1c047dc68c0c3adb2d7558cd8155a4458d3e4ecc0",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,46 @@
           "verdict": "Read in full against its source during adaptation. Not tested with an agent, so it has no rating."
         },
         "status": "reviewed"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "9978a909238f49192e278a4359162a52b3f16f2774f586a27f8d45f5c88c5b88",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-create-verification-skill.gif",

@@ -4,7 +4,7 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "arch-system-update",
@@ -44,8 +44,15 @@
         "source": "registry"
       },
       "steps": {
-        "kind": "none",
-        "items": []
+        "kind": "sections",
+        "items": [
+          "The ritual, in order. Abort the ritual if this fails — check the network connection first, then re-run the whole ritual from step 1 (a fresh pre-snapshot is cheap).",
+          "Known failure: paru clone collision. Signature (the owner hit this 2026-09-29): paru aborts an AUR build with",
+          "Known failure: snapshot creation fails. Hard stop at step 1 (pre-update): abort the entire ritual, fix snapper, then start over.",
+          "Rollback path. If the system is broken after the update:",
+          "Notes",
+          "Activation. skill_resources manifest: files: [] note: SKILL.md only."
+        ]
       },
       "audit": {
         "format": {
@@ -53,12 +60,91 @@
           "issues": []
         },
         "format_checked": "2026-12-14",
-        "skill_md_sha256": null,
-        "provenance": null,
-        "flags": null,
+        "skill_md_sha256": "99caee190351effe9128e3fd7e30ce605f2af6da616ce1bad22c696e94c3afc6",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 5,
+            "at": "SKILL.md:71",
+            "text": "paru -Sua"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": true,
+            "count": 5,
+            "at": "SKILL.md:53",
+            "text": "sudo pacman -Syy"
+          }
+        },
         "adapt": null,
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "ec4209185a3215572d1d832d687568658303001f6c3dd9ea28e13a945c9a9f0e",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bun",
+          "coreutils",
+          "dotnet-sdk_10",
+          "gawk",
+          "uv"
+        ],
+        "outside": {
+          "pacman": "the Arch package manager acts on this host",
+          "paru": "the Arch package manager acts on this host",
+          "snapper": "acts on this host"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs pacman, paru, snapper, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; bun, coreutils, dotnet-sdk_10, gawk, uv; also needs pacman, paru, snapper; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bun, coreutils, dotnet-sdk_10, gawk, uv"
+          ],
+          [
+            "Needs from the machine",
+            "pacman (the Arch package manager acts on this host); paru (the Arch package manager acts on this host); snapper (acts on this host)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs pacman, paru, snapper, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Changes the machine it runs on, so it was not run for a recording."

@@ -59,7 +59,8 @@ def fixture_tree(base):
     )
     shutil.copy(ROOT / "scripts" / "skill_llms.py", base / "scripts" / "skill_llms.py")
     entry = {"name": "demo-skill", "description": "A demo skill. Use when a demonstration of the registry is wanted."}
-    profile = {"category": {"primary": "demo", "secondary": []}, "audit": {"skill_md_sha256": "ab" * 32}}
+    profile = {"category": {"primary": "demo", "secondary": []}, "audit": {"skill_md_sha256": "ab" * 32},
+               "environment": {"line": "jq; verified"}}
     write(base / "registry/skills-snapshot.json", json.dumps({"entries": [entry]}))
     write(base / "registry/skill-profiles.json",
           json.dumps({"categories": {"demo": {"name": "Demo"}}, "profiles": {"demo-skill": profile}}))

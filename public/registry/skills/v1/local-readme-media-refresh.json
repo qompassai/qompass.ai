@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-readme-media-refresh",
     "dir_name": "local-readme-media-refresh",
     "home": "custom-skills",
     "description": "Regenerate light-show README companion media: animated GIFs from the sprite sheets, 64x64 profile PNGs, consistent sizing, transparency cleanup, blank-image detection, and table updates. Trigger when README companion art looks wrong, has blank images, or needs new GIFs.",
-    "version": "b9dc7634d61f",
-    "content_sha256": "b9dc7634d61f135a1b1277563973e4c650f7045fd2497a9454d7937a296d021a",
+    "version": "db6d4ec8a807",
+    "content_sha256": "db6d4ec8a8073a7558c5c2537212255ca91feb55234341998512e69f1728a080",
     "token_cost": {
       "body": 1106,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "b9dc7634d61f135a1b1277563973e4c650f7045fd2497a9454d7937a296d021a",
+        "version": "db6d4ec8a8073a7558c5c2537212255ca91feb55234341998512e69f1728a080",
         "snapshot_date": "null"
       }
     ],
@@ -104,6 +104,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "22d3ef64c9e315c2d21b072f59f8635a4d382f5caa948124aeb665a1dd199e95",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "git"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; git; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "git"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is generated media. Nothing was generated for this page."

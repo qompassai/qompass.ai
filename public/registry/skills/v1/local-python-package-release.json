@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-python-package-release",
     "dir_name": "local-python-package-release",
     "home": "custom-skills",
     "description": "Build a Python library or command-line tool into a wheel and a source archive with uv, then check the files before anyone uploads them: right version, intact contents, licence included, no secrets or stray files, no moving build tool. Ships a template and a checker that installs nothing. Use before a PyPI release, or when a package installs but fails to import. Not for how the Python is written (local-tiger-style-python), Rust crates (local-crates-publish) or PowerShell modules.",
-    "version": "c6700e82c7d0",
-    "content_sha256": "c6700e82c7d09acac40c177d528444bc53cf46cdd9f8a1cc7880cad3da7dd963",
+    "version": "c32363262d87",
+    "content_sha256": "c32363262d8766211790e63d74d824ae08c71b4682240a10afbef945d7dec0c5",
     "token_cost": {
       "body": 851,
       "references": 218,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "c6700e82c7d09acac40c177d528444bc53cf46cdd9f8a1cc7880cad3da7dd963",
+        "version": "c32363262d8766211790e63d74d824ae08c71b4682240a10afbef945d7dec0c5",
         "snapshot_date": "null"
       }
     ],
@@ -121,6 +121,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "3553c9ab6752410c241b84ce070672cb6af8e19ad26e3238261feca57c27f057",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3",
+          "uv"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3, uv; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3, uv"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-python-package-release.gif",

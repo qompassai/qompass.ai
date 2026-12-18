@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-brainstorming",
     "dir_name": "local-brainstorming",
     "home": "custom-skills",
     "description": "Elicit a design before building anything non-trivial — new features, components, tools, behaviour changes, or other general software and non-game work — by reading the project first, asking only the questions whose answers change what gets built (one at a time, open until the why is known), laying out 2–3 approaches with tradeoffs for the partner to pick, and playing the design back in chunks until the partner approves it at the scale the work needs. Use when a request leaves something non-trivial open, when the Owner asks for a design discussion or brainstorm, or before implementation starts on work whose shape is not yet settled. For game concepts and pillars use local-studio-brainstorm instead — this skill is the general equivalent and does not cover that scope.",
-    "version": "0c3bb4ed1c51",
-    "content_sha256": "0c3bb4ed1c51e8a42d06c19dbc270b2a32a65ab30032521a406ece9ead5d16ea",
+    "version": "3f5641fd16fc",
+    "content_sha256": "3f5641fd16fc2707fac8870b14059fff56190a7c47770d71394afe4fc7692052",
     "token_cost": {
       "body": 4086,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "0c3bb4ed1c51e8a42d06c19dbc270b2a32a65ab30032521a406ece9ead5d16ea",
+        "version": "3f5641fd16fc2707fac8870b14059fff56190a7c47770d71394afe4fc7692052",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "5f8693c6c620432e74106f82d188bd4a4caeb78ff26ef573c9508722e7bcbe76",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

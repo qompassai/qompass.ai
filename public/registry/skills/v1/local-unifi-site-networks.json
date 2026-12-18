@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-unifi-site-networks",
     "dir_name": "local-unifi-site-networks",
     "home": "custom-skills",
     "description": "Design and run a five-site network on UniFi Dream Machine Pro/Pro Max gateways: a non-overlapping subnet plan, zone-based firewall segmentation that isolates IoT/guest from clinical traffic, per-site IPsec tunnels to Azure, an explicit site-to-site decision, and the firmware/configuration discipline (staged updates, off-box backups, change log) that survives a one-person IT shop. Use when baselining a site, planning segmentation or VPN changes, or running the monthly firmware window. Companion to bacchetta curriculum Module 08.",
-    "version": "efc80f84cabd",
-    "content_sha256": "efc80f84cabdfb33b2cc34cb930b68ee5011bb96c63dcbeae01ad0974b352725",
+    "version": "2969e55fac5a",
+    "content_sha256": "2969e55fac5a0b480a8def4611db275fa25fb8400b4177c7d74e555c2fcffc49",
     "token_cost": {
       "body": 1259,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "efc80f84cabdfb33b2cc34cb930b68ee5011bb96c63dcbeae01ad0974b352725",
+        "version": "2969e55fac5a0b480a8def4611db275fa25fb8400b4177c7d74e555c2fcffc49",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "1b6b941ab1c985f1c404697e081565a450c30ac550c4b3549aff254c005f983a",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."

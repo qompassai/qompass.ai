@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-manga-pages",
     "dir_name": "local-manga-pages",
     "home": "custom-skills",
     "description": "Produce manga/doujin pages with the estate's deterministic page pipeline — a structured page spec (JSON) drives panel-art generation (wai on primo; identity anchored on the admitted keeper — img2img from keeper crops for close-ups, identity-prompt + fixed seeds for wides) and a PIL composition engine (RTL/LTR layout, focal cover-crops, procedural screentone, balloons + lettering) that renders a finished page with no hand steps and byte-identical re-runs. Trigger when the Owner asks for a manga page, doujin page, comic page, or a paginated sequence for an estate character.",
-    "version": "00869104dd7b",
-    "content_sha256": "00869104dd7bd9546ff8a4f7d17ed5c351195f6139c51e826011c1d62cdc45b9",
+    "version": "71170cfe90d3",
+    "content_sha256": "71170cfe90d3d420f0e85c4f5e03f03043d9c4fbf91775dd87bd935f2b55036a",
     "token_cost": {
       "body": 3616,
       "references": 1443,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "00869104dd7bd9546ff8a4f7d17ed5c351195f6139c51e826011c1d62cdc45b9",
+        "version": "71170cfe90d3d420f0e85c4f5e03f03043d9c4fbf91775dd87bd935f2b55036a",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "f2dca03079b5db33b6ef7ed80656b00ae5f60d41263087373c8f3206f410fb0f",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3",
+          "numpy",
+          "pillow"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3, numpy, pillow; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3, numpy, pillow"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."

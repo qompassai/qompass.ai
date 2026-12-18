@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-qonfig",
     "dir_name": "local-qonfig",
     "home": "custom-skills",
     "description": "Use qonfig, the estate's dotfile manager (Rust port): parse, validate, plan, and apply link/clean/create/shell configs in YAML, JSON, or JSONC via its CLI, MCP server (modern era only), or A2A face; view a config as a 3D scene in its TUI. Use when working with qonfig configs, previewing or applying dotfile changes, or wiring qonfig into fleet tooling.",
-    "version": "ddd5f5bcbaaf",
-    "content_sha256": "ddd5f5bcbaaf6e3a4a3fd7cf7dd499fa5b34cb1f431512fa715a4cb4205fcb08",
+    "version": "7630d2d1bb2a",
+    "content_sha256": "7630d2d1bb2aa40980e12c4e975773acefaec489fb8cceafc0b6d55eb7f216e6",
     "token_cost": {
       "body": 666,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "ddd5f5bcbaaf6e3a4a3fd7cf7dd499fa5b34cb1f431512fa715a4cb4205fcb08",
+        "version": "7630d2d1bb2aa40980e12c4e975773acefaec489fb8cceafc0b6d55eb7f216e6",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "3719648f08722f98c0cf0c238f7706902c424193243fe2f061bef4bd67dc03ae",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "the qonfig server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the qonfig server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs the qonfig server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "the qonfig server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the qonfig server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-qonfig.gif",

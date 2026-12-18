@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "bloch",
     "dir_name": "bloch",
     "home": "repo:bloch",
     "description": "Generate ranked, budgeted codebase maps for AI agents using the bloch CLI — structure extraction, cross-file reference ranking, session handoff memory, and skill-aware boosting.",
-    "version": "80c9fb28e038",
-    "content_sha256": "80c9fb28e0389e1cbc507747f6beaef906e2cead1630bff98ddcfccc957b5b86",
+    "version": "c4eefd5852f0",
+    "content_sha256": "c4eefd5852f0a2879a4d486ddfdd1c5c5fe3528445efa979789ae0c941667d89",
     "token_cost": {
       "body": 648,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "80c9fb28e0389e1cbc507747f6beaef906e2cead1630bff98ddcfccc957b5b86",
+        "version": "c4eefd5852f0a2879a4d486ddfdd1c5c5fe3528445efa979789ae0c941667d89",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b0cff459577599a7163ee7eda52905d08f9c58bf6f770cfd4c6878a8ede32397",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "rust-analyzer"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; rust-analyzer; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "rust-analyzer"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "bloch.gif",

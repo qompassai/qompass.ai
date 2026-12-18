@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-html",
     "dir_name": "local-tiger-style-html",
     "home": "custom-skills",
     "description": "Write or review HTML documents in the Owner's Tiger Style: safety-first HTML standard with explicit document contracts, validation as a gate, bounded document weight, and disciplined semantics. Use when writing, regenerating, refactoring, reviewing, or debugging HTML - especially hand-authored pages, templates that render to complete documents, and generated markup. Toolchain pairing: vscode-html-language-server (html_ls) for LSP, superhtml for strict spec validation, its LSP, and formatting, Firefox Debug Adapter; the Nu Html Checker (vnu) is the validation gate, with htmlhint and html-validate for accessibility lint. Covers contract-first document structure, landmarks and heading order, alt text as the null discipline of images, output encoding by context, CSP-compatible markup, forms as the state boundary, and half-adversarial test splits. Trigger keywords: doctype, landmarks, alt text, escaping, CSP, dialog, popover, form validation, semantic elements, target blank, iframe sandbox.",
-    "version": "5a2c675caa30",
-    "content_sha256": "5a2c675caa30aea0845b1d995e99b8c4989120f53d19c0431f2455e9ff7663f7",
+    "version": "bb636f75df43",
+    "content_sha256": "bb636f75df433fdd6844681cbdad31699616f66a767b50770859b3c9fd83cdd1",
     "token_cost": {
       "body": 1515,
       "references": 14221,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "5a2c675caa30aea0845b1d995e99b8c4989120f53d19c0431f2455e9ff7663f7",
+        "version": "bb636f75df433fdd6844681cbdad31699616f66a767b50770859b3c9fd83cdd1",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,60 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "c3164a69337cbfdd19a402a91df91c549d070ebaf94eb216957020a4bfd12a36",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "htmlhint",
+          "jdk",
+          "pnpm",
+          "superhtml",
+          "validator-nu",
+          "vscode-langservers-extracted"
+        ],
+        "outside": {
+          "html-validate": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs html-validate, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; htmlhint, jdk, pnpm, superhtml, validator-nu, vscode-langservers-extracted; also needs html-validate; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "htmlhint, jdk, pnpm, superhtml, validator-nu, vscode-langservers-extracted"
+          ],
+          [
+            "Needs from the machine",
+            "html-validate (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs html-validate, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-html.gif",

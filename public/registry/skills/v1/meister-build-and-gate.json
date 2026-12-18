@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "meister-build-and-gate",
     "dir_name": "meister-build-and-gate",
     "home": "repo:meister",
     "description": "Build and gate meister on primo: the cargo discipline (env, build lock, nice), the gate sequence (fmt, strict clippy, the full test split), theodolite copy-route LSP validation for this tree, and SCIP index regeneration. Use when compiling meister, running or interpreting its tests, validating a change before calling it done, or refreshing index.scip.",
-    "version": "323bc8945527",
-    "content_sha256": "323bc894552793875a40b1fd7be765cc4a79fb99b00db04f3900b3d3277adbfd",
+    "version": "ae50eb991dfd",
+    "content_sha256": "ae50eb991dfd4cb872c73781a7b1ccb0f71e0b7eedbc68a2969ca69032bb4389",
     "token_cost": {
       "body": 566,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "323bc894552793875a40b1fd7be765cc4a79fb99b00db04f3900b3d3277adbfd",
+        "version": "ae50eb991dfd4cb872c73781a7b1ccb0f71e0b7eedbc68a2969ca69032bb4389",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,64 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "3d9addca9c8ab9db2ec110eeb0096fb5007bdc871ed1e20d4fb70fe5492be841",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bacon",
+          "cargo",
+          "clippy",
+          "coreutils",
+          "gcc",
+          "just",
+          "rust-analyzer",
+          "rustc",
+          "rustfmt",
+          "util-linux"
+        ],
+        "outside": {
+          "Rust nightly-2026-10-30": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-10-30, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; bacon, cargo, clippy, coreutils, gcc, just, rust-analyzer, rustc, rustfmt, util-linux; also needs Rust nightly-2026-10-30; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bacon, cargo, clippy, coreutils, gcc, just, rust-analyzer, rustc, rustfmt, util-linux"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-10-30 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-10-30, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "It builds and tests a large Rust project, which the recording sandbox does not hold."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-fathom",
     "dir_name": "local-fathom",
     "home": "custom-skills",
     "description": "Drive fathom, the estate's reverse-engineering MCP server, from its /opt install: profile-based tool surfaces (core 17 tools by default; apple/art/games/ghidra/js/managed/media/observe/web packs; full = 292 tools), the folded-in model-intake gates (scan_gguf_artifact, scan_model_artifact), and the handshake discipline for its modern-era-only rmcp face. Use when a lane needs fathom's census, extraction, disassembly, or intake-scan tools, or needs to know which profile a surface lives in. Trigger keywords: fathom, fathom serve, --profile, scan_gguf_artifact, scan_model_artifact, tools/list census.",
-    "version": "0af94fa18a42",
-    "content_sha256": "0af94fa18a427b7fd121f04be374312477360a42712cd1f1db29dada9c1220d6",
+    "version": "562a272d0a9e",
+    "content_sha256": "562a272d0a9e45ce0724889566a977ec7449312731a73cc49875034167817060",
     "token_cost": {
       "body": 1192,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "0af94fa18a427b7fd121f04be374312477360a42712cd1f1db29dada9c1220d6",
+        "version": "562a272d0a9e45ce0724889566a977ec7449312731a73cc49875034167817060",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,54 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "0aa0dde8f13f4bfa63aab5799134d73c77a0ce560763b6084454645ad241a9a2",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "/opt/fathom/bin/fathom": "installed on this estate only",
+          "/opt/fathom/tools/fathom-tui": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/fathom/bin/fathom, /opt/fathom/tools/fathom-tui, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs /opt/fathom/bin/fathom, /opt/fathom/tools/fathom-tui; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/fathom/bin/fathom (installed on this estate only); /opt/fathom/tools/fathom-tui (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/fathom/bin/fathom, /opt/fathom/tools/fathom-tui, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."

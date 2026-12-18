@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-lumen-sfw-pipes",
     "dir_name": "local-lumen-sfw-pipes",
     "home": "custom-skills",
     "description": "Drive the Qompass lane's SFW content pipelines homed in lumen — genesis, canon census, content graphs, keeper chains, determinism+ship — on the Describe→Propose→Freeze→Emit→Prove spine, with lane stamping and typed refusals; plus the engine-era lumen — engine-session/1 freeze/replay, generation-record/1 provenance, CLI/MCP parity faces, and lumen as torogao's SFW sibling under the independence ruling. Use when producing or gating SFW game content (Niflheim, Versemend, future Qompass titles) through the lumen pipes, running a pipe gate, checking a run's conformance, freezing or replaying an engine session, or checking a generation record's provenance.",
-    "version": "279a5301799b",
-    "content_sha256": "279a5301799b57ad908cd253bea8db62d6e7999147489bbfb55cc6c248faf66f",
+    "version": "595615d5ab91",
+    "content_sha256": "595615d5ab91d7ec6503289fa6d3f22653db434cc9ea828845eace1d1f90847f",
     "token_cost": {
       "body": 5435,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "279a5301799b57ad908cd253bea8db62d6e7999147489bbfb55cc6c248faf66f",
+        "version": "595615d5ab91d7ec6503289fa6d3f22653db434cc9ea828845eace1d1f90847f",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,58 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "2239a094a687c659ced9e6f3e2ee7248c0f4424a69c2122f5bbd2d3e3bc24e2b",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "python3",
+          "rustc"
+        ],
+        "outside": {
+          "the lumen server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the lumen server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, python3, rustc; also needs the lumen server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, python3, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "the lumen server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the lumen server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

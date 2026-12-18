@@ -1,0 +1,181 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "null",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
+  },
+  "entry": {
+    "name": "local-flake-input-bumps",
+    "dir_name": "local-flake-input-bumps",
+    "home": "custom-skills",
+    "description": "Move one Nix flake input, most often nixpkgs, to a new revision across many repositories. Ships a read-only tool that shows which lock files disagree with the shared pin and prints the order to bump them in. Use when the fleet's pin moves, when two repositories build against different nixpkgs, or when a flake picks up an old input through another repository. Not for how to write or lint Nix code (local-tiger-style-nix).",
+    "version": "ff65deb7ef7b",
+    "content_sha256": "ff65deb7ef7b0919b11dfc7c92f54c0bf49fa5d35bc926f993ed504a1acd20d0",
+    "token_cost": {
+      "body": 974,
+      "references": 359,
+      "total": 1333
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "ff65deb7ef7b0919b11dfc7c92f54c0bf49fa5d35bc926f993ed504a1acd20d0",
+        "snapshot_date": "null"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "nix-flakes",
+        "secondary": [
+          "systems-admin"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Choose the revision once, for the whole run. In the estate the revision is written in the input's address in flake.nix, so change it there.",
+          "Work in a new branch, or a new worktree if someone else has the repository open. Never bump on top of another person's unfinished work.",
+          "Run nix flake update NAME, with the input's name. Without a name it moves every input, which is a different change.",
+          "Read git diff flake.lock. Only the input you named, and what it brings, should move.",
+          "Run nix flake check. It runs code from that flake and its inputs, so do it only for repositories you trust.",
+          "Commit, and say in the message which revision it went from and to.",
+          "Ask before pushing. A person merges each wave, then the next one starts."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "a485831ae73e009503ab3108e7b0746fa700d873589e182278a664d3c9a83e7e",
+        "provenance": {
+          "author": "Qompass AI",
+          "upstream": [
+            "nhooey/nix-skills"
+          ],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 8,
+            "at": "SKILL.md:27",
+            "text": "python3 scripts/flake_fleet.py pins ~/repos --rev FULL_REVISION"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "adapted",
+          "pass": 11,
+          "fail": 0,
+          "skip": 0,
+          "failed": []
+        },
+        "source_audit": {
+          "date": "2026-12-17",
+          "verdict": "FLAGGED",
+          "summary": "2026-12-17: FLAGGED. The one source skill pre-approves every GitHub API call and creates flakes unasked. Neither was carried over. Nothing was copied or run.",
+          "basis": "clean-room",
+          "sources": [
+            {
+              "name": "nhooey/nix-skills/nix-flakes",
+              "licence": "Apache-2.0",
+              "audit": "FLAGGED",
+              "tree_sha256": "5131bd4fe2242179bf4ce9bafac536bdfe4b07836c1b0db60a941408aaf5c0e7",
+              "files_read": [
+                "SKILL.md",
+                "references/recursive-bump.md",
+                "references/language-packaging.md",
+                "references/check-profiling.md",
+                "model-tiers/standard.md",
+                "harness/claude-code.md",
+                "scripts/check-symlinked-parent-path-flakeref.sh"
+              ]
+            }
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "041ff8e81ffd8e8962510352a4940d3396861caaccf7c94bc6bae49e5c0cfba3",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "git",
+          "nix",
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; git, nix, python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "git, nix, python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
+      },
+      "demo": {
+        "file": "local-flake-input-bumps.gif",
+        "poster": "local-flake-input-bumps.webp",
+        "bytes": 27547,
+        "sha256": "9b0badc35eb0ec537f6ffafc86fba4e5d73de69c1a5e588394da15eac6d2952c",
+        "seconds": 9.1,
+        "recorded": "2026-12-17",
+        "caption": "Three small repositories checked against a new revision, then put in order. Recorded inside the skill's own Nix shell.",
+        "network": false
+      }
+    }
+  }
+}

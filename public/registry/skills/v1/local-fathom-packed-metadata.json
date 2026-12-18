@@ -1,0 +1,153 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "null",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
+  },
+  "entry": {
+    "name": "local-fathom-packed-metadata",
+    "dir_name": "local-fathom-packed-metadata",
+    "home": "custom-skills",
+    "description": "Decode packed IL2CPP metadata of the miHoYo packing class (MHY-headed global-metadata.dat + startup-metadata.dat) with fathom's decode_packed_il2cpp_metadata tool: descriptor location by signature and self-validation, descriptor-derived tables, per-record-class transforms, loud-failure identities, decoded.json + manifest.json outputs. Proven on one instance (the ZZZ build decoded by the M5 static-RE lane). Use when a lane faces an MHY-packed IL2CPP title's metadata, needs its image/method tables or token-to-name resolution, or is checking whether a new build still matches the packing class. Trigger keywords: packed IL2CPP, MHY metadata, global-metadata.dat, startup-metadata.dat, decode_packed_il2cpp_metadata, packed metadata descriptor.",
+    "version": "aa8594745b89",
+    "content_sha256": "aa8594745b897fc69f4c042c566e1c54d1fd953f136a1100b2de020ba28e84e0",
+    "token_cost": {
+      "body": 2116,
+      "references": 0,
+      "total": 2116
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-packed-decoder-20261217",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "aa8594745b897fc69f4c042c566e1c54d1fd953f136a1100b2de020ba28e84e0",
+        "snapshot_date": "null"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "fathom-re",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Descriptor location. The descriptor struct (105 dwords) is found by scanning the PE's sections at 4-byte alignment for the format magic MHY\\0 followed by a zero dword, then…",
+          "Directory. Each field deobfuscates with its own XOR or ADD constant (M5 §P2): string-blob offset, method-table offset and byte size, type- and field-table byte sizes, image-table…",
+          "Strings. A string id packs length in its top byte and blob offset in its low 24 bits.",
+          "Images (40 B records in the startup file, offset from the descriptor): a per-index keystream (index · 0x62C3 XOR a constant, multiplied, shifted, multiplied) yields K and K2 = K +…",
+          "Assemblies. The 16-byte source (offset from the descriptor) decodes fully under its per-index keystream C_i, including the image-array index field (−1 = null).",
+          "Methods (30 B records in the global blob, stored plain): five dwords (two uninterpreted, name id, declaring-type global index, token) plus a 10-byte tail.",
+          "Pairs. The startup pair table (offset and size from the descriptor) is stored plain; the decoder characterises it (count; how many first dwords name an in-range method index)…"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9a4dc4da691c705b4fba88a4c94f0ce5adcd4841f03a15736d3da98c7057a95e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "partial",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "links-resolve",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "9302c23b5d39f23634c2929cab24d7ef9617c62266b957cd8e3f6ca1014d45ae",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "the fathom server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the fathom server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs the fathom server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "the fathom server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the fathom server, which the flake does not supply."
+          ]
+        ]
+      },
+      "demo": {
+        "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
+      }
+    }
+  }
+}

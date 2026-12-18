@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-pixelfx",
     "dir_name": "local-pixelfx",
     "home": "custom-skills",
     "description": "Deterministic code-authored pixel effects asset-free: pure/fixed-step functions of t into colour (hard ramp-stepped, dithered/truly translucent alpha) + additive light (glow, pools, impact), composited over scene: colour + light. `act` block (bodies): pose keys, wind-up pre-t=0, release pose, hits {t, stop, shake, amp, push} (hitstop freeze, target reaction), readable sans effect code. Loop (1-line direction, draft, contact sheet, look, fix worst, rerender; 3+ rounds); lint (spills, seams, unseeded randomness, slow frames, act order); quality (lines/light not fills, translucent volumes, phased choreography, reads at 1x); sprite-sheet export: transparent grid + Aseprite JSON (rects, durations, fps, loop, pivot, act). Use creating/reviewing pixel, impact/spell/weather/UI effects, chained moves, or game juice for torogao/lumen. Trigger keywords: pixel VFX, pixel effects, act model, hitstop, wind-up recovery, two-buffer compositing, light buffer, contact sheet, sprite sheet export.",
-    "version": "5f64b61dd565",
-    "content_sha256": "5f64b61dd565cb3def22958b4180b51e4e2869bd3d8e60b41ea2f2e73bf8f3eb",
+    "version": "4e6e66c2930a",
+    "content_sha256": "4e6e66c2930a8692086e34e3c4621d91313a7bf8c1df3ad7d2ec48a376dfd45e",
     "token_cost": {
       "body": 3357,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "5f64b61dd565cb3def22958b4180b51e4e2869bd3d8e60b41ea2f2e73bf8f3eb",
+        "version": "4e6e66c2930a8692086e34e3c4621d91313a7bf8c1df3ad7d2ec48a376dfd45e",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "20276223d7c63ac1d4a2181b6f142f21247845c4a670332846e7d72a910703b1",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

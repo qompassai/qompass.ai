@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mesh-avatar",
     "dir_name": "local-mesh-avatar",
     "home": "custom-skills",
     "description": "Turn one illustration into a live 2D mesh avatar the estate way: a coordinate-accuracy self-check before any rig placement, zoomed-grid rig drafting in source-image coordinates, layered mesh construction (inpainted base, per-part layers, hair mask, eye curves), drawn expression and vowel variants as sprite swaps layered over mesh deformation, a fixed-pose motion review as the authoring gate, deformation and temporal quality metrics (flipped triangles, area ratio, vertex jitter), and a validated single-file avatar bundle whose format separates the playable artefact from the editable one. Use when building a Live2D-class avatar from a single illustration for lumen or a Loaf surface, designing an avatar bundle format, or reviewing a mesh avatar's rig quality. Trigger keywords: mesh avatar, single illustration avatar, layered 2D rig, .mavatar, expression variants, lip sync avatar, live avatar.",
-    "version": "ac3e6748b7a6",
-    "content_sha256": "ac3e6748b7a68e6f4b5a002afd476e7f0d730d1c6925ae6530676aae24086fc7",
+    "version": "bbcfa4ecd7f6",
+    "content_sha256": "bbcfa4ecd7f655e0799f5c45b9cf37976c1025e11a0e885430ed5ad9dcf5e653",
     "token_cost": {
       "body": 3859,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "ac3e6748b7a68e6f4b5a002afd476e7f0d730d1c6925ae6530676aae24086fc7",
+        "version": "bbcfa4ecd7f655e0799f5c45b9cf37976c1025e11a0e885430ed5ad9dcf5e653",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "2f584884a558c6485d76fd002f2261d571e498aa8cbfaecd26da2cb10d9d865a",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."

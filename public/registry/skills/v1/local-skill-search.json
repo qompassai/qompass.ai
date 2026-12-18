@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-skill-search",
     "dir_name": "local-skill-search",
     "home": "custom-skills",
     "description": "Search the derived skill catalog and NOMINATE candidate skills for a task: the catalog is a sharded artefact generated from the fleet skill census (276 canonical skills), split into SFW and NSFW scopes that are never merged (Bloch law — an NSFW-classified skill never appears in the SFW shard). A search reads a small index plus one to three category shards and returns a ranked nomination list carrying the census's own metadata (name, description, member, side classification, path). This skill nominates only: it never executes, loads, or edits a skill. Zero-dependency Rust tool (skill-catalog). Use when starting a task and the right estate skill is not already known, when several skills are confusable, or when checking whether a capability exists in the fleet at all. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
-    "version": "79252763bf39",
-    "content_sha256": "79252763bf397bc0165b9a0fa644f0a4e659c3bbc0425cc54d0523ae5a8a07a3",
+    "version": "2951b9cc1f21",
+    "content_sha256": "2951b9cc1f213a31b95bb29a0f69af4a3d6746cd6611fe0f8f50e98b2ce60546",
     "token_cost": {
       "body": 1882,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "79252763bf397bc0165b9a0fa644f0a4e659c3bbc0425cc54d0523ae5a8a07a3",
+        "version": "2951b9cc1f213a31b95bb29a0f69af4a3d6746cd6611fe0f8f50e98b2ce60546",
         "snapshot_date": "null"
       }
     ],
@@ -104,6 +104,60 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "a81e4d897a82555eb2ba5de0223c2a0540a078189615f1b1bb9b1b4bf8b8c8dc",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "nodejs",
+          "python3",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-10-30": "the pin has stable 1.98.1",
+          "sf": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-10-30, sf, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, nodejs, python3, rustc; also needs Rust nightly-2026-10-30, sf; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, nodejs, python3, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-10-30 (the pin has stable 1.98.1); sf (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-10-30, sf, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-skill-search.gif",

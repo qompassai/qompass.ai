@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-rose-nvim",
     "dir_name": "local-rose-nvim",
     "home": "custom-skills",
     "description": "Work on the Owner''s rose.nvim plugin: local in-Neovim AI chat and bounded planner→coder→validation→reviewer workflows, Ollama backend, MCP/flow integration. Use when editing rose.nvim Lua, config, docs, or tests, or when debugging the rose↔flow link.",
-    "version": "239ef276d114",
-    "content_sha256": "239ef276d11443d957812f1e96b9d588ebef68b7a7555d9c0542c9a6bdfc7ea0",
+    "version": "5c1a0a468fdd",
+    "content_sha256": "5c1a0a468fdd2f3056c47dfa6920269682d34a841478f85f76bdb7dbaa68795f",
     "token_cost": {
       "body": 1152,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "239ef276d11443d957812f1e96b9d588ebef68b7a7555d9c0542c9a6bdfc7ea0",
+        "version": "5c1a0a468fdd2f3056c47dfa6920269682d34a841478f85f76bdb7dbaa68795f",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "9b14490e61c8df9b20aec42d35a7baaddac4bee9ce55176150afff46797eb462",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "git",
+          "gnumake",
+          "lua-language-server",
+          "neovim"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; git, gnumake, lua-language-server, neovim; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "git, gnumake, lua-language-server, neovim"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Needs Neovim with this configuration loaded, which the recording sandbox does not have."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mcp-publish-verify",
     "dir_name": "local-mcp-publish-verify",
     "home": "custom-skills",
     "description": "Verify that every published surface of an estate MCP agrees on name and version before a release is called landed, covering crates, the MCP Registry, agent cards, server.json and the installed binary.",
-    "version": "e09ae2ecd09a",
-    "content_sha256": "e09ae2ecd09ac18e4532122a0fd23a8f392dcf4014197eeafb4ebd1ddfb6959a",
+    "version": "12de5d8f13f5",
+    "content_sha256": "12de5d8f13f5fac9d4180f52802fc6da0969a253e289582fc4de817834f619bb",
     "token_cost": {
       "body": 2754,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e09ae2ecd09ac18e4532122a0fd23a8f392dcf4014197eeafb4ebd1ddfb6959a",
+        "version": "12de5d8f13f5fac9d4180f52802fc6da0969a253e289582fc4de817834f619bb",
         "snapshot_date": "null"
       }
     ],
@@ -107,6 +107,55 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "310d5a85ea58252104c859f79f0d7901119d970d2748d23cd6e092c9864b039e",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "git"
+        ],
+        "outside": {
+          "mcp-publisher": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs mcp-publisher, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; git; also needs mcp-publisher; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "git"
+          ],
+          [
+            "Needs from the machine",
+            "mcp-publisher (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs mcp-publisher, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Publishes to a live store or registry. Recording it would mean a real release."

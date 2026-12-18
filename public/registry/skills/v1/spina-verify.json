@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "spina-verify",
     "dir_name": "spina-verify",
     "home": "repo:spina",
     "description": "Verify Spine skeleton reads with the spina MCP server — per-animation FK/deform/bake agreement checks (verify), independent-oracle bone-name comparison (oracle), gate_compare scoring of a transcode tree against Spine-editor exports (compare), and the selftest positive controls. Use when a skeleton, a reader change, or a transcode must be proven rather than assumed.",
-    "version": "28b9e619a224",
-    "content_sha256": "28b9e619a224501b3a0003e0436076c081c7464fd8ce91e4539ecc072db93342",
+    "version": "7f2daac61ef4",
+    "content_sha256": "7f2daac61ef4a0315ac5b2db8b79eeb0af26b23cc7ab15e6c947df96f68196f2",
     "token_cost": {
       "body": 564,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "28b9e619a224501b3a0003e0436076c081c7464fd8ce91e4539ecc072db93342",
+        "version": "7f2daac61ef4a0315ac5b2db8b79eeb0af26b23cc7ab15e6c947df96f68196f2",
         "snapshot_date": "null"
       }
     ],
@@ -97,6 +97,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "28ba4967c0f7296d326c094257dea73ef6ee8c78c4c0d2197062cd354a5de49c",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "the spina server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the spina server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs the spina server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "the spina server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the spina server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "spina-verify.gif",

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-verse",
     "dir_name": "local-tiger-style-verse",
     "home": "custom-skills",
     "description": "Write or review Verse code in the Owner's Tiger Style: safety-first Verse standard with explicit contracts, honest effect specifiers, transactional failure discipline, bounded work, and structured concurrency. Use when writing, regenerating, refactoring, or reviewing Verse — especially UEFN creative devices and UE6 gameplay code. See references/TIGER_STYLE_VERSE.md for the full guide.",
-    "version": "28b9e5b53216",
-    "content_sha256": "28b9e5b53216f89fa82693df495c02a3875522a5df89240eb69a36cb7b7d1a5d",
+    "version": "fab6eba7d1a9",
+    "content_sha256": "fab6eba7d1a994506310c51afa8989688c3bac5b40c05791ae21ad598b699506",
     "token_cost": {
       "body": 1741,
       "references": 13736,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "28b9e5b53216f89fa82693df495c02a3875522a5df89240eb69a36cb7b7d1a5d",
+        "version": "fab6eba7d1a994506310c51afa8989688c3bac5b40c05791ae21ad598b699506",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "4179b5e49e851ecc0c972dafa1561fb88151582fc0896a1aa61504bf436d754e",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-unreal",
     "dir_name": "local-tiger-style-unreal",
     "home": "custom-skills",
     "description": "Drive Unreal Engine 5.8 in the Owner's Tiger Style: UnrealEditor-Cmd commandlets and -run=pythonscript headless routes on scratch projects only (project Python/startup scripts auto-run, so project content is executable), RunUAT BuildCookRun packaging judged by log and outputs never exit code alone, named deterministic converters with deterministic asset GUIDs, static-only RE rules for studied Unreal games, and the Seahawk broker as the only agent GUI route (observe, ground, act_verified; execute-class default-deny; append-only op log). Use when working with .uproject projects, commandlets, Editor Python, morph targets and facial rigs, Movie Render Queue, or studied Unreal games. See references/TIGER_STYLE_UNREAL.md for the full guide and references/unreal-cli.md and references/unreal-python-api.md for the command and API tables.",
-    "version": "c3674d40084a",
-    "content_sha256": "c3674d40084aa4d16afe499d0309c29cb38aaaa459d9f51ddef21f82bff9067f",
+    "version": "f3ce4aa9236c",
+    "content_sha256": "f3ce4aa9236cb35ef7537e5d4cf2b356d729b27d11dd7b84439d5459f2c5d4df",
     "token_cost": {
       "body": 2766,
       "references": 6356,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "c3674d40084aa4d16afe499d0309c29cb38aaaa459d9f51ddef21f82bff9067f",
+        "version": "f3ce4aa9236cb35ef7537e5d4cf2b356d729b27d11dd7b84439d5459f2c5d4df",
         "snapshot_date": "null"
       }
     ],
@@ -106,6 +106,59 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "c8afda97bb5b77891c9e3241cda2be97a6a724cfc2e0f45fb88db352e5dd49b5",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils"
+        ],
+        "outside": {
+          "/opt/Unreal": "installed on this estate only",
+          "/opt/Unreal/Engine": "installed on this estate only",
+          "/opt/Unreal/Engine/Binaries/Linux/UnrealEditor-Cmd": "installed on this estate only",
+          "/opt/Unreal/Engine/Build/BatchFiles/RunUAT.sh": "installed on this estate only",
+          "/opt/Unreal/Engine/Build/Build.version": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/Unreal, /opt/Unreal/Engine, /opt/Unreal/Engine/Binaries/Linux/UnrealEditor-Cmd, /opt/Unreal/Engine/Build/BatchFiles/RunUAT.sh, /opt/Unreal/Engine/Build/Build.version, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; coreutils; also needs /opt/Unreal, /opt/Unreal/Engine, /opt/Unreal/Engine/Binaries/Linux/UnrealEditor-Cmd, /opt/Unreal/Engine/Build/BatchFiles/RunUAT.sh, /opt/Unreal/Engine/Build/Build.version; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/Unreal (installed on this estate only); /opt/Unreal/Engine (installed on this estate only); /opt/Unreal/Engine/Binaries/Linux/UnrealEditor-Cmd (installed on this estate only); /opt/Unreal/Engine/Build/BatchFiles/RunUAT.sh (installed on this estate only); /opt/Unreal/Engine/Build/Build.version (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/Unreal, /opt/Unreal/Engine, /opt/Unreal/Engine/Binaries/Linux/UnrealEditor-Cmd, /opt/Unreal/Engine/Build/BatchFiles/RunUAT.sh, /opt/Unreal/Engine/Build/Build.version, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

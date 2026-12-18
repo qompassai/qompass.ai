@@ -4,7 +4,7 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mcp-builder",
@@ -44,8 +44,16 @@
         "source": "registry"
       },
       "steps": {
-        "kind": "none",
-        "items": []
+        "kind": "steps",
+        "items": [
+          "Verify the protocol — read references/protocol-versions.md, check the revision you are targeting against the spec and the registry. Never assert protocol behavior from memory.",
+          "Check the wire rule — if the change touches rose ↔ phlow, read references/rose-client.md.",
+          "Design the tools — names, schemas, annotations. On paper first.",
+          "Threat-model — walk references/threat-model.md before writing the server, not after. Every threat gets a mechanism and a mitigation, in writing.",
+          "Build — Rust first (references/rust-rmcp.md); TypeScript (references/typescript-sdk.md) or Python (references/python-fastmcp.md) only with a concrete reason.",
+          "Test 50/50 — half validation, half adversarial. The adversarial half maps to the threat catalog.",
+          "Ship — the checklist at the end."
+        ]
       },
       "audit": {
         "format": {
@@ -53,12 +61,87 @@
           "issues": []
         },
         "format_checked": "2026-12-14",
-        "skill_md_sha256": null,
-        "provenance": null,
-        "flags": null,
+        "skill_md_sha256": "6fa81bb401219b1a32ad4bc8313e5874ec874965279be8c365d1c7cf65b62241",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 7,
+            "at": "SKILL.md:193",
+            "text": "- [ ] Rust: `cargo build` zero warnings; TS: `tsc` strict clean; Python:"
+          },
+          "credentials": {
+            "found": true,
+            "count": 4,
+            "at": "SKILL.md:4",
+            "text": "Build and harden MCP (Model Context Protocol) servers and clients for a Neovim-first stack: the phlow agent runtime's…"
+          },
+          "installs": {
+            "found": false
+          }
+        },
         "adapt": null,
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "049d2d81667bdbaeadc81ce768729c082bbffc3fd2e8d4d4a459d65f9602cdb0",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "curl",
+          "gcc",
+          "jq",
+          "neovim",
+          "nodejs",
+          "python3",
+          "rustc",
+          "typescript",
+          "uv"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; cargo, curl, gcc, jq, neovim, nodejs, python3, rustc, typescript, uv; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, curl, gcc, jq, neovim, nodejs, python3, rustc, typescript, uv"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

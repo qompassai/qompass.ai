@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-usability-audit",
     "dir_name": "local-usability-audit",
     "home": "custom-skills",
     "description": "Structured usability + accessibility audit for estate interfaces (Slint apps, qompass.ai web, editor surfaces): Nielsen's ten heuristics with severity ratings, plus a WCAG-anchored accessibility pass (semantics, keyboard, focus, contrast computed from tokens, zoom, reduced motion). Use when auditing a screen or flow for usability problems, before shipping UI, or as the validation step after generating UI. Adapted clean-room from Uxcel's heuristics audit and MAX-DESIGN's accessibility audit (design-skills review, 2026-12-09).",
-    "version": "06f39a941d1d",
-    "content_sha256": "06f39a941d1d3e7dd1d3d9209e16b5fd77ecd6a584a632b1d491207a1189548d",
+    "version": "35cbc1e4141f",
+    "content_sha256": "35cbc1e4141fd82675c84c3baf42a4aee2c52e0beda8c5cdd53fdbe1548e1a62",
     "token_cost": {
       "body": 1154,
       "references": 1166,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "06f39a941d1d3e7dd1d3d9209e16b5fd77ecd6a584a632b1d491207a1189548d",
+        "version": "35cbc1e4141fd82675c84c3baf42a4aee2c52e0beda8c5cdd53fdbe1548e1a62",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "36cf38ea51fd411a51caf226c99b6432b3e69571b1698b9a6bb2f039bfe309ad",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

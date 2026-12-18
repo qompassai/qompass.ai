@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-just",
     "dir_name": "local-tiger-style-just",
     "home": "custom-skills",
     "description": "Write or review justfiles in the Owner's Tiger Style: safety-first standard for the just command runner with explicit contracts, guards, bounded work, and disciplined side effects. Use when writing, regenerating, reviewing, or debugging justfiles and just recipes. Toolchain pairing: just-lsp for LSP, just's own formatter (`just --fmt --unstable`, as Diver invokes it) for formatting; no DAP - a command runner has no debugger. Covers settings discipline (explicit shell, no ambient dotenv), parameters and variables as the input contract, guard assertions with failure messages, dependency and module structure, quoting and injection discipline, destructive-recipe confirmation, working-directory semantics, and half-adversarial test splits. Trigger keywords: just, justfile, recipe, just --fmt, just-lsp, set shell, mod, import, confirm, dry-run. See references/TIGER_STYLE_JUST.md for the full guide.",
-    "version": "41937028a299",
-    "content_sha256": "41937028a2996d2a9b28fa657a2a0352a6c9bc2b4b050523f1157a667c163558",
+    "version": "365e684e144e",
+    "content_sha256": "365e684e144e58d3e44a75ebb154f49384f168a217ac347b1591e501b496ffd7",
     "token_cost": {
       "body": 1360,
       "references": 10857,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "41937028a2996d2a9b28fa657a2a0352a6c9bc2b4b050523f1157a667c163558",
+        "version": "365e684e144e58d3e44a75ebb154f49384f168a217ac347b1591e501b496ffd7",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "299056f97a000eedc05cd0bd5ffa1f7c1a868def6697f79db84d2c343fadc80d",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bash",
+          "coreutils",
+          "just",
+          "just-lsp"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; bash, coreutils, just, just-lsp; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bash, coreutils, just, just-lsp"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

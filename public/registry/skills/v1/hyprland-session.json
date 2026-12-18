@@ -4,7 +4,7 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "hyprland-session",
@@ -44,8 +44,15 @@
         "source": "registry"
       },
       "steps": {
-        "kind": "none",
-        "items": []
+        "kind": "sections",
+        "items": [
+          "Activation. Skill resources: none — this skill is SKILL.md only, no scripts or references.",
+          "Monitors won't wake after sleep. the owner's wakeup recipe (from scripts/monitor_wakeup.sh):",
+          "After editing Hyprland config — reload with the bar.",
+          "monitors.conf is generated — never hand-edit it. monitors.conf is written by nwg-displays; its header says so:",
+          "Tile/free layout toggle. the owner toggles between Hyprland's default tiling and an all-floating mode via a symlink plus a state file.",
+          "Diagnostics"
+        ]
       },
       "audit": {
         "format": {
@@ -53,12 +60,81 @@
           "issues": []
         },
         "format_checked": "2026-12-14",
-        "skill_md_sha256": null,
-        "provenance": null,
-        "flags": null,
+        "skill_md_sha256": "349ef8d0d5c900ac55c7c6fb524639049d42ed6cee0ef65d06e20bf136b94878",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
         "adapt": null,
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "5d81f67a3a7a925e8610af79d5b7eec6904fcd9198c768c078dff57d84213245",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "procps",
+          "quickshell"
+        ],
+        "outside": {
+          "hyprctl": "talks to the running compositor"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs hyprctl, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; coreutils, procps, quickshell; also needs hyprctl; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, procps, quickshell"
+          ],
+          [
+            "Needs from the machine",
+            "hyprctl (talks to the running compositor)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs hyprctl, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Changes the machine it runs on, so it was not run for a recording."

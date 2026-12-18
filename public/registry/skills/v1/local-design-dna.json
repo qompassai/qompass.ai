@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-design-dna",
     "dir_name": "local-design-dna",
     "home": "custom-skills",
     "description": "Quantified design identity for estate surfaces: capture a reference design as a three-layer JSON profile (measurable tokens, qualitative style, special-rendering effects), measure its colours deterministically instead of estimating them by eye, generate against the profile, and close the loop with a numeric verify gate (per-colour delta E, coverage-weighted mean, coverage drift) that passes or fails the build before any human eye is asked to judge fidelity. Use when a bespoke or lumen surface must match a reference design, when a style must be carried across surfaces as data, or when \"does it look right\" needs a number. Trigger keywords: design DNA, design profile JSON, measured palette, delta E verify, colour fidelity gate, tokens from reference.",
-    "version": "057e88bfc5c8",
-    "content_sha256": "057e88bfc5c876c647536a9359d9c83f281556301ba37fb02f6b6f04d8f050d6",
+    "version": "c64435e850de",
+    "content_sha256": "c64435e850de85e780fef4172a37805ade1ff83689eea21b03ed632340905d8a",
     "token_cost": {
       "body": 2479,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "057e88bfc5c876c647536a9359d9c83f281556301ba37fb02f6b6f04d8f050d6",
+        "version": "c64435e850de85e780fef4172a37805ade1ff83689eea21b03ed632340905d8a",
         "snapshot_date": "null"
       }
     ],
@@ -92,6 +92,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "6242812bbffe2b4ed24e84d39103429e4cd1c866cc2f27bc8e4f79ed8a59d9b6",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-godot-performance-optimization",
     "dir_name": "local-godot-performance-optimization",
     "home": "custom-skills",
     "description": "The estate performance skill: profile before optimising, name the bottleneck class (CPU logic, physics, draw calls, memory, load hitches), then apply the matching cure — pooling, visibility-gated processing, instanced/batched rendering, staggered expensive queries, simplified collision, worker-thread offload, texture compression. Written for torogao/lumen titles and for judging the performance of decompiled Godot projects under census. Use when a title drops frames, a budget is blown, or an optimisation is proposed. Trigger keywords: profiling, bottleneck, frame budget, object pooling, culling, draw calls, instancing, staggered updates, MultiMesh.",
-    "version": "c9e754324237",
-    "content_sha256": "c9e754324237aae5897615d893934cda7a882d4ef886bb197bd6b3cd03daabc7",
+    "version": "91754809a2be",
+    "content_sha256": "91754809a2be2516495e4ac41ac78c9d2a07973e41592b4bec52898ac06990f3",
     "token_cost": {
       "body": 1049,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "c9e754324237aae5897615d893934cda7a882d4ef886bb197bd6b3cd03daabc7",
+        "version": "91754809a2be2516495e4ac41ac78c9d2a07973e41592b4bec52898ac06990f3",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "5f7a5811063c723806098efd3d6dade5e349f1ee1ad57944ca9b021f73aebb21",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

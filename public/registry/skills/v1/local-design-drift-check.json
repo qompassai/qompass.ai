@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-design-drift-check",
     "dir_name": "local-design-drift-check",
     "home": "custom-skills",
     "description": "Deterministic drift checking for estate UI: a surface is checked against its own design lock and token system, and findings are tiered must / drift / taste with a numeric score. Covers Slint theme usage and web CSS. Use before calling UI work done, when auditing a screen for generic-default creep (\"AI slop\"), or when a redesign must prove it stayed inside the lock. Adapted clean-room from broom-design's checker concept, ad-design-engine's signature registry, and the DSH design_lint rule style (design-skills review, 2026-12-09). This skill is the method and the checker's contract; the checker itself is carried with the skill in `checker/` (see below).",
-    "version": "a9603c88bfb9",
-    "content_sha256": "a9603c88bfb93008487ca3f3589b74e1e39d80236de2cf52801eaacc5db81fd8",
+    "version": "564544df7118",
+    "content_sha256": "564544df71187462ed572d084d06a166dd014a2bcff8c626ccb9cd2a0875a7f1",
     "token_cost": {
       "body": 1274,
       "references": 876,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "a9603c88bfb93008487ca3f3589b74e1e39d80236de2cf52801eaacc5db81fd8",
+        "version": "564544df71187462ed572d084d06a166dd014a2bcff8c626ccb9cd2a0875a7f1",
         "snapshot_date": "null"
       }
     ],
@@ -106,6 +106,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "1851939b965b2d8cb6c2dd630164abf98c594cb97d39f8b25f4c9848a4c438b3",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-10-30": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-10-30, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; also needs Rust nightly-2026-10-30; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-10-30 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-10-30, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its test data isn't shipped with the skill, so its script could not run on real input."

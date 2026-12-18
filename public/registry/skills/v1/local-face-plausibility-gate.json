@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-face-plausibility-gate",
     "dir_name": "local-face-plausibility-gate",
     "home": "custom-skills",
     "description": "Gate animated or rigged faces on anatomical possibility: a vision evaluator answers a five-item checklist — singularity, layer order, positional possibility, state possibility, temporal consistency — on crops taken from the FINAL encoded artifact at viewing size and at ≥6x, including expression extremes and mid-transition frames. Catches the failures the Owner's eye catches instantly: eyelids floating above the eyes, ghost pupils — configurations no real lid/iris/sclera arrangement can produce. One impossibility fails the artifact outright, regardless of other scores. Complements local-face-state-measurement (where things are), the D-216 face-legibility gate, and the D-221 expected-vs-seen doctrine. Use before delivering any animated, rigged, or composited face — avatar rigs, idle strips, img2video output. Trigger keywords: plausibility, impossible eyes, superimposed, ghost eye, doubled pupil, lid above the eye, detached lid, face gate, pre-delivery.",
-    "version": "5bdf789dd1b3",
-    "content_sha256": "5bdf789dd1b36242ceddd293cdcc08c3e51f1ce6495d1ce9281d9434667f17b1",
+    "version": "96494dff9011",
+    "content_sha256": "96494dff9011f131292d379a374f498c704efb7530693e42a49a85e6109cfc17",
     "token_cost": {
       "body": 4651,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "5bdf789dd1b36242ceddd293cdcc08c3e51f1ce6495d1ce9281d9434667f17b1",
+        "version": "96494dff9011f131292d379a374f498c704efb7530693e42a49a85e6109cfc17",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e9d8570c2427420904e98ce04733d04910191dac3415fefcb19f32787ac00071",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

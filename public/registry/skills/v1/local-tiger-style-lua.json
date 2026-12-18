@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-lua",
     "dir_name": "local-tiger-style-lua",
     "home": "custom-skills",
     "description": "Write or review Lua code in the Owner's Tiger Style: safety-first Lua standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, or reviewing Lua — especially Neovim config and plugins. See references/TIGER_STYLE_LUA.md for the full guide.",
-    "version": "017352d5173d",
-    "content_sha256": "017352d5173dc1112b4ded08d02a0439c1662286e069f58acabb5be8d498dec3",
+    "version": "46181a6d18a2",
+    "content_sha256": "46181a6d18a2a2b6082bf595c5e1cb8b90df65e7aa5d60cb94912f53e2e2aea9",
     "token_cost": {
       "body": 1591,
       "references": 11319,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "017352d5173dc1112b4ded08d02a0439c1662286e069f58acabb5be8d498dec3",
+        "version": "46181a6d18a2a2b6082bf595c5e1cb8b90df65e7aa5d60cb94912f53e2e2aea9",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,52 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "4c436ea3ce09cafbbfbe9a7bafbd1dc9cd2461d8da7653bb647d82fdeed8bb6a",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "lua-language-server",
+          "luacheck",
+          "lua5_4",
+          "luajit",
+          "stylua"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; lua-language-server, luacheck, lua5_4, luajit, stylua; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "lua-language-server, luacheck, lua5_4, luajit, stylua"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-lua.gif",

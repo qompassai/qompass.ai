@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-voice-debug",
     "dir_name": "local-voice-debug",
     "home": "custom-skills",
     "description": "Debug an estate voice integration from logs, not guesses: propose the instrumentation plan and stop for alignment, install a dev-only NDJSON log pipeline (client logger to a local sink, audio reduced to byte counts — never raw audio, tokens, or keys), then run the fix loop: match the reported symptom to a log signature, fix one thing, re-test, and append the confirmed row. Hook points and the starter symptom table cover the estate's stacks — whisper transcription, Kokoro and torori/Qwen3-TTS generation, app mic and playback wiring — plus the designed-unverified Grok realtime leg. Adapted from grok-voice's debug-voice (MIT), whose log contract is stack-portable. Use when voice mode, dictation, or read-aloud misbehaves, when a voice feature has no debug logging yet, or when a voice session must be reconstructed after the fact. Trigger keywords: debug voice, voice logs, NDJSON, voice session, dictation broken, read-aloud broken.",
-    "version": "ce6d75b54898",
-    "content_sha256": "ce6d75b54898c024a06f6639a99abccc6e2527aa01be9c29ccbd5cf80d78c601",
+    "version": "ac7ed6c4a43d",
+    "content_sha256": "ac7ed6c4a43db161ab03cf6a8b9c7f298b060fc80fe6e55664cba0951234397f",
     "token_cost": {
       "body": 3262,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "ce6d75b54898c024a06f6639a99abccc6e2527aa01be9c29ccbd5cf80d78c601",
+        "version": "ac7ed6c4a43db161ab03cf6a8b9c7f298b060fc80fe6e55664cba0951234397f",
         "snapshot_date": "null"
       }
     ],
@@ -105,6 +105,50 @@
           "verdict": "Updated and read against its source. Not tested with an agent, so it has no rating."
         },
         "status": "reviewed"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "f53febc23304c4a3b8425bd07775fff9198ab3319333dfa5e9d8ec66bf8f7858",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "curl",
+          "jq"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; coreutils, curl, jq; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, curl, jq"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is generated media. Nothing was generated for this page."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-img2video-pipeline",
     "dir_name": "local-img2video-pipeline",
     "home": "custom-skills",
     "description": "Produce short anime-style clips the way Sky's \"Zucker Wars\" was made: styled stills first, image-to-video second, disciplined finishing third, across paid APIs, free tiers, and local models, with the provider chosen per shot instead of by habit.",
-    "version": "e404542ea5e1",
-    "content_sha256": "e404542ea5e1cb6959707a02c00d61263adda231ab1945c4a7bd272be99f1951",
+    "version": "61415715cd8f",
+    "content_sha256": "61415715cd8f48d35b4e7af4f0f314feb11a6e16a81f414fd45bba08d8803df5",
     "token_cost": {
       "body": 2351,
       "references": 6556,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e404542ea5e1cb6959707a02c00d61263adda231ab1945c4a7bd272be99f1951",
+        "version": "61415715cd8f48d35b4e7af4f0f314feb11a6e16a81f414fd45bba08d8803df5",
         "snapshot_date": "null"
       }
     ],
@@ -107,6 +107,52 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "2681c96a6672498c5bd1bf3fde409684d020d0c1e9f44471833288ff3aa810c6",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "pass",
+          "python3",
+          "diffusers",
+          "requests",
+          "torch"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; pass, python3, diffusers, requests, torch; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "pass, python3, diffusers, requests, torch"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-img2video-pipeline.gif",

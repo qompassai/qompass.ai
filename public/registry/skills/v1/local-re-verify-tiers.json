@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-re-verify-tiers",
     "dir_name": "local-re-verify-tiers",
     "home": "custom-skills",
     "description": "Verify a reimplementation against its original in risk-matched tiers: compared/excluded state lists written before comparing, bit-level comparison with ULP diagnosis, random draw-order diffing, checkpoint-digest determinism, fuzzing from real captured states, and real-save round trips — with compared-case counts so a test that checked nothing cannot pass. Use after any rebuilt slice (reader, mechanic, system) and before it lands. Trigger keywords: verify parity, bit-exact, bit exact, ULP, draw order, determinism check, fuzz from real states, save round trip, test tiers, compared cases.",
-    "version": "a26ff739b93e",
-    "content_sha256": "a26ff739b93e036e7c34a1b99106f9a793d48cc0b04a7bd837061cee05d4dbda",
+    "version": "ad35a35378de",
+    "content_sha256": "ad35a35378de2197bebeb2e5b2b0f6cc59f8d715983abdebf340611dbb5fb6c6",
     "token_cost": {
       "body": 1883,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "a26ff739b93e036e7c34a1b99106f9a793d48cc0b04a7bd837061cee05d4dbda",
+        "version": "ad35a35378de2197bebeb2e5b2b0f6cc59f8d715983abdebf340611dbb5fb6c6",
         "snapshot_date": "null"
       }
     ],
@@ -92,6 +92,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "0bc1f646b71018277a9c558e7609b19273b041962f04696a27f8b90a5437587b",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Works on a game's own files, which can't be republished."

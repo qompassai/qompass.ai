@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-game-lessons-harvest",
     "dir_name": "local-game-lessons-harvest",
     "home": "custom-skills",
     "description": "Harvest a game in active production into the estate's existing MCPs: census the game's codified tools and lessons ledger, decompose each item into game-specific config vs universal mechanism, census the MCP fleet's real tool-naming conventions from quoted tool names, then produce a mapping — per item: generalized form, Bloch content label, target existing MCP, proposed tool names in that host's convention, effort, dependencies — with genuine host/label forks walked to the Owner one at a time and a sequenced implementation plan (verification lane first). Use when a game's lanes have accumulated one-off tools and hard-won lessons that should serve future titles, when asked to 'fold this game's lessons into the MCPs', 'make this reusable for other games', or at a production milestone (portrait lock, slice complete, ship) where the harvest is ripe.",
-    "version": "8e9a052511f5",
-    "content_sha256": "8e9a052511f568c02bc04bd60c3a75701cf88465249c53f7c470017447ceb2a4",
+    "version": "207ca6f8ca4d",
+    "content_sha256": "207ca6f8ca4de247324ebdd96be56d5dc0e069ca1d7dc3438570455097b68327",
     "token_cost": {
       "body": 2823,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "8e9a052511f568c02bc04bd60c3a75701cf88465249c53f7c470017447ceb2a4",
+        "version": "207ca6f8ca4de247324ebdd96be56d5dc0e069ca1d7dc3438570455097b68327",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "739f4f4b2130df98465ce847efc60fe2f6056662146d325fccc6dc2f09fa09f5",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-godot-genre-survival",
     "dir_name": "local-godot-genre-survival",
     "home": "custom-skills",
     "description": "Survival-genre template for ardor and boudoir: activity-scaled needs decay with gradual (never instant) starvation consequences, tiered tool yields, stack-and-weight inventory discipline, recipe discovery instead of recipe guessing, spawn safe zones, and the world-state separation (clock and world state held outside UI). Use when scaffolding a survival, gathering, or crafting title, or reviewing its balance tables. Trigger keywords: survival, needs, hunger, decay rate, crafting, recipe discovery, tool tier, safe zone, stack limit, weight capacity.",
-    "version": "75ab0fd646cc",
-    "content_sha256": "75ab0fd646cc2c276cd4c5765eb9f44dfdbb405952dc640831607f65abc6c1e9",
+    "version": "6a5959e77ac1",
+    "content_sha256": "6a5959e77ac1b9730dc2a386a1fe4f7c08cd4cfad0779a02784035c16771e645",
     "token_cost": {
       "body": 901,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "75ab0fd646cc2c276cd4c5765eb9f44dfdbb405952dc640831607f65abc6c1e9",
+        "version": "6a5959e77ac1b9730dc2a386a1fe4f7c08cd4cfad0779a02784035c16771e645",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "7919b86704bb09208b9ac432c5aef47ed65008ad03c5175966c9c391858339a3",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

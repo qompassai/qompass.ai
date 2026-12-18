@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-firebase-firestore",
     "dir_name": "local-firebase-firestore",
     "home": "custom-skills",
     "description": "Sets up, manages, queries, and configures Cloud Firestore databases (Standard/Enterprise edition), including data modeling, security rules, indexes, and SDK integrations (Web, Admin, Python, iOS, Android, Flutter). Use when adding or migrating app databases, creating/listing Firestore databases, defining data models/indexes, writing SDK queries, or integrating Firestore SDKs. For authoring or modifying Firestore Security Rules (firestore.rules), delegate to the firestore-rules-author subagent if subagent delegation is available, or use firestore-rules-creation otherwise. Don't use for Data Connect, BigQuery, or standalone Hosting, Auth, Storage/GCS, Crashlytics, or Functions tasks.",
-    "version": "ba8a8685b1d9",
-    "content_sha256": "ba8a8685b1d9417b6a525bb5a2ee3cb273997bae6bf3cb8b90ad001ea6d5ea2e",
+    "version": "838a8309fbc0",
+    "content_sha256": "838a8309fbc0498df71e8069b6aa02990bbd97d4ce33e86eca3becbcaf0f449a",
     "token_cost": {
       "body": 1494,
       "references": 16557,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "ba8a8685b1d9417b6a525bb5a2ee3cb273997bae6bf3cb8b90ad001ea6d5ea2e",
+        "version": "838a8309fbc0498df71e8069b6aa02990bbd97d4ce33e86eca3becbcaf0f449a",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "2b94bdb16bed6642d764f78e7de17d35feadca4f11b36f088096d399ab2752e1",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "firebase-tools",
+          "flutter",
+          "nodejs"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; firebase-tools, flutter, nodejs; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "firebase-tools, flutter, nodejs"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Needs a Firebase project and a signed-in account. None was used for this page."

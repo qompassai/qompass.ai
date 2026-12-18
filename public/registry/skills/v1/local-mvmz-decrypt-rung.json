@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mvmz-decrypt-rung",
     "dir_name": "local-mvmz-decrypt-rung",
     "home": "custom-skills",
     "description": "Decrypt RPG Maker MV/MZ encrypted images (.rpgmvp to PNG) with fathom under never-record discipline: the key is read from the title's own data/System.json (encryptionKey) at runtime, held in memory only, and never written to any log, manifest, error, fixture, or commit. The lane is the images half of the MV/MZ encrypted-media story; the audio half (.rpgmvo/.rpgmvm) predates it in audio_re.rs and shares one decrypt core. Commissioned by D-1651 (2026-11-16) to close audit item B-03 in the D-1563 remake programme. Trigger keywords: rpgmvp, rpg maker mv, rpg maker mz, mv/mz decrypt, encryptionKey, never-record, fake header, RPGMV, extract_rpgmaker_mv_images.",
-    "version": "a73f33b8eda5",
-    "content_sha256": "a73f33b8eda5d4312204b8b82dd6dcb2ae3b59945f062b0660216a03a5b23228",
+    "version": "46c0624f276b",
+    "content_sha256": "46c0624f276b353502e0d0aa65f8b5a520132663d3a4e2e47cc94702d920d2fa",
     "token_cost": {
       "body": 2004,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "a73f33b8eda5d4312204b8b82dd6dcb2ae3b59945f062b0660216a03a5b23228",
+        "version": "46c0624f276b353502e0d0aa65f8b5a520132663d3a4e2e47cc94702d920d2fa",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,52 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "acec230881d38f96450ee746b239cdc9d54fa71604328b4d3531478f4251673b",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "git",
+          "rustc",
+          "rustfmt"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, git, rustc, rustfmt; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, git, rustc, rustfmt"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Works on a game's own files, which can't be republished."

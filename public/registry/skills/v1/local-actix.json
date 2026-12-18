@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-actix",
     "dir_name": "local-actix",
     "home": "custom-skills",
     "description": "Work on Actix Web 4.23.0 services in the estate shape: every Actix service follows the core/surface split — a framework-free core crate holding the domain service (validation, storage, invariants), and a surface crate that alone depends on actix-web, pins it at =4.23.0, owns the App, routing, extractors, shared-state registration, and the ResponseError mapping, and is exercised headlessly through actix_web::test. Covers the handler/extractor model, the idiomatic bootstrap, the error model, the documented headless test route, and the checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing an actix-web service, an App, a handler, or web extractors. Trigger keywords: actix, actix-web, web service, HttpServer, App, handler, extractor, Responder, ResponseError, init_service.",
-    "version": "2c97b14c9252",
-    "content_sha256": "2c97b14c9252d15c53c738f2cb80ecc07ec5b547166279384335a84c289626af",
+    "version": "2e4e965f7f0c",
+    "content_sha256": "2e4e965f7f0c124956f4ebca91d500ed37bf85d0dfd627128489fe8574a78c09",
     "token_cost": {
       "body": 2451,
       "references": 2743,
@@ -35,6 +35,10 @@
       {
         "version": "2c97b14c9252d15c53c738f2cb80ecc07ec5b547166279384335a84c289626af",
         "snapshot_date": "2026-12-14T03:23:07Z"
+      },
+      {
+        "version": "2e4e965f7f0c124956f4ebca91d500ed37bf85d0dfd627128489fe8574a78c09",
+        "snapshot_date": "null"
       }
     ],
     "profile": {
@@ -97,6 +101,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "c8a709a3d25bbece5bacb4be819af009e7af40b40f623d28898328f00a2f6ca7",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-09-25": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-09-25, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; also needs Rust nightly-2026-09-25; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-09-25 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-09-25, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-go",
     "dir_name": "local-tiger-style-go",
     "home": "custom-skills",
     "description": "Write or review Go code in the Owner's Tiger Style: safety-first Go standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Go - especially CLIs, services, and tooling. Toolchain pairing: gopls for LSP (diagnostics, completions, code actions), gofmt and goimports for formatting, delve (dlv) for DAP debugging. Covers contract-first design, errors-as-values with %w wrapping, bounded goroutines and retries, and half-adversarial test splits. Trigger keywords: goroutine leak, data race, error wrapping, nil map, context cancellation, cgo. See references/TIGER_STYLE_GO.md for the full guide.",
-    "version": "868b34419f25",
-    "content_sha256": "868b34419f2500a0d9a8984cda7e5bdc473a2e929dd5a06e20aa5be1a60678bd",
+    "version": "86ef4faadb0a",
+    "content_sha256": "86ef4faadb0a1c0a08747b9f663cd7c91afff19902220e7cc38da27007b059b2",
     "token_cost": {
       "body": 1365,
       "references": 8360,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "868b34419f2500a0d9a8984cda7e5bdc473a2e929dd5a06e20aa5be1a60678bd",
+        "version": "86ef4faadb0a1c0a08747b9f663cd7c91afff19902220e7cc38da27007b059b2",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,52 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "cde1e881a7c9b9ee2ace12ac9b07ab6a8dee0c300107d0b14c008b5140403cf2",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "delve",
+          "go",
+          "gopls",
+          "gotools",
+          "govulncheck"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; delve, go, gopls, gotools, govulncheck; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "delve, go, gopls, gotools, govulncheck"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-go.gif",

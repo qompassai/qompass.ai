@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-hipaa-risk-assessment",
     "dir_name": "local-hipaa-risk-assessment",
     "home": "custom-skills",
     "description": "Run a HIPAA Security Rule risk analysis end to end on the NIST SP 800-30 Rev. 1 method for a small cloud-only healthcare nonprofit: charter, asset inventory built from systems of record, data-flow map, threat/vulnerability analysis, the risk register with full causal chains, and the risk management plan. Use when starting, refreshing, or delta-reviewing a security risk assessment, or when a register row needs a defensible likelihood/ impact derivation. Companion to bacchetta curriculum Module 02.",
-    "version": "b13936ccd6c0",
-    "content_sha256": "b13936ccd6c0172efb1288c7a2b306a9d72f092a5363a5f6ecc4f22e2d38a32a",
+    "version": "47190dfef4df",
+    "content_sha256": "47190dfef4dfbf47c1ad2a65d010377634a373d3b08064e26da1a1d5f59788fd",
     "token_cost": {
       "body": 943,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "b13936ccd6c0172efb1288c7a2b306a9d72f092a5363a5f6ecc4f22e2d38a32a",
+        "version": "47190dfef4dfbf47c1ad2a65d010377634a373d3b08064e26da1a1d5f59788fd",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "1fa59566f19f5d62477e229f197a7697ad5e9488ec3da69e28c8f8b5142d3dc8",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "the bacchetta server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the bacchetta server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs the bacchetta server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "the bacchetta server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the bacchetta server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."

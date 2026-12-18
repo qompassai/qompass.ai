@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-firebase-ai-logic-basics",
     "dir_name": "local-firebase-ai-logic-basics",
     "home": "custom-skills",
     "description": "Integrates Firebase AI Logic (formerly Vertex AI for Firebase) into mobile and web apps (Android, iOS, Web, and Flutter) to call Gemini models from client code. Use when provisioning or initializing Firebase AI Logic, or adding Gemini features to an app: text generation, multimodal input, chat, streaming, structured output, hybrid on-device inference, App Check protection, or switching models with Remote Config.",
-    "version": "65235416772d",
-    "content_sha256": "65235416772d9f2a9775e1ff8544c2877bdf7e3d32e319a3a1fabeed681852cf",
+    "version": "e739abe16714",
+    "content_sha256": "e739abe16714474dd95545551a0f3c78a5b48e27b627450e8d87c3cd66283c66",
     "token_cost": {
       "body": 3225,
       "references": 12967,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "65235416772d9f2a9775e1ff8544c2877bdf7e3d32e319a3a1fabeed681852cf",
+        "version": "e739abe16714474dd95545551a0f3c78a5b48e27b627450e8d87c3cd66283c66",
         "snapshot_date": "null"
       }
     ],
@@ -111,6 +111,55 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "848f7ec88eca9a1b8272b7c9b8f64415f23072971183145d64df999c5ab73985",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "nodejs"
+        ],
+        "outside": {
+          "xcodebuild": "macOS only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs xcodebuild, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; nodejs; also needs xcodebuild; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "nodejs"
+          ],
+          [
+            "Needs from the machine",
+            "xcodebuild (macOS only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs xcodebuild, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Needs a Firebase project and a signed-in account. None was used for this page."

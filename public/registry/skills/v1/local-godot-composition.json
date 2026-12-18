@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-godot-composition",
     "dir_name": "local-godot-composition",
     "home": "custom-skills",
     "description": "Entity composition discipline for ardor/torogao/lumen authoring: an entity is an orchestrator root plus single-responsibility components (health, velocity, hitbox, status, input, visual sync); components report up by events and receive work by calls down; dependencies are injected explicitly, never discovered by tree position; state lives as child state where that is the model. Use when designing an entity, splitting a god-object script, or reviewing component wiring in a scene spec. Trigger keywords: composition, orchestrator, has-a, component, health component, velocity component, signal up method down, dependency injection.",
-    "version": "537182e5622f",
-    "content_sha256": "537182e5622fa3b3021c6e3e75528c894a9dda1dcf560d355150b9b135599acb",
+    "version": "5f88a849698f",
+    "content_sha256": "5f88a849698fb0cd5385328c462f917c8546b13a3fc81cd288db1c2673793314",
     "token_cost": {
       "body": 903,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "537182e5622fa3b3021c6e3e75528c894a9dda1dcf560d355150b9b135599acb",
+        "version": "5f88a849698fb0cd5385328c462f917c8546b13a3fc81cd288db1c2673793314",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "22e5e97d2d46c799e69f9439174ab91467f006599a021b82f0d08ece135215da",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

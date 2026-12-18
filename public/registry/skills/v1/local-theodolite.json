@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-theodolite",
     "dir_name": "local-theodolite",
     "home": "custom-skills",
     "description": "Use theodolite, the estate's headless LSP bridge MCP: pinned language-server sessions exposed as 13 closed read tools (session_status, diagnostics, hover, definition, references, document_symbols, workspace_symbols, code_actions listing-only, rename_preview, session_restart) for editor-free contexts — primo workers, gates, sandbox agents. Use when a lane needs real LSP diagnostics or semantics without an editor, when choosing between theodolite and periscope, or when a zero-diagnostics result must be verified. Trigger keywords: theodolite, LSP bridge, bridge.toml, headless diagnostics, bacon-ls locations, copy-route, session_status.",
-    "version": "e26523b2928e",
-    "content_sha256": "e26523b2928e26f55a49960b38162da9bf5d22113a0d0d363300117c4eabfbd3",
+    "version": "ecfc06789c96",
+    "content_sha256": "ecfc06789c96154ec0b3bae8504f65b1ee6bd4d4951965be338cf10021f08976",
     "token_cost": {
       "body": 647,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e26523b2928e26f55a49960b38162da9bf5d22113a0d0d363300117c4eabfbd3",
+        "version": "ecfc06789c96154ec0b3bae8504f65b1ee6bd4d4951965be338cf10021f08976",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,55 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "0caef7859ca3f66732a5aa0b63402ec1078b6e972c43d8abd837871e728d66a2",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bacon"
+        ],
+        "outside": {
+          "the theodolite server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the theodolite server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; bacon; also needs the theodolite server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bacon"
+          ],
+          [
+            "Needs from the machine",
+            "the theodolite server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the theodolite server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "It needs a running service, desktop or device that the recording sandbox doesn't have."

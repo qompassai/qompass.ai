@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-skill-content-audit",
     "dir_name": "local-skill-content-audit",
     "home": "custom-skills",
     "description": "Audit a third-party skill, plugin or prompt pack for hidden or hostile content before anything in it is adapted, installed or trusted: a static scan of every file for orders aimed at the reading agent (English and Chinese), invisible or encoded text, credential and upload shapes, fetch-and-run and destructive commands, then a ruled verdict of CLEAN, FLAGGED or MALICIOUS-SUSPECT tied to the exact bytes. Use before adapting or installing any skill written outside the estate, when comparing skill collections, or when an adopted skill's source changes. Not for whole files from an outside agent (local-agent-file-intake) or model files (local-gguf-radar, local-model-gate).",
-    "version": "4e64837ac5b0",
-    "content_sha256": "4e64837ac5b07a679ba89a69f2d38cb065cffd18cc80a0cc92a80919e8f3c55d",
+    "version": "f2ada2fb0b48",
+    "content_sha256": "f2ada2fb0b481d0d6592f809455d0fa109c299d0395e16999b84deaf5fa42426",
     "token_cost": {
       "body": 1306,
       "references": 135,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "4e64837ac5b07a679ba89a69f2d38cb065cffd18cc80a0cc92a80919e8f3c55d",
+        "version": "f2ada2fb0b481d0d6592f809455d0fa109c299d0395e16999b84deaf5fa42426",
         "snapshot_date": "null"
       }
     ],
@@ -104,6 +104,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "f2e5e0ee04de2792dd7c6bc1ff79a785a3841560d55da37426687fd1f5f0de58",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "git",
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; git, python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "git, python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-skill-content-audit.gif",

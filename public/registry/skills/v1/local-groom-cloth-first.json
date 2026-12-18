@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-groom-cloth-first",
     "dir_name": "local-groom-cloth-first",
     "home": "custom-skills",
     "description": "Groom discipline (scalp→guides→clumps→baked hair cards) and cloth-first costume construction (2D pattern→sew→simulate→skin) for estate characters, Blender local route. Proven end-to-end on Sadie in industry-methods lane 9 (2026-12-04). Use when building hair as a groom, baking hair cards, or drafting/sewing/simulating a garment instead of modelling it.",
-    "version": "667e15a0b0b6",
-    "content_sha256": "667e15a0b0b6e84b79dcb22adacdcfe35377741c3ed9a370d054f7d98e7c1841",
+    "version": "03df19fb857b",
+    "content_sha256": "03df19fb857badb8b152eb04d746acad5b69ad25b1ff6284dac20fbb05742363",
     "token_cost": {
       "body": 1267,
       "references": 4941,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "667e15a0b0b6e84b79dcb22adacdcfe35377741c3ed9a370d054f7d98e7c1841",
+        "version": "03df19fb857badb8b152eb04d746acad5b69ad25b1ff6284dac20fbb05742363",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "289474e8d4310c6702b02d981d51c430b9134b0bca7b2d9abf9782249027fee6",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "blender",
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; blender, python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "blender, python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."

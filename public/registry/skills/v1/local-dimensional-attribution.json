@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-dimensional-attribution",
     "dir_name": "local-dimensional-attribution",
     "home": "custom-skills",
     "description": "Attribute a clip's per-joint residual field to its cause — rig dimensions vs source-track error vs solver/IK behaviour vs unexplained — and convert only the proven dimensional part into a rig adjustment sheet, using the dimfit.py + scenespec.py fitter in the mocap validity toolchain. Trigger when a replica/retarget residual needs a cause, not just a size; a rig adjustment is proposed from a photographic track; or a validity verdict rests on analyst elimination and should be a measurement instead.",
-    "version": "73184b8786c9",
-    "content_sha256": "73184b8786c9d1927e9eb81d560b849ffdd5a466442bc56d8f1b767352f80872",
+    "version": "8b8489ea2cbc",
+    "content_sha256": "8b8489ea2cbcf50a7b81af777c60312e23f9a8e82b8d1bcb4add1f07b6570f3d",
     "token_cost": {
       "body": 1624,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "73184b8786c9d1927e9eb81d560b849ffdd5a466442bc56d8f1b767352f80872",
+        "version": "8b8489ea2cbcf50a7b81af777c60312e23f9a8e82b8d1bcb4add1f07b6570f3d",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b88421671d78afd48e2fbd403e4533b09e1d1cae3ab615874a1f4013bcb35840",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

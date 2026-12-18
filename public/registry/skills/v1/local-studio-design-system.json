@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-studio-design-system",
     "dir_name": "local-studio-design-system",
     "home": "custom-skills",
     "description": "Author or revise a Game Design Document (GDD) for one game system in the studio pipeline's systems-design phase. Builds the systems map first (every system, its dependencies, the pillar it serves), then writes the per-system GDD in required sections and checks alignment against the pillars. Use when the Owner asks to design a system, write or extend a GDD, map the game's systems, or propagate a design change across systems. Do NOT use for the concept or pillars themselves (local-studio-brainstorm) or for breaking an approved GDD into work (local-studio-create-epics).",
-    "version": "a2343f7961be",
-    "content_sha256": "a2343f7961bef73559348736852c8f938f6c9c3ba4b8c14ad73cab7e99433986",
+    "version": "91c7c74598c3",
+    "content_sha256": "91c7c74598c32f10a56767303374d37fb1e65ba68d6d3d02fd4a09efd2c16216",
     "token_cost": {
       "body": 1054,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "a2343f7961bef73559348736852c8f938f6c9c3ba4b8c14ad73cab7e99433986",
+        "version": "91c7c74598c32f10a56767303374d37fb1e65ba68d6d3d02fd4a09efd2c16216",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b3588f6f60c4a59ebf98b9fcaf03f56519f2a48e0e1d66d28e08a135064a3726",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

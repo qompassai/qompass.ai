@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-vfx-water-crystal",
     "dir_name": "local-vfx-water-crystal",
     "home": "custom-skills",
     "description": "Water and crystal as one visual language for 3D skill effects: a ray-marched water orb that refracts the frame with an inverted horizon, beaded stream ropes, a whipping lash ending in a torn splash crown, crystals traced against their own half-space planes with dispersion and a climbing resonance band, shattering into Voronoi shards that fall and rest on a heightfield, caustics, and moon-glitter on tidal flats. Trigger when authoring water skills, crystal skills, splash/lash effects or shattering crystals for an estate title.",
-    "version": "0728b7caafe2",
-    "content_sha256": "0728b7caafe2216d8bb1fb8c3ba8814269d2466ffeeb4977705e21a8083201d7",
+    "version": "1109280dd73d",
+    "content_sha256": "1109280dd73d04b4ef6f26d07fd771d57f8534af0c8cca7d75d7ec20025afda8",
     "token_cost": {
       "body": 990,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "0728b7caafe2216d8bb1fb8c3ba8814269d2466ffeeb4977705e21a8083201d7",
+        "version": "1109280dd73d04b4ef6f26d07fd771d57f8534af0c8cca7d75d7ec20025afda8",
         "snapshot_date": "null"
       }
     ],
@@ -92,6 +92,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "0ae3340524c1da0c63f8dd8cab668bb10696b7b94149a3976e99a7c04629c0cc",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

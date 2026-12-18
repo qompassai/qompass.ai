@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-diver-lsp-config",
     "dir_name": "local-diver-lsp-config",
     "home": "custom-skills",
     "description": "Regenerate Neovim LSP configs in qompassai/diver with code-action support. Use when adding code actions to a diver lsp/<server>_ls.lua config, or when the Owner asks to regenerate diver LSP configs.",
-    "version": "aa66fa2d04f5",
-    "content_sha256": "aa66fa2d04f5baf743bd6f4e169eee1c163e86213d7019bb323e6963d079db7c",
+    "version": "b02e056a4978",
+    "content_sha256": "b02e056a497804dd55978b419827273044647f54b5a6bc33d516a84c48aba6fa",
     "token_cost": {
       "body": 1712,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "aa66fa2d04f5baf743bd6f4e169eee1c163e86213d7019bb323e6963d079db7c",
+        "version": "b02e056a497804dd55978b419827273044647f54b5a6bc33d516a84c48aba6fa",
         "snapshot_date": "null"
       }
     ],
@@ -105,6 +105,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "03e5457780d46909b1c44986741229168b6e5338e54faecee58c3e2c19d49a0b",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bacon",
+          "git",
+          "lua5_4",
+          "statix"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; bacon, git, lua5_4, statix; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bacon, git, lua5_4, statix"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Needs Neovim with this configuration loaded, which the recording sandbox does not have."

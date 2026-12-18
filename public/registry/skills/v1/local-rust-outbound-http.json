@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-rust-outbound-http",
     "dir_name": "local-rust-outbound-http",
     "home": "custom-skills",
     "description": "Write a Rust client that calls someone else's HTTP server with a limit on everything: total time, body size, attempts, redirects and retry waits, and errors that never leak the address. Ships a small tested crate to copy. Use when Rust code fetches a URL or calls a web API, or when a service hangs on a slow upstream. Not for writing the server (local-axum, local-actix, local-rocket), for Claude API calls, which use the official SDK, or for downloading large files.",
-    "version": "d7faf2c8973b",
-    "content_sha256": "d7faf2c8973b0725c1e87a8067ba6151d3939e496e636d6cb344f81e17a7b246",
+    "version": "d31f439b285b",
+    "content_sha256": "d31f439b285be5e14ad8c54aaa9c060639ef749778b39186872629cc343c2247",
     "token_cost": {
       "body": 817,
       "references": 243,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "d7faf2c8973b0725c1e87a8067ba6151d3939e496e636d6cb344f81e17a7b246",
+        "version": "d31f439b285be5e14ad8c54aaa9c060639ef749778b39186872629cc343c2247",
         "snapshot_date": "null"
       }
     ],
@@ -117,6 +117,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "85efaf2e7d73743ad771a4e0add413d47923a560de28dd68a0b278a4fa166fec",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust 1.100.1": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust 1.100.1, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; also needs Rust 1.100.1; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust 1.100.1 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust 1.100.1, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-rust-outbound-http.gif",

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-nix",
     "dir_name": "local-tiger-style-nix",
     "home": "custom-skills",
     "description": "Write or review Nix expressions in the Owner's Tiger Style: safety-first Nix standard with explicit contracts, assertions, bounded work, and disciplined ownership. Applies whenever Nix expressions are written, regenerated, refactored, reviewed, or debugged - from flake.nix and packages to NixOS and Home Manager modules and dev shells. Toolchain pairing: nil and nixd for LSP (diagnostics, completions), nixfmt for formatting (the RFC 166 official formatter), nix-debug-adapter for DAP debugging. Covers pure evaluation discipline, explicit inputs, pinned sources, and half-adversarial test splits. See references/TIGER_STYLE_NIX.md for the full guide.",
-    "version": "5dad7c5a68d9",
-    "content_sha256": "5dad7c5a68d9ac9e3f1012e392de4b146c6a10e3fab40b0f95d4accae288be7c",
+    "version": "aa1adb3fa973",
+    "content_sha256": "aa1adb3fa973ecbc2e5749f6df49659cc9216a9833b45628b6e2367898b3b5ab",
     "token_cost": {
       "body": 1622,
       "references": 8734,
@@ -37,14 +37,16 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "5dad7c5a68d9ac9e3f1012e392de4b146c6a10e3fab40b0f95d4accae288be7c",
+        "version": "aa1adb3fa973ecbc2e5749f6df49659cc9216a9833b45628b6e2367898b3b5ab",
         "snapshot_date": "null"
       }
     ],
     "profile": {
       "category": {
         "primary": "tiger-style-languages",
-        "secondary": [],
+        "secondary": [
+          "nix-flakes"
+        ],
         "source": "taxonomy"
       },
       "steps": {
@@ -106,6 +108,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "0733812f63e61b95f77986a7460cadc0475d70778b4bbf5ee2c2d834676b9d16",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "deadnix",
+          "nil",
+          "nix",
+          "nixd",
+          "nixfmt",
+          "statix"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; deadnix, nil, nix, nixd, nixfmt, statix; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "deadnix, nil, nix, nixd, nixfmt, statix"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-nix.gif",

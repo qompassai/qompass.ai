@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-python-to-rust-porting",
     "dir_name": "local-python-to-rust-porting",
     "home": "custom-skills",
     "description": "Port a Python app to Tiger Style Rust, estate shape: fathom census first (census_python_app / census_combined_app — .pyc inventory, module graph, distribution metadata, entry points, Flask/FastAPI/Django route literals); framework semantics from Python frameworks tracker; per-module port into wannier cell (framework-free core + pinned surface crate, edition 2024, workspace.package inheritance) via phlow planner/coder/reviewer loop; oracle differential vs original. Python idiom mapping; framework mapping (Flask, FastAPI, Django, Celery, Click/Typer, Pydantic, SQLAlchemy, pytest); Tiger Style contract checklist; failure modes: silent semantic drift, transliteration without behaviour, dependency substitution without crates.io availability check. Use: porting/rewriting/reviewing such a port (app, service, CLI, library) to Rust. Trigger keywords: python to rust, port python, flask rust, fastapi rust, django rust, census_python_app, oracle differential, wannier cell port.",
-    "version": "d9eb3d44282b",
-    "content_sha256": "d9eb3d44282bae49a293b3db8b402974643e83dfb17103a5c48f2e4bd1175e24",
+    "version": "998e4d0d2e6a",
+    "content_sha256": "998e4d0d2e6aab040e3786346418ae6e47667e6b111ab5f0569436f95dec0daf",
     "token_cost": {
       "body": 3862,
       "references": 3588,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "d9eb3d44282bae49a293b3db8b402974643e83dfb17103a5c48f2e4bd1175e24",
+        "version": "998e4d0d2e6aab040e3786346418ae6e47667e6b111ab5f0569436f95dec0daf",
         "snapshot_date": "null"
       }
     ],
@@ -96,6 +96,50 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "2bf89dbf868627ccccf6377d10f1e73b206aa2ad130edbcb66f0061fc731cdce",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

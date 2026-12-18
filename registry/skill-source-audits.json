@@ -172,6 +172,29 @@
     }
    ]
   },
+  "local-flake-input-bumps": {
+   "date": "2026-12-17",
+   "verdict": "FLAGGED",
+   "summary": "2026-12-17: FLAGGED. The one source skill pre-approves every GitHub API call and creates flakes unasked. Neither was carried over. Nothing was copied or run.",
+   "basis": "clean-room",
+   "sources": [
+    {
+     "name": "nhooey/nix-skills/nix-flakes",
+     "licence": "Apache-2.0",
+     "audit": "FLAGGED",
+     "tree_sha256": "5131bd4fe2242179bf4ce9bafac536bdfe4b07836c1b0db60a941408aaf5c0e7",
+     "files_read": [
+      "SKILL.md",
+      "references/recursive-bump.md",
+      "references/language-packaging.md",
+      "references/check-profiling.md",
+      "model-tiers/standard.md",
+      "harness/claude-code.md",
+      "scripts/check-symlinked-parent-path-flakeref.sh"
+     ]
+    }
+   ]
+  },
   "local-postgres-operations": {
    "date": "2026-12-17",
    "verdict": "CLEAN",

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-hcl",
     "dir_name": "local-tiger-style-hcl",
     "home": "custom-skills",
     "description": "Write or review HCL configuration in the Owner's Tiger Style: safety-first HCL2 standard with explicit contracts, validation blocks, bounded blast radius, and disciplined state ownership. Use when writing, regenerating, reviewing, or debugging HCL - especially OpenTofu/Terraform modules, Nomad job specs, and Packer templates. Toolchain pairing: nomad-lsp for LSP over Nomad-flavoured HCL (terraform-ls is Diver's server for the terraform filetype), terraform fmt / tofu fmt for canonical formatting (hclfmt for plain .hcl files), tflint catalogued as the Terraform linter; no DAP - a configuration language has no debugger. Covers typed variables with validation as the contract, count vs for_each discipline, sensitive and ephemeral value handling, provider and module version pinning with lock files, plan-before-apply as the gate, and half-adversarial test splits. Trigger keywords: HCL, Terraform, OpenTofu, tofu, variable validation, for_each, state, backend, sensitive, provider lock.",
-    "version": "3665860ac32b",
-    "content_sha256": "3665860ac32bf938f441ae8db361bf5705079dc2238bf401c1881d561c11542a",
+    "version": "6462362eae96",
+    "content_sha256": "6462362eae9610ae734467b410f0c75352222a154c520e2822393b2b2680ae6e",
     "token_cost": {
       "body": 1238,
       "references": 10051,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "3665860ac32bf938f441ae8db361bf5705079dc2238bf401c1881d561c11542a",
+        "version": "6462362eae9610ae734467b410f0c75352222a154c520e2822393b2b2680ae6e",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,59 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "3a9ff83f390772f116f509b239a27092e6985320ebc2411b4de9b8b28bcf363a",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "opentofu",
+          "terraform-ls",
+          "tflint"
+        ],
+        "outside": {
+          "OpenTofu 1.13": "the pin has 1.12.6",
+          "nomad-lsp": "not packaged in the pinned nixpkgs",
+          "terraform": "unfree licence, refused by nixpkgs defaults"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs OpenTofu 1.13, nomad-lsp, terraform, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; opentofu, terraform-ls, tflint; also needs OpenTofu 1.13, nomad-lsp, terraform; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "opentofu, terraform-ls, tflint"
+          ],
+          [
+            "Needs from the machine",
+            "OpenTofu 1.13 (the pin has 1.12.6); nomad-lsp (not packaged in the pinned nixpkgs); terraform (unfree licence, refused by nixpkgs defaults)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs OpenTofu 1.13, nomad-lsp, terraform, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-hcl.gif",

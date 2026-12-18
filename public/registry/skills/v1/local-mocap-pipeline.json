@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-mocap-pipeline",
     "dir_name": "local-mocap-pipeline",
     "home": "custom-skills",
     "description": "End-to-end estate character pipeline from an admitted concept to a gated, mocap-animated GLB: concept confirmation gate, mesh intake and clean-up, binding to the 66-bone humanoid rig of record, Mixamo-class FBX retargeting with T-pose to A-pose compensation, weapon-hand mirroring, off-axis yaw re-zeroing, per-clip loop/death handling and size-scaled walk tuning, Verlet secondary-motion baking for cloth and tails, a socket-transform tuner pattern, and a deterministic GLB contract gate (required clips, bones, active rotation channels, clean action names) before any character ships. Use when taking a new character from concept or raw mesh to a rigged, retargeted, contract-gated GLB, or when a retargeted clip clips the torso, swings the wrong hand, faces off-axis, or collapses wrongly on death. Trigger keywords: mocap pipeline, retarget, Mixamo, 66-bone rig, GLB contract, cloth bake, weapon socket, T-pose A-pose compensation.",
-    "version": "8c7c5df7585e",
-    "content_sha256": "8c7c5df7585ebe11d89e63a3e077f55da2e662ce09a96e31bec7816d3e5c1a59",
+    "version": "a5a58ccf3031",
+    "content_sha256": "a5a58ccf3031989fd36994b83196b46322c2f294bcb5e9691180fed4984ed233",
     "token_cost": {
       "body": 3124,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "8c7c5df7585ebe11d89e63a3e077f55da2e662ce09a96e31bec7816d3e5c1a59",
+        "version": "a5a58ccf3031989fd36994b83196b46322c2f294bcb5e9691180fed4984ed233",
         "snapshot_date": "null"
       }
     ],
@@ -93,6 +93,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "39356bc27f2c42359eea389c444a1d9bd80cda4065d6144ca761e57daec4eaa7",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

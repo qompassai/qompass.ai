@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-cli-for-agents",
     "dir_name": "local-cli-for-agents",
     "home": "custom-skills",
     "description": "Design or review a command-line tool so an agent can run it without getting stuck: flags before prompts, layered --help with real examples, errors that show the correct command, safe retries, a dry run before destructive acts, and machine-readable results. Use when building an estate CLI or adding a subcommand, when writing --help text, or when a tool hangs, prompts, or mis-parses --help under an agent.",
-    "version": "a232b364f206",
-    "content_sha256": "a232b364f20693cad008ada30625c806444e7b45b6f3fbd5be8dc39c5b6fc51a",
+    "version": "0293bb49bb0e",
+    "content_sha256": "0293bb49bb0ef67d68c3c7b21940665e1b291a72c1cb4d29e05414310c60b4bc",
     "token_cost": {
       "body": 858,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "a232b364f20693cad008ada30625c806444e7b45b6f3fbd5be8dc39c5b6fc51a",
+        "version": "0293bb49bb0ef67d68c3c7b21940665e1b291a72c1cb4d29e05414310c60b4bc",
         "snapshot_date": "null"
       }
     ],
@@ -97,6 +97,48 @@
           "verdict": "Read in full against its source during adaptation. Not tested with an agent, so it has no rating."
         },
         "status": "reviewed"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "7f3c3f869fad867b64d271968f8213c0fbf76dc5eefefcaf85ba40a9ffcef252",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "jq"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; jq; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "jq"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

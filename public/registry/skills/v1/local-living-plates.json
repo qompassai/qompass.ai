@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-living-plates",
     "dir_name": "local-living-plates",
     "home": "custom-skills",
     "description": "Make a painted or pixel background plate live as environments Route E data: an alive table written from the plate before any effect, depth bands with parallax and a breathing camera, rain in three depths, sway-from-anchor strips lifted out of the painting, breathing light shafts, flicker sources, and a light post pass — all consumed by the plate compositor under a fixed-step deterministic update. Trigger when a Route E environment plate needs to feel alive instead of static.",
-    "version": "bf248f4c7c0e",
-    "content_sha256": "bf248f4c7c0eb5d442f4c3ba49c9bf991baf0122c0163500f32e877b75cf9270",
+    "version": "0e11db5028ae",
+    "content_sha256": "0e11db5028ae9835566b8541a89f72f3482e45702cc558d2305d1954cfeb73a1",
     "token_cost": {
       "body": 1441,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "bf248f4c7c0eb5d442f4c3ba49c9bf991baf0122c0163500f32e877b75cf9270",
+        "version": "0e11db5028ae9835566b8541a89f72f3482e45702cc558d2305d1954cfeb73a1",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "8de8ccbe5b292c90400549f4afd369e81e5b972be1cbf97280ba7ae243e2081b",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

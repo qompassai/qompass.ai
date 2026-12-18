@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-bevy",
     "dir_name": "local-bevy",
     "home": "custom-skills",
     "description": "Work on Bevy 0.20.1 game scenes in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins bevy at =0.20.1 with a minimal headless feature set (default-features off, default_app collection), owns the Plugin, the Resource wrapping the core store, and systems that spawn/sync item entities, exercised headlessly through MinimalPlugins plus counted App::update() calls asserting on ECS world state. Covers ECS model (Component / Resource / system / schedule), Plugin app shape, error model (systems return nothing — validation lives in the core), feature graph the headless set is chosen against, and procedures for creating a scene from the ardor scaffold / wannier cell, adding a surface system, and upgrading the pinned version. Use when writing or reviewing a Bevy App, Plugin, system, Resource, or headless ECS test. Trigger keywords: bevy, ECS, App, Plugin, MinimalPlugins, Resource, Component, system, schedule, game-scene, headless.",
-    "version": "bd9c101cfefd",
-    "content_sha256": "bd9c101cfefd3e3e6d250b135c241012404fd3426aa99f93326f59f8586fe2e3",
+    "version": "2ca178643141",
+    "content_sha256": "2ca178643141617b1fcbab79668b84dd3ffa797db61539241cf251dcd9a36dd6",
     "token_cost": {
       "body": 2173,
       "references": 2358,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "bd9c101cfefd3e3e6d250b135c241012404fd3426aa99f93326f59f8586fe2e3",
+        "version": "2ca178643141617b1fcbab79668b84dd3ffa797db61539241cf251dcd9a36dd6",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "5a35d7481ccb60ed63f167aa9ad8a29313566ea883f8c6b052dc7eaa583c08df",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "gcc",
+          "rustc"
+        ],
+        "outside": {
+          "Rust nightly-2026-09-25": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-09-25, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, gcc, rustc; also needs Rust nightly-2026-09-25; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, gcc, rustc"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-09-25 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-09-25, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."

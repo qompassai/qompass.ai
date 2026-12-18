@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-zig",
     "dir_name": "local-tiger-style-zig",
     "home": "custom-skills",
     "description": "Write or review Zig code in the Owner's Tiger Style: safety-first Zig standard with explicit contracts, error-union handling, bounded work, and disciplined allocator ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Zig - especially systems code, cross-platform libraries, and comptime-heavy designs. Toolchain pairing: zls for LSP (diagnostics, completions, code actions), zig fmt for formatting, lldb-dap for DAP debugging. Covers contract-first design, explicit allocators, exhaustive error sets, bounded buffers, and half-adversarial test splits. Trigger keywords: allocators, error unions, comptime, undefined behavior, packed structs. See references/TIGER_STYLE_ZIG.md for the full guide.",
-    "version": "51284b855c87",
-    "content_sha256": "51284b855c870a74c0c7dcc054058530d93df5b033e65d61d4198a436c1cfb94",
+    "version": "bf3dd1e617bb",
+    "content_sha256": "bf3dd1e617bbe49dfa596d1f7c16862af796713d4df1b7bcb0a9941e7503a4f0",
     "token_cost": {
       "body": 2220,
       "references": 10712,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "51284b855c870a74c0c7dcc054058530d93df5b033e65d61d4198a436c1cfb94",
+        "version": "bf3dd1e617bbe49dfa596d1f7c16862af796713d4df1b7bcb0a9941e7503a4f0",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "7ce7a6b8b888533e85af6345c9c6f5fc3fe816c3203b90bcb13ac00affaf248a",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "lldb",
+          "zig",
+          "zls"
+        ],
+        "outside": {
+          "Zig 0.17.1": "the pin has 0.16.0"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Zig 0.17.1, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; lldb, zig, zls; also needs Zig 0.17.1; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "lldb, zig, zls"
+          ],
+          [
+            "Needs from the machine",
+            "Zig 0.17.1 (the pin has 0.16.0)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Zig 0.17.1, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-zig.gif",

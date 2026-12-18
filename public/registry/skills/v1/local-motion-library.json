@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-motion-library",
     "dir_name": "local-motion-library",
     "home": "custom-skills",
     "description": "Grow an estate library of measured motion moves from studied reference films and clips, then recombine them into original work: the move-library data model (a move is a name, a technique family, measured parameters, job tags, and full source provenance), the study → measure → recombine workflow that feeds the animation-grammar atlas and the reference-frame intake pattern, the 45-family / 10-principle / 8-operator taxonomy, and the zero-dependency Rust checker that validates a library file against the model — a move with missing provenance, no real measurement, or an unknown family is refused by name. Use when breaking down a reference film or clip into reusable moves, growing or auditing a move library, or picking measured moves for a beat before authoring. Explicitly NOT an MCP tool.",
-    "version": "8e727bc7812a",
-    "content_sha256": "8e727bc7812ac824b3e34d2a343a58d30f5960eafcbe7c71bbe0f4ca5cc49851",
+    "version": "93ff0032ab84",
+    "content_sha256": "93ff0032ab84306aa603992dd5e42beabf5176e592f92ea9e08a40c7e75fc9c8",
     "token_cost": {
       "body": 1924,
       "references": 4222,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "8e727bc7812ac824b3e34d2a343a58d30f5960eafcbe7c71bbe0f4ca5cc49851",
+        "version": "93ff0032ab84306aa603992dd5e42beabf5176e592f92ea9e08a40c7e75fc9c8",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,60 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "5dee9342ae31140cd1c568a404c69f9b5c28d0c43c313952d02df52596e2d295",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "cargo",
+          "clippy",
+          "coreutils",
+          "gcc",
+          "rustc",
+          "rustfmt"
+        ],
+        "outside": {
+          "Rust nightly-2026-10-30": "the pin has stable 1.98.1"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs Rust nightly-2026-10-30, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; cargo, clippy, coreutils, gcc, rustc, rustfmt; also needs Rust nightly-2026-10-30; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "cargo, clippy, coreutils, gcc, rustc, rustfmt"
+          ],
+          [
+            "Needs from the machine",
+            "Rust nightly-2026-10-30 (the pin has stable 1.98.1)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs Rust nightly-2026-10-30, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-motion-library.gif",

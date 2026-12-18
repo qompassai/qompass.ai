@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-cuda",
     "dir_name": "local-tiger-style-cuda",
     "home": "custom-skills",
     "description": "Write or review CUDA C++ code in the Owner's Tiger Style: safety-first CUDA standard with explicit kernel-launch contracts, bounded work, and disciplined host/device ownership. Use when writing, regenerating, refactoring, reviewing, or debugging CUDA — especially training and inference kernels on primo (RTX 4070 Laptop 8 GB + RTX A6000 eGPU), rose serving support kernels, and local SFT tooling. Toolchain pairing: nvcc (CUDA 13.5, /opt/cuda on primo), compute-sanitizer (racecheck / memcheck / synccheck / initcheck), cuda-gdb as the DAP-class debugger, clangd + clang-format + clang-tidy on the host side per the C++ guide. Covers launch contracts (grid/block bounds, shared-memory budget, stream ownership), error checking after every launch, arch targets pinned per build (sm_86 + sm_89), determinism rules for atomic reductions, and half-adversarial kernel tests. Trigger keywords: CUDA, nvcc, kernel, __global__, __syncthreads, atomics, occupancy, compute-sanitizer, sm_86, sm_89.",
-    "version": "614ed128b3c7",
-    "content_sha256": "614ed128b3c728e7277d5d54b2b2cc2c0e02c61724f43030b281a9ae327c926c",
+    "version": "db444b3216b8",
+    "content_sha256": "db444b3216b815a737b4b338a8504dbd2c0e41df99053537362575de52880370",
     "token_cost": {
       "body": 2505,
       "references": 7922,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "614ed128b3c728e7277d5d54b2b2cc2c0e02c61724f43030b281a9ae327c926c",
+        "version": "db444b3216b815a737b4b338a8504dbd2c0e41df99053537362575de52880370",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,55 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "dd513c2cd5ad6b3ab163957713e37b2832e857b1dea095d87a12ef2e260e6538",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "clang-tools"
+        ],
+        "outside": {
+          "nvcc": "the CUDA toolkit is unfree"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs nvcc, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; clang-tools; also needs nvcc; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "clang-tools"
+          ],
+          [
+            "Needs from the machine",
+            "nvcc (the CUDA toolkit is unfree)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs nvcc, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-cuda.gif",

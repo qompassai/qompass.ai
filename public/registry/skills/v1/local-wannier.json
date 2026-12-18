@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-wannier",
     "dir_name": "local-wannier",
     "home": "custom-skills",
     "description": "Work with wannier, the SFW sibling of boudoir: a deterministic CLI scaffolder over the SFW template catalogue (flake + templates + lib + overlays, consolidated 2026-12-08) AND an rmcp MCP server (the boudoir-pattern five tools over wannier's own catalogue; the CLI stays whole as the hand surface). Installed at /opt/wannier (0.2.0, verified 2026-12-08). Use when scaffolding from the SFW catalogue, checking wannier's surface state, or citing the Bloch split (SFW scaffolds and catalogue here; NSFW templates live in boudoir). Trigger keywords: wannier, SFW scaffolder, catalogue, template, boudoir sibling, flake.",
-    "version": "6074af2ff5c6",
-    "content_sha256": "6074af2ff5c65e27a3aa8fa4ef1349be44db2836083935403928ee71fae2e94c",
+    "version": "956d2e2f5cbe",
+    "content_sha256": "956d2e2f5cbe340d14f79d33d83f96f6f8d85453d091c9abb638f1e84bdeb076",
     "token_cost": {
       "body": 393,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "6074af2ff5c65e27a3aa8fa4ef1349be44db2836083935403928ee71fae2e94c",
+        "version": "956d2e2f5cbe340d14f79d33d83f96f6f8d85453d091c9abb638f1e84bdeb076",
         "snapshot_date": "null"
       }
     ],
@@ -97,6 +97,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "b4ecffa0af54836ec8f6f1fb00f80d2ab5c896668b0f8f1814f8e32c6ab53811",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "/opt/wannier/bin/wannier": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/wannier/bin/wannier, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs /opt/wannier/bin/wannier; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/wannier/bin/wannier (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/wannier/bin/wannier, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its server gave no output in the recording sandbox."

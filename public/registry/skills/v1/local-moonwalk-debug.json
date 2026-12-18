@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-moonwalk-debug",
     "dir_name": "local-moonwalk-debug",
     "home": "custom-skills",
     "description": "Debug any Lua work with Moonwalk (the Owner''s Lua DAP debugger) inside headless Neovim nightly running his latest diver config. Includes the self-improvement loop: fix Moonwalk itself when it is at fault, rebuild, reinstall, and re-run.",
-    "version": "f66e8d82d2b8",
-    "content_sha256": "f66e8d82d2b8376c5dcc2bfbb3c68632a841d8d3434caeacc319ec37eb2a0cad",
+    "version": "993f2e5204a9",
+    "content_sha256": "993f2e5204a9f5798894d4ecb3ed9639a0baab6f657663f64f1a8aa21c685ff3",
     "token_cost": {
       "body": 1740,
       "references": 1254,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f66e8d82d2b8376c5dcc2bfbb3c68632a841d8d3434caeacc319ec37eb2a0cad",
+        "version": "993f2e5204a9f5798894d4ecb3ed9639a0baab6f657663f64f1a8aa21c685ff3",
         "snapshot_date": "null"
       }
     ],
@@ -104,6 +104,57 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "138ceec30160db4323e4a14dec3de77bd0152dc3cdff19edf0df6dad5b6ac8c4",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "git",
+          "lua5_4",
+          "neovim"
+        ],
+        "outside": {
+          "~/workspace/tools/neovim-nightly/bin/nvim": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs ~/workspace/tools/neovim-nightly/bin/nvim, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; git, lua5_4, neovim; also needs ~/workspace/tools/neovim-nightly/bin/nvim; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "git, lua5_4, neovim"
+          ],
+          [
+            "Needs from the machine",
+            "~/workspace/tools/neovim-nightly/bin/nvim (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs ~/workspace/tools/neovim-nightly/bin/nvim, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "It needs a running service, desktop or device that the recording sandbox doesn't have."

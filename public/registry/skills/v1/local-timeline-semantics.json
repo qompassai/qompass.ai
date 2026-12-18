@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-timeline-semantics",
     "dir_name": "local-timeline-semantics",
     "home": "custom-skills",
     "description": "Timeline semantics for the estate timeline compiler and motion-clip authoring: GSAP's model in estate vocabulary — placement expressions (append, absolute, relative, label, previous-start/end anchors), nested clips, label markers, defaults inheritance, segment kinds (to/from/fromTo/set), compile-time resolution, ease catalogue (power/back/bounce/circ/elastic/expo/sine × in/out/inOut, parameterised/free curves), stagger/distribution (each/amount, from start/center/end/edges/random, grid, distribution easing), value semantics (relative keys, per-target generators, rotation-path qualifiers), loop semantics; GSAP concepts with no estate counterpart. Use when authoring/reviewing clip structure, specifying what the compiler must express, or translating GSAP-described references. Trigger keywords: timeline semantics, position parameter, stagger, nested timeline, labels, ease catalogue, fromTo, distribution, timeline compiler vocabulary. Judgement lives in local-motion-design; this is its grammar.",
-    "version": "c65f1e8414b9",
-    "content_sha256": "c65f1e8414b93a8cf006758214ee00900238408195d40ee7be8b908301a13843",
+    "version": "aa0620fd0f85",
+    "content_sha256": "aa0620fd0f8567a114b23988fd306873bdb8944e60242594b200e27cdf5037aa",
     "token_cost": {
       "body": 4052,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "c65f1e8414b93a8cf006758214ee00900238408195d40ee7be8b908301a13843",
+        "version": "aa0620fd0f8567a114b23988fd306873bdb8944e60242594b200e27cdf5037aa",
         "snapshot_date": "null"
       }
     ],
@@ -95,6 +95,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "d20e7ecd9dc333fd807103e8ebbaaa134c28a1c81797649d75bc2c56586ddf8c",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

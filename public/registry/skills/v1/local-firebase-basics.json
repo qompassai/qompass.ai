@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-firebase-basics",
     "dir_name": "local-firebase-basics",
     "home": "custom-skills",
     "description": "Provides foundational Firebase CLI setup, CLI installation, version checks (`firebase-tools@latest --version`), CLI login (including --no-localhost), project creation, project selection (`firebase use`), and app config file downloads (`google-services.json`, `GoogleService-Info.plist`). Use ONLY for CLI login, project creation/switching, or downloading app config files. Don't use for Firebase Hosting deploy, Firestore, Auth, App Hosting, Data Connect, Crashlytics, or Remote Config.",
-    "version": "72d5a6b4d1d1",
-    "content_sha256": "72d5a6b4d1d13011e0491ffe446ec5ff369d1ea44e2e3ac8c4faa24d7ea6d16f",
+    "version": "8dc6ae4c1bac",
+    "content_sha256": "8dc6ae4c1bacf72e308941229d5ecacadd92f9379e558dc261ede2872bef87b6",
     "token_cost": {
       "body": 2151,
       "references": 13056,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "72d5a6b4d1d13011e0491ffe446ec5ff369d1ea44e2e3ac8c4faa24d7ea6d16f",
+        "version": "8dc6ae4c1bacf72e308941229d5ecacadd92f9379e558dc261ede2872bef87b6",
         "snapshot_date": "null"
       }
     ],
@@ -111,6 +111,61 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "bf50a004fd8675cdedc988dc520f162c054344a3589b074efc845afdaa5a079b",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "firebase-tools",
+          "flutter",
+          "nodejs"
+        ],
+        "outside": {
+          "claude": "signed-in host program",
+          "flutterfire": "not packaged in the pinned nixpkgs",
+          "gemini": "signed-in host program",
+          "nvm": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs claude, flutterfire, gemini, nvm, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; coreutils, firebase-tools, flutter, nodejs; also needs claude, flutterfire, gemini, nvm; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, firebase-tools, flutter, nodejs"
+          ],
+          [
+            "Needs from the machine",
+            "claude (signed-in host program); flutterfire (not packaged in the pinned nixpkgs); gemini (signed-in host program); nvm (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs claude, flutterfire, gemini, nvm, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Needs a Firebase project and a signed-in account. None was used for this page."

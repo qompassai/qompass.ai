@@ -1,0 +1,143 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "null",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
+  },
+  "entry": {
+    "name": "local-animation-authoring",
+    "dir_name": "local-animation-authoring",
+    "home": "custom-skills",
+    "description": "Author animation across the estate's media — 2D rig, sprites/pixel, 3D skeletal, cel, GIF, and composite — under one discipline: shipped motion is a frozen deterministic spec (never a runtime generation), identity locks before motion, expression is whole-body, and no candidate is called finished until it has been compared against its source's actual motion. Per-medium routes name their format of record (torogao-motion-clip/2 for rig/skeletal clips, strip sheets for sprites, frame lists for cel/GIF) and their gates (sentinel pair, key-level diff, double-run determinism). Distilled from the estate's animation lanes including the 2026-12-17 Godot conversion census (408 scene files, 2,791 value tracks, 429 signal connections). Use when starting any animation work, converting animation out of an extracted title, or reviewing a motion candidate. Trigger keywords: animation authoring, motion clip, freeze, 2D rig, sprite strip, skeletal, cel animation, GIF loop, composite.",
+    "version": "dc2bffb6cd7c",
+    "content_sha256": "dc2bffb6cd7cdb9a3fbbc2d82b7933feec0feebafe6ffafc741160eeafc25811",
+    "token_cost": {
+      "body": 1130,
+      "references": 0,
+      "total": 1130
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "modapp-skills-mcp-20261217",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "dc2bffb6cd7cdb9a3fbbc2d82b7933feec0feebafe6ffafc741160eeafc25811",
+        "snapshot_date": "null"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "animation-production",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "The discipline (all media)",
+          "Per-medium routes",
+          "Converting animation out of an extracted title",
+          "Failure classes"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "9a052e2d6cb2d7c8bc69568833c2211288ae826b941db6f89a1740da5571114e",
+        "provenance": {
+          "author": "",
+          "upstream": [],
+          "basis": "",
+          "licence": ""
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": false
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "not-yet",
+          "pass": 2,
+          "fail": 5,
+          "skip": 4,
+          "failed": [
+            "source-named",
+            "licence-stated",
+            "adaptation-basis-stated",
+            "validation-note",
+            "record-reference"
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "2a9c90a58b3487cba0f801f610a0c91435f72afb4d1b08d4ac62d6006728daea",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
+      },
+      "demo": {
+        "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+      }
+    }
+  }
+}

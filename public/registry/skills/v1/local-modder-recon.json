@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-modder-recon",
     "dir_name": "local-modder-recon",
     "home": "custom-skills",
     "description": "Reconnaissance before extraction: a short, written recon loop that fingerprints an unfamiliar game (install layout, engine and version, managed or native code, protection, loaders and community route, saves and config locations, host compatibility) and ends in a written plan naming the chosen route; a library of per-engine playbooks the recon points into; and an agent-written field-note knowledge base — templated notes with versioned frontmatter, gotchas in symptom-cause-fix form, an index, and a check — that mirrors bloch discipline so the next lane starts from recorded versions and dead ends instead of rediscovering them. Use at the start of work on an unfamiliar title, before choosing an extraction route. Trigger keywords: game recon, modding plan, engine fingerprint, field notes, per-engine playbook, has anyone studied this game.",
-    "version": "e577a3b814b9",
-    "content_sha256": "e577a3b814b956a90e31d95424454363dfb71f615df088e14e5344f17219464d",
+    "version": "ab7478c2d0f4",
+    "content_sha256": "ab7478c2d0f426e1f2ea96a451a047b3625fc3675c7c5ec9a176f63bb5566c4e",
     "token_cost": {
       "body": 2506,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "e577a3b814b956a90e31d95424454363dfb71f615df088e14e5344f17219464d",
+        "version": "ab7478c2d0f426e1f2ea96a451a047b3625fc3675c7c5ec9a176f63bb5566c4e",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "7d7acff2e3c7823b50367ba46fa31124bd67dac5051e642bec2793739b46b6f2",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "the fathom server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the fathom server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs the fathom server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "the fathom server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the fathom server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Works on a game's own files, which can't be republished."

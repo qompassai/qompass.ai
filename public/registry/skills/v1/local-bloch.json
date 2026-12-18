@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-bloch",
     "dir_name": "local-bloch",
     "home": "custom-skills",
     "description": "Operate bloch, the estate's fleet memory CLI+MCP: codebase maps plus cross-repo memory (propose / promote / reclassify) under Bloch lane law — birth metadata from birth, content labels from the closed set, the lane wall at memory_promote, hash-bound proposals, and signet principal attestation. Use when filing, promoting, or reclassifying a lesson/memory, when a candidate is refused by name, or when checking what may cross lanes. SFW mechanism only in this skill. Trigger keywords: bloch, memory_propose, memory_promote, lane wall, birth metadata, content_label, origin_lane, reclassification, owner tap, signet attestation, content_sha256.",
-    "version": "ab379b67b7ce",
-    "content_sha256": "ab379b67b7ce6f90cc54969edb480a61c30a89f8478f2271633abcf6ae7d5347",
+    "version": "dc8d4da4845a",
+    "content_sha256": "dc8d4da4845a983361a8ea89de3f7c0004e7065b4679fbd53eb56bb48cabf782",
     "token_cost": {
       "body": 1752,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "ab379b67b7ce6f90cc54969edb480a61c30a89f8478f2271633abcf6ae7d5347",
+        "version": "dc8d4da4845a983361a8ea89de3f7c0004e7065b4679fbd53eb56bb48cabf782",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e5dd07f86f66d36f18fd47fbb0c6797c7e18f0247cc7abdd74727ca0e250fc43",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "/opt/bloch/bin/bloch": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/bloch/bin/bloch, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs /opt/bloch/bin/bloch; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/bloch/bin/bloch (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/bloch/bin/bloch, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "file": "local-bloch.gif",

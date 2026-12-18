@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-ai-surface-ux-eval",
     "dir_name": "local-ai-surface-ux-eval",
     "home": "custom-skills",
     "description": "Scored, repeatable UX evaluation for estate surfaces where an AI acts — rose/phlow agent faces, glass-face, qompass.ai AI features, in-game AI dialogue: an eval set of real journeys, unitised criteria, score bands tied to ship decisions, and rater calibration. Use when an AI surface is approaching release, when \"the AI feels off\" needs to become a number, or when comparing two versions of an AI experience. Adapted clean-room from the ai-ux-skill-library's RUBRIC eval method (design-skills review, 2026-12-09).",
-    "version": "d8d05ffc2b1f",
-    "content_sha256": "d8d05ffc2b1ffb6a86ff3d0aa83b8f722e60b3c6a8c54df6867ef97d0dc97dc9",
+    "version": "b5fc8fb0a32c",
+    "content_sha256": "b5fc8fb0a32c6d16394961a521b676678c1578d8d69ce80405b5b73a7bf979cf",
     "token_cost": {
       "body": 982,
       "references": 738,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "d8d05ffc2b1ffb6a86ff3d0aa83b8f722e60b3c6a8c54df6867ef97d0dc97dc9",
+        "version": "b5fc8fb0a32c6d16394961a521b676678c1578d8d69ce80405b5b73a7bf979cf",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "95b58e559d3141f8a820d58476be86fb33d6c9189668f4ad6b414464ee012991",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

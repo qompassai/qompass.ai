@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-md-table-format",
     "dir_name": "local-md-table-format",
     "home": "custom-skills",
     "description": "Align GitHub-flavoured markdown tables by display width in plain-text contexts: find table blocks, validate them, recompute column widths by display width (markup stripped, code-span contents kept, East-Asian wide characters counted double), and re-pad cells honouring the separator row's alignment. Stdlib-only Python, no state. Use when records or reports need aligned markdown tables, or a table renders ragged in a monospace context. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
-    "version": "e071b0a9b460",
-    "content_sha256": "e071b0a9b460e5ba5d88cf2e8232e198ecd42198dd9e5126d1acdf4139bfbf16",
+    "version": "d3816c15e923",
+    "content_sha256": "d3816c15e92393616a02c5407dfb43328eb21e69d8364afe40ead8e1e8cfc0aa",
     "token_cost": {
       "body": 462,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e071b0a9b460e5ba5d88cf2e8232e198ecd42198dd9e5126d1acdf4139bfbf16",
+        "version": "d3816c15e92393616a02c5407dfb43328eb21e69d8364afe40ead8e1e8cfc0aa",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "fad4d1a9f1442d85edae137e564b931aa9b4013bb7abc780eea56495ae56bdbe",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-md-table-format.gif",

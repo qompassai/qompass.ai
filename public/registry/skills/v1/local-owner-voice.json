@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-owner-voice",
     "dir_name": "local-owner-voice",
     "home": "custom-skills",
     "description": "Draft or substantially revise text that will be read as the Owner's: cover letters, manuscripts, peer reviews, grant and report prose, public posts, and project documentation in his name, checked against his measured stylometric fingerprint.",
-    "version": "e7a74405a60e",
-    "content_sha256": "e7a74405a60eb7b556f74edfa389940a62faee20d97b42e001c39298a8b17530",
+    "version": "0a4c06e09471",
+    "content_sha256": "0a4c06e094713a6d9ba5819eba0cc5b7619dc53494764fb1cdeae4e443f4e9aa",
     "token_cost": {
       "body": 1019,
       "references": 11064,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "e7a74405a60eb7b556f74edfa389940a62faee20d97b42e001c39298a8b17530",
+        "version": "0a4c06e094713a6d9ba5819eba0cc5b7619dc53494764fb1cdeae4e443f4e9aa",
         "snapshot_date": "null"
       }
     ],
@@ -106,6 +106,48 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "5a5b8dfb4167aafd71c8f3749a2f528cac302231840abfdf3c6de3229a1cbefe",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-owner-voice.gif",

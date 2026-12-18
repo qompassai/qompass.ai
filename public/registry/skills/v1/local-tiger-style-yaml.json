@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-yaml",
     "dir_name": "local-tiger-style-yaml",
     "home": "custom-skills",
     "description": "Write or review YAML documents in the Owner's Tiger Style: safety-first YAML standard with explicit schemas, disciplined quoting, bounded anchors, and deterministic structure. Use when writing, regenerating, refactoring, reviewing, or debugging YAML - especially GitHub Actions workflows, Kubernetes and Compose manifests, and application configuration. Toolchain pairing: yaml-language-server for LSP (schema-aware diagnostics and completion), yamlfmt for formatting (prettier where yamlfmt is not the stack), yamllint for linting; no debug adapter applies to a data format. Covers the YAML 1.2 core schema as the house dialect, schema validation as the assertion system, duplicate-key rejection, safe loaders only, Actions expression-injection discipline, and half-adversarial test splits. Trigger keywords: Norway problem, duplicate keys, anchors, merge keys, script injection, kubeconform, yamllint, safe_load. See references/TIGER_STYLE_YAML.md for the full guide.",
-    "version": "a7804d6f1904",
-    "content_sha256": "a7804d6f19040663406de2c2620577a34b43d6b60dcb58cadf361d73f7205911",
+    "version": "4779dbc30bfa",
+    "content_sha256": "4779dbc30bfa0b23ae7eece656b14cdca03d4e395cd801e359a01ad6c2e60d7a",
     "token_cost": {
       "body": 1725,
       "references": 9326,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "a7804d6f19040663406de2c2620577a34b43d6b60dcb58cadf361d73f7205911",
+        "version": "4779dbc30bfa0b23ae7eece656b14cdca03d4e395cd801e359a01ad6c2e60d7a",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "cac4079a9a892e6b13f46d9bf9cd342e2b445efb986fdd98f3dd0213196fe0d5",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "actionlint",
+          "kubeconform",
+          "yaml-language-server",
+          "yamlfmt",
+          "yamllint",
+          "zizmor"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; actionlint, kubeconform, yaml-language-server, yamlfmt, yamllint, zizmor; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "actionlint, kubeconform, yaml-language-server, yamlfmt, yamllint, zizmor"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-tiger-style-yaml.gif",

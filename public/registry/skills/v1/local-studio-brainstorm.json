@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-studio-brainstorm",
     "dir_name": "local-studio-brainstorm",
     "home": "custom-skills",
     "description": "Develop a game concept and its design pillars for the studio pipeline's concept phase. Works one decision at a time — premise, player fantasy, core loop, pillars — each with options, costs, and a recommendation, and requires every pillar to be a testable statement a reviewer can check against a running build. Ends with a short concept doc and a numbered pillar list ready for the pillars gate. Use when starting a new game or slate title, when the Owner says \"brainstorm\", \"new game idea\", or \"work on the concept\", or when pillars are missing or disputed mid-project. Do NOT use for designing individual systems (that is local-studio-design-system) or for reskinning an existing, pillared concept.",
-    "version": "f9bfc5b2d151",
-    "content_sha256": "f9bfc5b2d151fd0ee2c586f8566859267a38cae4250392517349bcc09a37fe43",
+    "version": "1d70c55b58bd",
+    "content_sha256": "1d70c55b58bd79b19151eb062aad5aa6784cefa8d652453382ff2c33052b4df8",
     "token_cost": {
       "body": 864,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "f9bfc5b2d151fd0ee2c586f8566859267a38cae4250392517349bcc09a37fe43",
+        "version": "1d70c55b58bd79b19151eb062aad5aa6784cefa8d652453382ff2c33052b4df8",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "a9d760f10f22754d335bcb302b2d9ae629f7496e841a5e48ade76901bd21dc79",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

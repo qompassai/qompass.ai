@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-unity",
     "dir_name": "local-tiger-style-unity",
     "home": "custom-skills",
     "description": "Drive Unity from the CLI and Editor batchmode in the Owner's Tiger Style: the unity CLI (1.0.0-beta.13) and Editor 6000.6.6f1 routes with explicit contracts, the batchmode shutdown-crash discipline (judge by logs and outputs, never exit code alone), named deterministic converters with deterministic .meta GUIDs, URP-only content, static-only RE rules for Unity Mono and IL2CPP games, and honest broker reality (tackle IDEA-0003 and the custom.unity connector; no Seahawk for Unity). Use when working with Unity projects, .unitypackage files, batchmode builds or tests, Editor C# scripts, blendshapes and facial rigs, or studied Unity games. See references/TIGER_STYLE_UNITY.md for the full guide and references/unity-cli.md and references/unity-editor-api.md for the command and API tables.",
-    "version": "dc2d03d9d616",
-    "content_sha256": "dc2d03d9d6163a69124b29505a339be8ee3e6c2bcde5dc602c51d7c543bf6144",
+    "version": "9ce69ad1474b",
+    "content_sha256": "9ce69ad1474bc9cc2525160aebe8196dc87227427678e1bccdf9e17561f70e7e",
     "token_cost": {
       "body": 4871,
       "references": 18036,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "dc2d03d9d6163a69124b29505a339be8ee3e6c2bcde5dc602c51d7c543bf6144",
+        "version": "9ce69ad1474bc9cc2525160aebe8196dc87227427678e1bccdf9e17561f70e7e",
         "snapshot_date": "null"
       }
     ],
@@ -108,6 +108,56 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e42debe9074e4c85de2210c90f4093fb0ef832fb1f05eb0637087a02df752803",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils"
+        ],
+        "outside": {
+          "unity": "not packaged in the pinned nixpkgs",
+          "~/Unity/Hub/Editor/6000.6.6f1/Editor/Unity": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs unity, ~/Unity/Hub/Editor/6000.6.6f1/Editor/Unity, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; coreutils; also needs unity, ~/Unity/Hub/Editor/6000.6.6f1/Editor/Unity; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils"
+          ],
+          [
+            "Needs from the machine",
+            "unity (not packaged in the pinned nixpkgs); ~/Unity/Hub/Editor/6000.6.6f1/Editor/Unity (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs unity, ~/Unity/Hub/Editor/6000.6.6f1/Editor/Unity, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-fathom-dyn-census",
     "dir_name": "local-fathom-dyn-census",
     "home": "custom-skills",
     "description": "Run fathom's dynamic census over a core file: the scripted plain-gdb lane (dyn_census.py driver + fathom-dyn.sh wrapper on primo) that censuses a core's regions and searches declared patterns, emitting fathom-dyn-census 1 JSON where NT_FILE is the mapping truth and PT_LOAD is the content truth, elided regions are first-class, and every hit is stamped via core or backing-file. Use when a core file needs a dynamic census for fathom RE work, when setting up or re-running the fathom-dyn gate battery, or when asked about launch/attach routes for a title (those are refusals without a per-title Owner execution ruling). Trigger keywords: fathom-dyn, dynamic census, dyn_census.py, core file census, NT_FILE, PT_LOAD, elided region, FATHOMDYN-ENV, FATHOMDYN-RULING, ptrace_scope, gcore.",
-    "version": "a079e346e73e",
-    "content_sha256": "a079e346e73eb88423f8a7367b43db38bae3ed7c2c861e10ff54a94b72ec2016",
+    "version": "4e0d748e0a69",
+    "content_sha256": "4e0d748e0a69cbf17c9ae6d34119cae4646b7fab7588b1d7cfe2221847be4d9b",
     "token_cost": {
       "body": 2053,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "a079e346e73eb88423f8a7367b43db38bae3ed7c2c861e10ff54a94b72ec2016",
+        "version": "4e0d748e0a69cbf17c9ae6d34119cae4646b7fab7588b1d7cfe2221847be4d9b",
         "snapshot_date": "null"
       }
     ],
@@ -103,6 +103,56 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "9f8086377bc4e62630f65a620659adfcfa3f391e57d8dbe030cb07bddb0d1507",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "binutils",
+          "gdb"
+        ],
+        "outside": {
+          "the fathom server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the fathom server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; binutils, gdb; also needs the fathom server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "binutils, gdb"
+          ],
+          [
+            "Needs from the machine",
+            "the fathom server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the fathom server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Works on a game's own files, which can't be republished."

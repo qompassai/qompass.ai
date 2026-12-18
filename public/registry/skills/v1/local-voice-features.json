@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-voice-features",
     "dir_name": "local-voice-features",
     "home": "custom-skills",
     "description": "Add voice features to an estate app or surface — dictation (speech-to-text), read-aloud (text-to-speech), voice notes, and voice mode — on estate routes, local first. Route table: whisper STT for dictation and transcription, Kokoro and Phonon for utility read-aloud, Qwen3-TTS through torori for locked character voices (Aria discipline), the spoken-audio surface for conversational voice notes. The Grok realtime leg from the source plugin is carried as a designed, unverified route — the estate holds no xAI API key of record — and realtime duplex, streaming STT, and diarization are named gaps, never back-filled with a paid signup. Adapted from grok-voice (MIT) with the hosted xAI APIs replaced by local serving. Use when adding dictation, transcription, read-aloud, narration, or voice output, or when choosing a voice route. Trigger keywords: dictation, transcribe, STT, read aloud, TTS, voice mode, narration, voice route.",
-    "version": "2d7b1e7a1d1f",
-    "content_sha256": "2d7b1e7a1d1f35ae6627551066fb8978c0c4c49a584cfed9babacacebba22265",
+    "version": "317c29c231a5",
+    "content_sha256": "317c29c231a5f2986b04f3276797760169e695233839ef89482c61102c9a746b",
     "token_cost": {
       "body": 3244,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "2d7b1e7a1d1f35ae6627551066fb8978c0c4c49a584cfed9babacacebba22265",
+        "version": "317c29c231a5f2986b04f3276797760169e695233839ef89482c61102c9a746b",
         "snapshot_date": "null"
       }
     ],
@@ -100,6 +100,53 @@
           "verdict": "Updated and read against its source. Not tested with an agent, so it has no rating."
         },
         "status": "reviewed"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "8186c829afaf82e15270b074781e17c8b5d0104ba590aabb213ca02e7f1ee1d6",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "/opt/hatch/bin/tts": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/hatch/bin/tts, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs /opt/hatch/bin/tts; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/hatch/bin/tts (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/hatch/bin/tts, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is generated media. Nothing was generated for this page."

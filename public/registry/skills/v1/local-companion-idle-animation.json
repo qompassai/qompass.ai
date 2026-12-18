@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-companion-idle-animation",
     "dir_name": "local-companion-idle-animation",
     "home": "custom-skills",
     "description": "Generate and gate 12-frame idle animation strips for game companions: discipline-specific story arcs (fiber meter, tone test, Wi-Fi signal story, RJ45 crimp), the two-halves generation method, prop-persistence wording, strip splitting, GIF assembly, and README deployment. A strip passes only if posture AND expression visibly change (the Séraphine standard). Trigger when the Owner wants companion idle animations, new idle strips, or new GIFs for the README. For the full character-art pipeline (governance, portraits, face sets, expression portraits), see the character-art-production skill.",
-    "version": "87aacef96948",
-    "content_sha256": "87aacef9694863da8fabbd7610ca031b1ecda7e00b09aaba0fb89c0d2629a016",
+    "version": "cb72a89cc7c3",
+    "content_sha256": "cb72a89cc7c3ed216189a65cb76d2d3c12fff6fc000c0a2259ca899a40a2aee1",
     "token_cost": {
       "body": 3154,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "87aacef9694863da8fabbd7610ca031b1ecda7e00b09aaba0fb89c0d2629a016",
+        "version": "cb72a89cc7c3ed216189a65cb76d2d3c12fff6fc000c0a2259ca899a40a2aee1",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,49 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "a4f12874dc0461a153ef6301a4b751b3c161c5bdd77a0bfa531da2bd399d7916",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "openssh"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; coreutils, openssh; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, openssh"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."

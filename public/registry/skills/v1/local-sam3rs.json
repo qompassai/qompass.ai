@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-sam3rs",
     "dir_name": "local-sam3rs",
     "home": "custom-skills",
     "description": "sam3rs, the estate's SAM 3 segmentation rung (Rust seat over the pinned model weights) — RETIRED from primo /opt on 2026-12-16 and published whole to Hugging Face (qompass/sam3rs). This skill is the revival path: fetch the seat + weights from HF, verify against the repo's MANIFEST.sha256, reinstall, and run under the primo CUDA device law (PCI_BUS_ID order, verify the device BY NAME), with the self-check of record (planted-disc IoU 0.9882). Use when a lane needs segmentation masks from sam3rs, revives the seat, runs its self-check, or cites its verified surface. Trigger keywords: sam3rs, SAM 3, seat, selfcheck, IoU, segment-text, CUDA_DEVICE_ORDER, revival.",
-    "version": "11a11f51dda1",
-    "content_sha256": "11a11f51dda14c079926ab6a6c08201ea2c41e62ffac45abdace1d809e408a83",
+    "version": "498b240e8d9d",
+    "content_sha256": "498b240e8d9df4cb93ab2138a5725a85b93215f21e5265386a5d371c5b4d76b4",
     "token_cost": {
       "body": 615,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "11a11f51dda14c079926ab6a6c08201ea2c41e62ffac45abdace1d809e408a83",
+        "version": "498b240e8d9df4cb93ab2138a5725a85b93215f21e5265386a5d371c5b4d76b4",
         "snapshot_date": "null"
       }
     ],
@@ -101,6 +101,53 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e801dc5d8e95b72a74ad61d90466569ea539e891124fe6e057b2678511e97665",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {
+          "/opt/sam3rs": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs /opt/sam3rs, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; no programs; also needs /opt/sam3rs; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No programs"
+          ],
+          [
+            "Needs from the machine",
+            "/opt/sam3rs (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs /opt/sam3rs, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "The tool it describes is retired."

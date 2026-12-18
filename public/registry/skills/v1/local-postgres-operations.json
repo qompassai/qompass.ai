@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-postgres-operations",
     "dir_name": "local-postgres-operations",
     "home": "custom-skills",
     "description": "Run PostgreSQL without losing data or blocking it: prove a point-in-time restore on a throwaway server, and change a live table without queueing every reader behind a lock. Ships a restore drill and a safe migration template. Use when setting up backups, before a schema change on a busy table, or when a database hangs. Not for how SQL is written (local-tiger-style-sql) or a read-only login for an agent (local-readonly-db-role).",
-    "version": "88b4424451b1",
-    "content_sha256": "88b4424451b18bbafc7fc129f3900acc8e182e941868ad4bcb827db407e6c3ed",
+    "version": "49a732004b09",
+    "content_sha256": "49a732004b094992fe37deb0dcef151fd7240b8edc4d27dc215cb5f0dcc0c1c5",
     "token_cost": {
       "body": 942,
       "references": 283,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "88b4424451b18bbafc7fc129f3900acc8e182e941868ad4bcb827db407e6c3ed",
+        "version": "49a732004b094992fe37deb0dcef151fd7240b8edc4d27dc215cb5f0dcc0c1c5",
         "snapshot_date": "null"
       }
     ],
@@ -127,6 +127,51 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "22f55b870dad7253faa3c8db71ca2ff412953ff2ef984c64d17adec70d715a21",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "bash",
+          "coreutils",
+          "postgresql",
+          "python3"
+        ],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "ran as recorded",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; bash, coreutils, postgresql, python3; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "bash, coreutils, postgresql, python3"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "file": "local-postgres-operations.gif",

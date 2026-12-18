@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-graphql",
     "dir_name": "local-tiger-style-graphql",
     "home": "custom-skills",
     "description": "Write or review GraphQL schemas and operations in the Owner's Tiger Style: safety-first standard treating the schema as the contract (GraphQL specification, October 2021) with schema-first discipline, bounded execution, and deliberate nullability. Use when writing, regenerating, reviewing, or debugging GraphQL SDL, executable documents (queries, mutations, subscriptions), persisted operations, or client-generated types. Toolchain pairing: graphql-lsp (graphql-language-service-server) for LSP with .graphqlrc schema association, prettier for formatting; no DAP - a schema language has no debugger. Covers non-null-by-meaning nullability, bounded pagination with enforced page-size ceilings, depth and complexity limits at the server, input objects over argument sprawl, deprecation over deletion, error payloads as data, introspection policy, and half-adversarial test splits. Trigger keywords: SDL, schema, resolver, nullability, pagination, persisted query, introspection, federation, codegen, @deprecated.",
-    "version": "8959c34f1457",
-    "content_sha256": "8959c34f1457e4b9c40aef286a130ace06eeca65f7d0f7be90197f5595ed5ff2",
+    "version": "36414849d8b4",
+    "content_sha256": "36414849d8b484a923073dcae3114814a7eaf7b1c440dff5f98d30b8dcf355d0",
     "token_cost": {
       "body": 1326,
       "references": 9603,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "8959c34f1457e4b9c40aef286a130ace06eeca65f7d0f7be90197f5595ed5ff2",
+        "version": "36414849d8b484a923073dcae3114814a7eaf7b1c440dff5f98d30b8dcf355d0",
         "snapshot_date": "null"
       }
     ],
@@ -99,6 +99,56 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "74bb3b4c0470489b08661471236b723dba3e75fe91db653653c0f082e5079f20",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "nodejs",
+          "prettier"
+        ],
+        "outside": {
+          "graphql-lsp": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs graphql-lsp, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; nodejs, prettier; also needs graphql-lsp; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "nodejs, prettier"
+          ],
+          [
+            "Needs from the machine",
+            "graphql-lsp (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs graphql-lsp, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

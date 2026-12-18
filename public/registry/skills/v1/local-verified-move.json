@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-verified-move",
     "dir_name": "local-verified-move",
     "home": "custom-skills",
     "description": "The estate's safe tree-move and governed-banking discipline: move or copy a tree only through verified-move (manifest written first, destination verified against it before the source is removed, foreign destination content is a hard stop, failed runs quarantine by rename and are never unlinked), and complete any act that designates content as governed — KEEP, evidence-of-record, reference-of-record, sole-copy, preservation store, never-touch — with a banked survival copy under E-22 bank-at-designation: dual-enumeration SHA-256 manifest, bank verified AGREE by whole-tree re-hash, bank set read-only, governed-registry entry filed. Use when moving a tree whose loss would matter, when a lane record designates content as governed, when writing a brief with a designation scope, or when restoring from a bank. Trigger keywords: verified-move, verified move, bank-at-designation, E-22, governed bank, preservation bank, governed registry, quarantine rename, manifest-first move.",
-    "version": "b900361f9853",
-    "content_sha256": "b900361f98530376d1d4cc4be63009c1202c9aa72a3eaf1f7a758d46d279773f",
+    "version": "63991723882d",
+    "content_sha256": "63991723882dd306be2109807f76e78df07af7a01afed8a3023aac676593ef79",
     "token_cost": {
       "body": 1470,
       "references": 0,
@@ -33,7 +33,7 @@
     },
     "history": [
       {
-        "version": "b900361f98530376d1d4cc4be63009c1202c9aa72a3eaf1f7a758d46d279773f",
+        "version": "63991723882dd306be2109807f76e78df07af7a01afed8a3023aac676593ef79",
         "snapshot_date": "null"
       }
     ],
@@ -98,6 +98,56 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "95fb12fde06d5ed907021f5d00afeb84dae3d06d8f175dafe17cdb7e82005c27",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "coreutils",
+          "rsync"
+        ],
+        "outside": {
+          "~/workspace/bin/skill-trust.py": "installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs ~/workspace/bin/skill-trust.py, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; coreutils, rsync; also needs ~/workspace/bin/skill-trust.py; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "coreutils, rsync"
+          ],
+          [
+            "Needs from the machine",
+            "~/workspace/bin/skill-trust.py (installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs ~/workspace/bin/skill-trust.py, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."

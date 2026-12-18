@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-apex",
     "dir_name": "local-tiger-style-apex",
     "home": "custom-skills",
     "description": "Write or review Salesforce Apex code in the Owner's Tiger Style: safety-first Apex standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Apex - especially triggers, bulk data services, integrations, and asynchronous processing. Toolchain pairing: apex_ls (the Jorje-based Apex Language Server) for LSP; apexfmt for formatting; Salesforce Code Analyzer v5 (PMD plus the SFGE graph engine for data-flow analysis) and lightning-flow-scanner, both driven through the sf CLI, for static analysis; the Salesforce Apex debugger adapters for DAP debugging. Covers governor-limit budgeting with headroom, bulkification as law, one-trigger-per-object handler architecture, user-mode CRUD/FLS enforcement and sharing discipline, and half-adversarial test splits. Trigger keywords: governor limits, bulkify, trigger handler, Queueable, Batchable, with sharing, USER_MODE, SOQL injection, Named Credentials, Test.startTest.",
-    "version": "cf4476be010d",
-    "content_sha256": "cf4476be010dd1fbfa1c26fd89940841cd823ac22f9242ed0dcd2f20d47b5e1b",
+    "version": "6ca95d066404",
+    "content_sha256": "6ca95d066404a48e32bc33c7f85c330d304069448d6bf7089caaddc06cb898da",
     "token_cost": {
       "body": 2000,
       "references": 9655,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "cf4476be010dd1fbfa1c26fd89940841cd823ac22f9242ed0dcd2f20d47b5e1b",
+        "version": "6ca95d066404a48e32bc33c7f85c330d304069448d6bf7089caaddc06cb898da",
         "snapshot_date": "null"
       }
     ],
@@ -105,6 +105,56 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "a46fb8c779ab89bcb1fb9fedd77f293ba87474d838f6bed23e27b7f096a8e8d8",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "jdk"
+        ],
+        "outside": {
+          "apexfmt": "not packaged in the pinned nixpkgs",
+          "sf": "not packaged in the pinned nixpkgs"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs apexfmt, sf, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; jdk; also needs apexfmt, sf; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "jdk"
+          ],
+          [
+            "Needs from the machine",
+            "apexfmt (not packaged in the pinned nixpkgs); sf (not packaged in the pinned nixpkgs)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs apexfmt, sf, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Needs a Salesforce org and a signed-in account. None was used for this page."

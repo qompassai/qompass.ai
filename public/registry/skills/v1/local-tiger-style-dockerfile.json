@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-tiger-style-dockerfile",
     "dir_name": "local-tiger-style-dockerfile",
     "home": "custom-skills",
     "description": "Write or review Dockerfiles in the Owner's Tiger Style: safety-first container build standard with digest-pinned inputs, multi-stage builds, and least-privilege runtime images. Use when writing, regenerating, refactoring, reviewing, or debugging Dockerfiles (Containerfiles) - especially images that ship, CI build definitions, and supply-chain-sensitive artifacts. Toolchain pairing: docker-language-server for LSP (BuildKit/Buildx linting, hover), hadolint as the lint gate, no dedicated formatter - style is convention enforced by hadolint and review. Covers digest pinning (never :latest), reproducibility, BuildKit secret and cache mounts, non-root numeric users, .dockerignore as a security boundary, and half-adversarial image testing (secret-leakage scans of history and layers, CVE gates with trivy/grype). Trigger keywords: Dockerfile, Containerfile, base image, digest pin, multi-stage, BuildKit, buildx, hadolint, layers, non-root, secret mount, dockerignore.",
-    "version": "31c2bfe2fb3a",
-    "content_sha256": "31c2bfe2fb3a79bd496071f1e3a3f670c5273ee237a3b723e3fbfce1b20e86cd",
+    "version": "3eb90bd2a0b0",
+    "content_sha256": "3eb90bd2a0b0d4965b5749bf7d0faaf13befa78536c5c11d32bbf89f5e34d21b",
     "token_cost": {
       "body": 1496,
       "references": 9597,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "31c2bfe2fb3a79bd496071f1e3a3f670c5273ee237a3b723e3fbfce1b20e86cd",
+        "version": "3eb90bd2a0b0d4965b5749bf7d0faaf13befa78536c5c11d32bbf89f5e34d21b",
         "snapshot_date": "null"
       }
     ],
@@ -108,6 +108,59 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "e1d210f9833d77e6140284449d27d353a9b3f8187124be0d0bd6346312c8d371",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "docker-language-server",
+          "hadolint",
+          "podman",
+          "shellcheck",
+          "trivy"
+        ],
+        "outside": {
+          "docker": "needs the host daemon"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs docker, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; docker-language-server, hadolint, podman, shellcheck, trivy; also needs docker; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "docker-language-server, hadolint, podman, shellcheck, trivy"
+          ],
+          [
+            "Needs from the machine",
+            "docker (needs the host daemon)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs docker, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."

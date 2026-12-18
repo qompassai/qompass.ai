@@ -94,6 +94,7 @@ def profile(e, **over):
          "audit": {"format": e["verification"], "format_checked": "2026-01-01",
                    "skill_md_sha256": None, "provenance": None, "flags": None,
                    "adapt": None, "review": None, "status": "unaudited"},
+         "environment": {"rows": [["Nix flake", "Yes"]]},
          "demo": {"none": "No demo was made."}}
     p.update(over)
     return p
@@ -313,6 +314,15 @@ def builder_proofs():
     put("skill-reviews.json", {"reviews": {"s": {
         "date": "2026-01-01", "verdict": "Read.",
         "skill_md_sha256": hashlib.sha256(path.read_bytes()).hexdigest()}}})
+    rev = "a" * 40
+    shell = {"flake": True, "nixpkgs_rev": rev, "packages": ["jq"], "outside": {}, "flake_check": True,
+             "tools_resolve": True, "state": "verified", "checked": "2026-01-01"}
+
+    def put_envs(**s_over):
+        put("skill-environments.json", {"pin": {"rev": rev}, "environments": {
+            "s": {**shell, **s_over}, "t": {**shell, "packages": []}}})
+
+    put_envs()
     (tmp / "deny").write_text("secretword\n")
 
     def build():
@@ -351,6 +361,18 @@ def builder_proofs():
           "review applies to the reviewed file only")
     path.write_text(path.read_text() + "changed\n")
     check(build()[1]["s"]["audit"]["status"] == "unaudited", "an edited file loses its review")
+    check(s["environment"]["line"] == "`nix develop` in the skill's folder; jq; verified"
+          and "no runtime dependencies" in t["environment"]["line"], "environment line names packages, or none")
+    put_envs(nixpkgs_rev="b" * 40)
+    check("not the registry pin" in build()[0], "a lock off the registry pin stops the build")
+    put_envs(outside={"sf": "not packaged"})
+    check("says verified without" in build()[0], "verified with something missing stops the build")
+    put_envs(tools_resolve=False)
+    check("says verified without" in build()[0], "verified with a failed check stops the build")
+    put_envs(state="unverified", outside={"sf": "not packaged"}, reason="It also needs sf.")
+    check(build()[1]["s"]["environment"]["rows"][-1] == ["Checked", "Unverified. It also needs sf."],
+          "unverified is said with its reason")
+    put_envs()
     put("skill-demos.json", {"cap_bytes": 1, "demos": {}, "none": {"s": "why"}})
     check("t: needs exactly one" in build()[0], "a skill with neither demo nor reason stops the build")
 

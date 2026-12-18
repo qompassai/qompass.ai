@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-periscope",
     "dir_name": "local-periscope",
     "home": "custom-skills",
     "description": "Work on Periscope, the MCP server that brokers to a real Neovim running the user's actual diver config (ai.qompass/periscope): MCP clients query the same language servers, formatter and linter registries and DAP tree the user edits with, in managed or attach mode, plus the MATE joint-attention board. Use when editing periscope code, docs or tests, adding a brokered tool, debugging the msgpack-RPC bridge or a managed/attach session, or syncing its version surfaces. Trigger keywords: periscope, ai.qompass/periscope, Neovim broker, managed mode, attach mode, attention board, MATE.",
-    "version": "d4aff534ed45",
-    "content_sha256": "d4aff534ed451d3a6968b8772fd8a45f520e64686e45430ac49ac1cd70c84f45",
+    "version": "94a62179bd4f",
+    "content_sha256": "94a62179bd4f1c9ec1533d622936e5aa75cebf76190f9f3ce4a78f6be1083375",
     "token_cost": {
       "body": 636,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "d4aff534ed451d3a6968b8772fd8a45f520e64686e45430ac49ac1cd70c84f45",
+        "version": "94a62179bd4f1c9ec1533d622936e5aa75cebf76190f9f3ce4a78f6be1083375",
         "snapshot_date": "null"
       }
     ],
@@ -104,6 +104,55 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "59447b58a568815a17e3cb474d27e962034c9461a9704c5e85dbddfe8bb89a22",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [
+          "neovim"
+        ],
+        "outside": {
+          "the periscope server": "an estate server, installed on this estate only"
+        },
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "not run, because something it needs is missing",
+        "state": "unverified",
+        "checked": "2026-12-17",
+        "reason": "It also needs the periscope server, which the flake does not supply.",
+        "line": "`nix develop` in the skill's folder; neovim; also needs the periscope server; unverified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "neovim"
+          ],
+          [
+            "Needs from the machine",
+            "the periscope server (an estate server, installed on this estate only)"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Unverified. It also needs the periscope server, which the flake does not supply."
+          ]
+        ]
       },
       "demo": {
         "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."

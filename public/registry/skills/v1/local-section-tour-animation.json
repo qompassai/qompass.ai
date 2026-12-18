@@ -4,15 +4,15 @@
     "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+    "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
     "name": "local-section-tour-animation",
     "dir_name": "local-section-tour-animation",
     "home": "custom-skills",
     "description": "Build chaptered WebGL section-tour animations in the estate grammar reverse-engineered from a reference tour (study: ~/workspace/mobbin-anim-templates-20261210/RECORD.md): clay diorama kit with one saturated accent and one warning accent used exactly once, fixed type column and bottom chrome over a full-bleed scene, chaptered vignettes on one eased camera path with scene state a pure function of progress, a forward-projected intent ribbon, a mid-tour scan-mode material inversion reusing the same geometry, hotspot glyphs and callout cards, and fade-through-background transitions closing in a loop. Ships as the wannier threejs cell fleet-section-tour (Qompass AI) and the boudoir catalogue template ranch-section-tour (NTRanch). Use when authoring, extending, or reviewing a section-tour animation, a chaptered story page, or a scan-mode scene. Trigger keywords: section tour, chaptered animation, intent ribbon, scan mode, clay diorama, fleet-section-tour, ranch-section-tour, scroll-scrubbed tour.",
-    "version": "55b57049953f",
-    "content_sha256": "55b57049953f8c1907e00c759d98503f0daf3d9004eafd692e4877802495ce1c",
+    "version": "0c9b1ef1d463",
+    "content_sha256": "0c9b1ef1d463ed0c133b775d8c2824022af275c9bfbe487677960e65ee44713d",
     "token_cost": {
       "body": 1478,
       "references": 0,
@@ -37,7 +37,7 @@
         "snapshot_date": "2026-12-14T03:23:07Z"
       },
       {
-        "version": "55b57049953f8c1907e00c759d98503f0daf3d9004eafd692e4877802495ce1c",
+        "version": "0c9b1ef1d463ed0c133b775d8c2824022af275c9bfbe487677960e65ee44713d",
         "snapshot_date": "null"
       }
     ],
@@ -102,6 +102,46 @@
         },
         "review": null,
         "status": "unaudited"
+      },
+      "environment": {
+        "flake": true,
+        "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "flake_sha256": "adc259ca8609a014390eb396ee777420dea06cda4129f8d3577e897e5588ee50",
+        "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+        "packages": [],
+        "outside": {},
+        "flake_check": true,
+        "tools_resolve": true,
+        "demo": "none named",
+        "state": "verified",
+        "checked": "2026-12-17",
+        "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+        "rows": [
+          [
+            "Nix flake",
+            "Yes"
+          ],
+          [
+            "nixpkgs revision",
+            "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+          ],
+          [
+            "Lock file",
+            "Committed, on the registry's shared revision"
+          ],
+          [
+            "Provides",
+            "No runtime dependencies"
+          ],
+          [
+            "Enter it",
+            "nix develop, in the skill's folder"
+          ],
+          [
+            "Checked",
+            "Verified 2026-12-17"
+          ]
+        ]
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
