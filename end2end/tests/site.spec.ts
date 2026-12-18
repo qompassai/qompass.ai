@@ -383,7 +383,7 @@ test('KaTeX renders hostile equation source inertly (trust: false)', async ({ pa
   expect(verdict).toBe('inert');
 });
 
-test('standards page renders the standing orders with 34 chapters', async ({ page }) => {
+test('standards page renders the standing orders with 35 chapters', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
   page.on('console', (message) => {
@@ -394,7 +394,7 @@ test('standards page renders the standing orders with 34 chapters', async ({ pag
   await page.goto('/standards');
   await expect(page.getByRole('heading', { name: 'Standards' })).toBeVisible();
   await expect(page.locator('.ts-subhead')).toHaveText('The orders the work is done under.');
-  await expect(page.locator('.ts-chapter')).toHaveCount(34);
+  await expect(page.locator('.ts-chapter')).toHaveCount(35);
   // A chapter expands in place (native details, no JS needed).
   const rust = page.locator('#chapter-rust');
   await expect(rust.locator('.ts-guide')).toBeHidden();
