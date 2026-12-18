@@ -1,4 +1,5 @@
 pub mod about;
+pub mod agent_workflow;
 pub mod compass_services;
 pub mod compliance_data;
 pub mod diagrams;

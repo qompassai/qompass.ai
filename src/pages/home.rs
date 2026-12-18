@@ -1,4 +1,4 @@
-use crate::pages::compass_services::CompassServices;
+use crate::pages::agent_workflow::AgentWorkflow;
 use leptos::prelude::*;
 use leptos_meta::Title;
 
@@ -26,7 +26,7 @@ pub fn Home() -> impl IntoView {
                 </p>
             </div>
         </section>
-        <CompassServices />
+        <AgentWorkflow />
         <section class="proof-band">
             <p class="band-label">"SUPPORTED BY"</p>
             <div class="proof-grid">

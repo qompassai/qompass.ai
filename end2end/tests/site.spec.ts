@@ -301,12 +301,12 @@ test('no CSP violations on any route, including interactions', async ({ page }) 
   };
 
   await sweep('/', async () => {
-    // The compass is hydration-driven: steering the bearing with the NE
-    // tick proves the WASM bundle instantiated and hydrated under the CSP.
-    const ne = page.getByRole('button', { name: 'Set bearing to 045 degrees — NE' });
-    await ne.focus();
-    await ne.press('Enter');
-    await expect(page.locator('.cs-r-bearing')).toHaveText(/^045°/);
+    // The workflow line is hydration-driven: it goes live only once
+    // the WASM bundle has instantiated and hydrated under the CSP,
+    // and choosing the Adapters station then moves the readout well.
+    await page.waitForSelector('.wf.is-live', { timeout: 30_000 });
+    await page.getByRole('button', { name: /Stage 6 of 8: ADAPTERS/ }).click();
+    await expect(page.locator('.wf-well-mark')).toHaveText('06 · ADAPTERS');
     await expect(page.locator('#qompass-hero')).toBeAttached();
   });
   await sweep('/research', async () => {
