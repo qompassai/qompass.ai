@@ -1,17 +1,22 @@
 //! "Standards" — the standing orders page, `/standards`.
 //!
 //! One editorial page: manifesto, lineage, principles, then all
-//! twenty-six guides as expandable chapters rendered from
+//! thirty-five guides as expandable chapters rendered from
 //! `crate::tiger_data` (Matt's own guides, verbatim), in two
-//! bands: first the nine for the disciplines that connect,
+//! bands: first the eighteen for the disciplines that connect,
 //! judge, equip, describe, admit, remember, allow, and place
 //! the work — MCP servers, harnesses, skills, agent cards,
 //! models, adapters, memory, authorization gates, and agent
-//! tooling — then the seventeen for the languages. Full references
-//! live on quiet per-guide pages linked only from their chapter —
-//! the chapter HTML plus the references would push this page
-//! far past a sane weight. No chapter needs JavaScript: `<details>`
-//! is native, and everything is in the prerendered HTML.
+//! tooling — together with nine chapters of record for the
+//! agent stack itself (the host, agent skills, skills over MCP,
+//! MCP architecture, extensions, and the four places adapters
+//! actually live), authored from the published specifications
+//! the way agent-tooling is — then the seventeen for the
+//! languages. Full references live on quiet per-guide pages
+//! linked only from their chapter — the chapter HTML plus the
+//! references would push this page far past a sane weight. No
+//! chapter needs JavaScript: `<details>` is native, and
+//! everything is in the prerendered HTML.
 use crate::tiger_data::{tiger_reference, TigerGuide, TIGER_GUIDES};
 use leptos::prelude::*;
 use leptos_meta::Title;
@@ -125,6 +130,33 @@ fn icon_glyph(slug: &str) -> &'static str {
         "agent-tooling" => {
             r##"<g transform="translate(13.5,13.5) scale(0.875)"><path d="M3 6.5a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linejoin="round"/><circle cx="8" cy="13.5" r="1.6" fill="#5FF2C0"/><circle cx="12" cy="13.5" r="1.6" fill="#5FF2C0"/><circle cx="16" cy="13.5" r="1.6" fill="#5FF2C0"/></g>"##
         }
+        "agent-skills" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="#5B8CFF" stroke-width="2.1"/><path d="M12 6.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#5FF2C0"/><path d="M8.5 16.5h7" stroke="#5FF2C0" stroke-width="1.8" stroke-linecap="round"/></g>"##
+        }
+        "editor-adapters" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><path d="M8.5 7L4 12l4.5 5M15.5 7L20 12l-4.5 5" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.2 5l-2.4 14" stroke="#5FF2C0" stroke-width="2.1" stroke-linecap="round"/></g>"##
+        }
+        "extensions" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><rect x="3.5" y="3.5" width="13" height="13" rx="2" fill="none" stroke="#5B8CFF" stroke-width="2.1"/><circle cx="17.5" cy="17.5" r="4.6" fill="#5FF2C0"/><path d="M17.5 15.2v4.6M15.2 17.5h4.6" stroke="#0A1220" stroke-width="1.8" stroke-linecap="round"/></g>"##
+        }
+        "host" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><path d="M8.5 3.5H5.5a2 2 0 0 0-2 2v3M15.5 3.5h3a2 2 0 0 1 2 2v3M8.5 20.5H5.5a2 2 0 0 1-2-2v-3M15.5 20.5h3a2 2 0 0 0 2-2v-3" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="#5FF2C0"/></g>"##
+        }
+        "lora-adapters" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><path d="M10 3.5l6.9 4v8L10 19.5 3.1 15.5v-8z" fill="none" stroke="#5B8CFF" stroke-width="2.1" stroke-linejoin="round"/><rect x="14.5" y="13.5" width="6.5" height="6.5" rx="1.4" fill="#5FF2C0"/></g>"##
+        }
+        "mcp-architecture" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><rect x="2.5" y="9" width="5.5" height="6" rx="1.3" fill="#5B8CFF"/><rect x="9.75" y="9" width="5.5" height="6" rx="1.3" fill="none" stroke="#5B8CFF" stroke-width="1.9"/><rect x="17" y="9" width="5.5" height="6" rx="1.3" fill="#5FF2C0"/><path d="M8 12h1.75M15.25 12H17" stroke="#5FF2C0" stroke-width="1.8" stroke-linecap="round"/></g>"##
+        }
+        "server-adapters" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#5B8CFF" stroke-width="2.1"/><rect x="8" y="9" width="8" height="6" rx="1.2" fill="#5FF2C0"/></g>"##
+        }
+        "skills-over-mcp" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><rect x="4" y="3" width="12" height="16" rx="2" fill="none" stroke="#5B8CFF" stroke-width="2.1"/><path d="M7.5 8h5M7.5 11.5h5" stroke="#5B8CFF" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.6" cy="17.6" r="3" fill="#5FF2C0"/><path d="M15.8 15.4l1.2 1" stroke="#5FF2C0" stroke-width="1.8" stroke-linecap="round"/></g>"##
+        }
+        "surface-adapters" => {
+            r##"<g transform="translate(13.5,13.5) scale(0.875)"><rect x="3" y="4.5" width="5.4" height="5" rx="1.2" fill="#5FF2C0"/><rect x="9.3" y="4.5" width="5.4" height="5" rx="1.2" fill="none" stroke="#5B8CFF" stroke-width="1.9"/><rect x="15.6" y="4.5" width="5.4" height="5" rx="1.2" fill="#5B8CFF"/><rect x="3" y="13.5" width="18" height="6" rx="1.6" fill="none" stroke="#5B8CFF" stroke-width="2.1"/></g>"##
+        }
         _ => r##"<circle cx="24" cy="24" r="4" fill="#9DBCFF"/>"##,
     }
 }
@@ -141,16 +173,22 @@ fn chapter_headline(slug: &str) -> Option<&'static str> {
     match slug {
         "adapters" => Some("Safety-first adapters — provenance pinned before training, datasets frozen by hash, and identity settled by a measured bar that has failed every contender put to it."),
         "agent-cards" => Some("Safety-first agent cards — valid against the A2A standard, truthful about the server behind them, and held to the join invariant by test."),
+        "agent-skills" => Some("The published format — a directory, a SKILL.md, and know-how disclosed a little at a time: name and summary first, the full text only when the task matches."),
         "aseprite" => Some("Safety-first Aseprite — headless CLI and Lua pipelines with explicit contracts, version guards, and every flag verified against official docs."),
         "bash" => Some("Safety-first Bash — strict mode, every expansion quoted, bounds on every loop and retry, and exit statuses checked, never assumed."),
         "c" => Some("Safety-first C — explicit contracts, checked bounds, and disciplined manual ownership, hardened against overflow and use-after-free."),
         "cpp" => Some("Safety-first C++ — C++23 with contracts first, std::expected for validation, Rule-of-Zero RAII ownership, and one explicit exception policy."),
+        "extensions" => Some("Optional additions to the protocol itself — agreed under an io.modelcontextprotocol identifier before anything uses them; skills, tasks, and apps are extensions."),
+        "editor-adapters" => Some("One editor, every toolchain — LSP in front of the language servers, DAP in front of the debuggers, the tools keeping their own ways behind the protocols."),
         "gates" => Some("Safety-first authorization gates — one pure decide() function, fail-closed, every failure named, and no override parameter anywhere."),
         "go" => Some("Safety-first Go — errors as values, panic reserved for broken contracts, and goroutines, queues, and retries bounded by named limits."),
         "harness" => Some("Safety-first harnesses — verdicts taken from outside the system under test, planted controls in every session, and every run bounded."),
+        "host" => Some("The application that holds the run — it creates the clients, sets what may be touched, and supervises every step; our harness is that role, working."),
         "kotlin" => Some("Safety-first Kotlin — contracts that name threading and lifecycle, sealed result types for expected failures, and budgeted resources."),
+        "lora-adapters" => Some("A small set of trained weights on a frozen base — the base never changes, and swapping the adapter changes how the same model works."),
         "lua" => Some("Safety-first Lua — the runtime named up front, validation by nil-plus-error returns, no bare pcall, and every loop bounded."),
         "mcp" => Some("Safety-first MCP servers — one domain per server, a bounded tool surface, complete schemas, and every tool annotated from birth."),
+        "mcp-architecture" => Some("Three participants and three primitives — a host holding clients, one client per server, and tools, resources, and prompts in one protocol."),
         "memory" => Some("Safety-first fleet memory — birth metadata from birth, labels from a closed set, and promotion only through the gate."),
         "models" => Some("Safety-first model intake — no artefact loads before the gate, suspicious blocks, and every exception is an adjudication on record."),
         "mojo" => Some("Safety-first Mojo — pinned compiler and libraries, never a moving nightly, typed errors, and recorded evidence for every accelerator target."),
@@ -160,7 +198,10 @@ fn chapter_headline(slug: &str) -> Option<&'static str> {
         "python" => Some("Safety-first Python — typed signatures, precise domain exceptions, bounded I/O and retries, and validation that survives python -O."),
         "rust" => Some("Safety-first Rust — pinned toolchain, typed errors over panics, an owner for every allocation and task, and bounds with units."),
         "scala" => Some("Safety-first Scala — total functions over ADTs, input parsed into validated domain values, effect discipline, and bounded executors and queues."),
+        "server-adapters" => Some("No adapter stage exists in MCP — a server wraps the system it fronts, and the translation it needs lives inside the box."),
         "skills" => Some("Safety-first skills — thin capabilities start as skills, graduate to servers only on evidence, and carry their outcome history with them."),
+        "skills-over-mcp" => Some("The same skills, served — a transport binding over MCP Resources; the host fetches, checks the digest, and loads by the same path as a skill on disk."),
+        "surface-adapters" => Some("One core, several faces — phlow's runtime through a command line, a terminal interface, MCP, and A2A, each face an adapter holding no logic of its own."),
         "typescript" => Some("Safety-first TypeScript under the strict profile — explicit contracts, strict null handling, and bounded async work."),
         "wgsl" => Some("Safety-first WGSL — explicit shader contracts, 16-byte uniform alignment, naga validation, and portability proven on every target backend."),
         "zig" => Some("Safety-first Zig — explicit allocators, documented error unions, comptime proofs, and tests run in Debug and ReleaseSafe alike."),
@@ -199,6 +240,14 @@ fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
             ("C++ reference (cppreference)", "https://en.cppreference.com/w/cpp"),
             ("C++ Core Guidelines", "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"),
         ],
+        "extensions" => &[
+            ("MCP extensions overview", "https://modelcontextprotocol.io/extensions/overview"),
+            ("SEP-2133 — Extensions", "https://modelcontextprotocol.io/seps/2133-extensions"),
+        ],
+        "editor-adapters" => &[
+            ("Language Server Protocol", "https://microsoft.github.io/language-server-protocol/"),
+            ("Debug Adapter Protocol", "https://microsoft.github.io/debug-adapter-protocol/"),
+        ],
         "gates" => &[
             ("phlow — the agent runtime", "https://github.com/qompassai/phlow"),
             ("Kani — the Rust verifier", "https://model-checking.github.io/kani/"),
@@ -210,9 +259,17 @@ fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
             ("Inspect AI", "https://inspect.aisi.org.uk/"),
             ("SWE-bench", "https://www.swebench.com/"),
         ],
+        "host" => &[
+            ("MCP architecture overview", "https://modelcontextprotocol.io/docs/learn/architecture"),
+            ("phlow — the agent runtime", "https://github.com/qompassai/phlow"),
+        ],
         "kotlin" => &[
             ("Kotlin documentation", "https://kotlinlang.org/docs/home.html"),
             ("Kotlin standard library", "https://kotlinlang.org/api/latest/jvm/stdlib/"),
+        ],
+        "lora-adapters" => &[
+            ("LoRA — Low-Rank Adaptation (Hu et al.)", "https://arxiv.org/abs/2106.09685"),
+            ("PEFT — the LoRA guide", "https://huggingface.co/docs/peft/conceptual_guides/lora"),
         ],
         "lua" => &[("Lua 5.4 reference manual", "https://www.lua.org/manual/5.4/"), ("LuaJIT", "https://luajit.org/")],
         "mcp" => &[
@@ -220,6 +277,10 @@ fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
             ("MCP specification", "https://modelcontextprotocol.io/specification/2025-06-18"),
             ("Rust SDK — rmcp", "https://github.com/modelcontextprotocol/rust-sdk"),
             ("MCP Inspector", "https://github.com/modelcontextprotocol/inspector"),
+        ],
+        "mcp-architecture" => &[
+            ("MCP architecture overview", "https://modelcontextprotocol.io/docs/learn/architecture"),
+            ("Model Context Protocol", "https://modelcontextprotocol.io/"),
         ],
         "memory" => &[("Letta", "https://www.letta.com/"), ("Zep", "https://www.getzep.com/")],
         "models" => &[
@@ -255,13 +316,25 @@ fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
             ("Scala documentation", "https://docs.scala-lang.org/"),
             ("Scala 3 Book", "https://docs.scala-lang.org/scala3/book/introduction.html"),
         ],
+        "agent-skills" => &[("Agent Skills specification", "https://agentskills.io/specification")],
         "agent-tooling" => &[
             ("Agent Skills specification", "https://agentskills.io/"),
             ("Codex skills", "https://developers.openai.com/codex/skills"),
             ("OpenCode skills", "https://opencode.ai/docs/skills"),
             ("Claude Code sub-agents", "https://code.claude.com/docs/en/sub-agents"),
         ],
+        "server-adapters" => {
+            &[("MCP architecture overview", "https://modelcontextprotocol.io/docs/learn/architecture")]
+        }
         "skills" => &[("Agent Skills", "https://agentskills.io/")],
+        "skills-over-mcp" => &[
+            ("Skills over MCP — extension overview", "https://modelcontextprotocol.io/extensions/skills/overview"),
+            ("SEP-2640 — Skills over MCP", "https://modelcontextprotocol.info/seps/2640"),
+        ],
+        "surface-adapters" => &[
+            ("phlow — the agent runtime", "https://github.com/qompassai/phlow"),
+            ("A2A Protocol", "https://a2a-protocol.org/"),
+        ],
         "typescript" => {
             &[("TypeScript documentation", "https://www.typescriptlang.org/docs/"), ("Biome", "https://biomejs.dev/")]
         }
@@ -275,18 +348,38 @@ fn chapter_references(slug: &str) -> &'static [(&'static str, &'static str)] {
     }
 }
 
-/// The nine AI disciplines among the guides.
+/// The AI band among the guides.
 ///
 /// MCP servers connect models to the world; harnesses judge
 /// the work; and skills, agent cards, models, adapters,
 /// memory, authorization gates, and agent tooling govern how
 /// the work is equipped, described, admitted, trained,
-/// remembered, allowed, and placed. On the page they band
-/// first, ahead of the languages.
+/// remembered, allowed, and placed. Banding with them since
+/// 2026-12-17 are the chapters of record for the stack
+/// itself — the host, the skill format, skills over MCP, the
+/// architecture, extensions, and the four adapter placements.
+/// On the page they band first, ahead of the languages.
 fn is_ai_guide(slug: &str) -> bool {
     matches!(
         slug,
-        "adapters" | "agent-cards" | "agent-tooling" | "gates" | "harness" | "mcp" | "memory" | "models" | "skills"
+        "adapters"
+            | "agent-cards"
+            | "agent-skills"
+            | "agent-tooling"
+            | "editor-adapters"
+            | "extensions"
+            | "gates"
+            | "harness"
+            | "host"
+            | "lora-adapters"
+            | "mcp"
+            | "mcp-architecture"
+            | "memory"
+            | "models"
+            | "server-adapters"
+            | "skills"
+            | "skills-over-mcp"
+            | "surface-adapters"
     )
 }
 
@@ -525,13 +618,18 @@ pub fn TigerStyle() -> impl IntoView {
                     <h2 class="band-label">"THE ORDERS, FOR AI"</h2>
                 </summary>
                 <p class="on-ai-note">
-                    "Nine chapters — the disciplines that connect, judge, "
-                    "equip, describe, admit, remember, allow, and place "
-                    "the work: MCP servers, harnesses, skills, agent "
-                    "cards, models, adapters, memory, authorization "
-                    "gates, and agent tooling. Open one "
-                    "and read it here; the full reference behind each "
-                    "chapter is one link further, on its own page."
+                    "Eighteen chapters — the disciplines that connect, "
+                    "judge, equip, describe, admit, remember, allow, "
+                    "and place the work: MCP servers, harnesses, "
+                    "skills, agent cards, models, adapters, memory, "
+                    "authorization gates, and agent tooling — and "
+                    "nine chapters of record for the stack itself: "
+                    "the host, the skill format, skills served over "
+                    "MCP, the protocol's architecture and extensions, "
+                    "and the four seams where adapters actually "
+                    "live. Open one and read it here; the full "
+                    "reference behind a chapter that carries one is "
+                    "one link further, on its own page."
                 </p>
                 <div class="ts-band-grid">
                     {TIGER_GUIDES

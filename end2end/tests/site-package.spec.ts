@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// The 2026-10-15 site package: one blended compass readout, solution
+// The 2026-10-15 site package: the home section (a blended compass
+// readout until 2026-12-17, the agent-workflow line since), solution
 // pages on this site, versions in place of status, the cardinal cards
 // on /solutions, and the factory hero. The table below is an independent
 // oracle for the 56 solutions — written from the package order, not
@@ -84,37 +85,62 @@ test('(a) home has no static cardinal cards and no In Progress', async ({ page }
   expect(await page.locator('body').innerText()).not.toContain('In Progress');
 });
 
-test('(a) the readout is one list: no cardinal header, no percentile', async ({ page }) => {
+test('(a) the workflow line prints every stop with its caption', async ({ page }) => {
   await page.goto('/');
-  const readout = page.locator('.compass-services-readout');
-  await expect(readout.locator('ul')).toHaveCount(1);
-  await expect(readout.locator('.pillar-mark, .cs-r-head, .cs-r-share, .cs-r-bar')).toHaveCount(0);
-  const text = await readout.innerText();
-  expect(text).not.toMatch(/\d\s*%/);
-  expect(text).not.toMatch(/NORTH|EAST|SOUTH|WEST/);
-  expect(text).not.toContain('In Progress');
+  await expect(page.locator('.wf-station')).toHaveCount(5);
+  await expect(page.locator('.wf-node-name')).toHaveText([
+    'TASK', 'SKILLS', 'SKILLS OVER MCP', 'SERVERS', 'RESULT',
+  ]);
+  // The explanation stands in the prerender, not at hydration's gift:
+  // every stop's caption is in the page text whether or not the
+  // line has gone live. (textContent, not innerText: in the live
+  // presentation the in-place captions are clipped to a text-only
+  // presence and the well carries the active one visually.)
+  const text = (await page.locator('.wf-stations').textContent()) ?? '';
+  for (const phrase of [
+    'hands over a job in plain words',
+    'written know-how',
+    'a little at a time',
+    'second road to the same know-how',
+    'one protocol between the agent',
+    'returns along the same line',
+  ]) {
+    expect(text).toContain(phrase);
+  }
+  // The corrected model's frame, layer, and seams stand in the same
+  // static text: the harness caption, the extensions caption, and
+  // all four adapter placements — inside the servers, at the
+  // editor's protocols, over phlow's core, and on the model.
+  const section = (await page.locator('section.workflow-band').textContent()) ?? '';
+  for (const phrase of [
+    'runs the whole show',
+    'optional extras to the protocol itself',
+    'only ever speaks MCP',
+    'puts every language toolchain behind one protocol',
+    'Diver — the editor this fleet is built in',
+    'several faces',
+    'surface adapters over one core',
+    'stays frozen',
+  ]) {
+    expect(section).toContain(phrase);
+  }
 });
 
-test('(a) the blend still moves: at NE the readout joins two cardinals, still one list', async ({ page }) => {
+test('(a) the line still moves: choosing a stop moves the well and holds it', async ({ page }) => {
   await page.goto('/');
-  const readout = page.locator('.compass-services-readout');
-  // Near 000: Flagship alone, its 2 solutions.
-  await expect(readout.locator('a.cs-solution')).toHaveCount(2);
-  // Steer to 045 with the NE tick. The tick turns with the idle sweep,
-  // so it is never "stable" for a click: focus (which pauses the sweep)
-  // and press Enter, which also stops the sweep for good.
-  const ne = page.getByRole('button', { name: 'Set bearing to 045 degrees — NE' });
-  await ne.focus();
-  await ne.press('Enter');
-  await expect(readout.locator('.cs-r-bearing')).toHaveText(/^045°/);
-  // Flagship (2) then Education (9), one list, no percent anywhere.
-  await expect(readout.locator('a.cs-solution')).toHaveCount(11);
-  await expect(readout.locator('ul')).toHaveCount(1);
-  expect(await readout.innerText()).not.toMatch(/\d\s*%/);
-  const hrefs = await readout.locator('a.cs-solution').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-  expect(hrefs[0]).toBe('/solutions/diver');
-  expect(hrefs[2]).toBe('/solutions/blaze-ts-nvim');
-  for (const href of hrefs) expect(href).toMatch(/^\/solutions\/[a-z0-9-]+$/);
+  // The line goes live only after hydration; exactly one stop is
+  // lit at any moment.
+  await page.waitForSelector('.wf.is-live');
+  await expect(page.locator('.wf-station.is-active')).toHaveCount(1);
+  // Choose Servers: the well follows and the stop lights.
+  await page.getByRole('button', { name: /Stage 4 of 5: SERVERS/ }).click();
+  await expect(page.locator('.wf-well-mark')).toHaveText('04 · SERVERS');
+  await expect(page.locator('.wf-well-title')).toHaveText('The agent goes to work');
+  await expect(page.locator('.wf-station.is-active .wf-node-name')).toHaveText('SERVERS');
+  // The choice takes the helm: past another stop's beat, the
+  // advance has not resumed.
+  await page.waitForTimeout(3_500);
+  await expect(page.locator('.wf-well-mark')).toHaveText('04 · SERVERS');
 });
 
 test('(b) all 58 solution links point to /solutions/<slug>', async ({ page }) => {
