@@ -62,15 +62,29 @@
       package = craneLib.buildPackage (commonArgs // {
         inherit cargoArtifacts;
       });
+
+      # Registry tooling pin (Owner ruling 2026-12-17, NVIDIA standards
+      # adaptation plan P1): OpenSSF model-signing — the OMS signer and
+      # verifier for the skill registries' published directory forms.
+      # The pinned release is 1.1.1, carried by this flake's locked
+      # nixpkgs. The version assertion in the packages output makes a
+      # future nixpkgs bump that moves model-signing a loud evaluation
+      # failure, never a silent drift of the signing tool.
+      modelSigning = pkgs.python3Packages.model-signing;
     in
     {
-      packages.${system}.default = package;
+      packages.${system} = {
+        default = package;
+        model-signing =
+          assert modelSigning.version == "1.1.1";
+          modelSigning;
+      };
 
       checks.${system}.default = package;
 
       devShells.${system}.default = craneLib.devShell {
         checks = self.checks.${system};
-        packages = with pkgs; [ ];
+        packages = [ modelSigning ];
         shellHook = ''
           export NIX_FLAKE_DEVSHELL=1
         '';
