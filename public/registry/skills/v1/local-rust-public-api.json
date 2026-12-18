@@ -1,0 +1,148 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "null",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+  },
+  "entry": {
+    "name": "local-rust-public-api",
+    "dir_name": "local-rust-public-api",
+    "home": "custom-skills",
+    "description": "Decide whether a change to a Rust library breaks the people who use it, and so whether the next version is major, minor or patch. Ships a probe that compiles a user's code against the old and the new library. Use before releasing a library crate, when adding a field, variant, trait method or bound to a public item, or when designing an API that must grow later. Not for the upload itself (local-crates-publish), choosing dependency versions (local-secure-cargo-manifest) or interfaces that are not Rust (api-and-interface-design).",
+    "version": "827d0eebe64a",
+    "content_sha256": "827d0eebe64abdf6da1a1d3e81feff0fb3a65a8c846a48ba14f229a0caa4b974",
+    "token_cost": {
+      "body": 982,
+      "references": 315,
+      "total": 1297
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "827d0eebe64abdf6da1a1d3e81feff0fb3a65a8c846a48ba14f229a0caa4b974",
+        "snapshot_date": "null"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "publishing-release",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "sections",
+        "items": [
+          "Probe the change. OLD.rs and NEW.rs are small copies of the public item, before and after.",
+          "What usually breaks. Send is the quiet one. A private field holding an Rc removes it, and nothing in the signature shows that.",
+          "Design so it can grow. The full rules are in the Cargo Book, \"SemVer Compatibility\": https://doc.rust-lang.org/cargo/reference/semver.html.",
+          "Limits. The probe clears only what USER.rs uses.",
+          "Validation note. python3 tests/test_api_probe.py compiles 17 cases with the installed compiler: 6 safe changes that must still build, 8 breaking ones that must not, and 3 useless…",
+          "Provenance. Clean-room adaptation, written 2026-12-17 for Pax's instruction set 7."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "657969e78aeff77c4efc5a6245f6f74933f9cd8ebdb63600925ead42ec7efa3d",
+        "provenance": {
+          "author": "Qompass AI",
+          "upstream": [
+            "full-stack-skills/rust-skills",
+            "leonardomso/rust-skills"
+          ],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 4,
+            "at": "SKILL.md:28",
+            "text": "python3 scripts/api_probe.py OLD.rs NEW.rs USER.rs --crate NAME"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "adapted",
+          "pass": 11,
+          "fail": 0,
+          "skip": 0,
+          "failed": []
+        },
+        "source_audit": {
+          "date": "2026-12-17",
+          "verdict": "CLEAN",
+          "summary": "2026-12-17: CLEAN. 3 source skills scanned in full, with every strong signal ruled on and the files used read. Nothing was copied or run.",
+          "basis": "clean-room",
+          "sources": [
+            {
+              "name": "full-stack-skills/rust-skills/rust-semver",
+              "licence": "Apache-2.0",
+              "audit": "CLEAN",
+              "tree_sha256": "bc41963b920885e9f80e82b51a41e5c13880c00ffb49f8f04b0eaeb9df07b254",
+              "files_read": [
+                "SKILL.md",
+                "references/semver-reference.md"
+              ]
+            },
+            {
+              "name": "full-stack-skills/rust-skills/rust-api-design",
+              "licence": "Apache-2.0",
+              "audit": "CLEAN",
+              "tree_sha256": "f946b684896ed04c23a6985a1117fce8a4c3d9c8c95d0e90dd2a5144bdd2a4b6",
+              "files_read": [
+                "references/future-proofing.md"
+              ]
+            },
+            {
+              "name": "leonardomso/rust-skills",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "a792efca7a95225694624b838bcd052e15cb122cd0ce47d91dd404872139a2ac",
+              "files_read": [
+                "rules/api-non-exhaustive.md"
+              ]
+            }
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-rust-public-api.gif",
+        "poster": "local-rust-public-api.webp",
+        "bytes": 27430,
+        "sha256": "f4458d08385986c8adffcdbacbb23e2acbf78d66d3d0f0465c7053b7f3d516e9",
+        "seconds": 9.4,
+        "recorded": "2026-12-17",
+        "caption": "The probe compiling one user's code against two versions of a library, first a breaking change, then a safe one.",
+        "network": false
+      }
+    }
+  }
+}

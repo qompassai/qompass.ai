@@ -159,3 +159,18 @@ test('a recording loads only when it is opened', async ({ page: tab }) => {
   await expect.poll(() => recording.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(960);
   await expect(tab.locator('.skill-demo-poster')).toBeHidden();
 });
+
+test('a page shows the source audit on record, or says there is none', async () => {
+  const { audits } = read('registry/skill-source-audits.json') as {
+    audits: Record<string, { verdict: string; summary: string; sources: unknown[] }>;
+  };
+  expect(Object.keys(audits).filter((n) => !names.includes(n))).toEqual([]);
+  const row = /Audit of outside sources<\/td><td>([^<]*)<\/td>/;
+  for (const name of names) {
+    const html = page(`solutions/skills/${name}`).replaceAll('<!>', '').replaceAll('<!---->', '');
+    expect(html.match(row)?.[1], name).toBe(audits[name]?.summary ?? 'None on record');
+  }
+  for (const [name, a] of Object.entries(audits)) {
+    expect(a.sources.length > 0, name).toBe(a.verdict === 'CLEAN');
+  }
+});

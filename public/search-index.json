@@ -390,6 +390,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-agent-authority-record (skill)",
+  "url": "/solutions/skills/local-agent-authority-record",
+  "summary": "Write down what an agent may do without asking: one act, one target, who approved it, until when, how often, on what evidence, and how it is taken back. Ships a record format and a checker that answers allow or refuse. Use when an agent nee",
+  "kind": "Skill"
+ },
+ {
   "title": "local-agent-cards (skill)",
   "url": "/solutions/skills/local-agent-cards",
   "summary": "Author, validate, and maintain A2A Agent Cards for the estate's MCP fleet: the current A2A v1.0.x standard (proto is normative), the spec-valid fleet profile for MCP-over-stdio servers (custom-binding interface, D-1605/D-1607) plus the sock",
@@ -567,6 +573,12 @@
   "title": "local-companion-idle-animation (skill)",
   "url": "/solutions/skills/local-companion-idle-animation",
   "summary": "Generate and gate 12-frame idle animation strips for game companions: discipline-specific story arcs (fiber meter, tone test, Wi-Fi signal story, RJ45 crimp), the two-halves generation method, prop-persistence wording, strip splitting, GIF ",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-compliance-scoping (skill)",
+  "url": "/solutions/skills/local-compliance-scoping",
+  "summary": "Work out which laws and standards apply to a product or service before doing any of them: GDPR, CCPA, the EU Cyber Resilience and AI Acts, NIS2, PCI DSS, SOC 2, ISO 27001 and 42001, NIST CSF and 800-171, CMMC, FedRAMP. Ships a dated questio",
   "kind": "Skill"
  },
  {
@@ -1440,6 +1452,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-postgres-operations (skill)",
+  "url": "/solutions/skills/local-postgres-operations",
+  "summary": "Run PostgreSQL without losing data or blocking it: prove a point-in-time restore on a throwaway server, and change a live table without queueing every reader behind a lock. Ships a restore drill and a safe migration template. Use when setti",
+  "kind": "Skill"
+ },
+ {
   "title": "local-pratique (skill)",
   "url": "/solutions/skills/local-pratique",
   "summary": "Census-first skill for pratique, the estate MCP server with the thinnest record in the fleet: landed 2026-10-28 at qompassai/pratique main ffca6c9, version 0.2.0, tools/list 2,607 chars at census — and no primo mirror exists. Use when prati",
@@ -1455,6 +1473,12 @@
   "title": "local-public-apis-leads (skill)",
   "url": "/solutions/skills/local-public-apis-leads",
   "summary": "Amendment to the custom_connector_setup skill: when sourcing a service to connect, query the marcelscruz/public-apis index live (db/resources.json) as a lead source via scripts/public_apis_leads.py. Results are UNVERIFIED leads only — the i",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-python-package-release (skill)",
+  "url": "/solutions/skills/local-python-package-release",
+  "summary": "Build a Python library or command-line tool into a wheel and a source archive with uv, then check the files before anyone uploads them: right version, intact contents, licence included, no secrets or stray files, no moving build tool. Ships",
   "kind": "Skill"
  },
  {
@@ -1578,6 +1602,18 @@
   "kind": "Skill"
  },
  {
+  "title": "local-rust-outbound-http (skill)",
+  "url": "/solutions/skills/local-rust-outbound-http",
+  "summary": "Write a Rust client that calls someone else's HTTP server with a limit on everything: total time, body size, attempts, redirects and retry waits, and errors that never leak the address. Ships a small tested crate to copy. Use when Rust code",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-rust-public-api (skill)",
+  "url": "/solutions/skills/local-rust-public-api",
+  "summary": "Decide whether a change to a Rust library breaks the people who use it, and so whether the next version is major, minor or patch. Ships a probe that compiles a user's code against the old and the new library. Use before releasing a library ",
+  "kind": "Skill"
+ },
+ {
   "title": "local-salvo (skill)",
   "url": "/solutions/skills/local-salvo",
   "summary": "Work on Salvo 1.3.0 web services in the estate shape: every Salvo service follows the core/surface split — a framework-free core crate holding the domain state, validation, and bounds, and a surface crate that alone depends on Salvo, pins s",
@@ -1632,6 +1668,12 @@
   "kind": "Skill"
  },
  {
+  "title": "local-secure-cargo-manifest (skill)",
+  "url": "/solutions/skills/local-secure-cargo-manifest",
+  "summary": "Fix a Rust project's safety and build settings in Cargo.toml itself: edition 2024, exact dependency versions, a committed lockfile, denied warnings and unsafe code, overflow checks in release builds, no unreviewed build script. Ships a chec",
+  "kind": "Skill"
+ },
+ {
   "title": "local-semantic-search (skill)",
   "url": "/solutions/skills/local-semantic-search",
   "summary": "Estate-native semantic search over estate corpora: find the governing skill (or, later, record) when the asker's words are not the document's words. Per-side indexes under Bloch partitioning — an index is built from one side's corpus only, ",
@@ -1671,6 +1713,12 @@
   "title": "local-signet (skill)",
   "url": "/solutions/skills/local-signet",
   "summary": "Work on signet, the estate's clean-room post-quantum crypto tooling: hybrid X25519 + ML-KEM-768 file envelopes (signetfile/1), an offline passphrase-wrapped CA minting short-lived principal certs (signetcert/1), holder-signed attestations (",
+  "kind": "Skill"
+ },
+ {
+  "title": "local-skill-content-audit (skill)",
+  "url": "/solutions/skills/local-skill-content-audit",
+  "summary": "Audit a third-party skill, plugin or prompt pack for hidden or hostile content before anything in it is adapted, installed or trusted: a static scan of every file for orders aimed at the reading agent (English and Chinese), invisible or enc",
   "kind": "Skill"
  },
  {

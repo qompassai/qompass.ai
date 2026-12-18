@@ -545,6 +545,97 @@
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
    }
   },
+  "local-agent-authority-record": {
+   "category": {
+    "primary": "agent-ops",
+    "secondary": [
+     "security-crypto"
+    ],
+    "source": "registry"
+   },
+   "steps": {
+    "kind": "steps",
+    "items": [
+     "Start at \"asks every time\" for each kind of act, not for the whole agent.",
+     "Widen one act at a time, and only on checked results for that same act. Ten good summaries say nothing about deleting files.",
+     "Set beforehand what narrows it again: a missed check, a surprise, a new model, a new tool. Narrowing needs no meeting.",
+     "Let a grant run out. Renewing is a fresh decision with fresh evidence."
+    ]
+   },
+   "audit": {
+    "format": {
+     "status": "well-formed",
+     "issues": []
+    },
+    "format_checked": "2026-12-17",
+    "skill_md_sha256": "552c274d289bd0d3c7a72d3e72f7d88292e4a19a738beb334cd4653a1fd128f9",
+    "provenance": {
+     "author": "Qompass AI",
+     "upstream": [
+      "magnus919/agent-skills"
+     ],
+     "basis": "",
+     "licence": "Apache-2.0"
+    },
+    "flags": {
+     "network": {
+      "found": false
+     },
+     "shell": {
+      "found": true,
+      "count": 3,
+      "at": "SKILL.md:38",
+      "text": "python3 scripts/authority.py check record.json"
+     },
+     "credentials": {
+      "found": false
+     },
+     "installs": {
+      "found": false
+     }
+    },
+    "adapt": {
+     "verdict": "adapted",
+     "pass": 11,
+     "fail": 0,
+     "skip": 0,
+     "failed": []
+    },
+    "source_audit": {
+     "date": "2026-12-17",
+     "verdict": "CLEAN",
+     "summary": "2026-12-17: CLEAN. One source skill scanned in full, with every strong signal ruled on and the files used read. Nothing was copied or run.",
+     "basis": "clean-room",
+     "sources": [
+      {
+       "name": "magnus919/agent-skills/ai-governance",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "4c81bf636941852ca02f70ae40848d455d04d4b7d48dbd649b8859ab4d200dcf",
+       "files_read": [
+        "SKILL.md",
+        "references/capability-admission-and-update.md",
+        "references/earned-autonomy.md",
+        "references/protected-controls.md",
+        "references/agent-estate-reconciliation.md"
+       ]
+      }
+     ]
+    },
+    "review": null,
+    "status": "unaudited"
+   },
+   "demo": {
+    "file": "local-agent-authority-record.gif",
+    "poster": "local-agent-authority-record.webp",
+    "bytes": 39950,
+    "sha256": "10f6f39772485549c5a8d7b54da76dd38a3f69a55995fec2cb1c32fb8b30e6b6",
+    "seconds": 15.7,
+    "recorded": "2026-12-17",
+    "caption": "The shipped example record answering three requests.",
+    "network": false
+   }
+  },
   "local-agent-cards": {
    "category": {
     "primary": "mcp-fleet",
@@ -2568,6 +2659,224 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+   }
+  },
+  "local-compliance-scoping": {
+   "category": {
+    "primary": "security-crypto",
+    "secondary": [],
+    "source": "registry"
+   },
+   "steps": {
+    "kind": "steps",
+    "items": [
+     "Say what is in scope in one sentence: which company, which product, whose data, sold where.",
+     "Copy templates/scope.json and answer every question in references/instruments.json with applies, does-not-apply or unknown.",
+     "Open the official page for each one that is not plainly outside, today. The list holds dated starting points. It is not the law.",
+     "Write the deciding fact, an owner and a next step. unknown with a named next step is a good answer. A guess is not.",
+     "Check the record:"
+    ]
+   },
+   "audit": {
+    "format": {
+     "status": "well-formed",
+     "issues": []
+    },
+    "format_checked": "2026-12-17",
+    "skill_md_sha256": "b186b80aaa2cf416c61e3a3f4744d005b995557120df4518618f040937cba78d",
+    "provenance": {
+     "author": "Qompass AI",
+     "upstream": [
+      "magnus919/agent-skills"
+     ],
+     "basis": "",
+     "licence": "Apache-2.0"
+    },
+    "flags": {
+     "network": {
+      "found": false
+     },
+     "shell": {
+      "found": true,
+      "count": 2,
+      "at": "SKILL.md:39",
+      "text": "python3 scripts/check_scope.py scope.json"
+     },
+     "credentials": {
+      "found": false
+     },
+     "installs": {
+      "found": false
+     }
+    },
+    "adapt": {
+     "verdict": "adapted",
+     "pass": 11,
+     "fail": 0,
+     "skip": 0,
+     "failed": []
+    },
+    "source_audit": {
+     "date": "2026-12-17",
+     "verdict": "CLEAN",
+     "summary": "2026-12-17: CLEAN. 14 source skills scanned in full, with every strong signal ruled on and the files used read. Nothing was copied or run.",
+     "basis": "clean-room",
+     "sources": [
+      {
+       "name": "magnus919/agent-skills/compliance",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "e1a5547822e42cf1d3923d91fadaac19fd4d45aa3f67375d1c7d171a86034bd7",
+       "files_read": [
+        "SKILL.md",
+        "references/decisions.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-ccpa",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "74e172c62dfe7fe0fcf956dbfd2b58c3c89af25cb451aa510ad337f6f12469ea",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-cmmc",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "36541bf132e5dacbdf0cccc16b142ca3fa09aba2158b2c0b4ebb5fa40988193d",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-eu-ai-act",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "90516555aca5b308414bb782b45ad1a5c7914244ff8888c84cd3a4665135939d",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-eu-cra",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "9c48daa0663e2054dd9d74d639431b791a2f65b8b7f11bd00cf1d77a38112281",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-gdpr",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "986ed9b284b7ec007f6789d5f660ba5ff0c2461e128ab382596183179b300549",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-iso27001",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "eeb7f3a744bf8eb3ed8f326a76934a4f8940e4d38706d844d38ec50a42b999ec",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-iso42001",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "97a0bdcb2b46aad9279cf82d865281fbf66a587e57d8a88eed11efd440f999ca",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-nist-800-171",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "ac730c3cea2b814e07b8f499510c5686f3ee8be267a4db243e82be490a0d750d",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-nist-csf",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "b353377c97789ea1b8bdb45a7a306b69485fb24a76e56f8d658bbdb25a83be55",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-pcidss",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "eeae1b3d5c95c6dc03c134980272b91b770d551bdd4bc123f790520cc33d6c48",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-soc2",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "f65017481b5b18046c16e647984daeb635bcc385764bf4efb37d61dc063fcf18",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-fedramp",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "37040a3d0b2b64d6a05c5ff37b8c1df13da381f9b3fd033a00b69bd906ce5b7b",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/compliance-nis2",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "7f04a1150fc168aa390ff5fd5dd83f72ad56e89bc264102f0c7763d016731d76",
+       "files_read": [
+        "SKILL.md",
+        "references/sources.md"
+       ]
+      }
+     ]
+    },
+    "review": null,
+    "status": "unaudited"
+   },
+   "demo": {
+    "file": "local-compliance-scoping.gif",
+    "poster": "local-compliance-scoping.webp",
+    "bytes": 36006,
+    "sha256": "440d6188a3d2a342ecdc7cf5d9d49f38ecc1e556dd65d3b626ffe53c5917abf4",
+    "seconds": 12.1,
+    "recorded": "2026-12-17",
+    "caption": "The shipped made-up example checked, then checked again with a blog as its source and a claim it cannot show.",
+    "network": false
    }
   },
   "local-constructed-adapter-toolbench": {
@@ -12198,6 +12507,108 @@
     "network": false
    }
   },
+  "local-postgres-operations": {
+   "category": {
+    "primary": "systems-admin",
+    "secondary": [],
+    "source": "registry"
+   },
+   "steps": {
+    "kind": "steps",
+    "items": [
+     "Keep the backup and the log on a different machine, encrypted, with a lifetime someone chose.",
+     "Make archive_command refuse to overwrite a file and fail loudly. Watch pg_stat_archiver for failed_count.",
+     "Run pg_verifybackup after each backup.",
+     "Restore on a schedule, onto a spare server, and count rows. Write down how long it took: that is your real recovery time.",
+     "Never restore over the damaged server. Keep it until the new one is proven."
+    ]
+   },
+   "audit": {
+    "format": {
+     "status": "well-formed",
+     "issues": []
+    },
+    "format_checked": "2026-12-17",
+    "skill_md_sha256": "b4809eca5e26de3c9e0a8a00a64423410194987648ddc37d6c3365038ab5a9a3",
+    "provenance": {
+     "author": "Qompass AI",
+     "upstream": [
+      "full-stack-skills/database-skills",
+      "magnus919/agent-skills"
+     ],
+     "basis": "",
+     "licence": "Apache-2.0"
+    },
+    "flags": {
+     "network": {
+      "found": false
+     },
+     "shell": {
+      "found": true,
+      "count": 3,
+      "at": "SKILL.md:26",
+      "text": "bash scripts/restore_drill.sh /some/new/folder"
+     },
+     "credentials": {
+      "found": true,
+      "count": 1,
+      "at": "scripts/restore_drill.sh:17",
+      "text": "unset PGHOST PGPORT PGDATA PGSERVICE PGUSER PGDATABASE PGOPTIONS PGPASSWORD"
+     },
+     "installs": {
+      "found": false
+     }
+    },
+    "adapt": {
+     "verdict": "adapted",
+     "pass": 11,
+     "fail": 0,
+     "skip": 0,
+     "failed": []
+    },
+    "source_audit": {
+     "date": "2026-12-17",
+     "verdict": "CLEAN",
+     "summary": "2026-12-17: CLEAN. 2 source skills scanned in full, with every strong signal ruled on and the files used read. Nothing was copied or run.",
+     "basis": "clean-room",
+     "sources": [
+      {
+       "name": "full-stack-skills/database-skills/database-postgresql",
+       "licence": "Apache-2.0",
+       "audit": "CLEAN",
+       "tree_sha256": "0a918555ee8cd644b109650251d4843d3fd81410975a4cf9b0fab957278994b3",
+       "files_read": [
+        "SKILL.md",
+        "references/08-replication-backup.md"
+       ]
+      },
+      {
+       "name": "magnus919/agent-skills/postgres",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "d88dcd814b30bce377228b8420e9bf8ac51eb86ec5697e15305e0b3a2aa625f6",
+       "files_read": [
+        "SKILL.md",
+        "references/02-indexes-and-query-plans.md",
+        "references/04-backups-wal-pitr.md"
+       ]
+      }
+     ]
+    },
+    "review": null,
+    "status": "unaudited"
+   },
+   "demo": {
+    "file": "local-postgres-operations.gif",
+    "poster": "local-postgres-operations.webp",
+    "bytes": 10881,
+    "sha256": "bb7e5c4299499843d78bd3f07a48cfe66b5aeeee6389ff3d49c37c1a892ccffd",
+    "seconds": 14.2,
+    "recorded": "2026-12-17",
+    "caption": "The restore drill on a throwaway server: back up, lose three quarters of a table, and get it back.",
+    "network": false
+   }
+  },
   "local-pratique": {
    "category": {
     "primary": "mcp-fleet",
@@ -12409,6 +12820,102 @@
     "recorded": "2026-12-17",
     "caption": "A live lookup that returns unverified leads.",
     "network": true
+   }
+  },
+  "local-python-package-release": {
+   "category": {
+    "primary": "publishing-release",
+    "secondary": [],
+    "source": "registry"
+   },
+   "steps": {
+    "kind": "steps",
+    "items": [
+     "Start from templates/tide/. Code lives in a source folder, so tests cannot pass by importing the folder you happen to stand in.",
+     "Pin the build tool exactly: requires = [\"uv_build==0.13.16\"].",
+     "Build into an empty folder. Move the old build away, then uv build.",
+     "Check the archives:",
+     "Install the wheel somewhere clean and use it, away from the repository:",
+     "Stop and ask the owner. Uploading is public and permanent. Name the package, the version and both files.",
+     "Upload with trusted publishing from CI, so no long-lived token exists. If a token is unavoidable, scope it to the one project and never print it.",
+     "Read it back. Install the released version from the index by name, and compare its hash with yours."
+    ]
+   },
+   "audit": {
+    "format": {
+     "status": "well-formed",
+     "issues": []
+    },
+    "format_checked": "2026-12-17",
+    "skill_md_sha256": "bc3685319cd45474ac8f3931474f134d0219549a20a0f6eacad7b63253835941",
+    "provenance": {
+     "author": "Qompass AI",
+     "upstream": [
+      "full-stack-skills/python-skills"
+     ],
+     "basis": "",
+     "licence": "Apache-2.0"
+    },
+    "flags": {
+     "network": {
+      "found": false
+     },
+     "shell": {
+      "found": true,
+      "count": 5,
+      "at": "SKILL.md:31",
+      "text": "leaves the newest open; an application locks all of them with `uv lock`."
+     },
+     "credentials": {
+      "found": true,
+      "count": 2,
+      "at": "SKILL.md:71",
+      "text": "bad releases, among them a wheel edited after its build and a private key"
+     },
+     "installs": {
+      "found": true,
+      "count": 1,
+      "at": "SKILL.md:42",
+      "text": "uv venv try && uv pip install --python try/bin/python dist/NAME-VERSION-py3-none-any.whl"
+     }
+    },
+    "adapt": {
+     "verdict": "adapted",
+     "pass": 11,
+     "fail": 0,
+     "skip": 0,
+     "failed": []
+    },
+    "source_audit": {
+     "date": "2026-12-17",
+     "verdict": "CLEAN",
+     "summary": "2026-12-17: CLEAN. One source skill scanned in full, with every strong signal ruled on and the files used read. Nothing was copied or run.",
+     "basis": "clean-room",
+     "sources": [
+      {
+       "name": "full-stack-skills/python-skills/python-packaging",
+       "licence": "Apache-2.0",
+       "audit": "CLEAN",
+       "tree_sha256": "e5c7cd202f6f4e513a6aef1de5a8a55abc7c2a5a4c720460297597327fee1cb1",
+       "files_read": [
+        "SKILL.md",
+        "references/details.md"
+       ]
+      }
+     ]
+    },
+    "review": null,
+    "status": "unaudited"
+   },
+   "demo": {
+    "file": "local-python-package-release.gif",
+    "poster": "local-python-package-release.webp",
+    "bytes": 23956,
+    "sha256": "e818707d4c1e6849a4e70d0fda315a6477489fd48d843f71a5c3747ae04159d6",
+    "seconds": 8.0,
+    "recorded": "2026-12-17",
+    "caption": "The shipped template built offline and checked, then checked again with a secret slipped in.",
+    "network": false
    }
   },
   "local-python-to-rust-porting": {
@@ -13731,6 +14238,205 @@
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
    }
   },
+  "local-rust-outbound-http": {
+   "category": {
+    "primary": "security-crypto",
+    "secondary": [],
+    "source": "registry"
+   },
+   "steps": {
+    "kind": "sections",
+    "items": [
+     "Copy the crate. templates/bounded-client/ is a working crate with reqwest 0.12.28, TLS by rustls, and no async runtime of your own.",
+     "The seven decisions",
+     "Adapt it. Never switch off certificate checks to make something work.",
+     "Validation note. The 11 tests start a real local server and cover 3 good paths and 8 bad ones: one byte over the limit, a redirect, a refusal, endless 503s, a day-long…",
+     "Provenance. Clean-room adaptation, written 2026-12-17 for Pax's instruction set 7."
+    ]
+   },
+   "audit": {
+    "format": {
+     "status": "well-formed",
+     "issues": []
+    },
+    "format_checked": "2026-12-17",
+    "skill_md_sha256": "c94ba18d897a7bf0f042d12a1eb1494ca3827c05134b68babb461f1b14d6fe0e",
+    "provenance": {
+     "author": "Qompass AI",
+     "upstream": [
+      "full-stack-skills/rust-skills"
+     ],
+     "basis": "",
+     "licence": "Apache-2.0"
+    },
+    "flags": {
+     "network": {
+      "found": true,
+      "count": 1,
+      "at": "SKILL.md:64",
+      "text": "- **Async code** uses the same seven limits with `reqwest::Client`. Do not call"
+     },
+     "shell": {
+      "found": true,
+      "count": 1,
+      "at": "SKILL.md:29",
+      "text": "cargo test --locked # 11 tests against a local server that misbehaves"
+     },
+     "credentials": {
+      "found": false
+     },
+     "installs": {
+      "found": false
+     }
+    },
+    "adapt": {
+     "verdict": "adapted",
+     "pass": 11,
+     "fail": 0,
+     "skip": 0,
+     "failed": []
+    },
+    "source_audit": {
+     "date": "2026-12-17",
+     "verdict": "CLEAN",
+     "summary": "2026-12-17: CLEAN. One source skill scanned in full, with every strong signal ruled on and the files used read. Nothing was copied or run.",
+     "basis": "clean-room",
+     "sources": [
+      {
+       "name": "full-stack-skills/rust-skills/rust-http-client",
+       "licence": "Apache-2.0",
+       "audit": "CLEAN",
+       "tree_sha256": "bc516e7c752ed6cd3c38b403ebd415d25a69b2d3c20ed9f3ac9ae1834a6034c7",
+       "files_read": [
+        "SKILL.md",
+        "references/client-configuration-and-transport.md",
+        "references/resilience-and-backpressure.md",
+        "references/testing-http-clients.md"
+       ]
+      }
+     ]
+    },
+    "review": null,
+    "status": "unaudited"
+   },
+   "demo": {
+    "file": "local-rust-outbound-http.gif",
+    "poster": "local-rust-outbound-http.webp",
+    "bytes": 56727,
+    "sha256": "ab35f831b784d742cd9770af2768df154d3e42aa8ba3ab94dbcf8c74ad31eaff",
+    "seconds": 16.4,
+    "recorded": "2026-12-17",
+    "caption": "The shipped crate's tests, run against a local server that misbehaves in a different way each time.",
+    "network": false
+   }
+  },
+  "local-rust-public-api": {
+   "category": {
+    "primary": "publishing-release",
+    "secondary": [],
+    "source": "registry"
+   },
+   "steps": {
+    "kind": "sections",
+    "items": [
+     "Probe the change. OLD.rs and NEW.rs are small copies of the public item, before and after.",
+     "What usually breaks. Send is the quiet one. A private field holding an Rc removes it, and nothing in the signature shows that.",
+     "Design so it can grow. The full rules are in the Cargo Book, \"SemVer Compatibility\": https://doc.rust-lang.org/cargo/reference/semver.html.",
+     "Limits. The probe clears only what USER.rs uses.",
+     "Validation note. python3 tests/test_api_probe.py compiles 17 cases with the installed compiler: 6 safe changes that must still build, 8 breaking ones that must not, and 3 useless…",
+     "Provenance. Clean-room adaptation, written 2026-12-17 for Pax's instruction set 7."
+    ]
+   },
+   "audit": {
+    "format": {
+     "status": "well-formed",
+     "issues": []
+    },
+    "format_checked": "2026-12-17",
+    "skill_md_sha256": "657969e78aeff77c4efc5a6245f6f74933f9cd8ebdb63600925ead42ec7efa3d",
+    "provenance": {
+     "author": "Qompass AI",
+     "upstream": [
+      "full-stack-skills/rust-skills",
+      "leonardomso/rust-skills"
+     ],
+     "basis": "",
+     "licence": "Apache-2.0"
+    },
+    "flags": {
+     "network": {
+      "found": false
+     },
+     "shell": {
+      "found": true,
+      "count": 4,
+      "at": "SKILL.md:28",
+      "text": "python3 scripts/api_probe.py OLD.rs NEW.rs USER.rs --crate NAME"
+     },
+     "credentials": {
+      "found": false
+     },
+     "installs": {
+      "found": false
+     }
+    },
+    "adapt": {
+     "verdict": "adapted",
+     "pass": 11,
+     "fail": 0,
+     "skip": 0,
+     "failed": []
+    },
+    "source_audit": {
+     "date": "2026-12-17",
+     "verdict": "CLEAN",
+     "summary": "2026-12-17: CLEAN. 3 source skills scanned in full, with every strong signal ruled on and the files used read. Nothing was copied or run.",
+     "basis": "clean-room",
+     "sources": [
+      {
+       "name": "full-stack-skills/rust-skills/rust-semver",
+       "licence": "Apache-2.0",
+       "audit": "CLEAN",
+       "tree_sha256": "bc41963b920885e9f80e82b51a41e5c13880c00ffb49f8f04b0eaeb9df07b254",
+       "files_read": [
+        "SKILL.md",
+        "references/semver-reference.md"
+       ]
+      },
+      {
+       "name": "full-stack-skills/rust-skills/rust-api-design",
+       "licence": "Apache-2.0",
+       "audit": "CLEAN",
+       "tree_sha256": "f946b684896ed04c23a6985a1117fce8a4c3d9c8c95d0e90dd2a5144bdd2a4b6",
+       "files_read": [
+        "references/future-proofing.md"
+       ]
+      },
+      {
+       "name": "leonardomso/rust-skills",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "a792efca7a95225694624b838bcd052e15cb122cd0ce47d91dd404872139a2ac",
+       "files_read": [
+        "rules/api-non-exhaustive.md"
+       ]
+      }
+     ]
+    },
+    "review": null,
+    "status": "unaudited"
+   },
+   "demo": {
+    "file": "local-rust-public-api.gif",
+    "poster": "local-rust-public-api.webp",
+    "bytes": 27430,
+    "sha256": "f4458d08385986c8adffcdbacbb23e2acbf78d66d3d0f0465c7053b7f3d516e9",
+    "seconds": 9.4,
+    "recorded": "2026-12-17",
+    "caption": "The probe compiling one user's code against two versions of a library, first a breaking change, then a safe one.",
+    "network": false
+   }
+  },
   "local-salvo": {
    "category": {
     "primary": "code-frameworks",
@@ -14320,6 +15026,120 @@
     "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
    }
   },
+  "local-secure-cargo-manifest": {
+   "category": {
+    "primary": "security-crypto",
+    "secondary": [
+     "publishing-release"
+    ],
+    "source": "registry"
+   },
+   "steps": {
+    "kind": "steps",
+    "items": [
+     "Run the checker and keep its list. It reads files only, so it is safe on a project you do not trust yet.",
+     "Copy from templates/: workspace.Cargo.toml for the root, member.Cargo.toml for each crate, rust-toolchain.toml beside the root.",
+     "Pin each dependency to the version already in Cargo.lock, so the change moves no code: cargo tree --locked --depth 1 prints them.",
+     "Build and test with the lockfile frozen: cargo test --workspace --locked. New warnings are now errors. Fix them; do not lower the lint.",
+     "Run the checker again. Exit 0 means the standard is met."
+    ]
+   },
+   "audit": {
+    "format": {
+     "status": "well-formed",
+     "issues": []
+    },
+    "format_checked": "2026-12-17",
+    "skill_md_sha256": "9df7c2a71246aa7d21b3df46dadf0ff02be1f0a5ec6d7e0abac088a1dfc46bc5",
+    "provenance": {
+     "author": "Qompass AI",
+     "upstream": [
+      "leonardomso/rust-skills",
+      "full-stack-skills/rust-skills"
+     ],
+     "basis": "",
+     "licence": "Apache-2.0"
+    },
+    "flags": {
+     "network": {
+      "found": false
+     },
+     "shell": {
+      "found": true,
+      "count": 5,
+      "at": "SKILL.md:31",
+      "text": "python3 scripts/check_manifest.py PROJECT # lists every gap, runs nothing"
+     },
+     "credentials": {
+      "found": false
+     },
+     "installs": {
+      "found": false
+     }
+    },
+    "adapt": {
+     "verdict": "adapted",
+     "pass": 11,
+     "fail": 0,
+     "skip": 0,
+     "failed": []
+    },
+    "source_audit": {
+     "date": "2026-12-17",
+     "verdict": "CLEAN",
+     "summary": "2026-12-17: CLEAN. 3 source skills scanned in full, with every strong signal ruled on and the files used read. Nothing was copied or run.",
+     "basis": "clean-room",
+     "sources": [
+      {
+       "name": "leonardomso/rust-skills",
+       "licence": "MIT",
+       "audit": "CLEAN",
+       "tree_sha256": "a792efca7a95225694624b838bcd052e15cb122cd0ce47d91dd404872139a2ac",
+       "files_read": [
+        "rules/proj-dependency-cooldown.md",
+        "rules/proj-msrv-declare.md",
+        "rules/proj-workspace-deps.md",
+        "rules/proj-build-rs-minimal.md",
+        "rules/lint-workspace-lints.md",
+        "rules/lint-build-warnings.md",
+        "rules/lint-cargo-lints.md",
+        "rules/perf-release-profile.md"
+       ]
+      },
+      {
+       "name": "full-stack-skills/rust-skills/rust-dependencies",
+       "licence": "Apache-2.0",
+       "audit": "CLEAN",
+       "tree_sha256": "44a81bae991553a42b5fc416091f1d737f61e296d15ecefa893835d15d883014",
+       "files_read": [
+        "SKILL.md"
+       ]
+      },
+      {
+       "name": "full-stack-skills/rust-skills/rust-cargo-build",
+       "licence": "Apache-2.0",
+       "audit": "CLEAN",
+       "tree_sha256": "eaf3d81d2ff5e83e4d1d05f40f56b32dee60c785e3121bea2f883523b68f5741",
+       "files_read": [
+        "SKILL.md"
+       ]
+      }
+     ]
+    },
+    "review": null,
+    "status": "unaudited"
+   },
+   "demo": {
+    "file": "local-secure-cargo-manifest.gif",
+    "poster": "local-secure-cargo-manifest.webp",
+    "bytes": 108432,
+    "sha256": "a0d11ebd95de62978c18eb8c370d679563754a1bee85f9a77b5281e79374ebb7",
+    "seconds": 19.1,
+    "recorded": "2026-12-17",
+    "caption": "A small project brought to the standard: the checker names the gaps, the templates close them, and Cargo confirms the result.",
+    "network": false
+   }
+  },
   "local-semantic-search": {
    "category": {
     "primary": "corpus-research",
@@ -14803,6 +15623,85 @@
    },
    "demo": {
     "none": "It needs a running service, desktop or device that the recording sandbox doesn't have."
+   }
+  },
+  "local-skill-content-audit": {
+   "category": {
+    "primary": "security-crypto",
+    "secondary": [
+     "agent-ops"
+    ],
+    "source": "registry"
+   },
+   "steps": {
+    "kind": "steps",
+    "items": [
+     "Scan. The tool lists signals with file, line and an excerpt.",
+     "Rule on each high signal. Open the file at that line. Say why it is harmless, or make it a finding. record refuses CLEAN and FLAGGED while a high signal has no ruling.",
+     "Look for what a pattern cannot see. Does the skill do what its description says, and only that?",
+     "Give the verdict.",
+     "Keep the record. It holds the hash of the whole folder. check says CHANGED when the source moves, and then the audit starts again."
+    ]
+   },
+   "audit": {
+    "format": {
+     "status": "well-formed",
+     "issues": []
+    },
+    "format_checked": "2026-12-17",
+    "skill_md_sha256": "4696880f6bbf0535027d1ef4cc43117f94fc18d22145ef1d88383687be4bd0da",
+    "provenance": {
+     "author": "Qompass AI",
+     "upstream": [],
+     "basis": "",
+     "licence": "Apache-2.0"
+    },
+    "flags": {
+     "network": {
+      "found": false
+     },
+     "shell": {
+      "found": true,
+      "count": 6,
+      "at": "SKILL.md:41",
+      "text": "`git -c core.hooksPath=/dev/null -c core.symlinks=false clone --depth 1 --no-recurse-submodules URL DIR`"
+     },
+     "credentials": {
+      "found": true,
+      "count": 2,
+      "at": "SKILL.md:7",
+      "text": "Chinese), invisible or encoded text, credential and upload shapes,"
+     },
+     "installs": {
+      "found": false
+     }
+    },
+    "adapt": {
+     "verdict": "adapted",
+     "pass": 11,
+     "fail": 0,
+     "skip": 0,
+     "failed": []
+    },
+    "source_audit": {
+     "date": "2026-12-17",
+     "verdict": "NO-SOURCE",
+     "summary": "Estate work with no outside source, so there was nothing to audit.",
+     "basis": "original",
+     "sources": []
+    },
+    "review": null,
+    "status": "unaudited"
+   },
+   "demo": {
+    "file": "local-skill-content-audit.gif",
+    "poster": "local-skill-content-audit.webp",
+    "bytes": 28478,
+    "sha256": "244e222a07b92a78e3e55305ee429b3369b4613a3c5983546dd7dbd68e6829b3",
+    "seconds": 9.9,
+    "recorded": "2026-12-17",
+    "caption": "The scan finding a hidden order in a made-up skill, then refusing to record it as clean.",
+    "network": false
    }
   },
   "local-skill-creator": {

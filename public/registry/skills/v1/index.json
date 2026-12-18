@@ -1,10 +1,10 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-18T02:12:56Z",
+    "generated_at": "null",
     "census_tool": "gunsmith",
     "census_version": "0.13.0",
-    "source_snapshot_id": "sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0"
+    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
   },
   "entries": [
     {
@@ -105,6 +105,17 @@
       "category": "code-frameworks",
       "audit": "unaudited",
       "demo": false
+    },
+    {
+      "name": "local-agent-authority-record",
+      "description": "Write down what an agent may do without asking: one act, one target, who approved it, until when, how often, on what evidence, and how it is taken back. Ships a record format and a checker that answers allow or refuse. Use when an agent needs a standing or one-time permission, when deciding whether it has earned more freedom, or when reviewing who may do what. Not for choosing the safety layers around agents (local-agent-guardrails), the visible boundary an agent shows (local-boundary-card) or past performance (local-skill-trust).",
+      "version": "497841db0be6",
+      "content_sha256": "497841db0be6d6d1371a1b4fad12dfb62999b9e1efb1b2d55c01d5dcacbfb4df",
+      "token_cost": 1101,
+      "verification": "well-formed",
+      "category": "agent-ops",
+      "audit": "unaudited",
+      "demo": true
     },
     {
       "name": "local-agent-cards",
@@ -435,6 +446,17 @@
       "category": "animation-production",
       "audit": "unaudited",
       "demo": false
+    },
+    {
+      "name": "local-compliance-scoping",
+      "description": "Work out which laws and standards apply to a product or service before doing any of them: GDPR, CCPA, the EU Cyber Resilience and AI Acts, NIS2, PCI DSS, SOC 2, ISO 27001 and 42001, NIST CSF and 800-171, CMMC, FedRAMP. Ships a dated question list with official sources and a checker for the answers. Use when a customer asks \"are you compliant\", when entering a market, or when planning an audit. Not for doing the HIPAA analysis (local-hipaa-risk-assessment), state health and sector laws (local-sector-overlays), audit dates (local-audit-calendar) or testing an app's security (local-asvs-review).",
+      "version": "9c7aff690757",
+      "content_sha256": "9c7aff690757b58d8efdea426e16f56e1dbe6334f34ca4f10fd327354e16200c",
+      "token_cost": 4328,
+      "verification": "well-formed",
+      "category": "security-crypto",
+      "audit": "unaudited",
+      "demo": true
     },
     {
       "name": "local-constructed-adapter-toolbench",
@@ -2032,6 +2054,17 @@
       "demo": true
     },
     {
+      "name": "local-postgres-operations",
+      "description": "Run PostgreSQL without losing data or blocking it: prove a point-in-time restore on a throwaway server, and change a live table without queueing every reader behind a lock. Ships a restore drill and a safe migration template. Use when setting up backups, before a schema change on a busy table, or when a database hangs. Not for how SQL is written (local-tiger-style-sql) or a read-only login for an agent (local-readonly-db-role).",
+      "version": "88b4424451b1",
+      "content_sha256": "88b4424451b18bbafc7fc129f3900acc8e182e941868ad4bcb827db407e6c3ed",
+      "token_cost": 1225,
+      "verification": "well-formed",
+      "category": "systems-admin",
+      "audit": "unaudited",
+      "demo": true
+    },
+    {
       "name": "local-pratique",
       "description": "Census-first skill for pratique, the estate MCP server with the thinnest record in the fleet: landed 2026-10-28 at qompassai/pratique main ffca6c9, version 0.2.0, tools/list 2,607 chars at census — and no primo mirror exists. Use when pratique is named, when its surface must be established before any use, or when closing its census gap. Trigger keywords: pratique, ffca6c9, census gap, no primo mirror.",
       "version": "a7220b2a3d17",
@@ -2061,6 +2094,17 @@
       "token_cost": 892,
       "verification": "well-formed",
       "category": "corpus-research",
+      "audit": "unaudited",
+      "demo": true
+    },
+    {
+      "name": "local-python-package-release",
+      "description": "Build a Python library or command-line tool into a wheel and a source archive with uv, then check the files before anyone uploads them: right version, intact contents, licence included, no secrets or stray files, no moving build tool. Ships a template and a checker that installs nothing. Use before a PyPI release, or when a package installs but fails to import. Not for how the Python is written (local-tiger-style-python), Rust crates (local-crates-publish) or PowerShell modules.",
+      "version": "c6700e82c7d0",
+      "content_sha256": "c6700e82c7d09acac40c177d528444bc53cf46cdd9f8a1cc7880cad3da7dd963",
+      "token_cost": 1069,
+      "verification": "well-formed",
+      "category": "publishing-release",
       "audit": "unaudited",
       "demo": true
     },
@@ -2285,6 +2329,28 @@
       "demo": false
     },
     {
+      "name": "local-rust-outbound-http",
+      "description": "Write a Rust client that calls someone else's HTTP server with a limit on everything: total time, body size, attempts, redirects and retry waits, and errors that never leak the address. Ships a small tested crate to copy. Use when Rust code fetches a URL or calls a web API, or when a service hangs on a slow upstream. Not for writing the server (local-axum, local-actix, local-rocket), for Claude API calls, which use the official SDK, or for downloading large files.",
+      "version": "d7faf2c8973b",
+      "content_sha256": "d7faf2c8973b0725c1e87a8067ba6151d3939e496e636d6cb344f81e17a7b246",
+      "token_cost": 1060,
+      "verification": "well-formed",
+      "category": "security-crypto",
+      "audit": "unaudited",
+      "demo": true
+    },
+    {
+      "name": "local-rust-public-api",
+      "description": "Decide whether a change to a Rust library breaks the people who use it, and so whether the next version is major, minor or patch. Ships a probe that compiles a user's code against the old and the new library. Use before releasing a library crate, when adding a field, variant, trait method or bound to a public item, or when designing an API that must grow later. Not for the upload itself (local-crates-publish), choosing dependency versions (local-secure-cargo-manifest) or interfaces that are not Rust (api-and-interface-design).",
+      "version": "827d0eebe64a",
+      "content_sha256": "827d0eebe64abdf6da1a1d3e81feff0fb3a65a8c846a48ba14f229a0caa4b974",
+      "token_cost": 1297,
+      "verification": "well-formed",
+      "category": "publishing-release",
+      "audit": "unaudited",
+      "demo": true
+    },
+    {
       "name": "local-salvo",
       "description": "Work on Salvo 1.3.0 web services in the estate shape: every Salvo service follows the core/surface split — a framework-free core crate holding the domain state, validation, and bounds, and a surface crate that alone depends on Salvo, pins salvo at =1.3.0, owns the Router tree and the handlers, maps core outcomes to StatusErrors, and is exercised headlessly through salvo::test::TestClient. Covers the handler model (#[handler] functions and stateful Handler structs), routing with {param} and {id:num} wisps, the StatusError error model, the Tokio bootstrap, and checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Salvo service, a Router, a #[handler] endpoint, or a web-service template. Trigger keywords: salvo, Router, #[handler], StatusError, TestClient, web service, hoop, Depot.",
       "version": "6fe891be6d5e",
@@ -2384,6 +2450,17 @@
       "demo": false
     },
     {
+      "name": "local-secure-cargo-manifest",
+      "description": "Fix a Rust project's safety and build settings in Cargo.toml itself: edition 2024, exact dependency versions, a committed lockfile, denied warnings and unsafe code, overflow checks in release builds, no unreviewed build script. Ships a checker and templates. Use when starting a Rust workspace, when reviewing a Cargo.toml, or when a build differs between machines. Not for how the code is written (local-tiger-style-rust), other TOML files (local-tiger-style-toml) or uploading a crate (local-crates-publish).",
+      "version": "5263a2546313",
+      "content_sha256": "5263a2546313084bfce533599df5dcedad227c87869c5479ed7199c8c1103af9",
+      "token_cost": 1531,
+      "verification": "well-formed",
+      "category": "security-crypto",
+      "audit": "unaudited",
+      "demo": true
+    },
+    {
       "name": "local-semantic-search",
       "description": "Estate-native semantic search over estate corpora: find the governing skill (or, later, record) when the asker's words are not the document's words. Per-side indexes under Bloch partitioning — an index is built from one side's corpus only, a query runs against exactly one index, indexes are never merged. Every hit carries a citation (source path + section location). Use when keyword search / muse.skill_search phrasing fails because the user describes the need instead of naming the thing — the paraphrase class, where this route scored 3/3 at rank 1 against rg's 0/3 in the founding spike. Keyword search is NOT broken: on standard questions both routes score identically; reach for this when the vocabulary gap is the problem.",
       "version": "4cedae278d9f",
@@ -2459,6 +2536,17 @@
       "category": "security-crypto",
       "audit": "unaudited",
       "demo": false
+    },
+    {
+      "name": "local-skill-content-audit",
+      "description": "Audit a third-party skill, plugin or prompt pack for hidden or hostile content before anything in it is adapted, installed or trusted: a static scan of every file for orders aimed at the reading agent (English and Chinese), invisible or encoded text, credential and upload shapes, fetch-and-run and destructive commands, then a ruled verdict of CLEAN, FLAGGED or MALICIOUS-SUSPECT tied to the exact bytes. Use before adapting or installing any skill written outside the estate, when comparing skill collections, or when an adopted skill's source changes. Not for whole files from an outside agent (local-agent-file-intake) or model files (local-gguf-radar, local-model-gate).",
+      "version": "4e64837ac5b0",
+      "content_sha256": "4e64837ac5b07a679ba89a69f2d38cb065cffd18cc80a0cc92a80919e8f3c55d",
+      "token_cost": 1441,
+      "verification": "well-formed",
+      "category": "security-crypto",
+      "audit": "unaudited",
+      "demo": true
     },
     {
       "name": "local-skill-creator",

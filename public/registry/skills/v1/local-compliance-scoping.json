@@ -1,0 +1,259 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "null",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+  },
+  "entry": {
+    "name": "local-compliance-scoping",
+    "dir_name": "local-compliance-scoping",
+    "home": "custom-skills",
+    "description": "Work out which laws and standards apply to a product or service before doing any of them: GDPR, CCPA, the EU Cyber Resilience and AI Acts, NIS2, PCI DSS, SOC 2, ISO 27001 and 42001, NIST CSF and 800-171, CMMC, FedRAMP. Ships a dated question list with official sources and a checker for the answers. Use when a customer asks \"are you compliant\", when entering a market, or when planning an audit. Not for doing the HIPAA analysis (local-hipaa-risk-assessment), state health and sector laws (local-sector-overlays), audit dates (local-audit-calendar) or testing an app's security (local-asvs-review).",
+    "version": "9c7aff690757",
+    "content_sha256": "9c7aff690757b58d8efdea426e16f56e1dbe6334f34ca4f10fd327354e16200c",
+    "token_cost": {
+      "body": 905,
+      "references": 3423,
+      "total": 4328
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "9c7aff690757b58d8efdea426e16f56e1dbe6334f34ca4f10fd327354e16200c",
+        "snapshot_date": "null"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Say what is in scope in one sentence: which company, which product, whose data, sold where.",
+          "Copy templates/scope.json and answer every question in references/instruments.json with applies, does-not-apply or unknown.",
+          "Open the official page for each one that is not plainly outside, today. The list holds dated starting points. It is not the law.",
+          "Write the deciding fact, an owner and a next step. unknown with a named next step is a good answer. A guess is not.",
+          "Check the record:"
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "b186b80aaa2cf416c61e3a3f4744d005b995557120df4518618f040937cba78d",
+        "provenance": {
+          "author": "Qompass AI",
+          "upstream": [
+            "magnus919/agent-skills"
+          ],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:39",
+            "text": "python3 scripts/check_scope.py scope.json"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "adapted",
+          "pass": 11,
+          "fail": 0,
+          "skip": 0,
+          "failed": []
+        },
+        "source_audit": {
+          "date": "2026-12-17",
+          "verdict": "CLEAN",
+          "summary": "2026-12-17: CLEAN. 14 source skills scanned in full, with every strong signal ruled on and the files used read. Nothing was copied or run.",
+          "basis": "clean-room",
+          "sources": [
+            {
+              "name": "magnus919/agent-skills/compliance",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "e1a5547822e42cf1d3923d91fadaac19fd4d45aa3f67375d1c7d171a86034bd7",
+              "files_read": [
+                "SKILL.md",
+                "references/decisions.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-ccpa",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "74e172c62dfe7fe0fcf956dbfd2b58c3c89af25cb451aa510ad337f6f12469ea",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-cmmc",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "36541bf132e5dacbdf0cccc16b142ca3fa09aba2158b2c0b4ebb5fa40988193d",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-eu-ai-act",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "90516555aca5b308414bb782b45ad1a5c7914244ff8888c84cd3a4665135939d",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-eu-cra",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "9c48daa0663e2054dd9d74d639431b791a2f65b8b7f11bd00cf1d77a38112281",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-gdpr",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "986ed9b284b7ec007f6789d5f660ba5ff0c2461e128ab382596183179b300549",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-iso27001",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "eeb7f3a744bf8eb3ed8f326a76934a4f8940e4d38706d844d38ec50a42b999ec",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-iso42001",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "97a0bdcb2b46aad9279cf82d865281fbf66a587e57d8a88eed11efd440f999ca",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-nist-800-171",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "ac730c3cea2b814e07b8f499510c5686f3ee8be267a4db243e82be490a0d750d",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-nist-csf",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "b353377c97789ea1b8bdb45a7a306b69485fb24a76e56f8d658bbdb25a83be55",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-pcidss",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "eeae1b3d5c95c6dc03c134980272b91b770d551bdd4bc123f790520cc33d6c48",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-soc2",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "f65017481b5b18046c16e647984daeb635bcc385764bf4efb37d61dc063fcf18",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-fedramp",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "37040a3d0b2b64d6a05c5ff37b8c1df13da381f9b3fd033a00b69bd906ce5b7b",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/compliance-nis2",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "7f04a1150fc168aa390ff5fd5dd83f72ad56e89bc264102f0c7763d016731d76",
+              "files_read": [
+                "SKILL.md",
+                "references/sources.md"
+              ]
+            }
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-compliance-scoping.gif",
+        "poster": "local-compliance-scoping.webp",
+        "bytes": 36006,
+        "sha256": "440d6188a3d2a342ecdc7cf5d9d49f38ecc1e556dd65d3b626ffe53c5917abf4",
+        "seconds": 12.1,
+        "recorded": "2026-12-17",
+        "caption": "The shipped made-up example checked, then checked again with a blog as its source and a claim it cannot show.",
+        "network": false
+      }
+    }
+  }
+}

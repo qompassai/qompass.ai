@@ -554,6 +554,10 @@ fn AuditSection(entry: &'static SkillEntry, profile: &'static SkillProfile) -> i
                             <td>{entry.status} ", " {profile.format_checked}</td>
                         </tr>
                         <tr>
+                            <td>"Audit of outside sources"</td>
+                            <td>{profile.source_audit}</td>
+                        </tr>
+                        <tr>
                             <td>"Source and licence check"</td>
                             <td>{profile.adapt.map_or_else(|| "Not run".to_string(), adapt)}</td>
                         </tr>

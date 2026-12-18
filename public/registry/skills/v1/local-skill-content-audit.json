@@ -1,0 +1,120 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "null",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+  },
+  "entry": {
+    "name": "local-skill-content-audit",
+    "dir_name": "local-skill-content-audit",
+    "home": "custom-skills",
+    "description": "Audit a third-party skill, plugin or prompt pack for hidden or hostile content before anything in it is adapted, installed or trusted: a static scan of every file for orders aimed at the reading agent (English and Chinese), invisible or encoded text, credential and upload shapes, fetch-and-run and destructive commands, then a ruled verdict of CLEAN, FLAGGED or MALICIOUS-SUSPECT tied to the exact bytes. Use before adapting or installing any skill written outside the estate, when comparing skill collections, or when an adopted skill's source changes. Not for whole files from an outside agent (local-agent-file-intake) or model files (local-gguf-radar, local-model-gate).",
+    "version": "4e64837ac5b0",
+    "content_sha256": "4e64837ac5b07a679ba89a69f2d38cb065cffd18cc80a0cc92a80919e8f3c55d",
+    "token_cost": {
+      "body": 1306,
+      "references": 135,
+      "total": 1441
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "4e64837ac5b07a679ba89a69f2d38cb065cffd18cc80a0cc92a80919e8f3c55d",
+        "snapshot_date": "null"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "security-crypto",
+        "secondary": [
+          "agent-ops"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Scan. The tool lists signals with file, line and an excerpt.",
+          "Rule on each high signal. Open the file at that line. Say why it is harmless, or make it a finding. record refuses CLEAN and FLAGGED while a high signal has no ruling.",
+          "Look for what a pattern cannot see. Does the skill do what its description says, and only that?",
+          "Give the verdict.",
+          "Keep the record. It holds the hash of the whole folder. check says CHANGED when the source moves, and then the audit starts again."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "4696880f6bbf0535027d1ef4cc43117f94fc18d22145ef1d88383687be4bd0da",
+        "provenance": {
+          "author": "Qompass AI",
+          "upstream": [],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 6,
+            "at": "SKILL.md:41",
+            "text": "`git -c core.hooksPath=/dev/null -c core.symlinks=false clone --depth 1 --no-recurse-submodules URL DIR`"
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:7",
+            "text": "Chinese), invisible or encoded text, credential and upload shapes,"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "adapted",
+          "pass": 11,
+          "fail": 0,
+          "skip": 0,
+          "failed": []
+        },
+        "source_audit": {
+          "date": "2026-12-17",
+          "verdict": "NO-SOURCE",
+          "summary": "Estate work with no outside source, so there was nothing to audit.",
+          "basis": "original",
+          "sources": []
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-skill-content-audit.gif",
+        "poster": "local-skill-content-audit.webp",
+        "bytes": 28478,
+        "sha256": "244e222a07b92a78e3e55305ee429b3369b4613a3c5983546dd7dbd68e6829b3",
+        "seconds": 9.9,
+        "recorded": "2026-12-17",
+        "caption": "The scan finding a hidden order in a made-up skill, then refusing to record it as clean.",
+        "network": false
+      }
+    }
+  }
+}

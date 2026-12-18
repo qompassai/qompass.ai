@@ -1,14 +1,14 @@
 # Skills Registry — generation report
 
-- Snapshot: `sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0`
-- Generated at: 2026-12-18T02:12:56Z
+- Snapshot: `sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0`
+- Generated at: null
 - Census tool: gunsmith 0.13.0 (gunsmith census export, `gunsmith-census-export/1`)
-- Census export sha256: `fd289cf869848e0a7e2b26e19ed18df33333a9d8c8f3b82a98774b3057b8df36`
-- Census export generated at: 2026-12-18T02:12:56Z
+- Census export sha256: `600407cc822d5912cdd1d763b29246094d5374bd3f0da7d8d06ec45c8afe3cbc`
+- Census export generated at: 2026-12-18T03:06:16Z
 - Adapter: build-skill-snapshot-from-export.py 1 — trees staged from primo (the census host), at the paths the census names; verbatim assertions held per skill (name, description byte length, issue lists).
 - Carried verbatim from the prior snapshot, because the census host does not hold repo:Diver (19): `arch-provision`, `arch-system-update`, `aur-malware-scan`, `hyprland-session`, `local-frontend-design`, `local-internal-comms`, `local-mcp-builder`, `local-skill-creator`, `love2d-audio`, `love2d-basics`, `love2d-distribute`, `love2d-graphics`, `love2d-input`, `love2d-physics`, `love2d-platforms`, `love2d-scaffold`, `mature-avatar-pipeline`, `rosenpass-pqc-vpn`, `sprite-sheet-animator`
-- Entries published: 376
-- Directories excluded by the SFW scope filter: 78 (0 named below; 78 on the other lane, counted only)
+- Entries published: 384
+- Directories excluded by the SFW scope filter: 80 (0 named below; 80 on the other lane, counted only)
 - Entries withheld (not well-formed): 0
 - Prior entries removed by naming: 0
 
@@ -32,7 +32,7 @@ by this generator and named below (DESIGN §4.2).
 
 ## Supersession
 
-This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47` (generated 2026-12-14T03:23:07Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47; this snapshot: gunsmith census export sha256:8adb0e4e94b1280673785fe46a0fdf4843b8cb0acf39338700b7790dd18425d0). 0 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
+This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47` (generated 2026-12-14T03:23:07Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47; this snapshot: gunsmith census export sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0). 0 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
 
 ## Exclusions (named, per DESIGN §4.2)
 
@@ -48,7 +48,7 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 
 ## Categories
 
-- Agent operations: 13
+- Agent operations: 14
 - Animation grammar: 6
 - Animation production: 31
 - Character art and rigging: 12
@@ -64,15 +64,15 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 - Media and audio: 8
 - 3D and mesh pipelines: 8
 - Process and craft: 29
-- Publishing and release: 8
+- Publishing and release: 10
 - Salesforce: 4
-- Security and compliance: 17
+- Security and compliance: 21
 - Studio pipeline: 9
-- Systems administration: 4
+- Systems administration: 5
 - Language style guides: 73
 - Interface design and motion: 9
 
-## No recorded review (367 of 376)
+## No recorded review (375 of 384)
 
 The format check ran on 2026-12-17. These skills have no recorded review of their current text, and their pages say unaudited.
 
@@ -85,6 +85,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `hyprland-session` (files not on the census machine, so no file hash or safety scan)
 - `local-acp-diver`
 - `local-actix`
+- `local-agent-authority-record`
 - `local-agent-cards`
 - `local-agent-file-intake`
 - `local-agent-guardrails`
@@ -113,6 +114,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-clap`
 - `local-clip-export`
 - `local-companion-idle-animation`
+- `local-compliance-scoping`
 - `local-constructed-adapter-toolbench`
 - `local-crates-publish`
 - `local-cubism-inochi2d-authoring`
@@ -253,9 +255,11 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-polar-landscape`
 - `local-polyhaven-sourcing`
 - `local-pose-grid-builder`
+- `local-postgres-operations`
 - `local-pratique`
 - `local-primo-dispatch`
 - `local-public-apis-leads`
+- `local-python-package-release`
 - `local-python-to-rust-porting`
 - `local-qonfig`
 - `local-qxet`
@@ -276,6 +280,8 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-rotoscope-route`
 - `local-router-fingerprint`
 - `local-rtic`
+- `local-rust-outbound-http`
+- `local-rust-public-api`
 - `local-salvo`
 - `local-sam3rs`
 - `local-scan-wrap`
@@ -285,6 +291,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-seahawk`
 - `local-section-tour-animation`
 - `local-sector-overlays`
+- `local-secure-cargo-manifest`
 - `local-semantic-search`
 - `local-serve-preflight`
 - `local-sf-code-analyzer`
@@ -292,6 +299,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-sf-org-workflows`
 - `local-signal-from-expert`
 - `local-signet`
+- `local-skill-content-audit`
 - `local-skill-creator` (files not on the census machine, so no file hash or safety scan)
 - `local-skill-search`
 - `local-skill-trust`
@@ -444,7 +452,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `spina-verify`
 - `sprite-sheet-animator` (files not on the census machine, so no file hash or safety scan)
 
-## No demo (278 of 376)
+## No demo (278 of 384)
 
 - `api-and-interface-design`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
 - `arch-provision`: Changes the machine it runs on, so it was not run for a recording.

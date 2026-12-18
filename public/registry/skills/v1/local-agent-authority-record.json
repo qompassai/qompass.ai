@@ -1,0 +1,132 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "null",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+  },
+  "entry": {
+    "name": "local-agent-authority-record",
+    "dir_name": "local-agent-authority-record",
+    "home": "custom-skills",
+    "description": "Write down what an agent may do without asking: one act, one target, who approved it, until when, how often, on what evidence, and how it is taken back. Ships a record format and a checker that answers allow or refuse. Use when an agent needs a standing or one-time permission, when deciding whether it has earned more freedom, or when reviewing who may do what. Not for choosing the safety layers around agents (local-agent-guardrails), the visible boundary an agent shows (local-boundary-card) or past performance (local-skill-trust).",
+    "version": "497841db0be6",
+    "content_sha256": "497841db0be6d6d1371a1b4fad12dfb62999b9e1efb1b2d55c01d5dcacbfb4df",
+    "token_cost": {
+      "body": 856,
+      "references": 245,
+      "total": 1101
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "497841db0be6d6d1371a1b4fad12dfb62999b9e1efb1b2d55c01d5dcacbfb4df",
+        "snapshot_date": "null"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "agent-ops",
+        "secondary": [
+          "security-crypto"
+        ],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Start at \"asks every time\" for each kind of act, not for the whole agent.",
+          "Widen one act at a time, and only on checked results for that same act. Ten good summaries say nothing about deleting files.",
+          "Set beforehand what narrows it again: a missed check, a surprise, a new model, a new tool. Narrowing needs no meeting.",
+          "Let a grant run out. Renewing is a fresh decision with fresh evidence."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "552c274d289bd0d3c7a72d3e72f7d88292e4a19a738beb334cd4653a1fd128f9",
+        "provenance": {
+          "author": "Qompass AI",
+          "upstream": [
+            "magnus919/agent-skills"
+          ],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:38",
+            "text": "python3 scripts/authority.py check record.json"
+          },
+          "credentials": {
+            "found": false
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "adapted",
+          "pass": 11,
+          "fail": 0,
+          "skip": 0,
+          "failed": []
+        },
+        "source_audit": {
+          "date": "2026-12-17",
+          "verdict": "CLEAN",
+          "summary": "2026-12-17: CLEAN. One source skill scanned in full, with every strong signal ruled on and the files used read. Nothing was copied or run.",
+          "basis": "clean-room",
+          "sources": [
+            {
+              "name": "magnus919/agent-skills/ai-governance",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "4c81bf636941852ca02f70ae40848d455d04d4b7d48dbd649b8859ab4d200dcf",
+              "files_read": [
+                "SKILL.md",
+                "references/capability-admission-and-update.md",
+                "references/earned-autonomy.md",
+                "references/protected-controls.md",
+                "references/agent-estate-reconciliation.md"
+              ]
+            }
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-agent-authority-record.gif",
+        "poster": "local-agent-authority-record.webp",
+        "bytes": 39950,
+        "sha256": "10f6f39772485549c5a8d7b54da76dd38a3f69a55995fec2cb1c32fb8b30e6b6",
+        "seconds": 15.7,
+        "recorded": "2026-12-17",
+        "caption": "The shipped example record answering three requests.",
+        "network": false
+      }
+    }
+  }
+}

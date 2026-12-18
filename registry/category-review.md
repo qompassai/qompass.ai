@@ -203,3 +203,16 @@ Decisions wanted come first. These stay as assigned until someone rules on them.
 | `spina-transcode` | `mcp-fleet` (also `animation-production`) | Operates the spina MCP server, beside local-spina. | high |
 | `spina-verify` | `mcp-fleet` (also `animation-production`) | Operates the spina MCP server, beside local-spina. | high |
 | `sprite-sheet-animator` | `animation-production` | Animates sprite sheets. | high |
+
+## Added by instruction set 7, 2026-12-17
+
+| Skill | Assigned | Rationale | Confidence |
+|---|---|---|---|
+| `local-agent-authority-record` | `agent-ops` (also `security-crypto` | The record of what agents may do. | high |
+| `local-compliance-scoping` | `security-crypto` | Compliance; the registry description names it, the taxonomy text does not. | low |
+| `local-postgres-operations` | `systems-admin` | Looking after a database server. | high |
+| `local-python-package-release` | `publishing-release` | Package release. | high |
+| `local-rust-outbound-http` | `security-crypto` | Limits on an untrusted server; a fair alternative is code-frameworks. | low |
+| `local-rust-public-api` | `publishing-release` | Decides the version a library release may carry. | high |
+| `local-secure-cargo-manifest` | `security-crypto` (also `publishing-release` | Build and supply-chain safety. | high |
+| `local-skill-content-audit` | `security-crypto` (also `agent-ops` | Audits content before an agent trusts it. | high |

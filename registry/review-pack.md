@@ -95,3 +95,12 @@ curl -fsS https://qompass.ai/llms.txt | grep -c '^- \[.*/solutions/skills/[a-z0-
 curl -fsS https://qompass.ai/registry/skills/v1/index.json | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["entries"]))'    # 376
 curl -fsS -o /dev/null -w '%{http_code}\n' https://qompass.ai/solutions/skills/qxet-store    # 200
 ```
+
+## Added by instruction set 7, 2026-12-17
+
+Branch `claude/skills-adopt-20261217`, stacked on `claude/skills-llms-20261217`. 384 skills listed, 8 new, 106 recordings.
+Each new page shows the audit of the outside work it was adapted from (`registry/skill-source-audits.json`).
+The diffstat and the expected counts above describe the branch below this one.
+
+Gates: build passes; unit tests 79 pass and the same 4 fail; Clippy the same 6 errors. Playwright 52 pass, 6 fail:
+the 5 listed above, and `site.spec.ts:283`, which hit its 30 second limit in the full run and passed twice alone.

@@ -1,0 +1,143 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "null",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+  },
+  "entry": {
+    "name": "local-postgres-operations",
+    "dir_name": "local-postgres-operations",
+    "home": "custom-skills",
+    "description": "Run PostgreSQL without losing data or blocking it: prove a point-in-time restore on a throwaway server, and change a live table without queueing every reader behind a lock. Ships a restore drill and a safe migration template. Use when setting up backups, before a schema change on a busy table, or when a database hangs. Not for how SQL is written (local-tiger-style-sql) or a read-only login for an agent (local-readonly-db-role).",
+    "version": "88b4424451b1",
+    "content_sha256": "88b4424451b18bbafc7fc129f3900acc8e182e941868ad4bcb827db407e6c3ed",
+    "token_cost": {
+      "body": 942,
+      "references": 283,
+      "total": 1225
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "88b4424451b18bbafc7fc129f3900acc8e182e941868ad4bcb827db407e6c3ed",
+        "snapshot_date": "null"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "systems-admin",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Keep the backup and the log on a different machine, encrypted, with a lifetime someone chose.",
+          "Make archive_command refuse to overwrite a file and fail loudly. Watch pg_stat_archiver for failed_count.",
+          "Run pg_verifybackup after each backup.",
+          "Restore on a schedule, onto a spare server, and count rows. Write down how long it took: that is your real recovery time.",
+          "Never restore over the damaged server. Keep it until the new one is proven."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "b4809eca5e26de3c9e0a8a00a64423410194987648ddc37d6c3365038ab5a9a3",
+        "provenance": {
+          "author": "Qompass AI",
+          "upstream": [
+            "full-stack-skills/database-skills",
+            "magnus919/agent-skills"
+          ],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 3,
+            "at": "SKILL.md:26",
+            "text": "bash scripts/restore_drill.sh /some/new/folder"
+          },
+          "credentials": {
+            "found": true,
+            "count": 1,
+            "at": "scripts/restore_drill.sh:17",
+            "text": "unset PGHOST PGPORT PGDATA PGSERVICE PGUSER PGDATABASE PGOPTIONS PGPASSWORD"
+          },
+          "installs": {
+            "found": false
+          }
+        },
+        "adapt": {
+          "verdict": "adapted",
+          "pass": 11,
+          "fail": 0,
+          "skip": 0,
+          "failed": []
+        },
+        "source_audit": {
+          "date": "2026-12-17",
+          "verdict": "CLEAN",
+          "summary": "2026-12-17: CLEAN. 2 source skills scanned in full, with every strong signal ruled on and the files used read. Nothing was copied or run.",
+          "basis": "clean-room",
+          "sources": [
+            {
+              "name": "full-stack-skills/database-skills/database-postgresql",
+              "licence": "Apache-2.0",
+              "audit": "CLEAN",
+              "tree_sha256": "0a918555ee8cd644b109650251d4843d3fd81410975a4cf9b0fab957278994b3",
+              "files_read": [
+                "SKILL.md",
+                "references/08-replication-backup.md"
+              ]
+            },
+            {
+              "name": "magnus919/agent-skills/postgres",
+              "licence": "MIT",
+              "audit": "CLEAN",
+              "tree_sha256": "d88dcd814b30bce377228b8420e9bf8ac51eb86ec5697e15305e0b3a2aa625f6",
+              "files_read": [
+                "SKILL.md",
+                "references/02-indexes-and-query-plans.md",
+                "references/04-backups-wal-pitr.md"
+              ]
+            }
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-postgres-operations.gif",
+        "poster": "local-postgres-operations.webp",
+        "bytes": 10881,
+        "sha256": "bb7e5c4299499843d78bd3f07a48cfe66b5aeeee6389ff3d49c37c1a892ccffd",
+        "seconds": 14.2,
+        "recorded": "2026-12-17",
+        "caption": "The restore drill on a throwaway server: back up, lose three quarters of a table, and get it back.",
+        "network": false
+      }
+    }
+  }
+}

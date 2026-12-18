@@ -1,0 +1,137 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "null",
+    "census_tool": "gunsmith",
+    "census_version": "0.13.0",
+    "source_snapshot_id": "sha256:f4f85f77086133dc9b23e5823939eea9bfa877363f4ff5913536dbe57bf7e2d0"
+  },
+  "entry": {
+    "name": "local-python-package-release",
+    "dir_name": "local-python-package-release",
+    "home": "custom-skills",
+    "description": "Build a Python library or command-line tool into a wheel and a source archive with uv, then check the files before anyone uploads them: right version, intact contents, licence included, no secrets or stray files, no moving build tool. Ships a template and a checker that installs nothing. Use before a PyPI release, or when a package installs but fails to import. Not for how the Python is written (local-tiger-style-python), Rust crates (local-crates-publish) or PowerShell modules.",
+    "version": "c6700e82c7d0",
+    "content_sha256": "c6700e82c7d09acac40c177d528444bc53cf46cdd9f8a1cc7880cad3da7dd963",
+    "token_cost": {
+      "body": 851,
+      "references": 218,
+      "total": 1069
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "c6700e82c7d09acac40c177d528444bc53cf46cdd9f8a1cc7880cad3da7dd963",
+        "snapshot_date": "null"
+      }
+    ],
+    "profile": {
+      "category": {
+        "primary": "publishing-release",
+        "secondary": [],
+        "source": "registry"
+      },
+      "steps": {
+        "kind": "steps",
+        "items": [
+          "Start from templates/tide/. Code lives in a source folder, so tests cannot pass by importing the folder you happen to stand in.",
+          "Pin the build tool exactly: requires = [\"uv_build==0.13.16\"].",
+          "Build into an empty folder. Move the old build away, then uv build.",
+          "Check the archives:",
+          "Install the wheel somewhere clean and use it, away from the repository:",
+          "Stop and ask the owner. Uploading is public and permanent. Name the package, the version and both files.",
+          "Upload with trusted publishing from CI, so no long-lived token exists. If a token is unavoidable, scope it to the one project and never print it.",
+          "Read it back. Install the released version from the index by name, and compare its hash with yours."
+        ]
+      },
+      "audit": {
+        "format": {
+          "status": "well-formed",
+          "issues": []
+        },
+        "format_checked": "2026-12-17",
+        "skill_md_sha256": "bc3685319cd45474ac8f3931474f134d0219549a20a0f6eacad7b63253835941",
+        "provenance": {
+          "author": "Qompass AI",
+          "upstream": [
+            "full-stack-skills/python-skills"
+          ],
+          "basis": "",
+          "licence": "Apache-2.0"
+        },
+        "flags": {
+          "network": {
+            "found": false
+          },
+          "shell": {
+            "found": true,
+            "count": 5,
+            "at": "SKILL.md:31",
+            "text": "leaves the newest open; an application locks all of them with `uv lock`."
+          },
+          "credentials": {
+            "found": true,
+            "count": 2,
+            "at": "SKILL.md:71",
+            "text": "bad releases, among them a wheel edited after its build and a private key"
+          },
+          "installs": {
+            "found": true,
+            "count": 1,
+            "at": "SKILL.md:42",
+            "text": "uv venv try && uv pip install --python try/bin/python dist/NAME-VERSION-py3-none-any.whl"
+          }
+        },
+        "adapt": {
+          "verdict": "adapted",
+          "pass": 11,
+          "fail": 0,
+          "skip": 0,
+          "failed": []
+        },
+        "source_audit": {
+          "date": "2026-12-17",
+          "verdict": "CLEAN",
+          "summary": "2026-12-17: CLEAN. One source skill scanned in full, with every strong signal ruled on and the files used read. Nothing was copied or run.",
+          "basis": "clean-room",
+          "sources": [
+            {
+              "name": "full-stack-skills/python-skills/python-packaging",
+              "licence": "Apache-2.0",
+              "audit": "CLEAN",
+              "tree_sha256": "e5c7cd202f6f4e513a6aef1de5a8a55abc7c2a5a4c720460297597327fee1cb1",
+              "files_read": [
+                "SKILL.md",
+                "references/details.md"
+              ]
+            }
+          ]
+        },
+        "review": null,
+        "status": "unaudited"
+      },
+      "demo": {
+        "file": "local-python-package-release.gif",
+        "poster": "local-python-package-release.webp",
+        "bytes": 23956,
+        "sha256": "e818707d4c1e6849a4e70d0fda315a6477489fd48d843f71a5c3747ae04159d6",
+        "seconds": 8.0,
+        "recorded": "2026-12-17",
+        "caption": "The shipped template built offline and checked, then checked again with a secret slipped in.",
+        "network": false
+      }
+    }
+  }
+}

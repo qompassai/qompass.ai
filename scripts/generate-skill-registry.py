@@ -554,6 +554,8 @@ pub struct SkillProfile {
     pub steps: &'static [&'static str],
     pub source: Option<Source>,
     pub format_checked: &'static str,
+    /// What the audit of the outside skills this one was adapted from found.
+    pub source_audit: &'static str,
     pub adapt: Option<Adapt>,
     pub review: Option<Review>,
     pub demo: Option<Demo>,
@@ -602,6 +604,8 @@ def emit_profile_rust(out_dir, doc, entries):
                       for k in ("network", "shell", "credentials", "installs")]
             lines += ["            },", "        }),"]
         lines.append(f"        format_checked: {rust_str(a['format_checked'])},")
+        sa = a.get("source_audit")
+        lines.append(f"        source_audit: {rust_str(sa['summary'] if sa else 'None on record')},")
         lines.append("        adapt: None," if ad is None else
                      f"        adapt: Some(Adapt {{ pass: {ad['pass']}, fail: {ad['fail']}, "
                      f"skip: {ad['skip']}, failed: {rust_list(ad['failed'])} }}),")
