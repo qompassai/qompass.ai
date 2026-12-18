@@ -94,6 +94,7 @@ def profile(e, **over):
          "audit": {"format": e["verification"], "format_checked": "2026-01-01",
                    "skill_md_sha256": None, "provenance": None, "flags": None,
                    "adapt": None, "review": None, "status": "unaudited"},
+         "chosen_for": "",
          "environment": {"rows": [["Nix flake", "Yes"]]},
          "demo": {"none": "No demo was made."}}
     p.update(over)

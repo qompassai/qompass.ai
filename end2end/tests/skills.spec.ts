@@ -175,6 +175,18 @@ test('a page shows the source audit on record, or says there is none', async () 
   }
 });
 
+test('a renamed skill has one page, which gives the name in its own files', async () => {
+  const assigned = read('registry/skill-names.json').names as Record<string, { canonical: string }>;
+  const llms = readFileSync(join(ROOT, 'public/llms.txt'), 'utf8');
+  expect(Object.keys(assigned).length).toBeGreaterThan(0);
+  for (const [own, { canonical }] of Object.entries(assigned)) {
+    const html = page(`solutions/skills/${canonical}`).replaceAll('<!>', '').replaceAll('<!---->', '');
+    expect(html, canonical).toContain(`Also known as ${own}, the name in its own files.`);
+    expect(existsSync(join(DIST, 'solutions/skills', own)), own).toBe(false);
+    expect(llms, own).not.toContain(`[${own}]`);
+  }
+});
+
 test('every page renders the environment on record, verified only with a flake', async () => {
   const { pin, environments } = read('registry/skill-environments.json') as {
     pin: { rev: string };

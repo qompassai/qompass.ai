@@ -556,6 +556,8 @@ pub struct SkillProfile {
     pub format_checked: &'static str,
     /// What the audit of the outside skills this one was adapted from found.
     pub source_audit: &'static str,
+    /// What sets this skill apart from its neighbours; empty when it has none.
+    pub chosen_for: &'static str,
     /// The skill's Nix environment, as label and value rows.
     pub environment: &'static [(&'static str, &'static str)],
     pub adapt: Option<Adapt>,
@@ -608,6 +610,7 @@ def emit_profile_rust(out_dir, doc, entries):
         lines.append(f"        format_checked: {rust_str(a['format_checked'])},")
         sa = a.get("source_audit")
         lines.append(f"        source_audit: {rust_str(sa['summary'] if sa else 'None on record')},")
+        lines.append(f"        chosen_for: {rust_str(p['chosen_for'])},")
         rows = ", ".join(f"({rust_str(k)}, {rust_str(v)})" for k, v in p["environment"]["rows"])
         lines.append(f"        environment: &[{rows}],")
         lines.append("        adapt: None," if ad is None else
@@ -731,7 +734,7 @@ def build_cards(corpus_dir, entries, doc, deny_path=None):
 
         digest = hashlib.sha1(dirname.encode()).hexdigest()
         delay = f"{(int(digest[:4], 16) % 2400) / 1000:.2f}s"
-        search = " ".join([name, title, cat_name, purpose, use_cases]).lower()
+        search = " ".join([*dict.fromkeys([name, dirname]), title, cat_name, purpose, use_cases]).lower()
         cards.append(
             {
                 "slug": dirname,
@@ -889,6 +892,7 @@ def main():
         prior_entries = {e["name"]: e for e in prior["entries"]}
         prior_env = prior["snapshot"]
         accounted = {e["name"] for e in published} \
+            | {e["dir_name"] for e in published} \
             | {e["name"] for e in withheld} \
             | {x["name"] for x in excluded}
         disappeared = sorted(set(prior_entries) - accounted)
@@ -919,7 +923,7 @@ def main():
             f"seen under the prior census keeps its first-seen date).")
         for e in published:
             history = []
-            p = prior_entries.get(e["name"])
+            p = prior_entries.get(e["name"]) or prior_entries.get(e["dir_name"])
             if p is not None:
                 history = list(p.get("history", []))
                 if not any(h["version"] == p["content_sha256"]

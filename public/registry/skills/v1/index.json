@@ -52,7 +52,7 @@
       "demo": false
     },
     {
-      "name": "bloch",
+      "name": "bloch-codebase-maps",
       "description": "Generate ranked, budgeted codebase maps for AI agents using the bloch CLI — structure extraction, cross-file reference ranking, session handoff memory, and skill-aware boosting.",
       "version": "c4eefd5852f0",
       "content_sha256": "c4eefd5852f0a2879a4d486ddfdd1c5c5fe3528445efa979789ae0c941667d89",
@@ -3968,22 +3968,22 @@
       "demo": false
     },
     {
-      "name": "local-weather-system",
-      "description": "Weather as a state system for ambient-life and environments, not a pile of effects: rain anchored inside the frustum, a storm that is the same rain leaned on rather than a second system, lightning on its own light with thunder scheduled by distance, a blizzard as a slow envelope, falling snow and settled snow as two separate variables, wet ground, and ambience that loops with no seam. Trigger when a scene needs clear/rain/storm/snow as states a viewer or timeline can turn.",
-      "version": "ce09664c689b",
-      "content_sha256": "ce09664c689b2c66e60d63c38a8b607057b70dc4a6516cfaa7b653a4b658e69c",
-      "token_cost": 1432,
+      "name": "local-weather-state-record",
+      "description": "Treat weather as a deterministic state system, not a pile of effects: a frustum-anchored rain volume, a storm that is the same rain leaned and driven harder, lightning on its own light with thunder scheduled by distance, snow that blows into blizzards and settles into ground cover, wet ground as a ground-state consequence, and seamless looping ambience. Trigger when a scene needs clear, rain, storm, or snow as a named state a viewer or a title can turn — or when weather is being added as separate one-off effects that share nothing.",
+      "version": "b4e583bed7e6",
+      "content_sha256": "b4e583bed7e6fe1b9ea24c75d08eb6f7a3cc92c0f197fb5d0663030ed92716a1",
+      "token_cost": 4105,
       "verification": "well-formed",
       "category": "animation-production",
       "audit": "unaudited",
       "demo": false
     },
     {
-      "name": "local-weather-systems",
-      "description": "Treat weather as a deterministic state system, not a pile of effects: a frustum-anchored rain volume, a storm that is the same rain leaned and driven harder, lightning on its own light with thunder scheduled by distance, snow that blows into blizzards and settles into ground cover, wet ground as a ground-state consequence, and seamless looping ambience. Trigger when a scene needs clear, rain, storm, or snow as a named state a viewer or a title can turn — or when weather is being added as separate one-off effects that share nothing.",
-      "version": "b4e583bed7e6",
-      "content_sha256": "b4e583bed7e6fe1b9ea24c75d08eb6f7a3cc92c0f197fb5d0663030ed92716a1",
-      "token_cost": 4105,
+      "name": "local-weather-system",
+      "description": "Weather as a state system for ambient-life and environments, not a pile of effects: rain anchored inside the frustum, a storm that is the same rain leaned on rather than a second system, lightning on its own light with thunder scheduled by distance, a blizzard as a slow envelope, falling snow and settled snow as two separate variables, wet ground, and ambience that loops with no seam. Trigger when a scene needs clear/rain/storm/snow as states a viewer or timeline can turn.",
+      "version": "ce09664c689b",
+      "content_sha256": "ce09664c689b2c66e60d63c38a8b607057b70dc4a6516cfaa7b653a4b658e69c",
+      "token_cost": 1432,
       "verification": "well-formed",
       "category": "animation-production",
       "audit": "unaudited",

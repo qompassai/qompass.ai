@@ -39,6 +39,7 @@ MAX_DESC = 240
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "scripts"))
+import check_collisions  # noqa: E402
 import skill_llms  # noqa: E402
 
 
@@ -271,7 +272,9 @@ def main() -> int:
     field_notes_section(index)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     rules, skills, count = skills_section()
-    OUT.write_text(render(index, rules, skills))
+    text = render(index, rules, skills)
+    check_collisions.guard(ROOT, text)
+    OUT.write_text(text)
     total = sum(len(entries) for _name, entries in index.sections)
     for name, entries in index.sections:
         print(f"llms.txt: {name}: {len(entries)} routes")

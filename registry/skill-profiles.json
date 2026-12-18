@@ -5,99 +5,123 @@
  "categories": {
   "agent-ops": {
    "name": "Agent operations",
-   "description": "Running agents and lanes: dispatch, records, outcome evidence, automation."
+   "description": "Running agents and lanes: dispatch, records, outcome evidence, automation.",
+   "scope": "registry-local"
   },
   "animation-grammar": {
-   "name": "Animation grammar",
-   "description": "Measured cadence and construction rules for authoring original animation."
+   "name": "Measured animation rules",
+   "description": "Measured cadence and construction rules for authoring original animation.",
+   "scope": "spine"
   },
   "animation-production": {
    "name": "Animation production",
-   "description": "Making character, scene and effect animation from start to finish."
+   "description": "Making character, scene and effect animation from start to finish.",
+   "scope": "spine"
   },
   "character-art-rigging": {
    "name": "Character art and rigging",
-   "description": "Character design, art, rigs, and measuring faces and bodies."
+   "description": "Character design, art, rigs, and measuring faces and bodies.",
+   "scope": "spine"
   },
   "code-frameworks": {
    "name": "Code frameworks",
-   "description": "Web, desktop, terminal, game and embedded frameworks, each in one project shape."
+   "description": "Web, desktop, terminal, game and embedded frameworks, each in one project shape.",
+   "scope": "registry-local"
   },
   "corpus-research": {
    "name": "Corpus and research",
-   "description": "Finding, counting, admitting and searching source material."
+   "description": "Finding, counting, admitting and searching source material.",
+   "scope": "spine"
   },
   "diver-nvim": {
    "name": "Editor tooling",
-   "description": "Neovim configuration, language servers, debuggers and in-editor agents."
+   "description": "Neovim configuration, language servers, debuggers and in-editor agents.",
+   "scope": "registry-local"
   },
   "fathom-re": {
    "name": "Reverse engineering",
-   "description": "Reading shipped files and games, and rebuilding from what was measured."
+   "description": "Reading shipped files and games, and rebuilding from what was measured.",
+   "scope": "spine"
   },
   "firebase-platform": {
    "name": "Firebase",
-   "description": "Firebase setup, Firestore, AI Logic and security rules."
+   "description": "Firebase setup, Firestore, AI Logic and security rules.",
+   "scope": "registry-local"
   },
   "game-engines-makers": {
    "name": "Game engines and makers",
-   "description": "Building games, levels and scenes in the engines in use here."
+   "description": "Building games, levels and scenes in the engines in use here.",
+   "scope": "spine"
   },
   "game-titles": {
    "name": "Game titles",
-   "description": "Skills tied to one game."
+   "description": "Skills tied to one game.",
+   "scope": "spine"
   },
   "mcp-fleet": {
    "name": "MCP servers",
-   "description": "Writing, testing and running MCP servers."
+   "description": "Writing, testing and running MCP servers.",
+   "scope": "spine"
   },
   "measurement-gates": {
    "name": "Measurement and gates",
-   "description": "Checks that measure something and return a verdict."
+   "description": "Checks that measure something and return a verdict.",
+   "scope": "spine"
   },
   "media-generation": {
    "name": "Media and audio",
-   "description": "Making or processing images, video, music, voice and transcripts."
+   "description": "Making or processing images, video, music, voice and transcripts.",
+   "scope": "spine"
   },
   "mesh-3d-pipeline": {
    "name": "3D and mesh pipelines",
-   "description": "Scans, images and video turned into meshes, plus repair and sculpting."
+   "description": "Scans, images and video turned into meshes, plus repair and sculpting.",
+   "scope": "spine"
   },
   "nix-flakes": {
    "name": "Nix and flakes",
-   "description": "Pinned environments, flake inputs and lock files."
+   "description": "Pinned environments, flake inputs and lock files.",
+   "scope": "registry-local"
   },
   "process-craft": {
    "name": "Process and craft",
-   "description": "Planning, review, teaching, memory and writing skills."
+   "description": "Planning, review, teaching, memory and writing skills.",
+   "scope": "spine"
   },
   "publishing-release": {
    "name": "Publishing and release",
-   "description": "Getting work into stores and registries, and checking it arrived."
+   "description": "Getting work into stores and registries, and checking it arrived.",
+   "scope": "spine"
   },
   "salesforce": {
    "name": "Salesforce",
-   "description": "Agentforce, org workflows and code analysis."
+   "description": "Agentforce, org workflows and code analysis.",
+   "scope": "registry-local"
   },
   "security-crypto": {
    "name": "Security and compliance",
-   "description": "Security testing, cryptography, access control and compliance work."
+   "description": "Security testing, cryptography, access control and compliance work.",
+   "scope": "spine"
   },
   "studio-pipeline": {
    "name": "Studio pipeline",
-   "description": "Concept, epics, stories, gates, playtests and sign-off."
+   "description": "Concept, epics, stories, gates, playtests and sign-off.",
+   "scope": "registry-local"
   },
   "systems-admin": {
    "name": "Systems administration",
-   "description": "Setting up and looking after machines and networks."
+   "description": "Setting up and looking after machines and networks.",
+   "scope": "registry-local"
   },
   "tiger-style-languages": {
    "name": "Language style guides",
-   "description": "One guide per language or tool, for writing and reviewing code."
+   "description": "One guide per language or tool, for writing and reviewing code.",
+   "scope": "registry-local"
   },
   "ui-motion": {
    "name": "Interface design and motion",
-   "description": "Screen design, interface animation and kinetic text."
+   "description": "Screen design, interface animation and kinetic text.",
+   "scope": "registry-local"
   }
  },
  "profiles": {
@@ -205,7 +229,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "designing an API or interface in any language"
   },
   "arch-provision": {
    "category": {
@@ -323,7 +348,8 @@
    },
    "demo": {
     "none": "Changes the machine it runs on, so it was not run for a recording."
-   }
+   },
+   "chosen_for": "setting up a fresh Arch machine from nothing"
   },
   "arch-system-update": {
    "category": {
@@ -436,7 +462,8 @@
    },
    "demo": {
     "none": "Changes the machine it runs on, so it was not run for a recording."
-   }
+   },
+   "chosen_for": "the routine update of an Arch machine that already runs"
   },
   "aur-malware-scan": {
    "category": {
@@ -551,9 +578,10 @@
    },
    "demo": {
     "none": "Changes the machine it runs on, so it was not run for a recording."
-   }
+   },
+   "chosen_for": ""
   },
-  "bloch": {
+  "bloch-codebase-maps": {
    "category": {
     "primary": "mcp-fleet",
     "secondary": [
@@ -668,7 +696,8 @@
     "recorded": "2026-12-17",
     "caption": "A ranked map of a tiny Rust project.",
     "network": false
-   }
+   },
+   "chosen_for": "making a ranked map of one codebase with the bloch CLI"
   },
   "github-personal": {
    "category": {
@@ -788,7 +817,8 @@
    },
    "demo": {
     "none": "Publishes or changes something under a real account, so it was not run for a recording."
-   }
+   },
+   "chosen_for": ""
   },
   "hyprland-session": {
    "category": {
@@ -891,7 +921,8 @@
    },
    "demo": {
     "none": "Changes the machine it runs on, so it was not run for a recording."
-   }
+   },
+   "chosen_for": ""
   },
   "local-acp-diver": {
    "category": {
@@ -994,7 +1025,8 @@
    },
    "demo": {
     "none": "Needs Neovim with this configuration loaded, which the recording sandbox does not have."
-   }
+   },
+   "chosen_for": ""
   },
   "local-actix": {
    "category": {
@@ -1110,7 +1142,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "an Actix Web service built on its App and actor model"
   },
   "local-agent-authority-record": {
    "category": {
@@ -1243,7 +1276,8 @@
     "recorded": "2026-12-17",
     "caption": "The shipped example record answering three requests.",
     "network": false
-   }
+   },
+   "chosen_for": "the written record of what an agent may do, and until when"
   },
   "local-agent-cards": {
    "category": {
@@ -1352,7 +1386,8 @@
     "recorded": "2026-12-17",
     "caption": "The fleet manager listing a live server's tools, the surface an agent card has to match.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-agent-file-intake": {
    "category": {
@@ -1469,7 +1504,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "taking in whole files from an outside agent"
   },
   "local-agent-guardrails": {
    "category": {
@@ -1591,7 +1627,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's guard and its test battery.",
     "network": false
-   }
+   },
+   "chosen_for": "the safety layers around a running agent"
   },
   "local-agentscript-dev": {
    "category": {
@@ -1711,7 +1748,8 @@
    },
    "demo": {
     "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
-   }
+   },
+   "chosen_for": "writing and testing Agentforce agents in AgentScript"
   },
   "local-ai-surface-ux-eval": {
    "category": {
@@ -1816,7 +1854,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-ambient-life": {
    "category": {
@@ -1923,7 +1962,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": "adding small constant motion so a scene feels alive"
   },
   "local-animate-a-character": {
    "category": {
@@ -2028,7 +2068,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-animation-authoring": {
    "category": {
@@ -2130,7 +2171,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-art-direction-loop": {
    "category": {
@@ -2237,7 +2279,8 @@
    },
    "demo": {
     "none": "Its result is generated media. Nothing was generated for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-assetripper-rung": {
    "category": {
@@ -2349,7 +2392,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": "checking a Unity extraction against AssetRipper as the second opinion"
   },
   "local-asvs-review": {
    "category": {
@@ -2453,7 +2497,8 @@
    },
    "demo": {
     "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
-   }
+   },
+   "chosen_for": "commissioning an outside application review against OWASP ASVS"
   },
   "local-audit-calendar": {
    "category": {
@@ -2563,7 +2608,8 @@
    },
    "demo": {
     "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
-   }
+   },
+   "chosen_for": "keeping dated compliance duties scheduled and evidenced"
   },
   "local-axum": {
    "category": {
@@ -2685,7 +2731,8 @@
     "recorded": "2026-12-17",
     "caption": "A minimal server built from source, then asked two questions.",
     "network": false
-   }
+   },
+   "chosen_for": "the default Rust HTTP service, on axum and tower"
   },
   "local-azure-hipaa-baseline": {
    "category": {
@@ -2791,7 +2838,8 @@
    },
    "demo": {
     "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
-   }
+   },
+   "chosen_for": "checking Azure services against the HIPAA baseline"
   },
   "local-bacchetta": {
    "category": {
@@ -2920,7 +2968,8 @@
     "recorded": "2026-12-17",
     "caption": "An action checked against the gate with no operator approval attached.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-bevy": {
    "category": {
@@ -3038,7 +3087,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a game scene in Bevy's entity system"
   },
   "local-blast-radius": {
    "category": {
@@ -3143,7 +3193,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-blender-authoring-loop": {
    "category": {
@@ -3255,7 +3306,8 @@
    },
    "demo": {
     "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": "driving one character through the whole Blender pipeline"
   },
   "local-blender-rigify": {
    "category": {
@@ -3356,7 +3408,8 @@
    },
    "demo": {
     "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": "rigging a character in Blender"
   },
   "local-bloch": {
    "category": {
@@ -3472,7 +3525,8 @@
     "recorded": "2026-12-17",
     "caption": "A write refused because the caller isn't authorised, then the status of the still-empty store.",
     "network": false
-   }
+   },
+   "chosen_for": "filing, promoting or reclassifying shared memory under the lane rules"
   },
   "local-boundary-card": {
    "category": {
@@ -3589,7 +3643,8 @@
    },
    "demo": {
     "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": "the boundary an agent shows to people"
   },
   "local-brainstorming": {
    "category": {
@@ -3696,7 +3751,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "settling the design of ordinary software before building it"
   },
   "local-bundle-native-reader": {
    "category": {
@@ -3807,7 +3863,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": "the default Unity bundle reader, for serialized values"
   },
   "local-bunker": {
    "category": {
@@ -3921,7 +3978,8 @@
    },
    "demo": {
     "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."
-   }
+   },
+   "chosen_for": ""
   },
   "local-census-reconcile": {
    "category": {
@@ -4046,7 +4104,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's checker against a folder of hostile file names: a naive count disagrees, the true count agrees.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-character-art-production": {
    "category": {
@@ -4151,7 +4210,8 @@
    },
    "demo": {
     "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": "a game's full character-art set"
   },
   "local-chunked-transcription": {
    "category": {
@@ -4265,7 +4325,8 @@
    },
    "demo": {
     "none": "Its test data isn't shipped with the skill, so its script could not run on real input."
-   }
+   },
+   "chosen_for": ""
   },
   "local-clap": {
    "category": {
@@ -4388,7 +4449,8 @@
     "recorded": "2026-12-17",
     "caption": "A small command built from source, refusing a bad value and taking a good one.",
     "network": false
-   }
+   },
+   "chosen_for": "parsing a Rust program's arguments with clap"
   },
   "local-cli-for-agents": {
    "category": {
@@ -4495,7 +4557,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "designing a command line an agent can run without getting stuck"
   },
   "local-clip-export": {
    "category": {
@@ -4600,7 +4663,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-companion-idle-animation": {
    "category": {
@@ -4708,7 +4772,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": "12-frame idle strips for a companion character"
   },
   "local-compliance-scoping": {
    "category": {
@@ -4968,7 +5033,8 @@
     "recorded": "2026-12-17",
     "caption": "The shipped made-up example checked, then checked again with a blog as its source and a claim it cannot show.",
     "network": false
-   }
+   },
+   "chosen_for": "deciding which laws and standards apply at all"
   },
   "local-constructed-adapter-toolbench": {
    "category": {
@@ -5086,7 +5152,8 @@
    },
    "demo": {
     "none": "Needs a GPU model run, and none was made for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-crates-publish": {
    "category": {
@@ -5201,7 +5268,8 @@
    },
    "demo": {
     "none": "Publishes to a live store or registry. Recording it would mean a real release."
-   }
+   },
+   "chosen_for": "publishing a Rust crate to crates.io"
   },
   "local-create-formal-verification-skill": {
    "category": {
@@ -5315,7 +5383,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "setting up a new formal check for risky code"
   },
   "local-create-verification-skill": {
    "category": {
@@ -5426,7 +5495,8 @@
     "recorded": "2026-12-17",
     "caption": "An adapted skill put through the fleet's adaptation check.",
     "network": false
-   }
+   },
+   "chosen_for": "scripting how to drive a real app the way a user does, for the first time"
   },
   "local-cross-target-build": {
    "category": {
@@ -5541,7 +5611,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-cubism-inochi2d-authoring": {
    "category": {
@@ -5647,7 +5718,8 @@
    },
    "demo": {
     "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-depth-mapped-layers": {
    "category": {
@@ -5748,7 +5820,8 @@
    },
    "demo": {
     "none": "Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-design-dna": {
    "category": {
@@ -5848,7 +5921,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "measuring a reference design into a numeric profile"
   },
   "local-design-drift-check": {
    "category": {
@@ -5969,7 +6043,8 @@
    },
    "demo": {
     "none": "Its test data isn't shipped with the skill, so its script could not run on real input."
-   }
+   },
+   "chosen_for": "checking a built surface against its own design lock"
   },
   "local-design-lock": {
    "category": {
@@ -6072,7 +6147,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "fixing the design direction before any code is written"
   },
   "local-desperado": {
    "category": {
@@ -6180,7 +6256,8 @@
    },
    "demo": {
     "none": "Works inside one game's private project, which isn't shown here."
-   }
+   },
+   "chosen_for": ""
   },
   "local-diagnosing-sessions": {
    "category": {
@@ -6292,7 +6369,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-dimensional-attribution": {
    "category": {
@@ -6394,7 +6472,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-dioxus": {
    "category": {
@@ -6510,7 +6589,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a full web app in one Dioxus component tree"
   },
   "local-distance-trail-emitter": {
    "category": {
@@ -6614,7 +6694,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-distilly-profiles": {
    "category": {
@@ -6717,7 +6798,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-diver-docs": {
    "category": {
@@ -6833,7 +6915,8 @@
    },
    "demo": {
     "none": "Needs Neovim with this configuration loaded, which the recording sandbox does not have."
-   }
+   },
+   "chosen_for": ""
   },
   "local-diver-lsp-config": {
    "category": {
@@ -6947,7 +7030,8 @@
    },
    "demo": {
     "none": "Needs Neovim with this configuration loaded, which the recording sandbox does not have."
-   }
+   },
+   "chosen_for": ""
   },
   "local-domain-checker": {
    "category": {
@@ -7068,7 +7152,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's checker, asking the public registry service (RDAP).",
     "network": true
-   }
+   },
+   "chosen_for": ""
   },
   "local-dream-transitions": {
    "category": {
@@ -7174,7 +7259,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-egui": {
    "category": {
@@ -7292,7 +7378,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "an immediate-mode desktop tool window"
   },
   "local-eigenstyle": {
    "category": {
@@ -7407,7 +7494,8 @@
     "recorded": "2026-12-17",
     "caption": "The draft checker flagging a stock phrase. Its overall verdict is 'unreliable', because the draft is six words long.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-embassy": {
    "category": {
@@ -7523,7 +7611,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "async firmware on Embassy"
   },
   "local-engine-capture-traps": {
    "category": {
@@ -7644,7 +7733,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's sheet slicer and loop finder on generated frames.",
     "network": false
-   }
+   },
+   "chosen_for": "capturing from a Godot or Bevy game"
   },
   "local-entra-identity-baseline": {
    "category": {
@@ -7753,7 +7843,8 @@
    },
    "demo": {
     "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
-   }
+   },
+   "chosen_for": "sign-in policy and privileged access in Entra ID"
   },
   "local-environments": {
    "category": {
@@ -7858,7 +7949,8 @@
    },
    "demo": {
     "none": "Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": "painting a layered game background from a locked palette and light"
   },
   "local-f3d-verdict-render": {
    "category": {
@@ -7981,7 +8073,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's blank-render check on a flat image and on one with content.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-face-plausibility-gate": {
    "category": {
@@ -8085,7 +8178,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "judging whether an animated face is anatomically possible"
   },
   "local-face-state-measurement": {
    "category": {
@@ -8187,7 +8281,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "measuring eyes, mouth and gaze in a generated face"
   },
   "local-falling-leaves": {
    "category": {
@@ -8291,7 +8386,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-fathom": {
    "category": {
@@ -8405,7 +8501,8 @@
    },
    "demo": {
     "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."
-   }
+   },
+   "chosen_for": "running fathom as a whole: install, profiles and handshake"
   },
   "local-fathom-dyn-census": {
    "category": {
@@ -8522,7 +8619,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": "counting and searching the memory regions of a core file"
   },
   "local-fathom-game-extract": {
    "category": {
@@ -8641,7 +8739,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": "calling fathom's extraction tools on a shipped game"
   },
   "local-fathom-packed-metadata": {
    "category": {
@@ -8753,7 +8852,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-fdroid-publish": {
    "category": {
@@ -8869,7 +8969,8 @@
    },
    "demo": {
     "none": "Publishes to a live store or registry. Recording it would mean a real release."
-   }
+   },
+   "chosen_for": "submitting any Android app to F-Droid"
   },
   "local-firebase-ai-logic-basics": {
    "category": {
@@ -8993,7 +9094,8 @@
    },
    "demo": {
     "none": "Needs a Firebase project and a signed-in account. None was used for this page."
-   }
+   },
+   "chosen_for": "calling Gemini models from app code through Firebase"
   },
   "local-firebase-basics": {
    "category": {
@@ -9123,7 +9225,8 @@
    },
    "demo": {
     "none": "Needs a Firebase project and a signed-in account. None was used for this page."
-   }
+   },
+   "chosen_for": "installing the Firebase CLI, signing in and creating a project"
   },
   "local-firebase-firestore": {
    "category": {
@@ -9233,7 +9336,8 @@
    },
    "demo": {
     "none": "Needs a Firebase project and a signed-in account. None was used for this page."
-   }
+   },
+   "chosen_for": "modelling, indexing and querying a Firestore database"
   },
   "local-firebase-security-rules-auditor": {
    "category": {
@@ -9332,7 +9436,8 @@
    },
    "demo": {
     "none": "Needs a Firebase project and a signed-in account. None was used for this page."
-   }
+   },
+   "chosen_for": "reviewing existing Firebase rules for holes"
   },
   "local-firestore-rules-creation": {
    "category": {
@@ -9449,7 +9554,8 @@
    },
    "demo": {
     "none": "Needs a Firebase project and a signed-in account. None was used for this page."
-   }
+   },
+   "chosen_for": "writing new Firestore rules"
   },
   "local-first-weeks-verification": {
    "category": {
@@ -9555,7 +9661,8 @@
    },
    "demo": {
     "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
-   }
+   },
+   "chosen_for": ""
   },
   "local-flake-input-bumps": {
    "category": {
@@ -9695,7 +9802,8 @@
     "recorded": "2026-12-17",
     "caption": "Three small repositories checked against a new revision, then put in order. Recorded inside the skill's own Nix shell.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-flow-agent": {
    "category": {
@@ -9825,7 +9933,8 @@
     "recorded": "2026-12-17",
     "caption": "phlow refusing to call work verified when no check is configured.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-frame-exact-capture": {
    "category": {
@@ -9936,7 +10045,8 @@
    },
    "demo": {
     "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."
-   }
+   },
+   "chosen_for": "capturing a web page as exact frames"
   },
   "local-framework-chooser": {
    "category": {
@@ -10041,7 +10151,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": ""
   },
   "local-frontend-design": {
    "category": {
@@ -10139,7 +10250,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-fyrox": {
    "category": {
@@ -10257,7 +10369,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a game scene in Fyrox"
   },
   "local-game-feel-juice": {
    "category": {
@@ -10362,7 +10475,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-game-intake": {
    "category": {
@@ -10468,7 +10582,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": ""
   },
   "local-game-lessons-harvest": {
    "category": {
@@ -10574,7 +10689,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-gate-stack-conformance": {
    "category": {
@@ -10693,7 +10809,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-gguf-radar": {
    "category": {
@@ -10807,7 +10924,8 @@
     "recorded": "2026-12-17",
     "caption": "A scan of a small hand-made GGUF header.",
     "network": false
-   }
+   },
+   "chosen_for": "scanning a GGUF file before first load"
   },
   "local-git-wip-guard": {
    "category": {
@@ -10923,7 +11041,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-glass": {
    "category": {
@@ -11041,7 +11160,8 @@
     "recorded": "2026-12-17",
     "caption": "The doctor probing a machine where no relay is running.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-glsl-studies": {
    "category": {
@@ -11152,7 +11272,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "looking up a shader technique in a library of GLSL studies"
   },
   "local-godot-composition": {
    "category": {
@@ -11256,7 +11377,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "building entities from single-purpose components"
   },
   "local-godot-genre-party": {
    "category": {
@@ -11360,7 +11482,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-godot-genre-survival": {
    "category": {
@@ -11464,7 +11587,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-godot-genre-tower-defense": {
    "category": {
@@ -11569,7 +11693,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-godot-mcp-scene-builder": {
    "category": {
@@ -11674,7 +11799,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-godot-performance-optimization": {
    "category": {
@@ -11778,7 +11904,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-godot-pipeline": {
    "category": {
@@ -11892,7 +12019,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "running a Godot game through extraction and the three-target build"
   },
   "local-godot-resource-data-patterns": {
    "category": {
@@ -11996,7 +12124,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-godot-shaders-basics": {
    "category": {
@@ -12099,7 +12228,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-godot-signal-architecture": {
    "category": {
@@ -12203,7 +12333,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "deciding how events and calls travel between systems"
   },
   "local-gpui": {
    "category": {
@@ -12319,7 +12450,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a GPU-drawn desktop tool that also has a terminal face"
   },
   "local-groom-cloth-first": {
    "category": {
@@ -12426,7 +12558,8 @@
    },
    "demo": {
     "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-gumroad-census-tools": {
    "category": {
@@ -12529,7 +12662,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": ""
   },
   "local-headhack-modelled-heads": {
    "category": {
@@ -12633,7 +12767,8 @@
    },
    "demo": {
     "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-hipaa-risk-assessment": {
    "category": {
@@ -12747,7 +12882,8 @@
    },
    "demo": {
     "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
-   }
+   },
+   "chosen_for": "the HIPAA risk analysis itself"
   },
   "local-hotel-tales-grammar": {
    "category": {
@@ -12854,7 +12990,8 @@
    },
    "demo": {
     "none": "Works inside one game's private project, which isn't shown here."
-   }
+   },
+   "chosen_for": ""
   },
   "local-hyperfine-bench": {
    "category": {
@@ -12970,7 +13107,8 @@
    },
    "demo": {
     "none": "Its installed wrapper depends on files that are missing on the recording machine, so it fails to start."
-   }
+   },
+   "chosen_for": ""
   },
   "local-iced": {
    "category": {
@@ -13086,7 +13224,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a desktop app in iced's update-and-view shape"
   },
   "local-il2cpp-native-rung": {
    "category": {
@@ -13199,7 +13338,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": "reading the native code of a Unity IL2CPP game"
   },
   "local-img-video-mesh-pipeline": {
    "category": {
@@ -13307,7 +13447,8 @@
    },
    "demo": {
     "none": "Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-img2video-pipeline": {
    "category": {
@@ -13431,7 +13572,8 @@
     "recorded": "2026-12-17",
     "caption": "A dry run: the request the pipeline would send. Nothing is generated.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-improve-ui-motion": {
    "category": {
@@ -13542,7 +13684,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "finding what to fix across an app's motion and planning it"
   },
   "local-integration-custody": {
    "category": {
@@ -13649,7 +13792,8 @@
    },
    "demo": {
     "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
-   }
+   },
+   "chosen_for": ""
   },
   "local-interactive-topography": {
    "category": {
@@ -13753,7 +13897,8 @@
    },
    "demo": {
     "none": "Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-internal-comms": {
    "category": {
@@ -13848,7 +13993,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-iostore-rung": {
    "category": {
@@ -13959,7 +14105,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": "reading Unreal IoStore containers"
   },
   "local-job-guards": {
    "category": {
@@ -14067,7 +14214,8 @@
    },
    "demo": {
     "none": "Its test data isn't shipped with the skill, so its script could not run on real input."
-   }
+   },
+   "chosen_for": ""
   },
   "local-js-to-rust-porting": {
    "category": {
@@ -14175,7 +14323,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "porting JavaScript or TypeScript to Rust"
   },
   "local-kenney-sourcing": {
    "category": {
@@ -14290,7 +14439,8 @@
     "recorded": "2026-12-17",
     "caption": "A catalogue search that returns leads. Nothing is downloaded.",
     "network": true
-   }
+   },
+   "chosen_for": "getting Kenney game kits with the licence confirmed"
   },
   "local-kinetic-ui": {
    "category": {
@@ -14399,7 +14549,8 @@
    },
    "demo": {
     "none": "Its test data isn't shipped with the skill, so its script could not run on real input."
-   }
+   },
+   "chosen_for": ""
   },
   "local-lane-action-audit": {
    "category": {
@@ -14517,7 +14668,8 @@
     "recorded": "2026-12-17",
     "caption": "The reference check on one case: two lanes write the same file with no coordination between them.",
     "network": false
-   }
+   },
+   "chosen_for": "checking what lanes did for collisions and skipped gates"
   },
   "local-lane-record-gate": {
    "category": {
@@ -14641,7 +14793,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's checker, built from its own source, on a finished record and an unfinished one.",
     "network": false
-   }
+   },
+   "chosen_for": "checking that a lane's record file exists and is complete"
   },
   "local-leptos": {
    "category": {
@@ -14761,7 +14914,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": ""
   },
   "local-level-construction": {
    "category": {
@@ -14877,7 +15031,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-light-show-publish": {
    "category": {
@@ -14987,7 +15142,8 @@
    },
    "demo": {
     "none": "Publishes to a live store or registry. Recording it would mean a real release."
-   }
+   },
+   "chosen_for": "releasing the Light Show game"
   },
   "local-live-measurement-gate": {
    "category": {
@@ -15103,7 +15259,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-living-plates": {
    "category": {
@@ -15206,7 +15363,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-loco": {
    "category": {
@@ -15322,7 +15480,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a full-stack Rust app that needs a database, sign-in and background jobs together"
   },
   "local-lumen": {
    "category": {
@@ -15445,7 +15604,8 @@
     "recorded": "2026-12-17",
     "caption": "lumen reading a sprite made for this demo.",
     "network": false
-   }
+   },
+   "chosen_for": "running lumen from its installed copy"
   },
   "local-lumen-sfw-pipes": {
    "category": {
@@ -15564,7 +15724,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "running a content pipeline in lumen from freeze to proof"
   },
   "local-lumen-sprite-to-3d": {
    "category": {
@@ -15678,7 +15839,8 @@
    },
    "demo": {
     "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": "turning a 2D sprite into a 3D character with lumen"
   },
   "local-lupin-phaedrus": {
    "category": {
@@ -15788,7 +15950,8 @@
    },
    "demo": {
     "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."
-   }
+   },
+   "chosen_for": ""
   },
   "local-macroquad": {
    "category": {
@@ -15907,7 +16070,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a small game loop in macroquad"
   },
   "local-maintain-formal-verification-skill": {
    "category": {
@@ -16013,7 +16177,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "bringing an existing formal check back in line with changed code"
   },
   "local-maintain-verification-skill": {
    "category": {
@@ -16119,7 +16284,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "refreshing an existing app-driving script and its feature map"
   },
   "local-manga-pages": {
    "category": {
@@ -16226,7 +16392,8 @@
    },
    "demo": {
     "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-mate-ladder": {
    "category": {
@@ -16329,7 +16496,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "promoting the MATE watch automation stage by stage"
   },
   "local-mcp-apps": {
    "category": {
@@ -16451,7 +16619,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "serving an interactive page from an MCP server"
   },
   "local-mcp-builder": {
    "category": {
@@ -16561,7 +16730,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "building an MCP server or client"
   },
   "local-mcp-contract-testing": {
    "category": {
@@ -16677,7 +16847,8 @@
     "recorded": "2026-12-17",
     "caption": "Two contract cases against a live server: an unknown tool and a wrong argument must both be refused.",
     "network": false
-   }
+   },
+   "chosen_for": "comparing a live MCP server with the tools it declares"
   },
   "local-mcp-extensions": {
    "category": {
@@ -16792,7 +16963,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-mcp-lifecycle": {
    "category": {
@@ -16916,7 +17088,8 @@
     "recorded": "2026-12-17",
     "caption": "A discovery request answered by a live server: version, capabilities and server name.",
     "network": false
-   }
+   },
+   "chosen_for": "taking an MCP server from intake to a published release"
   },
   "local-mcp-publish-verify": {
    "category": {
@@ -17036,7 +17209,8 @@
    },
    "demo": {
     "none": "Publishes to a live store or registry. Recording it would mean a real release."
-   }
+   },
+   "chosen_for": "checking a released MCP server agrees on name and version everywhere"
   },
   "local-mcp-server-instructions": {
    "category": {
@@ -17148,7 +17322,8 @@
     "recorded": "2026-12-17",
     "caption": "Reading the instructions a live server sends at discovery.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-mcp-skills": {
    "category": {
@@ -17262,7 +17437,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "serving skills from an MCP server"
   },
   "local-mcp-tasks": {
    "category": {
@@ -17377,7 +17553,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-mcp-tool-annotations": {
    "category": {
@@ -17494,7 +17671,8 @@
     "recorded": "2026-12-17",
     "caption": "The annotations a live server declares for each tool.",
     "network": false
-   }
+   },
+   "chosen_for": "setting the read-only, destructive and similar hints on MCP tools"
   },
   "local-md-table-format": {
    "category": {
@@ -17605,7 +17783,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's formatter on a ragged table.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-media-qa-gate": {
    "category": {
@@ -17724,7 +17903,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's controls, then its gate on a file that is only silence.",
     "network": false
-   }
+   },
+   "chosen_for": "checking a finished audio or video file before delivery"
   },
   "local-meister": {
    "category": {
@@ -17839,7 +18019,8 @@
     "recorded": "2026-12-17",
     "caption": "A lane check on one record, then the empty project list of a fresh sandbox.",
     "network": false
-   }
+   },
+   "chosen_for": "working on meister as a whole"
   },
   "local-memory-curation": {
    "category": {
@@ -17946,7 +18127,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-mesh-avatar": {
    "category": {
@@ -18049,7 +18231,8 @@
    },
    "demo": {
     "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": "rigging one illustration as a live 2D mesh"
   },
   "local-mesh-trial-repair-qa": {
    "category": {
@@ -18176,7 +18359,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's check on three of its fixtures: sound, defective, and a part that contains itself.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-mhy1-payload-rung": {
    "category": {
@@ -18286,7 +18470,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": "reading miHoYo mhy1 containers"
   },
   "local-midi-generation": {
    "category": {
@@ -18396,7 +18581,8 @@
    },
    "demo": {
     "none": "Its script needs a file that isn't shipped with the skill or installed on the recording machine."
-   }
+   },
+   "chosen_for": ""
   },
   "local-mocap-pipeline": {
    "category": {
@@ -18497,7 +18683,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-modder-recon": {
    "category": {
@@ -18611,7 +18798,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": ""
   },
   "local-model-gate": {
    "category": {
@@ -18731,7 +18919,8 @@
     "recorded": "2026-12-17",
     "caption": "The gate on a pickle file that would run code when loaded.",
     "network": false
-   }
+   },
+   "chosen_for": "scanning a model file that is not GGUF before first load"
   },
   "local-model-route-ladder": {
    "category": {
@@ -18835,7 +19024,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "reaching one exact pinned model, or reporting that it was not served"
   },
   "local-moonwalk-debug": {
    "category": {
@@ -18954,7 +19144,8 @@
    },
    "demo": {
     "none": "It needs a running service, desktop or device that the recording sandbox doesn't have."
-   }
+   },
+   "chosen_for": ""
   },
   "local-motion-design": {
    "category": {
@@ -19054,7 +19245,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-motion-grammar-census": {
    "category": {
@@ -19157,7 +19349,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-motion-library": {
    "category": {
@@ -19281,7 +19474,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's check on its example library, then on a copy with the provenance removed.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-muse-linkedin-learning": {
    "category": {
@@ -19386,7 +19580,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "studying from LinkedIn Learning courses"
   },
   "local-mvmz-decrypt-rung": {
    "category": {
@@ -19498,7 +19693,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": ""
   },
   "local-nanolize-run": {
    "category": {
@@ -19609,7 +19805,8 @@
    },
    "demo": {
     "none": "Its test data isn't shipped with the skill, so its script could not run on real input."
-   }
+   },
+   "chosen_for": ""
   },
   "local-ocean-water": {
    "category": {
@@ -19713,7 +19910,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": "open sea in a 3D scene"
   },
   "local-ontrack-publish": {
    "category": {
@@ -19833,7 +20031,8 @@
    },
    "demo": {
     "none": "Publishes to a live store or registry. Recording it would mean a real release."
-   }
+   },
+   "chosen_for": "releasing the ONTrack app"
   },
   "local-opentoonz-host": {
    "category": {
@@ -19945,7 +20144,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-openverse-sourcing": {
    "category": {
@@ -20062,7 +20262,8 @@
     "recorded": "2026-12-17",
     "caption": "A catalogue search that returns unverified leads. Nothing is downloaded.",
     "network": true
-   }
+   },
+   "chosen_for": "getting openly licensed images or audio through Openverse"
   },
   "local-owner-voice": {
    "category": {
@@ -20181,7 +20382,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's voice check on a throwaway paragraph.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-p3-production": {
    "category": {
@@ -20280,7 +20482,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-paper-cinder-transition": {
    "category": {
@@ -20382,7 +20585,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-particle-dissolve": {
    "category": {
@@ -20484,7 +20688,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-penetration-test-programme": {
    "category": {
@@ -20593,7 +20798,8 @@
    },
    "demo": {
     "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
-   }
+   },
+   "chosen_for": "running a penetration test engagement with a vendor"
   },
   "local-periscope": {
    "category": {
@@ -20710,7 +20916,8 @@
    },
    "demo": {
     "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."
-   }
+   },
+   "chosen_for": ""
   },
   "local-phlow-patterns": {
    "category": {
@@ -20825,7 +21032,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's registry validator.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-pixel-post-chain": {
    "category": {
@@ -20929,7 +21137,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-pixelcore-animation": {
    "category": {
@@ -21032,7 +21241,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-pixelfx": {
    "category": {
@@ -21135,7 +21345,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-poem": {
    "category": {
@@ -21251,7 +21462,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a service built around its OpenAPI description, in poem"
   },
   "local-polar-landscape": {
    "category": {
@@ -21355,7 +21567,8 @@
    },
    "demo": {
     "none": "Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-polyhaven-sourcing": {
    "category": {
@@ -21472,7 +21685,8 @@
     "recorded": "2026-12-17",
     "caption": "A catalogue search that returns leads. Nothing is downloaded.",
     "network": true
-   }
+   },
+   "chosen_for": "getting CC0 textures, HDRIs or models from Poly Haven"
   },
   "local-pose-grid-builder": {
    "category": {
@@ -21588,7 +21802,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's fixture frames turned into one measured pose grid.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-postgres-operations": {
    "category": {
@@ -21735,7 +21950,8 @@
     "recorded": "2026-12-17",
     "caption": "The restore drill on a throwaway server: back up, lose three quarters of a table, and get it back.",
     "network": false
-   }
+   },
+   "chosen_for": "running PostgreSQL: restore drills and live schema changes"
   },
   "local-pratique": {
    "category": {
@@ -21845,7 +22061,8 @@
    },
    "demo": {
     "none": "Its server gave no output in the recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-primo-dispatch": {
    "category": {
@@ -21967,7 +22184,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-public-apis-leads": {
    "category": {
@@ -22087,7 +22305,8 @@
     "recorded": "2026-12-17",
     "caption": "A live lookup that returns unverified leads.",
     "network": true
-   }
+   },
+   "chosen_for": ""
   },
   "local-python-package-release": {
    "category": {
@@ -22226,7 +22445,8 @@
     "recorded": "2026-12-17",
     "caption": "The shipped template built offline and checked, then checked again with a secret slipped in.",
     "network": false
-   }
+   },
+   "chosen_for": "building and checking a Python package before upload"
   },
   "local-python-to-rust-porting": {
    "category": {
@@ -22334,7 +22554,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "porting a Python app to Rust"
   },
   "local-qonfig": {
    "category": {
@@ -22450,7 +22671,8 @@
     "recorded": "2026-12-17",
     "caption": "qonfig's self-test: a plan, an apply and a refused shell step in a throwaway home.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-qxet": {
    "category": {
@@ -22567,7 +22789,8 @@
     "recorded": "2026-12-17",
     "caption": "qxet's self-test on a throwaway store.",
     "network": false
-   }
+   },
+   "chosen_for": "working on or running the qxet store itself"
   },
   "local-ratatui": {
    "category": {
@@ -22690,7 +22913,8 @@
     "recorded": "2026-12-17",
     "caption": "A frame drawn to ratatui's test backend and printed.",
     "network": false
-   }
+   },
+   "chosen_for": "a terminal user interface"
   },
   "local-re-cleanroom": {
    "category": {
@@ -22794,7 +23018,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": "splitting a rebuild between a writer who sees the source and a builder who does not"
   },
   "local-re-evidence-labels": {
    "category": {
@@ -22898,7 +23123,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "marking how each reverse-engineering claim is known"
   },
   "local-re-pipeline": {
    "category": {
@@ -23010,7 +23236,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": "running a studied game from intake to finished rebuild"
   },
   "local-re-verify-tiers": {
    "category": {
@@ -23110,7 +23337,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": "proving a rebuild behaves like the original"
   },
   "local-readme-media-refresh": {
    "category": {
@@ -23220,7 +23448,8 @@
    },
    "demo": {
     "none": "Its result is generated media. Nothing was generated for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-readonly-db-role": {
    "category": {
@@ -23333,7 +23562,8 @@
    },
    "demo": {
     "none": "Its check runs against a live database, which the recording sandbox doesn't have."
-   }
+   },
+   "chosen_for": "giving an agent a read-only database login"
   },
   "local-receiving-code-review": {
    "category": {
@@ -23440,7 +23670,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-relm4": {
    "category": {
@@ -23556,7 +23787,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a native GTK4 desktop app"
   },
   "local-repo-standard": {
    "category": {
@@ -23658,7 +23890,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-review-ui-motion": {
    "category": {
@@ -23769,7 +24002,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "approving or blocking one change to an app's motion"
   },
   "local-rocket": {
    "category": {
@@ -23885,7 +24119,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a quick service on Rocket's macro routes and guards"
   },
   "local-rose": {
    "category": {
@@ -23995,7 +24230,8 @@
    },
    "demo": {
     "none": "It needs a running service, desktop or device that the recording sandbox doesn't have."
-   }
+   },
+   "chosen_for": "running the rose agent server"
   },
   "local-rose-nvim": {
    "category": {
@@ -24104,7 +24340,8 @@
    },
    "demo": {
     "none": "Needs Neovim with this configuration loaded, which the recording sandbox does not have."
-   }
+   },
+   "chosen_for": "working on the rose.nvim editor plugin"
   },
   "local-rotoscope-route": {
    "category": {
@@ -24207,7 +24444,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-router-fingerprint": {
    "category": {
@@ -24320,7 +24558,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's script drafting a project fingerprint from a small source tree.",
     "network": false
-   }
+   },
+   "chosen_for": "narrowing the skill list to what one project can use"
   },
   "local-rtic": {
    "category": {
@@ -24440,7 +24679,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "interrupt-driven firmware on RTIC"
   },
   "local-rust-outbound-http": {
    "category": {
@@ -24583,7 +24823,8 @@
     "recorded": "2026-12-17",
     "caption": "The shipped crate's tests, run against a local server that misbehaves in a different way each time.",
     "network": false
-   }
+   },
+   "chosen_for": "Rust code that calls someone else's HTTP server"
   },
   "local-rust-public-api": {
    "category": {
@@ -24733,7 +24974,8 @@
     "recorded": "2026-12-17",
     "caption": "The probe compiling one user's code against two versions of a library, first a breaking change, then a safe one.",
     "network": false
-   }
+   },
+   "chosen_for": "whether a change to a Rust library breaks its users"
   },
   "local-salvo": {
    "category": {
@@ -24849,7 +25091,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a service on salvo's router tree and depot middleware"
   },
   "local-sam3rs": {
    "category": {
@@ -24961,7 +25204,8 @@
    },
    "demo": {
     "none": "The tool it describes is retired."
-   }
+   },
+   "chosen_for": ""
   },
   "local-scan-wrap": {
    "category": {
@@ -25076,7 +25320,8 @@
    },
    "demo": {
     "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."
-   }
+   },
+   "chosen_for": "turning photos of a subject into a clean mesh"
   },
   "local-scenario-animation-workflows": {
    "category": {
@@ -25181,7 +25426,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-screen-contract": {
    "category": {
@@ -25286,7 +25532,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "agreeing one screen's regions and states before building it"
   },
   "local-sculpt-first": {
    "category": {
@@ -25392,7 +25639,8 @@
    },
    "demo": {
     "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-seahawk": {
    "category": {
@@ -25504,7 +25752,8 @@
    },
    "demo": {
     "none": "It needs a running service, desktop or device that the recording sandbox doesn't have."
-   }
+   },
+   "chosen_for": "driving the Unreal editor and other programs through the seahawk broker"
   },
   "local-section-tour-animation": {
    "category": {
@@ -25610,7 +25859,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-sector-overlays": {
    "category": {
@@ -25713,7 +25963,8 @@
    },
    "demo": {
     "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
-   }
+   },
+   "chosen_for": "US state health, privacy and sector laws on top of HIPAA"
   },
   "local-secure-cargo-manifest": {
    "category": {
@@ -25881,7 +26132,8 @@
     "recorded": "2026-12-17",
     "caption": "A small project brought to the standard: the checker names the gaps, the templates close them, and Cargo confirms the result.",
     "network": false
-   }
+   },
+   "chosen_for": "the safety and build settings in a Rust project's Cargo.toml"
   },
   "local-semantic-search": {
    "category": {
@@ -25997,7 +26249,8 @@
    },
    "demo": {
     "none": "Its script needs a file that isn't shipped with the skill or installed on the recording machine."
-   }
+   },
+   "chosen_for": "finding a skill by meaning when the words differ"
   },
   "local-serve-preflight": {
    "category": {
@@ -26117,7 +26370,8 @@
    },
    "demo": {
     "none": "Needs a GPU model run, and none was made for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-sf-code-analyzer": {
    "category": {
@@ -26236,7 +26490,8 @@
    },
    "demo": {
     "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
-   }
+   },
+   "chosen_for": "scanning Salesforce code and fixing what the scan finds"
   },
   "local-sf-mcp": {
    "category": {
@@ -26345,7 +26600,8 @@
    },
    "demo": {
     "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
-   }
+   },
+   "chosen_for": "editing or wiring the Neovim client for Salesforce's hosted MCP servers"
   },
   "local-sf-org-workflows": {
    "category": {
@@ -26466,7 +26722,8 @@
    },
    "demo": {
     "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
-   }
+   },
+   "chosen_for": "deploying, testing and querying a Salesforce org from the terminal"
   },
   "local-signal-from-expert": {
    "category": {
@@ -26574,7 +26831,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-signet": {
    "category": {
@@ -26686,7 +26944,8 @@
    },
    "demo": {
     "none": "It needs a running service, desktop or device that the recording sandbox doesn't have."
-   }
+   },
+   "chosen_for": ""
   },
   "local-skill-content-audit": {
    "category": {
@@ -26808,7 +27067,8 @@
     "recorded": "2026-12-17",
     "caption": "The scan finding a hidden order in a made-up skill, then refusing to record it as clean.",
     "network": false
-   }
+   },
+   "chosen_for": "auditing a third-party skill for hidden or hostile content"
   },
   "local-skill-creator": {
    "category": {
@@ -26919,7 +27179,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "drafting or sharpening a skill file in a Neovim workflow"
   },
   "local-skill-search": {
    "category": {
@@ -27048,7 +27309,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's search over its own shipped catalogue, SFW scope only.",
     "network": false
-   }
+   },
+   "chosen_for": "getting candidate skills for a task from the catalogue"
   },
   "local-skill-trust": {
    "category": {
@@ -27153,7 +27415,8 @@
    },
    "demo": {
     "none": "Its script needs a file that isn't shipped with the skill or installed on the recording machine."
-   }
+   },
+   "chosen_for": "evidence of how well a skill has worked so far"
   },
   "local-slint": {
    "category": {
@@ -27269,7 +27532,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "building a Slint app"
   },
   "local-slipway": {
    "category": {
@@ -27380,7 +27644,8 @@
    },
    "demo": {
     "none": "Publishes to a live store or registry. Recording it would mean a real release."
-   }
+   },
+   "chosen_for": ""
   },
   "local-source-mdl-rung": {
    "category": {
@@ -27493,7 +27758,8 @@
    },
    "demo": {
     "none": "Works on a game's own files, which can't be republished."
-   }
+   },
+   "chosen_for": ""
   },
   "local-spina": {
    "category": {
@@ -27611,7 +27877,8 @@
     "recorded": "2026-12-17",
     "caption": "spina's positive controls on skeletons it builds itself.",
     "network": false
-   }
+   },
+   "chosen_for": "running or checking the installed spina tool as a whole"
   },
   "local-spring-gesture-physics": {
    "category": {
@@ -27714,7 +27981,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-springs-authoring": {
    "category": {
@@ -27826,7 +28094,8 @@
    },
    "demo": {
     "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-sprite-acting": {
    "category": {
@@ -27928,7 +28197,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": "directing how a sprite performs"
   },
   "local-strict-clippy-burndown": {
    "category": {
@@ -28057,7 +28327,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's reducer on a short clippy dump.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-studio-brainstorm": {
    "category": {
@@ -28164,7 +28435,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "settling a game's concept and pillars"
   },
   "local-studio-create-epics": {
    "category": {
@@ -28268,7 +28540,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "splitting an approved game design into epics"
   },
   "local-studio-create-stories": {
    "category": {
@@ -28372,7 +28645,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "splitting one epic into stories"
   },
   "local-studio-design-system": {
    "category": {
@@ -28478,7 +28752,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "writing the design document for one game system"
   },
   "local-studio-dev-story": {
    "category": {
@@ -28585,7 +28860,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "doing the work of one ready story"
   },
   "local-studio-gate-check": {
    "category": {
@@ -28689,7 +28965,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "running one named studio gate"
   },
   "local-studio-playtest-report": {
    "category": {
@@ -28793,7 +29070,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-studio-start": {
    "category": {
@@ -28899,7 +29177,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-studio-story-done": {
    "category": {
@@ -29005,7 +29284,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "closing a finished story"
   },
   "local-style-recipes": {
    "category": {
@@ -29119,7 +29399,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's lookup tool.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-sycamore": {
    "category": {
@@ -29235,7 +29516,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a fine-grained reactive browser frontend in Sycamore"
   },
   "local-tackle": {
    "category": {
@@ -29343,7 +29625,8 @@
    },
    "demo": {
     "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tauri": {
    "category": {
@@ -29459,7 +29742,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a web frontend shipped inside a desktop window"
   },
   "local-teach": {
    "category": {
@@ -29565,7 +29849,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "being taught a topic with no course behind it"
   },
   "local-theodolite": {
    "category": {
@@ -29678,7 +29963,8 @@
    },
    "demo": {
     "none": "It needs a running service, desktop or device that the recording sandbox doesn't have."
-   }
+   },
+   "chosen_for": ""
   },
   "local-threejs-game-pack": {
    "category": {
@@ -29779,7 +30065,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-apex": {
    "category": {
@@ -29898,7 +30185,8 @@
    },
    "demo": {
     "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
-   }
+   },
+   "chosen_for": "the style guide for Apex code"
   },
   "local-tiger-style-aseprite": {
    "category": {
@@ -30021,7 +30309,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": "the style guide for Aseprite scripts"
   },
   "local-tiger-style-astro": {
    "category": {
@@ -30127,7 +30416,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-awk": {
    "category": {
@@ -30241,7 +30531,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-bash": {
    "category": {
@@ -30367,7 +30658,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-blender": {
    "category": {
@@ -30492,7 +30784,8 @@
     "recorded": "2026-12-17",
     "caption": "Blender in background mode building a small scene from a script, with the checks inside the script.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for Blender Python code"
   },
   "local-tiger-style-c": {
    "category": {
@@ -30607,7 +30900,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for C"
   },
   "local-tiger-style-cmake": {
    "category": {
@@ -30725,7 +31019,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-cpp": {
    "category": {
@@ -30840,7 +31135,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for C++"
   },
   "local-tiger-style-csharp": {
    "category": {
@@ -30948,7 +31244,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-css": {
    "category": {
@@ -31062,7 +31359,8 @@
     "recorded": "2026-12-17",
     "caption": "stylelint on a small sample. The formatter this guide names is not installed here.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-cuda": {
    "category": {
@@ -31180,7 +31478,8 @@
     "recorded": "2026-12-17",
     "caption": "nvcc compiling a small kernel with warnings as errors. Nothing runs on a GPU.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for CUDA kernels"
   },
   "local-tiger-style-d": {
    "category": {
@@ -31298,7 +31597,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-dockerfile": {
    "category": {
@@ -31423,7 +31723,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-elixir": {
    "category": {
@@ -31536,7 +31837,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-ffmpeg": {
    "category": {
@@ -31659,7 +31961,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's delivery check on a generated clip: the wrong shape and no audio track, so it refuses.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-fish": {
    "category": {
@@ -31772,7 +32075,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-gdscript": {
    "category": {
@@ -31888,7 +32192,8 @@
     "recorded": "2026-12-17",
     "caption": "Godot's own parser checking a script headless, before and after a typed fix.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for the GDScript language"
   },
   "local-tiger-style-glsl": {
    "category": {
@@ -32004,7 +32309,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for GLSL shaders"
   },
   "local-tiger-style-go": {
    "category": {
@@ -32120,7 +32426,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-godot": {
    "category": {
@@ -32240,7 +32547,8 @@
     "recorded": "2026-12-17",
     "caption": "A Godot project opened headless and its scene tree asserted from a script.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for Godot projects and scenes"
   },
   "local-tiger-style-graphql": {
    "category": {
@@ -32353,7 +32661,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-groovy": {
    "category": {
@@ -32467,7 +32776,8 @@
     "recorded": "2026-12-17",
     "caption": "A small Groovy script run with its contract violated, then met. No formatter is configured for this guide.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-hcl": {
    "category": {
@@ -32589,7 +32899,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for HCL files in general"
   },
   "local-tiger-style-hlsl": {
    "category": {
@@ -32710,7 +33021,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for HLSL shaders"
   },
   "local-tiger-style-html": {
    "category": {
@@ -32833,7 +33145,8 @@
     "recorded": "2026-12-17",
     "caption": "HTML Tidy on a small sample. The tool this guide names, superhtml, is not installed here.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-java": {
    "category": {
@@ -32947,7 +33260,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-json": {
    "category": {
@@ -33068,7 +33382,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for JSON"
   },
   "local-tiger-style-julia": {
    "category": {
@@ -33181,7 +33496,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-just": {
    "category": {
@@ -33289,7 +33605,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-kotlin": {
    "category": {
@@ -33402,7 +33719,8 @@
     "recorded": "2026-12-17",
     "caption": "ktlint on a small sample file, before and after its own fix.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-lua": {
    "category": {
@@ -33519,7 +33837,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for Lua"
   },
   "local-tiger-style-maintenance": {
    "category": {
@@ -33633,7 +33952,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-mcp": {
    "category": {
@@ -33750,7 +34070,8 @@
     "recorded": "2026-12-17",
     "caption": "One raw MCP request each way: discovery, then a refusal that names its code, against a live server.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for MCP server code"
   },
   "local-tiger-style-mdx": {
    "category": {
@@ -33857,7 +34178,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-mojo": {
    "category": {
@@ -33968,7 +34290,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": "the style guide for Mojo"
   },
   "local-tiger-style-nginx": {
    "category": {
@@ -34076,7 +34399,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-nix": {
    "category": {
@@ -34202,7 +34526,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-odin": {
    "category": {
@@ -34307,7 +34632,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-opengl": {
    "category": {
@@ -34426,7 +34752,8 @@
     "recorded": "2026-12-17",
     "caption": "The shader half of the gate: an OpenGL 4.6 vertex shader validated before and after a fix.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for code that calls OpenGL"
   },
   "local-tiger-style-php": {
    "category": {
@@ -34548,7 +34875,8 @@
     "recorded": "2026-12-17",
     "caption": "PHP's own linter and strict types on a small sample. The formatter this guide names is not installed here.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-powershell": {
    "category": {
@@ -34657,7 +34985,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-proto": {
    "category": {
@@ -34770,7 +35099,8 @@
     "recorded": "2026-12-17",
     "caption": "protoc on a small schema, before and after a fix. The formatter this guide names is not installed here.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-python": {
    "category": {
@@ -34887,7 +35217,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for Python"
   },
   "local-tiger-style-r": {
    "category": {
@@ -34993,7 +35324,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-rego": {
    "category": {
@@ -35106,7 +35438,8 @@
     "recorded": "2026-12-17",
     "caption": "regal linting a small policy. opa, the formatter this guide names, is not installed here.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-ron": {
    "category": {
@@ -35214,7 +35547,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": "the style guide for RON"
   },
   "local-tiger-style-ruby": {
    "category": {
@@ -35328,7 +35662,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-rust": {
    "category": {
@@ -35449,7 +35784,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for Rust"
   },
   "local-tiger-style-scala": {
    "category": {
@@ -35558,7 +35894,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-slang": {
    "category": {
@@ -35664,7 +36001,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-slint": {
    "category": {
@@ -35774,7 +36112,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": "the style guide for Slint markup"
   },
   "local-tiger-style-soql": {
    "category": {
@@ -35893,7 +36232,8 @@
    },
    "demo": {
     "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
-   }
+   },
+   "chosen_for": "the style guide for SOQL queries"
   },
   "local-tiger-style-spirv": {
    "category": {
@@ -36012,7 +36352,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for SPIR-V modules"
   },
   "local-tiger-style-sql": {
    "category": {
@@ -36129,7 +36470,8 @@
     "recorded": "2026-12-17",
     "caption": "sqlfluff, then a real SQLite constraint refusing a bad row. The formatter this guide names is not installed here.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for SQL outside Salesforce"
   },
   "local-tiger-style-starlark": {
    "category": {
@@ -36236,7 +36578,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-swift": {
    "category": {
@@ -36350,7 +36693,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-systemd": {
    "category": {
@@ -36464,7 +36808,8 @@
    },
    "demo": {
     "none": "Changes the machine it runs on, so it was not run for a recording."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-terraform": {
    "category": {
@@ -36584,7 +36929,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for Terraform configurations"
   },
   "local-tiger-style-toml": {
    "category": {
@@ -36696,7 +37042,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for TOML"
   },
   "local-tiger-style-triton": {
    "category": {
@@ -36816,7 +37163,8 @@
     "recorded": "2026-12-17",
     "caption": "The host-side half of the gate: ruff on the Python around a kernel. Nothing is compiled or run on a GPU.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for Triton kernels"
   },
   "local-tiger-style-typescript": {
    "category": {
@@ -36931,7 +37279,8 @@
     "recorded": "2026-12-17",
     "caption": "The TypeScript compiler in strict mode. The formatter this guide names is not installed here.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-typst": {
    "category": {
@@ -37045,7 +37394,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-unity": {
    "category": {
@@ -37167,7 +37517,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-unreal": {
    "category": {
@@ -37290,7 +37641,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": "the style guide for Unreal C++"
   },
   "local-tiger-style-verse": {
    "category": {
@@ -37393,7 +37745,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-vim": {
    "category": {
@@ -37508,7 +37861,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for Vimscript"
   },
   "local-tiger-style-vimdoc": {
    "category": {
@@ -37623,7 +37977,8 @@
     "recorded": "2026-12-17",
     "caption": "Vim building a help index from a small page, and refusing a duplicate tag.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for Vim help files"
   },
   "local-tiger-style-visualforce": {
    "category": {
@@ -37735,7 +38090,8 @@
    },
    "demo": {
     "none": "Needs a Salesforce org and a signed-in account. None was used for this page."
-   }
+   },
+   "chosen_for": "the style guide for Visualforce pages"
   },
   "local-tiger-style-voxel": {
    "category": {
@@ -37838,7 +38194,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-tiger-style-vulkan": {
    "category": {
@@ -37949,7 +38306,8 @@
     "recorded": "2026-12-17",
     "caption": "The shader half of the gate: compile for a Vulkan 1.3 target, then validate the SPIR-V.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for code that calls Vulkan"
   },
   "local-tiger-style-wgsl": {
    "category": {
@@ -38062,7 +38420,8 @@
    },
    "demo": {
     "none": "Its compiler, formatter or runtime isn't available in the offline recording sandbox."
-   }
+   },
+   "chosen_for": "the style guide for WGSL shaders"
   },
   "local-tiger-style-yaml": {
    "category": {
@@ -38183,7 +38542,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for YAML"
   },
   "local-tiger-style-zig": {
    "category": {
@@ -38304,7 +38664,8 @@
     "recorded": "2026-12-17",
     "caption": "The toolchain gate this guide names, run on a small sample file. The writing an agent does under the guide is not shown.",
     "network": false
-   }
+   },
+   "chosen_for": "the style guide for Zig"
   },
   "local-timeline-semantics": {
    "category": {
@@ -38407,7 +38768,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-topology-scan": {
    "category": {
@@ -38511,7 +38873,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": "a visual effect where a scan sweeps over a mesh"
   },
   "local-twilight": {
    "category": {
@@ -38621,7 +38984,8 @@
    },
    "demo": {
     "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."
-   }
+   },
+   "chosen_for": ""
   },
   "local-underwater-god-rays": {
    "category": {
@@ -38725,7 +39089,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-uniffi": {
    "category": {
@@ -38839,7 +39204,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": ""
   },
   "local-unifi-site-networks": {
    "category": {
@@ -38948,7 +39314,8 @@
    },
    "demo": {
     "none": "Needs the organisation's own tenant, network or records, which can't be shown publicly."
-   }
+   },
+   "chosen_for": ""
   },
   "local-usability-audit": {
    "category": {
@@ -39053,7 +39420,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "rating usability and accessibility problems"
   },
   "local-verified-move": {
    "category": {
@@ -39169,7 +39537,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-verify-current-state": {
    "category": {
@@ -39275,7 +39644,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-versemend": {
    "category": {
@@ -39387,7 +39757,8 @@
    },
    "demo": {
     "none": "Works inside one game's private project, which isn't shown here."
-   }
+   },
+   "chosen_for": ""
   },
   "local-vfx-fire": {
    "category": {
@@ -39487,7 +39858,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-vfx-ice": {
    "category": {
@@ -39588,7 +39960,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": "frost, ice spikes and shattering in 3D effects"
   },
   "local-vfx-lightning": {
    "category": {
@@ -39688,7 +40061,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": ""
   },
   "local-vfx-water-crystal": {
    "category": {
@@ -39788,7 +40162,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": "water orbs, streams and crystals in 3D effects"
   },
   "local-video-census": {
    "category": {
@@ -39905,7 +40280,8 @@
     "recorded": "2026-12-17",
     "caption": "The skill's controls, then a census of the clip that holds its frames.",
     "network": false
-   }
+   },
+   "chosen_for": "counting shots, cuts and cadence in a source video"
   },
   "local-video-corpus-acquisition": {
    "category": {
@@ -40010,7 +40386,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-video-reference-performance-transfer": {
    "category": {
@@ -40134,7 +40511,8 @@
    },
    "demo": {
     "none": "Its script needs a real project, page or photo set to work on, and none was set up for this page."
-   }
+   },
+   "chosen_for": "copying a whole performance from video onto a rig"
   },
   "local-video-to-rig-animation": {
    "category": {
@@ -40240,7 +40618,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": "measuring a reference video, then writing the animation in code"
   },
   "local-voice-debug": {
    "category": {
@@ -40357,7 +40736,8 @@
    },
    "demo": {
     "none": "Its result is generated media. Nothing was generated for this page."
-   }
+   },
+   "chosen_for": "finding what is wrong in a voice feature from its logs"
   },
   "local-voice-features": {
    "category": {
@@ -40472,7 +40852,8 @@
    },
    "demo": {
     "none": "Its result is generated media. Nothing was generated for this page."
-   }
+   },
+   "chosen_for": "adding dictation, read-aloud or voice notes to an app"
   },
   "local-vongola": {
    "category": {
@@ -40580,7 +40961,8 @@
    },
    "demo": {
     "none": "Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result."
-   }
+   },
+   "chosen_for": ""
   },
   "local-wannier": {
    "category": {
@@ -40688,7 +41070,8 @@
    },
    "demo": {
     "none": "Its server gave no output in the recording sandbox."
-   }
+   },
+   "chosen_for": ""
   },
   "local-warp": {
    "category": {
@@ -40806,7 +41189,113 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a small service composed from warp filters"
+  },
+  "local-weather-state-record": {
+   "category": {
+    "primary": "animation-production",
+    "secondary": [],
+    "source": "registry"
+   },
+   "steps": {
+    "kind": "steps",
+    "items": [
+     "One system, parameter state. Rain, storm, and blizzard are parameter positions of a single precipitation system. A second system for any of them is a defect, not an optimisation.",
+     "Deterministic by construction (frozen-spec, D-1397).",
+     "Parameters are data for other surfaces. ambient-life and environments consume the record; they do not fork it.",
+     "Allocate the worst case once. Density is always a draw range over a pre-allocated pool. State changes never allocate.",
+     "Slow variables are state, not effects. Snow pack, ground wetness, and puddle level persist across state changes and decay on their own timers.",
+     "Lightning stays in its OE-1b bounded form (Mechanism 4): slow, smooth-decaying, intensity-capped, widely spaced. No strobing, in any surface, under any state.",
+     "Relight on change, not on frame. The gated-refresh rule (Mechanism 8) is part of the system, not a later optimisation.",
+     "Reduced motion and quiet apply. A global weather-scale factor can still precipitation and ambience without changing the record's named state; the ground-state consequences (wet…"
+    ]
+   },
+   "audit": {
+    "format": {
+     "status": "well-formed",
+     "issues": []
+    },
+    "format_checked": "2026-12-17",
+    "skill_md_sha256": "4be4decd7fc27d7534959d7c710cda53a0aa1c08b263a0a241c6122bc6ae5ef5",
+    "provenance": {
+     "author": "",
+     "upstream": [],
+     "basis": "",
+     "licence": ""
+    },
+    "flags": {
+     "network": {
+      "found": false
+     },
+     "shell": {
+      "found": false
+     },
+     "credentials": {
+      "found": false
+     },
+     "installs": {
+      "found": false
+     }
+    },
+    "adapt": {
+     "verdict": "not-yet",
+     "pass": 7,
+     "fail": 3,
+     "skip": 1,
+     "failed": [
+      "source-named",
+      "links-resolve",
+      "record-reference"
+     ]
+    },
+    "review": null,
+    "status": "unaudited"
+   },
+   "environment": {
+    "flake": true,
+    "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+    "flake_sha256": "10ebcfa8f0e95807b703a505d0c2f0104a6155c470ce216dc68a78b7ae5cb824",
+    "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
+    "packages": [],
+    "outside": {},
+    "flake_check": true,
+    "tools_resolve": true,
+    "demo": "none named",
+    "state": "verified",
+    "checked": "2026-12-17",
+    "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
+    "rows": [
+     [
+      "Nix flake",
+      "Yes"
+     ],
+     [
+      "nixpkgs revision",
+      "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
+     ],
+     [
+      "Lock file",
+      "Committed, on the registry's shared revision"
+     ],
+     [
+      "Provides",
+      "No runtime dependencies"
+     ],
+     [
+      "Enter it",
+      "nix develop, in the skill's folder"
+     ],
+     [
+      "Checked",
+      "Verified 2026-12-17"
+     ]
+    ]
+   },
+   "demo": {
+    "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
+   },
+   "chosen_for": "defining the weather state record and its transitions before any effect is built"
   },
   "local-weather-system": {
    "category": {
@@ -40910,111 +41399,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
-  },
-  "local-weather-systems": {
-   "category": {
-    "primary": "animation-production",
-    "secondary": [],
-    "source": "registry"
    },
-   "steps": {
-    "kind": "steps",
-    "items": [
-     "One system, parameter state. Rain, storm, and blizzard are parameter positions of a single precipitation system. A second system for any of them is a defect, not an optimisation.",
-     "Deterministic by construction (frozen-spec, D-1397).",
-     "Parameters are data for other surfaces. ambient-life and environments consume the record; they do not fork it.",
-     "Allocate the worst case once. Density is always a draw range over a pre-allocated pool. State changes never allocate.",
-     "Slow variables are state, not effects. Snow pack, ground wetness, and puddle level persist across state changes and decay on their own timers.",
-     "Lightning stays in its OE-1b bounded form (Mechanism 4): slow, smooth-decaying, intensity-capped, widely spaced. No strobing, in any surface, under any state.",
-     "Relight on change, not on frame. The gated-refresh rule (Mechanism 8) is part of the system, not a later optimisation.",
-     "Reduced motion and quiet apply. A global weather-scale factor can still precipitation and ambience without changing the record's named state; the ground-state consequences (wet…"
-    ]
-   },
-   "audit": {
-    "format": {
-     "status": "well-formed",
-     "issues": []
-    },
-    "format_checked": "2026-12-17",
-    "skill_md_sha256": "4be4decd7fc27d7534959d7c710cda53a0aa1c08b263a0a241c6122bc6ae5ef5",
-    "provenance": {
-     "author": "",
-     "upstream": [],
-     "basis": "",
-     "licence": ""
-    },
-    "flags": {
-     "network": {
-      "found": false
-     },
-     "shell": {
-      "found": false
-     },
-     "credentials": {
-      "found": false
-     },
-     "installs": {
-      "found": false
-     }
-    },
-    "adapt": {
-     "verdict": "not-yet",
-     "pass": 7,
-     "fail": 3,
-     "skip": 1,
-     "failed": [
-      "source-named",
-      "links-resolve",
-      "record-reference"
-     ]
-    },
-    "review": null,
-    "status": "unaudited"
-   },
-   "environment": {
-    "flake": true,
-    "nixpkgs_rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
-    "flake_sha256": "10ebcfa8f0e95807b703a505d0c2f0104a6155c470ce216dc68a78b7ae5cb824",
-    "lock_sha256": "835855bf9ee53c877d8d00a14ad94bb1f1700d80276981fbe3bf46806b066b14",
-    "packages": [],
-    "outside": {},
-    "flake_check": true,
-    "tools_resolve": true,
-    "demo": "none named",
-    "state": "verified",
-    "checked": "2026-12-17",
-    "line": "`nix develop` in the skill's folder; no runtime dependencies; verified",
-    "rows": [
-     [
-      "Nix flake",
-      "Yes"
-     ],
-     [
-      "nixpkgs revision",
-      "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f"
-     ],
-     [
-      "Lock file",
-      "Committed, on the registry's shared revision"
-     ],
-     [
-      "Provides",
-      "No runtime dependencies"
-     ],
-     [
-      "Enter it",
-      "nix develop, in the skill's folder"
-     ],
-     [
-      "Checked",
-      "Verified 2026-12-17"
-     ]
-    ]
-   },
-   "demo": {
-    "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   "chosen_for": "tuning how rain, storm and snow look and sound in one scene"
   },
   "local-weighted-mesh-puppet": {
    "category": {
@@ -41114,7 +41500,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": "a 2D portrait puppet of weighted meshes with swapped face parts"
   },
   "local-wgsl-bevy-shader": {
    "category": {
@@ -41228,7 +41615,8 @@
    },
    "demo": {
     "none": "Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": "building one Bevy shader from source to picture"
   },
   "local-writing-plans": {
    "category": {
@@ -41332,7 +41720,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": ""
   },
   "local-writing-skills": {
    "category": {
@@ -41453,7 +41842,8 @@
     "recorded": "2026-12-17",
     "caption": "The fleet's skill verifier on a skill that is well formed.",
     "network": false
-   }
+   },
+   "chosen_for": "writing an estate skill and proving that it changes behaviour"
   },
   "local-wstg-checklist": {
    "category": {
@@ -41558,7 +41948,8 @@
    },
    "demo": {
     "none": "Its test data isn't shipped with the skill, so its script could not run on real input."
-   }
+   },
+   "chosen_for": "testing this estate's own network services against OWASP WSTG"
   },
   "local-yew": {
    "category": {
@@ -41672,7 +42063,8 @@
    },
    "demo": {
     "none": "The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there."
-   }
+   },
+   "chosen_for": "a browser frontend in Yew function components"
   },
   "love2d-audio": {
    "category": {
@@ -41762,7 +42154,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "sound in a LÖVE game"
   },
   "love2d-basics": {
    "category": {
@@ -41856,7 +42249,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "the LÖVE game loop and project layout"
   },
   "love2d-distribute": {
    "category": {
@@ -41951,7 +42345,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "packaging a LÖVE game for release"
   },
   "love2d-graphics": {
    "category": {
@@ -42041,7 +42436,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "drawing in a LÖVE game"
   },
   "love2d-input": {
    "category": {
@@ -42133,7 +42529,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "keyboard, mouse, touch and gamepad in a LÖVE game"
   },
   "love2d-physics": {
    "category": {
@@ -42225,7 +42622,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "collisions and bodies in a LÖVE game"
   },
   "love2d-platforms": {
    "category": {
@@ -42317,7 +42715,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "platform differences in a LÖVE game"
   },
   "love2d-scaffold": {
    "category": {
@@ -42413,7 +42812,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "starting a new LÖVE project from a template"
   },
   "luarocks": {
    "category": {
@@ -42534,7 +42934,8 @@
    },
    "demo": {
     "none": "Publishes or changes something under a real account, so it was not run for a recording."
-   }
+   },
+   "chosen_for": ""
   },
   "mature-avatar-pipeline": {
    "category": {
@@ -42636,7 +43037,8 @@
    },
    "demo": {
     "none": "Its result is finished art or a rig. Nothing was made with the skill for this page."
-   }
+   },
+   "chosen_for": "making older-looking sprite variants in Aseprite"
   },
   "meister-build-and-gate": {
    "category": {
@@ -42763,7 +43165,8 @@
    },
    "demo": {
     "none": "It builds and tests a large Rust project, which the recording sandbox does not hold."
-   }
+   },
+   "chosen_for": "compiling meister and running its checks"
   },
   "meister-genre-packs": {
    "category": {
@@ -42873,7 +43276,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "choosing or writing a genre pack for a meister project"
   },
   "meister-lane-law": {
    "category": {
@@ -42991,7 +43395,8 @@
     "recorded": "2026-12-17",
     "caption": "One record admitted, one from the wrong lane refused.",
     "network": false
-   }
+   },
+   "chosen_for": "meister's lane stamps and refusals"
   },
   "meister-tool-surface": {
    "category": {
@@ -43107,7 +43512,8 @@
    },
    "demo": {
     "none": "This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made."
-   }
+   },
+   "chosen_for": "adding or changing a meister tool"
   },
   "qxet-integrity": {
    "category": {
@@ -43221,7 +43627,8 @@
     "recorded": "2026-12-17",
     "caption": "A store checked, one chunk damaged by hand, and the damage caught.",
     "network": false
-   }
+   },
+   "chosen_for": "checking a qxet store for damage and clearing unused chunks"
   },
   "qxet-store": {
    "category": {
@@ -43336,7 +43743,8 @@
     "recorded": "2026-12-17",
     "caption": "A file stored, stored again, and listed: the second copy adds nothing.",
     "network": false
-   }
+   },
+   "chosen_for": "putting files into a qxet store and getting them back"
   },
   "rosenpass-pqc-vpn": {
    "category": {
@@ -43443,7 +43851,8 @@
    },
    "demo": {
     "none": "Changes the machine it runs on, so it was not run for a recording."
-   }
+   },
+   "chosen_for": ""
   },
   "spina-census": {
    "category": {
@@ -43560,7 +43969,8 @@
     "recorded": "2026-12-17",
     "caption": "A three-bone skeleton counted and inspected.",
     "network": false
-   }
+   },
+   "chosen_for": "counting and inspecting what a Spine file holds"
   },
   "spina-transcode": {
    "category": {
@@ -43676,7 +44086,8 @@
     "recorded": "2026-12-17",
     "caption": "A skeleton turned into an estate rig and one clip.",
     "network": false
-   }
+   },
+   "chosen_for": "converting a Spine file into rig and clip files"
   },
   "spina-verify": {
    "category": {
@@ -43795,7 +44206,8 @@
     "recorded": "2026-12-17",
     "caption": "A skeleton's animation read two ways and compared.",
     "network": false
-   }
+   },
+   "chosen_for": "checking that a Spine read or conversion is correct"
   },
   "sprite-sheet-animator": {
    "category": {
@@ -43892,7 +44304,8 @@
    },
    "demo": {
     "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-   }
+   },
+   "chosen_for": "making the frames and packing the sprite sheet"
   }
  }
 }

@@ -649,10 +649,13 @@ fn SkillPage(entry: &'static SkillEntry, card: &'static SkillCard, profile: &'st
             </p>
             <p class="page-lede">{card.purpose}</p>
             <StatusLine profile=profile />
+            {(entry.dir_name != entry.name)
+                .then(|| view! { <p>"Also known as " {entry.dir_name} ", the name in its own files."</p> })}
             <h2>"What it does"</h2>
             <p>{entry.description}</p>
             <h2>"When to use it"</h2>
             <p>{card.use_cases}</p>
+            {(!profile.chosen_for.is_empty()).then(|| view! { <p>"Choose it for " {profile.chosen_for} "."</p> })}
             {(!profile.steps.is_empty())
                 .then(|| {
                     let items = profile.steps.iter().map(|s| view! { <li>{*s}</li> }).collect_view();

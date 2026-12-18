@@ -7,7 +7,7 @@
     "source_snapshot_id": "sha256:bcfc05e6c77a40f3bc62220afb014dd733637707fb667bd900bdb4734df32a43"
   },
   "entry": {
-    "name": "local-weather-systems",
+    "name": "local-weather-state-record",
     "dir_name": "local-weather-systems",
     "home": "custom-skills",
     "description": "Treat weather as a deterministic state system, not a pile of effects: a frustum-anchored rain volume, a storm that is the same rain leaned and driven harder, lightning on its own light with thunder scheduled by distance, snow that blows into blizzards and settles into ground cover, wet ground as a ground-state consequence, and seamless looping ambience. Trigger when a scene needs clear, rain, storm, or snow as a named state a viewer or a title can turn — or when weather is being added as separate one-off effects that share nothing.",
@@ -139,7 +139,8 @@
       },
       "demo": {
         "none": "Its result is a finished animation or effect. No piece was made with the skill for this page."
-      }
+      },
+      "chosen_for": "defining the weather state record and its transitions before any effect is built"
     }
   }
 }

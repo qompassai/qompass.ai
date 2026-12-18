@@ -118,3 +118,14 @@ Gates: build passes; unit tests 79 pass and the same 4 fail; Clippy the same 6 e
 414 pages fit a phone; data, pages, `llms.txt` and flakes on disk agree for all 389.
 
 To check: `local-godot-pipeline` names the title it was proven on. Pax should say whether that name belongs on this site.
+
+## Added by instruction set 9, 2026-12-17
+
+Branch `claude/skills-collisions-20261217`, stacked on `claude/skills-flakes-20261217`.
+
+- Two skills have a new registry name: `bloch` is `bloch-codebase-maps`, `local-weather-systems` is `local-weather-state-record`. The old name is on the card and found by search. The skills' own files are unchanged.
+- "Animation grammar" is now "Measured animation rules". Categories say whether they are shared wording or local to this registry.
+- Every `llms.txt` entry with a neighbour says what to choose it for and what it is not for. A new rule says a name found only somewhere else selects nothing here.
+- `scripts/check_collisions.py` stops a regeneration that brings a collision back. A changed `llms.txt` needs `SKILL_REGISTRY_OTHER` set.
+
+Gates: build passes; unit tests 79 pass and the same 4 fail; Clippy the same 6 errors; Playwright 55 pass and the same 5 fail; 414 pages fit a phone; data, pages, `llms.txt` and flakes agree for all 389.

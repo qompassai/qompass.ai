@@ -244,6 +244,7 @@ def main():
     ap.add_argument("--generated-at", default=None,
                     help="pin the snapshot timestamp (UTC, "
                          "YYYY-MM-DDTHH:MM:SSZ); default: now")
+    ap.add_argument("--names", help="registry/skill-names.json")
     ap.add_argument("--carry-from", default=None,
                     help="prior snapshot to carry entries from, for "
                          "homes the census host does not hold")
@@ -374,6 +375,15 @@ def main():
             if e["home"] in args.carry_home and e["name"] not in seen:
                 entries.append({**e, "history": []})
                 carried.append(e["name"])
+        entries.sort(key=lambda e: e["name"])
+
+    # The registry may assign a name of its own (registry/skill-names.json).
+    # dir_name keeps the skill's own name, which stays valid as an alias.
+    if args.names:
+        assigned = json.loads(Path(args.names).read_text())["names"]
+        for e in entries:
+            e["name"] = assigned.get(e["dir_name"], {}).get("canonical", e["dir_name"])
+        carried = [assigned.get(n, {}).get("canonical", n) for n in carried]
         entries.sort(key=lambda e: e["name"])
 
     generated_at = args.generated_at or datetime.now(

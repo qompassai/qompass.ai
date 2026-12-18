@@ -24,7 +24,7 @@
   ],
   [
    "local-ambient-life",
-   "local-weather-systems"
+   "local-weather-state-record"
   ],
   [
    "local-asvs-review",
@@ -461,7 +461,7 @@
   "api-and-interface-design": "designing an API or interface in any language",
   "arch-provision": "setting up a fresh Arch machine from nothing",
   "arch-system-update": "the routine update of an Arch machine that already runs",
-  "bloch": "making a ranked map of one codebase with the bloch CLI",
+  "bloch-codebase-maps": "making a ranked map of one codebase with the bloch CLI",
   "local-actix": "an Actix Web service built on its App and actor model",
   "local-agent-authority-record": "the written record of what an agent may do, and until when",
   "local-agent-file-intake": "taking in whole files from an outside agent",
@@ -496,6 +496,7 @@
   "local-embassy": "async firmware on Embassy",
   "local-engine-capture-traps": "capturing from a Godot or Bevy game",
   "local-entra-identity-baseline": "sign-in policy and privileged access in Entra ID",
+  "local-environments": "painting a layered game background from a locked palette and light",
   "local-face-plausibility-gate": "judging whether an animated face is anatomically possible",
   "local-face-state-measurement": "measuring eyes, mouth and gaze in a generated face",
   "local-fathom": "running fathom as a whole: install, profiles and handshake",
@@ -512,6 +513,7 @@
   "local-gguf-radar": "scanning a GGUF file before first load",
   "local-glsl-studies": "looking up a shader technique in a library of GLSL studies",
   "local-godot-composition": "building entities from single-purpose components",
+  "local-godot-pipeline": "running a Godot game through extraction and the three-target build",
   "local-godot-signal-architecture": "deciding how events and calls travel between systems",
   "local-gpui": "a GPU-drawn desktop tool that also has a terminal face",
   "local-hipaa-risk-assessment": "the HIPAA risk analysis itself",
@@ -642,8 +644,9 @@
   "local-voice-debug": "finding what is wrong in a voice feature from its logs",
   "local-voice-features": "adding dictation, read-aloud or voice notes to an app",
   "local-warp": "a small service composed from warp filters",
-  "local-weather-system": "tuning how rain, storm and snow look and sound (a near-duplicate, adapted from the same source)",
-  "local-weather-systems": "defining the weather state record and its transitions (a near-duplicate, adapted from the same source)",
+  "local-weather-state-record": "defining the weather state record and its transitions before any effect is built",
+  "local-weather-system": "tuning how rain, storm and snow look and sound in one scene",
+  "local-weighted-mesh-puppet": "a 2D portrait puppet of weighted meshes with swapped face parts",
   "local-wgsl-bevy-shader": "building one Bevy shader from source to picture",
   "local-writing-skills": "writing an estate skill and proving that it changes behaviour",
   "local-wstg-checklist": "testing this estate's own network services against OWASP WSTG",
@@ -666,8 +669,7 @@
   "spina-census": "counting and inspecting what a Spine file holds",
   "spina-transcode": "converting a Spine file into rig and clip files",
   "spina-verify": "checking that a Spine read or conversion is correct",
-  "sprite-sheet-animator": "making the frames and packing the sprite sheet",
-  "local-godot-pipeline": "running a Godot game through extraction and the three-target build"
+  "sprite-sheet-animator": "making the frames and packing the sprite sheet"
  },
  "gaps": [
   {
@@ -798,5 +800,29 @@
     "polymarket"
    ]
   }
- ]
+ ],
+ "not_here": {
+  "local-blender-rigify": [
+   "batch-building a cast's rigs from written specs and pinning the finished files"
+  ],
+  "local-environments": [
+   "cutting one finished background plate into parallax layers that match it pixel for pixel"
+  ],
+  "local-face-state-measurement": [
+   "specifying a named expression from an agreed list of face styles"
+  ],
+  "local-re-pipeline": [
+   "porting one of a studio's own games to Rust for Linux and Android",
+   "running one numbered study plan on a tutorial video"
+  ],
+  "local-secure-cargo-manifest": [
+   "applying one studio's own crate lockdown standard"
+  ],
+  "local-voice-features": [
+   "creating one character's voice and having it approved by ear"
+  ],
+  "local-weighted-mesh-puppet": [
+   "short silent puppet loops where every frame is tweened"
+  ]
+ }
 }

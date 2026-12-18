@@ -21,6 +21,7 @@ Cases:
 Run: python3 scripts/test-generate-llms-txt.py  (exit 0 = all pass)
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -57,13 +58,23 @@ def fixture_tree(base):
         base / "src/pages/registry_data.rs",
         'pub const MCP_SERVERS: [McpServer; 1] = [\n    mcp("Test Server", "Does tests.", "a", "b", None),\n];\n',
     )
-    shutil.copy(ROOT / "scripts" / "skill_llms.py", base / "scripts" / "skill_llms.py")
-    entry = {"name": "demo-skill", "description": "A demo skill. Use when a demonstration of the registry is wanted."}
+    for name in ("skill_llms.py", "check_collisions.py"):
+        shutil.copy(ROOT / "scripts" / name, base / "scripts" / name)
+    entry = {"name": "demo-skill", "dir_name": "demo-skill",
+             "description": "A demo skill. Use when a demonstration of the registry is wanted."}
     profile = {"category": {"primary": "demo", "secondary": []}, "audit": {"skill_md_sha256": "ab" * 32},
                "environment": {"line": "jq; verified"}}
     write(base / "registry/skills-snapshot.json", json.dumps({"entries": [entry]}))
     write(base / "registry/skill-profiles.json",
           json.dumps({"categories": {"demo": {"name": "Demo"}}, "profiles": {"demo-skill": profile}}))
+    write(base / "registry/skill-names.json", '{"names": {}}')
+    write(base / "registry/skill-categories.json",
+          json.dumps({"categories": {"demo": {"name": "Demo", "scope": "registry-local"}}}))
+    write(base / "registry/category-near-duplicates.json", '{"rows": []}')
+    # A changed llms.txt is only written after a check against the second registry.
+    for name, data in (("skills-snapshot", {"entries": []}), ("skill-names", {"names": {}}),
+                       ("skill-categories", {"categories": {}}), ("category-near-duplicates", {"rows": []})):
+        write(base / f"second/registry/{name}.json", json.dumps(data))
     write(base / "registry/llms-notes.json", json.dumps({
         "format": "skill-llms-notes/1", "added_pairs": [], "rejected_pairs": [], "scopes": {},
         "gaps": [{"need": "Flying", "evidence": "nothing flies", "absent": ["aeroplane"]}]}))
@@ -92,9 +103,12 @@ def fixture_tree(base):
 
 
 def run_generator(cwd):
+    second = Path(cwd) / "second"  # only the fixture has one; the real file must not change
+    env = {k: v for k, v in os.environ.items() if k != "SKILL_REGISTRY_OTHER"}
     return subprocess.run(
         [sys.executable, "scripts/generate-llms-txt.py"],
         cwd=cwd, capture_output=True, text=True,
+        env={**env, "SKILL_REGISTRY_OTHER": str(second)} if second.is_dir() else env,
     )
 
 

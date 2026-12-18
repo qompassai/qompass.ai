@@ -49,7 +49,7 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 ## Categories
 
 - Agent operations: 14
-- Animation grammar: 6
+- Measured animation rules: 6
 - Animation production: 32
 - Character art and rigging: 12
 - Code frameworks: 26
@@ -81,7 +81,7 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `arch-provision`
 - `arch-system-update`
 - `aur-malware-scan`
-- `bloch`
+- `bloch-codebase-maps`
 - `github-personal`
 - `hyprland-session`
 - `local-acp-diver`
@@ -428,8 +428,8 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-vongola`
 - `local-wannier`
 - `local-warp`
+- `local-weather-state-record`
 - `local-weather-system`
-- `local-weather-systems`
 - `local-weighted-mesh-puppet`
 - `local-wgsl-bevy-shader`
 - `local-writing-plans`
@@ -720,8 +720,8 @@ The format check ran on 2026-12-17. These skills have no recorded review of thei
 - `local-vongola`: Its server starts in the recording sandbox but has nothing there to work on, so a recording would only show an empty result.
 - `local-wannier`: Its server gave no output in the recording sandbox.
 - `local-warp`: The framework's packages aren't in the offline recording sandbox, so a sample project could not be built there.
+- `local-weather-state-record`: Its result is a finished animation or effect. No piece was made with the skill for this page.
 - `local-weather-system`: Its result is a finished animation or effect. No piece was made with the skill for this page.
-- `local-weather-systems`: Its result is a finished animation or effect. No piece was made with the skill for this page.
 - `local-weighted-mesh-puppet`: Its result is a finished animation. No piece was made with the skill for this page.
 - `local-wgsl-bevy-shader`: Its result is a finished 3D scene or mesh. Nothing was made with the skill for this page.
 - `local-writing-plans`: This skill is instructions for an agent and ships nothing that runs by itself. Showing it work needs a recorded agent session, and none has been made.
