@@ -1,0 +1,91 @@
+{
+  "entry": {
+    "architecture": "diffusion transformer (ltxv) with a Gemma-4 12B text encoder",
+    "class": "video-gen",
+    "deployments": [],
+    "display_name": "LTX-2.5 uncensored v1.1 FP8",
+    "evals": [],
+    "family": "ltx",
+    "hf_estate": null,
+    "hf_original": {
+      "repo": "sky2274/LTX-2.5-uncensored-v1.1-FP8",
+      "revision": "b33cf74dc189401f6d0e7f5b892b188968eb5fb0",
+      "url": "https://huggingface.co/sky2274/LTX-2.5-uncensored-v1.1-FP8"
+    },
+    "history": [
+      {
+        "snapshot_date": "2026-12-20",
+        "version": "810bfab15b7493a9f4d21e1ae1855fa26b5a952e951c208b341014cd07a806fc"
+      }
+    ],
+    "id": "MD-0009",
+    "intake": {
+      "date": "2026-12-19",
+      "note": "Model-gate PASS on the set's artefacts with publisher-stated hashes verified (transformer and text-encoder digests on this card match the reconcile's verified prefixes 25a62cfd… / 61e0ada2…)",
+      "record": "hatch ~/workspace/bulk2-share-audit-20261219/MODEL-GATE-RECONCILE.md",
+      "verdict": "PASS"
+    },
+    "licence": "unknown — no licence text of record for this build (the HF repo's cardData records licence: unknown); the estate licence evaluation of the merged build was NOT-CLEARED (LTX-2 Community License chain), and the set is held internal-use-only per the estate trial record",
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "video",
+        "audio"
+      ]
+    },
+    "name": "ltx-2.5-uncensored-v1.1-fp8",
+    "originator": "sky2274 (uncensored build of Lightricks LTX-2.5)",
+    "papers": [],
+    "parameters": {
+      "active_b": null,
+      "total_b": 21.0
+    },
+    "previous_names": [],
+    "quantizations": [
+      {
+        "file": "split/diffusion_models/ltx25_uncensored_v1.1-fp8_scaled.safetensors",
+        "format": "safetensors",
+        "quant": "FP8-scaled",
+        "sha256": "25a62cfdbcf7337c5c610447ce446330d21ccde44c8d31a4ae725bab0a9e9de9",
+        "size_bytes": 21473651432
+      },
+      {
+        "file": "split/text_encoders/gemma4_12b_ltx25_uncensored-int8.safetensors",
+        "format": "safetensors",
+        "quant": "INT8 (text encoder)",
+        "sha256": "61e0ada28e8e016e5c5bbd7a830b0c4ed4a574a203e0d7d347db6474b77d00c9",
+        "size_bytes": 13157517698
+      }
+    ],
+    "resolution": {
+      "name": "ltx-2.5-uncensored-v1.1-fp8",
+      "source": {
+        "files": [
+          {
+            "path": "split/diffusion_models/ltx25_uncensored_v1.1-fp8_scaled.safetensors",
+            "sha256": "25a62cfdbcf7337c5c610447ce446330d21ccde44c8d31a4ae725bab0a9e9de9",
+            "size_bytes": 21473651432
+          },
+          {
+            "path": "split/text_encoders/gemma4_12b_ltx25_uncensored-int8.safetensors",
+            "sha256": "61e0ada28e8e016e5c5bbd7a830b0c4ed4a574a203e0d7d347db6474b77d00c9",
+            "size_bytes": 13157517698
+          }
+        ],
+        "kind": "original",
+        "repo": "sky2274/LTX-2.5-uncensored-v1.1-FP8",
+        "revision": "b33cf74dc189401f6d0e7f5b892b188968eb5fb0"
+      }
+    }
+  },
+  "format": "qompass-model-index/1",
+  "snapshot": {
+    "census_tool": "generate-model-registry.py",
+    "generated_at": "2026-12-20",
+    "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
+    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+  }
+}

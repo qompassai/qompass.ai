@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "architecture": "dense (MistralForCausalLM)",
+    "class": "llm-code",
+    "context_length": 393216,
+    "deployments": [
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "hf-devstral-24b-tools"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "hf-devstral-24b-tools-128kprobe"
+      },
+      {
+        "consumer": "phlow roles-wired.toml",
+        "role": "coder (previous, superseded 2026-11-28)",
+        "rose_name": "hf-devstral-24b-tools-64k"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "opal"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "pg-slipway-engineer"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "pg-tackle-worker"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "pg-tackle-worker-slim"
+      }
+    ],
+    "display_name": "Devstral Small 2505",
+    "evals": [],
+    "family": "devstral",
+    "hf_estate": null,
+    "hf_original": {
+      "repo": "mistralai/Devstral-Small-2505",
+      "revision": "c2a9d81a2989af566682b4cecc828c84556076c5",
+      "url": "https://huggingface.co/mistralai/Devstral-Small-2505"
+    },
+    "history": [
+      {
+        "snapshot_date": "2026-12-20",
+        "version": "bec6b5ff4008ba828eaf1617ddf889f13828140c69892302056dc8bdd8209ae4"
+      }
+    ],
+    "id": "MD-0003",
+    "licence": "Apache-2.0",
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "name": "devstral-24b",
+    "originator": "Mistral AI",
+    "papers": [],
+    "parameters": {
+      "active_b": null,
+      "total_b": 23.57
+    },
+    "previous_names": [],
+    "quantizations": [
+      {
+        "file": "devstral-24b-q4_k_m.gguf",
+        "format": "gguf",
+        "quant": "Q4_K_M",
+        "sha256": "70b0e4b4747c21ac2132936febcac3256986fee6cc63fa4ba4b9c28f3e0e849c",
+        "size_bytes": 14333919136
+      }
+    ],
+    "resolution": {
+      "name": "devstral-24b",
+      "source": {
+        "files": [
+          {
+            "path": "devstral-24b-q4_k_m.gguf",
+            "sha256": "70b0e4b4747c21ac2132936febcac3256986fee6cc63fa4ba4b9c28f3e0e849c",
+            "size_bytes": 14333919136
+          }
+        ],
+        "kind": "original",
+        "repo": "mistralai/Devstral-Small-2505",
+        "revision": "c2a9d81a2989af566682b4cecc828c84556076c5"
+      }
+    }
+  },
+  "format": "qompass-model-index/1",
+  "snapshot": {
+    "census_tool": "generate-model-registry.py",
+    "generated_at": "2026-12-20",
+    "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
+    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+  }
+}

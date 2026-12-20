@@ -1,0 +1,78 @@
+{
+  "entry": {
+    "architecture": "dense (Qwen2ForCausalLM)",
+    "class": "llm-code",
+    "context_length": 32768,
+    "deployments": [
+      {
+        "consumer": "phlow roles-wired.toml",
+        "role": "fallback/default ([ollama] model)",
+        "rose_name": "qwen2.5-coder:7b"
+      }
+    ],
+    "display_name": "Qwen2.5-Coder-7B-Instruct",
+    "evals": [],
+    "family": "qwen2.5-coder",
+    "hf_estate": null,
+    "hf_original": {
+      "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct"
+    },
+    "history": [
+      {
+        "snapshot_date": "2026-12-20",
+        "version": "ac60cb0348461bf036c0b515d6b7d5ec37f67f9ca7b42000f166f0b98581882d"
+      }
+    ],
+    "id": "MD-0007",
+    "licence": "Apache-2.0",
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "name": "qwen2.5-coder",
+    "originator": "Qwen (Alibaba)",
+    "papers": [],
+    "parameters": {
+      "active_b": null,
+      "total_b": 7.62
+    },
+    "previous_names": [],
+    "quantizations": [
+      {
+        "file": "rose store blob (upstream-pulled registration; source filename not recorded in census)",
+        "format": "gguf",
+        "quant": "Q4_K_M",
+        "sha256": "60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+        "size_bytes": 4683074048
+      }
+    ],
+    "resolution": {
+      "name": "qwen2.5-coder",
+      "source": {
+        "files": [
+          {
+            "path": "rose store blob (upstream-pulled registration; source filename not recorded in census)",
+            "sha256": "60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+            "size_bytes": 4683074048
+          }
+        ],
+        "kind": "original",
+        "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242"
+      }
+    }
+  },
+  "format": "qompass-model-index/1",
+  "snapshot": {
+    "census_tool": "generate-model-registry.py",
+    "generated_at": "2026-12-20",
+    "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
+    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+  }
+}

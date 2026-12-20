@@ -5353,3 +5353,29 @@ a.ts-chapter:focus-visible {
     animation: none !important;
   }
 }
+
+/* Model Registry (DESIGN §2.5): provenance is part of the number —
+   publisher-stated and estate-run scores never render in the same
+   visual weight, and UNTESTED is a state, not a blank. */
+.model-prov {
+    display: inline-block;
+    padding: 0.05em 0.5em;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 600;
+    border: 1px solid currentColor;
+}
+.model-prov-estate {
+    background: var(--accent, #1a7f37);
+    color: #fff;
+    border-color: transparent;
+}
+.model-prov-publisher {
+    background: transparent;
+    color: var(--muted, #666);
+    border-style: dashed;
+}
+.model-untested {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}

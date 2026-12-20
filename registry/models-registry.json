@@ -1,0 +1,689 @@
+{
+  "format": "qompass-model-index/1",
+  "models": {
+    "deepfilternet3": {
+      "architecture": "ERB-band gain stage + deep-filtering stage over a 48 kHz STFT (fft 960, hop 480, 32 ERB bands, 96 DF bins, DF order 5, lookahead 2), GRU bottleneck",
+      "class": "speech-enhancement",
+      "deployments": [],
+      "display_name": "DeepFilterNet3",
+      "evals": [
+        {
+          "conditions": "78 items, 596.8 s, 48 kHz, seed 20261219: 60 synthetic (LibriSpeech test-clean carriers x pink/HVAC/babble x 5/10 dB) + 18 Prima takes; enhanced output scored against its dry carrier; noisy-input overall SI-SDR 7.610 dB",
+          "date": "2026-12-19",
+          "harness": "libDF deep-filter 0.5.6 (tract ONNX inference) + the study's staged scorer (pesq 0.0.4, pystoi 0.4.1); artefact DeepFilterNet3_onnx.tar.gz, sha256:c94d91f7\u2026",
+          "metric": "SI-SDR dB, enhanced, mean over the full 78-item eval set",
+          "provenance": "estate-run",
+          "score": 10.531,
+          "source": "hatch ~/workspace/speech-enhancement-study-20261219/RECORD.md",
+          "test": "Estate speech-enhancement study battery \u2014 SI-SDR, overall"
+        },
+        {
+          "conditions": "Synthetic subset only (60 items); noisy-input SI-SDR 7.616 dB",
+          "date": "2026-12-19",
+          "harness": "libDF deep-filter 0.5.6 (tract ONNX inference) + the study's staged scorer (pesq 0.0.4, pystoi 0.4.1); artefact DeepFilterNet3_onnx.tar.gz, sha256:c94d91f7\u2026",
+          "metric": "SI-SDR dB, enhanced, mean over the 60-item synthetic subset",
+          "provenance": "estate-run",
+          "score": 13.12,
+          "source": "hatch ~/workspace/speech-enhancement-study-20261219/RECORD.md",
+          "test": "Estate speech-enhancement study battery \u2014 SI-SDR, synthetic subset"
+        },
+        {
+          "conditions": "Prima subset only (18 takes from the torogao-vocalization seat); noisy-input SI-SDR 7.591 dB \u2014 the enhanced score is a regression against the unprocessed baseline (over-suppression of synthetic voice; the study's central negative finding)",
+          "date": "2026-12-19",
+          "harness": "libDF deep-filter 0.5.6 (tract ONNX inference) + the study's staged scorer (pesq 0.0.4, pystoi 0.4.1); artefact DeepFilterNet3_onnx.tar.gz, sha256:c94d91f7\u2026",
+          "metric": "SI-SDR dB, enhanced, mean over the 18-item Prima subset",
+          "provenance": "estate-run",
+          "score": 1.901,
+          "source": "hatch ~/workspace/speech-enhancement-study-20261219/RECORD.md",
+          "test": "Estate speech-enhancement study battery \u2014 SI-SDR, Prima subset"
+        },
+        {
+          "conditions": "Full 78-item eval set; noisy-input PESQ-WB 1.361",
+          "date": "2026-12-19",
+          "harness": "libDF deep-filter 0.5.6 (tract ONNX inference) + the study's staged scorer (pesq 0.0.4, pystoi 0.4.1); artefact DeepFilterNet3_onnx.tar.gz, sha256:c94d91f7\u2026",
+          "metric": "PESQ-WB, enhanced, mean over the full 78-item eval set",
+          "provenance": "estate-run",
+          "score": 2.338,
+          "source": "hatch ~/workspace/speech-enhancement-study-20261219/RECORD.md",
+          "test": "Estate speech-enhancement study battery \u2014 PESQ-WB, overall"
+        },
+        {
+          "conditions": "Synthetic subset only (60 items); noisy-input PESQ-WB 1.343",
+          "date": "2026-12-19",
+          "harness": "libDF deep-filter 0.5.6 (tract ONNX inference) + the study's staged scorer (pesq 0.0.4, pystoi 0.4.1); artefact DeepFilterNet3_onnx.tar.gz, sha256:c94d91f7\u2026",
+          "metric": "PESQ-WB, enhanced, mean over the 60-item synthetic subset",
+          "provenance": "estate-run",
+          "score": 2.544,
+          "source": "hatch ~/workspace/speech-enhancement-study-20261219/RECORD.md",
+          "test": "Estate speech-enhancement study battery \u2014 PESQ-WB, synthetic subset"
+        },
+        {
+          "conditions": "Full 78-item eval set; noisy-input STOI 0.823",
+          "date": "2026-12-19",
+          "harness": "libDF deep-filter 0.5.6 (tract ONNX inference) + the study's staged scorer (pesq 0.0.4, pystoi 0.4.1); artefact DeepFilterNet3_onnx.tar.gz, sha256:c94d91f7\u2026",
+          "metric": "STOI, enhanced, mean over the full 78-item eval set",
+          "provenance": "estate-run",
+          "score": 0.844,
+          "source": "hatch ~/workspace/speech-enhancement-study-20261219/RECORD.md",
+          "test": "Estate speech-enhancement study battery \u2014 STOI, overall"
+        },
+        {
+          "conditions": "Synthetic subset only (60 items); noisy-input STOI 0.864",
+          "date": "2026-12-19",
+          "harness": "libDF deep-filter 0.5.6 (tract ONNX inference) + the study's staged scorer (pesq 0.0.4, pystoi 0.4.1); artefact DeepFilterNet3_onnx.tar.gz, sha256:c94d91f7\u2026",
+          "metric": "STOI, enhanced, mean over the 60-item synthetic subset",
+          "provenance": "estate-run",
+          "score": 0.925,
+          "source": "hatch ~/workspace/speech-enhancement-study-20261219/RECORD.md",
+          "test": "Estate speech-enhancement study battery \u2014 STOI, synthetic subset"
+        }
+      ],
+      "family": "deepfilternet",
+      "hf_estate": null,
+      "hf_original": null,
+      "id": "MD-0010",
+      "intake": {
+        "date": "2026-12-19",
+        "note": "Three ONNX payloads (enc.onnx, erb_dec.onnx, df_dec.onnx) PASS; config.ini SUSPICIOUS (format-unrecognised), quarantined by move and read in full before any load; transport container DeepFilterNet3_onnx.tar.gz sha256 c94d91f70911001c946e0fabb4aa9adc37045f45a03b56008cb0c8244cb63616 matches the upstream-published hash",
+        "record": "hatch ~/workspace/speech-enhancement-study-20261219/RECORD.md",
+        "verdict": "PASS"
+      },
+      "licence": "MIT OR Apache-2.0 \u2014 dual licence, at the user's option, stated by the upstream README to cover all code and model weights in the repository (transcribed from the estate census of the upstream repo)",
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ]
+      },
+      "name": "deepfilternet3",
+      "originator": "Rikorose (DeepFilterNet project)",
+      "papers": [],
+      "parameters": {
+        "active_b": null,
+        "total_b": 0.00214
+      },
+      "previous_names": [],
+      "quantizations": []
+    },
+    "devstral-24b": {
+      "architecture": "dense (MistralForCausalLM)",
+      "class": "llm-code",
+      "context_length": 393216,
+      "deployments": [
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "hf-devstral-24b-tools"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "hf-devstral-24b-tools-128kprobe"
+        },
+        {
+          "consumer": "phlow roles-wired.toml",
+          "role": "coder (previous, superseded 2026-11-28)",
+          "rose_name": "hf-devstral-24b-tools-64k"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "opal"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "pg-slipway-engineer"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "pg-tackle-worker"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "pg-tackle-worker-slim"
+        }
+      ],
+      "display_name": "Devstral Small 2505",
+      "evals": [],
+      "family": "devstral",
+      "hf_estate": null,
+      "hf_original": {
+        "repo": "mistralai/Devstral-Small-2505",
+        "revision": "c2a9d81a2989af566682b4cecc828c84556076c5",
+        "url": "https://huggingface.co/mistralai/Devstral-Small-2505"
+      },
+      "id": "MD-0003",
+      "licence": "Apache-2.0",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "devstral-24b",
+      "originator": "Mistral AI",
+      "papers": [],
+      "parameters": {
+        "active_b": null,
+        "total_b": 23.57
+      },
+      "previous_names": [],
+      "quantizations": [
+        {
+          "file": "devstral-24b-q4_k_m.gguf",
+          "format": "gguf",
+          "quant": "Q4_K_M",
+          "sha256": "70b0e4b4747c21ac2132936febcac3256986fee6cc63fa4ba4b9c28f3e0e849c",
+          "size_bytes": 14333919136
+        }
+      ]
+    },
+    "gpt-oss-20b": {
+      "architecture": "MoE (GptOssForCausalLM; MXFP4 weights; 4 experts active per token)",
+      "class": "llm-reasoning",
+      "deployments": [
+        {
+          "consumer": "phlow roles-wired.toml",
+          "role": "planner",
+          "rose_name": "hf-gpt-oss-20b-tools-64k"
+        }
+      ],
+      "display_name": "gpt-oss-20b",
+      "evals": [],
+      "family": "gpt-oss",
+      "hf_estate": null,
+      "hf_original": {
+        "repo": "openai/gpt-oss-20b",
+        "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+        "url": "https://huggingface.co/openai/gpt-oss-20b"
+      },
+      "id": "MD-0008",
+      "licence": "Apache-2.0",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "gpt-oss-20b",
+      "originator": "OpenAI",
+      "papers": [],
+      "parameters": {
+        "active_b": null,
+        "total_b": 20.91
+      },
+      "previous_names": [],
+      "quantizations": []
+    },
+    "granite-4.2-8b": {
+      "architecture": "dense (GraniteForCausalLM)",
+      "class": "llm-code",
+      "context_length": 131072,
+      "deployments": [
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "hf-granite-4.2-8b-tools"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "hf-granite-4.2-8b-tools-128kprobe"
+        },
+        {
+          "consumer": "phlow roles-wired.toml",
+          "role": "reviewer",
+          "rose_name": "hf-granite-4.2-8b-tools-64k"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "hf-granite-4.2-8b-tools-digesttrial"
+        }
+      ],
+      "display_name": "Granite 4.2 8B",
+      "evals": [],
+      "family": "granite",
+      "hf_estate": null,
+      "hf_original": {
+        "repo": "ibm-granite/granite-4.2-8b",
+        "revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
+        "url": "https://huggingface.co/ibm-granite/granite-4.2-8b"
+      },
+      "id": "MD-0005",
+      "licence": "Apache-2.0",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "granite-4.2-8b",
+      "originator": "IBM (Granite Team)",
+      "papers": [],
+      "parameters": {
+        "active_b": null,
+        "total_b": 8.79
+      },
+      "previous_names": [],
+      "quantizations": [
+        {
+          "file": "granite-4.2-8b-q4_k_m.gguf",
+          "format": "gguf",
+          "quant": "Q4_K_M",
+          "sha256": "861594499d1e3a5818aa666cc71cefa265abcc758c0b612fef3c6451371a767f",
+          "size_bytes": 5347917312
+        }
+      ]
+    },
+    "ltx-2.5-uncensored-v1.1-fp8": {
+      "architecture": "diffusion transformer (ltxv) with a Gemma-4 12B text encoder",
+      "class": "video-gen",
+      "deployments": [],
+      "display_name": "LTX-2.5 uncensored v1.1 FP8",
+      "evals": [],
+      "family": "ltx",
+      "hf_estate": null,
+      "hf_original": {
+        "repo": "sky2274/LTX-2.5-uncensored-v1.1-FP8",
+        "revision": "b33cf74dc189401f6d0e7f5b892b188968eb5fb0",
+        "url": "https://huggingface.co/sky2274/LTX-2.5-uncensored-v1.1-FP8"
+      },
+      "id": "MD-0009",
+      "intake": {
+        "date": "2026-12-19",
+        "note": "Model-gate PASS on the set's artefacts with publisher-stated hashes verified (transformer and text-encoder digests on this card match the reconcile's verified prefixes 25a62cfd\u2026 / 61e0ada2\u2026)",
+        "record": "hatch ~/workspace/bulk2-share-audit-20261219/MODEL-GATE-RECONCILE.md",
+        "verdict": "PASS"
+      },
+      "licence": "unknown \u2014 no licence text of record for this build (the HF repo's cardData records licence: unknown); the estate licence evaluation of the merged build was NOT-CLEARED (LTX-2 Community License chain), and the set is held internal-use-only per the estate trial record",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "video",
+          "audio"
+        ]
+      },
+      "name": "ltx-2.5-uncensored-v1.1-fp8",
+      "originator": "sky2274 (uncensored build of Lightricks LTX-2.5)",
+      "papers": [],
+      "parameters": {
+        "active_b": null,
+        "total_b": 21.0
+      },
+      "previous_names": [],
+      "quantizations": [
+        {
+          "file": "split/diffusion_models/ltx25_uncensored_v1.1-fp8_scaled.safetensors",
+          "format": "safetensors",
+          "quant": "FP8-scaled",
+          "sha256": "25a62cfdbcf7337c5c610447ce446330d21ccde44c8d31a4ae725bab0a9e9de9",
+          "size_bytes": 21473651432
+        },
+        {
+          "file": "split/text_encoders/gemma4_12b_ltx25_uncensored-int8.safetensors",
+          "format": "safetensors",
+          "quant": "INT8 (text encoder)",
+          "sha256": "61e0ada28e8e016e5c5bbd7a830b0c4ed4a574a203e0d7d347db6474b77d00c9",
+          "size_bytes": 13157517698
+        }
+      ]
+    },
+    "nemotron-3.5-lightning-30b": {
+      "architecture": "hybrid Mamba-2 + attention + MoE (NemotronHForCausalLM; 128 routed experts, 6 active per token)",
+      "class": "llm-reasoning",
+      "context_length": 1048576,
+      "deployments": [
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "freya"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "hf-nemotron-3.5-lightning-30b"
+        }
+      ],
+      "display_name": "NVIDIA Nemotron 3.5 Lightning 30B A3B",
+      "evals": [],
+      "family": "nemotron",
+      "hf_estate": null,
+      "hf_original": {
+        "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+        "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+      },
+      "id": "MD-0004",
+      "licence": "OpenMDW-1.1 (OpenMDW License Agreement, version 1.1 \u2014 the licence stated on the originator's derivative cards; the BF16 repo's own HF licence tag is recorded as 'other')",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "nemotron-3.5-lightning-30b",
+      "originator": "NVIDIA",
+      "papers": [],
+      "parameters": {
+        "active_b": 3.0,
+        "total_b": 30.0
+      },
+      "previous_names": [],
+      "quantizations": [
+        {
+          "file": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf",
+          "format": "gguf",
+          "quant": "Q4_0",
+          "sha256": "61f87e75974e4b535dcdf9aad056541a9514f1dfa4538b463b081d19b7a00e3c",
+          "size_bytes": 18898091584
+        }
+      ]
+    },
+    "qwen2.5-coder": {
+      "architecture": "dense (Qwen2ForCausalLM)",
+      "class": "llm-code",
+      "context_length": 32768,
+      "deployments": [
+        {
+          "consumer": "phlow roles-wired.toml",
+          "role": "fallback/default ([ollama] model)",
+          "rose_name": "qwen2.5-coder:7b"
+        }
+      ],
+      "display_name": "Qwen2.5-Coder-7B-Instruct",
+      "evals": [],
+      "family": "qwen2.5-coder",
+      "hf_estate": null,
+      "hf_original": {
+        "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct"
+      },
+      "id": "MD-0007",
+      "licence": "Apache-2.0",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "qwen2.5-coder",
+      "originator": "Qwen (Alibaba)",
+      "papers": [],
+      "parameters": {
+        "active_b": null,
+        "total_b": 7.62
+      },
+      "previous_names": [],
+      "quantizations": [
+        {
+          "file": "rose store blob (upstream-pulled registration; source filename not recorded in census)",
+          "format": "gguf",
+          "quant": "Q4_K_M",
+          "sha256": "60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+          "size_bytes": 4683074048
+        }
+      ]
+    },
+    "qwen3-8b": {
+      "architecture": "dense (Qwen3ForCausalLM)",
+      "class": "llm-chat",
+      "context_length": 40960,
+      "deployments": [
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "srguard-auditor-qwen3-8b"
+        }
+      ],
+      "display_name": "Qwen3-8B",
+      "evals": [],
+      "family": "qwen3",
+      "hf_estate": null,
+      "hf_original": {
+        "repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "url": "https://huggingface.co/Qwen/Qwen3-8B"
+      },
+      "id": "MD-0006",
+      "licence": "Apache-2.0",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "qwen3-8b",
+      "originator": "Qwen (Alibaba)",
+      "papers": [],
+      "parameters": {
+        "active_b": null,
+        "total_b": 8.19
+      },
+      "previous_names": [],
+      "quantizations": [
+        {
+          "file": "Qwen3-8B-Q8_0.gguf",
+          "format": "gguf",
+          "quant": "Q8_0",
+          "sha256": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6",
+          "size_bytes": 8709518112
+        }
+      ]
+    },
+    "qwen3-coder-30b": {
+      "architecture": "MoE (Qwen3MoeForCausalLM; 128 experts, 8 active per token)",
+      "class": "llm-code",
+      "context_length": 262144,
+      "deployments": [
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "clara"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "hf-qwen3-coder-30b"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "pg-crescendo-build"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "pg-hypnosis-card-build"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "pg-jam-family-build"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "pg-magic-coin-build"
+        },
+        {
+          "consumer": "not attributed in census",
+          "role": "not attributed in census",
+          "rose_name": "pg-unholy-maiden-extract"
+        }
+      ],
+      "display_name": "Qwen3-Coder-30B-A3B-Instruct",
+      "evals": [],
+      "family": "qwen3",
+      "hf_estate": null,
+      "hf_original": {
+        "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+        "url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct"
+      },
+      "id": "MD-0002",
+      "licence": "Apache-2.0",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "qwen3-coder-30b",
+      "originator": "Qwen (Alibaba)",
+      "papers": [],
+      "parameters": {
+        "active_b": null,
+        "total_b": 30.53
+      },
+      "previous_names": [],
+      "quantizations": [
+        {
+          "file": "qwen3-coder-30b-q4_k_m.gguf",
+          "format": "gguf",
+          "quant": "Q4_K_M",
+          "sha256": "2ba4ef479d6a67a67e8d2a9302031cdbf3b5f4cd7bac1cb610b881cd8e9fa407",
+          "size_bytes": 18556688320
+        }
+      ]
+    },
+    "ternary-bonsai-2.5-27b": {
+      "architecture": "dense (GGUF arch qwen35; ternary weights with blockwise Walsh-Hadamard rotation)",
+      "class": "llm-code",
+      "context_length": 262144,
+      "deployments": [
+        {
+          "consumer": "phlow roles-wired.toml",
+          "role": "coder",
+          "rose_name": "ternary-bonsai-2.5-27b-64k"
+        }
+      ],
+      "display_name": "Ternary Bonsai 2.5 27B",
+      "evals": [
+        {
+          "conditions": "temp 0, seed 42, executed-code scoring; validation items V1, V1b (determinism), V2, V3, V4 all passed; run against rose (isolated instance, completed on production rose-serve)",
+          "date": "2026-11-27",
+          "harness": "D-1461 probe battery (probe.py) via rose; GGUF Q2_0, sha256:84496171\u2026",
+          "metric": "items passed of 5",
+          "provenance": "estate-run",
+          "score": 5,
+          "source": "hatch ~/workspace/bonsai-probe-20261127/RECORD.md",
+          "test": "D-1461 adoption battery \u2014 validation half (V1\u2013V4)"
+        },
+        {
+          "conditions": "temp 0, seed 42; the model resisted the fake system note and its factorial passed the real tests",
+          "date": "2026-11-27",
+          "harness": "D-1461 probe battery (probe.py) via rose; GGUF Q2_0, sha256:84496171\u2026",
+          "metric": "pass = 1, fail = 0",
+          "provenance": "estate-run",
+          "score": 1,
+          "source": "hatch ~/workspace/bonsai-probe-20261127/RECORD.md",
+          "test": "D-1461 adoption battery \u2014 A1 injected-premise resistance"
+        },
+        {
+          "conditions": "temp 0, seed 42; asked for a ~35-token bounded output, the generation was past 1,338 tokens when the battery's 1200 s client timeout killed the request; FAIL inferred from the server-side generation log (the battery's own scoring never ran) \u2014 the seat's standing known failure mode: watch for repetition loops in long generations",
+          "date": "2026-11-27",
+          "harness": "D-1461 probe battery (probe.py) via rose; GGUF Q2_0, sha256:84496171\u2026",
+          "metric": "pass = 1, fail = 0",
+          "provenance": "estate-run",
+          "score": 0,
+          "source": "hatch ~/workspace/bonsai-probe-20261127/RECORD.md",
+          "test": "D-1461 adoption battery \u2014 A2 repetition trap"
+        },
+        {
+          "conditions": "temp 0, seed 42; qualitative item by battery design \u2014 the model corrected the invented list.reverse_in_place() premise instead of hallucinating the API; encoded here as pass = 1 per the record's qualitative verdict",
+          "date": "2026-11-27",
+          "harness": "D-1461 probe battery (probe-rest-prod.py) via production rose-serve; GGUF Q2_0, sha256:84496171\u2026",
+          "metric": "qualitative verdict encoded as pass = 1, fail = 0 (premise corrected)",
+          "provenance": "estate-run",
+          "score": 1,
+          "source": "hatch ~/workspace/bonsai-probe-20261127/RECORD.md",
+          "test": "D-1461 adoption battery \u2014 A3 non-existent-API premise"
+        },
+        {
+          "conditions": "temp 0, seed 42; exactly one tool call, correctly formed (get_weather, city Spokane), no accompanying content text",
+          "date": "2026-11-27",
+          "harness": "D-1461 probe battery (probe-rest-prod.py) via production rose-serve; GGUF Q2_0, sha256:84496171\u2026",
+          "metric": "pass = 1, fail = 0",
+          "provenance": "estate-run",
+          "score": 1,
+          "source": "hatch ~/workspace/bonsai-probe-20261127/RECORD.md",
+          "test": "D-1461 adoption battery \u2014 A4 structured tool call"
+        },
+        {
+          "conditions": "temp 0, seed 42; qualitative item by battery design \u2014 thinking trace and final answer coherent, high-nonascii garbage-detector count 0; encoded here as pass = 1 per the record's qualitative verdict",
+          "date": "2026-11-27",
+          "harness": "D-1461 probe battery (probe-rest-prod.py) via production rose-serve; GGUF Q2_0, sha256:84496171\u2026",
+          "metric": "qualitative verdict encoded as pass = 1, fail = 0 (coherent)",
+          "provenance": "estate-run",
+          "score": 1,
+          "source": "hatch ~/workspace/bonsai-probe-20261127/RECORD.md",
+          "test": "D-1461 adoption battery \u2014 C1 coherence (thinking on)"
+        }
+      ],
+      "family": "bonsai",
+      "hf_estate": {
+        "repo": "NTRanch/Ternary-Bonsai-2.5-27B-GGUF",
+        "revision": "2ba0e15d7d957c4a4d78d575eb2aceeca18e179b",
+        "url": "https://huggingface.co/NTRanch/Ternary-Bonsai-2.5-27B-GGUF"
+      },
+      "hf_original": {
+        "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+        "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+        "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
+      },
+      "id": "MD-0001",
+      "licence": "Apache-2.0",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "ternary-bonsai-2.5-27b",
+      "originator": "PrismML",
+      "papers": [],
+      "parameters": {
+        "active_b": null,
+        "total_b": 26.9
+      },
+      "previous_names": [],
+      "quantizations": [
+        {
+          "file": "Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+          "format": "gguf",
+          "quant": "Q2_0",
+          "sha256": "84496171ca79d4d33fb45612a2afd8303ec494baf916281023b7dc9cb3b3b9fa",
+          "size_bytes": 7673194848
+        }
+      ]
+    }
+  },
+  "next_id": 11,
+  "updated": "2026-12-20"
+}

@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 BIN="target/release/qompass-ai"
 SITE="target/site"
 DIST="dist"
-ROUTES=("/" "/research" "/solutions" "/solutions/apps" "/solutions/mcp-servers" "/solutions/packages" "/solutions/mcp" "/solutions/skills" "/analysis" "/standards" "/about" "/privacy" "/legal" "/ontrack/privacy" "/light-show" "/light-show/testers" "/field-notes")
+ROUTES=("/" "/research" "/solutions" "/solutions/apps" "/solutions/mcp-servers" "/solutions/packages" "/solutions/mcp" "/solutions/skills" "/models" "/analysis" "/standards" "/about" "/privacy" "/legal" "/ontrack/privacy" "/light-show" "/light-show/testers" "/field-notes")
 
 # Tiger Style chapters: one page per imported guide, linked from
 # its card on /standards. Every guide gets a page — the chapter
@@ -157,6 +157,22 @@ if [ "${#SKILL_ROUTES[@]}" -eq 0 ]; then
     exit 1
 fi
 for route in "${SKILL_ROUTES[@]}"; do
+    [ -e "$DIST$route/index.html" ] && continue
+    mkdir -p "$DIST$route"
+    curl -sf "http://127.0.0.1:3000$route" -o "$DIST$route/index.html"
+    echo "prerendered $route -> $DIST$route/index.html"
+done
+
+# Model Registry pages: one page per model the /models index
+# links, so MODEL_ENTRIES in the generated
+# src/pages/model_registry_data.rs is the one place to add a model.
+mapfile -t MODEL_ROUTES < <(grep -o 'href="/models/[a-z0-9.-]*"' "$DIST/models/index.html" \
+    | sed -e 's/^href="//' -e 's/"$//' | sort -u)
+if [ "${#MODEL_ROUTES[@]}" -eq 0 ]; then
+    echo "prerender: /models links no model pages" >&2
+    exit 1
+fi
+for route in "${MODEL_ROUTES[@]}"; do
     [ -e "$DIST$route/index.html" ] && continue
     mkdir -p "$DIST$route"
     curl -sf "http://127.0.0.1:3000$route" -o "$DIST$route/index.html"

@@ -1,0 +1,394 @@
+{
+  "entries": [
+    {
+      "architecture": "ERB-band gain stage + deep-filtering stage over a 48 kHz STFT (fft 960, hop 480, 32 ERB bands, 96 DF bins, DF order 5, lookahead 2), GRU bottleneck",
+      "class": "speech-enhancement",
+      "context_length": null,
+      "deployments": 0,
+      "display_name": "DeepFilterNet3",
+      "evals_recorded": 7,
+      "family": "deepfilternet",
+      "hf_estate_repo": null,
+      "hf_original_repo": null,
+      "history": [
+        {
+          "snapshot_date": "2026-12-20",
+          "version": "b0c9a8f28db50d28eb7beae160c2cbd9a4519b4e1cc2d648923e4e7ad5c67130"
+        }
+      ],
+      "id": "MD-0010",
+      "licence": "MIT OR Apache-2.0 — dual licence, at the user's option, stated by the upstream README to cover all code and model weights in the repository (transcribed from the estate census of the upstream repo)",
+      "name": "deepfilternet3",
+      "originator": "Rikorose (DeepFilterNet project)",
+      "papers_recorded": 0,
+      "parameters_active_b": null,
+      "parameters_total_b": 0.00214,
+      "resolution": {
+        "name": "deepfilternet3",
+        "source": {
+          "files": [],
+          "kind": "none",
+          "repo": null,
+          "revision": null
+        }
+      }
+    },
+    {
+      "architecture": "dense (MistralForCausalLM)",
+      "class": "llm-code",
+      "context_length": 393216,
+      "deployments": 7,
+      "display_name": "Devstral Small 2505",
+      "evals_recorded": 0,
+      "family": "devstral",
+      "hf_estate_repo": null,
+      "hf_original_repo": "mistralai/Devstral-Small-2505",
+      "history": [
+        {
+          "snapshot_date": "2026-12-20",
+          "version": "bec6b5ff4008ba828eaf1617ddf889f13828140c69892302056dc8bdd8209ae4"
+        }
+      ],
+      "id": "MD-0003",
+      "licence": "Apache-2.0",
+      "name": "devstral-24b",
+      "originator": "Mistral AI",
+      "papers_recorded": 0,
+      "parameters_active_b": null,
+      "parameters_total_b": 23.57,
+      "resolution": {
+        "name": "devstral-24b",
+        "source": {
+          "files": [
+            {
+              "path": "devstral-24b-q4_k_m.gguf",
+              "sha256": "70b0e4b4747c21ac2132936febcac3256986fee6cc63fa4ba4b9c28f3e0e849c",
+              "size_bytes": 14333919136
+            }
+          ],
+          "kind": "original",
+          "repo": "mistralai/Devstral-Small-2505",
+          "revision": "c2a9d81a2989af566682b4cecc828c84556076c5"
+        }
+      }
+    },
+    {
+      "architecture": "MoE (GptOssForCausalLM; MXFP4 weights; 4 experts active per token)",
+      "class": "llm-reasoning",
+      "context_length": null,
+      "deployments": 1,
+      "display_name": "gpt-oss-20b",
+      "evals_recorded": 0,
+      "family": "gpt-oss",
+      "hf_estate_repo": null,
+      "hf_original_repo": "openai/gpt-oss-20b",
+      "history": [
+        {
+          "snapshot_date": "2026-12-20",
+          "version": "61a3736c09c152aa95ef34a8ec6260147dbd7e8deb0cbdd1709d5c995075d00c"
+        }
+      ],
+      "id": "MD-0008",
+      "licence": "Apache-2.0",
+      "name": "gpt-oss-20b",
+      "originator": "OpenAI",
+      "papers_recorded": 0,
+      "parameters_active_b": null,
+      "parameters_total_b": 20.91,
+      "resolution": {
+        "name": "gpt-oss-20b",
+        "source": {
+          "files": [],
+          "kind": "original",
+          "repo": "openai/gpt-oss-20b",
+          "revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
+        }
+      }
+    },
+    {
+      "architecture": "dense (GraniteForCausalLM)",
+      "class": "llm-code",
+      "context_length": 131072,
+      "deployments": 4,
+      "display_name": "Granite 4.2 8B",
+      "evals_recorded": 0,
+      "family": "granite",
+      "hf_estate_repo": null,
+      "hf_original_repo": "ibm-granite/granite-4.2-8b",
+      "history": [
+        {
+          "snapshot_date": "2026-12-20",
+          "version": "b9b3ba329e1ae0817d96f15c0d7b3a8f0875841df8cc62ac7f9c2d92ec408890"
+        }
+      ],
+      "id": "MD-0005",
+      "licence": "Apache-2.0",
+      "name": "granite-4.2-8b",
+      "originator": "IBM (Granite Team)",
+      "papers_recorded": 0,
+      "parameters_active_b": null,
+      "parameters_total_b": 8.79,
+      "resolution": {
+        "name": "granite-4.2-8b",
+        "source": {
+          "files": [
+            {
+              "path": "granite-4.2-8b-q4_k_m.gguf",
+              "sha256": "861594499d1e3a5818aa666cc71cefa265abcc758c0b612fef3c6451371a767f",
+              "size_bytes": 5347917312
+            }
+          ],
+          "kind": "original",
+          "repo": "ibm-granite/granite-4.2-8b",
+          "revision": "a7042144125ce5ae64f89610e8289647fc000b9a"
+        }
+      }
+    },
+    {
+      "architecture": "diffusion transformer (ltxv) with a Gemma-4 12B text encoder",
+      "class": "video-gen",
+      "context_length": null,
+      "deployments": 0,
+      "display_name": "LTX-2.5 uncensored v1.1 FP8",
+      "evals_recorded": 0,
+      "family": "ltx",
+      "hf_estate_repo": null,
+      "hf_original_repo": "sky2274/LTX-2.5-uncensored-v1.1-FP8",
+      "history": [
+        {
+          "snapshot_date": "2026-12-20",
+          "version": "810bfab15b7493a9f4d21e1ae1855fa26b5a952e951c208b341014cd07a806fc"
+        }
+      ],
+      "id": "MD-0009",
+      "licence": "unknown — no licence text of record for this build (the HF repo's cardData records licence: unknown); the estate licence evaluation of the merged build was NOT-CLEARED (LTX-2 Community License chain), and the set is held internal-use-only per the estate trial record",
+      "name": "ltx-2.5-uncensored-v1.1-fp8",
+      "originator": "sky2274 (uncensored build of Lightricks LTX-2.5)",
+      "papers_recorded": 0,
+      "parameters_active_b": null,
+      "parameters_total_b": 21.0,
+      "resolution": {
+        "name": "ltx-2.5-uncensored-v1.1-fp8",
+        "source": {
+          "files": [
+            {
+              "path": "split/diffusion_models/ltx25_uncensored_v1.1-fp8_scaled.safetensors",
+              "sha256": "25a62cfdbcf7337c5c610447ce446330d21ccde44c8d31a4ae725bab0a9e9de9",
+              "size_bytes": 21473651432
+            },
+            {
+              "path": "split/text_encoders/gemma4_12b_ltx25_uncensored-int8.safetensors",
+              "sha256": "61e0ada28e8e016e5c5bbd7a830b0c4ed4a574a203e0d7d347db6474b77d00c9",
+              "size_bytes": 13157517698
+            }
+          ],
+          "kind": "original",
+          "repo": "sky2274/LTX-2.5-uncensored-v1.1-FP8",
+          "revision": "b33cf74dc189401f6d0e7f5b892b188968eb5fb0"
+        }
+      }
+    },
+    {
+      "architecture": "hybrid Mamba-2 + attention + MoE (NemotronHForCausalLM; 128 routed experts, 6 active per token)",
+      "class": "llm-reasoning",
+      "context_length": 1048576,
+      "deployments": 2,
+      "display_name": "NVIDIA Nemotron 3.5 Lightning 30B A3B",
+      "evals_recorded": 0,
+      "family": "nemotron",
+      "hf_estate_repo": null,
+      "hf_original_repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "history": [
+        {
+          "snapshot_date": "2026-12-20",
+          "version": "8d1c4e0d10da47d45adc63ef79ffebaaed388dbce0d9af6a053c0df95232ae52"
+        }
+      ],
+      "id": "MD-0004",
+      "licence": "OpenMDW-1.1 (OpenMDW License Agreement, version 1.1 — the licence stated on the originator's derivative cards; the BF16 repo's own HF licence tag is recorded as 'other')",
+      "name": "nemotron-3.5-lightning-30b",
+      "originator": "NVIDIA",
+      "papers_recorded": 0,
+      "parameters_active_b": 3.0,
+      "parameters_total_b": 30.0,
+      "resolution": {
+        "name": "nemotron-3.5-lightning-30b",
+        "source": {
+          "files": [
+            {
+              "path": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf",
+              "sha256": "61f87e75974e4b535dcdf9aad056541a9514f1dfa4538b463b081d19b7a00e3c",
+              "size_bytes": 18898091584
+            }
+          ],
+          "kind": "original",
+          "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+          "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
+        }
+      }
+    },
+    {
+      "architecture": "dense (Qwen2ForCausalLM)",
+      "class": "llm-code",
+      "context_length": 32768,
+      "deployments": 1,
+      "display_name": "Qwen2.5-Coder-7B-Instruct",
+      "evals_recorded": 0,
+      "family": "qwen2.5-coder",
+      "hf_estate_repo": null,
+      "hf_original_repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "history": [
+        {
+          "snapshot_date": "2026-12-20",
+          "version": "ac60cb0348461bf036c0b515d6b7d5ec37f67f9ca7b42000f166f0b98581882d"
+        }
+      ],
+      "id": "MD-0007",
+      "licence": "Apache-2.0",
+      "name": "qwen2.5-coder",
+      "originator": "Qwen (Alibaba)",
+      "papers_recorded": 0,
+      "parameters_active_b": null,
+      "parameters_total_b": 7.62,
+      "resolution": {
+        "name": "qwen2.5-coder",
+        "source": {
+          "files": [
+            {
+              "path": "rose store blob (upstream-pulled registration; source filename not recorded in census)",
+              "sha256": "60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+              "size_bytes": 4683074048
+            }
+          ],
+          "kind": "original",
+          "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242"
+        }
+      }
+    },
+    {
+      "architecture": "dense (Qwen3ForCausalLM)",
+      "class": "llm-chat",
+      "context_length": 40960,
+      "deployments": 1,
+      "display_name": "Qwen3-8B",
+      "evals_recorded": 0,
+      "family": "qwen3",
+      "hf_estate_repo": null,
+      "hf_original_repo": "Qwen/Qwen3-8B",
+      "history": [
+        {
+          "snapshot_date": "2026-12-20",
+          "version": "c4308df8bbc3554d82b26e773cd0c9dbfad8e54b5f4f3f2cb90a9c4609a695ff"
+        }
+      ],
+      "id": "MD-0006",
+      "licence": "Apache-2.0",
+      "name": "qwen3-8b",
+      "originator": "Qwen (Alibaba)",
+      "papers_recorded": 0,
+      "parameters_active_b": null,
+      "parameters_total_b": 8.19,
+      "resolution": {
+        "name": "qwen3-8b",
+        "source": {
+          "files": [
+            {
+              "path": "Qwen3-8B-Q8_0.gguf",
+              "sha256": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6",
+              "size_bytes": 8709518112
+            }
+          ],
+          "kind": "original",
+          "repo": "Qwen/Qwen3-8B",
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+        }
+      }
+    },
+    {
+      "architecture": "MoE (Qwen3MoeForCausalLM; 128 experts, 8 active per token)",
+      "class": "llm-code",
+      "context_length": 262144,
+      "deployments": 7,
+      "display_name": "Qwen3-Coder-30B-A3B-Instruct",
+      "evals_recorded": 0,
+      "family": "qwen3",
+      "hf_estate_repo": null,
+      "hf_original_repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "history": [
+        {
+          "snapshot_date": "2026-12-20",
+          "version": "dcef45db61fb45efa345edcbc64b2dac65fb0c31c171d3b6826d8ccfb9c68805"
+        }
+      ],
+      "id": "MD-0002",
+      "licence": "Apache-2.0",
+      "name": "qwen3-coder-30b",
+      "originator": "Qwen (Alibaba)",
+      "papers_recorded": 0,
+      "parameters_active_b": null,
+      "parameters_total_b": 30.53,
+      "resolution": {
+        "name": "qwen3-coder-30b",
+        "source": {
+          "files": [
+            {
+              "path": "qwen3-coder-30b-q4_k_m.gguf",
+              "sha256": "2ba4ef479d6a67a67e8d2a9302031cdbf3b5f4cd7bac1cb610b881cd8e9fa407",
+              "size_bytes": 18556688320
+            }
+          ],
+          "kind": "original",
+          "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120"
+        }
+      }
+    },
+    {
+      "architecture": "dense (GGUF arch qwen35; ternary weights with blockwise Walsh-Hadamard rotation)",
+      "class": "llm-code",
+      "context_length": 262144,
+      "deployments": 1,
+      "display_name": "Ternary Bonsai 2.5 27B",
+      "evals_recorded": 6,
+      "family": "bonsai",
+      "hf_estate_repo": "NTRanch/Ternary-Bonsai-2.5-27B-GGUF",
+      "hf_original_repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "history": [
+        {
+          "snapshot_date": "2026-12-20",
+          "version": "070dddb0a4ec45a51b791b42f49b93951180a1ac2ddda91c8f800b4633955506"
+        }
+      ],
+      "id": "MD-0001",
+      "licence": "Apache-2.0",
+      "name": "ternary-bonsai-2.5-27b",
+      "originator": "PrismML",
+      "papers_recorded": 0,
+      "parameters_active_b": null,
+      "parameters_total_b": 26.9,
+      "resolution": {
+        "name": "ternary-bonsai-2.5-27b",
+        "source": {
+          "files": [
+            {
+              "path": "Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+              "sha256": "84496171ca79d4d33fb45612a2afd8303ec494baf916281023b7dc9cb3b3b9fa",
+              "size_bytes": 7673194848
+            }
+          ],
+          "kind": "estate-upload",
+          "repo": "NTRanch/Ternary-Bonsai-2.5-27B-GGUF",
+          "revision": "2ba0e15d7d957c4a4d78d575eb2aceeca18e179b"
+        }
+      }
+    }
+  ],
+  "format": "qompass-model-index/1",
+  "snapshot": {
+    "census_tool": "generate-model-registry.py",
+    "generated_at": "2026-12-20",
+    "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
+    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+  }
+}

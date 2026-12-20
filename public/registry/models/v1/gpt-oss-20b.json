@@ -1,0 +1,63 @@
+{
+  "entry": {
+    "architecture": "MoE (GptOssForCausalLM; MXFP4 weights; 4 experts active per token)",
+    "class": "llm-reasoning",
+    "deployments": [
+      {
+        "consumer": "phlow roles-wired.toml",
+        "role": "planner",
+        "rose_name": "hf-gpt-oss-20b-tools-64k"
+      }
+    ],
+    "display_name": "gpt-oss-20b",
+    "evals": [],
+    "family": "gpt-oss",
+    "hf_estate": null,
+    "hf_original": {
+      "repo": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "url": "https://huggingface.co/openai/gpt-oss-20b"
+    },
+    "history": [
+      {
+        "snapshot_date": "2026-12-20",
+        "version": "61a3736c09c152aa95ef34a8ec6260147dbd7e8deb0cbdd1709d5c995075d00c"
+      }
+    ],
+    "id": "MD-0008",
+    "licence": "Apache-2.0",
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "name": "gpt-oss-20b",
+    "originator": "OpenAI",
+    "papers": [],
+    "parameters": {
+      "active_b": null,
+      "total_b": 20.91
+    },
+    "previous_names": [],
+    "quantizations": [],
+    "resolution": {
+      "name": "gpt-oss-20b",
+      "source": {
+        "files": [],
+        "kind": "original",
+        "repo": "openai/gpt-oss-20b",
+        "revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
+      }
+    }
+  },
+  "format": "qompass-model-index/1",
+  "snapshot": {
+    "census_tool": "generate-model-registry.py",
+    "generated_at": "2026-12-20",
+    "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
+    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+  }
+}

@@ -6,6 +6,7 @@ use crate::pages::{
     light_show::{LightShow, LightShowTesters},
     manuscript::ManuscriptDispatch,
     mcp_pages::{McpDispatch, McpIndex},
+    models_pages::{ModelDispatch, ModelsIndex},
     on_ai::OnAi,
     ontrack_privacy::OnTrackPrivacy,
     privacy::Privacy,
@@ -78,6 +79,7 @@ fn Header() -> impl IntoView {
                             <A href="/solutions/apps">"Apps"</A>
                             <A href="/solutions/mcp-servers">"MCP Registry"</A>
                             <A href="/solutions/skills">"Skills Registry"</A>
+                            <A href="/models">"Model Registry"</A>
                             <A href="/solutions/packages">"Packages"</A>
                         </div>
                     </details>
@@ -239,6 +241,8 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/standards") view=TigerStyle />
                     <Route path=path!("/standards/:slug") view=TigerStyleDispatch />
                     <Route path=path!("/solutions/mcp") view=McpIndex />
+                    <Route path=path!("/models") view=ModelsIndex />
+                    <Route path=path!("/models/:name") view=ModelDispatch />
                     <Route path=path!("/solutions/skills") view=SkillsIndex />
                     <Route path=path!("/solutions/skills/:name") view=SkillDispatch />
                     <Route path=path!("/solutions/mcp/fathom/re-history") view=ReHistory />

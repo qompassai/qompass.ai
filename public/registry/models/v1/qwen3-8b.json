@@ -1,0 +1,78 @@
+{
+  "entry": {
+    "architecture": "dense (Qwen3ForCausalLM)",
+    "class": "llm-chat",
+    "context_length": 40960,
+    "deployments": [
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "srguard-auditor-qwen3-8b"
+      }
+    ],
+    "display_name": "Qwen3-8B",
+    "evals": [],
+    "family": "qwen3",
+    "hf_estate": null,
+    "hf_original": {
+      "repo": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B"
+    },
+    "history": [
+      {
+        "snapshot_date": "2026-12-20",
+        "version": "c4308df8bbc3554d82b26e773cd0c9dbfad8e54b5f4f3f2cb90a9c4609a695ff"
+      }
+    ],
+    "id": "MD-0006",
+    "licence": "Apache-2.0",
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "name": "qwen3-8b",
+    "originator": "Qwen (Alibaba)",
+    "papers": [],
+    "parameters": {
+      "active_b": null,
+      "total_b": 8.19
+    },
+    "previous_names": [],
+    "quantizations": [
+      {
+        "file": "Qwen3-8B-Q8_0.gguf",
+        "format": "gguf",
+        "quant": "Q8_0",
+        "sha256": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6",
+        "size_bytes": 8709518112
+      }
+    ],
+    "resolution": {
+      "name": "qwen3-8b",
+      "source": {
+        "files": [
+          {
+            "path": "Qwen3-8B-Q8_0.gguf",
+            "sha256": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6",
+            "size_bytes": 8709518112
+          }
+        ],
+        "kind": "original",
+        "repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      }
+    }
+  },
+  "format": "qompass-model-index/1",
+  "snapshot": {
+    "census_tool": "generate-model-registry.py",
+    "generated_at": "2026-12-20",
+    "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
+    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+  }
+}

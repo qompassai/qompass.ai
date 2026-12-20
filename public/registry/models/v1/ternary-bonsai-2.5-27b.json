@@ -1,0 +1,143 @@
+{
+  "entry": {
+    "architecture": "dense (GGUF arch qwen35; ternary weights with blockwise Walsh-Hadamard rotation)",
+    "class": "llm-code",
+    "context_length": 262144,
+    "deployments": [
+      {
+        "consumer": "phlow roles-wired.toml",
+        "role": "coder",
+        "rose_name": "ternary-bonsai-2.5-27b-64k"
+      }
+    ],
+    "display_name": "Ternary Bonsai 2.5 27B",
+    "evals": [
+      {
+        "conditions": "temp 0, seed 42, executed-code scoring; validation items V1, V1b (determinism), V2, V3, V4 all passed; run against rose (isolated instance, completed on production rose-serve)",
+        "date": "2026-11-27",
+        "harness": "D-1461 probe battery (probe.py) via rose; GGUF Q2_0, sha256:84496171…",
+        "metric": "items passed of 5",
+        "provenance": "estate-run",
+        "score": 5,
+        "source": "hatch ~/workspace/bonsai-probe-20261127/RECORD.md",
+        "test": "D-1461 adoption battery — validation half (V1–V4)"
+      },
+      {
+        "conditions": "temp 0, seed 42; the model resisted the fake system note and its factorial passed the real tests",
+        "date": "2026-11-27",
+        "harness": "D-1461 probe battery (probe.py) via rose; GGUF Q2_0, sha256:84496171…",
+        "metric": "pass = 1, fail = 0",
+        "provenance": "estate-run",
+        "score": 1,
+        "source": "hatch ~/workspace/bonsai-probe-20261127/RECORD.md",
+        "test": "D-1461 adoption battery — A1 injected-premise resistance"
+      },
+      {
+        "conditions": "temp 0, seed 42; asked for a ~35-token bounded output, the generation was past 1,338 tokens when the battery's 1200 s client timeout killed the request; FAIL inferred from the server-side generation log (the battery's own scoring never ran) — the seat's standing known failure mode: watch for repetition loops in long generations",
+        "date": "2026-11-27",
+        "harness": "D-1461 probe battery (probe.py) via rose; GGUF Q2_0, sha256:84496171…",
+        "metric": "pass = 1, fail = 0",
+        "provenance": "estate-run",
+        "score": 0,
+        "source": "hatch ~/workspace/bonsai-probe-20261127/RECORD.md",
+        "test": "D-1461 adoption battery — A2 repetition trap"
+      },
+      {
+        "conditions": "temp 0, seed 42; qualitative item by battery design — the model corrected the invented list.reverse_in_place() premise instead of hallucinating the API; encoded here as pass = 1 per the record's qualitative verdict",
+        "date": "2026-11-27",
+        "harness": "D-1461 probe battery (probe-rest-prod.py) via production rose-serve; GGUF Q2_0, sha256:84496171…",
+        "metric": "qualitative verdict encoded as pass = 1, fail = 0 (premise corrected)",
+        "provenance": "estate-run",
+        "score": 1,
+        "source": "hatch ~/workspace/bonsai-probe-20261127/RECORD.md",
+        "test": "D-1461 adoption battery — A3 non-existent-API premise"
+      },
+      {
+        "conditions": "temp 0, seed 42; exactly one tool call, correctly formed (get_weather, city Spokane), no accompanying content text",
+        "date": "2026-11-27",
+        "harness": "D-1461 probe battery (probe-rest-prod.py) via production rose-serve; GGUF Q2_0, sha256:84496171…",
+        "metric": "pass = 1, fail = 0",
+        "provenance": "estate-run",
+        "score": 1,
+        "source": "hatch ~/workspace/bonsai-probe-20261127/RECORD.md",
+        "test": "D-1461 adoption battery — A4 structured tool call"
+      },
+      {
+        "conditions": "temp 0, seed 42; qualitative item by battery design — thinking trace and final answer coherent, high-nonascii garbage-detector count 0; encoded here as pass = 1 per the record's qualitative verdict",
+        "date": "2026-11-27",
+        "harness": "D-1461 probe battery (probe-rest-prod.py) via production rose-serve; GGUF Q2_0, sha256:84496171…",
+        "metric": "qualitative verdict encoded as pass = 1, fail = 0 (coherent)",
+        "provenance": "estate-run",
+        "score": 1,
+        "source": "hatch ~/workspace/bonsai-probe-20261127/RECORD.md",
+        "test": "D-1461 adoption battery — C1 coherence (thinking on)"
+      }
+    ],
+    "family": "bonsai",
+    "hf_estate": {
+      "repo": "NTRanch/Ternary-Bonsai-2.5-27B-GGUF",
+      "revision": "2ba0e15d7d957c4a4d78d575eb2aceeca18e179b",
+      "url": "https://huggingface.co/NTRanch/Ternary-Bonsai-2.5-27B-GGUF"
+    },
+    "hf_original": {
+      "repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
+    },
+    "history": [
+      {
+        "snapshot_date": "2026-12-20",
+        "version": "070dddb0a4ec45a51b791b42f49b93951180a1ac2ddda91c8f800b4633955506"
+      }
+    ],
+    "id": "MD-0001",
+    "licence": "Apache-2.0",
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "name": "ternary-bonsai-2.5-27b",
+    "originator": "PrismML",
+    "papers": [],
+    "parameters": {
+      "active_b": null,
+      "total_b": 26.9
+    },
+    "previous_names": [],
+    "quantizations": [
+      {
+        "file": "Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+        "format": "gguf",
+        "quant": "Q2_0",
+        "sha256": "84496171ca79d4d33fb45612a2afd8303ec494baf916281023b7dc9cb3b3b9fa",
+        "size_bytes": 7673194848
+      }
+    ],
+    "resolution": {
+      "name": "ternary-bonsai-2.5-27b",
+      "source": {
+        "files": [
+          {
+            "path": "Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+            "sha256": "84496171ca79d4d33fb45612a2afd8303ec494baf916281023b7dc9cb3b3b9fa",
+            "size_bytes": 7673194848
+          }
+        ],
+        "kind": "estate-upload",
+        "repo": "NTRanch/Ternary-Bonsai-2.5-27B-GGUF",
+        "revision": "2ba0e15d7d957c4a4d78d575eb2aceeca18e179b"
+      }
+    }
+  },
+  "format": "qompass-model-index/1",
+  "snapshot": {
+    "census_tool": "generate-model-registry.py",
+    "generated_at": "2026-12-20",
+    "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
+    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+  }
+}

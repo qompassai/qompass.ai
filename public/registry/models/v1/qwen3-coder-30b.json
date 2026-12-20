@@ -1,0 +1,108 @@
+{
+  "entry": {
+    "architecture": "MoE (Qwen3MoeForCausalLM; 128 experts, 8 active per token)",
+    "class": "llm-code",
+    "context_length": 262144,
+    "deployments": [
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "clara"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "hf-qwen3-coder-30b"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "pg-crescendo-build"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "pg-hypnosis-card-build"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "pg-jam-family-build"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "pg-magic-coin-build"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "pg-unholy-maiden-extract"
+      }
+    ],
+    "display_name": "Qwen3-Coder-30B-A3B-Instruct",
+    "evals": [],
+    "family": "qwen3",
+    "hf_estate": null,
+    "hf_original": {
+      "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+      "url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct"
+    },
+    "history": [
+      {
+        "snapshot_date": "2026-12-20",
+        "version": "dcef45db61fb45efa345edcbc64b2dac65fb0c31c171d3b6826d8ccfb9c68805"
+      }
+    ],
+    "id": "MD-0002",
+    "licence": "Apache-2.0",
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "name": "qwen3-coder-30b",
+    "originator": "Qwen (Alibaba)",
+    "papers": [],
+    "parameters": {
+      "active_b": null,
+      "total_b": 30.53
+    },
+    "previous_names": [],
+    "quantizations": [
+      {
+        "file": "qwen3-coder-30b-q4_k_m.gguf",
+        "format": "gguf",
+        "quant": "Q4_K_M",
+        "sha256": "2ba4ef479d6a67a67e8d2a9302031cdbf3b5f4cd7bac1cb610b881cd8e9fa407",
+        "size_bytes": 18556688320
+      }
+    ],
+    "resolution": {
+      "name": "qwen3-coder-30b",
+      "source": {
+        "files": [
+          {
+            "path": "qwen3-coder-30b-q4_k_m.gguf",
+            "sha256": "2ba4ef479d6a67a67e8d2a9302031cdbf3b5f4cd7bac1cb610b881cd8e9fa407",
+            "size_bytes": 18556688320
+          }
+        ],
+        "kind": "original",
+        "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120"
+      }
+    }
+  },
+  "format": "qompass-model-index/1",
+  "snapshot": {
+    "census_tool": "generate-model-registry.py",
+    "generated_at": "2026-12-20",
+    "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
+    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+  }
+}

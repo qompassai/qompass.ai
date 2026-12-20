@@ -1,0 +1,93 @@
+{
+  "entry": {
+    "architecture": "dense (GraniteForCausalLM)",
+    "class": "llm-code",
+    "context_length": 131072,
+    "deployments": [
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "hf-granite-4.2-8b-tools"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "hf-granite-4.2-8b-tools-128kprobe"
+      },
+      {
+        "consumer": "phlow roles-wired.toml",
+        "role": "reviewer",
+        "rose_name": "hf-granite-4.2-8b-tools-64k"
+      },
+      {
+        "consumer": "not attributed in census",
+        "role": "not attributed in census",
+        "rose_name": "hf-granite-4.2-8b-tools-digesttrial"
+      }
+    ],
+    "display_name": "Granite 4.2 8B",
+    "evals": [],
+    "family": "granite",
+    "hf_estate": null,
+    "hf_original": {
+      "repo": "ibm-granite/granite-4.2-8b",
+      "revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
+      "url": "https://huggingface.co/ibm-granite/granite-4.2-8b"
+    },
+    "history": [
+      {
+        "snapshot_date": "2026-12-20",
+        "version": "b9b3ba329e1ae0817d96f15c0d7b3a8f0875841df8cc62ac7f9c2d92ec408890"
+      }
+    ],
+    "id": "MD-0005",
+    "licence": "Apache-2.0",
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "name": "granite-4.2-8b",
+    "originator": "IBM (Granite Team)",
+    "papers": [],
+    "parameters": {
+      "active_b": null,
+      "total_b": 8.79
+    },
+    "previous_names": [],
+    "quantizations": [
+      {
+        "file": "granite-4.2-8b-q4_k_m.gguf",
+        "format": "gguf",
+        "quant": "Q4_K_M",
+        "sha256": "861594499d1e3a5818aa666cc71cefa265abcc758c0b612fef3c6451371a767f",
+        "size_bytes": 5347917312
+      }
+    ],
+    "resolution": {
+      "name": "granite-4.2-8b",
+      "source": {
+        "files": [
+          {
+            "path": "granite-4.2-8b-q4_k_m.gguf",
+            "sha256": "861594499d1e3a5818aa666cc71cefa265abcc758c0b612fef3c6451371a767f",
+            "size_bytes": 5347917312
+          }
+        ],
+        "kind": "original",
+        "repo": "ibm-granite/granite-4.2-8b",
+        "revision": "a7042144125ce5ae64f89610e8289647fc000b9a"
+      }
+    }
+  },
+  "format": "qompass-model-index/1",
+  "snapshot": {
+    "census_tool": "generate-model-registry.py",
+    "generated_at": "2026-12-20",
+    "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
+    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+  }
+}
