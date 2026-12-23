@@ -44,9 +44,10 @@ fn stage_label(stage: &str) -> &'static str {
 
 /// The one outbound link each study page carries: the manuscript's
 /// folder in the Odyssey repository, with its draft, figures and
-/// status record.
-fn github_url(slug: &str) -> String {
-    format!("https://github.com/qompassai/Odyssey/tree/main/manuscripts/{slug}")
+/// status record. The repository's public home is Codeberg; the
+/// GitHub repository no longer resolves.
+fn repository_url(slug: &str) -> String {
+    format!("https://codeberg.org/qompassai/odyssey/src/branch/main/manuscripts/{slug}")
 }
 
 /// Route entry for `/research/:slug`: a ready study page renders its
@@ -134,8 +135,8 @@ fn ManuscriptStudy(page: &'static ManuscriptPage) -> impl IntoView {
                         "of truth for its stage."
                     </p>
                     <p>
-                        <a href={github_url(page.slug)}>
-                            "Draft and code on GitHub — Odyssey/manuscripts/" {page.slug}
+                        <a href={repository_url(page.slug)}>
+                            "Draft and code on Codeberg — Odyssey/manuscripts/" {page.slug}
                         </a>
                     </p>
                 </section>

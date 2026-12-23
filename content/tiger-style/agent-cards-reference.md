@@ -48,7 +48,7 @@ No required fields in the proto: `uri`, `description`, `required`
 (bool), `params` (object). Rules: anyone may define one; the URI
 identifies it and carries its version; a breaking change MUST mint
 a new URI; official namespace is
-`https://a2a-protocol.org/extensions/{name}/v1`; URIs are
+`a2a-protocol.org/extensions/{name}/v1`; URIs are
 identifiers (HTTP access not expected). Activation is via the
 `A2A-Extensions` header and is off by default; `required: true`
 means the agent MUST reject non-activating clients. Extensions
@@ -89,7 +89,7 @@ Protected header MUST include `alg` and `kid`; typ SHOULD be
 ## Discovery (§8)
 
 Servers MUST make a card available. Canonical:
-`https://{domain}/.well-known/agent-card.json` (IANA-registered,
+`{domain}/.well-known/agent-card.json` (IANA-registered,
 permanent). The legacy `/.well-known/agent.json` was pre-0.3 only.
 Other mechanisms: registries/catalogs (the spec prescribes NO
 standard registry API) and direct configuration. Caching (§8.6,

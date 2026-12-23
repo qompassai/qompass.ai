@@ -161,7 +161,7 @@ version to match the card.
 
 ## Serving and discovery (when a card goes public)
 
-- Canonical path: `https://{domain}/.well-known/agent-card.json`
+- Canonical path: `{domain}/.well-known/agent-card.json`
   (IANA-registered). The pre-0.3 `agent.json` path is NOT required
   or recommended by v1.0; mirroring it is community practice only.
 - Caching (spec SHOULD-level): Cache-Control max-age, ETag from
