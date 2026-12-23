@@ -333,6 +333,71 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          loopback trust of the GUI it fronts.",
     ),
     detail(
+        "ghost",
+        None,
+        Some(
+            "Ghost runs as ghostd on the Ghost mail host, serving MCP over stdio with \
+             an A2A line channel beside it. This page does not reproduce a client \
+             config it has not verified against the host; the repo carries the launch.",
+        ),
+        &[],
+        Some(
+            "Twenty-one ghost_* tools in two classes \u{2014} eleven observe, ten action \u{2014} \
+             read from the server's own --describe surface (census of record, \
+             2026-12-19). Observe tools are read-only; action tools run only behind \
+             the guard.",
+        ),
+        "The control plane for the Ghost host (dovecot / postfix / rspamd): observe \
+         freely, act under the guard. Every action-class tool runs only behind a \
+         valid operator approval bound to the action's digest, or an in-scope \
+         Owner-flipped autonomy window \u{2014} and some actions are never \
+         autonomy-eligible in v1. The census card verdict is error: the card \
+         carries no invocation facts, so the live surface stands unprobed there.",
+    ),
+    detail(
+        "glass-face",
+        None,
+        Some(
+            "Glass-face is not installed on the census host \u{2014} its install state \
+             directory is empty \u{2014} so there is no verified launch to reproduce; the \
+             repo carries the install.",
+        ),
+        &[],
+        Some(
+            "The surface, per the server's repo: server status, doctor probes, and a \
+             runtime render/compute capability report with the per-platform backend \
+             matrix \u{2014} MCP (modern era only), A2A, TUI, and GUI faces over one \
+             observation core.",
+        ),
+        "Fleet faces for Qompass AI Glass \u{2014} the hbbs/hbbr rendezvous and relay \
+         server: status, doctor probes, and a capability report that says what the \
+         runtime can actually render and compute, per platform. Four faces (MCP, \
+         A2A, TUI, GUI) read from one observation core, so every face reports the \
+         same host.",
+    ),
+    detail(
+        "gunsmith",
+        None,
+        Some(
+            "Gunsmith runs as a stdio MCP server from its cargo package (gunsmith \
+             0.5.0). This page does not reproduce a client config it has not \
+             verified against the current release; the repo carries the launch.",
+        ),
+        &[],
+        Some(
+            "Thirteen tools, per the census: the /opt fleet census, agent-card \
+             verification against each server's live tools/list, card regeneration \
+             from the live surface, and the skills census. The census card verdict \
+             for gunsmith itself: agree.",
+        ),
+        "The fleet's skill and agent-card manager \u{2014} the server that keeps the \
+         fleet's capability manifests truthful: it censuses the /opt fleet, \
+         verifies each member's agent card against its live tools/list, \
+         regenerates cards from the live surface, and censuses skills. It is \
+         also the estate's skills server of record, serving skills over MCP \
+         (SEP-2640).",
+    ),
+    detail(
         "lumen",
         Some(("/home/phaedrus/.GH/Qompass/lumen/target/debug/lumen", &[])),
         None,
@@ -368,6 +433,21 @@ pub const MCP_DETAILS: &[McpDetail] = &[
         "Revenue alignment: a scanned opportunity pipeline (scan, align, validate, refine, \
          queue) with the Qompass (SFW) and NTRanch lanes hard-separated server-side — only \
          the operator changes a lane. Phaedrus files research findings into lupin as drafts.",
+    ),
+    detail(
+        "maglia",
+        None,
+        Some(
+            "There is no MCP launch: maglia-coord is a coordination server, not an \
+             MCP stdio server. This entry is the roster's discovery record for the \
+             platform.",
+        ),
+        &[],
+        Some("No MCP tool surface \u{2014} the coordination plane distributes keys and policy and never sees traffic."),
+        "The estate's own multi-node post-quantum VPN: a kernel WireGuard data \
+         plane, a Rosenpass hybrid key plane (Classic McEliece + ML-KEM-768), \
+         and an estate-built coordination plane (maglia-coord) that distributes \
+         keys and policy but never sees traffic.",
     ),
     detail(
         "meister",
@@ -416,6 +496,24 @@ pub const MCP_DETAILS: &[McpDetail] = &[
         "The Qompass SFW game maker: authoring and project state for SFW games — \
          projects, cast, canon, scenes, systems, dialogue, levels, playtests, and \
          release preparation — with a live lane gate on the content path.",
+    ),
+    detail(
+        "ontrack",
+        None,
+        Some(
+            "OnTrack runs as a stdio MCP server from its cargo package (ontrack \
+             0.2.0). This page does not reproduce a client config it has not \
+             verified against the current release; the repo carries the launch.",
+        ),
+        &[],
+        Some(
+            "Six tools, per the census: stop-list parsing, geocoding, distance \
+             matrices, route optimization, and route CSV export, with a live MCP \
+             Apps status board. Card verdict in the census: agree.",
+        ),
+        "Route optimization over MCP: stops in, an optimized route out. OnTrack \
+         parses a stop list, geocodes the stops, builds the distance matrix, \
+         optimizes the route, and exports the route CSV.",
     ),
     detail(
         "overrule",
@@ -513,6 +611,66 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          version, capabilities, client info); an empty initialize gets no answer.",
     ),
     detail(
+        "qonfig",
+        None,
+        Some(
+            "The census live probe failed (spawn qonfig: no such file), so the \
+             surface is unverified and this page reproduces no launch; the repo \
+             carries it.",
+        ),
+        &[],
+        Some(
+            "The designed surface, per the repo: parse, validate, plan, and apply \
+             link/clean/create/shell dotfile configs (YAML, JSON, JSONC), with \
+             MCP and A2A faces and a 3D TUI. Unverified \u{2014} the census probe could \
+             not spawn the binary.",
+        ),
+        "A dotfile manager: parse, validate, plan, and apply link, clean, \
+         create, and shell configs across YAML, JSON, and JSONC, with MCP and \
+         A2A faces and a 3D TUI.",
+    ),
+    detail(
+        "qudit",
+        None,
+        Some(
+            "Qudit runs as a stdio MCP server from its cargo package (qudit \
+             0.1.0); the same binary serves an A2A face (a2a-serve) over loopback \
+             HTTP. This page does not reproduce a client config it has not \
+             verified against the current release; the repo carries the launch.",
+        ),
+        &[],
+        Some(
+            "Six tools, per the census: the parts catalog, laptop repairability \
+             lookup, build-script validation against the compatibility engine, \
+             and build-sheet generation. Card verdict in the census: disagree \
+             (7 diffs) \u{2014} the card and the live surface differ, and the census \
+             records where.",
+        ),
+        "The PC/laptop builder: a parts catalog and a laptop repairability \
+         lookup, build-script validation against the compatibility engine, and \
+         build-sheet generation.",
+    ),
+    detail(
+        "qxet",
+        None,
+        Some(
+            "The census live probe failed (spawn qxet-serve: no such file), so \
+             the surface is unverified and this page reproduces no launch; the \
+             repo carries it.",
+        ),
+        &[],
+        Some(
+            "The designed surface, per the repo: FastCDC chunking into a \
+             SHA-256-addressed, deduplicated chunk store with hash-verified, \
+             fail-closed reads \u{2014} MCP (modern era only) with an A2A face; the \
+             qxet CLI surface is preserved whole in qxet-cli. Unverified \u{2014} the \
+             census probe could not spawn qxet-serve.",
+        ),
+        "A content-addressed store for large binary artifacts: FastCDC \
+         chunking, deduplicated SHA-256-addressed chunks, and hash-verified \
+         reads that fail closed \u{2014} a hash mismatch is a refusal, not a warning.",
+    ),
+    detail(
         "pratique",
         None,
         Some(
@@ -572,6 +730,26 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          is the recorded mitigation.",
     ),
     detail(
+        "sinfonia",
+        None,
+        Some(
+            "Sinfonia runs as a stdio MCP server from its cargo package \
+             (sinfonia 0.2.0). This page does not reproduce a client config it \
+             has not verified against the current release; the repo carries \
+             the launch.",
+        ),
+        &[],
+        Some(
+            "Seven tools, per the census: device capabilities, the frame-return \
+             codec ladder, validated session requests, and deterministic host \
+             admission. Card verdict in the census: disagree (13 diffs).",
+        ),
+        "The contract core for the estate's wireless GPU platform \u{2014} a symphony \
+         of GPUs: device capabilities, validated session requests, and \
+         deterministic host admission for API-remoted rendering (Mesa \
+         Venus/Zink), scoped CUDA shims, and NVENC/Quick Sync frame return.",
+    ),
+    detail(
         "slipway",
         None,
         Some(
@@ -596,6 +774,26 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          light-show Play AAB vs F-Droid APK comparison is its L2 consumer. Four \
          certifications (light-show and ONTrack, Play and F-Droid) remain honestly \
          not_certified, blocked on owner-side items recorded in the repo.",
+    ),
+    detail(
+        "spina",
+        None,
+        Some(
+            "The census live probe failed (spawn spina: no such file), so the \
+             surface is unverified and this page reproduces no launch; the repo \
+             carries it.",
+        ),
+        &[],
+        Some(
+            "The designed surface, per the repo: census, transcode, and verify \
+             of Spine skeletons and animations into the estate rig format and \
+             torogao-motion-clip/2 \u{2014} MCP (modern era only) with an A2A face; \
+             the CLI surface (census/transcode/verify/oracle/selftest) is \
+             preserved whole. Unverified \u{2014} the census probe could not spawn \
+             the binary.",
+        ),
+        "A clean-room Spine skeleton/animation transcoder: Spine in, the \
+         estate rig format and torogao-motion-clip/2 out.",
     ),
     detail(
         "tackle",
@@ -914,6 +1112,42 @@ pub const MCP_LINKS: &[McpLinks] = &[
         Some("Not listed under ai.qompass — upstream project."),
     ),
     links(
+        "ghost",
+        Some("0.1.0"),
+        None,
+        None,
+        None,
+        "No DOI verified \u{2014} the firsthand verification pass this table carries (2026-12-01) predates this entry; no Zenodo record is stated until one is verified.",
+        None,
+        Some("No crates.io publication verified \u{2014} the 2026-12-01 verification pass predates this entry."),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
+        "glass-face",
+        Some("0.1.0"),
+        None,
+        None,
+        None,
+        "No DOI verified \u{2014} the firsthand verification pass this table carries (2026-12-01) predates this entry; no Zenodo record is stated until one is verified.",
+        None,
+        Some("No crates.io publication verified \u{2014} the 2026-12-01 verification pass predates this entry."),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
+        "gunsmith",
+        Some("0.5.0"),
+        None,
+        None,
+        None,
+        "No DOI verified \u{2014} the firsthand verification pass this table carries (2026-12-01) predates this entry; no Zenodo record is stated until one is verified.",
+        None,
+        Some("No crates.io publication verified \u{2014} the 2026-12-01 verification pass predates this entry."),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
         "lumen",
         Some("0.2.0"),
         None,
@@ -938,6 +1172,18 @@ pub const MCP_LINKS: &[McpLinks] = &[
         staged_note!("0.1.1"),
     ),
     links(
+        "maglia",
+        Some("0.1.0"),
+        None,
+        None,
+        None,
+        "No DOI verified \u{2014} the firsthand verification pass this table carries (2026-12-01) predates this entry; no Zenodo record is stated until one is verified.",
+        None,
+        Some("No crates.io publication verified \u{2014} the 2026-12-01 verification pass predates this entry."),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
         "meister",
         Some("0.7.0"),
         None,
@@ -948,6 +1194,18 @@ pub const MCP_LINKS: &[McpLinks] = &[
         None,
         Some("0.6.1"),
         staged_note!("0.7.0"),
+    ),
+    links(
+        "ontrack",
+        Some("0.2.0"),
+        None,
+        None,
+        None,
+        "No DOI verified \u{2014} the firsthand verification pass this table carries (2026-12-01) predates this entry; no Zenodo record is stated until one is verified.",
+        None,
+        Some("No crates.io publication verified \u{2014} the 2026-12-01 verification pass predates this entry."),
+        None,
+        Some("Not listed on the MCP Registry."),
     ),
     links(
         "overrule",
@@ -1002,6 +1260,42 @@ pub const MCP_LINKS: &[McpLinks] = &[
         staged_note!("0.1.2"),
     ),
     links(
+        "qonfig",
+        Some("0.2.0"),
+        None,
+        None,
+        None,
+        "No DOI verified \u{2014} the firsthand verification pass this table carries (2026-12-01) predates this entry; no Zenodo record is stated until one is verified.",
+        None,
+        Some("No crates.io publication verified \u{2014} the 2026-12-01 verification pass predates this entry."),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
+        "qudit",
+        Some("0.1.0"),
+        None,
+        None,
+        None,
+        "No DOI verified \u{2014} the firsthand verification pass this table carries (2026-12-01) predates this entry; no Zenodo record is stated until one is verified.",
+        None,
+        Some("No crates.io publication verified \u{2014} the 2026-12-01 verification pass predates this entry."),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
+        "qxet",
+        Some("0.2.0"),
+        None,
+        None,
+        None,
+        "No DOI verified \u{2014} the firsthand verification pass this table carries (2026-12-01) predates this entry; no Zenodo record is stated until one is verified.",
+        None,
+        Some("No crates.io publication verified \u{2014} the 2026-12-01 verification pass predates this entry."),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
         "pratique",
         None,
         Some("No server.json — the version of record is the crate and release line (0.2.0)."),
@@ -1029,6 +1323,18 @@ pub const MCP_LINKS: &[McpLinks] = &[
         ),
     ),
     links(
+        "sinfonia",
+        Some("0.2.0"),
+        None,
+        None,
+        None,
+        "No DOI verified \u{2014} the firsthand verification pass this table carries (2026-12-01) predates this entry; no Zenodo record is stated until one is verified.",
+        None,
+        Some("No crates.io publication verified \u{2014} the 2026-12-01 verification pass predates this entry."),
+        None,
+        Some("Not listed on the MCP Registry."),
+    ),
+    links(
         "slipway",
         Some("0.2.0"),
         None,
@@ -1039,6 +1345,18 @@ pub const MCP_LINKS: &[McpLinks] = &[
         None,
         Some("1.1.1"),
         staged_note!("0.2.0"),
+    ),
+    links(
+        "spina",
+        Some("0.2.0"),
+        None,
+        None,
+        None,
+        "No DOI verified \u{2014} the firsthand verification pass this table carries (2026-12-01) predates this entry; no Zenodo record is stated until one is verified.",
+        None,
+        Some("No crates.io publication verified \u{2014} the 2026-12-01 verification pass predates this entry."),
+        None,
+        Some("Not listed on the MCP Registry."),
     ),
     links(
         "tackle",
