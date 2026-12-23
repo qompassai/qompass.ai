@@ -3160,8 +3160,14 @@ a.download-box .download-state {
   background: var(--chart);
   border: 1px solid var(--chart-line);
   border-radius: 4px;
+  display: block;
   margin: 0 auto 0.7rem;
   max-width: 54rem;
+  text-decoration: none;
+}
+a.ts-chapter:hover,
+a.ts-chapter:focus-visible {
+  border-color: var(--brass-dim);
 }
 /* — Standards bands: each band is a collapsible section with a
    centred heading; its cards fill the width in a responsive grid
@@ -3208,27 +3214,19 @@ a.download-box .download-state {
   max-width: none;
   width: 100%;
 }
-.ts-summary {
+.ts-card-head {
   align-items: center;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  list-style: none;
   padding: 1rem 1.1rem 0.9rem;
   text-align: center;
 }
-.ts-summary::-webkit-details-marker {
-  display: none;
-}
-.ts-summary::after {
+.ts-card-head::after {
   color: var(--brass);
-  content: "▾";
+  content: "→";
   font-size: 0.8rem;
   line-height: 1;
-}
-.ts-chapter[open ] > .ts-summary::after {
-  transform: rotate(180deg);
 }
 .ts-defs {
   height: 0;
@@ -3375,21 +3373,18 @@ a.download-box .download-state {
 }
 @media (prefers-reduced-motion: no-preference) {
   /* Chapter icons rest still; the orbit ring and halo move only
-     while the summary is hovered or keyboard-focused, or while
-     the chapter stands open — the state a tap leaves it in. */
-  .ts-summary:hover .ts-icon-ring,
-  .ts-summary:focus-visible .ts-icon-ring,
-  .ts-chapter[open ] > .ts-summary .ts-icon-ring {
+     while the chapter's card is hovered or keyboard-focused. */
+  .ts-chapter:hover .ts-icon-ring,
+  .ts-chapter:focus-visible .ts-icon-ring {
     animation: ts-icon-spin 26s linear infinite;
     transform-box: fill-box;
     transform-origin: center;
   }
-  .ts-summary:hover .ts-icon-halo,
-  .ts-summary:focus-visible .ts-icon-halo,
-  .ts-chapter[open ] > .ts-summary .ts-icon-halo {
+  .ts-chapter:hover .ts-icon-halo,
+  .ts-chapter:focus-visible .ts-icon-halo {
     animation: ts-icon-pulse 5s ease-in-out infinite alternate;
   }
-  .ts-summary::after {
+  .ts-card-head::after {
     transition: transform 0.25s ease;
   }
   @keyframes ts-icon-spin {

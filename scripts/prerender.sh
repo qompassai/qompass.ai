@@ -9,11 +9,14 @@ SITE="target/site"
 DIST="dist"
 ROUTES=("/" "/research" "/solutions" "/solutions/apps" "/solutions/mcp-servers" "/solutions/packages" "/solutions/mcp" "/solutions/skills" "/analysis" "/standards" "/about" "/privacy" "/legal" "/ontrack/privacy" "/light-show" "/light-show/testers" "/field-notes")
 
-# Tiger Style full references: one quiet page per imported reference,
-# linked only from its chapter on /standards.
-for ref in content/tiger-style/*-reference.md; do
-    [ -e "$ref" ] || continue
-    slug="$(basename "$ref" -reference.md)"
+# Tiger Style chapters: one page per imported guide, linked from
+# its card on /standards. Every guide gets a page — the chapter
+# writeup stands there, with its full reference below it where
+# the guide carries one (the *-reference.md files).
+for guide in content/tiger-style/*.md; do
+    [ -e "$guide" ] || continue
+    case "$guide" in *-reference.md) continue ;; esac
+    slug="$(basename "$guide" .md)"
     ROUTES+=("/standards/$slug")
 done
 

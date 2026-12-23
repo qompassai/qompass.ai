@@ -1009,9 +1009,10 @@ struct TigerLanguage {
 
 /// Adapt a guide's repo-relative links for the web.
 ///
-/// Its own full reference lives at `/standards/<slug>`, and sibling
-/// guides are chapters of `/standards`. Link targets only — the
-/// text is verbatim, copied from `~/workspace/skills/tiger-style-*/`.
+/// Its own page lives at `/standards/<slug>`, and sibling guides
+/// stand on pages of their own under the same root. Link targets
+/// only — the text is verbatim, copied from
+/// `~/workspace/skills/tiger-style-*/`.
 fn adapt_links(md: &str, slug: &str) -> String {
     let mut out = String::with_capacity(md.len());
     let mut rest = md;
@@ -1026,7 +1027,7 @@ fn adapt_links(md: &str, slug: &str) -> String {
         if url.starts_with("references/") {
             let _ = write!(out, "/standards/{slug}");
         } else if let Some(sib) = url.strip_prefix("../tiger-style-").and_then(|s| s.strip_suffix("/SKILL.md")) {
-            let _ = write!(out, "/standards#chapter-{sib}");
+            let _ = write!(out, "/standards/{sib}");
         } else {
             out.push_str(url);
         }
