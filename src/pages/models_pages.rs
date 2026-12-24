@@ -580,8 +580,15 @@ mod tests {
         let bonsai = model_entry("ternary-bonsai-2.5-27b").unwrap();
         assert_eq!(bonsai.resolution_kind, "estate-upload");
         assert_eq!(bonsai.resolution_repo, "NTRanch/Ternary-Bonsai-2.5-27B-GGUF");
+        // devstral-24b was the "original" exemplar until 2026-12-24, when
+        // the Owner ruled the five unvouched entries estate-uploaded; it is
+        // an estate-upload exemplar now, and qwen3-8b (data-cures lane,
+        // pinned to the publisher's own GGUF repo) carries "original".
         let devstral = model_entry("devstral-24b").unwrap();
-        assert_eq!(devstral.resolution_kind, "original");
+        assert_eq!(devstral.resolution_kind, "estate-upload");
+        assert_eq!(devstral.resolution_repo, "NTRanch/Devstral-Small-2505-GGUF");
+        let qwen3_8b = model_entry("qwen3-8b").unwrap();
+        assert_eq!(qwen3_8b.resolution_kind, "original");
         let dfn = model_entry("deepfilternet3").unwrap();
         assert_eq!(dfn.resolution_kind, "none");
     }
