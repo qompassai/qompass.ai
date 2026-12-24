@@ -184,7 +184,7 @@ fn ModelCardView(entry: &'static ModelEntry) -> impl IntoView {
                 <div class="skill-headings">
                     <h3>{entry.display_name}</h3>
                     <p class="skill-name">
-                        <a href=format!("/models/{name}")>{name}</a>
+                        <a href=format!("/models/{name}/")>{name}</a>
                     </p>
                 </div>
                 <span class="skill-cat">{entry.class}</span>

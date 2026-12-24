@@ -166,7 +166,7 @@ done
 # Model Registry pages: one page per model the /models index
 # links, so MODEL_ENTRIES in the generated
 # src/pages/model_registry_data.rs is the one place to add a model.
-mapfile -t MODEL_ROUTES < <(grep -o 'href="/models/[a-z0-9.-]*"' "$DIST/models/index.html" \
+mapfile -t MODEL_ROUTES < <(grep -o 'href="/models/[a-z0-9.-]*/\?"' "$DIST/models/index.html" \
     | sed -e 's/^href="//' -e 's/"$//' | sort -u)
 if [ "${#MODEL_ROUTES[@]}" -eq 0 ]; then
     echo "prerender: /models links no model pages" >&2
