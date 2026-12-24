@@ -28,7 +28,11 @@
     "display_name": "Granite 4.2 8B",
     "evals": [],
     "family": "granite",
-    "hf_estate": null,
+    "hf_estate": {
+      "repo": "NTRanch/granite-4.2-8b-GGUF",
+      "revision": "ed971ade0eed2489d08748a50facfded532b9c9e",
+      "url": "https://huggingface.co/NTRanch/granite-4.2-8b-GGUF"
+    },
     "hf_original": {
       "repo": "ibm-granite/granite-4.2-8b",
       "revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
@@ -38,6 +42,10 @@
       {
         "snapshot_date": "2026-12-20",
         "version": "b9b3ba329e1ae0817d96f15c0d7b3a8f0875841df8cc62ac7f9c2d92ec408890"
+      },
+      {
+        "snapshot_date": "2026-12-24",
+        "version": "8fa801903032f5e2c35591158b43117fbd731bb9074f692874e465c1bc97857f"
       }
     ],
     "id": "MD-0005",
@@ -77,9 +85,9 @@
             "size_bytes": 5347917312
           }
         ],
-        "kind": "original",
-        "repo": "ibm-granite/granite-4.2-8b",
-        "revision": "a7042144125ce5ae64f89610e8289647fc000b9a"
+        "kind": "estate-upload",
+        "repo": "NTRanch/granite-4.2-8b-GGUF",
+        "revision": "ed971ade0eed2489d08748a50facfded532b9c9e"
       }
     }
   },
@@ -87,8 +95,8 @@
   "snapshot": {
     "census_tool": "generate-model-registry.py",
     "generated_at": "2026-12-24",
-    "snapshot_id": "sha256:8a321275cb073c795cd182e451c7d123c843725b6b4a14f86faefaf2bd2cab91",
-    "source_snapshot_id": "sha256:8a321275cb073c795cd182e451c7d123c843725b6b4a14f86faefaf2bd2cab91",
-    "supersedes": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+    "snapshot_id": "sha256:ff064ab11545f71e85ab2b6e4e9849f06fdb02b087a35faf367c2f596bd83d4e",
+    "source_snapshot_id": "sha256:ff064ab11545f71e85ab2b6e4e9849f06fdb02b087a35faf367c2f596bd83d4e",
+    "supersedes": "sha256:8a321275cb073c795cd182e451c7d123c843725b6b4a14f86faefaf2bd2cab91"
   }
 }

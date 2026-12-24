@@ -43,7 +43,11 @@
     "display_name": "Qwen3-Coder-30B-A3B-Instruct",
     "evals": [],
     "family": "qwen3",
-    "hf_estate": null,
+    "hf_estate": {
+      "repo": "NTRanch/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+      "revision": "619fb6bc00c6160b89077697045b634914ce8213",
+      "url": "https://huggingface.co/NTRanch/Qwen3-Coder-30B-A3B-Instruct-GGUF"
+    },
     "hf_original": {
       "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
       "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
@@ -53,6 +57,10 @@
       {
         "snapshot_date": "2026-12-20",
         "version": "dcef45db61fb45efa345edcbc64b2dac65fb0c31c171d3b6826d8ccfb9c68805"
+      },
+      {
+        "snapshot_date": "2026-12-24",
+        "version": "b919a054b8ad0b894d232337c3f175edcfac852d3a268d56459fdad8cfc4c1b4"
       }
     ],
     "id": "MD-0002",
@@ -92,9 +100,9 @@
             "size_bytes": 18556688320
           }
         ],
-        "kind": "original",
-        "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
-        "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120"
+        "kind": "estate-upload",
+        "repo": "NTRanch/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+        "revision": "619fb6bc00c6160b89077697045b634914ce8213"
       }
     }
   },
@@ -102,8 +110,8 @@
   "snapshot": {
     "census_tool": "generate-model-registry.py",
     "generated_at": "2026-12-24",
-    "snapshot_id": "sha256:8a321275cb073c795cd182e451c7d123c843725b6b4a14f86faefaf2bd2cab91",
-    "source_snapshot_id": "sha256:8a321275cb073c795cd182e451c7d123c843725b6b4a14f86faefaf2bd2cab91",
-    "supersedes": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+    "snapshot_id": "sha256:ff064ab11545f71e85ab2b6e4e9849f06fdb02b087a35faf367c2f596bd83d4e",
+    "source_snapshot_id": "sha256:ff064ab11545f71e85ab2b6e4e9849f06fdb02b087a35faf367c2f596bd83d4e",
+    "supersedes": "sha256:8a321275cb073c795cd182e451c7d123c843725b6b4a14f86faefaf2bd2cab91"
   }
 }
