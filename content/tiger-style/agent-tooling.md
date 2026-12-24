@@ -73,6 +73,23 @@ agents in an `agents/` folder at the root of the organization's
 `.github` repository. A general top-level `agents/` directory is a
 local choice, not a convention anyone else reads.
 
+## The same layout on Windows 11
+
+The homes above are home-relative, and on Windows 11 the home is
+`%USERPROFILE%`: the user skill home is `%USERPROFILE%\.agents\skills\`,
+Codex keeps its configuration in `%USERPROFILE%\.codex`, Claude Code in
+`%USERPROFILE%\.claude`, and OpenCode keeps the same `.config\opencode`
+folder under the profile (`%USERPROFILE%\.config\opencode`). The
+machine-wide scopes move to the Windows known folders instead of `/etc`:
+Codex's system configuration and admin requirements live in
+`%ProgramData%\OpenAI\Codex`, Claude Code's managed settings in
+`C:\ProgramData\ClaudeCode\managed-settings.json`, and OpenCode's
+system directory is `%ProgramData%\opencode`. One practice changes
+shape: the symlink bridge. Creating symbolic links on Windows requires
+an elevated shell or Developer Mode, so where neither is available a
+directory junction (`mklink /J`) is the bridge for skill folders — it
+needs no elevation, and readers resolve it the same way.
+
 ## What we do not claim
 
 Two parts of our own layout are conventions of ours, stated here so

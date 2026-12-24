@@ -56,7 +56,7 @@ description = "Make the symlink with a relative path"
 [[config]]
 name = "clean"
 default = "`[\"~\", ~/.config]` (repo's own qonfig.yaml)"
-description = "Directories checked for dead symlinks pointing into the dotfiles directory; dead links are removed"
+description = "Directories checked for dead symlinks pointing into the dotfiles directory; dead links are removed (`~` is the user home directory — `%USERPROFILE%` on Windows 11)"
 
 [[config]]
 name = "shell[].command / description / stdin / stdout / stderr"

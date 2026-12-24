@@ -412,8 +412,10 @@ moves beyond that contract. Review AUR `PKGBUILD`, sources, checksums, and hooks
 Build as an ordinary user; never use `sudo` for project package managers.
 
 Keep configuration, caches, state, and temporary runtime files in their proper
-XDG locations when writing user applications. Honor explicit overrides; avoid
-assuming the current directory is trusted. Do not put credentials in a repo,
+XDG locations on Linux — and in the corresponding Windows known folders on
+Windows 11 (%APPDATA% for configuration, %LOCALAPPDATA% for the rest) — when
+writing user applications. Honor explicit overrides; avoid assuming the
+current directory is trusted. Do not put credentials in a repo,
 build cache, environment dump, or command line. The commands below are validation
 recipes, not automatic installation scripts. Run project build code only after
 reviewing the repository and its dependencies.

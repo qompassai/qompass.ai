@@ -91,7 +91,7 @@ description = "Forward mail to an external address"
 [[config]]
 name = "ghost.mailDirectory"
 default = "$XDG_DATA_HOME/mail"
-description = "Where to store mail (rootless/XDG default per the option text)"
+description = "Where to store mail (rootless/XDG default per the option text; Ghost is a NixOS module, so the path lives on the Linux host — no Windows form of the server exists)"
 
 [[config]]
 name = "ghost.enableImap"

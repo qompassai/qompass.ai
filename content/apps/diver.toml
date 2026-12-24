@@ -5,7 +5,7 @@ repo_url = "https://github.com/qompassai/Diver"
 mark = "/img/projects/diver.webp"
 ready = true
 
-summary = "Diver is Qompass AI's Neovim configuration — billed in its README as \"Your Blazingly Fast Everything Editor\" — installed at `~/.config/nvim`, targeting Neovim 0.13+ and Lua 5.1+LuaJIT, with per-language LSP configs under `lsp/`, Lua modules under `lua/`, and queries, scripts and tests in-tree."
+summary = "Diver is Qompass AI's Neovim configuration — billed in its README as \"Your Blazingly Fast Everything Editor\" — installed at `~/.config/nvim` (on Windows 11, at `%LOCALAPPDATA%\\nvim` — Neovim's own stdpath config home there), targeting Neovim 0.13+ and Lua 5.1+LuaJIT, with per-language LSP configs under `lsp/`, Lua modules under `lua/`, and queries, scripts and tests in-tree."
 
 how = [
     "Neovim loads `init.lua`, which sets `<Space>` to `<Nop>`, runs early options, and enables the Lua loader. Source: GitHub `qompassai/diver` `init.lua`.",

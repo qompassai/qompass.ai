@@ -399,7 +399,9 @@ changes. Sensitive operations need a reviewed handle-based traversal/open policy
 clear symlink policy.
 
 Keep configuration, persistent state, and cache distinct. Respect configured XDG locations
-and validate environment-derived paths. Use restrictive permissions when creating secrets;
+on Linux and the corresponding Windows known folders on Windows 11
+(%APPDATA% for configuration, %LOCALAPPDATA% for state and cache), and
+validate environment-derived paths. Use restrictive permissions when creating secrets;
 changing permissions afterward leaves a possible exposure interval.
 
 Write important updates through a temporary file in the destination filesystem, then rename

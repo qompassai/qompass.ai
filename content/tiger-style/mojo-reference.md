@@ -452,7 +452,9 @@ Validate paths against the operation's authority. String prefix checks and a one
 canonicalization are not complete defenses against symlinks or concurrent path changes.
 Use a reviewed filesystem boundary for sensitive operations.
 
-Keep config, state, and cache distinct and respect configured XDG locations. Create secret
+Keep config, state, and cache distinct and respect configured XDG locations
+on Linux and the corresponding Windows known folders on Windows 11
+(%APPDATA% for config, %LOCALAPPDATA% for state and cache). Create secret
 files with restrictive permissions from the outset. Use secure temporary-file creation and
 bound file reads, traversal, archive expansion, and output sizes.
 

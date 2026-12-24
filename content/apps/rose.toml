@@ -13,7 +13,7 @@ how = [
     "Models are pulled, run and managed from the CLI (`rose run`, `rose pull`, `rose ls`, `rose ps`, `rose stop`, `rose rm`), and customized by writing a `Modelfile` and running `rose create -f Modelfile`. Source: GitHub rose `docs/cli.mdx`.",
     "Applications call the REST API — e.g. `POST http://localhost:11434/api/chat` with a model and messages — or the Python/JavaScript client libraries shown in the README. Source: GitHub rose README.md, \"REST API\".",
     "Coding/agent integrations are launched and configured through `rose launch` (e.g. `rose launch claude`, `rose launch claude --model qwen3.5`, `rose launch droid --config`). Source: GitHub rose `docs/cli.mdx`.",
-    "Fork identity is enforced in configuration: only `ROSE_*` environment variables are read (`OLLAMA_*` are not aliases), the default model store is `$XDG_DATA_HOME/rose/models` (or `~/.local/share/rose/models`), `ROSE_MODELS` always wins, and unqualified model names resolve against `harbor.qompass.ai`. Source: GitHub rose `docs/rose.md`; `envconfig/config.go`.",
+    "Fork identity is enforced in configuration: only `ROSE_*` environment variables are read (`OLLAMA_*` are not aliases), the default model store is `$XDG_DATA_HOME/rose/models` (or `~/.local/share/rose/models` — on Windows 11, `%USERPROFILE%\\.local\\share\\rose\\models`, since rose resolves its homes from the XDG variables or the OS home directory on every platform), `ROSE_MODELS` always wins, and unqualified model names resolve against `harbor.qompass.ai`. Source: GitHub rose `docs/rose.md`; `envconfig/config.go`.",
 ]
 
 gaps = "- The GitHub README is upstream-Ollama-shaped: install commands and several links still point at ollama.com / Ollama-named artifacts, and community/library lists are inherited upstream content. The fork-specific facts above come from `docs/rose.md` and `envconfig/config.go`, not the README.\n- The sandbox clone's README (`~/workspace/repos/rose/README.md`) is older organisational boilerplate (Responsible Open Science Engine framing, FAQ, licensing essay) with no install, CLI or configuration content; it disagrees with the current GitHub README and was not used for CONFIG/CONTROLS.\n- Not in this branch, per `docs/rose.md`: the hybrid-TLS transport layer lives on a separate branch and is not ported forward yet; the HTTP API is unauthenticated.\n- Full `ROSE_*` variable list was not exhaustively transcribed; `rose serve --help` is the documented way to view settable variables, and only variables verified in `envconfig/config.go` are listed above."
@@ -25,7 +25,7 @@ description = "IP address / bind for the rose server"
 
 [[config]]
 name = "ROSE_MODELS"
-default = "$XDG_DATA_HOME/rose/models`, else `~/.local/share/rose/models"
+default = "$XDG_DATA_HOME/rose/models`, else `~/.local/share/rose/models` (Windows 11: `%USERPROFILE%\\.local\\share\\rose\\models`)"
 description = "Path to the models directory; no fallback to a stock `~/.ollama/models` store"
 
 [[config]]

@@ -77,6 +77,29 @@ of truth drift. Codex documents that it supports symlinked skill
 folders and follows the target when scanning; in practice the other
 readers resolve them identically. The same practice joins
 `AGENTS.md` and `CLAUDE.md`: one is authored, the other points at it.
+On Windows 11 the bridge needs one adjustment: symbolic links
+require an elevated shell or Developer Mode, so a directory junction
+(`mklink /J`) stands in for folder links where neither is available;
+readers resolve junctions as they resolve symlinks.
+
+## The Windows 11 forms
+
+The table's `~` paths are home-relative on every platform; on
+Windows 11 the home is `%USERPROFILE%`, so the user-scope rows read
+`%USERPROFILE%\.agents\skills\`, `%USERPROFILE%\.codex\config.toml`,
+`%USERPROFILE%\.claude\settings.json`, and — OpenCode keeping its
+`.config` layout under the profile —
+`%USERPROFILE%\.config\opencode\opencode.json`. The machine scopes
+have documented Windows homes of their own: Codex's system
+`config.toml` and admin `requirements.toml` live in
+`%ProgramData%\OpenAI\Codex` (the `/etc/codex` rows' counterpart);
+Claude Code's enterprise managed settings are
+`C:\ProgramData\ClaudeCode\managed-settings.json`; OpenCode's
+system directory is `%ProgramData%\opencode`, and it also reads a
+managed `Config` value from `HKLM\SOFTWARE\Policies\opencode`. The
+project-scope rows (`.agents/skills/`, `.claude/skills/`,
+`.opencode/`, `.github/`) are repository-relative and identical on
+Windows.
 
 ## Not published standards
 

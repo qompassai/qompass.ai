@@ -39,6 +39,11 @@ The profile declares that honestly AND spec-validly:
      carries the command — that is the binding's defined semantics.
    - Never claim a core binding (JSONRPC / GRPC / HTTP+JSON) that
      does not exist.
+   - On Windows 11, `url` likewise carries the command exactly as
+     clients invoke it there — the installed executable's path
+     (for example `%LOCALAPPDATA%\Programs\<server>\<server>.exe`).
+     The profile defines no canonical Windows install home; the card
+     states the real path, as it states the real command on Linux.
 2. The same URI names a `capabilities.extensions[]` entry
    (`required: false`) whose `params` carry the provisioning facts:
    `interface: "mcp"`, `implementation` (e.g. `rmcp`),
@@ -97,6 +102,10 @@ misstate how a client reaches it, so it carries its own binding
   owner-only) under the user's systemd manager; there is no
   network listener. A card under this binding states that fact in
   a `securitySchemes` entry (v1.0 oneof form).
+- This binding is defined for Linux user sessions: activation is by
+  systemd and the endpoint is a unix socket. No Windows form of the
+  binding is defined, and a card never declares it for a Windows
+  host.
 - Join invariant under this binding: name / version /
   registryName as below, exactly one interface with this binding,
   and the interface `url` == `unix://` + the expanded

@@ -853,7 +853,8 @@ pub const MCP_DETAILS: &[McpDetail] = &[
          host by API signature (never by open port), reports engine health, and identifies \
          itself. Stage A1 of the studio-parity program; the catalog, completion, and Create \
          stages follow. Rose is the default engine. Config is fail-closed TOML \
-         ($TWILIGHT_CONFIG or ~/.config/twilight/twilight.toml).",
+         ($TWILIGHT_CONFIG or ~/.config/twilight/twilight.toml — the ~ home is \
+         %USERPROFILE% on Windows 11).",
     ),
     detail(
         "volta",

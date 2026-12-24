@@ -11,7 +11,7 @@ how = [
     "Declare a repo's checks in a `.current.toml` manifest at the repo root — each `[[checks]]` entry names a check with a direct `argv` (no shell), a relative `workdir`, an optional `timeout_secs`, and optional `env`.",
     "Run `current run <repo> [check] [--results <path>]`: Current resolves the repo (a path, or a bare name under `$CURRENT_REPO_ROOTS`, then `~/.GH/Qompass`, then `~/workspace/repos`), loads its `.current.toml`, and runs the selected checks one at a time, in manifest order.",
     "Each check executes directly (no shell) with its workdir required to resolve inside the repo root; stdout/stderr are drained on separate threads with a 1 MiB retention cap per stream (draining continues past the cap; truncation is recorded), and a hard timeout kills and reaps the child.",
-    "One JSON object per check is appended to the results log (`$CURRENT_RESULTS_LOG` or `~/.local/state/current/results.jsonl`) with verdict, timing, byte totals, truncation flag, and a bounded tail of each stream; nothing is sent anywhere.",
+    "One JSON object per check is appended to the results log (`$CURRENT_RESULTS_LOG` or `~/.local/state/current/results.jsonl` — on Windows 11, `%USERPROFILE%\\.local\\state\\current\\results.jsonl`) with verdict, timing, byte totals, truncation flag, and a bounded tail of each stream; nothing is sent anywhere.",
     "Read the exit code: 0 = all selected checks passed, 1 = a check failed or timed out, 2 = usage/manifest error.",
     "(Upstream mirror path, still in the repo) Configure a self-hosted Actions runner instead with the sample automation: export `RUNNER_CFG_PAT`, then run `scripts/create-latest-svc.sh` to download, register, and install the runner as a systemd/Launchd service.",
 ]
@@ -60,7 +60,7 @@ description = "Colon-separated search roots for resolving a bare repo name"
 
 [[config]]
 name = "CURRENT_RESULTS_LOG"
-default = "~/.local/state/current/results.jsonl"
+default = "~/.local/state/current/results.jsonl (Windows 11: `%USERPROFILE%\\.local\\state\\current\\results.jsonl`)"
 description = "Results-log path override (or `--results <path>` per run)"
 
 [[config]]
