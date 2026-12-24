@@ -19,7 +19,11 @@ From the registry of record, this generator emits:
   `original` (or `none` when a card has no HF original of record);
   `resolution.source.files` is the card's quantization rows as
   {path, sha256, size_bytes}. The index carries `snapshot_id`,
-  a content hash over the entries it publishes.
+  a content hash over the entries it publishes, at the top level,
+  and a `models[]` projection of {name, resolution} per entry —
+  the exact shape rose's registry resolver consumes
+  (`server/registry_resolver.go`: format, snapshot_id, models);
+  `snapshot` and `entries` remain for site and human consumers.
 - `public/registry/models/v1/<name>.json` per entry — full card.
 - `src/pages/model_registry_data.rs` (GENERATED — never hand-edit)
   from the same inputs, so the human pages and the endpoints can
@@ -331,6 +335,10 @@ def emit_json(out_dir, envelope, cards, histories):
         entry["history"] = histories[card["name"]]
         index_entries.append(entry)
     index = {"format": FORMAT, "snapshot": envelope,
+             "snapshot_id": envelope["snapshot_id"],
+             "models": [{"name": entry["name"],
+                         "resolution": entry["resolution"]}
+                        for entry in index_entries],
              "entries": index_entries}
     (out / "index.json").write_text(
         json.dumps(index, indent=2, ensure_ascii=False, sort_keys=True)

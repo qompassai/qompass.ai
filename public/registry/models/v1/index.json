@@ -385,10 +385,187 @@
     }
   ],
   "format": "qompass-model-index/1",
+  "models": [
+    {
+      "name": "deepfilternet3",
+      "resolution": {
+        "name": "deepfilternet3",
+        "source": {
+          "files": [],
+          "kind": "none",
+          "repo": null,
+          "revision": null
+        }
+      }
+    },
+    {
+      "name": "devstral-24b",
+      "resolution": {
+        "name": "devstral-24b",
+        "source": {
+          "files": [
+            {
+              "path": "devstral-24b-q4_k_m.gguf",
+              "sha256": "70b0e4b4747c21ac2132936febcac3256986fee6cc63fa4ba4b9c28f3e0e849c",
+              "size_bytes": 14333919136
+            }
+          ],
+          "kind": "original",
+          "repo": "mistralai/Devstral-Small-2505",
+          "revision": "c2a9d81a2989af566682b4cecc828c84556076c5"
+        }
+      }
+    },
+    {
+      "name": "gpt-oss-20b",
+      "resolution": {
+        "name": "gpt-oss-20b",
+        "source": {
+          "files": [],
+          "kind": "original",
+          "repo": "openai/gpt-oss-20b",
+          "revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
+        }
+      }
+    },
+    {
+      "name": "granite-4.2-8b",
+      "resolution": {
+        "name": "granite-4.2-8b",
+        "source": {
+          "files": [
+            {
+              "path": "granite-4.2-8b-q4_k_m.gguf",
+              "sha256": "861594499d1e3a5818aa666cc71cefa265abcc758c0b612fef3c6451371a767f",
+              "size_bytes": 5347917312
+            }
+          ],
+          "kind": "original",
+          "repo": "ibm-granite/granite-4.2-8b",
+          "revision": "a7042144125ce5ae64f89610e8289647fc000b9a"
+        }
+      }
+    },
+    {
+      "name": "ltx-2.5-uncensored-v1.1-fp8",
+      "resolution": {
+        "name": "ltx-2.5-uncensored-v1.1-fp8",
+        "source": {
+          "files": [
+            {
+              "path": "split/diffusion_models/ltx25_uncensored_v1.1-fp8_scaled.safetensors",
+              "sha256": "25a62cfdbcf7337c5c610447ce446330d21ccde44c8d31a4ae725bab0a9e9de9",
+              "size_bytes": 21473651432
+            },
+            {
+              "path": "split/text_encoders/gemma4_12b_ltx25_uncensored-int8.safetensors",
+              "sha256": "61e0ada28e8e016e5c5bbd7a830b0c4ed4a574a203e0d7d347db6474b77d00c9",
+              "size_bytes": 13157517698
+            }
+          ],
+          "kind": "original",
+          "repo": "sky2274/LTX-2.5-uncensored-v1.1-FP8",
+          "revision": "b33cf74dc189401f6d0e7f5b892b188968eb5fb0"
+        }
+      }
+    },
+    {
+      "name": "nemotron-3.5-lightning-30b",
+      "resolution": {
+        "name": "nemotron-3.5-lightning-30b",
+        "source": {
+          "files": [
+            {
+              "path": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf",
+              "sha256": "61f87e75974e4b535dcdf9aad056541a9514f1dfa4538b463b081d19b7a00e3c",
+              "size_bytes": 18898091584
+            }
+          ],
+          "kind": "original",
+          "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+          "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
+        }
+      }
+    },
+    {
+      "name": "qwen2.5-coder",
+      "resolution": {
+        "name": "qwen2.5-coder",
+        "source": {
+          "files": [
+            {
+              "path": "rose store blob (upstream-pulled registration; source filename not recorded in census)",
+              "sha256": "60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+              "size_bytes": 4683074048
+            }
+          ],
+          "kind": "original",
+          "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242"
+        }
+      }
+    },
+    {
+      "name": "qwen3-8b",
+      "resolution": {
+        "name": "qwen3-8b",
+        "source": {
+          "files": [
+            {
+              "path": "Qwen3-8B-Q8_0.gguf",
+              "sha256": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6",
+              "size_bytes": 8709518112
+            }
+          ],
+          "kind": "original",
+          "repo": "Qwen/Qwen3-8B",
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+        }
+      }
+    },
+    {
+      "name": "qwen3-coder-30b",
+      "resolution": {
+        "name": "qwen3-coder-30b",
+        "source": {
+          "files": [
+            {
+              "path": "qwen3-coder-30b-q4_k_m.gguf",
+              "sha256": "2ba4ef479d6a67a67e8d2a9302031cdbf3b5f4cd7bac1cb610b881cd8e9fa407",
+              "size_bytes": 18556688320
+            }
+          ],
+          "kind": "original",
+          "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120"
+        }
+      }
+    },
+    {
+      "name": "ternary-bonsai-2.5-27b",
+      "resolution": {
+        "name": "ternary-bonsai-2.5-27b",
+        "source": {
+          "files": [
+            {
+              "path": "Ternary-Bonsai-2.5-27B-Q2_0.gguf",
+              "sha256": "84496171ca79d4d33fb45612a2afd8303ec494baf916281023b7dc9cb3b3b9fa",
+              "size_bytes": 7673194848
+            }
+          ],
+          "kind": "estate-upload",
+          "repo": "NTRanch/Ternary-Bonsai-2.5-27B-GGUF",
+          "revision": "2ba0e15d7d957c4a4d78d575eb2aceeca18e179b"
+        }
+      }
+    }
+  ],
   "snapshot": {
     "census_tool": "generate-model-registry.py",
     "generated_at": "2026-12-20",
     "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
-    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
-  }
+    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
+    "supersedes": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+  },
+  "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
 }

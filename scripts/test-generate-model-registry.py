@@ -12,7 +12,11 @@ registry in a temporary tree and checks one gate:
 3. snapshot_id changes when an entry changes;
 4. index and per-entry documents agree on the resolution block;
 5. removal guard: a prior entry that disappears unnamed fails;
-   named via --allow-removal it passes.
+   named via --allow-removal it passes;
+6. rose resolver projection: the index carries the top-level
+   `snapshot_id` and a `models[]` array of {name, resolution}
+   agreeing with `entries` (the shape rose's registry resolver
+   consumes, DESIGN §3.1).
 
 Run: python3 scripts/test-generate-model-registry.py
 """
@@ -176,7 +180,17 @@ def main():
     check(rc4 != 0 and "beta" in err4 and rc5 == 0,
           "removal guard: unnamed removal fails, named passes")
 
-    total = 5
+    # 6 — rose resolver projection.
+    proj_ok = (
+        index["snapshot_id"] == index["snapshot"]["snapshot_id"]
+        and index["models"] == [{"name": e["name"],
+                                 "resolution": e["resolution"]}
+                                for e in index["entries"]])
+    check(proj_ok,
+          "index carries top-level snapshot_id and the models[] "
+          "resolver projection, agreeing with entries")
+
+    total = 6
     print(f"\n{total - len(failures)}/{total} gate proofs passed"
           if not failures else f"\nFAILURES: {failures}")
     return 1 if failures else 0
