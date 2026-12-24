@@ -22,6 +22,10 @@
       {
         "snapshot_date": "2026-12-20",
         "version": "61a3736c09c152aa95ef34a8ec6260147dbd7e8deb0cbdd1709d5c995075d00c"
+      },
+      {
+        "snapshot_date": "2026-12-24",
+        "version": "cbd384ac013aaad6d1fedeac67057e0d4a80edb986b46fb20d201ee44c8b5287"
       }
     ],
     "id": "MD-0008",
@@ -42,11 +46,49 @@
       "total_b": 20.91
     },
     "previous_names": [],
-    "quantizations": [],
+    "quantizations": [
+      {
+        "file": "model-00000-of-00002.safetensors",
+        "format": "safetensors",
+        "quant": "MXFP4",
+        "sha256": "16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427",
+        "size_bytes": 4792272488
+      },
+      {
+        "file": "model-00001-of-00002.safetensors",
+        "format": "safetensors",
+        "quant": "MXFP4",
+        "sha256": "4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea",
+        "size_bytes": 4798702184
+      },
+      {
+        "file": "model-00002-of-00002.safetensors",
+        "format": "safetensors",
+        "quant": "MXFP4",
+        "sha256": "a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303",
+        "size_bytes": 4170342232
+      }
+    ],
     "resolution": {
       "name": "gpt-oss-20b",
       "source": {
-        "files": [],
+        "files": [
+          {
+            "path": "model-00000-of-00002.safetensors",
+            "sha256": "16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427",
+            "size_bytes": 4792272488
+          },
+          {
+            "path": "model-00001-of-00002.safetensors",
+            "sha256": "4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea",
+            "size_bytes": 4798702184
+          },
+          {
+            "path": "model-00002-of-00002.safetensors",
+            "sha256": "a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303",
+            "size_bytes": 4170342232
+          }
+        ],
         "kind": "original",
         "repo": "openai/gpt-oss-20b",
         "revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
@@ -56,9 +98,9 @@
   "format": "qompass-model-index/1",
   "snapshot": {
     "census_tool": "generate-model-registry.py",
-    "generated_at": "2026-12-20",
-    "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
-    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
+    "generated_at": "2026-12-24",
+    "snapshot_id": "sha256:8a321275cb073c795cd182e451c7d123c843725b6b4a14f86faefaf2bd2cab91",
+    "source_snapshot_id": "sha256:8a321275cb073c795cd182e451c7d123c843725b6b4a14f86faefaf2bd2cab91",
     "supersedes": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
   }
 }

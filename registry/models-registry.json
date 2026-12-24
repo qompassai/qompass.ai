@@ -222,7 +222,29 @@
         "total_b": 20.91
       },
       "previous_names": [],
-      "quantizations": []
+      "quantizations": [
+        {
+          "file": "model-00000-of-00002.safetensors",
+          "format": "safetensors",
+          "quant": "MXFP4",
+          "sha256": "16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427",
+          "size_bytes": 4792272488
+        },
+        {
+          "file": "model-00001-of-00002.safetensors",
+          "format": "safetensors",
+          "quant": "MXFP4",
+          "sha256": "4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea",
+          "size_bytes": 4798702184
+        },
+        {
+          "file": "model-00002-of-00002.safetensors",
+          "format": "safetensors",
+          "quant": "MXFP4",
+          "sha256": "a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303",
+          "size_bytes": 4170342232
+        }
+      ]
     },
     "granite-4.2-8b": {
       "architecture": "dense (GraniteForCausalLM)",
@@ -460,9 +482,9 @@
       "family": "qwen3",
       "hf_estate": null,
       "hf_original": {
-        "repo": "Qwen/Qwen3-8B",
-        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
-        "url": "https://huggingface.co/Qwen/Qwen3-8B"
+        "repo": "Qwen/Qwen3-8B-GGUF",
+        "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+        "url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF"
       },
       "id": "MD-0006",
       "licence": "Apache-2.0",
@@ -685,5 +707,5 @@
     }
   },
   "next_id": 11,
-  "updated": "2026-12-20"
+  "updated": "2026-12-24"
 }

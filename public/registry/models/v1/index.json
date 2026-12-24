@@ -86,6 +86,10 @@
         {
           "snapshot_date": "2026-12-20",
           "version": "61a3736c09c152aa95ef34a8ec6260147dbd7e8deb0cbdd1709d5c995075d00c"
+        },
+        {
+          "snapshot_date": "2026-12-24",
+          "version": "cbd384ac013aaad6d1fedeac67057e0d4a80edb986b46fb20d201ee44c8b5287"
         }
       ],
       "id": "MD-0008",
@@ -98,7 +102,23 @@
       "resolution": {
         "name": "gpt-oss-20b",
         "source": {
-          "files": [],
+          "files": [
+            {
+              "path": "model-00000-of-00002.safetensors",
+              "sha256": "16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427",
+              "size_bytes": 4792272488
+            },
+            {
+              "path": "model-00001-of-00002.safetensors",
+              "sha256": "4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea",
+              "size_bytes": 4798702184
+            },
+            {
+              "path": "model-00002-of-00002.safetensors",
+              "sha256": "a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303",
+              "size_bytes": 4170342232
+            }
+          ],
           "kind": "original",
           "repo": "openai/gpt-oss-20b",
           "revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
@@ -275,11 +295,15 @@
       "evals_recorded": 0,
       "family": "qwen3",
       "hf_estate_repo": null,
-      "hf_original_repo": "Qwen/Qwen3-8B",
+      "hf_original_repo": "Qwen/Qwen3-8B-GGUF",
       "history": [
         {
           "snapshot_date": "2026-12-20",
           "version": "c4308df8bbc3554d82b26e773cd0c9dbfad8e54b5f4f3f2cb90a9c4609a695ff"
+        },
+        {
+          "snapshot_date": "2026-12-24",
+          "version": "86fd814f2344094044718f0582f4104b0a0505e082588393cd515b129556edae"
         }
       ],
       "id": "MD-0006",
@@ -300,8 +324,8 @@
             }
           ],
           "kind": "original",
-          "repo": "Qwen/Qwen3-8B",
-          "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+          "repo": "Qwen/Qwen3-8B-GGUF",
+          "revision": "7c41481f57cb95916b40956ab2f0b139b296d974"
         }
       }
     },
@@ -421,7 +445,23 @@
       "resolution": {
         "name": "gpt-oss-20b",
         "source": {
-          "files": [],
+          "files": [
+            {
+              "path": "model-00000-of-00002.safetensors",
+              "sha256": "16d0f997dcfc4462089d536bffe51b4bcea2f872f5c430be09ef8ed392312427",
+              "size_bytes": 4792272488
+            },
+            {
+              "path": "model-00001-of-00002.safetensors",
+              "sha256": "4fbe328ab445455d6f58dc73852b85873bd626986310abd91cd4d2ce3245eaea",
+              "size_bytes": 4798702184
+            },
+            {
+              "path": "model-00002-of-00002.safetensors",
+              "sha256": "a18106b209e9ab35c3406db4f6f12a927364a058b21e9d1373d682e20674b303",
+              "size_bytes": 4170342232
+            }
+          ],
           "kind": "original",
           "repo": "openai/gpt-oss-20b",
           "revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
@@ -518,8 +558,8 @@
             }
           ],
           "kind": "original",
-          "repo": "Qwen/Qwen3-8B",
-          "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+          "repo": "Qwen/Qwen3-8B-GGUF",
+          "revision": "7c41481f57cb95916b40956ab2f0b139b296d974"
         }
       }
     },
@@ -562,10 +602,10 @@
   ],
   "snapshot": {
     "census_tool": "generate-model-registry.py",
-    "generated_at": "2026-12-20",
-    "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
-    "source_snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124",
+    "generated_at": "2026-12-24",
+    "snapshot_id": "sha256:8a321275cb073c795cd182e451c7d123c843725b6b4a14f86faefaf2bd2cab91",
+    "source_snapshot_id": "sha256:8a321275cb073c795cd182e451c7d123c843725b6b4a14f86faefaf2bd2cab91",
     "supersedes": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
   },
-  "snapshot_id": "sha256:b2965820764d5f410830b12cf4379caf1e50175e9f9f85b2360cc11456569124"
+  "snapshot_id": "sha256:8a321275cb073c795cd182e451c7d123c843725b6b4a14f86faefaf2bd2cab91"
 }
