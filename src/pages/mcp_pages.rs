@@ -29,7 +29,7 @@
 use crate::pages::compass_services::{mcp_display_name, McpServer, McpServers, MCP_SERVERS};
 use crate::pages::compliance_data::{compliance_for, status_word, ChecklistRow, CHECKLIST_ROWS};
 use crate::pages::fathom_doc::FathomDoc;
-use crate::pages::mcp_card_data::{mcp_card_data, MCP_CARD_DATA};
+use crate::pages::mcp_card_data::mcp_card_data;
 use crate::pages::registry_data::{registry_entry, RegistryEntry, REGISTRY_GENERATED_AT, REGISTRY_SNAPSHOT_ID};
 use crate::pages::skill_registry_data::{skill_entry, SKILL_SNAPSHOT_ID};
 use leptos::prelude::*;
