@@ -27,9 +27,11 @@
 //! same record this file keeps.
 
 use crate::pages::compass_services::{mcp_display_name, McpServer, McpServers, MCP_SERVERS};
-use crate::pages::registry_data::{registry_entry, RegistryEntry, REGISTRY_GENERATED_AT, REGISTRY_SNAPSHOT_ID};
 use crate::pages::compliance_data::{compliance_for, status_word, ChecklistRow, CHECKLIST_ROWS};
 use crate::pages::fathom_doc::FathomDoc;
+use crate::pages::mcp_card_data::{mcp_card_data, MCP_CARD_DATA};
+use crate::pages::registry_data::{registry_entry, RegistryEntry, REGISTRY_GENERATED_AT, REGISTRY_SNAPSHOT_ID};
+use crate::pages::skill_registry_data::{skill_entry, SKILL_SNAPSHOT_ID};
 use leptos::prelude::*;
 use leptos_meta::Title;
 use leptos_router::hooks::use_params_map;
@@ -1684,18 +1686,462 @@ fn RegistrySection(entry: &'static RegistryEntry) -> impl IntoView {
     }
 }
 
-/// One server's page: standing, config, and tools.
+/// One scored check row on the Security tab: name, result
+/// ("pass" / "fail" / "not-checked"), and the basis the census
+/// or the standard states for it.
+struct SecCheck {
+    name: String,
+    result: &'static str,
+    basis: String,
+}
+
+fn sec_check(name: &str, result: &'static str, basis: String) -> SecCheck {
+    SecCheck { name: name.to_string(), result, basis }
+}
+
+fn result_word(result: &str) -> &'static str {
+    match result {
+        "pass" => "Pass",
+        "fail" => "Fail",
+        _ => "Not yet checked",
+    }
+}
+
+/// The card standard's security score (wannier `cells/mcp-card`
+/// SPEC §3): floor(100 × pass ÷ (pass + fail + not yet checked))
+/// over the scored families A–F. Unrun checks earn no credit;
+/// the score is displayed with its counts, never alone. Pure —
+/// the same check rows always give the same score.
+fn security_score(checks: &[SecCheck]) -> (u32, u32, u32, u32) {
+    let pass = checks.iter().filter(|c| c.result == "pass").count() as u32;
+    let fail = checks.iter().filter(|c| c.result == "fail").count() as u32;
+    let unchecked = checks.iter().filter(|c| c.result == "not-checked").count() as u32;
+    let total = pass + fail + unchecked;
+    let score = if total == 0 { 0 } else { 100 * pass / total };
+    (score, pass, fail, unchecked)
+}
+
+/// The Security tab of the card (SPEC §3): the voluntary-
+/// standards shelf of RATINGS.md (2026-12-09) §4, posted
+/// check-by-check — estate verification, SLSA provenance,
+/// OpenSSF Scorecard per-check, OSV in CVSS bands, CycloneDX
+/// contents, OpenSSF Best Practices criteria — plus the
+/// security score the 2026-12-24 ruling computes from those
+/// same rows (the ruling supersedes the no-composite half of
+/// the 2026-12-09 ratings rule; the evidence posting stands).
+/// A family whose census leg has not run contributes exactly
+/// one not-yet-checked check — never a silent pass. NIST SSDF
+/// producer practices are registry-level and excluded from
+/// the score (§4.5); NIST AI RMF and ISO/IEC 42001 carry no
+/// per-entry adaptation (§4.7) and the tab says so.
+#[component]
+fn SecurityPanel(slug: &'static str) -> impl IntoView {
+    let card = mcp_card_data(slug);
+    let in_census = registry_entry(slug).is_some();
+
+    // A. Estate verification — the census checks of record, verbatim.
+    let family_a: Vec<SecCheck> = match card {
+        Some(c) if !c.checks.is_empty() => c
+            .checks
+            .iter()
+            .map(|(n, r, b)| {
+                sec_check(
+                    n,
+                    match *r {
+                        "pass" => "pass",
+                        "fail" => "fail",
+                        _ => "not-checked",
+                    },
+                    b.to_string(),
+                )
+            })
+            .collect(),
+        _ => vec![sec_check(
+            "Census verification checks",
+            "not-checked",
+            "This server is not carried in the MCP registry census snapshot, so no verification checks of record exist for it.".to_string(),
+        )],
+    };
+
+    // B. Provenance & signing (SLSA, RATINGS.md §4.1).
+    let family_b: Vec<SecCheck> = vec![
+        match card.and_then(|c| c.server_json_sha256) {
+            Some(hash) => sec_check(
+                "Package hash of record",
+                "pass",
+                format!("SHA-256 of the member's server.json in the census snapshot: {hash}"),
+            ),
+            None => sec_check(
+                "Package hash of record",
+                "not-checked",
+                "The census snapshot carries no server.json hash for this server.".to_string(),
+            ),
+        },
+        sec_check(
+            "Release signature verified",
+            "not-checked",
+            "The census signature-verification leg (RATINGS.md §4.1) has not run for this entry; the census verifies signatures, it does not sign.".to_string(),
+        ),
+        if in_census {
+            sec_check(
+                "SLSA build level",
+                "pass",
+                "L1 — provenance exists in the form of the build record + pinned hash (RATINGS.md §4.1). A higher level is posted only when the pipeline's provenance meets it, never aspirationally.".to_string(),
+            )
+        } else {
+            sec_check(
+                "SLSA build level",
+                "not-checked",
+                "No census record exists for this server, so no build level is attested for it.".to_string(),
+            )
+        },
+    ];
+
+    // C–F. One not-yet-checked check per unrun census leg.
+    let family_c = vec![sec_check(
+        "OpenSSF Scorecard per-check run",
+        "not-checked",
+        "The Scorecard census leg (RATINGS.md §4.2) has not run for this entry. When it runs, Scorecard's per-check rows post here verbatim — its aggregate is never posted.".to_string(),
+    )];
+    let family_d = vec![sec_check(
+        "OSV dependency scan",
+        "not-checked",
+        "The OSV scan leg (RATINGS.md §4.3) has not run for this entry: unscanned, not clean. A clean scan posts as a dated negative with findings in CVSS bands.".to_string(),
+    )];
+    let family_e = vec![sec_check(
+        "CycloneDX contents document",
+        "not-checked",
+        "No CycloneDX contents document of record has been verified for this entry (RATINGS.md §4.4).".to_string(),
+    )];
+    let family_f = vec![sec_check(
+        "Best Practices criteria census",
+        "not-checked",
+        "The OpenSSF Best Practices criteria have not been census-computed for this entry (RATINGS.md §4.6); formal programme enrolment is a separate Owner decision.".to_string(),
+    )];
+
+    let families: Vec<(&'static str, Vec<SecCheck>)> = vec![
+        ("Estate verification", family_a),
+        ("Provenance & signing (SLSA)", family_b),
+        ("Repository posture (OpenSSF Scorecard)", family_c),
+        ("Dependency vulnerabilities (OSV)", family_d),
+        ("Contents (CycloneDX)", family_e),
+        ("Best Practices criteria (OpenSSF)", family_f),
+    ];
+    let all: Vec<SecCheck> = families
+        .iter()
+        .flat_map(|(_, checks)| checks.iter().map(|c| sec_check(&c.name, c.result, c.basis.clone())))
+        .collect();
+    let (score, pass, fail, unchecked) = security_score(&all);
+    let checked_at = card.and_then(|c| c.checks_at);
+    view! {
+        <h2>"Security"</h2>
+        <p class="mcp-score">
+            {format!("Security score: {score}/100 ({pass} pass · {fail} fail · {unchecked} not yet checked)")}
+        </p>
+        <p class="mcp-tools-note">
+            "Computed from the checks below by the card standard's formula — "
+            "floor(100 × pass ÷ (pass + fail + not yet checked)); not-applicable checks are excluded, "
+            "and a family whose census leg has not run contributes one not-yet-checked check. "
+            "The per-check evidence is the record; the score never travels without its counts."
+            {checked_at.map(|at| format!(" Census checks of record ran at {at}."))}
+        </p>
+        {families
+            .into_iter()
+            .map(|(title, checks)| {
+                view! {
+                    <h3>{title}</h3>
+                    <figure class="bench">
+                        <div class="bench-scroll">
+                            <table class="bench-table">
+                                <thead>
+                                    <tr>
+                                        <th>"Check"</th>
+                                        <th>"Result"</th>
+                                        <th>"Basis"</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {checks
+                                        .into_iter()
+                                        .map(|c| {
+                                            view! {
+                                                <tr>
+                                                    <td>{c.name}</td>
+                                                    <td>{result_word(c.result)}</td>
+                                                    <td>{c.basis}</td>
+                                                </tr>
+                                            }
+                                        })
+                                        .collect_view()}
+                                </tbody>
+                            </table>
+                        </div>
+                    </figure>
+                }
+            })
+            .collect_view()}
+        <h3>"Producer practices (NIST SSDF)"</h3>
+        <p>
+            "Producer pipeline: estate. NIST SSDF SP 800-218 practices are mapped at registry "
+            "level, not per entry — SSDF has no per-artefact score and this family is excluded "
+            "from the score (RATINGS.md §4.5)."
+        </p>
+        <p class="mcp-tools-note">
+            "NIST AI RMF and ISO/IEC 42001 carry no per-entry adaptation (RATINGS.md §4.7): "
+            "the first is an unscored organisational framework; the second certifies an "
+            "organisation's management system, and posting it against an entry would misstate "
+            "what the certificate means. Their absence here is a decision, not an omission."
+        </p>
+    }
+}
+
+/// The Versions tab of the card: the version of record and the
+/// census currency, as found — published, installed, and latest
+/// released are three different facts and the tab shows each
+/// the registry actually carries, with drift left visible. The
+/// recorded version history is the registry's own `versions`
+/// record, linked where the snapshot carries the server; an
+/// empty history says so. The tab also carries the card's DOI
+/// element (SPEC §6): the concept DOI, preferred for citation,
+/// and the version DOI of record, each linking doi.org —
+/// rendered only where the DOI census verified the record
+/// resolving at Zenodo.
+#[component]
+fn VersionsPanel(slug: &'static str) -> impl IntoView {
+    let entry = registry_entry(slug);
+    let links = mcp_links(slug);
+    let card = mcp_card_data(slug);
+    let has_currency =
+        card.map(|c| c.published.is_some() || c.installed.is_some() || c.latest_released.is_some()).unwrap_or(false);
+    let doi = card.filter(|c| c.doi_state == Some("resolves"));
+    view! {
+        <h2>"Versions"</h2>
+        {has_currency
+            .then(|| {
+                let card = card.unwrap();
+                view! {
+                    <figure class="bench mcp-facts">
+                        <div class="bench-scroll">
+                            <table class="bench-table">
+                                <tbody>
+                                    {card
+                                        .published
+                                        .map(|v| {
+                                            view! {
+                                                <tr>
+                                                    <td>"Published"</td>
+                                                    <td>{v}</td>
+                                                </tr>
+                                            }
+                                        })}
+                                    {card
+                                        .installed
+                                        .map(|v| {
+                                            view! {
+                                                <tr>
+                                                    <td>"Installed"</td>
+                                                    <td>{v}</td>
+                                                </tr>
+                                            }
+                                        })}
+                                    {card
+                                        .latest_released
+                                        .map(|v| {
+                                            view! {
+                                                <tr>
+                                                    <td>"Latest released"</td>
+                                                    <td>{v}</td>
+                                                </tr>
+                                            }
+                                        })}
+                                </tbody>
+                            </table>
+                        </div>
+                    </figure>
+                }
+            })}
+        {(!has_currency)
+            .then(|| {
+                links.map(|l| {
+                    view! {
+                        <p>
+                            {l
+                                .version
+                                .map_or_else(
+                                    || l.version_note.unwrap_or("").to_string(),
+                                    |v| format!("Version of record (server.json): {v}"),
+                                )}
+                        </p>
+                    }
+                })
+            })}
+        {entry.map(|_| {
+            let n = card.map(|c| c.history_count).unwrap_or(0);
+            view! {
+                <p class="mcp-tools-note">
+                    {if n == 0 {
+                        "The registry's recorded version history for this server is empty — the published version above is the only version it carries."
+                            .to_string()
+                    } else {
+                        format!("The registry's recorded version history carries {n} earlier version(s).")
+                    }}
+                    " Machine record: "
+                    <a href=format!("/registry/v0.1/servers/{slug}/versions")>"versions"</a>
+                </p>
+            }
+        })}
+        {doi.map(|c| {
+            view! {
+                <h3>"DOI"</h3>
+                {c
+                    .concept_doi
+                    .map(|d| {
+                        view! {
+                            <p>
+                                "Concept DOI (cite this): "
+                                <a href=format!("https://doi.org/{d}")>{d}</a>
+                            </p>
+                        }
+                    })}
+                {c
+                    .version_doi
+                    .map(|d| {
+                        view! {
+                            <p>
+                                "Version DOI of record: "
+                                <a href=format!("https://doi.org/{d}")>{d}</a>
+                                {links
+                                    .map(|l| format!(" — {}", l.doi_note))}
+                            </p>
+                        }
+                    })}
+                <p class="mcp-tools-note">
+                    "Verified resolving in the DOI census (registry/doi-census.json, via Zenodo's API). "
+                    "The publisher identity of record is the About page's identity section "
+                    <a href="/about#identity">"/about#identity"</a>
+                    ", sourced from content/cv.toml — the same source this card's DOI furniture syncs with."
+                </p>
+            }
+        })}
+    }
+}
+
+/// The Skills tab of the card: the skills aligned to this
+/// server in the Skills Registry — served over MCP (skills
+/// over MCP, SEP-2640) by gunsmith, the serving registry of
+/// record — each linked to its registry page and its machine
+/// record. The alignment is generated data (`mcp_card_data`),
+/// derived from the skills' own names under the estate naming
+/// convention (see the generator's report); a server with no
+/// aligned skill says so plainly.
+#[component]
+fn SkillsPanel(slug: &'static str, display: String) -> impl IntoView {
+    let skills: &[&'static str] = mcp_card_data(slug).map(|c| c.skills).unwrap_or(&[]);
+    view! {
+        <h2>"Skills"</h2>
+        <p class="mcp-tools-note">
+            "Skills aligned to " {display} " in the Skills Registry (snapshot "
+            {SKILL_SNAPSHOT_ID}
+            ") — served over MCP under skills over MCP (SEP-2640) by gunsmith, the serving registry of record."
+        </p>
+        {skills
+            .is_empty()
+            .then(|| view! { <p>"No skills in the Skills Registry are aligned to this server yet."</p> })}
+        {(!skills.is_empty())
+            .then(|| {
+                view! {
+                    <figure class="bench">
+                        <div class="bench-scroll">
+                            <table class="bench-table">
+                                <thead>
+                                    <tr>
+                                        <th>"Skill"</th>
+                                        <th>"What it does"</th>
+                                        <th>"Record"</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {skills
+                                        .iter()
+                                        .copied()
+                                        .map(|name| {
+                                            let desc = skill_entry(name).map(|e| e.description).unwrap_or("");
+                                            view! {
+                                                <tr>
+                                                    <td>
+                                                        <a href=format!("/solutions/skills/{name}")>{name}</a>
+                                                    </td>
+                                                    <td>{desc}</td>
+                                                    <td>
+                                                        <a href=format!("/registry/skills/v1/{name}.json")>"JSON"</a>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        })
+                                        .collect_view()}
+                                </tbody>
+                            </table>
+                        </div>
+                    </figure>
+                }
+            })}
+    }
+}
+
+/// One server's page — the unified MCP card (the wannier
+/// `cells/mcp-card` standard): a header block with the server's
+/// badges, then six tabs — Overview · Tools · Versions ·
+/// Security · Playground · Skills. No price tab exists in the
+/// standard. The Playground tab is a placeholder: present in
+/// the tab bar, labelled not-yet-functional, with no controls —
+/// nothing on it pretends to work. The Skills tab lists the
+/// skills aligned to this server in the Skills Registry
+/// (skills over MCP, SEP-2640; data in `mcp_card_data`,
+/// generated from the registry snapshots), each linked to its
+/// registry page; a server with no aligned skills says so
+/// plainly.
 #[component]
 fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoView {
     let name = server.name;
     let display = mcp_display_name(name);
+    let display_skills = display.clone();
+    let display_playground = display.clone();
     let links = mcp_links(detail.slug);
+    let entry = registry_entry(detail.slug);
+    let card = mcp_card_data(detail.slug);
+    let version_badge = entry.map(|e| e.version).or_else(|| links.and_then(|l| l.version));
+    let tool_count =
+        entry.and_then(|e| e.tool_count).or_else(|| (!detail.tools.is_empty()).then_some(detail.tools.len() as u32));
+    let transport_badge =
+        card.and_then(|c| c.transport).map(|t| if t == "stdio" { "Local · stdio".to_string() } else { t.to_string() });
     view! {
         <Title text=format!("{display} MCP - Qompass AI") />
         <section class="page mcp-page">
             <p class="page-bearing">"CHART — THE FLEET / MCP SERVERS"</p>
             <h1>{display}</h1>
             <p class="page-lede">{server.role}</p>
+            <p class="mcp-badges">
+                <span class="mcp-badge">{server.status}</span>
+                {version_badge
+                    .map(|v| view! { <span class="mcp-badge">{format!("v{v}")}</span> })}
+                {transport_badge.map(|t| view! { <span class="mcp-badge">{t}</span> })}
+                {tool_count
+                    .map(|n| view! { <span class="mcp-badge">{format!("{n} tools")}</span> })}
+            </p>
+            <div class="mcp-tabs">
+                <input type="radio" name="mcp-tab" id="mcp-tab-overview" checked="checked" />
+                <label for="mcp-tab-overview">"Overview"</label>
+                <input type="radio" name="mcp-tab" id="mcp-tab-tools" />
+                <label for="mcp-tab-tools">"Tools"</label>
+                <input type="radio" name="mcp-tab" id="mcp-tab-versions" />
+                <label for="mcp-tab-versions">"Versions"</label>
+                <input type="radio" name="mcp-tab" id="mcp-tab-security" />
+                <label for="mcp-tab-security">"Security"</label>
+                <input type="radio" name="mcp-tab" id="mcp-tab-playground" />
+                <label for="mcp-tab-playground">"Playground"</label>
+                <input type="radio" name="mcp-tab" id="mcp-tab-skills" />
+                <label for="mcp-tab-skills">"Skills"</label>
+                <div class="mcp-panel mcp-panel-overview">
             <figure class="bench mcp-facts">
                 <div class="bench-scroll">
                     <table class="bench-table">
@@ -1843,7 +2289,9 @@ fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoV
                 }
             })}
             {registry_entry(detail.slug).map(|entry| view! { <RegistrySection entry=entry /> })}
-            <h2>"Connect"</h2>
+                    <h2>"What it does"</h2>
+            <p>{detail.note}</p>
+            <h2>"Quickstart"</h2>
             {detail
                 .launch
                 .map(|(command, args)| {
@@ -1860,7 +2308,9 @@ fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoV
                         view! { <p>{text}</p> }.into_any()
                     })
                 })}
-            <p>{detail.note}</p>
+            <ComplianceSection slug=detail.slug />
+                </div>
+                <div class="mcp-panel mcp-panel-tools">
             {(detail.slug == "fathom")
                 .then(|| {
                     view! { <FathomDoc /> }
@@ -1912,7 +2362,27 @@ fn McpPage(server: &'static McpServer, detail: &'static McpDetail) -> impl IntoV
                         </p>
                     }
                 })}
-            <ComplianceSection slug=detail.slug />
+                </div>
+                <div class="mcp-panel mcp-panel-versions">
+                    <VersionsPanel slug=detail.slug />
+                </div>
+                <div class="mcp-panel mcp-panel-security">
+                    <SecurityPanel slug=detail.slug />
+                </div>
+                <div class="mcp-panel mcp-panel-playground">
+                    <h2>"Playground"</h2>
+                    <p class="mcp-playground-note">
+                        <strong>"Coming soon — not functional yet."</strong>
+                        " This tab will host an in-browser playground for trying "
+                        {display_playground}
+                        "'s tools. Nothing here connects to a server today: "
+                        "the tab carries no controls, and no tool call is made from this page."
+                    </p>
+                </div>
+                <div class="mcp-panel mcp-panel-skills">
+                    <SkillsPanel slug=detail.slug display=display_skills />
+                </div>
+            </div>
             <p class="mcp-back">
                 <a href="/solutions/mcp">"← MCP servers"</a>
             </p>
@@ -1941,6 +2411,35 @@ pub fn McpDispatch() -> impl IntoView {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn security_score_is_the_card_formula() {
+        let mk = |r: &'static str| sec_check("c", r, String::new());
+        // validation half: known rows, known scores
+        assert_eq!(security_score(&[mk("pass"), mk("pass")]), (100, 2, 0, 0));
+        assert_eq!(security_score(&[mk("pass"), mk("fail")]), (50, 1, 1, 0));
+        assert_eq!(security_score(&[]), (0, 0, 0, 0));
+        // adversarial half: unrun checks earn no credit
+        assert_eq!(security_score(&[mk("pass"), mk("not-checked")]), (50, 1, 0, 1));
+        assert_eq!(security_score(&[mk("not-checked")]), (0, 0, 0, 1));
+        assert_eq!(security_score(&[mk("fail"), mk("not-checked")]), (0, 0, 1, 1));
+    }
+
+    #[test]
+    fn every_roster_server_has_card_data_and_resolvable_skills() {
+        assert_eq!(MCP_CARD_DATA.len(), MCP_SERVERS.len());
+        for s in MCP_SERVERS {
+            let slug = mcp_slug(s.name);
+            let card = mcp_card_data(&slug).unwrap_or_else(|| panic!("{slug}: no card data"));
+            for name in card.skills {
+                assert!(skill_entry(name).is_some(), "{slug}: aligned skill {name} is not a published registry entry");
+            }
+            if card.doi_state == Some("resolves") {
+                assert!(card.version_doi.is_some(), "{slug}: resolving state without a version DOI");
+                assert!(card.concept_doi.is_some(), "{slug}: resolving state without a concept DOI");
+            }
+        }
+    }
 
     #[test]
     fn every_roster_server_has_a_detail_page() {
@@ -2025,7 +2524,19 @@ mod tests {
             assert_eq!(status(slug, "1.1"), 'G', "{slug}");
         }
         // Servers the sweep could not probe are never marked passing.
-        for slug in ["atelier", "bloch", "broadside", "buccaneer", "bunker", "seahawk", "slipway", "tackle", "theodolite", "volta", "ghidra-bridge"] {
+        for slug in [
+            "atelier",
+            "bloch",
+            "broadside",
+            "buccaneer",
+            "bunker",
+            "seahawk",
+            "slipway",
+            "tackle",
+            "theodolite",
+            "volta",
+            "ghidra-bridge",
+        ] {
             assert_eq!(status(slug, "1.1"), 'U', "{slug}");
             assert_eq!(status(slug, "4.1"), 'U', "{slug}");
         }

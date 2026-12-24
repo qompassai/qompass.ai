@@ -15,6 +15,7 @@ pub mod legal;
 pub mod light_show;
 pub mod light_show_howto;
 pub mod manuscript;
+pub mod mcp_card_data;
 pub mod mcp_pages;
 pub mod model_registry_data;
 pub mod models_pages;
