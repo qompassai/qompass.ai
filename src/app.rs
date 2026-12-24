@@ -243,6 +243,7 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/solutions/mcp") view=McpIndex />
                     <Route path=path!("/models") view=ModelsIndex />
                     <Route path=path!("/models/:name") view=ModelDispatch />
+                    <Route path=path!("/models/:name/") view=ModelDispatch />
                     <Route path=path!("/solutions/skills") view=SkillsIndex />
                     <Route path=path!("/solutions/skills/:name") view=SkillDispatch />
                     <Route path=path!("/solutions/mcp/fathom/re-history") view=ReHistory />
