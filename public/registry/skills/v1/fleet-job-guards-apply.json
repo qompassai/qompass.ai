@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "fleet-job-guards-apply",
+    "dir_name": "fleet-job-guards-apply",
+    "home": "custom-skills",
+    "description": "Job guards for local-model work: the guard contract for any local-model job or queue dispatch, local-model staffing, and overnight runs on primo — heartbeat cadence into worker-watch, per-unit step and wall-clock budgets, the no-progress breaker (progress token unchanged across 3 checks), restart cap 2 from checkpoint, per-job timeboxes and queue hard stops, workdir disk caps, the endpoint circuit breaker (3 failed health checks), fail-closed trips with STATUS reasons, and checkpoint + idempotent resume. Codified from the proven night-20261116 queue (D-1667/D-1668/D-1669) with per-guard evidence verdicts; untested trip paths are labelled UNTESTED, never proven. Use whenever dispatching, staffing, briefing, or supervising a job that runs on local models (rose/phlow/gauntlet-style runners), a sequential overnight queue, or any long unattended local job.",
+    "version": "a7fec862ddc8",
+    "content_sha256": "a7fec862ddc810d7e0fc4638fe2dd5ab5dd67d3a5d883ff01062378d82890266",
+    "token_cost": {
+      "body": 2958,
+      "references": 5633,
+      "total": 8591
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "a7fec862ddc810d7e0fc4638fe2dd5ab5dd67d3a5d883ff01062378d82890266",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

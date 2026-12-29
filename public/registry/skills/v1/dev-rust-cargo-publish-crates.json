@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-cargo-publish-crates",
+    "dir_name": "dev-rust-cargo-publish-crates",
+    "home": "custom-skills",
+    "description": "Publish an estate Rust crate to crates.io the way that actually shipped: cargo publish on primo, with the account token read only inside the primo shell from pass (crates.io/ntranch-token for the NTRanch account) into CARGO_REGISTRY_TOKEN in the same invocation, a name-availability Gate 0 with positive controls, tree re-confirmation against the live head (never a stale mirror), a dry-run before the real publish, and independent API read-back (crate record, sole-owner check, not-yanked). Use when publishing a crate to crates.io, preparing a first publish (name claim), or verifying what crates.io carries for an estate crate. Trigger keywords: crates.io publish, cargo publish, CARGO_REGISTRY_TOKEN, ntranch-token, dry-run publish, sole owner, name claim, duenna 0.1.1.",
+    "version": "1f531162b587",
+    "content_sha256": "1f531162b58770e85c69803ac79835060b5e9822841325c6c10b9e8ddfbc8900",
+    "token_cost": {
+      "body": 1710,
+      "references": 585,
+      "total": 2295
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "ntranch",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "self-reported",
+        "supporting-families": "0",
+        "maturity": "unrated"
+      }
+    },
+    "history": [
+      {
+        "version": "1f531162b58770e85c69803ac79835060b5e9822841325c6c10b9e8ddfbc8900",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

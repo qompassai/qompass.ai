@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-security-review-code",
+    "dir_name": "dev-rust-security-review-code",
+    "home": "custom-skills",
+    "description": "Perform a security review of estate Rust code focused on the places Rust's guarantees stop: the safe/unsafe boundary, memory safety inside unsafe blocks, FFI safety, concurrency hazards, panic-induced denial of service in servers, and async-runtime mistakes. Produces a prioritised findings report where each finding names the broken invariant and a concrete fix; the review reports, it does not rewrite. Use when auditing a Rust crate, service, or library — particularly one with unsafe, FFI, or concurrent code. Complements security-asvs-commission-review (application-level OWASP review planning) and dev-rust-tiger-style-apply-tiger-style (style and contract discipline). Trigger keywords: rust security review, unsafe audit, FFI safety, panic DoS, safe/unsafe boundary.",
+    "version": "9d71e782c24d",
+    "content_sha256": "9d71e782c24db0c35434c5aef7638239421489c9f3adccbf83ab400b2d3998de",
+    "token_cost": {
+      "body": 1144,
+      "references": 280,
+      "total": 1424
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-sh-rust-100-batch2-20261218",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "9d71e782c24db0c35434c5aef7638239421489c9f3adccbf83ab400b2d3998de",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

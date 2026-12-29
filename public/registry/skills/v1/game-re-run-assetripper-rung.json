@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-re-run-assetripper-rung",
+    "dir_name": "game-re-run-assetripper-rung",
+    "home": "custom-skills",
+    "description": "Extract and census a held Unity title for clean-room remake work. Since 2026-12-02, the default extraction and census path is the estate-native bundle-native crate on primo; the AssetRipper rung (AssetRipper 2.0.0 binary, headless, web-API driven) is retained as the differential oracle (payloads of record, texture-codec differential). The rung produces a deterministic census of every bundle/SerializedFile object (per-collection, per-class, script identities resolved), a UnityProject primary-content export, and the spec-registered payloads. The asset-side complement to the native IL2CPP rung (D-1202): this rung reads serialized data; that one reads native code. Gated batch job under the primo heavy-compute policy, not an MCP tool. AssetRipper is GPL-3.0: tool use against RE material only, never linked into or shipped with estate code. Trigger keywords: assetripper, bundle-native, unity bundle census, hypnosis card tables, gdbox xml tables, unity asset export rung.",
+    "version": "26176c50c366",
+    "content_sha256": "26176c50c3665cfed62ded4457a5264f9f6d4b034062b49ecf624c630f7413ae",
+    "token_cost": {
+      "body": 3249,
+      "references": 409,
+      "total": 3658
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "26176c50c3665cfed62ded4457a5264f9f6d4b034062b49ecf624c630f7413ae",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

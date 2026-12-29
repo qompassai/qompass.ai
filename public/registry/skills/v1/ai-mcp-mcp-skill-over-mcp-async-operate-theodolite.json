@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite",
+    "home": "custom-skills",
+    "description": "Use theodolite, the estate's headless LSP bridge MCP — 15 read tools over pinned LSP sessions (session_status, diagnostics, hover, definition, declaration, type_definition, implementation, references, document_symbols, workspace_symbols, completion, formatting, code_actions listing-only, rename_preview, session_restart), plus two apply tools under the mutation gate (deployed bridge.toml: mutation = \"off\" — read-only by config, not by construction). The deployed config is the estate config (byte-identical to the repo fixture `tests/fixtures/deployed-bridge.toml`): 75 servers / 23 checkers at the 2026-11-30 merge, extended 2026-12-22 with the diver-spec Python set (basedpyright, ty, pyrefly, ruff, jedi, ruff-check) and 20 languages (Nix and Markdown first by Owner ruling). Use when a lane needs LSP diagnostics or semantics without an editor, when choosing theodolite vs periscope, or when a zero-diagnostics result must be verified. Trigger keywords: theodolite, bridge.toml, mutation gate.",
+    "version": "c5900055019b",
+    "content_sha256": "c5900055019b211e65139cb900d0721b89d45d9f96ff10059599360f68253395",
+    "token_cost": {
+      "body": 2645,
+      "references": 3426,
+      "total": 6071
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompass",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "self-reported",
+        "supporting-families": "0",
+        "maturity": "unrated"
+      }
+    },
+    "history": [
+      {
+        "version": "c5900055019b211e65139cb900d0721b89d45d9f96ff10059599360f68253395",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-re-census-cubism-moc3-legacy",
+    "dir_name": "game-re-census-cubism-moc3-legacy",
+    "home": "custom-skills",
+    "description": "Census Live2D Cubism .moc3 binaries of versions 2, 3 and 4 — the legacy moc3 versions fathom's census_cubism_model refused before the 2026-12-20 fill (\"moc3 version 3 is not implemented (supported: 5)\"). The core offset-table layout (count info at entry 0, canvas at entry 1, part IDs at entry 3, drawable IDs at entry 33, parameter IDs at entry 50, parameter ranges at entries 51-53) is shared with version 5 and is verified empirically, never assumed: derive it per corpus against the models' own .cdi3.json records before trusting a count. Use when a holding ships .moc3 files whose version byte is 2, 3 or 4, or when census_cubism_model refuses a model on its version.",
+    "version": "7f5b28ba42aa",
+    "content_sha256": "7f5b28ba42aa2f2f10e7a920c8ae9bc532f7095b32fc4673e4f200956ce10579",
+    "token_cost": {
+      "body": 824,
+      "references": 420,
+      "total": 1244
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "7f5b28ba42aa2f2f10e7a920c8ae9bc532f7095b32fc4673e4f200956ce10579",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-trace-fathom-pointer-chains",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-trace-fathom-pointer-chains",
+    "home": "custom-skills",
+    "description": "Find and maintain pointer chains into a running target with fathom's pointer family (pointermap_snapshot / pointer_scan / pointer_rescan) over seat-session handles, and carry chains between sessions in the fathom-session-table/1 artefact (session_table tool): the snapshot → scan → rescan workflow that survives a target restart, module-relative chain forms, and the determinism discipline of pointermap artefacts. Use when a lane needs a stable route to a value whose address moves every run — a field that must be re-found after relaunch, or a chain to hand to the dissect (L3) or patch (L6) lanes. Trigger keywords: pointermap_snapshot, pointer_scan, pointer_rescan, session_table, pointer chain, pointermap, rescan, fathom_pointers.",
+    "version": "ab56eb9465c6",
+    "content_sha256": "ab56eb9465c67b0a176672229d6930fc873a51e275b52f414c4f2e5ba967d2a4",
+    "token_cost": {
+      "body": 1014,
+      "references": 228,
+      "total": 1242
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "ab56eb9465c67b0a176672229d6930fc873a51e275b52f414c4f2e5ba967d2a4",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

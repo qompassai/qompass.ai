@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-cargo-fuzz-write-harnesses",
+    "dir_name": "dev-rust-cargo-fuzz-write-harnesses",
+    "home": "custom-skills",
+    "description": "Design and improve cargo-fuzz harnesses for Rust code: choose targets whose inputs are attacker-shaped (parsers, deserialisers, validators, protocol and file-format decoders), start from a minimal fuzz_target! that calls one entry point, grow it with size handling and typed input extraction (raw bytes first, structure-aware Arbitrary types when the API needs structure), and keep every iteration fast, deterministic, and free of harness-caused crashes. Covers diagnosing campaigns that find nothing and crashes that will not reproduce. Use when writing a first fuzz target, adding fuzzing to a parser or decoder, or when a fuzzing campaign stalls. Trigger keywords: fuzz, cargo-fuzz, fuzz_target, libfuzzer, Arbitrary, harness, corpus.",
+    "version": "491aff7e7054",
+    "content_sha256": "491aff7e7054d15c78febc64b151519550ba2f7baeeaa1db57d2a88c05bd35c7",
+    "token_cost": {
+      "body": 1285,
+      "references": 386,
+      "total": 1671
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-sh-rust-100-batch3-20261218",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "491aff7e7054d15c78febc64b151519550ba2f7baeeaa1db57d2a88c05bd35c7",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

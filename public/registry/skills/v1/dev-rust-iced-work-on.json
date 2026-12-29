@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-iced-work-on",
+    "dir_name": "dev-rust-iced-work-on",
+    "home": "custom-skills",
+    "description": "Work on Iced 0.14.0 desktop applications in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins iced at =0.14.0, owns the Elm-style new/update/view triplet wired through the documented iced::application builder, and is exercised headlessly by driving update directly and through the documented iced_test Simulator. Covers the core types and entry points, the Task/Subscription model, the iced::Error startup-error model, the full feature graph (default features only), and checked procedures for creating a desktop app from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing an Iced app, a Message enum, an update/view pair, or a headless GUI test. Trigger keywords: iced, Element, Message, Task, Subscription, iced_test, Simulator, desktop-app, Elm architecture.",
+    "version": "ab2a9fa1c5f6",
+    "content_sha256": "ab2a9fa1c5f611d760cca411408d802263392aaa093df13c03cd609fb8704e55",
+    "token_cost": {
+      "body": 2433,
+      "references": 3450,
+      "total": 5883
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w3-iced-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "ab2a9fa1c5f611d760cca411408d802263392aaa093df13c03cd609fb8704e55",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

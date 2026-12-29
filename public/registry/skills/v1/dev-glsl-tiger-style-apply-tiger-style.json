@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-glsl-tiger-style-apply-tiger-style",
+    "dir_name": "dev-glsl-tiger-style-apply-tiger-style",
+    "home": "custom-skills",
+    "description": "Write or review GLSL shaders (desktop GLSL 330/450/460 core and GLSL ES 3.0/3.1; all stages) in the Owner's Tiger Style: safety-first standard with explicit stage-interface contracts, std140/std430 layout discipline, and bounded GPU work. Use when writing, regenerating, refactoring, reviewing, or debugging GLSL — especially the torogao-render3d toon model (painted face SDF, per-ID ramp, packed lightmap), lumen shaders, and static-only reading of studied-game shaders. Toolchain pairing: glsl_analyzer for LSP, clang-format for formatting, glslangValidator and glslc as compile gates, spirv-val on the SPIR-V output; no DAP is catalogued for GLSL in Diver. Covers the contract header (#version + extensions + stage interface up front), precision discipline (mediump traps, contraction variance), derivative use named per shader, frozen hashed shader builds, and half-adversarial test splits (compile matrix, negative shaders). Trigger keywords: glsl, glslangValidator, glslc, spirv-val, std140, #version, toon ramp.",
+    "version": "1e196331c265",
+    "content_sha256": "1e196331c26559c642c1b59bf12fbf09c9e18b53b98e2063fdeb271d615758f1",
+    "token_cost": {
+      "body": 1932,
+      "references": 9472,
+      "total": 11404
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "1e196331c26559c642c1b59bf12fbf09c9e18b53b98e2063fdeb271d615758f1",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "domains-availability-check",
+    "dir_name": "domains-availability-check",
+    "home": "custom-skills",
+    "description": "Check whether domain names are registered, in batches, using keyless public RDAP registry lookups (stdlib-only Python, no accounts, no API keys). Use when the user asks if a domain is taken or available, wants candidate names checked for a project (for example an NTRanch domain for the Ghost mail lane), or needs a registration snapshot before going to a registrar. Verdicts keep no-record separate from available — a registry with no record is reported as available-per-registry, never as confirmed purchasable.",
+    "version": "eee6a5816d39",
+    "content_sha256": "eee6a5816d39f7f5e1270af03300e9d433ae73eb459dc2fbad04eb9da8a2f8d9",
+    "token_cost": {
+      "body": 1160,
+      "references": 1524,
+      "total": 2684
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "eee6a5816d39f7f5e1270af03300e9d433ae73eb459dc2fbad04eb9da8a2f8d9",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

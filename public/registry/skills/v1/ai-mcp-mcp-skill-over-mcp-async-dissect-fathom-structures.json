@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-structures",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-structures",
+    "home": "custom-skills",
+    "description": "Recover the field layout of a structure in a running target with fathom's dissect family (dissect_structure / dissect_compare) over seat-session handles, and carry named structure definitions in the typed structures section of the fathom-session-table/1 artefact (session_table tool): type probing over instance buffers, cross-instance comparison that isolates the fields that vary, caller hints that outrank the heuristics, and content-derived structure ids. Use when a lane knows where a structure lives but not what its fields are — the step between finding a value (memscan) and naming the whole record around it, or before the patch lane (L6) writes through a layout. Trigger keywords: dissect_structure, dissect_compare, dissect, structure layout, field recovery, fathom_dissect.",
+    "version": "c948479f2a00",
+    "content_sha256": "c948479f2a00e22d90106934b9d91fb8cdec551d2b3f0ac9bb9e9cc1d7a48af6",
+    "token_cost": {
+      "body": 1423,
+      "references": 216,
+      "total": 1639
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "c948479f2a00e22d90106934b9d91fb8cdec551d2b3f0ac9bb9e9cc1d7a48af6",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

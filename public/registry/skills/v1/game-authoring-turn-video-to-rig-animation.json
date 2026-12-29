@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-authoring-turn-video-to-rig-animation",
+    "dir_name": "game-authoring-turn-video-to-rig-animation",
+    "home": "custom-skills",
+    "description": "Turn a reference video into a measured, code-authored animation on an estate Blender rig: measure the reference first (HSV/blob tracking for a distinctive prop, MediaPipe pose for body points, visual grounding for anchors — each validated or rejected with numbers), freeze a hashed motion spec, synthesize joint targets, drive the rig with analytic two-bone IK through a primo broker seat, verify driver FK against Blender's evaluated pose (0.0 m or the round does not count), calibrate composition from projection dumps (numbers govern, never camera intuition), and score the result with the fluidity instruments of record (seco_position position-form + velocity companion + HF share). Use when asked to match, replicate, or author an animation from a reference video or clip. Trigger keywords: match this video, reference video animation, video to rig, motion spec, pose estimation lane, two-bone IK driver, seco_position match.",
+    "version": "df918a1d001f",
+    "content_sha256": "df918a1d001f30c0fb7277732fd9a6c8ac13b02a924d331581d4456af1af1242",
+    "token_cost": {
+      "body": 1873,
+      "references": 484,
+      "total": 2357
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "blender-prima-arm-anim-20261216",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "self-reported",
+        "supporting-families": "0",
+        "maturity": "unrated"
+      }
+    },
+    "history": [
+      {
+        "version": "df918a1d001f30c0fb7277732fd9a6c8ac13b02a924d331581d4456af1af1242",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

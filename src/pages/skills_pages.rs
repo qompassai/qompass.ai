@@ -637,10 +637,10 @@ mod tests {
         // SFW-labelled skill in the corpus, generated — the
         // counts are the generator's, checked here so a stale
         // data module fails loudly rather than drifting.
-        assert_eq!(SKILL_CARDS.len(), 248);
-        assert_eq!(SKILL_CARD_EXCLUDED_COUNT, 59);
-        assert_eq!(verified_count(), 213);
-        assert_eq!(SKILL_CARDS.len() - verified_count(), 35);
+        assert_eq!(SKILL_CARDS.len(), 627);
+        assert_eq!(SKILL_CARD_EXCLUDED_COUNT, 104);
+        assert_eq!(verified_count(), 96);
+        assert_eq!(SKILL_CARDS.len() - verified_count(), 531);
         let categorised: usize = SKILL_CATEGORIES.iter().map(|(key, _)| category_count(key)).sum();
         assert_eq!(categorised, SKILL_CARDS.len());
         for (i, c) in SKILL_CARDS.iter().enumerate() {

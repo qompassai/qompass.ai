@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-cargo-fuzz-fuzz-crates",
+    "dir_name": "dev-rust-cargo-fuzz-fuzz-crates",
+    "home": "custom-skills",
+    "description": "Fuzz estate Rust crates with cargo-fuzz (libFuzzer backend): choose targets whose failure costs the most (parsers, decoders, unsafe/FFI boundaries, state machines), write a bounded fuzz_target! harness — raw bytes first, Arbitrary-derived structured inputs when the format has structure — run bounded campaigns under the pinned nightly with AddressSanitizer on for unsafe-bearing code, and triage every crash artifact to a reproduced, minimised regression test before calling it fixed. Covers the ASan build/run/report route for Rust and C/C++ targets in estate code, corpus and artifact handling, and coverage checks. Use when fuzzing a Rust crate, writing a fuzz_target!, exercising unsafe blocks or FFI, running code under ASan, reading an ASan report, or triaging a fuzz crash. Not for CUDA device code — that is dev-cuda-compute-sanitizer-diagnose-bugs. Custom fuzzer construction with LibAFL is reference-only (see Provenance).",
+    "version": "26f89f928526",
+    "content_sha256": "26f89f928526d819b5543fe59ab735d5316b21296ae2e750f67f3bacc573200e",
+    "token_cost": {
+      "body": 1917,
+      "references": 594,
+      "total": 2511
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-sh-rust-100-batch4-20261218",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "26f89f928526d819b5543fe59ab735d5316b21296ae2e750f67f3bacc573200e",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

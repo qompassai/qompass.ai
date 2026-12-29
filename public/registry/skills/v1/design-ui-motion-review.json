@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "design-ui-motion-review",
+    "dir_name": "design-ui-motion-review",
+    "home": "custom-skills",
+    "description": "Block/Approve gate for application-UI motion in Slint: review .slint diffs (menus, panels, sheets, toasts, drawers — torogao apps, MoonDeep mobile, the rig editor, the desktop workbench) against ten motion standards with exact Slint values — frequency gate (never animate keyboard-initiated actions), sub-300ms duration budgets, strong ease-out cubic-bezier tokens, no ease-in on UI, no transform-scale from 0%, trigger-anchored transform-origin, interruptible animate blocks over Timer loops, render-only properties, reduced-motion honoured, OE-1b flicker safety. Also judges supplied realised-motion evidence: frame-burst contact sheets against the declared motion (realised duration, dropped frames, drift tails, luminance swings). Trigger when the Owner asks to review UI animation, check a Slint transition or easing, or gate motion in an app screen. NOT character animation — that is game-authoring-animate-a-character; NOT animated text — that is game-motion-animate-kinetic-ui.",
+    "version": "0143fdc8e338",
+    "content_sha256": "0143fdc8e338864986042680e5faef99558f548aac439809eca8b3b6fc926b0d",
+    "token_cost": {
+      "body": 5913,
+      "references": 9076,
+      "total": 14989
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "0143fdc8e338864986042680e5faef99558f548aac439809eca8b3b6fc926b0d",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio",
+    "home": "custom-skills",
+    "description": "Work a game's audio with fathom's audio family: header-only census of a tree's audio files, measured analysis of one audio file, the FSB5 container census, and the two FSB5 output routes — the native decoder and the stream extractor — whose PCM outputs are proven byte-identical. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_audio_tree`, `analyze_audio_file`, `census_fsb5_container`, `decode_fsb5`, `extract_fsb5_audio`, `census_bink_audio`. Use when a game tree's audio must be inventoried from headers, one audio file's measurements are needed, an FSB5 bank must be censused, or a bank's subsounds must be decoded or extracted to files. Trigger keywords: census_audio_tree, analyze_audio_file, census_fsb5_container, decode_fsb5, extract_fsb5_audio, FSB5, FMOD bank, audio census, WAV measurements, vgmstream branch, census_bink_audio, Bink Audio, ubulk, binka, ueba, MGAUDIO, .mga, mgAudioUnpack.",
+    "version": "b43aee6b9c8b",
+    "content_sha256": "b43aee6b9c8b893a7b4932168803d0721903a8cbc327a4fc187e4aae618415c0",
+    "token_cost": {
+      "body": 7340,
+      "references": 3066,
+      "total": 10406
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-skill-layer",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "b43aee6b9c8b893a7b4932168803d0721903a8cbc327a4fc187e4aae618415c0",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

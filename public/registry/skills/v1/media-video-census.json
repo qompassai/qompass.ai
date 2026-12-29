@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "media-video-census",
+    "dir_name": "media-video-census",
+    "home": "custom-skills",
+    "description": "Take a deterministic census of a video file before any audit, adaptation, or production planning that depends on what the video actually is: stream/format facts from ffprobe, a cut census (shot count, shot-length distribution, cuts per minute), a cadence census (duplicate-frame ratio — full-cadence vs held-frame), active-area geometry over time (letterbox/pillarbox segments, black segments), an audio census (integrated LUFS, true peak, loudness range, silence map), and captioned evidence stills. Output is one structured census (JSON + Markdown): every number carries its method, anything unmeasurable is NOT MEASURED, never estimated. Fully local (ffmpeg/ffprobe + stdlib Python); nothing played aloud. Use when a video arrives for fathom-style audit (a reference video to learn from, a candidate for adaptation, a delivered cut to characterise), when a plan needs the reference's cut density / cadence / geometry / loudness, or when asked to census, characterise, or take the measure of a video file.",
+    "version": "8ea01d0ad2ae",
+    "content_sha256": "8ea01d0ad2ae759733e867ffa034fc228a627e96ed19a5d840d9dbc0752e3d86",
+    "token_cost": {
+      "body": 1572,
+      "references": 1342,
+      "total": 2914
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "8ea01d0ad2ae759733e867ffa034fc228a627e96ed19a5d840d9dbc0752e3d86",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

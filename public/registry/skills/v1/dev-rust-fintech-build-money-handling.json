@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-fintech-build-money-handling",
+    "dir_name": "dev-rust-fintech-build-money-handling",
+    "home": "custom-skills",
+    "description": "Build money-handling Rust in the estate shape: monetary values are never floating point — a currency-tagged newtype over an exact decimal (rust_decimal) with an explicit, named rounding policy at every operation that can round; transactions are immutable, append-only records whose debits and credits must balance to zero before commit (money is never created or destroyed by a transfer); and every state change carries a structured audit entry with a trace id. Covers the money type, the balanced-transaction gate, rounding policy, and the checked procedure for adding a money operation to a core crate. Use when writing or reviewing Rust that moves, prices, ledgers, or settles money. Trigger keywords: fintech, money, amount, currency, decimal, rust_decimal, ledger, double entry, rounding, audit trail, transaction.",
+    "version": "e5da5d4e783e",
+    "content_sha256": "e5da5d4e783e0d568f69757dc95273e85ea1cf8e11b96b4c69554e70f47cf82f",
+    "token_cost": {
+      "body": 1407,
+      "references": 452,
+      "total": 1859
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-sh-rust-100-batch5-20261218",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "e5da5d4e783e0d568f69757dc95273e85ea1cf8e11b96b4c69554e70f47cf82f",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

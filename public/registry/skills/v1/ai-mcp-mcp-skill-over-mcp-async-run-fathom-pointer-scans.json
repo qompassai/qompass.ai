@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-pointer-scans",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-pointer-scans",
+    "home": "custom-skills",
+    "description": "Work fathom's pointer and watchpoint family over a seat target: snapshot the pointer graph as a deterministic pointermap, scan it backwards for restart-surviving pointer chains, re-resolve chains against a live target or a second map, and arm, read, and clear hardware data watchpoints. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `pointer_rescan`, `pointer_scan`, `pointermap_snapshot`, `watch_clear`, `watch_hits`, `watch_set`. Use when an address found in a live target must be turned into a restart-surviving pointer chain, chains must be re-validated after a restart or against a second snapshot, or a memory address must be watched for writes/accesses with an exact hit census. Trigger keywords: pointer_rescan, pointer_scan, pointermap_snapshot, watch_clear, watch_hits, watch_set, pointermap, ptrmap-, pointer chain, watchpoint, watch-<16 hex>, hardware watch.",
+    "version": "21abb68af76a",
+    "content_sha256": "21abb68af76a78457b9c1fa207c942302de597995058808fa2e640d0fc92519d",
+    "token_cost": {
+      "body": 5880,
+      "references": 2115,
+      "total": 7995
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-skill-layer",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "21abb68af76a78457b9c1fa207c942302de597995058808fa2e640d0fc92519d",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

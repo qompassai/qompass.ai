@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-lua-interpreter-defend-against-abuse",
+    "dir_name": "dev-lua-interpreter-defend-against-abuse",
+    "home": "custom-skills",
+    "description": "Defend against Lua/LuaJIT interpreter abuse: treat unexpected script hosts as a LOLBin-class risk, detect behaviour instead of signatures (credential-store access, memory reads, capture APIs, listeners, registry tampering), and harden with allow-listing, credential protections, and egress control. Use when hardening systems you oversee or writing detections. Trigger keywords: LuaJIT detection, LOLBin, interpreter abuse, EDR telemetry, FFI.",
+    "version": "1e6f87d1d153",
+    "content_sha256": "1e6f87d1d153486d99fea0b3d89a793726001ed093afc27e41a50680eb7afccc",
+    "token_cost": {
+      "body": 1201,
+      "references": 320,
+      "total": 1521
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "lua-skills-set-20261218",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "1e6f87d1d153486d99fea0b3d89a793726001ed093afc27e41a50680eb7afccc",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

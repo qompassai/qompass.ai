@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-core",
+    "home": "custom-skills",
+    "description": "The core profile's three read primitives: server identity and catalog digest, the combined Python+JS application census, and byte-level artifact comparison. Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `session_info`, `census_combined_app`, `compare_artifacts`. Use when a lane must confirm which fathom it is talking to before citing any count, census a Python application with a built JS frontend as one app, or establish whether two artifacts are byte-identical. Trigger keywords: session_info, census_combined_app, compare_artifacts, catalog digest, combined census, byte equality, RECOVERED, INFERRED, two-evidence rule, planted control, read-only census instrument.",
+    "version": "377235e8839f",
+    "content_sha256": "377235e8839f47d1dcb196d4acc1e20b447d564ff5ba790f2a4903e0ac321330",
+    "token_cost": {
+      "body": 3389,
+      "references": 1156,
+      "total": 4545
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-skill-layer",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "377235e8839f47d1dcb196d4acc1e20b447d564ff5ba790f2a4903e0ac321330",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

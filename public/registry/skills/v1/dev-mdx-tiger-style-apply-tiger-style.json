@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-mdx-tiger-style-apply-tiger-style",
+    "dir_name": "dev-mdx-tiger-style-apply-tiger-style",
+    "home": "custom-skills",
+    "description": "Write or review MDX documents in the Owner's Tiger Style: safety-first standard treating an .mdx file as code that renders - bounded ESM, contracted components, and prose that survives the parser. Use when writing, regenerating, reviewing, or debugging MDX for documentation sites, content pages, or component-driven articles. Toolchain pairing: mdxana for LSP (per Diver's LANG_TODO tracker - the MDX analyzer entry), prettier for formatting (Diver: prettierd then prettier), markdownlint-cli2 and rumdl for linting (Diver registers both for markdown.mdx; its alex linter carries an explicit MDX mode); no DAP - a document format has no debugger. Covers MDX 3 format discipline (blank-line interleaving, escapes, ESM placement), frontmatter as a plugin-owned contract, component contracts and prop bounds, the rule that MDX is code and never a safe container for untrusted text, and half-adversarial test splits. Trigger keywords: MDX, JSX, frontmatter, components prop, mdx-analyzer, remark, rehype, expression.",
+    "version": "ca55d9bba77a",
+    "content_sha256": "ca55d9bba77a2357fcd4d5a8f99793b702dc662435008f1f7e62978fda887e60",
+    "token_cost": {
+      "body": 1446,
+      "references": 16295,
+      "total": 17741
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "ca55d9bba77a2357fcd4d5a8f99793b702dc662435008f1f7e62978fda887e60",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

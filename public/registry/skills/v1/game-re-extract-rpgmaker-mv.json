@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-re-extract-rpgmaker-mv",
+    "dir_name": "game-re-extract-rpgmaker-mv",
+    "home": "custom-skills",
+    "description": "Extract an RPG Maker MV (NW.js) holding in full: census of the www/ layout, database table census, reconciled {KEY}-indirection dialogue walk, retained RPGMV fake-header decryption of .rpgmvp/.rpgmvo with restored-signature validation (the route that closes fathom's census_audio_tree 0-file gap on encrypted MV audio), and structural analysis of opaque Stamp.json-class blobs. Use when a holding shows Game.exe + nw.dll, www/js/rpg_core.js with an MV version, www/data/ System.json with hasEncryptedImages/hasEncryptedAudio and an encryptionKey, and .rpgmvp/.rpgmvo assets. Instrument: mv_extract.py (stdlib Python, census / dialogue / decrypt / stamp modes) authored in the Cowgirl Maid Milk Cafe full-RE lane (hatch ~/workspace/pixel-art-re-20261220/cowgirl-maid-milk-cafe/tools/).",
+    "version": "f01072d6b5ad",
+    "content_sha256": "f01072d6b5ad0bac12dbf6611378dfa7ae043e775a221dc3d3cd8aaa1e239e8e",
+    "token_cost": {
+      "body": 975,
+      "references": 0,
+      "total": 975
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "f01072d6b5ad0bac12dbf6611378dfa7ae043e775a221dc3d3cd8aaa1e239e8e",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "rose-runtime-operate",
+    "dir_name": "rose-runtime-operate",
+    "home": "custom-skills",
+    "description": "Operate rose, the estate's local model runner (an Ollama-lineage Go fork), from its /opt install: the real subcommand surface (serve/create/show/run/stop/pull/push/list/ps/cp/rm/cert/ registry-key/identity-key/fit/tune/ops/launch — the old ask/route/chat/init commands are gone and `version` is a flag, not a command), the deployed rose-serve unit (which now runs the /opt binary), and the posture of record (loopback-only bind, unauthenticated HTTP API, ROSE_* env only, idle-off). Use when a lane needs rose's installed surface, its version state, or the truth about which build is deployed. Trigger keywords: rose, rose-serve, /opt/rose, model runner, loopback, ROSE_HOST, ROSE_MODELS.",
+    "version": "ee396a5416ec",
+    "content_sha256": "ee396a5416ecec81be84ec6ea6353ba748d2aa36e346f62ca57a2104f755efb5",
+    "token_cost": {
+      "body": 1179,
+      "references": 1369,
+      "total": 2548
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "ee396a5416ecec81be84ec6ea6353ba748d2aa36e346f62ca57a2104f755efb5",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

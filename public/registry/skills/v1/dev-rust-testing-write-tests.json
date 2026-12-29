@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-testing-write-tests",
+    "dir_name": "dev-rust-testing-write-tests",
+    "home": "custom-skills",
+    "description": "Rust testing in the estate shape: unit tests beside the code, integration tests against the public surface only, async tests on a real runtime, property-based tests for input validation and round-trips, snapshot tests only where the snapshot is the contract, and benchmarks measured — never asserted — in tests. Every suite is split half validation / half adversarial (the Owner's standing 50/50 rule): happy paths and the attacks, boundary values, and corrupt inputs that try to break them. Use when writing or reviewing Rust tests, adding coverage to a crate, choosing a test kind, or setting up property-based or async testing. Trigger keywords: cargo test, unit test, integration test, proptest, property-based, mock, async test, coverage, TDD, benchmark, adversarial test.",
+    "version": "40cb80ae5bcb",
+    "content_sha256": "40cb80ae5bcb53a3e2ee394d0a3665f6f0852131636bd4da46c7483464006443",
+    "token_cost": {
+      "body": 1405,
+      "references": 731,
+      "total": 2136
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-sh-rust-100-batch1-20261218",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "40cb80ae5bcb53a3e2ee394d0a3665f6f0852131636bd4da46c7483464006443",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

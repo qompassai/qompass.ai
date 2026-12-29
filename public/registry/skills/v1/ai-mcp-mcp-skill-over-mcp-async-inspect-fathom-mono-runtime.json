@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime",
+    "home": "custom-skills",
+    "description": "Inspect a managed runtime (Mono or IL2CPP) inside a seat target with fathom's mono family (mono_attach / mono_enum / mono_instances / mono_resolve) over seat-session handles, through the seat-only collector the target was launched with: runtime census with content-derived census ids, live instance search with its mechanism and bound named, and member resolution — methods to native addresses, instance fields to byte offsets, static fields to values. Use when a lane faces a Unity/Mono/IL2CPP target and needs the managed view CE's Mono dissector gives: what classes exist, where their instances live, and how their fields are laid out. Trigger keywords: mono_attach, mono_enum, mono_instances, mono_resolve, mono, il2cpp, unity, managed runtime, fathom_mono.",
+    "version": "f94a06ce542a",
+    "content_sha256": "f94a06ce542af919cf08e3a9014eb5d388230b5fc157c4ef1fb9ada925c11b29",
+    "token_cost": {
+      "body": 2713,
+      "references": 219,
+      "total": 2932
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "f94a06ce542af919cf08e3a9014eb5d388230b5fc157c4ef1fb9ada925c11b29",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

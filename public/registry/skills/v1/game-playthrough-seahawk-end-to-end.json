@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-playthrough-seahawk-end-to-end",
+    "dir_name": "game-playthrough-seahawk-end-to-end",
+    "home": "custom-skills",
+    "description": "Play a clean-room game build end to end through Seahawk's brokered computer use (observe -> ground -> act_verified, decide()-gated, op-logged) as closure-grade play evidence: seat the build on an isolated Xvfb display with an EWMH window manager, register it in a seahawk config, drive it with a driver harness, keep a run journal, and land the evidence package (op log hash, frame manifest, coverage statement, outcome class). Use when a game's closure needs its Seahawk playthrough under the 2026-12-23 ruling (every game's closure includes a Seahawk end-to-end playthrough; scripted transcript gates are mechanism evidence only), when planning an agent-plays-the-game session, or when a play gate is challenged as not real play. Hard gates: brokered surface only (no raw floor, no xdotool, no unbrokered input), isolated seat only (never the Owner's live session), and the input-model gate — poll-based keyboard builds are BLOCKED-INPUT until the broker grows a key-hold; do not burn a seat on them.",
+    "version": "d666d535603b",
+    "content_sha256": "d666d535603b0d1d837db3517b80ee4e07758bb678b02edcd38af54b5ed5859f",
+    "token_cost": {
+      "body": 2436,
+      "references": 1829,
+      "total": 4265
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "d666d535603b0d1d837db3517b80ee4e07758bb678b02edcd38af54b5ed5859f",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-poem-work-on",
+    "dir_name": "dev-rust-poem-work-on",
+    "home": "custom-skills",
+    "description": "Work on Poem 3.1.12 web services in the estate shape: every Poem surface follows the core/surface split — a framework-free core crate (domain model, validated in-memory store, typed errors, serde DTOs) and a surface crate that alone depends on Poem, pins poem at =3.1.12, assembles one Route table, shares state through Data + EndpointExt::data, maps core errors to HTTP statuses at the handler boundary, and exercises its routes headlessly through poem::test::TestClient (feature \"test\"). Covers the handler / extractor / routing model, the error model, the documented test route, and the checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Poem service, a #[handler] function, a Route table, or a Rust web-service backend. Trigger keywords: poem, #[handler], Route, TestClient, extractor, web-service, poem-web-service.",
+    "version": "0414b16edcbe",
+    "content_sha256": "0414b16edcbe9a92ead81a9d6773562cb18f72bbf0982b6abac0b96b82c93afd",
+    "token_cost": {
+      "body": 2427,
+      "references": 2679,
+      "total": 5106
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w1-poem-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "0414b16edcbe9a92ead81a9d6773562cb18f72bbf0982b6abac0b96b82c93afd",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

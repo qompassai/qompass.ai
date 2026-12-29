@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "fleet-skills-maintain-formal-verification",
+    "dir_name": "fleet-skills-maintain-formal-verification",
+    "home": "custom-skills",
+    "description": "Bring a formal check back in line with code that changed without it: find the commits that touched verified code, update the model, harness, or properties from the code, rerun, prove the updated check can still fail, and say whether each failure is drift in the verification or a bug in the code. Use after merges or refactors that touched verified code, when a verify skill's sync commit is behind HEAD, or when asked whether a model is still true to the code.",
+    "version": "a6736740eed7",
+    "content_sha256": "a6736740eed71070a2df45697b8982622865f9408db6315cef16d5789602580e",
+    "token_cost": {
+      "body": 1339,
+      "references": 435,
+      "total": 1774
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "a6736740eed71070a2df45697b8982622865f9408db6315cef16d5789602580e",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

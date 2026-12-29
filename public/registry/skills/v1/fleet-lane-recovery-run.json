@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "fleet-lane-recovery-run",
+    "dir_name": "fleet-lane-recovery-run",
+    "home": "custom-skills",
+    "description": "Recover a lane that ended interrupted, errored, wedged, or with no result: census the machine before claiming anything — enumerate the dead lane's seats, worktrees, branches, target files, and processes, attribute every artefact found, and only then report state or re-dispatch. Use whenever a subagent, lane, or coordinator finishes without a result, errors mid-work, goes quiet past its stall threshold, or a re-dispatch or takeover brief is being written for work a previous lane touched. The standing bar: silence establishes nothing — a missing final answer, an empty record path, or a quiet lane is not evidence that no work was done.",
+    "version": "f7b08686e77e",
+    "content_sha256": "f7b08686e77e6c106b4b8048196a35774abee5cb6e5f215b71d38a32eb82bfa7",
+    "token_cost": {
+      "body": 2932,
+      "references": 4688,
+      "total": 7620
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "f7b08686e77e6c106b4b8048196a35774abee5cb6e5f215b71d38a32eb82bfa7",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

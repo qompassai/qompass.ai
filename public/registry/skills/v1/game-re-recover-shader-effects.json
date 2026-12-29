@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-re-recover-shader-effects",
+    "dir_name": "game-re-recover-shader-effects",
+    "home": "custom-skills",
+    "description": "Recover a shipped shader's effect from its artefacts and re-author it as a clean-room, frozen, deterministic effect specification: census the title's shaders and property contracts, resolve the compiled programs and decompile them to shader mathematics, disassemble the containers for signatures and reflection, then write the recovered effect as a specification (inputs, uniforms and their defaults, the mathematics per stage, keyword-variant behaviour) an engine author can implement without reading the original source, which does not survive shipping. Use when a title's shader effect must be understood, specified, or rebuilt in the fleet's engines (torogao / lumen / meister / ardor), when a closure census needs the shader class reconciled to a recovered specification, or when a shader-driven animation effect must be frozen into deterministic data. Trigger keywords: recover shader effect, shader reverse engineering, effect specification, shader RE, shader-driven animation.",
+    "version": "dcc88c12a67a",
+    "content_sha256": "dcc88c12a67a2376c4201f363bf127fc50c76cb557439aaae27cfcaa6479f8ea",
+    "token_cost": {
+      "body": 1621,
+      "references": 354,
+      "total": 1975
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "shader-capability-20261220",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "dcc88c12a67a2376c4201f363bf127fc50c76cb557439aaae27cfcaa6479f8ea",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

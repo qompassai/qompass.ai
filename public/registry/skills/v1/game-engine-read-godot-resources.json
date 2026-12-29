@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-engine-read-godot-resources",
+    "dir_name": "game-engine-read-godot-resources",
+    "home": "custom-skills",
+    "description": "Read and lower Godot Resource data in estate terms: shared (flyweight) definitions versus per-instance copies, local-to-scene duplication, nested resource serialisation in .tres files, typed collections, and the string-ID / path discipline that census_godot_project surfaces and the estate-scene-spec/1 lowering must preserve. Use when reading a studied Godot project's data, designing data containers for an ardor title, or deciding whether a value is a shared definition, a copy, or runtime-only state. Trigger keywords: Resource, RefCounted, .tres, local_to_scene, duplicate, flyweight, nested resource, item database.",
+    "version": "fff801cf6ff9",
+    "content_sha256": "fff801cf6ff9e3bfba49426a5b3839f6dbb65ad499846f41eefaf37677e54764",
+    "token_cost": {
+      "body": 1151,
+      "references": 363,
+      "total": 1514
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-adaptation-20261216/tranche2-godot",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "fff801cf6ff9e3bfba49426a5b3839f6dbb65ad499846f41eefaf37677e54764",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

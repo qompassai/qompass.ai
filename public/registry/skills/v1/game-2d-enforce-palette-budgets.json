@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-2d-enforce-palette-budgets",
+    "dir_name": "game-2d-enforce-palette-budgets",
+    "home": "custom-skills",
+    "description": "Enforce a sprite set's palette budget from the actual pixels: count distinct tones per hue family (neutrals separated, alpha handled by rule), compare against the frozen spec's ceilings — class bands struck from shipped-work measurement (overworld at most 4 tones per hue, hero at most 8, Vesper Isles refinery workers at most 3) — refuse over-budget sprites by name, and remap only through the deterministic remap route with the output hash re-verified. Use when a sprite, sheet or set claims a palette discipline, when colours have crept during drawing or generation, or when a set is being prepared for assembly and its palette has never been counted. Trigger keywords: palette budget, tones per hue, palette enforcement, colour count, palette remap gate, over-budget sprite, hue family.",
+    "version": "18408d7a1c94",
+    "content_sha256": "18408d7a1c9453bb450f10e5596dec3b7c9389b9a58fd936bc120079c7bc2389",
+    "token_cost": {
+      "body": 2801,
+      "references": 940,
+      "total": 3741
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "shameless-pixel-skills-20261220",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "18408d7a1c9453bb450f10e5596dec3b7c9389b9a58fd936bc120079c7bc2389",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

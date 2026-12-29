@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-2d-author-pixelfx",
+    "dir_name": "game-2d-author-pixelfx",
+    "home": "custom-skills",
+    "description": "Deterministic code-authored pixel effects asset-free: pure/fixed-step functions of t into colour (hard ramp-stepped, dithered/truly translucent alpha) + additive light (glow, pools, impact), composited over scene: colour + light. `act` block (bodies): pose keys, wind-up pre-t=0, release pose, hits {t, stop, shake, amp, push} (hitstop freeze, target reaction), readable sans effect code. Loop (1-line direction, draft, contact sheet, look, fix worst, rerender; 3+ rounds); lint (spills, seams, unseeded randomness, slow frames, act order); quality (lines/light not fills, translucent volumes, phased choreography, reads at 1x); sprite-sheet export: transparent grid + Aseprite JSON (rects, durations, fps, loop, pivot, act). Use creating/reviewing pixel, impact/spell/weather/UI effects, chained moves, or game juice for torogao/lumen. Trigger keywords: pixel VFX, pixel effects, act model, hitstop, wind-up recovery, two-buffer compositing, light buffer, contact sheet, sprite sheet export.",
+    "version": "3ab1a70ee29f",
+    "content_sha256": "3ab1a70ee29f304ba084ef48db43d0206c7f769dbe5cf92dd1f7574e33666df0",
+    "token_cost": {
+      "body": 3365,
+      "references": 339,
+      "total": 3704
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "3ab1a70ee29f304ba084ef48db43d0206c7f769dbe5cf92dd1f7574e33666df0",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

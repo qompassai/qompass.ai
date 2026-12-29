@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-python-pytorch-pack-sequences",
+    "dir_name": "dev-python-pytorch-pack-sequences",
+    "home": "custom-skills",
+    "description": "Pack multiple short sequences into single training examples to remove padding waste — with correct attention separation (position ids / attention boundaries), a measured padding-waste baseline, and a correctness check that packing did not change the model's answers. Use for LLM/VLM fine-tuning where sequences vary widely in length.",
+    "version": "0c1bc1318443",
+    "content_sha256": "0c1bc13184430b9b99c5bd453f71e3c0d6ffc8c5bbf881bda593fe90725790af",
+    "token_cost": {
+      "body": 545,
+      "references": 732,
+      "total": 1277
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "0c1bc13184430b9b99c5bd453f71e3c0d6ffc8c5bbf881bda593fe90725790af",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

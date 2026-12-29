@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-convert-fathom-rpgmaker",
+    "home": "custom-skills",
+    "description": "Convert an RPG Maker MV holding into runnable builds with fathom's conversion family: the audio transcode that produces the Android route's .rpgmvm tree, the NW.js desktop conversion, the Cordova/Android conversion with its AVD boot discipline, and the screenshot pixel-compare verification of a desktop build against the vendor build. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `convert_mv_android`, `convert_mv_desktop`, `transcode_mv_audio`, `verify_mv_desktop`. Use when an RPG Maker MV holding must become a runnable Linux desktop build or a booting Android build, its encrypted audio must be transcoded for the Android route, or a converted desktop build must be verified against the vendor build before it is called equivalent. Trigger keywords: convert_mv_android, convert_mv_desktop, transcode_mv_audio, verify_mv_desktop, RPG Maker MV conversion, NW.js build, rpgmvm, Android APK conversion, MV verify, build-manifest.",
+    "version": "becb296f61cf",
+    "content_sha256": "becb296f61cf81091722525a8d5ed31ef1b1fd9ee026d094b7aab91566b92e1a",
+    "token_cost": {
+      "body": 5256,
+      "references": 2234,
+      "total": 7490
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-skill-layer",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "becb296f61cf81091722525a8d5ed31ef1b1fd9ee026d094b7aab91566b92e1a",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

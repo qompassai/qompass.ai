@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-document-fathom-ghidra",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-document-fathom-ghidra",
+    "home": "custom-skills",
+    "description": "Transfer function documentation between Ghidra programs through fathom: read one function's documentation set, compare two programs' documentation with the hash-match plan and completeness measures, then apply per function or merge in bulk — in that order. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `apply_function_documentation`, `compare_programs_documentation`, `get_function_documentation`, `merge_program_documentation`. Use when documentation from an analysed Ghidra program must be carried to another program, two programs' documentation completeness must be compared, or one function's full documentation set must be read before a transfer. Trigger keywords: get_function_documentation, compare_programs_documentation, apply_function_documentation, merge_program_documentation, ghidra documentation transfer, hash-match plan.",
+    "version": "731e76a10eab",
+    "content_sha256": "731e76a10eabf9bf8b0b598a7512a82aa10f99ee1c261632daf7d1ae732020e8",
+    "token_cost": {
+      "body": 4386,
+      "references": 1535,
+      "total": 5921
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-skill-layer",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "731e76a10eabf9bf8b0b598a7512a82aa10f99ee1c261632daf7d1ae732020e8",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

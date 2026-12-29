@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "media-panel-video-produce",
+    "dir_name": "media-panel-video-produce",
+    "home": "custom-skills",
+    "description": "Turn a finished, flattened manga chapter (PNG/JPG/PDF/ZIP) into a narrated, captioned vertical panel video, locally and deterministically: intake detects panels, reading order, OCR text units, and speaker attribution into an editable panel-video/1 spec; a constrained director edits the spec through named reversible operations; narration is synthesised once per line+voice+settings and cached forever; a structure stage derives beat/cue sheets and trailer/recap variants; a local ffmpeg compiler renders the MP4 from the spec with a byte-identical render plan. Use when the Owner wants a chapter trailer, narrated chapter cut, or recap from existing pages. Never regenerates panel art; not the LTX route.",
+    "version": "b1d804fffe2e",
+    "content_sha256": "b1d804fffe2e9d56dea3274db04bcf9613b410ea498a30ea57cd304d8a155628",
+    "token_cost": {
+      "body": 764,
+      "references": 0,
+      "total": 764
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "b1d804fffe2e9d56dea3274db04bcf9613b410ea498a30ea57cd304d8a155628",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

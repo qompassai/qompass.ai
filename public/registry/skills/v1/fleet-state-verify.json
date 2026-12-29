@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "fleet-state-verify",
+    "dir_name": "fleet-state-verify",
+    "home": "custom-skills",
+    "description": "Verify current state before deciding: check the remote tip, the local checkout, and the live machine or service directly, rather than trusting an implementer log, a finish-up record, or an earlier session note. Use before calling a machine, tunnel or service down on a heartbeat or probe failure, and name the exact leg that failed. Use also before partitioning a frozen pool among fronts, batches or lanes, when claiming a slice of one, and before calling such a pool complete. Use before calling a holding, file or registry entry missing, unlocated or a registry-versus-disk gap.",
+    "version": "7427777521f3",
+    "content_sha256": "7427777521f31e5db9b84c681f5432ff518696bb34645b3addf836d4f39afad9",
+    "token_cost": {
+      "body": 2449,
+      "references": 689,
+      "total": 3138
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "7427777521f31e5db9b84c681f5432ff518696bb34645b3addf836d4f39afad9",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

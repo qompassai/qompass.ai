@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata",
+    "home": "custom-skills",
+    "description": "Decode packed IL2CPP metadata of the miHoYo packing class (MHY-headed global-metadata.dat + startup-metadata.dat) with fathom's decode_packed_il2cpp_metadata tool: descriptor location by signature and self-validation, descriptor-derived tables, per-record-class transforms, loud-failure identities, decoded.json + manifest.json outputs. Proven on one instance (the ZZZ build decoded by the M5 static-RE lane). Use when a lane faces an MHY-packed IL2CPP title's metadata, needs its image/method tables or token-to-name resolution, or is checking whether a new build still matches the packing class. Trigger keywords: packed IL2CPP, MHY metadata, global-metadata.dat, startup-metadata.dat, decode_packed_il2cpp_metadata, packed metadata descriptor.",
+    "version": "b9f460e8f005",
+    "content_sha256": "b9f460e8f005e54c4e2c1aa32f821b4b8d99f2eaa0b9ca4b19d7e433524dea6d",
+    "token_cost": {
+      "body": 2116,
+      "references": 292,
+      "total": 2408
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-packed-decoder-20261217",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "b9f460e8f005e54c4e2c1aa32f821b4b8d99f2eaa0b9ca4b19d7e433524dea6d",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

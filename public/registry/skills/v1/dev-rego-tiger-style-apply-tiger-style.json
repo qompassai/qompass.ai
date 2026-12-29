@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rego-tiger-style-apply-tiger-style",
+    "dir_name": "dev-rego-tiger-style-apply-tiger-style",
+    "home": "custom-skills",
+    "description": "Write or review Rego policies in the Owner's Tiger Style: safety-first standard treating policies as pure, total decision functions with deny-by-default posture, bounded evaluation over untrusted input, and tests as part of the policy. Use when writing, regenerating, reviewing, or debugging Rego for Open Policy Agent (OPA), conftest, or admission control. Toolchain pairing: regal for LSP (Diver's LANG_TODO tracker names regal and rego; Regal ships the language server), opa fmt for formatting (Diver: formatters/opa_fmt), regal lint and opa check for linting (Diver also catalogues the conftest-based opa_checks Terraform-plan linter); no DAP is catalogued for Rego. Covers Rego v1 syntax (OPA 1.x), undefined versus false, partial rules and comprehensions, negation as failure, input/data contracts with JSON Schema, bundle discipline, and half-adversarial test splits. Trigger keywords: OPA, deny contains, undefined, partial rule, opa test, regal lint, bundle, admission control.",
+    "version": "501b1a641b41",
+    "content_sha256": "501b1a641b413dcec01bba262a4318cb0822121580c5456e35f24f442e9f320f",
+    "token_cost": {
+      "body": 1259,
+      "references": 8891,
+      "total": 10150
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "501b1a641b413dcec01bba262a4318cb0822121580c5456e35f24f442e9f320f",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

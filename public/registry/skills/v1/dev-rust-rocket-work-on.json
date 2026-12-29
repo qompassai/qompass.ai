@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-rocket-work-on",
+    "dir_name": "dev-rust-rocket-work-on",
+    "home": "custom-skills",
+    "description": "Work on Rocket 0.5.4 web services in the estate shape: a framework-free core crate holding the domain service and its typed errors, and a surface crate that alone depends on Rocket, pins rocket at =0.5.4, owns the Rocket builder, managed state, route handlers, guards, and responder mapping, and is exercised headlessly through Rocket's documented local client (rocket::local::blocking). Covers core types and entry points, the idiomatic bootstrap, the routing/handler and forwarding model, managed State, the Responder/Option/Result error model and catchers, and the checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Rocket service, route handlers, request guards, or a Rocket scaffold. Trigger keywords: rocket, rocket.rs, routes!, launch, FromRequest, Responder, managed state, local client, web service.",
+    "version": "1d1577faf18a",
+    "content_sha256": "1d1577faf18aa61664773a7d55cc94cbcb8de793890aa552646b8f31c887c045",
+    "token_cost": {
+      "body": 2038,
+      "references": 2206,
+      "total": 4244
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w1-rocket-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "1d1577faf18aa61664773a7d55cc94cbcb8de793890aa552646b8f31c887c045",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-protected-unity",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-protected-unity",
+    "home": "custom-skills",
+    "description": "Work Unity's protected formats with fathom: inspect and decode miHoYo mhy1 (.blk) containers by either decoder route, census MPAB1/MPSC1 protected bundles without ever decrypting them, invert the vendor-protected IL2CPP metadata repack, and extract a *_Data directory's media objects with their per-class dispositions. Covers 6 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when a Unity title ships protected artefacts — an mhy1 .blk container to inspect or decode, an MPAB1/MPSC1 protected bundle to census, a repacked IL2CPP metadata file to invert — or a *_Data directory's media objects must be extracted with verbatim/disposition discipline. Trigger keywords: decode_mhy1_container, decode_mhy1_payload, decode_protected_metadata, extract_unity_media_objects, inspect_mhy1_container, inspect_protected_bundle, mhy1, .blk, MPAB1, MPSC1, protected bundle, protected metadata, repacked metadata, media object extraction.",
+    "version": "da16637b2f24",
+    "content_sha256": "da16637b2f243c69388bb7c0f2c7f0db21cf9933f210be1280d15ec1562ba3f8",
+    "token_cost": {
+      "body": 6925,
+      "references": 2374,
+      "total": 9299
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-skill-layer",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "da16637b2f243c69388bb7c0f2c7f0db21cf9933f210be1280d15ec1562ba3f8",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

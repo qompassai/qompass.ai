@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-nix-flake-bump-inputs",
+    "dir_name": "dev-nix-flake-bump-inputs",
+    "home": "custom-skills",
+    "description": "Move one Nix flake input, most often nixpkgs, to a new revision across many repositories. Ships a read-only tool that shows which lock files disagree with the shared pin and prints the order to bump them in. Use when the fleet's pin moves, when two repositories build against different nixpkgs, or when a flake picks up an old input through another repository. Not for how to write or lint Nix code (dev-nix-tiger-style-apply-tiger-style).",
+    "version": "4af8ce6f9c95",
+    "content_sha256": "4af8ce6f9c9585a5757b8b6ef98e855043e3c468a8e826bf0fb43fa7faed5e0f",
+    "token_cost": {
+      "body": 974,
+      "references": 360,
+      "total": 1334
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "4af8ce6f9c9585a5757b8b6ef98e855043e3c468a8e826bf0fb43fa7faed5e0f",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

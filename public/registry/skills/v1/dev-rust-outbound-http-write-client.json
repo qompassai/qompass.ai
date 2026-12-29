@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-outbound-http-write-client",
+    "dir_name": "dev-rust-outbound-http-write-client",
+    "home": "custom-skills",
+    "description": "Write a Rust client that calls someone else's HTTP server with a limit on everything: total time, body size, attempts, redirects and retry waits, and errors that never leak the address. Ships a small tested crate to copy. Use when Rust code fetches a URL or calls a web API, or when a service hangs on a slow upstream. Not for writing the server (dev-rust-axum-work-on, dev-rust-actix-work-on, dev-rust-rocket-work-on), for Claude API calls, which use the official SDK, or for downloading large files.",
+    "version": "ec42d3d17b44",
+    "content_sha256": "ec42d3d17b441c919d7ea9db0168948c5e01f38a00bafa1bb772b664e9a2fdee",
+    "token_cost": {
+      "body": 817,
+      "references": 246,
+      "total": 1063
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "ec42d3d17b441c919d7ea9db0168948c5e01f38a00bafa1bb772b664e9a2fdee",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

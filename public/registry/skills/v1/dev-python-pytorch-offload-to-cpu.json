@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-python-pytorch-offload-to-cpu",
+    "dir_name": "dev-python-pytorch-offload-to-cpu",
+    "home": "custom-skills",
+    "description": "Use CPU offloading (optimizer state, parameters, activations) to fit a PyTorch training or inference job that exceeds GPU memory — knowing what it costs, in what order to offload, and how to verify the job is compute-bound again rather than PCIe-bound. Use on primo when a job OOMs or must fit the 8 GB 4070.",
+    "version": "6f6ce99dec8a",
+    "content_sha256": "6f6ce99dec8ac8d334d239c4839b51ad170dfc73d87d2dcd494b041ef344ffd6",
+    "token_cost": {
+      "body": 480,
+      "references": 416,
+      "total": 896
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "6f6ce99dec8ac8d334d239c4839b51ad170dfc73d87d2dcd494b041ef344ffd6",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

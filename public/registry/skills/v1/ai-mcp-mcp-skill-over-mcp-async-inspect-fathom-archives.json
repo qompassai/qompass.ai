@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-archives",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-archives",
+    "home": "custom-skills",
+    "description": "Inspect and extract plain archives with fathom's archive family: the signature-routed container census (ZIP in full, RAR in full, 7z refused by name), the ZIP central-directory census, the RAR4/RAR5 header walk, and RAR stored-entry extraction with per-entry codec/encryption refusals. The inspect/RAR sibling of the extraction family's extract_zip_archive. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `extract_rar_archive`, `inspect_archive_container`, `inspect_rar_archive`, `inspect_zip_archive`. Use when an archive's format or contents must be established by signature before anything is extracted, a ZIP or RAR archive must be censused entry by entry, or a RAR archive's stored entries must be extracted with every other entry dispositioned by name. Trigger keywords: extract_rar_archive, inspect_archive_container, inspect_rar_archive, inspect_zip_archive, archive census, ZIP census, RAR census, rar_codec_unsupported, ZIP64, SFX.",
+    "version": "7d6e0a9b45c4",
+    "content_sha256": "7d6e0a9b45c444503396a4fa1671a4edfa38cc5e8fbff32563ef6198871e9818",
+    "token_cost": {
+      "body": 4452,
+      "references": 1655,
+      "total": 6107
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-skill-layer",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "7d6e0a9b45c444503396a4fa1671a4edfa38cc5e8fbff32563ef6198871e9818",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-constant-time-audit-code",
+    "dir_name": "dev-rust-constant-time-audit-code",
+    "home": "custom-skills",
+    "description": "Audit Rust cryptographic code for timing side channels the static way: build the code, inspect the emitted assembly for variable-time instructions and secret-dependent control flow, then triage every flagged operation by whether a secret actually reaches it. Covers secret-dependent branches, early-exit comparisons, division/modulo on secret data, secret-indexed table lookups, and the constant-time replacements (subtle-style ct comparisons, branchless selection, fixed-time arithmetic). Use when implementing or reviewing a signature, encryption, KEM, key derivation, MAC verification, or password-hash comparison routine in Rust, or when a reviewer asks whether a crypto path is constant-time. Trigger keywords: constant-time, timing side channel, secret-dependent branch, subtle, ct_eq, dudect, variable-time division.",
+    "version": "0bec9e737505",
+    "content_sha256": "0bec9e737505f8f4bac03097421d33c86e0b71a296675f9f364b998cdb571599",
+    "token_cost": {
+      "body": 1363,
+      "references": 514,
+      "total": 1877
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-sh-rust-100-batch3-20261218",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "0bec9e737505f8f4bac03097421d33c86e0b71a296675f9f364b998cdb571599",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

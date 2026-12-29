@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-re-read-bundle-native",
+    "dir_name": "game-re-read-bundle-native",
+    "home": "custom-skills",
+    "description": "Read Unity asset bundles with the estate's clean-room Rust reader (bundle-native, D-1220; rung 2 D-1222): UnityFS container parsing, SerializedFile parsing, a deterministic census, TextAsset extraction, MonoBehaviour values via type trees, IL2CPP stripped-tree recovery (MonoScript identity joined to il2cpp-index field layouts, values decoded), and Mono serialized-values recovery (rung 3: field layouts synthesized from the shipped Managed assemblies' ECMA-335 metadata, values decoded) — proven on held titles. Since 2026-12-02 this crate is the estate's default Unity extraction and census path: mesh vertex-geometry export, and Cubism clip-curve export are landed on the rung 1–4 surface. Use when a Lane D title's serialized values are needed, when a bundle census is wanted, or when extending the reader. Trigger keywords: bundle-native, unityfs reader, serializedfile, monobehaviour values, il2cpp stripped tree recovery, monoscript join, mono serialized values, ecma-335 metadata layout, clip-export.",
+    "version": "a51d8b6c0f1d",
+    "content_sha256": "a51d8b6c0f1d73690ac95169d0fc6d7acce3e4e398b6513f2706b0565e9dbf3f",
+    "token_cost": {
+      "body": 4276,
+      "references": 445,
+      "total": 4721
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "a51d8b6c0f1d73690ac95169d0fc6d7acce3e4e398b6513f2706b0565e9dbf3f",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

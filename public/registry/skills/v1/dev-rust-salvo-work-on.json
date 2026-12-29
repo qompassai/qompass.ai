@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-salvo-work-on",
+    "dir_name": "dev-rust-salvo-work-on",
+    "home": "custom-skills",
+    "description": "Work on Salvo 1.3.0 web services in the estate shape: every Salvo service follows the core/surface split — a framework-free core crate holding the domain state, validation, and bounds, and a surface crate that alone depends on Salvo, pins salvo at =1.3.0, owns the Router tree and the handlers, maps core outcomes to StatusErrors, and is exercised headlessly through salvo::test::TestClient. Covers the handler model (#[handler] functions and stateful Handler structs), routing with {param} and {id:num} wisps, the StatusError error model, the Tokio bootstrap, and checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Salvo service, a Router, a #[handler] endpoint, or a web-service template. Trigger keywords: salvo, Router, #[handler], StatusError, TestClient, web service, hoop, Depot.",
+    "version": "b39e6fb2e34a",
+    "content_sha256": "b39e6fb2e34aef00be4c89a2066b74357fa13c58392b2a4fcec28e49b7574d38",
+    "token_cost": {
+      "body": 2272,
+      "references": 2519,
+      "total": 4791
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w1-salvo-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "b39e6fb2e34aef00be4c89a2066b74357fa13c58392b2a4fcec28e49b7574d38",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

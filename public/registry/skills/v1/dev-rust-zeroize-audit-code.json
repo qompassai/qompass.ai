@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-zeroize-audit-code",
+    "dir_name": "dev-rust-zeroize-audit-code",
+    "home": "custom-skills",
+    "description": "Audit estate code that holds secrets — keys, seeds, passwords, tokens, session material — for zeroization failures: secrets never wiped, wiped only on some paths, copied to untracked locations, or wiped in source but eliminated by the compiler as a dead store. Source review alone cannot clear a wipe: a compiler-level finding or clearance requires compiled evidence (LLVM IR or assembly compared across optimisation levels). Use when auditing Rust (or C/C++) crypto, signing, key-handling or credential code, when reviewing a use of the zeroize crate, or when a secret's lifetime is extended, copied, or moved. Read-only audit: findings and fixes are reported, audited code is not modified by the audit.",
+    "version": "8a9d21371c28",
+    "content_sha256": "8a9d21371c28bab1c12521e5e046d659344be243094a14602217a07d6d47a9aa",
+    "token_cost": {
+      "body": 1621,
+      "references": 428,
+      "total": 2049
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-sh-rust-100-batch4-20261218",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "8a9d21371c28bab1c12521e5e046d659344be243094a14602217a07d6d47a9aa",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

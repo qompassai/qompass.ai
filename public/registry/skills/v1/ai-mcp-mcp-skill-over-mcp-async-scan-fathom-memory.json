@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory",
+    "home": "custom-skills",
+    "description": "Run memory scans against a running target with fathom's scan family (scan_new / scan_next / scan_results / scan_aob) over seat-session handles: first-scan type selection, unknown-value workflows, differential narrowing, AOB signature scans, and the session discipline that keeps a scan resumable and its artefact deterministic. Use when a lane needs a runtime value census — finding the address of a value that changes, identifying an unknown field by how it moves, or locating a byte signature in a live process. Trigger keywords: scan_new, scan_next, scan_results, scan_aob, seat session, memory scan, unknown initial value, increased by, AOB, fathom_memscan.",
+    "version": "0621041de589",
+    "content_sha256": "0621041de5898ed8eb9cafc4e622cba81e91b6ff3b7aa92025fe8df39cb31047",
+    "token_cost": {
+      "body": 1789,
+      "references": 496,
+      "total": 2285
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "0621041de5898ed8eb9cafc4e622cba81e91b6ff3b7aa92025fe8df39cb31047",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

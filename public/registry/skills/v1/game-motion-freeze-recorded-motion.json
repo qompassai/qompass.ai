@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-motion-freeze-recorded-motion",
+    "dir_name": "game-motion-freeze-recorded-motion",
+    "home": "custom-skills",
+    "description": "Freeze recorded motion into spec form with the motion-freeze tool: video frame tracks (webm/mp4 — the frames/timing a recording plays) and Spine skeleton JSON timelines (bones, slots, deform, IK, path, events, draw order) become recorded-motion/1 documents — SHA-256 freeze-hashed, provenance-stamped — under the D-1397 frozen-spec discipline (twin freeze/render byte-identical, fidelity-checked). Use when a title's motion exists as recorded content (video loops, Spine variants) that must enter the fleet's frozen-spec pipeline rather than be re-authored, or for a harvest-vs-re-author call. Do NOT use for code-authored clips (motion-clip/2), tracked pose vectors (sprite-motion/1 — game-2d-operate-sprite-motion), part-rig data (sprite-part/1 — game-2d-build-partrig), or pose estimation from video (licence-blocked weights; frame tracks only, not inferred poses). Trigger keywords: recorded motion, motion-freeze, recorded-motion/1, video loop freeze, Spine freeze, frame track, D-1397 intake.",
+    "version": "33cdaec4703e",
+    "content_sha256": "33cdaec4703ef64747d6551f9dd09c804dc504e71f4e4865dd85a734f179a4b3",
+    "token_cost": {
+      "body": 2224,
+      "references": 1228,
+      "total": 3452
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "33cdaec4703ef64747d6551f9dd09c804dc504e71f4e4865dd85a734f179a4b3",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

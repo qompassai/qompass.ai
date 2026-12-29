@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "fleet-primo-heavy-broker-operate",
+    "dir_name": "fleet-primo-heavy-broker-operate",
+    "home": "custom-skills",
+    "description": "Operate and diagnose the primo heavy broker — the FIFO class-lock admission broker for primo heavy compute (~/.local/share/pax/heavy-broker/): the FIFO queue (register once, idempotent by job-id, sequence-number order, strict head-of-line, 12 GiB RAM floor, global one-job serialization, stale-waiter lease reaping), the hash-chained queue journal and records of record (queue store, contention log, per-run summaries, C-6 ALERTS.md), status as the picture, the named refusal reasons and the wrapper/broker exit-code contract, and the failure diagnosis playbook (killed wrapper mid-wait or mid-run, duplicate job-ids, torn queue state, full broker-home filesystem, split admission, reboot with non-empty queue). Use when submitting or stuck behind brokered heavy work on primo, when a brokered job starves, is refused, or vanishes, or when changing how lanes share primo's heavy compute. Trigger keywords: heavy broker, primo-heavy-broker, run_brokered, queue-status, exit 3, ALERTS.md, broker starvation.",
+    "version": "3df37822dd8f",
+    "content_sha256": "3df37822dd8fd0ac394242ca4a0d9b748de963c77da2ac8e44b09b30aeea90a9",
+    "token_cost": {
+      "body": 3022,
+      "references": 9110,
+      "total": 12132
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "broker-fifo-verification-20261221",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "3df37822dd8fd0ac394242ca4a0d9b748de963c77da2ac8e44b09b30aeea90a9",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

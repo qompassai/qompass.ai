@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-slint-work-on",
+    "dir_name": "dev-rust-slint-work-on",
+    "home": "custom-skills",
+    "description": "Work on Slint 1.19.1 user interfaces in the estate shape: Slint is the estate's one game face, and every Slint surface follows the core/surface split — a framework-free deterministic core crate, and a surface crate that alone depends on Slint, pins slint and slint-build at =1.19.1, compiles its .slint window through build.rs, and binds core state to the generated component through properties (core to surface) and callbacks (surface to core). Covers the .slint language essentials, the generated-code Rust API, the build integration, the Royalty-free-2.0 licence duties, and the checked procedures for creating a game shell from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Slint UI, a .slint file, a build.rs using slint-build, or a game shell for torogao, lumen, or any estate title. Trigger keywords: slint, .slint, slint-build, game shell, game face, include_modules, AboutSlint, royalty-free.",
+    "version": "e2848737b10b",
+    "content_sha256": "e2848737b10bea161583ab73ce335abd9d426d6fdc34e92afa1146f1fa5052d4",
+    "token_cost": {
+      "body": 2268,
+      "references": 2635,
+      "total": 4903
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-p1-slint-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "e2848737b10bea161583ab73ce335abd9d426d6fdc34e92afa1146f1fa5052d4",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

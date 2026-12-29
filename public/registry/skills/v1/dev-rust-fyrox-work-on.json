@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-fyrox-work-on",
+    "dir_name": "dev-rust-fyrox-work-on",
+    "home": "custom-skills",
+    "description": "Work on Fyrox 1.0.1 game scenes in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins fyrox at =1.0.1, owns a Fyrox Scene whose node graph mirrors the core store, and carries a plugin-shaped controller implementing the documented Plugin trait over the store, exercised headlessly at scene-graph level (Scene::new, builders, Scene::update — no engine window) in tests. Covers the Scene/Graph model, the Plugin trait shape and its derive bounds, the Executor bootstrap, the feature graph (default fyrox-impl route; dylib not used), and checked procedures for creating a game scene from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a Fyrox scene, a Graph, a Plugin, or a scene node builder. Trigger keywords: fyrox, Scene, Graph, Plugin, PivotBuilder, BaseBuilder, game-scene, Executor.",
+    "version": "8d08e5707de6",
+    "content_sha256": "8d08e5707de62e624570a835c7bf2317e8164501e83c570d5a59101b8155e3ee",
+    "token_cost": {
+      "body": 2452,
+      "references": 3014,
+      "total": 5466
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w4-fyrox-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "8d08e5707de62e624570a835c7bf2317e8164501e83c570d5a59101b8155e3ee",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

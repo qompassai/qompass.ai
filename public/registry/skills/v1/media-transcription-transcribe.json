@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "media-transcription-transcribe",
+    "dir_name": "media-transcription-transcribe",
+    "home": "custom-skills",
+    "description": "Convert a long recorded video or audio file into a written text transcript on primo — the input is a recording, the output is text. Two proven routes (whisper.cpp CPU and GPU torch large-v3): pre-flight against the 3,600 s single-pass cap, chunk media over the cap into ~3,300 s WAV segments with a recorded chunk map, transcribe chunk by chunk with whisper-cli and the large-v3-turbo model, stitch with timestamp offsets and seam marks, and ship every transcript with a full provenance block. File processing only under the AUDIO SILENCE RULE — nothing is ever played aloud. Use when transcribing a video or audio file, especially one over an hour, when a single pass is refused, or when a transcript needs to stand as a record. Trigger keywords: transcribe long video, whisper chunked, large-v3-turbo, transcript lane, 3600 second cap.",
+    "version": "506b26718789",
+    "content_sha256": "506b26718789cef6ea5d58c22a0c849e30f6a77f0a9e68200dd239cbeed1ea57",
+    "token_cost": {
+      "body": 3252,
+      "references": 497,
+      "total": 3749
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "506b26718789cef6ea5d58c22a0c849e30f6a77f0a9e68200dd239cbeed1ea57",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

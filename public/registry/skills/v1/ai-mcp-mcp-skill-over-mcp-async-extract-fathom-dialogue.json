@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-dialogue",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-dialogue",
+    "home": "custom-skills",
+    "description": "Work a game's dialogue and story layer with fathom's dialogue family: the read-only multi-engine dialogue census (Ren'Py, Tyrano, Naninovel, Yarn/Ink), the MV/MZ dialogue.jsonl extraction (Show Text + choices, speakers resolved), and the MV/MZ story-graph reconstruction (transfer, call, and branch edges with defects as diagnostics). Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_dialogue_tree`, `extract_rpgmaker_dialogue`, `reconstruct_rpgmaker_story_graph`. Use when a game tree's dialogue/story layer must be censused across engines, an MV/MZ title's dialogue must be dumped with speakers and counts for translation or review, or its story graph must be reconstructed from the event programs. Trigger keywords: census_dialogue_tree, extract_rpgmaker_dialogue, reconstruct_rpgmaker_story_graph, dialogue census, dialogue.jsonl, story graph, Ren'Py dialogue, Show Text, transfer edges.",
+    "version": "b79dcde43413",
+    "content_sha256": "b79dcde43413df68a125c8ac6656c10e8dc318c67f876864bbf447785a12c3b2",
+    "token_cost": {
+      "body": 3556,
+      "references": 1423,
+      "total": 4979
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-skill-layer",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "b79dcde43413df68a125c8ac6656c10e8dc318c67f876864bbf447785a12c3b2",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

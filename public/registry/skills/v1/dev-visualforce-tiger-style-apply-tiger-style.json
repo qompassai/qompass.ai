@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-visualforce-tiger-style-apply-tiger-style",
+    "dir_name": "dev-visualforce-tiger-style-apply-tiger-style",
+    "home": "custom-skills",
+    "description": "Write or review Visualforce in the Owner's Tiger Style: safety-first Visualforce standard with explicit page contracts, a budgeted view state, and disciplined output encoding. Use when writing, regenerating, refactoring, reviewing, or debugging Visualforce pages, components, and email templates - especially pages exposed to guest users, PDF output, and pages coexisting with Lightning. Toolchain pairing: the Salesforce CLI (sf) for deploy and test, Salesforce Code Analyzer (PMD carries the VfUnescapeEl and VfCsrf security rules) for static checks, and visualforce_ls in the Owner's diver config. Covers context-correct escaping (HTMLENCODE, JSENCODE, JSINHTMLENCODE, URLENCODE), the escape=\"false\" hazard, no-DML-on-GET CSRF discipline, view-state minimization with transient state, apex:inputField field-level-security binding, and half-adversarial test splits. Apex, SOQL, and sharing rules live in the sibling Tiger Style Apex and SOQL guides; LWC work belongs to the Tiger Style TypeScript guide.",
+    "version": "3f5b0dfdf930",
+    "content_sha256": "3f5b0dfdf930621f734122e38418ec99bf1bdd836c54f01279008653a2f7dbbd",
+    "token_cost": {
+      "body": 1882,
+      "references": 17635,
+      "total": 19517
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "3f5b0dfdf930621f734122e38418ec99bf1bdd836c54f01279008653a2f7dbbd",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-actix-work-on",
+    "dir_name": "dev-rust-actix-work-on",
+    "home": "custom-skills",
+    "description": "Work on Actix Web 4.23.0 services in the estate shape: every Actix service follows the core/surface split — a framework-free core crate holding the domain service (validation, storage, invariants), and a surface crate that alone depends on actix-web, pins it at =4.23.0, owns the App, routing, extractors, shared-state registration, and the ResponseError mapping, and is exercised headlessly through actix_web::test. Covers the handler/extractor model, the idiomatic bootstrap, the error model, the documented headless test route, and the checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing an actix-web service, an App, a handler, or web extractors. Trigger keywords: actix, actix-web, web service, HttpServer, App, handler, extractor, Responder, ResponseError, init_service.",
+    "version": "f9f3cf883d74",
+    "content_sha256": "f9f3cf883d74d65c662b662de6b2b83b8df47e21d895d04595dd8e15a5869cf5",
+    "token_cost": {
+      "body": 2456,
+      "references": 3072,
+      "total": 5528
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w1-actix-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "f9f3cf883d74d65c662b662de6b2b83b8df47e21d895d04595dd8e15a5869cf5",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

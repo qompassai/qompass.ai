@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "design-drift-check",
+    "dir_name": "design-drift-check",
+    "home": "custom-skills",
+    "description": "Deterministic drift checking for estate UI: a surface is checked against its own design lock and token system, and findings are tiered must / drift / taste with a numeric score. Covers Slint theme usage and web CSS. Use before calling UI work done, when auditing a screen for generic-default creep (\"AI slop\"), or when a redesign must prove it stayed inside the lock. Adapted clean-room from broom-design's checker concept, ad-design-engine's signature registry, and the DSH design_lint rule style (design-skills review, 2026-12-09). This skill is the method and the checker's contract; the checker itself is carried with the skill in `checker/` (see below).",
+    "version": "84b4d158e4d5",
+    "content_sha256": "84b4d158e4d509bbe2abe82a0925ff44d86a2be8781b2e0a017f7725dffcd537",
+    "token_cost": {
+      "body": 1275,
+      "references": 1123,
+      "total": 2398
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "84b4d158e4d509bbe2abe82a0925ff44d86a2be8781b2e0a017f7725dffcd537",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

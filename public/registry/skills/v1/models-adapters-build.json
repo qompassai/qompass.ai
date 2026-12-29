@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "models-adapters-build",
+    "dir_name": "models-adapters-build",
+    "home": "custom-skills",
+    "description": "Build closed-form, zero-gradient adapters (the Qwen4 census's most reproducible artefact class): capture final hidden states from a locally served model, solve detector vectors by ridge regression and compose them with per-class token masks into an lm_head LoRA; extract contrast (CAA diff-of-means) probe vectors with a permuted-label null shipped inside the artefact; construct FP64 Woodbury null-space rank-1 updates that steer one behaviour while preserving a named set. Every artefact banks with its construction record and is admitted only through a rebuild gate that re-runs the construction byte-identically. Zero-dependency Rust CLI (catb). Use when a behaviour looks linearly readable from hidden states (language/script steering, refusal measurement, feature probing) and a training run would be heavier, less reproducible machinery than the effect needs. Refusal-class probes are measurement only — no removal-class artefact is built. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
+    "version": "27c6dc954f84",
+    "content_sha256": "27c6dc954f8434859a819b8163b8e12491db7c15a26c702cceb093b11b6cf6a0",
+    "token_cost": {
+      "body": 2141,
+      "references": 850,
+      "total": 2991
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "27c6dc954f8434859a819b8163b8e12491db7c15a26c702cceb093b11b6cf6a0",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "models-rose-comprehend-decompiled-code",
+    "dir_name": "models-rose-comprehend-decompiled-code",
+    "home": "custom-skills",
+    "description": "First-pass comprehension of decompiled code through the estate's local coder model in rose: given one decompiled function (Ghidra C via the fathom read skills, or ILSpy C#/IL) plus signature, caller/callee names and xref summary, the model proposes a name, a one-paragraph behaviour summary, and a confidence with evidence. Original source recovered with a title is in scope for the summary half (the envelope's `form` field selects the variant). Output is a PROPOSAL, never a finding: nothing is written back until the lane verifies it against p-code / xrefs / instruction evidence. Use for inventory-scale first passes over recovered functions in reverse-engineering work. Do NOT use for keeper-critical functions a title's closure turns on, do NOT cite pass output as closure-census evidence, and do NOT bulk-apply unverified names. Rose not serving means the pass is SKIPPED, never a blocker. Trigger keywords: comprehend decompiled, rose coder pass, qwen2.5-coder-14b, FUN_ naming pass.",
+    "version": "90e6fc515b5e",
+    "content_sha256": "90e6fc515b5ea23cb57488c574a8ab673c4d8cdb0a480f27bb94f77c0ed9a694",
+    "token_cost": {
+      "body": 4320,
+      "references": 6833,
+      "total": 11153
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "coder14b-wiring-skill-20261220",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "90e6fc515b5ea23cb57488c574a8ab673c4d8cdb0a480f27bb94f77c0ed9a694",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

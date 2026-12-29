@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-tauri-work-on",
+    "dir_name": "dev-rust-tauri-work-on",
+    "home": "custom-skills",
+    "description": "Tauri 2.13.1 desktop apps in the estate shape: a framework-free core crate owning domain logic/typed errors, and a surface crate that alone depends on Tauri, pins tauri at =2.13.1 and tauri-build at =2.8.1, follows the documented src-tauri app shape (build.rs, tauri.conf.json, capabilities/), exposes the core through #[tauri::command] handlers over managed state, and is tested headlessly through the tauri::test mock-runtime route. Covers the command/IPC model, managed-state model, command error model, the feature graph the scaffold's feature set is chosen against, the idiomatic bootstrap, and procedures for creating a desktop app from the ardor scaffold / wannier cell, adding a command, and upgrading the pinned version. Use when writing/reviewing a Tauri app, tauri commands, tauri.conf.json, capabilities, or a Rust desktop frontend/backend. Trigger keywords: tauri, command, invoke, generate_handler, generate_context, capabilities, MockRuntime, tauri::test, desktop app, src-tauri.",
+    "version": "0b2e0c02b3ec",
+    "content_sha256": "0b2e0c02b3eceeeabdd9bc33c1020cec69b6a44de76ba9703b6e31327f676552",
+    "token_cost": {
+      "body": 3197,
+      "references": 4582,
+      "total": 7779
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w3-tauri-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "0b2e0c02b3eceeeabdd9bc33c1020cec69b6a44de76ba9703b6e31327f676552",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

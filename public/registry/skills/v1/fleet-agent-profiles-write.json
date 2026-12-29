@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "fleet-agent-profiles-write",
+    "dir_name": "fleet-agent-profiles-write",
+    "home": "custom-skills",
+    "description": "The transferable machinery behind generated agent profiles, stripped of any profiling product: a schema-validated profile writer as the only write path (versioned metadata schema, deterministic portable slugs, safe path segments with containment checks, a manifest built from the same metadata), a single host table as the one source of install locations, and per-host install tests that prove a generated profile lands where each host actually looks. Use when authoring or generating estate agent profiles or skill bundles that must be written once and installed, tested, and updated across several agent hosts without hand-edited files. Trigger keywords: profile writer, generated skill, schema-validated profile, per-host install, host table, skill manifest, portable slug.",
+    "version": "f8b9483db764",
+    "content_sha256": "f8b9483db7643bbf81c21688955ff0cbcf289a76ec0585db75f0085c6fbde48d",
+    "token_cost": {
+      "body": 1820,
+      "references": 470,
+      "total": 2290
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "f8b9483db7643bbf81c21688955ff0cbcf289a76ec0585db75f0085c6fbde48d",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

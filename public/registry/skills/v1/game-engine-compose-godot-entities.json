@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-engine-compose-godot-entities",
+    "dir_name": "game-engine-compose-godot-entities",
+    "home": "custom-skills",
+    "description": "Entity composition discipline for ardor/torogao/lumen authoring: an entity is an orchestrator root plus single-responsibility components (health, velocity, hitbox, status, input, visual sync); components report up by events and receive work by calls down; dependencies are injected explicitly, never discovered by tree position; state lives as child state where that is the model. Use when designing an entity, splitting a god-object script, or reviewing component wiring in a scene spec. Trigger keywords: composition, orchestrator, has-a, component, health component, velocity component, signal up method down, dependency injection.",
+    "version": "e8f18d12c69d",
+    "content_sha256": "e8f18d12c69d549488d974805b1bd3ee559296eb992d37c1b1f83e3684f4e464",
+    "token_cost": {
+      "body": 904,
+      "references": 325,
+      "total": 1229
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-adaptation-20261216/tranche2-godot",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "e8f18d12c69d549488d974805b1bd3ee559296eb992d37c1b1f83e3684f4e464",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

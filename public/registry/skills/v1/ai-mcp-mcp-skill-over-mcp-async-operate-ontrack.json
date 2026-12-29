@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-operate-ontrack",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-ontrack",
+    "home": "custom-skills",
+    "description": "OnTrack — Qompass AI's route-optimisation MCP server: 6 tools (app_status, parse_stop_file, geocode_stops, distance_matrix, optimize_route, export_route_csv) at version 0.2.0, registry identity ai.qompass/ontrack, over ontrack-core — parse → geocode → distance matrix → TSP solve (nearest-neighbour + 2-opt) → export, bounded at 64 stops, with haversine (offline, deterministic), osrm and google matrix backends, open/closed routes and a depot index, plus a loopback Streamable HTTP mode with bearer auth for the mobile bridge and an MCP Apps status board. Use when ontrack is named or a stop list must become an optimised route. Not the release skill: ontrack-release-publish (SK-0513) governs publishing the app and never mentions this server. Trigger keywords: ontrack, ontrack-mcp, optimize_route, parse_stop_file, geocode_stops, distance_matrix, export_route_csv, app_status, ai.qompass/ontrack.",
+    "version": "65cb12e46a8f",
+    "content_sha256": "65cb12e46a8f9993feab34a90a6b357fd38644f29dcd52fd55f2131583ebb3ea",
+    "token_cost": {
+      "body": 1196,
+      "references": 978,
+      "total": 2174
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompass",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "65cb12e46a8f9993feab34a90a6b357fd38644f29dcd52fd55f2131583ebb3ea",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

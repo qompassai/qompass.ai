@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-game-pipeline",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-game-pipeline",
+    "home": "custom-skills",
+    "description": "Compose fathom's game reverse-engineering pipeline end to end: census the game tree, extract per engine, decode the extracted payloads, and seal the run's evidence into a verified bundle — with the hand-off artefact and stop condition for each leg. The census/extraction leg is operated by ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games, decode classes by their own skills, and the bundle leg by ai-mcp-mcp-skill-over-mcp-async-prove-with-fathom; this skill is the composition none of them states. Use when a game title enters the RE pipeline and one lane must carry it from first census to sealed evidence. Trigger keywords: fathom game pipeline, census extract decode bundle, RE pipeline, end-to-end extraction.",
+    "version": "bf0595fb72d6",
+    "content_sha256": "bf0595fb72d615c14ad5142642268255bc2d7ea05686f2265a70694825babd18",
+    "token_cost": {
+      "body": 1626,
+      "references": 13639,
+      "total": 15265
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-skill-layer",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "bf0595fb72d615c14ad5142642268255bc2d7ea05686f2265a70694825babd18",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

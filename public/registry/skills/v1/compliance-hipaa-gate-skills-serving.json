@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "compliance-hipaa-gate-skills-serving",
+    "dir_name": "compliance-hipaa-gate-skills-serving",
+    "home": "custom-skills",
+    "description": "Gate skills-over-MCP serving for PHI: apply the HIPAA determination's Gate A (authoring and storage) and Gate S (serving) to any skill that handles PHI — classification, PHI-content scan, segregated storage, access journal, authenticated scoped access, deprovisioning, risk analysis, incident readiness, and the BAA / hosting / consumer-surface preconditions — and refuse the six barred moves. Use before authoring, storing, or serving a PHI-handling skill via gunsmith; when triaging an artefact for PHI content; or when any skills-serving plan touches a covered entity. Consumes compliance-hipaa-run-risk-assessment (the §164.308(a)(1) SP 800-30 method) and ai-mcp-mcp-skill-async-serve-skills (the SEP-2640 serving mechanics); duplicates neither.",
+    "version": "c3f3a94cb255",
+    "content_sha256": "c3f3a94cb255d37bcc07647a3887b6fa203943fca6b453ee6592f10270b273c2",
+    "token_cost": {
+      "body": 2051,
+      "references": 1925,
+      "total": 3976
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "gunsmith-hipaa-20261220",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "c3f3a94cb255d37bcc07647a3887b6fa203943fca6b453ee6592f10270b273c2",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

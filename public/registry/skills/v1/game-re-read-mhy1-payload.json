@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-re-read-mhy1-payload",
+    "dir_name": "game-re-read-mhy1-payload",
+    "home": "custom-skills",
+    "description": "Read miHoYo mhy1 .blk containers end-to-end via fathom tools: inspect_mhy1_container (index census, accounting verdicts), decode_mhy1_payload (payload stage: Oodle Kraken / Mermaid-Selkie / Leviathan decompressors in crates/fathom-native/src/kraken.rs, no oracle in the loop), and the seam handing decoded bundles to census_unityfs_clips as in-memory sources. Covers container anatomy (concatenated sub-containers, AES-128 + RC4-variant header transform, Oodle-coded index segment, entry tiling over uncompressed space, independent 128 KiB payload blocks with self-describing headers), per-block accounting, named-refusal discipline, and differential-gate method (ooz: oracle of record, never a dependency). Use when meeting a .blk / mhy0 / mhy1 artefact, needing bundle payloads from a container, or extending the mhy1 reader/codecs. Trigger keywords: mhy1, mhy0, blk container, decode_mhy1_payload, inspect_mhy1_container, kraken, mermaid, selkie, leviathan, oodle, mihoyo container, zzz blocks.",
+    "version": "51dfad4ecb09",
+    "content_sha256": "51dfad4ecb0910581dda4c05f8c030ad0bc59dfa9acac5f01739e8adec9b1b17",
+    "token_cost": {
+      "body": 4111,
+      "references": 378,
+      "total": 4489
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "51dfad4ecb0910581dda4c05f8c030ad0bc59dfa9acac5f01739e8adec9b1b17",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

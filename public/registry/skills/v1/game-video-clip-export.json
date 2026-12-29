@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-video-clip-export",
+    "dir_name": "game-video-clip-export",
+    "home": "custom-skills",
+    "description": "Export a torogao-motion-clip/2 clip with a loss report that reconciles: the gated clip-export tool (torogao-format, branch pax/h4-exporters-g8-20261211) writes a glTF GLB or Unity Humanoid muscle-curve JSON (torogao-unity-humanoid/1), and every channel carries a predicted-vs-measured loss ledger — the gate refuses to write an artefact whose round-trip does not reconcile. Use when a clip must leave the estate format for an engine (glTF is the Bevy route), reviewing an export's fidelity, or interpreting a loss report. Trigger keywords: clip export, clip-export, loss report, H4, glTF export, unity humanoid, muscle curve, TG-EXPORT, reconciliation. Also carries video segment-list discipline: an edit over a media file is a list of (in, out, label, tags) segments, every export a pure function of that list, and stream-copy cuts declare their keyframe snap in the export record instead of hiding it. Trigger keywords: segment list, stream-copy, lossless cut, EDL, chapters, keyframe snap.",
+    "version": "f4c3fb6b3740",
+    "content_sha256": "f4c3fb6b37401771e0e4f970e9a03ae4fe7b2f17d78638fea3ca07199aa0a252",
+    "token_cost": {
+      "body": 2173,
+      "references": 1343,
+      "total": 3516
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "animation-gap-g8-20261211",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "self-reported",
+        "supporting-families": "0",
+        "maturity": "unrated"
+      }
+    },
+    "history": [
+      {
+        "version": "f4c3fb6b37401771e0e4f970e9a03ae4fe7b2f17d78638fea3ca07199aa0a252",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

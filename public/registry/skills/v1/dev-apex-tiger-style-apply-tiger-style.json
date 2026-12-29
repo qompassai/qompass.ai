@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-apex-tiger-style-apply-tiger-style",
+    "dir_name": "dev-apex-tiger-style-apply-tiger-style",
+    "home": "custom-skills",
+    "description": "Write or review Salesforce Apex code in the Owner's Tiger Style: safety-first Apex standard with explicit contracts, assertions, bounded work, and disciplined ownership. Use when writing, regenerating, refactoring, reviewing, or debugging Apex - especially triggers, bulk data services, integrations, and asynchronous processing. Toolchain pairing: apex_ls (the Jorje-based Apex Language Server) for LSP; apexfmt for formatting; Salesforce Code Analyzer v5 (PMD plus the SFGE graph engine for data-flow analysis) and lightning-flow-scanner, both driven through the sf CLI, for static analysis; the Salesforce Apex debugger adapters for DAP debugging. Covers governor-limit budgeting with headroom, bulkification as law, one-trigger-per-object handler architecture, user-mode CRUD/FLS enforcement and sharing discipline, and half-adversarial test splits. Trigger keywords: governor limits, bulkify, trigger handler, Queueable, Batchable, with sharing, USER_MODE, SOQL injection, Named Credentials, Test.startTest.",
+    "version": "76dd51f0f4af",
+    "content_sha256": "76dd51f0f4af90756648e455931bca0bca8b9c4be82cb347ecb4da0efac202f5",
+    "token_cost": {
+      "body": 2000,
+      "references": 10352,
+      "total": 12352
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "76dd51f0f4af90756648e455931bca0bca8b9c4be82cb347ecb4da0efac202f5",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

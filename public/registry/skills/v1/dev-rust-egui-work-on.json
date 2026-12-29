@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-egui-work-on",
+    "dir_name": "dev-rust-egui-work-on",
+    "home": "custom-skills",
+    "description": "Work on egui 0.38.0 native/desktop apps in the estate shape: a framework-free core crate holding the domain store, and a surface crate that alone pins egui at =0.38.0 (arriving through eframe =0.38.0), owns the eframe::App implementation and the CentralPanel content, and is exercised headlessly through egui's documented Context::run_ui route (RawInput::default(), no viewport, no GPU) in tests. Covers the immediate-mode frame model, the eframe App shape (required method ui, not update), the feature graph (egui defaults off; eframe enables default_fonts), and checked procedures for creating a desktop app from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing an egui app, an eframe App, a Context frame, or a Ui widget tree. Trigger keywords: egui, eframe, Context, run_ui, run_pass, CentralPanel, immediate mode, desktop-app.",
+    "version": "3610197e97a1",
+    "content_sha256": "3610197e97a19e011aa9bcd3927b4a0b057a954319613e3f497a3ae8129ed5fd",
+    "token_cost": {
+      "body": 2524,
+      "references": 3463,
+      "total": 5987
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w3-egui-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "3610197e97a19e011aa9bcd3927b4a0b057a954319613e3f497a3ae8129ed5fd",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

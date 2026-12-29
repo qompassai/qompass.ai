@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-physics-tune-rigid",
+    "dir_name": "game-physics-tune-rigid",
+    "home": "custom-skills",
+    "description": "Tune rigid-body physics in estate titles on the fixed-step simulation — solver step rate, collision margins, friction and restitution, continuous collision for fast movers — verified by two probes re-implemented in Rust against the estate sim, namely a tunnelling test and a step-rate probe. Use when bodies tunnel through geometry, jitter, stack badly, or feel wrong in ways that trace to solver parameters. Rigid bodies only — bone, spring and auxiliary-chain dynamics are a disjoint system (estate_bone_dynamics and the R-6 spring work) and are never tuned here.",
+    "version": "5425ec04735e",
+    "content_sha256": "5425ec04735e0956ba6075fe6d3e958ef516393b03d9817fbdad92bdacb503a9",
+    "token_cost": {
+      "body": 940,
+      "references": 1367,
+      "total": 2307
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "5425ec04735e0956ba6075fe6d3e958ef516393b03d9817fbdad92bdacb503a9",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

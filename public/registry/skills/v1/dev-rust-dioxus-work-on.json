@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-dioxus-work-on",
+    "dir_name": "dev-rust-dioxus-work-on",
+    "home": "custom-skills",
+    "description": "Work on Dioxus 0.7.10 web apps in the estate shape: every Dioxus app follows the core/surface split — a framework-free core crate owning the domain logic and its typed errors, and a surface crate that alone depends on Dioxus, pins dioxus at =0.7.10 and dioxus-ssr at =0.7.10, declares the component tree with rsx!, takes core data in as component props, and is tested headlessly through the documented SSR route (VirtualDom + dioxus_ssr::render). Covers the component / render model, the signals state model, the CapturedError error model, the feature graph the scaffold's feature set is chosen against, the idiomatic bootstrap, and checked procedures for creating a web app from the ardor scaffold / wannier cell, adding a component, and upgrading the pinned version. Use when writing or reviewing a Dioxus app, rsx! components, VirtualDom rendering, or a Rust web frontend. Trigger keywords: dioxus, rsx, component, VirtualDom, use_signal, dioxus-ssr, SSR, web app, launch.",
+    "version": "f3e5f75f3a57",
+    "content_sha256": "f3e5f75f3a5701c6e6477d5d9d9e8e6dab3f90a2cff7d1cd6d9cef0a9bc05170",
+    "token_cost": {
+      "body": 2338,
+      "references": 3068,
+      "total": 5406
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w2-dioxus-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "f3e5f75f3a5701c6e6477d5d9d9e8e6dab3f90a2cff7d1cd6d9cef0a9bc05170",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

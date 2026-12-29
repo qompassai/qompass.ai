@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-axum-work-on",
+    "dir_name": "dev-rust-axum-work-on",
+    "home": "custom-skills",
+    "description": "Work on Axum 0.8.9 web services in the estate shape: every Axum service follows the core/surface split — a framework-free core crate owning the domain logic and its typed errors, and a surface crate that alone depends on Axum, pins axum at =0.8.9 and tokio at =1.54.2, builds the Router, maps core errors to responses through IntoResponse, shares state through the State extractor as Arc<Mutex<Core>>, and is tested headlessly through the documented tower oneshot route. Covers the Router/handler/extractor model, the Infallible error model, the idiomatic bootstrap, and checked procedures for creating a web service from the ardor scaffold / wannier cell, adding a route, and upgrading the pinned version. Use when writing or reviewing an Axum service, a Router, handlers or extractors, or a Rust web-service backend. Trigger keywords: axum, Router, handler, extractor, IntoResponse, web service, oneshot, tokio serve.",
+    "version": "3904fd54aae3",
+    "content_sha256": "3904fd54aae34641768ea9a7848b95cce8dd1679aaf96aab9d17d2fa4b490662",
+    "token_cost": {
+      "body": 2388,
+      "references": 2841,
+      "total": 5229
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w1-axum-20261212",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "3904fd54aae34641768ea9a7848b95cce8dd1679aaf96aab9d17d2fa4b490662",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

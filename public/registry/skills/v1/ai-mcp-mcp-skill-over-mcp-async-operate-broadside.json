@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-operate-broadside",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-broadside",
+    "home": "custom-skills",
+    "description": "Broadside — the deterministic build, verify and deploy MCP for qompass.ai: 5 tools (broadside_status, broadside_live_check, broadside_build, broadside_verify, broadside_deploy) and 3 resources at version 0.2.0, registry identity ai.qompass/broadside. Every operation appends to the append-only broadside.receipt v1 log; broadside_deploy ships exactly one dist hash only behind a passing verify receipt for that identical hash, confirm:true on the call (per-call Owner confirmation, flowguard_broadside_deploy), and a live read-back. Use when broadside is named, when the qompass.ai site pipeline runs, or when a deploy, receipt, JWKS or canary question must be answered. Trigger keywords: broadside, broadside_deploy, broadside_verify, broadside_build, broadside_status, broadside_live_check, ai.qompass/broadside, dist hash, receipt log.",
+    "version": "bf7da4658a1a",
+    "content_sha256": "bf7da4658a1a9ea0e0b0a97b9f1e14fb9ae72fede097373a124ec231a69b719b",
+    "token_cost": {
+      "body": 1653,
+      "references": 1033,
+      "total": 2686
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompass",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "bf7da4658a1a9ea0e0b0a97b9f1e14fb9ae72fede097373a124ec231a69b719b",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

@@ -1,15 +1,15 @@
 # Skills Registry — generation report
 
-- Snapshot: `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47`
-- Generated at: 2026-12-14T03:23:07Z
-- Census tool: gunsmith 0.7.0 (gunsmith census export, `gunsmith-census-export/1`)
-- Census export sha256: `5c4ec9aa3cc8ee466e88012cd5deaf5fdd39066344309d69e16f7f61b43daf3c`
-- Census export generated at: 2026-12-11T04:26:06Z
+- Snapshot: `sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7`
+- Generated at: 2026-12-29T05:33:54Z
+- Census tool: gunsmith 0.16.0 (gunsmith census export, `gunsmith-census-export/1`)
+- Census export sha256: `883b2b486cf155b4b457ccf5d3d51a23de5b59a43841a80ab987ee5c70dc4f7a`
+- Census export generated at: 2026-12-29T05:33:24Z
 - Adapter: build-skill-snapshot-from-export.py 1 — trees staged from primo (the census host), at the paths the census names; verbatim assertions held per skill (name, description byte length, issue lists).
-- Entries published: 295
-- Directories excluded by the SFW scope filter: 55
-- Entries withheld (not well-formed): 0
-- Prior entries removed by naming: 0
+- Entries published: 619
+- Directories excluded by the SFW scope filter: 105
+- Entries withheld (not well-formed): 7
+- Prior entries removed by naming: 293
 
 ## Method
 
@@ -29,91 +29,541 @@ registry; the filter is applied by the adapter and every
 exclusion is named below. Malformed entries are withheld
 by this generator and named below (DESIGN §4.2).
 
+## Supersession
+
+This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47` (generated 2026-12-14T03:23:07Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47; this snapshot: gunsmith census export sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7). 293 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
+
 ## Exclusions (named, per DESIGN §4.2)
 
-- `local-ache` — content_label: nsfw (home: custom-skills)
-- `local-animation-grammar-atlas` — no content_label in frontmatter (home: custom-skills)
-- `local-ardor` — content_label: nsfw (home: custom-skills)
-- `local-boudoir-templates` — content_label: nsfw (home: custom-skills)
-- `local-cinematic-locked-3d` — content_label: nsfw-pure (home: custom-skills)
-- `local-cups-measurement` — content_label: nsfw (home: custom-skills)
-- `local-daddy-style` — content_label: nsfw (home: custom-skills)
-- `local-dialogue-ensemble-scenes` — content_label: nsfw-pure (home: custom-skills)
-- `local-doujin-corpus` — no content_label in frontmatter (home: custom-skills)
-- `local-drawn-pose-cadence` — content_label: nsfw-pure (home: custom-skills)
-- `local-emissive-3d` — content_label: nsfw-pure (home: custom-skills)
-- `local-finish-tranches` — content_label: nsfw (home: custom-skills)
-- `local-fleet-parametric-builds` — content_label: nsfw (home: custom-skills)
-- `local-frame-exact-long-loop` — content_label: nsfw-pure (home: custom-skills)
-- `local-full-cadence-scenes` — content_label: nsfw-pure (home: custom-skills)
-- `local-hands-on` — content_label: nsfw (home: custom-skills)
-- `local-held-cel-animation` — content_label: nsfw-pure (home: custom-skills)
-- `local-held-composition-2d` — content_label: nsfw-pure (home: custom-skills)
-- `local-house-style-3d-ensemble` — content_label: nsfw-pure (home: custom-skills)
-- `local-hypno-technique` — no content_label in frontmatter (home: custom-skills)
-- `local-image-chain-sequences` — content_label: nsfw-pure (home: custom-skills)
-- `local-kotama-style` — content_label: nsfw (home: custom-skills)
-- `local-long-cycle-full-cadence` — content_label: nsfw-pure (home: custom-skills)
-- `local-lovense-api` — no content_label in frontmatter (home: custom-skills)
-- `local-mature-avatar-pipeline` — no content_label in frontmatter (home: custom-skills)
-- `local-mesmer` — content_label: nsfw (home: custom-skills)
-- `local-moondeep` — content_label: nsfw (home: custom-skills)
-- `local-moondeep-animation` — content_label: nsfw (home: custom-skills)
-- `local-multi-animator-3d-set` — content_label: nsfw-pure (home: custom-skills)
-- `local-netorare` — content_label: nsfw (home: custom-skills)
-- `local-night-school-study` — content_label: nsfw (home: custom-skills)
-- `local-nsfw-face-states` — no content_label in frontmatter (home: custom-skills)
-- `local-ntr-corpus` — content_label: nsfw (home: custom-skills)
-- `local-opennsfw-library` — no content_label in frontmatter (home: custom-skills)
-- `local-pattern-cards` — content_label: nsfw-pure (home: custom-skills)
-- `local-phorge-pipeline` — content_label: nsfw (home: custom-skills)
-- `local-pixel-art-micro-loops` — content_label: nsfw-pure (home: custom-skills)
-- `local-pixel-staging` — content_label: nsfw-pure (home: custom-skills)
-- `local-plate-level-packages` — content_label: nsfw (home: custom-skills)
-- `local-remake-a-game` — no content_label in frontmatter (home: custom-skills)
-- `local-seamless-micro-loops` — content_label: nsfw-pure (home: custom-skills)
-- `local-short-cycle-vignettes` — content_label: nsfw-pure (home: custom-skills)
-- `local-smooth-3d-interpolation` — content_label: nsfw-pure (home: custom-skills)
-- `local-smutbase-census` — no content_label in frontmatter (home: custom-skills)
-- `local-strobe-asset-intake` — no content_label in frontmatter (home: custom-skills)
-- `local-strobe-game` — content_label: nsfw (home: custom-skills)
-- `local-strobe-publish` — content_label: nsfw (home: custom-skills)
-- `local-torogao-cli` — content_label: nsfw (home: custom-skills)
-- `local-torogao-editor` — content_label: nsfw (home: custom-skills)
-- `local-torori-catalogue` — content_label: nsfw (home: custom-skills)
-- `local-tweened-panel-motion` — content_label: nsfw-pure (home: custom-skills)
-- `local-tweened-puppet-loops` — content_label: nsfw-pure (home: custom-skills)
-- `local-voice-pipeline` — content_label: nsfw (home: custom-skills)
-- `local-voiced-long-form-scenes` — content_label: nsfw-pure (home: custom-skills)
-- `local-wan-native-parity` — content_label: nsfw (home: custom-skills)
+- `ai-mcp-mcp-skill-over-mcp-async-census-fathom-pgmmv-data` — content_label: nsfw (home: custom-skills)
+- `ai-mcp-mcp-skill-over-mcp-async-decrypt-fathom-pgmmv` — content_label: nsfw (home: custom-skills)
+- `ai-mcp-mcp-skill-over-mcp-async-drive-torogao` — content_label: nsfw (home: custom-skills)
+- `ai-mcp-mcp-skill-over-mcp-async-enrol-boudoir-templates` — content_label: nsfw (home: custom-skills)
+- `ai-mcp-mcp-skill-over-mcp-async-extract-fathom-srpg-studio` — content_label: nsfw (home: custom-skills)
+- `ai-mcp-mcp-skill-over-mcp-async-operate-ache` — content_label: nsfw (home: custom-skills)
+- `ai-mcp-mcp-skill-over-mcp-async-operate-ardor` — content_label: nsfw (home: custom-skills)
+- `ai-mcp-mcp-skill-over-mcp-async-operate-mesmer` — content_label: nsfw (home: custom-skills)
+- `ai-mcp-mcp-skill-over-mcp-async-operate-neemu` — content_label: nsfw (home: custom-skills)
+- `ai-mcp-mcp-skill-over-mcp-async-operate-netorare` — content_label: nsfw (home: custom-skills)
+- `bespoke-registry-operate` — content_label: nsfw (home: custom-skills)
+- `build-frame-part-sprite-mods` — content_label: nsfw (home: custom-skills)
+- `daddy-style-discipline-apply` — content_label: nsfw (home: custom-skills)
+- `dev-anim-torogao-batch-sampler` — content_label: nsfw (home: custom-skills)
+- `dev-anim-torogao-cine-vocab` — content_label: nsfw (home: custom-skills)
+- `dev-anim-torogao-crowd` — content_label: nsfw (home: custom-skills)
+- `dev-anim-torogao-face-conductor` — content_label: nsfw (home: custom-skills)
+- `dev-anim-torogao-pbd-deform` — content_label: nsfw (home: custom-skills)
+- `dev-slint-tiger-style-apply-tiger-style` — no content_label under metadata: in frontmatter (home: custom-skills)
+- `dev-vulkan-torogao-compute-simulation` — content_label: nsfw (home: custom-skills)
+- `dev-vulkan-torogao-scene-tooling` — content_label: nsfw (home: custom-skills)
+- `game-corpus-admit-ntr` — content_label: nsfw (home: custom-skills)
+- `game-corpus-build-doujin` — content_label: nsfw (home: custom-skills)
+- `game-corpus-night-school-study` — content_label: nsfw (home: custom-skills)
+- `game-corpus-smutbase-census` — content_label: nsfw (home: custom-skills)
+- `game-design-clear-ardor-name` — content_label: nsfw (home: custom-skills)
+- `game-design-plan-with-phorge` — content_label: nsfw (home: custom-skills)
+- `game-design-write-nsfw-dialogue` — content_label: nsfw (home: custom-skills)
+- `game-engine-iterate-wan-parity` — content_label: nsfw (home: custom-skills)
+- `game-engine-operate-torogao-editor` — content_label: nsfw (home: custom-skills)
+- `game-lang-localize-shipped-title` — content_label: nsfw (home: custom-skills)
+- `game-lang-translate-image-text` — content_label: nsfw (home: custom-skills)
+- `game-mechanics-apply-adult-patterns` — content_label: nsfw (home: custom-skills)
+- `game-mechanics-design-kink-systems` — content_label: nsfw (home: custom-skills)
+- `game-mechanics-rebuild-nsfw-mechanics` — content_label: nsfw (home: custom-skills)
+- `game-motion-extract-grammar-atlas` — content_label: nsfw (home: custom-skills)
+- `game-motion-use-pattern-cards` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-2d-author-cel-character-animation` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-3d-author-scenes` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-3d-blender-cel-shading` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-animation-produce-anime-scenes` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-authoring-author-moondeep-animation` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-character-bind-cup-grade` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-character-build-fleet-parametric` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-character-build-mature-avatars` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-character-extract-nsfw-personality` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-character-produce-kotama-style` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-character-run-finish-tranche` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-direction-reframe` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-face-author-ahegao-scenes` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-face-specify-nsfw-face-states` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-grammar-author-cinematic-locked-3d` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-dialogue-ensemble-scenes` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-drawn-pose-cadence` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-emissive-3d` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-frame-exact-long-loop` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-full-cadence-scenes` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-held-cel-animation` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-held-composition-2d` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-house-style-3d-ensemble` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-image-chain-sequences` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-long-cycle-full-cadence` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-multi-animator-3d-set` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-pixel-art-micro-loops` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-pixel-staging` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-seamless-micro-loops` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-short-cycle-vignettes` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-smooth-3d-interpolation` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-tweened-panel-motion` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-tweened-puppet-loops` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-grammar-author-voiced-long-form-scenes` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-image-generate-anime-avatars` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-image-generate-nsfw-content` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-image-matte-harness` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-library-govern-opennsfw` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-library-operate-torori-catalogue` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-mechanism-design-audio-mechanisms` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-music-run-demucs-oracle` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-production-enforce-corrections` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-release-check-compliance` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-scene-author-breast-play` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-scene-author-climax-beat` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-scene-author-formats` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-scene-author-nsfw-intimate-scenes` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-scene-build-nsfw-hypnosis-scenes` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-scene-judge-two-body` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-scene-pace-dual-track-arousal` — content_label: nsfw-pure (home: custom-skills)
+- `game-nsfw-scene-score-audio-renders` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-sfx-voice-ftune` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-voice-author-hypno-technique` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-voice-build-voice-pipeline` — content_label: nsfw (home: custom-skills)
+- `game-nsfw-voice-stage-nsfw-vocalization` — content_label: nsfw (home: custom-skills)
+- `game-production-remake-a-game` — content_label: nsfw (home: custom-skills)
+- `game-re-gametoml-cure` — content_label: nsfw (home: custom-skills)
+- `game-re-port-mechanism-core` — content_label: nsfw (home: custom-skills)
+- `game-re_credit-held-sfx_ledger-handle` — content_label: nsfw (home: custom-skills)
+- `game-re_vanim-callsite_census` — content_label: nsfw (home: custom-skills)
+- `game-title-build-hands-on` — content_label: nsfw (home: custom-skills)
+- `game-title-build-moondeep` — content_label: nsfw (home: custom-skills)
+- `game-title-build-moondeep-plate-packages` — content_label: nsfw (home: custom-skills)
+- `game-title-develop-strobe` — content_label: nsfw (home: custom-skills)
+- `game-title-integrate-lovense-api` — content_label: nsfw (home: custom-skills)
+- `game-title-screen-strobe-assets` — content_label: nsfw (home: custom-skills)
+- `game-title-strobe-publish` — content_label: nsfw (home: custom-skills)
+- `models-lora-extract` — content_label: nsfw (home: custom-skills)
 
 ## Entries withheld — not well-formed (named, per DESIGN §4.2)
 
-- None.
+- `ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple` — description exceeds 1024 chars (1032)
+- `ai-mcp-mcp-skill-over-mcp-async-expand-fathom-scoped-monobehaviours` — name exceeds 64 chars (67)
+- `game-2d-assemble-sprite-sheets` — description exceeds 1024 chars (1270)
+- `game-2d-specify-sprite-sets` — description exceeds 1024 chars (1109)
+- `game-authoring-animate-a-character` — description exceeds 1024 chars (1077)
+- `game-re_extract_il2cpp-monobehaviour-values` — name is not Agent Skills charset: game-re_extract_il2cpp-monobehaviour-values
+- `game-re_recover_password-encrypted-scenario` — name is not Agent Skills charset: game-re_recover_password-encrypted-scenario
 
 ## Prior entries removed by naming (per DESIGN §4.2)
 
-- None.
+- `arch-provision`
+- `arch-system-update`
+- `aur-malware-scan`
+- `hyprland-session`
+- `local-acp-diver`
+- `local-actix`
+- `local-agent-cards`
+- `local-agent-file-intake`
+- `local-agent-guardrails`
+- `local-agentscript-dev`
+- `local-ai-surface-ux-eval`
+- `local-ambient-life`
+- `local-animate-a-character`
+- `local-art-direction-loop`
+- `local-assetripper-rung`
+- `local-axum`
+- `local-bacchetta`
+- `local-bevy`
+- `local-blender-rigify`
+- `local-bloch`
+- `local-boundary-card`
+- `local-brainstorming`
+- `local-bundle-native-reader`
+- `local-bunker`
+- `local-census-reconcile`
+- `local-character-art-production`
+- `local-chunked-transcription`
+- `local-clap`
+- `local-clip-export`
+- `local-companion-idle-animation`
+- `local-constructed-adapter-toolbench`
+- `local-crates-publish`
+- `local-create-formal-verification-skill`
+- `local-cubism-inochi2d-authoring`
+- `local-design-drift-check`
+- `local-design-lock`
+- `local-desperado`
+- `local-diagnosing-sessions`
+- `local-dimensional-attribution`
+- `local-dioxus`
+- `local-diver-docs`
+- `local-diver-lsp-config`
+- `local-domain-checker`
+- `local-dream-transitions`
+- `local-egui`
+- `local-eigenstyle`
+- `local-embassy`
+- `local-engine-capture-traps`
+- `local-environments`
+- `local-f3d-verdict-render`
+- `local-face-plausibility-gate`
+- `local-face-state-measurement`
+- `local-fathom`
+- `local-fathom-dyn-census`
+- `local-fathom-game-extract`
+- `local-fdroid-publish`
+- `local-firebase-ai-logic-basics`
+- `local-firebase-basics`
+- `local-firebase-firestore`
+- `local-firebase-security-rules-auditor`
+- `local-firestore-rules-creation`
+- `local-flow-agent`
+- `local-frame-exact-capture`
+- `local-frontend-design`
+- `local-fyrox`
+- `local-game-feel-juice`
+- `local-game-intake`
+- `local-game-lessons-harvest`
+- `local-gate-stack-conformance`
+- `local-gguf-radar`
+- `local-git-wip-guard`
+- `local-glass`
+- `local-groom-cloth-first`
+- `local-gumroad-census-tools`
+- `local-headhack-modelled-heads`
+- `local-hotel-tales-grammar`
+- `local-hyperfine-bench`
+- `local-iced`
+- `local-il2cpp-native-rung`
+- `local-img-video-mesh-pipeline`
+- `local-img2video-pipeline`
+- `local-improve-ui-motion`
+- `local-internal-comms`
+- `local-iostore-rung`
+- `local-job-guards`
+- `local-kenney-sourcing`
+- `local-kinetic-ui`
+- `local-lane-action-audit`
+- `local-lane-record-gate`
+- `local-leptos`
+- `local-level-construction`
+- `local-light-show-publish`
+- `local-live-measurement-gate`
+- `local-loco`
+- `local-lumen`
+- `local-lumen-sfw-pipes`
+- `local-lumen-sprite-to-3d`
+- `local-lupin-phaedrus`
+- `local-macroquad`
+- `local-manga-pages`
+- `local-mate-ladder`
+- `local-mcp-apps`
+- `local-mcp-builder`
+- `local-mcp-contract-testing`
+- `local-mcp-extensions`
+- `local-mcp-publish-verify`
+- `local-mcp-server-instructions`
+- `local-mcp-skills`
+- `local-mcp-tasks`
+- `local-mcp-tool-annotations`
+- `local-md-table-format`
+- `local-media-qa-gate`
+- `local-meister`
+- `local-memory-curation`
+- `local-mesh-trial-repair-qa`
+- `local-midi-generation`
+- `local-model-gate`
+- `local-model-route-ladder`
+- `local-moonwalk-debug`
+- `local-muse-linkedin-learning`
+- `local-mvmz-decrypt-rung`
+- `local-nanolize-run`
+- `local-ontrack-publish`
+- `local-opentoonz-host`
+- `local-openverse-sourcing`
+- `local-owner-voice`
+- `local-p3-production`
+- `local-periscope`
+- `local-phlow-patterns`
+- `local-poem`
+- `local-polyhaven-sourcing`
+- `local-pose-grid-builder`
+- `local-pratique`
+- `local-primo-dispatch`
+- `local-public-apis-leads`
+- `local-qonfig`
+- `local-qxet`
+- `local-ratatui`
+- `local-readme-media-refresh`
+- `local-readonly-db-role`
+- `local-receiving-code-review`
+- `local-relm4`
+- `local-repo-standard`
+- `local-review-ui-motion`
+- `local-rocket`
+- `local-rose`
+- `local-rose-nvim`
+- `local-rotoscope-route`
+- `local-router-fingerprint`
+- `local-rtic`
+- `local-salvo`
+- `local-sam3rs`
+- `local-scan-wrap`
+- `local-screen-contract`
+- `local-sculpt-first`
+- `local-seahawk`
+- `local-section-tour-animation`
+- `local-semantic-search`
+- `local-serve-preflight`
+- `local-sf-code-analyzer`
+- `local-sf-mcp`
+- `local-sf-org-workflows`
+- `local-signal-from-expert`
+- `local-signet`
+- `local-skill-creator`
+- `local-skill-search`
+- `local-skill-trust`
+- `local-slint`
+- `local-slipway`
+- `local-source-mdl-rung`
+- `local-spina`
+- `local-spring-gesture-physics`
+- `local-springs-authoring`
+- `local-sprite-acting`
+- `local-strict-clippy-burndown`
+- `local-studio-brainstorm`
+- `local-studio-create-epics`
+- `local-studio-create-stories`
+- `local-studio-design-system`
+- `local-studio-dev-story`
+- `local-studio-gate-check`
+- `local-studio-playtest-report`
+- `local-studio-start`
+- `local-studio-story-done`
+- `local-style-recipes`
+- `local-sycamore`
+- `local-tackle`
+- `local-tauri`
+- `local-teach`
+- `local-theodolite`
+- `local-tiger-style-apex`
+- `local-tiger-style-aseprite`
+- `local-tiger-style-astro`
+- `local-tiger-style-awk`
+- `local-tiger-style-bash`
+- `local-tiger-style-blender`
+- `local-tiger-style-c`
+- `local-tiger-style-cmake`
+- `local-tiger-style-cpp`
+- `local-tiger-style-csharp`
+- `local-tiger-style-css`
+- `local-tiger-style-cuda`
+- `local-tiger-style-d`
+- `local-tiger-style-dockerfile`
+- `local-tiger-style-elixir`
+- `local-tiger-style-ffmpeg`
+- `local-tiger-style-fish`
+- `local-tiger-style-gdscript`
+- `local-tiger-style-glsl`
+- `local-tiger-style-go`
+- `local-tiger-style-godot`
+- `local-tiger-style-graphql`
+- `local-tiger-style-groovy`
+- `local-tiger-style-hcl`
+- `local-tiger-style-hlsl`
+- `local-tiger-style-html`
+- `local-tiger-style-java`
+- `local-tiger-style-json`
+- `local-tiger-style-julia`
+- `local-tiger-style-just`
+- `local-tiger-style-kotlin`
+- `local-tiger-style-lua`
+- `local-tiger-style-maintenance`
+- `local-tiger-style-mcp`
+- `local-tiger-style-mdx`
+- `local-tiger-style-mojo`
+- `local-tiger-style-nginx`
+- `local-tiger-style-nix`
+- `local-tiger-style-odin`
+- `local-tiger-style-opengl`
+- `local-tiger-style-php`
+- `local-tiger-style-powershell`
+- `local-tiger-style-proto`
+- `local-tiger-style-python`
+- `local-tiger-style-r`
+- `local-tiger-style-rego`
+- `local-tiger-style-ron`
+- `local-tiger-style-ruby`
+- `local-tiger-style-rust`
+- `local-tiger-style-scala`
+- `local-tiger-style-slang`
+- `local-tiger-style-slint`
+- `local-tiger-style-soql`
+- `local-tiger-style-spirv`
+- `local-tiger-style-sql`
+- `local-tiger-style-starlark`
+- `local-tiger-style-swift`
+- `local-tiger-style-systemd`
+- `local-tiger-style-terraform`
+- `local-tiger-style-toml`
+- `local-tiger-style-triton`
+- `local-tiger-style-typescript`
+- `local-tiger-style-typst`
+- `local-tiger-style-unity`
+- `local-tiger-style-unreal`
+- `local-tiger-style-verse`
+- `local-tiger-style-vim`
+- `local-tiger-style-vimdoc`
+- `local-tiger-style-visualforce`
+- `local-tiger-style-voxel`
+- `local-tiger-style-vulkan`
+- `local-tiger-style-wgsl`
+- `local-tiger-style-yaml`
+- `local-tiger-style-zig`
+- `local-twilight`
+- `local-uniffi`
+- `local-usability-audit`
+- `local-verify-current-state`
+- `local-versemend`
+- `local-video-census`
+- `local-video-corpus-acquisition`
+- `local-video-reference-performance-transfer`
+- `local-vongola`
+- `local-wannier`
+- `local-warp`
+- `local-weighted-mesh-puppet`
+- `local-wgsl-bevy-shader`
+- `local-writing-plans`
+- `local-writing-skills`
+- `local-wstg-checklist`
+- `local-yew`
+- `love2d-audio`
+- `love2d-basics`
+- `love2d-distribute`
+- `love2d-graphics`
+- `love2d-input`
+- `love2d-physics`
+- `love2d-platforms`
+- `love2d-scaffold`
+- `luarocks`
+- `mature-avatar-pipeline`
+- `rosenpass-pqc-vpn`
+- `sprite-sheet-animator`
 
 ## Card layer (folded presentation layer, 2026-12-12)
 
-Population: the live skill corpus (6 skill directories with a SKILL.md). Listing rule: a skill is listed iff its SKILL.md frontmatter carries `content_label: sfw` under `metadata:` — 0 listed, 6 excluded (0 nsfw, 0 nsfw-pure, 6 unlabelled, 0 other). Card fields are derived mechanically from each skill's own SKILL.md (frontmatter + named body sections) — never hand-written per skill; a field whose source section does not exist falls back to a plain "not recorded" sentence.
+Population: the live skill corpus (731 skill directories with a SKILL.md). Listing rule: a skill is listed iff its SKILL.md frontmatter carries `content_label: sfw` under `metadata:` — 627 listed, 104 excluded (77 nsfw, 27 nsfw-pure, 0 unlabelled, 0 other). Card fields are derived mechanically from each skill's own SKILL.md (frontmatter + named body sections) — never hand-written per skill; a field whose source section does not exist falls back to a plain "not recorded" sentence.
 
-Eval coverage: the gunsmith `skill_verify` verdicts of the skill-validation observe run of  — 0 of 0 listed skills carry a verdict; the other 0 print "no eval recorded". Verdicts are carried verbatim, including a malformed verdict where the run recorded one.
+Eval coverage: the gunsmith `skill_verify` verdicts of the skill-validation observe run of 2026-12-28 — 96 of 627 listed skills carry a verdict; the other 531 print "no eval recorded". Verdicts are carried verbatim, including a malformed verdict where the run recorded one.
 
-Categories: .
+Categories: Language & Style Guides 70, Animation & Motion 76, Characters, Rigging & 3D 45, Game Production 74, MCP & Agent Tooling 118, Reverse Engineering & Extraction 96, Media, Audio & Video 18, Design & UX 33, Verification & Gates 29, Engineering & Infrastructure 27, Research & Knowledge 41.
 
 ## Card-layer exclusions (named)
 
-- `ardor-name-clearance` — metadata.content_label class: unlabelled (dir: ardor-name-clearance)
-- `local-mcp-apps` — metadata.content_label class: unlabelled (dir: local-mcp-apps)
-- `local-mcp-extensions` — metadata.content_label class: unlabelled (dir: local-mcp-extensions)
-- `local-mcp-skills` — metadata.content_label class: unlabelled (dir: local-mcp-skills)
-- `local-mcp-tasks` — metadata.content_label class: unlabelled (dir: local-mcp-tasks)
-- `local-section-tour-animation` — metadata.content_label class: unlabelled (dir: local-section-tour-animation)
+- `ai-mcp-mcp-skill-over-mcp-async-census-fathom-pgmmv-data` — metadata.content_label class: nsfw (dir: ai-mcp-mcp-skill-over-mcp-async-census-fathom-pgmmv-data)
+- `ai-mcp-mcp-skill-over-mcp-async-decrypt-fathom-pgmmv` — metadata.content_label class: nsfw (dir: ai-mcp-mcp-skill-over-mcp-async-decrypt-fathom-pgmmv)
+- `ai-mcp-mcp-skill-over-mcp-async-drive-torogao` — metadata.content_label class: nsfw (dir: ai-mcp-mcp-skill-over-mcp-async-drive-torogao)
+- `ai-mcp-mcp-skill-over-mcp-async-enrol-boudoir-templates` — metadata.content_label class: nsfw (dir: ai-mcp-mcp-skill-over-mcp-async-enrol-boudoir-templates)
+- `ai-mcp-mcp-skill-over-mcp-async-extract-fathom-srpg-studio` — metadata.content_label class: nsfw (dir: ai-mcp-mcp-skill-over-mcp-async-extract-fathom-srpg-studio)
+- `ai-mcp-mcp-skill-over-mcp-async-operate-ache` — metadata.content_label class: nsfw (dir: ai-mcp-mcp-skill-over-mcp-async-operate-ache)
+- `ai-mcp-mcp-skill-over-mcp-async-operate-ardor` — metadata.content_label class: nsfw (dir: ai-mcp-mcp-skill-over-mcp-async-operate-ardor)
+- `ai-mcp-mcp-skill-over-mcp-async-operate-mesmer` — metadata.content_label class: nsfw (dir: ai-mcp-mcp-skill-over-mcp-async-operate-mesmer)
+- `ai-mcp-mcp-skill-over-mcp-async-operate-neemu` — metadata.content_label class: nsfw (dir: ai-mcp-mcp-skill-over-mcp-async-operate-neemu)
+- `ai-mcp-mcp-skill-over-mcp-async-operate-netorare` — metadata.content_label class: nsfw (dir: ai-mcp-mcp-skill-over-mcp-async-operate-netorare)
+- `bespoke-registry-operate` — metadata.content_label class: nsfw (dir: bespoke-registry-operate)
+- `build-frame-part-sprite-mods` — metadata.content_label class: nsfw (dir: build-frame-part-sprite-mods)
+- `daddy-style-discipline-apply` — metadata.content_label class: nsfw (dir: daddy-style-discipline-apply)
+- `dev-anim-torogao-batch-sampler` — metadata.content_label class: nsfw (dir: dev-anim-torogao-batch-sampler)
+- `dev-anim-torogao-cine-vocab` — metadata.content_label class: nsfw (dir: dev-anim-torogao-cine-vocab)
+- `dev-anim-torogao-crowd` — metadata.content_label class: nsfw (dir: dev-anim-torogao-crowd)
+- `dev-anim-torogao-face-conductor` — metadata.content_label class: nsfw (dir: dev-anim-torogao-face-conductor)
+- `dev-anim-torogao-pbd-deform` — metadata.content_label class: nsfw (dir: dev-anim-torogao-pbd-deform)
+- `dev-vulkan-torogao-compute-simulation` — metadata.content_label class: nsfw (dir: dev-vulkan-torogao-compute-simulation)
+- `dev-vulkan-torogao-scene-tooling` — metadata.content_label class: nsfw (dir: dev-vulkan-torogao-scene-tooling)
+- `game-corpus-admit-ntr` — metadata.content_label class: nsfw (dir: game-corpus-admit-ntr)
+- `game-corpus-build-doujin` — metadata.content_label class: nsfw (dir: game-corpus-build-doujin)
+- `game-corpus-night-school-study` — metadata.content_label class: nsfw (dir: game-corpus-night-school-study)
+- `game-corpus-smutbase-census` — metadata.content_label class: nsfw (dir: game-corpus-smutbase-census)
+- `game-design-clear-ardor-name` — metadata.content_label class: nsfw (dir: game-design-clear-ardor-name)
+- `game-design-plan-with-phorge` — metadata.content_label class: nsfw (dir: game-design-plan-with-phorge)
+- `game-design-write-nsfw-dialogue` — metadata.content_label class: nsfw (dir: game-design-write-nsfw-dialogue)
+- `game-engine-iterate-wan-parity` — metadata.content_label class: nsfw (dir: game-engine-iterate-wan-parity)
+- `game-engine-operate-torogao-editor` — metadata.content_label class: nsfw (dir: game-engine-operate-torogao-editor)
+- `game-lang-localize-shipped-title` — metadata.content_label class: nsfw (dir: game-lang-localize-shipped-title)
+- `game-lang-translate-image-text` — metadata.content_label class: nsfw (dir: game-lang-translate-image-text)
+- `game-mechanics-apply-adult-patterns` — metadata.content_label class: nsfw (dir: game-mechanics-apply-adult-patterns)
+- `game-mechanics-design-kink-systems` — metadata.content_label class: nsfw (dir: game-mechanics-design-kink-systems)
+- `game-mechanics-rebuild-nsfw-mechanics` — metadata.content_label class: nsfw (dir: game-mechanics-rebuild-nsfw-mechanics)
+- `game-motion-extract-grammar-atlas` — metadata.content_label class: nsfw (dir: game-motion-extract-grammar-atlas)
+- `game-motion-use-pattern-cards` — metadata.content_label class: nsfw-pure (dir: game-motion-use-pattern-cards)
+- `game-nsfw-2d-author-cel-character-animation` — metadata.content_label class: nsfw (dir: game-nsfw-2d-author-cel-character-animation)
+- `game-nsfw-3d-author-scenes` — metadata.content_label class: nsfw (dir: game-nsfw-3d-author-scenes)
+- `game-nsfw-3d-blender-cel-shading` — metadata.content_label class: nsfw (dir: game-nsfw-3d-blender-cel-shading)
+- `game-nsfw-animation-produce-anime-scenes` — metadata.content_label class: nsfw (dir: game-nsfw-animation-produce-anime-scenes)
+- `game-nsfw-authoring-author-moondeep-animation` — metadata.content_label class: nsfw (dir: game-nsfw-authoring-author-moondeep-animation)
+- `game-nsfw-character-bind-cup-grade` — metadata.content_label class: nsfw (dir: game-nsfw-character-bind-cup-grade)
+- `game-nsfw-character-build-fleet-parametric` — metadata.content_label class: nsfw (dir: game-nsfw-character-build-fleet-parametric)
+- `game-nsfw-character-build-mature-avatars` — metadata.content_label class: nsfw (dir: game-nsfw-character-build-mature-avatars)
+- `game-nsfw-character-extract-nsfw-personality` — metadata.content_label class: nsfw (dir: game-nsfw-character-extract-nsfw-personality)
+- `game-nsfw-character-produce-kotama-style` — metadata.content_label class: nsfw (dir: game-nsfw-character-produce-kotama-style)
+- `game-nsfw-character-run-finish-tranche` — metadata.content_label class: nsfw (dir: game-nsfw-character-run-finish-tranche)
+- `game-nsfw-direction-reframe` — metadata.content_label class: nsfw (dir: game-nsfw-direction-reframe)
+- `game-nsfw-face-author-ahegao-scenes` — metadata.content_label class: nsfw-pure (dir: game-nsfw-face-author-ahegao-scenes)
+- `game-nsfw-face-specify-nsfw-face-states` — metadata.content_label class: nsfw (dir: game-nsfw-face-specify-nsfw-face-states)
+- `game-nsfw-grammar-author-cinematic-locked-3d` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-cinematic-locked-3d)
+- `game-nsfw-grammar-author-dialogue-ensemble-scenes` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-dialogue-ensemble-scenes)
+- `game-nsfw-grammar-author-drawn-pose-cadence` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-drawn-pose-cadence)
+- `game-nsfw-grammar-author-emissive-3d` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-emissive-3d)
+- `game-nsfw-grammar-author-frame-exact-long-loop` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-frame-exact-long-loop)
+- `game-nsfw-grammar-author-full-cadence-scenes` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-full-cadence-scenes)
+- `game-nsfw-grammar-author-held-cel-animation` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-held-cel-animation)
+- `game-nsfw-grammar-author-held-composition-2d` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-held-composition-2d)
+- `game-nsfw-grammar-author-house-style-3d-ensemble` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-house-style-3d-ensemble)
+- `game-nsfw-grammar-author-image-chain-sequences` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-image-chain-sequences)
+- `game-nsfw-grammar-author-long-cycle-full-cadence` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-long-cycle-full-cadence)
+- `game-nsfw-grammar-author-multi-animator-3d-set` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-multi-animator-3d-set)
+- `game-nsfw-grammar-author-pixel-art-micro-loops` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-pixel-art-micro-loops)
+- `game-nsfw-grammar-author-pixel-staging` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-pixel-staging)
+- `game-nsfw-grammar-author-seamless-micro-loops` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-seamless-micro-loops)
+- `game-nsfw-grammar-author-short-cycle-vignettes` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-short-cycle-vignettes)
+- `game-nsfw-grammar-author-smooth-3d-interpolation` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-smooth-3d-interpolation)
+- `game-nsfw-grammar-author-tweened-panel-motion` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-tweened-panel-motion)
+- `game-nsfw-grammar-author-tweened-puppet-loops` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-tweened-puppet-loops)
+- `game-nsfw-grammar-author-voiced-long-form-scenes` — metadata.content_label class: nsfw-pure (dir: game-nsfw-grammar-author-voiced-long-form-scenes)
+- `game-nsfw-image-generate-anime-avatars` — metadata.content_label class: nsfw (dir: game-nsfw-image-generate-anime-avatars)
+- `game-nsfw-image-generate-nsfw-content` — metadata.content_label class: nsfw (dir: game-nsfw-image-generate-nsfw-content)
+- `game-nsfw-image-matte-harness` — metadata.content_label class: nsfw (dir: game-nsfw-image-matte-harness)
+- `game-nsfw-library-govern-opennsfw` — metadata.content_label class: nsfw (dir: game-nsfw-library-govern-opennsfw)
+- `game-nsfw-library-operate-torori-catalogue` — metadata.content_label class: nsfw (dir: game-nsfw-library-operate-torori-catalogue)
+- `game-nsfw-mechanism-design-audio-mechanisms` — metadata.content_label class: nsfw (dir: game-nsfw-mechanism-design-audio-mechanisms)
+- `game-nsfw-music-run-demucs-oracle` — metadata.content_label class: nsfw (dir: game-nsfw-music-run-demucs-oracle)
+- `game-nsfw-production-enforce-corrections` — metadata.content_label class: nsfw (dir: game-nsfw-production-enforce-corrections)
+- `game-nsfw-release-check-compliance` — metadata.content_label class: nsfw (dir: game-nsfw-release-check-compliance)
+- `game-nsfw-scene-author-breast-play` — metadata.content_label class: nsfw-pure (dir: game-nsfw-scene-author-breast-play)
+- `game-nsfw-scene-author-climax-beat` — metadata.content_label class: nsfw-pure (dir: game-nsfw-scene-author-climax-beat)
+- `game-nsfw-scene-author-formats` — metadata.content_label class: nsfw (dir: game-nsfw-scene-author-formats)
+- `game-nsfw-scene-author-nsfw-intimate-scenes` — metadata.content_label class: nsfw-pure (dir: game-nsfw-scene-author-nsfw-intimate-scenes)
+- `game-nsfw-scene-build-nsfw-hypnosis-scenes` — metadata.content_label class: nsfw-pure (dir: game-nsfw-scene-build-nsfw-hypnosis-scenes)
+- `game-nsfw-scene-judge-two-body` — metadata.content_label class: nsfw (dir: game-nsfw-scene-judge-two-body)
+- `game-nsfw-scene-pace-dual-track-arousal` — metadata.content_label class: nsfw-pure (dir: game-nsfw-scene-pace-dual-track-arousal)
+- `game-nsfw-scene-score-audio-renders` — metadata.content_label class: nsfw (dir: game-nsfw-scene-score-audio-renders)
+- `game-nsfw-sfx-voice-ftune` — metadata.content_label class: nsfw (dir: game-nsfw-sfx-voice-ftune)
+- `game-nsfw-voice-author-hypno-technique` — metadata.content_label class: nsfw (dir: game-nsfw-voice-author-hypno-technique)
+- `game-nsfw-voice-build-voice-pipeline` — metadata.content_label class: nsfw (dir: game-nsfw-voice-build-voice-pipeline)
+- `game-nsfw-voice-stage-nsfw-vocalization` — metadata.content_label class: nsfw (dir: game-nsfw-voice-stage-nsfw-vocalization)
+- `game-production-remake-a-game` — metadata.content_label class: nsfw (dir: game-production-remake-a-game)
+- `game-re-gametoml-cure` — metadata.content_label class: nsfw (dir: game-re-gametoml-cure)
+- `game-re-port-mechanism-core` — metadata.content_label class: nsfw (dir: game-re-port-mechanism-core)
+- `game-re_credit-held-sfx_ledger-handle` — metadata.content_label class: nsfw (dir: game-re_credit-held-sfx_ledger-handle)
+- `game-re_vanim-callsite_census` — metadata.content_label class: nsfw (dir: game-re_vanim-callsite_census)
+- `game-title-build-hands-on` — metadata.content_label class: nsfw (dir: game-title-build-hands-on)
+- `game-title-build-moondeep` — metadata.content_label class: nsfw (dir: game-title-build-moondeep)
+- `game-title-build-moondeep-plate-packages` — metadata.content_label class: nsfw (dir: game-title-build-moondeep-plate-packages)
+- `game-title-develop-strobe` — metadata.content_label class: nsfw (dir: game-title-develop-strobe)
+- `game-title-integrate-lovense-api` — metadata.content_label class: nsfw (dir: game-title-integrate-lovense-api)
+- `game-title-screen-strobe-assets` — metadata.content_label class: nsfw (dir: game-title-screen-strobe-assets)
+- `game-title-strobe-publish` — metadata.content_label class: nsfw (dir: game-title-strobe-publish)
+- `models-lora-extract` — metadata.content_label class: nsfw (dir: models-lora-extract)
 
 ## Layer reconciliation (by name)
 
-- Listed on the card layer but not in the census snapshot's entry list (0): none. These carry a card (and a card page) but no census facts of record — no content hash, token cost, or census verification is shown for them until the census next reaches them.
-- Excluded on the card layer but not in the census snapshot's excluded list (6): `ardor-name-clearance`, `local-mcp-apps`, `local-mcp-extensions`, `local-mcp-skills`, `local-mcp-tasks`, `local-section-tour-animation`.
-- Excluded in the census snapshot but not on the card layer (55): `local-ache`, `local-animation-grammar-atlas`, `local-ardor`, `local-boudoir-templates`, `local-cinematic-locked-3d`, `local-cups-measurement`, `local-daddy-style`, `local-dialogue-ensemble-scenes`, `local-doujin-corpus`, `local-drawn-pose-cadence`, `local-emissive-3d`, `local-finish-tranches`, `local-fleet-parametric-builds`, `local-frame-exact-long-loop`, `local-full-cadence-scenes`, `local-hands-on`, `local-held-cel-animation`, `local-held-composition-2d`, `local-house-style-3d-ensemble`, `local-hypno-technique`, `local-image-chain-sequences`, `local-kotama-style`, `local-long-cycle-full-cadence`, `local-lovense-api`, `local-mature-avatar-pipeline`, `local-mesmer`, `local-moondeep`, `local-moondeep-animation`, `local-multi-animator-3d-set`, `local-netorare`, `local-night-school-study`, `local-nsfw-face-states`, `local-ntr-corpus`, `local-opennsfw-library`, `local-pattern-cards`, `local-phorge-pipeline`, `local-pixel-art-micro-loops`, `local-pixel-staging`, `local-plate-level-packages`, `local-remake-a-game`, `local-seamless-micro-loops`, `local-short-cycle-vignettes`, `local-smooth-3d-interpolation`, `local-smutbase-census`, `local-strobe-asset-intake`, `local-strobe-game`, `local-strobe-publish`, `local-torogao-cli`, `local-torogao-editor`, `local-torori-catalogue`, `local-tweened-panel-motion`, `local-tweened-puppet-loops`, `local-voice-pipeline`, `local-voiced-long-form-scenes`, `local-wan-native-parity`.
+- Listed on the card layer but not in the census snapshot's entry list (1): `dev-slint-tiger-style-apply-tiger-style`. These carry a card (and a card page) but no census facts of record — no content hash, token cost, or census verification is shown for them until the census next reaches them.
+- Excluded on the card layer but not in the census snapshot's excluded list (0): none.
+- Excluded in the census snapshot but not on the card layer (1): `dev-slint-tiger-style-apply-tiger-style`.

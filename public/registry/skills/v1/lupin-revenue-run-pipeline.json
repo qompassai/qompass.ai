@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "lupin-revenue-run-pipeline",
+    "dir_name": "lupin-revenue-run-pipeline",
+    "home": "custom-skills",
+    "description": "Run the estate revenue pipeline pair: phaedrus (research feed — finding_list, finding_get, research_submit, query_status, watchlist_list, capability_context, revenue_candidate_draft, feed_summary) drafts revenue-shaped findings one-way into lupin (revenue ledger — opportunity_list, opportunity_get, opportunity_submit, capability_list, capability_match, pipeline_summary), both lane-scoped and write-narrow by design. Use when filing a research finding, filing or checking a research query, drafting a revenue candidate, checking the opportunity pipeline, or matching text against the capability registry. Trigger keywords: lupin, phaedrus, opportunity_submit, revenue_candidate_draft, query_status, pipeline_summary, capability_match, lane scope, research feed.",
+    "version": "fd5019ec45b9",
+    "content_sha256": "fd5019ec45b91eb2177c43f6d3a0d3d769368fd5fe61e9724b683638208329d5",
+    "token_cost": {
+      "body": 1606,
+      "references": 1865,
+      "total": 3471
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompass",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "self-reported",
+        "supporting-families": "0",
+        "maturity": "unrated"
+      }
+    },
+    "history": [
+      {
+        "version": "fd5019ec45b91eb2177c43f6d3a0d3d769368fd5fe61e9724b683638208329d5",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

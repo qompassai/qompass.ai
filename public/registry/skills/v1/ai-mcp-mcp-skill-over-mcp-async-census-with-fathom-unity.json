@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-unity",
+    "home": "custom-skills",
+    "description": "Census the Unity artefacts the first games tranche did not reach: an Addressables catalog's address map, an IL2CPP global-metadata.dat's header and section table, the typetree-independent MonoBehaviour census of a *_Data directory and its expansion into named field values, and the AnimationClip census of every SerializedFile under a Unity data directory. Covers 5 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when a Unity title's Addressables catalog, IL2CPP metadata, MonoBehaviour population (headers or expanded field values), or AnimationClip population must be censused — after the games census has fingerprinted the title and located its *_Data directories. Trigger keywords: census_addressables, census_il2cpp_metadata, census_unity_monobehaviours, census_unityfs_clips, expand_unity_monobehaviours, Addressables catalog, global-metadata.dat, MonoBehaviour census, UnityFS clips, AnimationClip census.",
+    "version": "3bb576b4ac13",
+    "content_sha256": "3bb576b4ac1308f727ee8a95f276634b578143a9909f051e2cf94c4d497f71b4",
+    "token_cost": {
+      "body": 7915,
+      "references": 3031,
+      "total": 10946
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-skill-layer",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "3bb576b4ac1308f727ee8a95f276634b578143a9909f051e2cf94c4d497f71b4",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

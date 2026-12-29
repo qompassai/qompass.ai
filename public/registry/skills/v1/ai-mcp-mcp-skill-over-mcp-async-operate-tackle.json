@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle",
+    "home": "custom-skills",
+    "description": "Operate tackle, the live game-editor broker MCP: a running Unity editor connects to tackle's local bridge — the port is configurable (9770 is only the first-try default) and the address of record is the capability file the server publishes — and tackle exposes its scene and objects over stdio: 18 tools, U1 read core, U2 undo-grouped write core. Use when an agent needs to inspect or modify a live Unity scene through the broker instead of batchmode, or when checking tackle's standardization state. Trigger keywords: tackle, live editor broker, U1 read core, U2 write core, editor bridge, capability file, TACKLE_PORT.",
+    "version": "c05a85fa361e",
+    "content_sha256": "c05a85fa361ef949160a05ff158b868105d00b64815fe5ce2cec4437794aca1e",
+    "token_cost": {
+      "body": 1147,
+      "references": 1606,
+      "total": 2753
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompass",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "self-reported",
+        "supporting-families": "0",
+        "maturity": "unrated"
+      }
+    },
+    "history": [
+      {
+        "version": "c05a85fa361ef949160a05ff158b868105d00b64815fe5ce2cec4437794aca1e",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

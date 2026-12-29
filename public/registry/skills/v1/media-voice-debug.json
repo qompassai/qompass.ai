@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "media-voice-debug",
+    "dir_name": "media-voice-debug",
+    "home": "custom-skills",
+    "description": "Fix a broken estate voice feature by debugging the software from its logs, not guesses: propose the instrumentation plan and stop for alignment, install a dev-only NDJSON log pipeline (client logger to a local sink, audio reduced to byte counts — never raw audio, tokens, or keys), then run the fix loop: match the reported symptom to a log signature, fix one thing, re-test, and append the confirmed row. The deliverable is a diagnosed, repaired integration — no listening artefact is produced. Hook points and the starter symptom table cover the estate's stacks — whisper transcription, Kokoro and torori/Qwen3-TTS generation, app mic and playback wiring — plus the designed-unverified Grok realtime leg. Use when voice mode, dictation, or read-aloud misbehaves, when a voice feature has no debug logging yet, or when a voice session must be reconstructed after the fact. Trigger keywords: debug voice, voice logs, NDJSON, voice session, dictation broken, read-aloud broken.",
+    "version": "7c35a4e834de",
+    "content_sha256": "7c35a4e834deafdebed12b42f9123ba168bba90b0693d64b5183542fbc1324be",
+    "token_cost": {
+      "body": 3040,
+      "references": 274,
+      "total": 3314
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "7c35a4e834deafdebed12b42f9123ba168bba90b0693d64b5183542fbc1324be",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

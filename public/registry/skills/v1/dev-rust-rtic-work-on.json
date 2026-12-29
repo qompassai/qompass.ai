@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-rtic-work-on",
+    "dir_name": "dev-rust-rtic-work-on",
+    "home": "custom-skills",
+    "description": "Work on RTIC 2.4.0 embedded applications in the estate shape: a framework-free, no_std core crate holding the domain store, and a surface crate that alone pins rtic at =2.4.0 (thumbv7-backend), owns the #[rtic::app] module for the book's lm3s6965 device class, and shares the core store as an RTIC resource between producer/consumer tasks using the documented .lock() pattern. Covers the core types and entry points (app, shared/local resources, Mutex, pend, spawn), the SRP model, the error model, the full feature graph (one backend feature, none by default), and checked procedures for creating an embedded app from the ardor scaffold / wannier cell, adding a task, and upgrading the pinned version. Use when writing or reviewing an RTIC app, a #[task], a shared resource, or an embedded build gate. Trigger keywords: rtic, #[rtic::app], SRP, shared resource, Mutex lock, dispatcher, lm3s6965, thumbv7m-none-eabi, embedded-task.",
+    "version": "40f26897eb26",
+    "content_sha256": "40f26897eb269e82ef1ad4a63b1bdb04e26e3832c0a7d7227aee0c4b3b8cb3e6",
+    "token_cost": {
+      "body": 2508,
+      "references": 3270,
+      "total": 5778
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w4-rtic-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "40f26897eb269e82ef1ad4a63b1bdb04e26e3832c0a7d7227aee0c4b3b8cb3e6",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

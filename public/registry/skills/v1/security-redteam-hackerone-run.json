@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "security-redteam-hackerone-run",
+    "dir_name": "security-redteam-hackerone-run",
+    "home": "custom-skills",
+    "description": "Run the estate HackerOne redteam workflow through buccaneer's hackerone-mcp data arm (7 tools, read-only by construction: 4 keyless + 3 keyed): read a programme's scope first, dedup against disclosed hacktivity reports, then draft a report. Submission is never a tool call — it is a separate Owner-gated act in the browser. Use when a HackerOne programme, its scope, a disclosed report, duplicate checking before writing a report, or drafting a HackerOne report is named. Trigger keywords: HackerOne, hackerone-mcp, buccaneer, hacktivity, disclosed reports, programme scope, duplicate check, bounty programme report draft.",
+    "version": "0d9e3b7df007",
+    "content_sha256": "0d9e3b7df0073bc8d1217b762f46e471cb123fb1aa100a4488c010c7baf4f7a2",
+    "token_cost": {
+      "body": 2448,
+      "references": 1653,
+      "total": 4101
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompass",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "0d9e3b7df0073bc8d1217b762f46e471cb123fb1aa100a4488c010c7baf4f7a2",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

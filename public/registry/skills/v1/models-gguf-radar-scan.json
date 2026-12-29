@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "models-gguf-radar-scan",
+    "dir_name": "models-gguf-radar-scan",
+    "home": "custom-skills",
+    "description": "Run gguf-radar, the estate's GGUF intake scanner, from its /opt install: scan/compare-template/sanitize, the exit-code contract (0 pass, 2 block, 1 unreadable-block), and the intake law (every GGUF is scanned BEFORE first load; FAIL blocks loading, serving, and agent use; quarantine by MOVE, never delete on scan authority). Use when a GGUF artefact enters the estate, when a scan verdict needs citing, or when checking the scanner's own version and control hashes. Trigger keywords: gguf-radar, GGUF scan, intake gate, quarantine, sanitize, scan --no-color.",
+    "version": "9d3e9361b38f",
+    "content_sha256": "9d3e9361b38fa235b676b1d8821b3a1b2e2f15ae1b7b3d296c284b79fdd04a20",
+    "token_cost": {
+      "body": 346,
+      "references": 720,
+      "total": 1066
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "9d3e9361b38fa235b676b1d8821b3a1b2e2f15ae1b7b3d296c284b79fdd04a20",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

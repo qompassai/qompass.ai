@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-2d-time-terminal-loops",
+    "dir_name": "game-2d-time-terminal-loops",
+    "home": "custom-skills",
+    "description": "Set and verify animation loop timing as it is actually seen at terminal scale: loop period from frame count and held ticks, closure measured between the last and first frames, per-frame motion magnitude tabled so a bob-only loop cannot pass as acting, and pacing chosen for the terminal render arms (ghostty kitty protocol, foot sixel, ANSI cell fallback) that the estate's terminal sprite skill drives. Use when a sprite loop stutters, rocks in place, or has never had its timing checked at delivery size, or when a new loop's fps is being picked by habit. Trigger keywords: loop timing, terminal playback, stutter-step, loop closure, held frames, fps at terminal scale, frame pacing, bob-only loop.",
+    "version": "6b9b2baca2fe",
+    "content_sha256": "6b9b2baca2fea5635667a24953ec693cbd83199c5aef71d66c2ec711da557cb5",
+    "token_cost": {
+      "body": 3049,
+      "references": 742,
+      "total": 3791
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "shameless-pixel-skills-20261220",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "6b9b2baca2fea5635667a24953ec693cbd83199c5aef71d66c2ec711da557cb5",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

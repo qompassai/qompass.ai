@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-re-playable-mv-rebuild",
+    "dir_name": "game-re-playable-mv-rebuild",
+    "home": "custom-skills",
+    "description": "Rebuild an RPG Maker MV title as a playable clean-room native build from its extracted event corpus: convert the MV data layer (System, MapInfos, all MapNNN, CommonEvents) into a content pack, interpret the full event-command set (text 101/401, scrolling text 105/405, choices 102/402/403/404, conditionals 111/411/412, loops 112/113/413, switches/variables/self-switches 121/122/123, transfer 201, pictures 231/235, common events 117) in an estate-authored std-only Rust player, cross-build Linux/Windows/Android, and pass the native-Linux play gate (real launch path, pty-driven session, story dialogue and a transfer in the transcript). Use after game-re-extract-rpgmaker-mv (or a fathom MV extraction of record) has closed the extraction classes for an MV title and a mechanism-only build is not enough. Instrument of record: the exploited-innocence lane's converter + interpreter (primo seat ~/.local/share/pax/pixelart-exploited-innocence-20261220/{convert.py,build/}).",
+    "version": "79191643505a",
+    "content_sha256": "79191643505ad64ec3aa0bf055b73ec1ba75745605ad4832980bd8ab6aff8771",
+    "token_cost": {
+      "body": 1147,
+      "references": 492,
+      "total": 1639
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "79191643505ad64ec3aa0bf055b73ec1ba75745605ad4832980bd8ab6aff8771",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "compliance-azure-verify-baseline",
+    "dir_name": "compliance-azure-verify-baseline",
+    "home": "custom-skills",
+    "description": "Verify an Azure tenant against the HIPAA baseline, service by service: BAA in-scope verification, Azure SQL (Serverless), Blob Storage, Functions (Flex Consumption), VPN Gateway, Key Vault, resource-group governance with Azure Policy and Defender for Cloud, and the web front end (App Service / Static Web Apps). Use when baselining a tenant, preparing SRA evidence, reviewing a new Azure service before it touches ePHI, or running the monthly monitoring report. Companion to bacchetta curriculum Module 05.",
+    "version": "f2beb4c00c7e",
+    "content_sha256": "f2beb4c00c7e6cf6c7400605f527e5c3aec1834bb525cd5d149c6106a5164411",
+    "token_cost": {
+      "body": 1291,
+      "references": 492,
+      "total": 1783
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "qompassai",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "f2beb4c00c7e6cf6c7400605f527e5c3aec1834bb525cd5d149c6106a5164411",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

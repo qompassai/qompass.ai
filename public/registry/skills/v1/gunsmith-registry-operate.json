@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "gunsmith-registry-operate",
+    "dir_name": "gunsmith-registry-operate",
+    "home": "custom-skills",
+    "description": "Operate gunsmith, the SFW artefact-registry twin (bespoke is the restricted twin): register artefact cards, file task contracts, submit gate receipts, and read task-run verdicts — with the producer-resolution order, the receipt envelope the parser accepts (a wrapped envelope is refused and restated in the error), the sibling-scan baseline semantics, the self-excluded binding digest for records inside an output root, and the census-export provenance contract, as cured 2026-12-17 and lockstep-ported with the bespoke twin. Use when registering outputs with gunsmith, when task-run reports a wrong producer or an unregistered emitted child, when a receipt is refused, when lane close refuses at step 3 on the record artefact, or when census-export fails. Trigger keywords: gunsmith, artifact-register, artifact-gates, task-contract, task-run, producer, receipt, census-export, lane-close-check, record output, emitted child, binding_manifest_digest, card verify, card regenerate, skill-verify, skills-list.",
+    "version": "1257a170b025",
+    "content_sha256": "1257a170b025c1f800a0ef179a30438f541efd4438a64c66e7bef19156ecafca",
+    "token_cost": {
+      "body": 4780,
+      "references": 1567,
+      "total": 6347
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "modapp-gunsmith-cure-20261217",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "1257a170b025c1f800a0ef179a30438f541efd4438a64c66e7bef19156ecafca",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

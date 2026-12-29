@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-production-studio-execute-story",
+    "dir_name": "game-production-studio-execute-story",
+    "home": "custom-skills",
+    "description": "Execute one ready studio story end to end. Seats the role named in the story, works only inside that role's domain grant, runs validation (tests, build) before any review gate, and for visual stories captures run-and-observe evidence from the launched game before handoff. Use when the Owner says \"dev this story\", \"work story <id>\", or when running the production loop on a story whose story-ready verdict is on record. Do NOT use on a story that has not passed story-ready (route it to game-production-studio-create-stories or game-production-studio-gate-check), and do not close the story here — closure is game-production-studio-close-story.",
+    "version": "2e5e73d41df1",
+    "content_sha256": "2e5e73d41df13c9b231360bf357fc52d17e02461220b909fde590edf9373f73c",
+    "token_cost": {
+      "body": 1190,
+      "references": 291,
+      "total": 1481
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "2e5e73d41df13c9b231360bf357fc52d17e02461220b909fde590edf9373f73c",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

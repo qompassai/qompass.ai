@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-macroquad-work-on",
+    "dir_name": "dev-rust-macroquad-work-on",
+    "home": "custom-skills",
+    "description": "Work on macroquad 0.4.16 game loops in the estate shape: a framework-free core crate holding the game state (validated, bounded entity store with a per-frame step transition), and a surface crate that alone pins macroquad at =0.4.16, owns the #[macroquad::main] entry, the window_conf, the frame loop and all draw calls, and is exercised headlessly by driving its factored step_frame method (which delegates every state transition to the core) in tests — macroquad documents no headless test route, and window creation is the named headless limit. Covers the immediate per-frame loop model, the Conf / miniquad::Conf pair, the feature graph (6 flags, 0 default), and checked procedures for creating a game from the ardor scaffold / wannier cell, adding a surface unit, and upgrading the pinned version. Use when writing or reviewing a macroquad game loop, a #[macroquad::main] entry, or macroquad draw code. Trigger keywords: macroquad, miniquad, game loop, next_frame, window_conf, draw_circle, game-loop.",
+    "version": "09977139e4b1",
+    "content_sha256": "09977139e4b1efa9ae9ee117291e3d3bf4847583d5eac9f63e60fbd1bc4c9205",
+    "token_cost": {
+      "body": 2543,
+      "references": 3140,
+      "total": 5683
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "rust-framework-templates-w4-macroquad-20261213",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "09977139e4b1efa9ae9ee117291e3d3bf4847583d5eac9f63e60fbd1bc4c9205",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

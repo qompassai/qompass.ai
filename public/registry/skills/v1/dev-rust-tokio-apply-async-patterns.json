@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "dev-rust-tokio-apply-async-patterns",
+    "dir_name": "dev-rust-tokio-apply-async-patterns",
+    "home": "custom-skills",
+    "description": "Async Rust with Tokio in the estate shape: bounded task spawning with JoinSet and owned handles, channel selection (mpsc, broadcast, oneshot, watch) with explicit capacities and full-queue policy, graceful shutdown via CancellationToken with a total deadline, structured concurrency, streams, semaphores for concurrency limits, and the async pitfalls the estate has already paid for — never hold a blocking lock across an await, never spawn an unbounded task, never block the runtime. Builds on dev-rust-tiger-style-apply-tiger-style, which governs; this skill is the Tokio pattern layer beneath it. Use when writing or debugging async Rust, Tokio services, concurrent task pipelines, or shutdown/cancellation logic. Trigger keywords: tokio, async, JoinSet, select!, mpsc, broadcast, watch, CancellationToken, spawn, stream, semaphore, graceful shutdown.",
+    "version": "e327a3d912ae",
+    "content_sha256": "e327a3d912aed4a2e8c4b5cfa837100829edfc68ff8dc438c3f21ad9fc3de9e0",
+    "token_cost": {
+      "body": 1491,
+      "references": 297,
+      "total": 1788
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "skills-sh-rust-100-batch1-20261218",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "e327a3d912aed4a2e8c4b5cfa837100829edfc68ff8dc438c3f21ad9fc3de9e0",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}

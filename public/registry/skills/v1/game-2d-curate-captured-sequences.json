@@ -1,0 +1,41 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-29T05:33:54Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+  },
+  "entry": {
+    "name": "game-2d-curate-captured-sequences",
+    "dir_name": "game-2d-curate-captured-sequences",
+    "home": "custom-skills",
+    "description": "Curate a captured frame sequence (frames extracted from a video or a rendered pass) into an animation set: thin a dense capture to a named frame count without dropping named keyframes, author an animation as a tileset playback list (tiles-as-frames, repeats allowed), and gate the result on the LOOP-CLOSURE check — the measured first-to-last frame continuity of an intended loop. Emits the selected frames at 1x plus a curation manifest that the sheet assembler consumes. Use when animation material starts as a capture rather than finished frames, when a loop's seam is disputed, or when a tileset's tiles already hold the motion. Trigger keywords: captured sequence, frame thinning, loop closure, loop seam, tiles as frames, playback list, curation manifest, curate-sequence.",
+    "version": "7ca7e5d54964",
+    "content_sha256": "7ca7e5d5496448042e55c1dace4f5b80cea94f69b2e5a47d9236630429106703",
+    "token_cost": {
+      "body": 1654,
+      "references": 1138,
+      "total": 2792
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "spriteship-c1-curation-20261227",
+      "content_label": "sfw",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "7ca7e5d5496448042e55c1dace4f5b80cea94f69b2e5a47d9236630429106703",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      }
+    ]
+  }
+}
