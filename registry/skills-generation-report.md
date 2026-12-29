@@ -6,7 +6,7 @@
 - Census export sha256: `883b2b486cf155b4b457ccf5d3d51a23de5b59a43841a80ab987ee5c70dc4f7a`
 - Census export generated at: 2026-12-29T05:33:24Z
 - Adapter: build-skill-snapshot-from-export.py 1 — trees staged from primo (the census host), at the paths the census names; verbatim assertions held per skill (name, description byte length, issue lists).
-- Entries published: 619
+- Entries published: 638
 - Directories excluded by the SFW scope filter: 105
 - Entries withheld (not well-formed): 7
 - Prior entries removed by naming: 293
@@ -153,10 +153,10 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 
 ## Prior entries removed by naming (per DESIGN §4.2)
 
-- `arch-provision`
-- `arch-system-update`
-- `aur-malware-scan`
-- `hyprland-session`
+- `arch-provision` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `arch-system-update` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `aur-malware-scan` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `hyprland-session` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
 - `local-acp-diver`
 - `local-actix`
 - `local-agent-cards`
@@ -216,7 +216,7 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 - `local-firestore-rules-creation`
 - `local-flow-agent`
 - `local-frame-exact-capture`
-- `local-frontend-design`
+- `local-frontend-design` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
 - `local-fyrox`
 - `local-game-feel-juice`
 - `local-game-intake`
@@ -235,7 +235,7 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 - `local-img-video-mesh-pipeline`
 - `local-img2video-pipeline`
 - `local-improve-ui-motion`
-- `local-internal-comms`
+- `local-internal-comms` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
 - `local-iostore-rung`
 - `local-job-guards`
 - `local-kenney-sourcing`
@@ -255,7 +255,7 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 - `local-manga-pages`
 - `local-mate-ladder`
 - `local-mcp-apps`
-- `local-mcp-builder`
+- `local-mcp-builder` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
 - `local-mcp-contract-testing`
 - `local-mcp-extensions`
 - `local-mcp-publish-verify`
@@ -317,7 +317,7 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 - `local-sf-org-workflows`
 - `local-signal-from-expert`
 - `local-signet`
-- `local-skill-creator`
+- `local-skill-creator` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
 - `local-skill-search`
 - `local-skill-trust`
 - `local-slint`
@@ -434,18 +434,18 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 - `local-writing-skills`
 - `local-wstg-checklist`
 - `local-yew`
-- `love2d-audio`
-- `love2d-basics`
-- `love2d-distribute`
-- `love2d-graphics`
-- `love2d-input`
-- `love2d-physics`
-- `love2d-platforms`
-- `love2d-scaffold`
+- `love2d-audio` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `love2d-basics` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `love2d-distribute` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `love2d-graphics` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `love2d-input` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `love2d-physics` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `love2d-platforms` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `love2d-scaffold` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
 - `luarocks`
-- `mature-avatar-pipeline`
-- `rosenpass-pqc-vpn`
-- `sprite-sheet-animator`
+- `mature-avatar-pipeline` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `rosenpass-pqc-vpn` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `sprite-sheet-animator` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
 
 ## Card layer (folded presentation layer, 2026-12-12)
 
