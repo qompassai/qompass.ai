@@ -653,9 +653,27 @@ mod tests {
 
     #[test]
     fn census_entries_all_carry_cards_and_the_gap_is_named() {
-        // Every census entry is also listed on the card layer;
-        // the listed skills without a census entry are exactly
-        // the five written after the census snapshot ran.
+        // Every census entry is also listed on the card layer.
+        // The listed skills without a census entry are exactly
+        // the eight named below, each for a reason stated in the
+        // Wave 0.5 generation report
+        // (registry/skills-generation-report.md):
+        // - seven were withheld from the census as not
+        //   well-formed: four descriptions over the 1024-char
+        //   limit
+        //   (ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple,
+        //   game-2d-assemble-sprite-sheets,
+        //   game-2d-specify-sprite-sets,
+        //   game-authoring-animate-a-character), one name over
+        //   the 64-char limit
+        //   (ai-mcp-mcp-skill-over-mcp-async-expand-fathom-scoped-monobehaviours),
+        //   and two names outside the Agent Skills charset
+        //   (game-re_extract_il2cpp-monobehaviour-values,
+        //   game-re_recover_password-encrypted-scenario);
+        // - dev-slint-tiger-style-apply-tiger-style was excluded
+        //   from the census snapshot because its frontmatter
+        //   carries no content_label under metadata:.
+        // The card layer still lists all eight.
         for e in SKILL_ENTRIES.iter() {
             assert!(skill_card(e.name).is_some(), "{}", e.name);
         }
@@ -667,11 +685,14 @@ mod tests {
         assert_eq!(
             uncensused,
             [
-                "local-clip-export",
-                "local-lane-action-audit",
-                "local-mcp-server-instructions",
-                "local-mcp-tool-annotations",
-                "local-springs-authoring",
+                "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple",
+                "ai-mcp-mcp-skill-over-mcp-async-expand-fathom-scoped-monobehaviours",
+                "dev-slint-tiger-style-apply-tiger-style",
+                "game-2d-assemble-sprite-sheets",
+                "game-2d-specify-sprite-sets",
+                "game-authoring-animate-a-character",
+                "game-re_extract_il2cpp-monobehaviour-values",
+                "game-re_recover_password-encrypted-scenario",
             ]
         );
     }
