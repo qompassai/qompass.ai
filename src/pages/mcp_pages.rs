@@ -493,7 +493,7 @@ pub const MCP_DETAILS: &[McpDetail] = &[
             tool("meister_lane_check")
         ],
         Some("The served surface, read from the server's catalog table (src/catalog.rs), 2026-11-23."),
-        "The Qompass SFW game maker: authoring and project state for SFW games — \
+        "The Qompass game maker: authoring and project state for Qompass games — \
          projects, cast, canon, scenes, systems, dialogue, levels, playtests, and \
          release preparation — with a live lane gate on the content path.",
     ),

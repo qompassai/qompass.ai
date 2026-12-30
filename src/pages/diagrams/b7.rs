@@ -374,7 +374,7 @@ fn spec(slug: &str) -> Option<Flow> {
             caller_lines: &["authoring calls", "project state reads"],
             server_head: "MEISTER",
             server_lines: &["cast · canon · scenes", "dialogue + systems", "lane gate + preflight"],
-            target_head: "SFW GAME PROJECTS",
+            target_head: "GAME PROJECTS",
             target_lines: &["state of record", "release preparation"],
             badge: "33 TOOLS — WRITES PASS THE LIVE LANE GATE",
             notes: [
@@ -382,7 +382,7 @@ fn spec(slug: &str) -> Option<Flow> {
                 "and preflight stand between an authoring session and a release.",
             ],
             aria: "Diagram: a game author works through meister's 33 tools — projects, cast, canon, scenes, dialogue, and systems — with project state held in meister's store and a live lane gate plus preflight between authoring and release.",
-            caption: "Meister: the SFW game maker — authoring and project state, with a lane gate between writing and release.",
+            caption: "Meister: the game maker — authoring and project state, with a lane gate between writing and release.",
         },
         "ontrack" => Flow {
             title: "STOPS IN \u{2014} AN OPTIMIZED ROUTE OUT",

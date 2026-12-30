@@ -338,7 +338,7 @@ pub const SOLUTIONS: [Solution; 58] = [
     sol("Broadside", "broadside", "https://github.com/qompassai/broadside", W, Class::Mcp, Some("1.0.0"), "This website as a tool — deterministic build, verify, and deploy for qompass.ai: signed JWKS, receipts, and the honeypot."),
     sol("Cartone", "cartone", "https://github.com/qompassai/cartone", W, Class::Mcp, Some("0.1.0"), "Generation broker — a job queue and per-job cost ledger over image, video, and TTS routes."),
     sol("Lupin", "lupin", "https://github.com/qompassai/lupin", W, Class::Mcp, Some("1.1.1"), "Revenue alignment across the Qompass and NTRanch lanes: opportunity ledger, capability matching, and pipeline summary."),
-    sol("Meister", "meister", "https://github.com/qompassai/meister", W, Class::Mcp, Some("0.6.1"), "SFW game maker — authoring and project state for SFW games, with a live lane gate."),
+    sol("Meister", "meister", "https://github.com/qompassai/meister", W, Class::Mcp, Some("0.6.1"), "Game maker — authoring and project state for Qompass games, with a live lane gate."),
     sol("Periscope", "periscope", "https://github.com/qompassai/periscope", W, Class::Mcp, Some("1.1.1"), "Neovim broker — a broker into a live Neovim/Diver config: LSP, formatters, linters, DAP, and MATE shared attention."),
     sol("Phaedrus", "phaedrus", "https://github.com/qompassai/phaedrus", W, Class::Mcp, Some("1.0.0"), "Research feed — literature-watch findings, watchlist, and revenue-candidate drafts."),
     sol("Seahawk", "seahawk", "https://github.com/qompassai/seahawk", W, Class::Mcp, Some("1.0.3"), "Engine- and GUI-general automation broker — Unreal Engine's built-in MCP server and Blender today: token auth, execute-class default-deny through decide(), append-only op log · lab-only."),

@@ -155,9 +155,9 @@ pub const MCP_SERVERS: [McpServer; 36] = [
     ),
     mcp(
         "meister",
-        "SFW game maker — authoring and project state for SFW games",
+        "Game maker — authoring and project state for Qompass games",
         "Published",
-        "MCP Registry ai.qompass/meister 0.6.1 · authoring and project state for SFW games, with a live lane gate · 33 tools in the server's catalog table · rmcp, modern-era only.",
+        "MCP Registry ai.qompass/meister 0.6.1 · authoring and project state for Qompass games, with a live lane gate · 33 tools in the server's catalog table · rmcp, modern-era only.",
         Some("https://github.com/qompassai/meister"),
         Some("https://registry.modelcontextprotocol.io/?q=meister"),
     ),
