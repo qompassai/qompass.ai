@@ -635,10 +635,10 @@ mod tests {
         // in-scope skill in the corpus, generated — the
         // counts are the generator's, checked here so a stale
         // data module fails loudly rather than drifting.
-        assert_eq!(SKILL_CARDS.len(), 627);
-        assert_eq!(SKILL_CARD_EXCLUDED_COUNT, 104);
-        assert_eq!(verified_count(), 78);
-        assert_eq!(SKILL_CARDS.len() - verified_count(), 549);
+        assert_eq!(SKILL_CARDS.len(), 716);
+        assert_eq!(SKILL_CARD_EXCLUDED_COUNT, 105);
+        assert_eq!(verified_count(), 166);
+        assert_eq!(SKILL_CARDS.len() - verified_count(), 550);
         let categorised: usize = SKILL_CATEGORIES.iter().map(|(key, _)| category_count(key)).sum();
         assert_eq!(categorised, SKILL_CARDS.len());
         for (i, c) in SKILL_CARDS.iter().enumerate() {
@@ -658,12 +658,15 @@ mod tests {
         //   card layer's corpus, so they carry a census page
         //   and no card;
         // - every other census entry also carries a card;
-        // - the one listed skill without a census entry is
+        // - the listed skills without a census entry are the
+        //   90 named in the generation report's reconciliation
+        //   (2026-12-30 regeneration): the 89 skills authored
+        //   after the census last reached the corpus homes
+        //   (35 framework-app + 54 language-programme), plus
         //   dev-slint-tiger-style-apply-tiger-style, excluded
         //   from the census snapshot because its frontmatter
-        //   carries no content label under metadata: (named in
-        //   the generation report's exclusions).
-        // The card layer still lists it.
+        //   carries no content label under metadata:.
+        // The card layer still lists all of them.
         const DIVER19: [&str; 19] = [
             "arch-provision",
             "arch-system-update",
@@ -697,10 +700,98 @@ mod tests {
             .filter(|c| skill_entry(c.name).is_none())
             .map(|c| c.name)
             .collect();
-        assert_eq!(
-            uncensused,
-            ["dev-slint-tiger-style-apply-tiger-style"]
-        );
+        assert_eq!(uncensused, [
+                "dev-c-cross-build-apps",
+                "dev-c-fullstack-build-apps",
+                "dev-c-gtk-build-apps",
+                "dev-c-ncurses-build-tui-apps",
+                "dev-c-redteam-attack-code",
+                "dev-c-tdd-drive-development",
+                "dev-c-testing-write-tests",
+                "dev-cpp-android-ndk-build-apps",
+                "dev-cpp-drogon-build-webapps",
+                "dev-cpp-fullstack-build-apps",
+                "dev-cpp-imgui-build-apps",
+                "dev-cpp-qt-build-apps",
+                "dev-cpp-redteam-attack-code",
+                "dev-cpp-tdd-drive-development",
+                "dev-cpp-testing-write-tests",
+                "dev-csharp-aspnetcore-build-webapps",
+                "dev-csharp-avalonia-build-apps",
+                "dev-csharp-blazor-build-webapps",
+                "dev-csharp-fullstack-build-apps",
+                "dev-csharp-maui-build-apps",
+                "dev-csharp-redteam-attack-code",
+                "dev-csharp-tdd-drive-development",
+                "dev-csharp-testing-write-tests",
+                "dev-gdscript-fullstack-build-apps",
+                "dev-gdscript-godot-build-apps",
+                "dev-gdscript-redteam-attack-games",
+                "dev-gdscript-tdd-drive-development",
+                "dev-gdscript-testing-write-tests",
+                "dev-glsl-fullstack-build-apps",
+                "dev-glsl-redteam-attack-shaders",
+                "dev-glsl-tdd-drive-development",
+                "dev-glsl-testing-write-tests",
+                "dev-go-bubbletea-build-tui-apps",
+                "dev-go-fullstack-build-apps",
+                "dev-go-fyne-build-apps",
+                "dev-go-gin-build-webapps",
+                "dev-go-redteam-attack-code",
+                "dev-go-tdd-drive-development",
+                "dev-go-testing-write-tests",
+                "dev-go-wails-build-apps",
+                "dev-lua-fullstack-build-apps",
+                "dev-lua-lapis-build-webapps",
+                "dev-lua-love-build-apps",
+                "dev-lua-redteam-attack-code",
+                "dev-lua-tdd-drive-development",
+                "dev-lua-testing-write-tests",
+                "dev-nix-cross-packaging",
+                "dev-nix-fullstack-build-apps",
+                "dev-nix-redteam-attack-code",
+                "dev-nix-tdd-drive-development",
+                "dev-nix-testing-write-tests",
+                "dev-powershell-fullstack-build-apps",
+                "dev-powershell-redteam-attack-code",
+                "dev-powershell-tdd-drive-development",
+                "dev-powershell-testing-write-tests",
+                "dev-powershell-winforms-build-apps",
+                "dev-python-django-build-webapps",
+                "dev-python-fastapi-build-webapps",
+                "dev-python-fullstack-build-apps",
+                "dev-python-mobile-build-apps",
+                "dev-python-pyside-build-apps",
+                "dev-python-redteam-attack-code",
+                "dev-python-tdd-drive-development",
+                "dev-python-testing-write-tests",
+                "dev-python-textual-build-tui-apps",
+                "dev-rust-dioxus-build-apps",
+                "dev-rust-egui-build-apps",
+                "dev-rust-fullstack-build-apps",
+                "dev-rust-leptos-build-webapps",
+                "dev-rust-ratatui-build-tui-apps",
+                "dev-rust-redteam-attack-code",
+                "dev-rust-tauri-build-apps",
+                "dev-slint-tiger-style-apply-tiger-style",
+                "dev-sql-fullstack-build-apps",
+                "dev-sql-redteam-attack-data",
+                "dev-sql-tdd-drive-development",
+                "dev-sql-testing-write-tests",
+                "dev-typescript-capacitor-build-apps",
+                "dev-typescript-electron-build-apps",
+                "dev-typescript-fullstack-build-apps",
+                "dev-typescript-ink-build-tui-apps",
+                "dev-typescript-nextjs-build-webapps",
+                "dev-typescript-react-native-build-apps",
+                "dev-typescript-redteam-attack-code",
+                "dev-typescript-tdd-drive-development",
+                "dev-typescript-testing-write-tests",
+                "dev-wgsl-fullstack-build-apps",
+                "dev-wgsl-redteam-attack-shaders",
+                "dev-wgsl-tdd-drive-development",
+                "dev-wgsl-testing-write-tests",
+            ]);
     }
 
 }
