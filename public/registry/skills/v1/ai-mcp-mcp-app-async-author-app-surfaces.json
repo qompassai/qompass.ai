@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-app-async-author-app-surfaces",
     "dir_name": "ai-mcp-mcp-app-async-author-app-surfaces",
     "home": "custom-skills",
     "description": "Author MCP Apps surfaces (the io.modelcontextprotocol/ui extension, SEP-1865) on estate MCP servers, following the gunsmith pilot pattern of record: advertise the extension with mimeTypes [\"text/html;profile=mcp-app\"], enable resources, serve ONE ui:// surface per server rendered at read time from live data, link it from the backing tool's _meta.ui.resourceUri, keep the tool's text result byte-identical with or without the extension (structural degradation), CSP with no external origins and no host permissions, the modern-era guard fix for resources methods, and the two-session protocol proof as the acceptance gate. Reconciled 2026-12-09 against the primary sources (ext-apps Stable specification 2026-01-26 and the eleven sibling MCP repositories); see references/primary-sources.md. Use when adding, reviewing, or ruling fit for an Apps surface on any fleet MCP server, or when running a Phase-2 rollout lane. Trigger keywords: MCP Apps, SEP-1865, io.modelcontextprotocol/ui, ui://, mcp-app, census dashboard.",
-    "version": "a6a2ecd8e808",
-    "content_sha256": "a6a2ecd8e808f2b763361f5bd39a4f7c4ada873125d0f0cb8eec76b0b8301386",
+    "version": "f07f07ecf4be",
+    "content_sha256": "f07f07ecf4be1ed4bc6675af5016e1fae26ce6acc95a751abb3a5a45b457416e",
     "token_cost": {
-      "body": 5965,
+      "body": 6275,
       "references": 7575,
-      "total": 13540
+      "total": 13850
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "qompassai",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "a6a2ecd8e808f2b763361f5bd39a4f7c4ada873125d0f0cb8eec76b0b8301386",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "f07f07ecf4be1ed4bc6675af5016e1fae26ce6acc95a751abb3a5a45b457416e",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-async-govern-extensions",
     "dir_name": "ai-mcp-mcp-skill-async-govern-extensions",
     "home": "custom-skills",
     "description": "The umbrella discipline for the MCP extension domains that do not stand alone as skills: Server Cards (SEP-2127, experimental), Events in poll mode, the ext-auth shapes (Enterprise-Managed Authorization, OAuth Client Credentials/JWT assertion, Stable 2026-07-28; experimental DPoP, Workload Identity Federation), MCPB packaging (.mcpb zip + manifest.json, server.type \"binary\"), and experimental vocabulary notes (trust/action annotations converging with verification.tool_classes, interceptors SEP-2624, variants SEP-2053). Carries the family standing rule (adoption additive; conversion only after a recorded trial-and-compare) and the family map: ai-mcp-mcp-app-async-author-app-surfaces, ai-mcp-mcp-task-async-author-task-surfaces and ai-mcp-mcp-skill-async-serve-skills. Use when a lane meets one of these domains or rules whether a domain graduates to its own skill. Trigger keywords: MCP extensions, Server Card, SEP-2127, MCPB, ext-auth, tool annotations, interceptors, variants, events poll mode.",
-    "version": "c5db722b1fbb",
-    "content_sha256": "c5db722b1fbb91464ad05bda3ea26fa5f36fedcefd5586d78ac64d4c96e534bc",
+    "version": "5a9c7be409bc",
+    "content_sha256": "5a9c7be409bceff73535a4bd4610d3b20b133aa38adf0200f2b3ae82aa554111",
     "token_cost": {
-      "body": 2604,
+      "body": 2940,
       "references": 4430,
-      "total": 7034
+      "total": 7370
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "qompassai",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "c5db722b1fbb91464ad05bda3ea26fa5f36fedcefd5586d78ac64d4c96e534bc",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "5a9c7be409bceff73535a4bd4610d3b20b133aa38adf0200f2b3ae82aa554111",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-carve-fathom-fmod-banks",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-carve-fathom-fmod-banks",
     "home": "custom-skills",
     "description": "Get from an FMOD Studio .bank file (a RIFF/FEV wrapper) to a censused FSB5 payload: derive the FSB5 offset per bank by locating the FSB5 magic inside the wrapper — never assume an offset — carve byte-exact to the bank end, prove the carve by hash-identity against any independent carve of record, then run fathom's FSB5 header census over the carved payload (vorbis subsound names, durations, rates), and hold the honest HELD posture when no decoder exists on the box. Use when a title's audio ships as .bank files and `census_fsb5_container` refuses the wrapper at offset 0, when a closure census must account for bank-resident audio, or when a prior lane's carve must be re-verified against a new holding. The raw-FSB5 census/decode/extract tools themselves are the sibling game-audio skill. Trigger keywords: FMOD bank, .bank, RIFF FEV wrapper, FSB5 carve, census_fsb5_container refusal, bank-resident audio, vgmstream absent, audio HELD.",
-    "version": "171b4f1f01f2",
-    "content_sha256": "171b4f1f01f26646d866be54940af83aa1ae77b2257183afa144541c5023222e",
+    "version": "1f2d659449f8",
+    "content_sha256": "1f2d659449f836a63e41337b76f61239cf2273e4c3c4c4acce27fd76622229f5",
     "token_cost": {
-      "body": 1232,
+      "body": 1596,
       "references": 497,
-      "total": 1729
+      "total": 2093
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "pixel-art-re-20261220 (Succubus Successor Leg A); first proven RECORD #250 lane, 2026-12-06",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "171b4f1f01f26646d866be54940af83aa1ae77b2257183afa144541c5023222e",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "1f2d659449f836a63e41337b76f61239cf2273e4c3c4c4acce27fd76622229f5",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-ghidra-functions",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-ghidra-functions",
     "home": "custom-skills",
     "description": "Read functions in a Ghidra program: the inventory, per-function summary, signature, variables, labels, p-code, jump targets, xrefs, call graphs, instruction-byte hashes, diff and similarity. Covers 16 fathom tools (full section each): `analyze_function`, `diff_functions`, `find_similar_functions`, `get_bulk_function_hashes`, `get_bulk_xrefs`, `get_entry_points`, `get_function_call_graph`, `get_function_hash`, `get_function_jump_targets`, `get_function_labels`, `get_function_pcode`, `get_function_signature`, `get_function_variables`, `get_function_xrefs`, `get_full_call_graph`, `list_functions`. Use when a program's functions must be inventoried, one function understood (signature, variables, p-code, references), call relationships mapped, or functions identified, diffed, or matched across programs by instruction-byte hashes. Trigger keywords: fathom ghidra functions, list_functions, analyze_function, get_function_hash, p-code, call graph, diff_functions, find_similar_functions, entry points.",
-    "version": "4a942c7e8fad",
-    "content_sha256": "4a942c7e8fad1ca4a4863bdab93295e84e6fd1429e2598cf6e3f55ba3c6fa8fb",
+    "version": "2cc7451a1877",
+    "content_sha256": "2cc7451a18775b00d247df26097e6663b5b89b8fe200f79fb86da372967668da",
     "token_cost": {
-      "body": 1636,
+      "body": 1974,
       "references": 13076,
-      "total": 14712
+      "total": 15050
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "fathom-skill-layer",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "4a942c7e8fad1ca4a4863bdab93295e84e6fd1429e2598cf6e3f55ba3c6fa8fb",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "2cc7451a18775b00d247df26097e6663b5b89b8fe200f79fb86da372967668da",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

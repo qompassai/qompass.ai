@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-packed-metadata",
     "home": "custom-skills",
     "description": "Decode packed IL2CPP metadata of the miHoYo packing class (MHY-headed global-metadata.dat + startup-metadata.dat) with fathom's decode_packed_il2cpp_metadata tool: descriptor location by signature and self-validation, descriptor-derived tables, per-record-class transforms, loud-failure identities, decoded.json + manifest.json outputs. Proven on one instance (the ZZZ build decoded by the M5 static-RE lane). Use when a lane faces an MHY-packed IL2CPP title's metadata, needs its image/method tables or token-to-name resolution, or is checking whether a new build still matches the packing class. Trigger keywords: packed IL2CPP, MHY metadata, global-metadata.dat, startup-metadata.dat, decode_packed_il2cpp_metadata, packed metadata descriptor.",
-    "version": "b9f460e8f005",
-    "content_sha256": "b9f460e8f005e54c4e2c1aa32f821b4b8d99f2eaa0b9ca4b19d7e433524dea6d",
+    "version": "c2b88b6016b0",
+    "content_sha256": "c2b88b6016b0e66217a49199b9e92cadcc3bbbf6b456e0c1337664316abfd2c0",
     "token_cost": {
-      "body": 2116,
+      "body": 2472,
       "references": 292,
-      "total": 2408
+      "total": 2764
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "fathom-packed-decoder-20261217",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "b9f460e8f005e54c4e2c1aa32f821b4b8d99f2eaa0b9ca4b19d7e433524dea6d",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "c2b88b6016b0e66217a49199b9e92cadcc3bbbf6b456e0c1337664316abfd2c0",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

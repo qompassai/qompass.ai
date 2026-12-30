@@ -1,0 +1,44 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-30T00:52:13Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple",
+    "home": "custom-skills",
+    "description": "Census Apple-format targets with fathom's apple pack — Mach-O slices and load commands with ObjC/Swift inventories, XML and binary plists, NSKeyedArchiver object graphs — under fail-closed decoders returning partial ok=false findings instead of fabricating structure, and demangle Swift symbol lists per symbol (demangled / unchanged / invalid-with-reason). Covers 2 fathom tools, a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_apple_target`, `demangle_swift_symbols`. Use when an Apple artefact (Mach-O binary, plist, NSKeyedArchiver archive, NIB, asset catalog) must be censused before deeper work, or mangled Swift symbols — from a binary, a crash log, or a census — must become readable declarations with per-symbol honesty. Trigger keywords: census_apple_target, demangle_swift_symbols, Mach-O census, plist projection, NSKeyedArchiver, keyed archive, Swift demangle, $s symbols, _Tt symbols, apple_census summary view.",
+    "version": "6472bcf94c06",
+    "content_sha256": "6472bcf94c06ac8e019efaa17fdcd82a2d4de425494119ba42a2e86c3958b5a8",
+    "token_cost": {
+      "body": 3167,
+      "references": 1221,
+      "total": 4388
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "fathom-skill-layer",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "8e2f675bfb25087b679fdeb6cf3aa04eb48bbdb6d35c6b1a5f2f189383cd73fc",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "6472bcf94c06ac8e019efaa17fdcd82a2d4de425494119ba42a2e86c3958b5a8",
+        "snapshot_date": "2026-12-30T00:52:13Z"
+      }
+    ]
+  }
+}

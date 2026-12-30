@@ -1,15 +1,15 @@
 # Skills Registry — generation report
 
-- Snapshot: `sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7`
-- Generated at: 2026-12-29T05:33:54Z
+- Snapshot: `sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f`
+- Generated at: 2026-12-30T00:52:13Z
 - Census tool: gunsmith 0.16.0 (gunsmith census export, `gunsmith-census-export/1`)
-- Census export sha256: `883b2b486cf155b4b457ccf5d3d51a23de5b59a43841a80ab987ee5c70dc4f7a`
-- Census export generated at: 2026-12-29T05:33:24Z
+- Census export sha256: `3ef39f3803c7d390644ef11eabded30447777c362c701ead064f567a34b1f22b`
+- Census export generated at: 2026-12-30T00:50:42Z
 - Adapter: build-skill-snapshot-from-export.py 1 — trees staged from primo (the census host), at the paths the census names; verbatim assertions held per skill (name, description byte length, issue lists).
-- Entries published: 638
+- Entries published: 645
 - Directories excluded by the SFW scope filter: 105
-- Entries withheld (not well-formed): 7
-- Prior entries removed by naming: 293
+- Entries withheld (not well-formed): 0
+- Prior entries removed by naming: 3
 
 ## Method
 
@@ -31,7 +31,7 @@ by this generator and named below (DESIGN §4.2).
 
 ## Supersession
 
-This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47` (generated 2026-12-14T03:23:07Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b8373826f3b265252a47; this snapshot: gunsmith census export sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7). 293 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
+This snapshot supersedes `sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7` (generated 2026-12-29T05:33:54Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7; this snapshot: gunsmith census export sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f). 3 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
 
 ## Exclusions (named, per DESIGN §4.2)
 
@@ -128,10 +128,10 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 - `game-nsfw-voice-build-voice-pipeline` — content_label: nsfw (home: custom-skills)
 - `game-nsfw-voice-stage-nsfw-vocalization` — content_label: nsfw (home: custom-skills)
 - `game-production-remake-a-game` — content_label: nsfw (home: custom-skills)
+- `game-re-credit-held-sfx-ledger-handle` — content_label: nsfw (home: custom-skills)
 - `game-re-gametoml-cure` — content_label: nsfw (home: custom-skills)
 - `game-re-port-mechanism-core` — content_label: nsfw (home: custom-skills)
-- `game-re_credit-held-sfx_ledger-handle` — content_label: nsfw (home: custom-skills)
-- `game-re_vanim-callsite_census` — content_label: nsfw (home: custom-skills)
+- `game-re-vanim-callsite-census` — content_label: nsfw (home: custom-skills)
 - `game-title-build-hands-on` — content_label: nsfw (home: custom-skills)
 - `game-title-build-moondeep` — content_label: nsfw (home: custom-skills)
 - `game-title-build-moondeep-plate-packages` — content_label: nsfw (home: custom-skills)
@@ -143,317 +143,21 @@ This snapshot supersedes `sha256:389a897903f827745f4e2187db7aba5c6991b31fa435b83
 
 ## Entries withheld — not well-formed (named, per DESIGN §4.2)
 
-- `ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple` — description exceeds 1024 chars (1032)
-- `ai-mcp-mcp-skill-over-mcp-async-expand-fathom-scoped-monobehaviours` — name exceeds 64 chars (67)
-- `game-2d-assemble-sprite-sheets` — description exceeds 1024 chars (1270)
-- `game-2d-specify-sprite-sets` — description exceeds 1024 chars (1109)
-- `game-authoring-animate-a-character` — description exceeds 1024 chars (1077)
-- `game-re_extract_il2cpp-monobehaviour-values` — name is not Agent Skills charset: game-re_extract_il2cpp-monobehaviour-values
-- `game-re_recover_password-encrypted-scenario` — name is not Agent Skills charset: game-re_recover_password-encrypted-scenario
+- None.
 
 ## Prior entries removed by naming (per DESIGN §4.2)
 
-- `arch-provision` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `arch-system-update` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `aur-malware-scan` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `hyprland-session` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `local-acp-diver`
-- `local-actix`
-- `local-agent-cards`
-- `local-agent-file-intake`
-- `local-agent-guardrails`
-- `local-agentscript-dev`
-- `local-ai-surface-ux-eval`
-- `local-ambient-life`
-- `local-animate-a-character`
-- `local-art-direction-loop`
-- `local-assetripper-rung`
-- `local-axum`
-- `local-bacchetta`
-- `local-bevy`
-- `local-blender-rigify`
-- `local-bloch`
-- `local-boundary-card`
-- `local-brainstorming`
-- `local-bundle-native-reader`
-- `local-bunker`
-- `local-census-reconcile`
-- `local-character-art-production`
-- `local-chunked-transcription`
-- `local-clap`
-- `local-clip-export`
-- `local-companion-idle-animation`
-- `local-constructed-adapter-toolbench`
-- `local-crates-publish`
-- `local-create-formal-verification-skill`
-- `local-cubism-inochi2d-authoring`
-- `local-design-drift-check`
-- `local-design-lock`
-- `local-desperado`
-- `local-diagnosing-sessions`
-- `local-dimensional-attribution`
-- `local-dioxus`
-- `local-diver-docs`
-- `local-diver-lsp-config`
-- `local-domain-checker`
-- `local-dream-transitions`
-- `local-egui`
-- `local-eigenstyle`
-- `local-embassy`
-- `local-engine-capture-traps`
-- `local-environments`
-- `local-f3d-verdict-render`
-- `local-face-plausibility-gate`
-- `local-face-state-measurement`
-- `local-fathom`
-- `local-fathom-dyn-census`
-- `local-fathom-game-extract`
-- `local-fdroid-publish`
-- `local-firebase-ai-logic-basics`
-- `local-firebase-basics`
-- `local-firebase-firestore`
-- `local-firebase-security-rules-auditor`
-- `local-firestore-rules-creation`
-- `local-flow-agent`
-- `local-frame-exact-capture`
-- `local-frontend-design` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `local-fyrox`
-- `local-game-feel-juice`
-- `local-game-intake`
-- `local-game-lessons-harvest`
-- `local-gate-stack-conformance`
-- `local-gguf-radar`
-- `local-git-wip-guard`
-- `local-glass`
-- `local-groom-cloth-first`
-- `local-gumroad-census-tools`
-- `local-headhack-modelled-heads`
-- `local-hotel-tales-grammar`
-- `local-hyperfine-bench`
-- `local-iced`
-- `local-il2cpp-native-rung`
-- `local-img-video-mesh-pipeline`
-- `local-img2video-pipeline`
-- `local-improve-ui-motion`
-- `local-internal-comms` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `local-iostore-rung`
-- `local-job-guards`
-- `local-kenney-sourcing`
-- `local-kinetic-ui`
-- `local-lane-action-audit`
-- `local-lane-record-gate`
-- `local-leptos`
-- `local-level-construction`
-- `local-light-show-publish`
-- `local-live-measurement-gate`
-- `local-loco`
-- `local-lumen`
-- `local-lumen-sfw-pipes`
-- `local-lumen-sprite-to-3d`
-- `local-lupin-phaedrus`
-- `local-macroquad`
-- `local-manga-pages`
-- `local-mate-ladder`
-- `local-mcp-apps`
-- `local-mcp-builder` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `local-mcp-contract-testing`
-- `local-mcp-extensions`
-- `local-mcp-publish-verify`
-- `local-mcp-server-instructions`
-- `local-mcp-skills`
-- `local-mcp-tasks`
-- `local-mcp-tool-annotations`
-- `local-md-table-format`
-- `local-media-qa-gate`
-- `local-meister`
-- `local-memory-curation`
-- `local-mesh-trial-repair-qa`
-- `local-midi-generation`
-- `local-model-gate`
-- `local-model-route-ladder`
-- `local-moonwalk-debug`
-- `local-muse-linkedin-learning`
-- `local-mvmz-decrypt-rung`
-- `local-nanolize-run`
-- `local-ontrack-publish`
-- `local-opentoonz-host`
-- `local-openverse-sourcing`
-- `local-owner-voice`
-- `local-p3-production`
-- `local-periscope`
-- `local-phlow-patterns`
-- `local-poem`
-- `local-polyhaven-sourcing`
-- `local-pose-grid-builder`
-- `local-pratique`
-- `local-primo-dispatch`
-- `local-public-apis-leads`
-- `local-qonfig`
-- `local-qxet`
-- `local-ratatui`
-- `local-readme-media-refresh`
-- `local-readonly-db-role`
-- `local-receiving-code-review`
-- `local-relm4`
-- `local-repo-standard`
-- `local-review-ui-motion`
-- `local-rocket`
-- `local-rose`
-- `local-rose-nvim`
-- `local-rotoscope-route`
-- `local-router-fingerprint`
-- `local-rtic`
-- `local-salvo`
-- `local-sam3rs`
-- `local-scan-wrap`
-- `local-screen-contract`
-- `local-sculpt-first`
-- `local-seahawk`
-- `local-section-tour-animation`
-- `local-semantic-search`
-- `local-serve-preflight`
-- `local-sf-code-analyzer`
-- `local-sf-mcp`
-- `local-sf-org-workflows`
-- `local-signal-from-expert`
-- `local-signet`
-- `local-skill-creator` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `local-skill-search`
-- `local-skill-trust`
-- `local-slint`
-- `local-slipway`
-- `local-source-mdl-rung`
-- `local-spina`
-- `local-spring-gesture-physics`
-- `local-springs-authoring`
-- `local-sprite-acting`
-- `local-strict-clippy-burndown`
-- `local-studio-brainstorm`
-- `local-studio-create-epics`
-- `local-studio-create-stories`
-- `local-studio-design-system`
-- `local-studio-dev-story`
-- `local-studio-gate-check`
-- `local-studio-playtest-report`
-- `local-studio-start`
-- `local-studio-story-done`
-- `local-style-recipes`
-- `local-sycamore`
-- `local-tackle`
-- `local-tauri`
-- `local-teach`
-- `local-theodolite`
-- `local-tiger-style-apex`
-- `local-tiger-style-aseprite`
-- `local-tiger-style-astro`
-- `local-tiger-style-awk`
-- `local-tiger-style-bash`
-- `local-tiger-style-blender`
-- `local-tiger-style-c`
-- `local-tiger-style-cmake`
-- `local-tiger-style-cpp`
-- `local-tiger-style-csharp`
-- `local-tiger-style-css`
-- `local-tiger-style-cuda`
-- `local-tiger-style-d`
-- `local-tiger-style-dockerfile`
-- `local-tiger-style-elixir`
-- `local-tiger-style-ffmpeg`
-- `local-tiger-style-fish`
-- `local-tiger-style-gdscript`
-- `local-tiger-style-glsl`
-- `local-tiger-style-go`
-- `local-tiger-style-godot`
-- `local-tiger-style-graphql`
-- `local-tiger-style-groovy`
-- `local-tiger-style-hcl`
-- `local-tiger-style-hlsl`
-- `local-tiger-style-html`
-- `local-tiger-style-java`
-- `local-tiger-style-json`
-- `local-tiger-style-julia`
-- `local-tiger-style-just`
-- `local-tiger-style-kotlin`
-- `local-tiger-style-lua`
-- `local-tiger-style-maintenance`
-- `local-tiger-style-mcp`
-- `local-tiger-style-mdx`
-- `local-tiger-style-mojo`
-- `local-tiger-style-nginx`
-- `local-tiger-style-nix`
-- `local-tiger-style-odin`
-- `local-tiger-style-opengl`
-- `local-tiger-style-php`
-- `local-tiger-style-powershell`
-- `local-tiger-style-proto`
-- `local-tiger-style-python`
-- `local-tiger-style-r`
-- `local-tiger-style-rego`
-- `local-tiger-style-ron`
-- `local-tiger-style-ruby`
-- `local-tiger-style-rust`
-- `local-tiger-style-scala`
-- `local-tiger-style-slang`
-- `local-tiger-style-slint`
-- `local-tiger-style-soql`
-- `local-tiger-style-spirv`
-- `local-tiger-style-sql`
-- `local-tiger-style-starlark`
-- `local-tiger-style-swift`
-- `local-tiger-style-systemd`
-- `local-tiger-style-terraform`
-- `local-tiger-style-toml`
-- `local-tiger-style-triton`
-- `local-tiger-style-typescript`
-- `local-tiger-style-typst`
-- `local-tiger-style-unity`
-- `local-tiger-style-unreal`
-- `local-tiger-style-verse`
-- `local-tiger-style-vim`
-- `local-tiger-style-vimdoc`
-- `local-tiger-style-visualforce`
-- `local-tiger-style-voxel`
-- `local-tiger-style-vulkan`
-- `local-tiger-style-wgsl`
-- `local-tiger-style-yaml`
-- `local-tiger-style-zig`
-- `local-twilight`
-- `local-uniffi`
-- `local-usability-audit`
-- `local-verify-current-state`
-- `local-versemend`
-- `local-video-census`
-- `local-video-corpus-acquisition`
-- `local-video-reference-performance-transfer`
-- `local-vongola`
-- `local-wannier`
-- `local-warp`
-- `local-weighted-mesh-puppet`
-- `local-wgsl-bevy-shader`
-- `local-writing-plans`
-- `local-writing-skills`
-- `local-wstg-checklist`
-- `local-yew`
-- `love2d-audio` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `love2d-basics` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `love2d-distribute` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `love2d-graphics` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `love2d-input` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `love2d-physics` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `love2d-platforms` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `love2d-scaffold` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `luarocks`
-- `mature-avatar-pipeline` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `rosenpass-pqc-vpn` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
-- `sprite-sheet-animator` — re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (Diver-19 re-registration, batch-1 morning item 8; see snapshot derivation reregister19_additions)
+- `ai-mcp-mcp-skill-over-mcp-async-expand-fathom-scoped-monobehaviours`
+- `game-re_extract_il2cpp-monobehaviour-values`
+- `game-re_recover_password-encrypted-scenario`
 
 ## Card layer (folded presentation layer, 2026-12-12)
 
 Population: the live skill corpus (731 skill directories with a SKILL.md). Listing rule: a skill is listed iff its SKILL.md frontmatter carries `content_label: sfw` under `metadata:` — 627 listed, 104 excluded (77 nsfw, 27 nsfw-pure, 0 unlabelled, 0 other). Card fields are derived mechanically from each skill's own SKILL.md (frontmatter + named body sections) — never hand-written per skill; a field whose source section does not exist falls back to a plain "not recorded" sentence.
 
-Eval coverage: the gunsmith `skill_verify` verdicts of the skill-validation observe run of 2026-12-28 — 96 of 627 listed skills carry a verdict; the other 531 print "no eval recorded". Verdicts are carried verbatim, including a malformed verdict where the run recorded one.
+Eval coverage: the gunsmith `skill_verify` verdicts of the skill-validation observe run of 2026-12-29 — 78 of 627 listed skills carry a verdict; the other 549 print "no eval recorded". Verdicts are carried verbatim, including a malformed verdict where the run recorded one.
 
-Categories: Language & Style Guides 70, Animation & Motion 76, Characters, Rigging & 3D 45, Game Production 74, MCP & Agent Tooling 118, Reverse Engineering & Extraction 96, Media, Audio & Video 18, Design & UX 33, Verification & Gates 29, Engineering & Infrastructure 27, Research & Knowledge 41.
+Categories: Animation & Motion 76, Characters, Rigging & 3D 45, Game Production 74, MCP & Agent Tooling 119, Reverse Engineering & Extraction 95, Media, Audio & Video 18, Design & UX 33, Verification & Gates 29, Engineering & Infrastructure 27, Research & Knowledge 41.
 
 ## Card-layer exclusions (named)
 
@@ -549,10 +253,10 @@ Categories: Language & Style Guides 70, Animation & Motion 76, Characters, Riggi
 - `game-nsfw-voice-build-voice-pipeline` — metadata.content_label class: nsfw (dir: game-nsfw-voice-build-voice-pipeline)
 - `game-nsfw-voice-stage-nsfw-vocalization` — metadata.content_label class: nsfw (dir: game-nsfw-voice-stage-nsfw-vocalization)
 - `game-production-remake-a-game` — metadata.content_label class: nsfw (dir: game-production-remake-a-game)
+- `game-re-credit-held-sfx-ledger-handle` — metadata.content_label class: nsfw (dir: game-re-credit-held-sfx-ledger-handle)
 - `game-re-gametoml-cure` — metadata.content_label class: nsfw (dir: game-re-gametoml-cure)
 - `game-re-port-mechanism-core` — metadata.content_label class: nsfw (dir: game-re-port-mechanism-core)
-- `game-re_credit-held-sfx_ledger-handle` — metadata.content_label class: nsfw (dir: game-re_credit-held-sfx_ledger-handle)
-- `game-re_vanim-callsite_census` — metadata.content_label class: nsfw (dir: game-re_vanim-callsite_census)
+- `game-re-vanim-callsite-census` — metadata.content_label class: nsfw (dir: game-re-vanim-callsite-census)
 - `game-title-build-hands-on` — metadata.content_label class: nsfw (dir: game-title-build-hands-on)
 - `game-title-build-moondeep` — metadata.content_label class: nsfw (dir: game-title-build-moondeep)
 - `game-title-build-moondeep-plate-packages` — metadata.content_label class: nsfw (dir: game-title-build-moondeep-plate-packages)

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-diagnose-surface-defects",
     "home": "custom-skills",
     "description": "Diagnose surface defects on lumen characters by cause before any corrective work: read the fit instrument's both-direction statistics, its density caveat, and section readings, classify the defect shape (outlier, systematic offset, sparse-sampling artefact, section miss), and only then correct at the cause. Use when a character surface looks wrong, a fit report disagrees with an impression, or a fix is about to be applied to an unmeasured defect. Trigger keywords: diagnose surface defect, lumen-fit refgap, GapReport, density caveat, cause before brush, section measurement.",
-    "version": "a68651adb40a",
-    "content_sha256": "a68651adb40a52baab2147b364eba1b67990a9caf18bc31d91316ec522e50d39",
+    "version": "b4a28899ba61",
+    "content_sha256": "b4a28899ba61fca6063ff99ec3e63f3e4dbd92cf61d465964f900b1ded8a57d8",
     "token_cost": {
-      "body": 643,
+      "body": 1067,
       "references": 329,
-      "total": 972
+      "total": 1396
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "a68651adb40a52baab2147b364eba1b67990a9caf18bc31d91316ec522e50d39",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "b4a28899ba61fca6063ff99ec3e63f3e4dbd92cf61d465964f900b1ded8a57d8",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

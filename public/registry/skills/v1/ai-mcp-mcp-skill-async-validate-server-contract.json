@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-async-validate-server-contract",
     "dir_name": "ai-mcp-mcp-skill-async-validate-server-contract",
     "home": "custom-skills",
     "description": "Validate an MCP server's tool surface as a contract: probe the live server, diff its tools/list against the declared surface (server.json, registry record, census entry), check declared-vs-detected access, and grade the release on a stated basis. Use when a server is built, released, published, or suspected of drift; when the conformance census is updated; or when a downstream failure smells like a schema problem. Do NOT use for general code review or for probing third-party servers we do not operate.",
-    "version": "5381b53021fb",
-    "content_sha256": "5381b53021fb92eb328f37e8c187b1a657fd1927e3cd790e06a17e08b9989874",
+    "version": "bed529dd66f1",
+    "content_sha256": "bed529dd66f170d2f57b6b370408e7e32a11ee29e691b24088d3665971c09017",
     "token_cost": {
-      "body": 1215,
+      "body": 1619,
       "references": 722,
-      "total": 1937
+      "total": 2341
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "5381b53021fb92eb328f37e8c187b1a657fd1927e3cd790e06a17e08b9989874",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "bed529dd66f170d2f57b6b370408e7e32a11ee29e691b24088d3665971c09017",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

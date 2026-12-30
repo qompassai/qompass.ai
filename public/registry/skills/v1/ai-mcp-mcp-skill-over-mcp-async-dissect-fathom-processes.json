@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-processes",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-processes",
     "home": "custom-skills",
     "description": "Work a seat target at the process level with fathom: run allowlisted programs confined with captured output and hashes, dissect live structures into typed layouts (one window, or many instances compared), and dry-run then apply symmetric fathom-patch-script/1 patch scripts. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `capture_process`, `dissect_compare`, `dissect_structure`, `patch_apply`, `patch_check`. Use when an allowlisted helper program must be run confined with its output captured as evidence, a live structure's typed layout must be recovered or instances compared to isolate a changed field, or a patch script must be checked and then applied or reverted against a seat target. Trigger keywords: capture_process, dissect_compare, dissect_structure, patch_apply, patch_check, fathom-patch-script/1, structure dissection, patch script, allow_programs.",
-    "version": "c56ab48eaa8a",
-    "content_sha256": "c56ab48eaa8a327d3f9a9f811fe7c3afa4535f4390b96c1b35c9d60feaef6a18",
+    "version": "21b67b8a8339",
+    "content_sha256": "21b67b8a8339ec4dc235b5dc50c3724510cb12274c03e87d9d785ad50b521803",
     "token_cost": {
-      "body": 5705,
+      "body": 6065,
       "references": 2273,
-      "total": 7978
+      "total": 8338
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "fathom-skill-layer",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "c56ab48eaa8a327d3f9a9f811fe7c3afa4535f4390b96c1b35c9d60feaef6a18",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "21b67b8a8339ec4dc235b5dc50c3724510cb12274c03e87d9d785ad50b521803",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

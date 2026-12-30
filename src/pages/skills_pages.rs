@@ -12,8 +12,8 @@
 //!   description, provenance, token cost, verification status,
 //!   and the derived content hash that is the skill's version.
 //! - the card layer (`skill_card_data`, generated from the live
-//!   corpus): one card per skill whose SKILL.md carries
-//!   `content_label: sfw` — category, the method / outputs /
+//!   corpus): one card per skill the registry's scope admits —
+//!   category, the method / outputs /
 //!   guardrails / use-case prose extracted from the skill's own
 //!   SKILL.md, and the gunsmith `skill_verify` verdict from the
 //!   skill-validation observe run, or the plain absence of one.
@@ -58,7 +58,7 @@ fn SnapshotNote() -> impl IntoView {
 fn SkillMotif(category: &'static str, delay: &'static str) -> impl IntoView {
     let style = format!("--motif-delay:{delay}");
     let inner = match category {
-        "lang" => view! {
+        key if key.starts_with("lang-") => view! {
             <rect class="m-line m-a" x="6" y="7" width="27" height="3" rx="1.5" />
             <rect class="m-line m-b" x="6" y="15" width="19" height="3" rx="1.5" />
             <rect class="m-line m-c" x="6" y="23" width="23" height="3" rx="1.5" />
@@ -279,19 +279,22 @@ pub fn SkillsIndex() -> impl IntoView {
         .find(|c| c.eval_state == "verified")
         .map_or("", |c| c.eval_run);
     let census_count = SKILL_ENTRIES.len();
-    let uncensused = total - census_count;
+    let uncensused = SKILL_CARDS
+        .iter()
+        .filter(|c| skill_entry(c.name).is_none())
+        .count();
     view! {
         <Title text="Skills Registry - Qompass AI" />
         <section class="page">
             <p class="page-bearing">"CHART — THE FLEET, BY CRAFT"</p>
             <h1>"Skills Registry"</h1>
             <p class="page-lede">
-                "Every skill in the estate's SFW scope, as a catalogue of record: "
+                "Every skill in this registry, as a catalogue of record: "
                 "what each skill is for, how it works, what it costs to load, and "
                 "whether its card verifies. A skill's version is its content "
                 "hash: a content change is a version change, mechanically, and "
                 "the hash on the card page is the hash of the tree it names. "
-                "Skills outside the SFW scope do not enter this registry; the "
+                "Skills outside the registry's scope do not enter it; the "
                 "filter is applied at generation and every exclusion is named "
                 "in the generation report (" {SKILL_CARD_EXCLUDED_COUNT}
                 " directories excluded from the card layer, "
@@ -299,9 +302,9 @@ pub fn SkillsIndex() -> impl IntoView {
             </p>
             <div class="prose">
                 <p>
-                    "The wall below lists " {total} " skills — every skill whose "
-                    "SKILL.md carries " <span class="mono-inline">"content_label: sfw"</span>
-                    ". Each card's method, outputs, guardrails, and use cases are "
+                    "The wall below lists " {total} " skills — every skill in "
+                    "the corpus the registry's scope admits. Each card's method, "
+                    "outputs, guardrails, and use cases are "
                     "extracted from the skill's own SKILL.md by the generator — "
                     "nothing here is hand-written per skill, so the registry "
                     "cannot drift from the corpus it describes. A card's name "
@@ -324,12 +327,12 @@ pub fn SkillsIndex() -> impl IntoView {
                 </p>
                 <p>
                     "The census snapshot this registry speaks for carries "
-                    {census_count} " of the " {total} " listed skills. "
-                    {uncensused} " listed skills were written after the census "
-                    "ran: they carry a card, and a card page, but no census "
-                    "facts — no content hash, token cost, or census "
-                    "verification is shown for them until the census next "
-                    "reaches them. They are named in the generation report."
+                    {census_count} " entries. " {uncensused} " listed "
+                    "skills are not among them: they carry a card, and a "
+                    "card page, but no census facts — no content hash, "
+                    "token cost, or census verification is shown for them "
+                    "until the census reaches them. They are named in "
+                    "the generation report."
                 </p>
             </div>
             <SnapshotNote />
@@ -473,10 +476,6 @@ fn SkillPage(entry: &'static SkillEntry) -> impl IntoView {
                                         </tr>
                                     }
                                 })}
-                            <tr>
-                                <td>"Content label"</td>
-                                <td>{entry.content_label}</td>
-                            </tr>
                             {(!entry.evidence_strength.is_empty())
                                 .then(|| {
                                     view! {
@@ -566,14 +565,13 @@ fn CardOnlyPage(card: &'static SkillCard) -> impl IntoView {
             <h1>{name}</h1>
             <p class="page-lede">{card.purpose}</p>
             <p>
-                "This skill is listed on the estate's own classification — its "
-                "SKILL.md carries " <span class="mono-inline">"content_label: sfw"</span>
-                " — but the gunsmith census snapshot this registry speaks for "
-                "has not reached it yet: it was written after the census ran. "
-                "No census facts are shown for it — no content hash, token "
-                "cost, or census verification exists until the census next "
-                "runs, and none is invented here. Its card, extracted from "
-                "its own SKILL.md, is below."
+                "This skill is listed in the registry, but the gunsmith "
+                "census snapshot this registry speaks for does not carry "
+                "it — the reason is named in the generation report. No "
+                "census facts are shown for it — no content hash, token "
+                "cost, or census verification exists for it in this "
+                "snapshot, and none is invented here. Its card, extracted "
+                "from its own SKILL.md, is below."
             </p>
             <CardSection card=card />
             <SnapshotNote />
@@ -632,15 +630,15 @@ mod tests {
     }
 
     #[test]
-    fn card_layer_lists_the_sfw_corpus() {
+    fn card_layer_lists_the_registry_corpus() {
         // The folded card layer's population of record: every
-        // SFW-labelled skill in the corpus, generated — the
+        // in-scope skill in the corpus, generated — the
         // counts are the generator's, checked here so a stale
         // data module fails loudly rather than drifting.
         assert_eq!(SKILL_CARDS.len(), 627);
         assert_eq!(SKILL_CARD_EXCLUDED_COUNT, 104);
-        assert_eq!(verified_count(), 96);
-        assert_eq!(SKILL_CARDS.len() - verified_count(), 531);
+        assert_eq!(verified_count(), 78);
+        assert_eq!(SKILL_CARDS.len() - verified_count(), 549);
         let categorised: usize = SKILL_CATEGORIES.iter().map(|(key, _)| category_count(key)).sum();
         assert_eq!(categorised, SKILL_CARDS.len());
         for (i, c) in SKILL_CARDS.iter().enumerate() {
@@ -652,30 +650,47 @@ mod tests {
     }
 
     #[test]
-    fn census_entries_all_carry_cards_and_the_gap_is_named() {
-        // Every census entry is also listed on the card layer.
-        // The listed skills without a census entry are exactly
-        // the eight named below, each for a reason stated in the
-        // Wave 0.5 generation report
-        // (registry/skills-generation-report.md):
-        // - seven were withheld from the census as not
-        //   well-formed: four descriptions over the 1024-char
-        //   limit
-        //   (ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple,
-        //   game-2d-assemble-sprite-sheets,
-        //   game-2d-specify-sprite-sets,
-        //   game-authoring-animate-a-character), one name over
-        //   the 64-char limit
-        //   (ai-mcp-mcp-skill-over-mcp-async-expand-fathom-scoped-monobehaviours),
-        //   and two names outside the Agent Skills charset
-        //   (game-re_extract_il2cpp-monobehaviour-values,
-        //   game-re_recover_password-encrypted-scenario);
-        // - dev-slint-tiger-style-apply-tiger-style was excluded
+    fn census_and_card_layers_reconcile_with_named_gaps() {
+        // The two layers joined by name, with every gap named:
+        // - the 19 repo:Diver census entries (the Decision 33
+        //   registrations, re-registered 2026-12-29) are
+        //   census-only by design: their trees are not in the
+        //   card layer's corpus, so they carry a census page
+        //   and no card;
+        // - every other census entry also carries a card;
+        // - the one listed skill without a census entry is
+        //   dev-slint-tiger-style-apply-tiger-style, excluded
         //   from the census snapshot because its frontmatter
-        //   carries no content_label under metadata:.
-        // The card layer still lists all eight.
+        //   carries no content label under metadata: (named in
+        //   the generation report's exclusions).
+        // The card layer still lists it.
+        const DIVER19: [&str; 19] = [
+            "arch-provision",
+            "arch-system-update",
+            "aur-malware-scan",
+            "hyprland-session",
+            "local-frontend-design",
+            "local-internal-comms",
+            "local-mcp-builder",
+            "local-skill-creator",
+            "love2d-audio",
+            "love2d-basics",
+            "love2d-distribute",
+            "love2d-graphics",
+            "love2d-input",
+            "love2d-physics",
+            "love2d-platforms",
+            "love2d-scaffold",
+            "mature-avatar-pipeline",
+            "rosenpass-pqc-vpn",
+            "sprite-sheet-animator",
+        ];
         for e in SKILL_ENTRIES.iter() {
-            assert!(skill_card(e.name).is_some(), "{}", e.name);
+            if DIVER19.contains(&e.name) {
+                assert!(skill_card(e.name).is_none(), "{}", e.name);
+            } else {
+                assert!(skill_card(e.name).is_some(), "{}", e.name);
+            }
         }
         let uncensused: Vec<&str> = SKILL_CARDS
             .iter()
@@ -684,16 +699,8 @@ mod tests {
             .collect();
         assert_eq!(
             uncensused,
-            [
-                "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-apple",
-                "ai-mcp-mcp-skill-over-mcp-async-expand-fathom-scoped-monobehaviours",
-                "dev-slint-tiger-style-apply-tiger-style",
-                "game-2d-assemble-sprite-sheets",
-                "game-2d-specify-sprite-sets",
-                "game-authoring-animate-a-character",
-                "game-re_extract_il2cpp-monobehaviour-values",
-                "game-re_recover_password-encrypted-scenario",
-            ]
+            ["dev-slint-tiger-style-apply-tiger-style"]
         );
     }
+
 }

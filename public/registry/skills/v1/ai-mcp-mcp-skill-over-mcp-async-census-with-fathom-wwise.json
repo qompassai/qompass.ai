@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-wwise",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-census-with-fathom-wwise",
     "home": "custom-skills",
     "description": "Census Wwise AKPK packages with fathom's two read-class Wwise tools: the container census (header/table reconciliation, language table, per-bank chunk inventory, wem tables) and the event→sound graph census (HIRC objects, Event Actions, wem resolution, cross-bank references). Covers 2 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_akpk_container`, `census_akpk_event_graph`. Use when a Wwise AKPK package (.pck) must be inventoried — its banks, chunks, languages, and wem tables — or its event→sound graph must be censused to learn which events resolve to which wem media and which references leave the package. Trigger keywords: census_akpk_container, census_akpk_event_graph, Wwise, AKPK, pck, sound bank, HIRC, wem, event graph, BKHD.",
-    "version": "87ab3a8c1fa0",
-    "content_sha256": "87ab3a8c1fa0e222b8426acecc1a0b9dc0c5f9dd269c7f1a49ddca5af7c67819",
+    "version": "9462cee65114",
+    "content_sha256": "9462cee6511405760ba9b18a9f8453fe2315a2bf5a2f03c2b3d58074d95cb5f4",
     "token_cost": {
-      "body": 2655,
+      "body": 2962,
       "references": 1368,
-      "total": 4023
+      "total": 4330
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "fathom-skill-layer",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "87ab3a8c1fa0e222b8426acecc1a0b9dc0c5f9dd269c7f1a49ddca5af7c67819",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "9462cee6511405760ba9b18a9f8453fe2315a2bf5a2f03c2b3d58074d95cb5f4",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

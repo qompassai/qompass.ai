@@ -1,0 +1,44 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-30T00:52:13Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
+  },
+  "entry": {
+    "name": "game-2d-specify-sprite-sets",
+    "dir_name": "game-2d-specify-sprite-sets",
+    "home": "custom-skills",
+    "description": "Freeze a role-indexed sprite-set specification before pixels are drawn: canvas size per role, state and loop inventory with frame counts, palette-budget pointer, tileset geometry and the pixel-font block, plus optional per-frame attach data (mount points, collision footprints — in spec or absent), canonicalised, hash-frozen, byte-identical on re-render. Calibrated on SoulQuest (2,218 sprites; canvas figure-class-dependent, figures ~31-47 px; loops class-dependent, idles 4-8 frames; shading class-banded per hue), Yusha Prototype (characters 64-150 px, tiles 32x32, filmstrip sheets, pixel fonts) and the Vesper Isles refinery form (chibi workers at station scale, at most 3 tones per hue family). Use when starting a sprite set, when set sizes or frame counts are being chosen in prose, or reviewing a set drawn before it was specified. Trigger keywords: sprite spec, role canvas, frame count, pixel-sprite-spec, freeze the spec, tileset geometry, pixel font block.",
+    "version": "d682791fb199",
+    "content_sha256": "d682791fb1990c0b4ac64909bbe2b731c6a65c27572374bbedc244ef3686c658",
+    "token_cost": {
+      "body": 3628,
+      "references": 1207,
+      "total": 4835
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "shameless-pixel-skills-20261220",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "4ce2b269e98e2b996bdefda1d1fbc1d68051203a98dbbc2245422c6d11a5c324",
+        "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "d682791fb1990c0b4ac64909bbe2b731c6a65c27572374bbedc244ef3686c658",
+        "snapshot_date": "2026-12-30T00:52:13Z"
+      }
+    ]
+  }
+}

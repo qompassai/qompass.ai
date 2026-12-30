@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-census-fathom-shaders",
     "home": "custom-skills",
     "description": "Census, extract, resolve, and disassemble the compiled shaders of a Unity title with fathom's four shader tools: `census_unity_shaders` (class-48 payload identity, the program-marker census, and the Material -> Shader binding join), `extract_unity_shaders` (verbatim payloads, census documents, and container carving), `resolve_unity_shaders` (the compiled-blob tail — compiler-platform table plus LZ4 segments — carved to DXBC containers and decompiled via the system vkd3d-compiler / spirv-cross route), and `disassemble_shader_bytecode` (DXBC containers and SPIR-V modules: RDEF reflection, signature tables, entry points, debug names). Use when a Unity title's shaders must be inventoried, their property contracts read, their programs recovered or disassembled, or a closure census must account for the shader class. Trigger keywords: census_unity_shaders, extract_unity_shaders, resolve_unity_shaders, disassemble_shader_bytecode, class 48, DXBC, SPIR-V disassembly, Unity-wrapped.",
-    "version": "a63059536103",
-    "content_sha256": "a63059536103b8e9f580883b028aa56a5436d81bb0d282a6c19efc86ce64140e",
+    "version": "5ab240e9a0bd",
+    "content_sha256": "5ab240e9a0bdfc76df4fc02fb6aef3bd1a851992a2e692aa9fe21ed3f6ad56fd",
     "token_cost": {
-      "body": 2484,
+      "body": 2829,
       "references": 1062,
-      "total": 3546
+      "total": 3891
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "shader-capability-20261220",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "a63059536103b8e9f580883b028aa56a5436d81bb0d282a6c19efc86ce64140e",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "5ab240e9a0bdfc76df4fc02fb6aef3bd1a851992a2e692aa9fe21ed3f6ad56fd",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

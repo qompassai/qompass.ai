@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-annotate-fathom-ghidra",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-annotate-fathom-ghidra",
     "home": "custom-skills",
     "description": "Annotate a Ghidra program through fathom: labels (single and batch), comments of every kind (EOL, plate, decompiler, disassembly; single, batch, and function-wide clear), and bookmarks — with comment reads proving what is stored. Covers 17 fathom tools (full section each): `batch_create_labels`, `batch_delete_labels`, `batch_set_comments`, `clear_function_comments`, `create_label`, `delete_bookmark`, `delete_label`, `get_comment`, `get_plate_comment`, `list_bookmarks`, `rename_data`, `rename_label`, `set_bookmark`, `set_comment`, `set_decompiler_comment`, `set_disassembly_comment`, `set_plate_comment`. Use when a Ghidra program needs labels created, renamed or deleted (singly or in batch), comments set or cleared on any surface, a plate comment read or written, or bookmarks set, listed or deleted through fathom. Trigger keywords: create_label, batch_create_labels, set_comment, set_plate_comment, get_comment, list_bookmarks, set_bookmark, rename_label, ghidra annotation, plate comment, bookmark.",
-    "version": "1d909f69ec18",
-    "content_sha256": "1d909f69ec18aefd519ea60c36e77c44c037482b466634939648fe2d20be6f81",
+    "version": "b67b7a97c8ae",
+    "content_sha256": "b67b7a97c8ae9288322e5772c75424aa20940b3817b80072a9dca8dc15cf0e7b",
     "token_cost": {
-      "body": 1786,
+      "body": 2104,
       "references": 7624,
-      "total": 9410
+      "total": 9728
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "fathom-skill-layer",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "1d909f69ec18aefd519ea60c36e77c44c037482b466634939648fe2d20be6f81",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "b67b7a97c8ae9288322e5772c75424aa20940b3817b80072a9dca8dc15cf0e7b",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

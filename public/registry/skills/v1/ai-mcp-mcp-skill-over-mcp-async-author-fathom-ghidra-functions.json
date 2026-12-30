@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-functions",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-functions",
     "home": "custom-skills",
     "description": "Author functions in a Ghidra program through fathom: create and delete functions, set prototypes and no-return, rename functions/globals/variables, and type parameters, locals and decompiler variables — every write transactional, verified by read-back. Covers 14 fathom tools (full section each): `create_function`, `create_function_signature`, `delete_function`, `find_next_undefined_function`, `rename_function`, `rename_function_by_address`, `rename_global_variable`, `rename_variable`, `set_decompiler_variable_type`, `set_function_no_return`, `set_function_prototype`, `set_local_variable_type`, `set_parameter_type`, `validate_function_prototype`. Use when a Ghidra program needs functions created or deleted, a prototype set or validated, a function marked no-return, or any of them renamed or re-typed. Trigger keywords: create_function, set_function_prototype, validate_function_prototype, rename_function, rename_variable, set_function_no_return, ghidra function authoring, GHIDRA-F1.",
-    "version": "2edc1522dc09",
-    "content_sha256": "2edc1522dc09b6eced20839d7417b854af809047b6fd878dff2084d7fbde7655",
+    "version": "0a26a3ec7dc5",
+    "content_sha256": "0a26a3ec7dc5963bf3bb97f210fccc7e37f8de2a3aeaa2bc780d4d2c93ec6258",
     "token_cost": {
-      "body": 1787,
+      "body": 2116,
       "references": 8112,
-      "total": 9899
+      "total": 10228
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "fathom-skill-layer",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "2edc1522dc09b6eced20839d7417b854af809047b6fd878dff2084d7fbde7655",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "0a26a3ec7dc5963bf3bb97f210fccc7e37f8de2a3aeaa2bc780d4d2c93ec6258",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-javascript",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-javascript",
     "home": "custom-skills",
     "description": "Analyse JavaScript with fathom's js pack: static analysis of a JS/Electron application (modules, require graph, IPC channels), the built-bundle census (entry points, map pairing, recoverability), ASAR archive inspection and packed-entry extraction with slip-safe skips, source-map v3 parsing with position mapping, embedded-source recovery, and V8-coverage line matching against a static file. Covers 7 fathom tools (full section each). Use when a JS/Electron application's structure or IPC surface must be analysed, a built web bundle censused, an ASAR archive inventoried or its packed entries extracted, a source map parsed, position-mapped or its embedded sources recovered, or runtime coverage matched line by line to a static file. Trigger keywords: analyze_javascript_application, census_js_bundle, extract_asar, inspect_asar, inspect_source_map, match_js_runtime_code, recover_source_map_sources, Electron analysis, IPC channels, bundle census, ASAR, source map, VLQ, V8 coverage.",
-    "version": "c7fc7cbc661a",
-    "content_sha256": "c7fc7cbc661a2b974828d56ce1ac018006f21573578422556224c98d4b02cc70",
+    "version": "972d38811d23",
+    "content_sha256": "972d38811d2350aca9a8fea300faa0b857b3d5ec8a0ffd284b2a7ac450eae689",
     "token_cost": {
-      "body": 6616,
+      "body": 6962,
       "references": 2103,
-      "total": 8719
+      "total": 9065
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "fathom-skill-layer",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "c7fc7cbc661a2b974828d56ce1ac018006f21573578422556224c98d4b02cc70",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "972d38811d2350aca9a8fea300faa0b857b3d5ec8a0ffd284b2a7ac450eae689",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

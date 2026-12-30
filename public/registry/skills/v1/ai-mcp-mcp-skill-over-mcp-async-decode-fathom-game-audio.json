@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-decode-fathom-game-audio",
     "home": "custom-skills",
     "description": "Work a game's audio with fathom's audio family: header-only census of a tree's audio files, measured analysis of one audio file, the FSB5 container census, and the two FSB5 output routes — the native decoder and the stream extractor — whose PCM outputs are proven byte-identical. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_audio_tree`, `analyze_audio_file`, `census_fsb5_container`, `decode_fsb5`, `extract_fsb5_audio`, `census_bink_audio`. Use when a game tree's audio must be inventoried from headers, one audio file's measurements are needed, an FSB5 bank must be censused, or a bank's subsounds must be decoded or extracted to files. Trigger keywords: census_audio_tree, analyze_audio_file, census_fsb5_container, decode_fsb5, extract_fsb5_audio, FSB5, FMOD bank, audio census, WAV measurements, vgmstream branch, census_bink_audio, Bink Audio, ubulk, binka, ueba, MGAUDIO, .mga, mgAudioUnpack.",
-    "version": "b43aee6b9c8b",
-    "content_sha256": "b43aee6b9c8b893a7b4932168803d0721903a8cbc327a4fc187e4aae618415c0",
+    "version": "c244380e10c1",
+    "content_sha256": "c244380e10c17db0c3df40c75ea5c64a2b7b95be371e424f90a1b6e73d6a11a6",
     "token_cost": {
-      "body": 7340,
+      "body": 7674,
       "references": 3066,
-      "total": 10406
+      "total": 10740
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "fathom-skill-layer",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "b43aee6b9c8b893a7b4932168803d0721903a8cbc327a4fc187e4aae618415c0",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "c244380e10c17db0c3df40c75ea5c64a2b7b95be371e424f90a1b6e73d6a11a6",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

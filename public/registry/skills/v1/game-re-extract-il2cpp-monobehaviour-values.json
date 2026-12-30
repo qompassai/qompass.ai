@@ -1,0 +1,40 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-30T00:52:13Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
+  },
+  "entry": {
+    "name": "game-re-extract-il2cpp-monobehaviour-values",
+    "dir_name": "game-re-extract-il2cpp-monobehaviour-values",
+    "home": "custom-skills",
+    "description": "Extract serialized MonoBehaviour field values from a Unity IL2CPP build, where the standard expand rung refuses because an IL2CPP build ships no Managed metadata to take layouts from. Route: take field order and types from the IL2CPP metadata slice (or Cpp2IL / Il2CppDumper DummyDll + script.json generated from that slice), map managed types to the Unity serialized layout (primitives little-endian, strings length-prefixed and 4-aligned, vectors as float runs, enums as Int32, arrays length-prefixed, nested serializable classes inline), and walk each instance's raw payload, emitting JSONL with every unmapped field explicitly marked __unmapped__ -- never dropped. Use when a census counts MonoBehaviour instances but every tuning value is an UNMEASURED placeholder. Proven instrument: yusha-prototype lane 2026-12-20, walker self-test PASS on a synthetic nested payload.",
+    "version": "d3f8032bc481",
+    "content_sha256": "d3f8032bc48114b755737415b213786a0e405b910557349a2315568b1c85903f",
+    "token_cost": {
+      "body": 339,
+      "references": 0,
+      "total": 339
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "d3f8032bc48114b755737415b213786a0e405b910557349a2315568b1c85903f",
+        "snapshot_date": "2026-12-30T00:52:13Z"
+      }
+    ]
+  }
+}

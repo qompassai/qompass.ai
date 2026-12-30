@@ -1,0 +1,40 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-30T00:52:13Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
+  },
+  "entry": {
+    "name": "ai-mcp-mcp-skill-over-mcp-async-expand-scoped-monobehaviours",
+    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-expand-scoped-monobehaviours",
+    "home": "custom-skills",
+    "description": "Recover MonoBehaviour payload values that a whole-holding fathom expansion loses to its per-run retention/sample cap, by expanding one SerializedFile at a time (largest asset file first), each in its own scope directory with the Managed tree in scope, then joining values to classes through the per-object (file, path_id) index. Use when a Unity Mono title's ScriptableObject settings (achievements, dialogue wiring, content-filter buckets, unlock tables) or PlayMaker FSM tuning values are decoded-and-digested but not value-retained, when a record names an expansion retention gap, or when a clean-room build needs the recovered value layer from proof-retained JSON. Covers fathom's `expand_unity_monobehaviours` used per-scope; the tool's own operation is the sibling census skill. Trigger keywords: scoped expansion, per-file expansion, retention cap, value samples, expand_unity_monobehaviours, ScriptableObject payload recovery, FSM tuning values, @r4 float.",
+    "version": "43e44607edb9",
+    "content_sha256": "43e44607edb970524941985ea66f66656dc2dac8b988016324be0889aa415f0b",
+    "token_cost": {
+      "body": 1893,
+      "references": 565,
+      "total": 2458
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "pixel-art-re-20261220 (Succubus Successor Leg A)",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "43e44607edb970524941985ea66f66656dc2dac8b988016324be0889aa415f0b",
+        "snapshot_date": "2026-12-30T00:52:13Z"
+      }
+    ]
+  }
+}

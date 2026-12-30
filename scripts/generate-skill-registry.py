@@ -122,7 +122,7 @@ def emit_rust(out_dir, envelope, entries, excluded_count):
         f"pub const SKILL_SNAPSHOT_ID: &str = \"{envelope['source_snapshot_id']}\";",
         "/// When the snapshot was generated (the census run's timestamp).",
         f"pub const SKILL_GENERATED_AT: &str = \"{envelope['generated_at']}\";",
-        "/// Skill directories the census saw but the SFW scope filter",
+        "/// Skill directories the census saw but the registry scope filter",
         "/// excluded (DESIGN §2.2); each is named in the generation report.",
         f"pub const SKILL_EXCLUDED_COUNT: usize = {excluded_count};",
         "",
@@ -144,7 +144,6 @@ def emit_rust(out_dir, envelope, entries, excluded_count):
         "    pub status: &'static str,",
         "    pub issues: &'static str,",
         "    pub origin_lane: &'static str,",
-        "    pub content_label: &'static str,",
         "    pub evidence_strength: &'static str,",
         "    pub evidence_supporting_families: &'static str,",
         "    pub evidence_maturity: &'static str,",
@@ -165,7 +164,6 @@ def emit_rust(out_dir, envelope, entries, excluded_count):
         "    status: &'static str,",
         "    issues: &'static str,",
         "    origin_lane: &'static str,",
-        "    content_label: &'static str,",
         "    evidence_strength: &'static str,",
         "    evidence_supporting_families: &'static str,",
         "    evidence_maturity: &'static str,",
@@ -184,7 +182,6 @@ def emit_rust(out_dir, envelope, entries, excluded_count):
         "        status,",
         "        issues,",
         "        origin_lane,",
-        "        content_label,",
         "        evidence_strength,",
         "        evidence_supporting_families,",
         "        evidence_maturity,",
@@ -210,7 +207,7 @@ def emit_rust(out_dir, envelope, entries, excluded_count):
         lines.append(f"        {tc['references']},")
         lines.append(f"        {tc['total']},")
         for value in (e["verification"]["status"], issues,
-                      prov["origin_lane"], prov["content_label"],
+                      prov["origin_lane"],
                       ev["strength"], ev["supporting-families"],
                       ev["maturity"]):
             lines.append(f"        \"{rust_escape(value)}\",")
@@ -254,7 +251,13 @@ def emit_json(out_dir, envelope, entries):
         json.dumps(index, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")
     for e in entries:
-        doc = {"format": FORMAT, "snapshot": envelope, "entry": e}
+        # The classification that scopes this registry is internal:
+        # it never appears in a published document. The snapshot of
+        # record keeps it; the public per-skill document does not.
+        import copy
+        pub_entry = copy.deepcopy(e)
+        pub_entry.get("provenance", {}).pop("content_label", None)
+        doc = {"format": FORMAT, "snapshot": envelope, "entry": pub_entry}
         (out / f"{e['name']}.json").write_text(
             json.dumps(doc, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
@@ -434,7 +437,6 @@ def card_pick_section(secs, *names):
 # record, re-runnable, and auditable.
 
 CARD_CATEGORIES = [
-    ("lang", "Language & Style Guides"),
     ("anim", "Animation & Motion"),
     ("char", "Characters, Rigging & 3D"),
     ("game", "Game Production"),
@@ -447,6 +449,70 @@ CARD_CATEGORIES = [
     ("research", "Research & Knowledge"),
 ]
 CARD_CAT_NAME = dict(CARD_CATEGORIES)
+
+# Language categories (Owner ruling 2026-12-29): the former single
+# "Language & Style Guides" category is split per language. The
+# language set is derived at generation time from the skills the
+# classifier files under the language class — in practice the
+# `dev-<language>-...` tiger-style guides — never from a fixed list:
+# a language with a listed skill gets its own category. Display
+# names come from LANG_DISPLAY for the tokens of record, with a
+# title-cased fallback for a token the map has not met.
+LANG_DISPLAY = {
+    "apex": "Apex", "astro": "Astro", "awk": "AWK", "bash": "Bash",
+    "c": "C", "cmake": "CMake", "cpp": "C++", "csharp": "C#",
+    "css": "CSS", "cuda": "CUDA", "d": "D", "dockerfile": "Dockerfile",
+    "elixir": "Elixir", "fish": "Fish", "gdscript": "GDScript",
+    "glsl": "GLSL", "go": "Go", "graphql": "GraphQL",
+    "groovy": "Groovy", "hcl": "HCL", "hlsl": "HLSL", "html": "HTML",
+    "java": "Java", "json": "JSON", "julia": "Julia", "just": "Just",
+    "kotlin": "Kotlin", "lua": "Lua", "mdx": "MDX", "mojo": "Mojo",
+    "nginx": "Nginx", "nix": "Nix", "odin": "Odin", "php": "PHP",
+    "powershell": "PowerShell", "proto": "Protobuf",
+    "python": "Python", "r": "R", "rego": "Rego", "ron": "RON",
+    "ruby": "Ruby", "rust": "Rust", "scala": "Scala",
+    "slang": "Slang", "slint": "Slint", "soql": "SOQL",
+    "spirv": "SPIR-V", "sql": "SQL", "starlark": "Starlark",
+    "swift": "Swift", "systemd": "systemd", "toml": "TOML",
+    "triton": "Triton", "typescript": "TypeScript", "typst": "Typst",
+    "verse": "Verse", "vim": "Vim", "vimdoc": "Vimdoc",
+    "wgsl": "WGSL", "yaml": "YAML", "zig": "Zig",
+}
+
+# Language-class skills whose language the name does not carry as a
+# `dev-<language>-` token. Convention of record for a skill that
+# genuinely spans languages (no per-language token exists): it
+# files under the single multi-language category, never back into
+# a generic language bucket.
+LANG_NAME_OVERRIDES = {
+    "data-postgresql-operate": "sql",
+    "fleet-tiger-style-maintain": "multi",
+}
+
+
+def lang_category(name):
+    """(key, display name) of the language category for one
+    language-class skill, derived from the skill's own name."""
+    token = LANG_NAME_OVERRIDES.get(name)
+    if token is None and name.startswith("dev-"):
+        token = name.split("-")[1]
+    if token is None:
+        token = "multi"
+    if token == "multi":
+        return "lang-multi", "Multi-Language Skills"
+    display = LANG_DISPLAY.get(token, token.replace("-", " ").title())
+    return f"lang-{token}", f"{display} Skills"
+
+
+def card_categories(cards):
+    """The full category list in display order: the derived
+    language categories first (alphabetical by display name),
+    then the standing categories."""
+    langs = sorted(
+        {(c["category"], c["category_name"]) for c in cards
+         if c["category"].startswith("lang-")},
+        key=lambda kn: kn[1])
+    return langs + CARD_CATEGORIES
 
 CARD_OVERRIDES = {
     "api-and-interface-design": "eng",
@@ -648,6 +714,10 @@ def build_cards(corpus_dir, observe_dir):
         )
 
         cat = card_classify(name, description)
+        if cat == "lang":
+            cat, cat_name = lang_category(name)
+        else:
+            cat_name = CARD_CAT_NAME[cat]
         v = verdicts.get(name) or verdicts.get(dirname)
         if v:
             eval_state = "verified"
@@ -666,7 +736,7 @@ def build_cards(corpus_dir, observe_dir):
 
         digest = hashlib.sha1(dirname.encode()).hexdigest()
         delay = f"{(int(digest[:4], 16) % 2400) / 1000:.2f}s"
-        search = " ".join([name, title, CARD_CAT_NAME[cat], purpose, use_cases]).lower()
+        search = " ".join([name, title, cat_name, purpose, use_cases]).lower()
         cards.append(
             {
                 "slug": dirname,
@@ -674,7 +744,7 @@ def build_cards(corpus_dir, observe_dir):
                 "title": title,
                 "purpose": purpose,
                 "category": cat,
-                "category_name": CARD_CAT_NAME[cat],
+                "category_name": cat_name,
                 "method": method,
                 "outputs": outputs,
                 "guardrails": guardrails,
@@ -754,15 +824,15 @@ def emit_card_rust(out_dir, cards, excluded_count):
         "/// motif is keyed on them too.",
         "pub static SKILL_CATEGORIES: &[(&str, &str)] = &[",
     ]
-    for key, name in CARD_CATEGORIES:
+    for key, name in card_categories(cards):
         lines.append(f"    (\"{key}\", \"{rust_escape(name)}\"),")
     lines += [
         "];",
         "",
         "/// Every listed skill's card, alphabetical by name —",
-        "/// generated from the corpus; the scope filter (only",
-        "/// `metadata.content_label: sfw` is listed) is applied at",
-        "/// generation and the exclusions are named in the report.",
+        "/// generated from the corpus; the registry scope filter",
+        "/// is applied at generation and the exclusions are named",
+        "/// in the report.",
         f"pub const SKILL_CARDS: [SkillCard; {len(cards)}] = [",
     ]
     for c in sorted(cards, key=lambda c: c["name"]):

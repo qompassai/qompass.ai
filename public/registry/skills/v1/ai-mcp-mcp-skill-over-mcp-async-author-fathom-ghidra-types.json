@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-author-fathom-ghidra-types",
     "home": "custom-skills",
     "description": "Author Ghidra data types through fathom: structs, unions, enums, typedefs, pointers, arrays and categories — create, clone, rename, move, delete, field-level struct editing, and applying types at addresses, under the program-DTM resolution rule (GHIDRA-F1). Covers 15 fathom tools (full section each): `add_struct_field`, `apply_data_type`, `clone_data_type`, `create_array_type`, `create_data_type_category`, `create_enum`, `create_pointer_type`, `create_struct`, `create_typedef`, `create_union`, `delete_data_type`, `modify_struct_field`, `move_data_type_to_category`, `remove_struct_field`, `rename_data_type`. Use when a Ghidra program needs a type created, cloned/renamed/moved/deleted, a struct field added, re-typed or removed, a category created, or a type applied at an address. Trigger keywords: create_struct, create_typedef, create_enum, create_union, add_struct_field, modify_struct_field, apply_data_type, ghidra data types, GHIDRA-F1, data type manager.",
-    "version": "79f9435b28de",
-    "content_sha256": "79f9435b28de9a9493b4cc3b42c2fe1443d4b3757221b66d0cab75ced2790dbf",
+    "version": "627bb657ae2b",
+    "content_sha256": "627bb657ae2bd8d6b36e0697539af2e48ffa9ee957b8ea3b6d9517e461c06895",
     "token_cost": {
-      "body": 1719,
+      "body": 2051,
       "references": 5804,
-      "total": 7523
+      "total": 7855
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "fathom-skill-layer",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "79f9435b28de9a9493b4cc3b42c2fe1443d4b3757221b66d0cab75ced2790dbf",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "627bb657ae2bd8d6b36e0697539af2e48ffa9ee957b8ea3b6d9517e461c06895",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

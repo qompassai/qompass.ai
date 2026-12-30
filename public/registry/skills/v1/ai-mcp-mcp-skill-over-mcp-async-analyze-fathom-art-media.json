@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-analyze-fathom-art-media",
     "home": "custom-skills",
     "description": "Analyse still art with fathom's art pack: the measured style spec (palette clusters, grade, shading model), the deterministic media census whose colour-zone evidence feeds hand-animation readings, the register reading itself (always partial — a still cannot determine timing), and the deterministic palette remap. apply_style_via_lumen is contract-only in the proven suite: its lumen bridge is unprovisioned in the eval environment, its happy path claimed nowhere. Covers 5 fathom tools (full section each). Use when an image's style must be measured (palette, grade, shading), a still media file censused deterministically, a still's hand-animation register and implied accent tracks discerned from census evidence, or an image remapped onto a fixed or measured palette with a verifiable output hash. Trigger keywords: analyze_art_style, apply_style_via_lumen, census_media_file, discern_hand_animation, remap_palette, style spec, hand animation discern, palette remap, ART-F1.",
-    "version": "8adb042629f1",
-    "content_sha256": "8adb042629f1a2df1181c1137992b95279ec6bd843314d59320ff78de52266f0",
+    "version": "a405fcdc8e68",
+    "content_sha256": "a405fcdc8e680591c491edc02beec517f2793234597e2f07712f7afb375892d1",
     "token_cost": {
-      "body": 6213,
+      "body": 6578,
       "references": 2196,
-      "total": 8409
+      "total": 8774
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "fathom-skill-layer",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "8adb042629f1a2df1181c1137992b95279ec6bd843314d59320ff78de52266f0",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "a405fcdc8e680591c491edc02beec517f2793234597e2f07712f7afb375892d1",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }

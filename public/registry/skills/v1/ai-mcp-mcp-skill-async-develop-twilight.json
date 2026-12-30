@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-29T05:33:54Z",
+    "generated_at": "2026-12-30T00:52:13Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:8d05e0ae7829d0836759edf936af112e1bb60cdc6a20d4001db1ef5e8dc0a3a7"
+    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-async-develop-twilight",
     "dir_name": "ai-mcp-mcp-skill-async-develop-twilight",
     "home": "custom-skills",
     "description": "Twilight — the SFW fleet's local-engines front desk: a Rust MCP server that detects and drives local model engines, and aligns fine-tuning and abliteration tracks for the lumen-side pipelines under intake, provenance, and measurement gates. Installed on primo at /opt/twilight, version 0.3.0, registry identity ai.qompass/twilight, 12 tools (twilight_info, engine_detect, engine_health, model_census, track_plan, dataset_manifest_create, finetune_run, abliteration_run, job_status, job_list, artefact_list, artefact_verify) plus an MCP Apps census board. Use when editing twilight, planning its next stage gate, or establishing its installed surface. Trigger keywords: twilight, local engines, engine_detect, model_census, finetune_run, abliteration_run, Slice C, stage gate, CHECKLIST.md, ai.qompass/twilight.",
-    "version": "086fddb87ee6",
-    "content_sha256": "086fddb87ee6a61b9a52502473bbccc94cbc649d6c06a44bccc0894975aaf173",
+    "version": "aa204d0f562a",
+    "content_sha256": "aa204d0f562af7e36be1b27ba8b5106de3430c30b3deeae99b85d19174777831",
     "token_cost": {
-      "body": 3048,
+      "body": 3385,
       "references": 1472,
-      "total": 4520
+      "total": 4857
     },
     "verification": {
       "status": "well-formed",
@@ -24,7 +24,6 @@
     },
     "provenance": {
       "origin_lane": "qompassai",
-      "content_label": "sfw",
       "evidence": {
         "strength": "",
         "supporting-families": "",
@@ -35,6 +34,10 @@
       {
         "version": "086fddb87ee6a61b9a52502473bbccc94cbc649d6c06a44bccc0894975aaf173",
         "snapshot_date": "2026-12-29T05:33:54Z"
+      },
+      {
+        "version": "aa204d0f562af7e36be1b27ba8b5106de3430c30b3deeae99b85d19174777831",
+        "snapshot_date": "2026-12-30T00:52:13Z"
       }
     ]
   }
