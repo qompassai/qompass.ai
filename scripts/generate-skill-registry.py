@@ -36,6 +36,13 @@ Gates (DESIGN §4.2, §6 T2):
   and named in the generation report. The public catalogue is
   the estate's governed face; the census keeps the malformed
   entry and its issues, where the fix is commissioned.
+- **By-name exclusion:** a skill named in `NAME_EXCLUSIONS`
+  is withheld from every output — both layers, however it is
+  labelled — and named in the generation report with the
+  ruling that withholds it. This is the durable form of a
+  standing Owner ruling against publishing one named skill;
+  it is not a scope or quality judgement, and the census
+  keeps the skill itself.
 - **Removal guard:** with `--prior`, an entry the prior
   snapshot published that is neither published, withheld, nor
   excluded now fails the build by name unless a human names
@@ -58,7 +65,7 @@ generator of the same name, ported here rather than
 reinvented). The card layer's population is the live skill
 corpus (~/workspace/custom-skills): a skill is listed iff its
 SKILL.md frontmatter carries `content_label: sfw` under
-`metadata:`. Each card
+`metadata:` and it is not withheld by name (`NAME_EXCLUSIONS`). Each card
 carries the category, method / outputs / guardrails / use-case
 prose extracted mechanically from the skill's own SKILL.md,
 census counts (references / scripts files, body words), and
@@ -80,6 +87,17 @@ from pathlib import Path
 
 SITE_ROOT = Path(__file__).resolve().parent.parent
 FORMAT = "qompass-skill-index/1"
+
+# By-name publication exclusions: skill name -> the ruling that
+# withholds it. Applied in both layers (census entries in main(),
+# corpus directories in build_cards()) and named in the
+# generation report on every run that meets one.
+NAME_EXCLUSIONS = {
+    "zzprobe-flat-check":
+        "gunsmith PROBE serving exclusion (F-C4) — Owner ruling "
+        "2026-12-29 03:07 PT: the standing layout probe is "
+        "withheld from publication by name",
+}
 
 
 def fail(msg):
@@ -265,7 +283,7 @@ def emit_json(out_dir, envelope, entries):
 
 
 def emit_report(out_dir, envelope, derivation, entries, excluded,
-                withheld, removals, prior_note):
+                withheld, removals, prior_note, name_excluded):
     lines = [
         "# Skills Registry — generation report",
         "",
@@ -290,6 +308,8 @@ def emit_report(out_dir, envelope, derivation, entries, excluded,
         f"- Directories excluded by the SFW scope filter: "
         f"{len(excluded)}",
         f"- Entries withheld (not well-formed): {len(withheld)}",
+        f"- Entries withheld by name (Owner ruling): "
+        f"{len(name_excluded)}",
         f"- Prior entries removed by naming: {len(removals)}",
         "",
         "## Method",
@@ -326,6 +346,14 @@ def emit_report(out_dir, envelope, derivation, entries, excluded,
         for e in withheld:
             issues = "; ".join(e["verification"]["issues"])
             lines.append(f"- `{e['name']}` — {issues}")
+    else:
+        lines.append("- None.")
+    lines += ["", "## Entries withheld by name — Owner ruling "
+              "(named, per DESIGN §4.2)", ""]
+    if name_excluded:
+        for e in name_excluded:
+            lines.append(f"- `{e['name']}` — "
+                         f"{NAME_EXCLUSIONS[e['name']]}")
     else:
         lines.append("- None.")
     lines += ["", "## Prior entries removed by naming "
@@ -635,14 +663,16 @@ def build_cards(corpus_dir, observe_dir):
 
     Returns (cards, excluded_named, totals): one card per skill
     whose SKILL.md frontmatter carries `content_label: sfw`
-    under `metadata:`;
+    under `metadata:` and that is not withheld by name
+    (NAME_EXCLUSIONS);
     every other skill directory is in excluded_named with its
     label class. Pure function of the corpus + observe runs.
     """
     eval_label, verdicts = card_latest_verify(observe_dir)
     cards = []
     excluded_named = []
-    excluded_counts = {"nsfw": 0, "nsfw-pure": 0, "unlabelled": 0, "other": 0}
+    excluded_counts = {"nsfw": 0, "nsfw-pure": 0, "unlabelled": 0,
+                       "other": 0, "by-name": 0}
     total = 0
     for dirname in sorted(os.listdir(corpus_dir)):
         skill_md = os.path.join(corpus_dir, dirname, "SKILL.md")
@@ -656,6 +686,14 @@ def build_cards(corpus_dir, observe_dir):
         label = str(meta.get("content_label", "")
                     if isinstance(meta, dict) else "").strip()
         name = str(fm.get("name", dirname)).strip()
+        ruling = NAME_EXCLUSIONS.get(name) \
+            or NAME_EXCLUSIONS.get(dirname)
+        if ruling is not None:
+            excluded_counts["by-name"] += 1
+            excluded_named.append(
+                {"name": name, "dir_name": dirname,
+                 "class": f"withheld by name — {ruling}"})
+            continue
         if label != "sfw":
             if label in ("nsfw", "nsfw-pure"):
                 excluded_counts[label] += 1
@@ -667,7 +705,8 @@ def build_cards(corpus_dir, observe_dir):
                 excluded_counts["other"] += 1
                 cls = f"other ({label})"
             excluded_named.append(
-                {"name": name, "dir_name": dirname, "class": cls})
+                {"name": name, "dir_name": dirname,
+                 "class": f"metadata.content_label class: {cls}"})
             continue
         description = card_clean_md(str(fm.get("description", "")).strip())
         h1 = re.search(r"^#\s+(.+)$", body, re.M)
@@ -892,13 +931,16 @@ def append_card_report(out_dir, cards, excluded_named, totals,
         f"({totals['corpus_total']} skill directories with a "
         "SKILL.md). Listing rule: a skill is listed iff its "
         "SKILL.md frontmatter carries `content_label: sfw` "
-        "under `metadata:` — "
+        "under `metadata:` and it is not withheld by name "
+        "(NAME_EXCLUSIONS) — "
         f"{totals['listed']} listed, "
         f"{sum(totals['excluded'].values())} excluded "
         f"({totals['excluded']['nsfw']} nsfw, "
         f"{totals['excluded']['nsfw-pure']} nsfw-pure, "
         f"{totals['excluded']['unlabelled']} unlabelled, "
-        f"{totals['excluded']['other']} other). Card fields are "
+        f"{totals['excluded']['other']} other, "
+        f"{totals['excluded']['by-name']} withheld by name). "
+        "Card fields are "
         "derived mechanically from each skill's own SKILL.md "
         "(frontmatter + named body sections) — never hand-written "
         "per skill; a field whose source section does not exist "
@@ -921,8 +963,8 @@ def append_card_report(out_dir, cards, excluded_named, totals,
     ]
     if excluded_named:
         for x in sorted(excluded_named, key=lambda x: x["name"]):
-            lines.append(f"- `{x['name']}` — metadata.content_label class: "
-                         f"{x['class']} (dir: {x['dir_name']})")
+            lines.append(f"- `{x['name']}` — {x['class']} "
+                         f"(dir: {x['dir_name']})")
     else:
         lines.append("- None.")
     lines += ["", "## Layer reconciliation (by name)", ""]
@@ -1011,6 +1053,14 @@ def main():
             withheld.append(e)
     published.sort(key=lambda e: e["name"])
 
+    # By-name exclusion: a named ruling withholds these from
+    # publication however they are labelled (NAME_EXCLUSIONS).
+    name_excluded = [e for e in published
+                     if e["name"] in NAME_EXCLUSIONS]
+    if name_excluded:
+        published = [e for e in published
+                     if e["name"] not in NAME_EXCLUSIONS]
+
     # Prior snapshot: removal guard + history carry-forward.
     removals = []
     prior_note = None
@@ -1020,6 +1070,7 @@ def main():
         prior_env = prior["snapshot"]
         accounted = {e["name"] for e in published} \
             | {e["name"] for e in withheld} \
+            | {e["name"] for e in name_excluded} \
             | {x["name"] for x in excluded}
         disappeared = sorted(set(prior_entries) - accounted)
         unnamed = [n for n in disappeared
@@ -1075,7 +1126,8 @@ def main():
     emit_rust(out_dir, envelope, published, len(excluded))
     emit_json(out_dir, envelope, published)
     emit_report(out_dir, envelope, snapshot.get("derivation"),
-                published, excluded, withheld, removals, prior_note)
+                published, excluded, withheld, removals, prior_note,
+                name_excluded)
 
     # Card layer: the folded presentation census of the live
     # corpus, reconciled against this snapshot by name.
@@ -1088,6 +1140,7 @@ def main():
         {x["name"] for x in excluded})
     print(f"generate-skill-registry: {len(published)} entries, "
           f"{len(excluded)} excluded, {len(withheld)} withheld, "
+          f"{len(name_excluded)} withheld by name, "
           f"{len(removals)} removed by naming, snapshot "
           f"{envelope['source_snapshot_id']}; card layer: "
           f"{card_totals['listed']} listed, "

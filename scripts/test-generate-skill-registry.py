@@ -17,7 +17,16 @@ synthetic snapshot in a temporary tree and checks one gate:
    fails the build by name; named via --allow-removal it
    passes and is named in the report;
 6. determinism: two runs over the same inputs are
-   byte-identical across every output.
+   byte-identical across every output;
+7. the by-name exclusion: a planted `zzprobe-flat-check`
+   (sfw-labelled, well-formed, present in both the snapshot
+   and the corpus) is withheld from every output of both
+   layers and named with its ruling in the report, while an
+   ordinary sfw skill beside it is listed normally.
+
+Every run passes an explicit empty synthetic corpus and
+observe dir unless a proof supplies its own, so the suite
+is hermetic: it never reads the live corpus.
 
 Run: python3 scripts/test-generate-skill-registry.py
 """
@@ -77,14 +86,23 @@ def snapshot(entries, excluded=None, snapshot_id="sha256:test",
     }
 
 
-def run_gen(snap, prior=None, allow_removal=()):
+def run_gen(snap, prior=None, allow_removal=(), corpus=None):
     """Run the generator in a fresh temp tree; return
-    (returncode, stderr, out_dir)."""
+    (returncode, stderr, out_dir). The card layer is pointed
+    at `corpus` (a synthetic corpus tree) or at an empty
+    corpus, and at an empty observe dir: the suite never
+    reads the live corpus or the real observe runs."""
     tmp = Path(tempfile.mkdtemp(prefix="skill-gen-test-"))
     snap_path = tmp / "snapshot.json"
     snap_path.write_text(json.dumps(snap), encoding="utf-8")
+    empty_corpus = tmp / "empty-corpus"
+    empty_corpus.mkdir()
+    observe = tmp / "observe"
+    observe.mkdir()
     cmd = [sys.executable, str(GEN), "--snapshot", str(snap_path),
-           "--out-dir", str(tmp)]
+           "--out-dir", str(tmp),
+           "--corpus", str(corpus or empty_corpus),
+           "--observe-runs", str(observe)]
     if prior is not None:
         prior_path = tmp / "prior.json"
         prior_path.write_text(json.dumps(prior), encoding="utf-8")
@@ -181,7 +199,45 @@ def main():
           and tree_bytes(tmp1) == tree_bytes(tmp2),
           "two runs over the same snapshot are byte-identical")
 
-    print(f"\n{6 - len(failures)}/6 gate proofs passed"
+    # 7 — by-name exclusion in both layers (F-C4): the probe
+    # is sfw-labelled and well-formed, so no other gate would
+    # stop it; it must still reach no output, be named with
+    # its ruling, and leave its ordinary neighbour listed.
+    corpus = Path(tempfile.mkdtemp(prefix="skill-gen-corpus-"))
+    for name, desc in (
+            ("zzprobe-flat-check",
+             "PROBE — layout experiment control (flat)."),
+            ("ordinary-skill",
+             "An ordinary skill. Use when testing.")):
+        d = corpus / name
+        d.mkdir()
+        (d / "SKILL.md").write_text(
+            f"---\nname: {name}\ndescription: {desc}\n"
+            "metadata:\n  content_label: sfw\n---\n"
+            f"# {name}\n\nBody.\n", encoding="utf-8")
+    snap = snapshot([entry("zzprobe-flat-check"),
+                     entry("ordinary-skill")])
+    rc, err, tmp = run_gen(snap, corpus=corpus)
+    index, docs, report, data = outputs(tmp)
+    cards = (tmp / "src" / "pages"
+             / "skill_card_data.rs").read_text()
+    check(rc == 0
+          and [e["name"] for e in index["entries"]]
+          == ["ordinary-skill"]
+          and "zzprobe-flat-check" not in docs
+          and "zzprobe-flat-check" not in data
+          and "zzprobe-flat-check" not in cards
+          and "ordinary-skill" in cards
+          and "- Entries withheld by name (Owner ruling): 1"
+          in report
+          and "`zzprobe-flat-check` — gunsmith PROBE serving "
+              "exclusion (F-C4)" in report
+          and "`zzprobe-flat-check` — withheld by name — "
+              "gunsmith PROBE" in report,
+          "by-name exclusion: probe withheld from both layers "
+          "+ named with its ruling, neighbour listed")
+
+    print(f"\n{7 - len(failures)}/7 gate proofs passed"
           if not failures else f"\nFAILURES: {failures}")
     return 1 if failures else 0
 
