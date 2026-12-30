@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-operate-vongola",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-vongola",
     "home": "custom-skills",
     "description": "Operate vongola-mcp, the read-only operator instrumentation for the vongola TLS gateway: cert_status, log_counters, routes_list, tls_stats, upstream_health. Use when checking gateway certificate state, route/upstream health, or TLS statistics, and when reasoning about the gateway itself (Pingora clean-room proxy, TLS 1.3 + ML-KEM hybrid, never a Tor exit). Trigger keywords: vongola, vongola-mcp, cert_status, upstream_health, tls_stats, gateway daemon, daemon.unavailable.",
-    "version": "0d44e0694187",
-    "content_sha256": "0d44e069418741cb71def98ce9604fe9aff5569d691d643f14664424e31a0014",
+    "version": "a08e8fbbd552",
+    "content_sha256": "a08e8fbbd552bb90b30ad0a2df3fcb0cd0d27126770cd3894720f4d86a7bb5dd",
     "token_cost": {
-      "body": 1718,
+      "body": 2073,
       "references": 3128,
-      "total": 4846
+      "total": 5201
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "0d44e069418741cb71def98ce9604fe9aff5569d691d643f14664424e31a0014",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "a08e8fbbd552bb90b30ad0a2df3fcb0cd0d27126770cd3894720f4d86a7bb5dd",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

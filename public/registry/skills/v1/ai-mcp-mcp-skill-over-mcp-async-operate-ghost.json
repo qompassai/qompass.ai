@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-operate-ghost",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-ghost",
     "home": "custom-skills",
     "description": "Ghost — the control plane for the Ghost mail host (dovecot / postfix / rspamd): 21 ghost_* tools at version 0.1.0, registry identity ai.qompass/ghost, served by ghostd over MCP stdio (modern era only, 2026-07-28). Observe freely, act under the guard: observe-class tools are read-only; every action-class tool runs only behind a valid operator approval bound to the action's digest, or an in-scope Owner-flipped autonomy window — some actions are never autonomy-eligible in v1. Use when ghost is named, when mail, filter or host state on the Ghost host must be read, or when a guarded mail/host action is proposed. Trigger keywords: ghost, ghostd, ghost_status, ghost_mail_queue, ghost_dovecot_who, ghost_rspamd_stat, ghost_service_restart, ai.qompass/ghost. Not ghostpop (the frame-check instruments) — a name collision only.",
-    "version": "c071b540c461",
-    "content_sha256": "c071b540c46197c20197b7f6798023ff22be28e1ca468bf57a8b33cf4a784dca",
+    "version": "e1e128a98c2e",
+    "content_sha256": "e1e128a98c2e55b7c9177bb6ac2ed43976a4e33b4bf8cff28316c7a086bd5b49",
     "token_cost": {
-      "body": 1485,
+      "body": 1944,
       "references": 1726,
-      "total": 3211
+      "total": 3670
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "c071b540c46197c20197b7f6798023ff22be28e1ca468bf57a8b33cf4a784dca",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "e1e128a98c2e55b7c9177bb6ac2ed43976a4e33b4bf8cff28316c7a086bd5b49",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

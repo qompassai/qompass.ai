@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet",
     "home": "custom-skills",
     "description": "Match a stylised character to its standing drawing sheet with lumen-fit's sheet module: drawing-replay fitting that derives 3D landmarks from the sheet's marks (head ratio, eye-line fraction, jaw taper, named lock shapes) before any custom work, register separation recorded as three independent decisions (head, proportions, fill) that must agree on one stylised register, and verification that re-measures the marks from front and profile projections with the refgap instrument. Use when a cel or stylised-real character must hold its sheet's marks measurably. Trigger keywords: lumen-fit sheet, fit_from_drawing, DrawingMarks, RegisterDecisions, verify_fit, register separation, cel, stylised-real, angle weights, priority normalised, strictness instruction.",
-    "version": "94453e3e3be6",
-    "content_sha256": "94453e3e3be64acf8e2699e4b1cf056f5eddfccbd5cf1fd42855c47e89e1ac00",
+    "version": "86c6cda9452a",
+    "content_sha256": "86c6cda9452aeca3c5f52bac586081cc05e7ffa0102ed5218d82e3d1341accad",
     "token_cost": {
-      "body": 1227,
+      "body": 1746,
       "references": 573,
-      "total": 1800
+      "total": 2319
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "94453e3e3be64acf8e2699e4b1cf056f5eddfccbd5cf1fd42855c47e89e1ac00",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "86c6cda9452aeca3c5f52bac586081cc05e7ffa0102ed5218d82e3d1341accad",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

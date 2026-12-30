@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-archives",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-archives",
     "home": "custom-skills",
     "description": "Inspect and extract plain archives with fathom's archive family: the signature-routed container census (ZIP in full, RAR in full, 7z refused by name), the ZIP central-directory census, the RAR4/RAR5 header walk, and RAR stored-entry extraction with per-entry codec/encryption refusals. The inspect/RAR sibling of the extraction family's extract_zip_archive. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `extract_rar_archive`, `inspect_archive_container`, `inspect_rar_archive`, `inspect_zip_archive`. Use when an archive's format or contents must be established by signature before anything is extracted, a ZIP or RAR archive must be censused entry by entry, or a RAR archive's stored entries must be extracted with every other entry dispositioned by name. Trigger keywords: extract_rar_archive, inspect_archive_container, inspect_rar_archive, inspect_zip_archive, archive census, ZIP census, RAR census, rar_codec_unsupported, ZIP64, SFX.",
-    "version": "7d6e0a9b45c4",
-    "content_sha256": "7d6e0a9b45c444503396a4fa1671a4edfa38cc5e8fbff32563ef6198871e9818",
+    "version": "db373ae4365d",
+    "content_sha256": "db373ae4365d81577f3c9684fe3ae6b16da4491dd071933eab04fb2475b62550",
     "token_cost": {
-      "body": 4452,
+      "body": 4830,
       "references": 1655,
-      "total": 6107
+      "total": 6485
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "7d6e0a9b45c444503396a4fa1671a4edfa38cc5e8fbff32563ef6198871e9818",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "db373ae4365d81577f3c9684fe3ae6b16da4491dd071933eab04fb2475b62550",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

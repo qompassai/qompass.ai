@@ -1,19 +1,20 @@
 {
  "format": "qompass-skill-index/1",
  "snapshot": {
-  "generated_at": "2026-12-30T02:27:52Z",
+  "generated_at": "2026-12-30T22:53:29Z",
   "census_tool": "gunsmith",
   "census_version": "0.16.0",
-  "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+  "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
  },
  "derivation": {
   "adapter": "build-skill-snapshot-from-export.py 1",
   "export_format": "gunsmith-census-export/1",
-  "export_sha256": "66887592471bb499954f92f09051729872a44cb6ed91508ab1223e26b8023475",
-  "export_generated_at": "2026-12-30T02:26:29Z",
+  "export_sha256": "42ebcca38879344ea3fd7044ef45e46ae1b74b6da598396f748bcaec0f0dd64e",
+  "export_generated_at": "2026-12-30T22:52:57Z",
   "trees_staged_from": "primo (the census host), at the paths the census names",
   "assertions": "frontmatter name == censused name; description byte length == censused description_len; census issues == verify issues — per skill, by name",
-  "reregister19_additions": "19 repo:Diver entries re-registered 2026-12-29 under the Owner ruling of 2026-12-29 03:08 PT (batch-1 morning item 8), reversing their removal-by-naming in the Wave 0.5 regeneration (the census route cannot reach repo:Diver trees). Method identical to the Decision 33 registration of 2026-12-14 (commit 8c3315d): entries derived with the adapter tree_hash/token_cost/frontmatter rules from the Diver trees of record and merged format-faithfully (named fallback). Verified at re-registration: every entry tree_hash, description and token_cost recomputed from the current Diver trees on primo match the originally registered values exactly (19/19); provenance.content_label sfw carried under the Decision 33 census content determination, as in the original registration."
+  "reregister19_additions": "19 repo:Diver entries re-registered verbatim from the prior snapshot (sha256:e021c068) on 2026-12-30, continuing the Owner ruling of 2026-12-29 03:08 PT (the census route cannot reach repo:Diver trees); entries carried byte-identical from the prior snapshot of record.",
+  "home_scope": "Snapshot scoped to home == custom-skills plus the repo:Diver re-registration, the adapter publish scope of record (DESIGN 2.2); other homes in the census export (repo:gunsmith, repo:meister, repo:spina, repo:qxet, repo:ache, repo:bloch) are not published by this registry and are named in the lane record."
  },
  "entries": [
   {
@@ -426,12 +427,12 @@
    "dir_name": "ai-mcp-mcp-skill-async-serve-skills",
    "home": "custom-skills",
    "description": "Serve Agent Skills over MCP (the io.modelcontextprotocol/skills extension, SEP-2640, Final SEP at Beta lifecycle stage): skills as resources under skill:// URIs, enumeration via skills/list, fetch via skills/get, optional directory reads via resources/directory/read, per-file SHA-256 digests in sha256:{hex} form, verbatim-frontmatter manifest entries, and the identity rule that a served skill is identified by the pair server-identity + URI, never the URI alone. This is the authoring skill for the registry T2 serving build. Use when building, reviewing, or ruling fit for skills-serving on any fleet MCP server, and when portraying or explaining how skills, skills over MCP, MCP, extensions, adapters, tasks, and the harness fit together in any diagram, animation, page, or briefing. Trigger keywords: Skills over MCP, SEP-2640, io.modelcontextprotocol/skills, skill://, skills/list, skills/get, serve skills, registry T2.",
-   "version": "f69d1cf76096",
-   "content_sha256": "f69d1cf76096b2721c0104e1c2c82072af2df856adce7f592baf3f19deff8ceb",
+   "version": "e212d24dfca6",
+   "content_sha256": "e212d24dfca64941937903f3d71bef8d691e126923d2dda7460855bbd75666d5",
    "token_cost": {
-    "body": 4756,
-    "references": 1892,
-    "total": 6648
+    "body": 4223,
+    "references": 3346,
+    "total": 7569
    },
    "verification": {
     "status": "well-formed",
@@ -1641,12 +1642,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-unreal-assets",
    "home": "custom-skills",
    "description": "Extract Unreal Engine assets with fathom's write-side Unreal tools: BLAKE3-verified IoStore chunk payloads, the deterministic cooked-values document, frozen torogao-motion-clip/2 spec conversions, SHA-1-verified pak payloads, and the AES-256 key-candidate hunt that reports fingerprints and only pak-verified keys. Covers 5 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when assets must come out of an Unreal title — chunk payloads from an IoStore container, cooked values as one JSON document, cooked assets converted to frozen spec documents, verified payloads from a pak — or AES-256 key candidates must be hunted in a binary and verified against a pak. Trigger keywords: convert_unreal_cooked_spec, extract_iostore_chunks, extract_unreal_cooked_values, extract_unreal_pak, scan_key_candidates, IoStore chunks, cooked values, cooked spec, pak extraction, AES key candidates, key hunt.",
-   "version": "6b875f19decd",
-   "content_sha256": "6b875f19decd63ec769f709d6eee706215d92c65f3d53aaa3fbb4297b8ff7d11",
+   "version": "740e57829b9c",
+   "content_sha256": "740e57829b9c0184a49344e8c23fd34ac966a702634cfdaa06808e88468faf63",
    "token_cost": {
-    "body": 6729,
+    "body": 7156,
     "references": 2889,
-    "total": 9618
+    "total": 10045
    },
    "verification": {
     "status": "well-formed",
@@ -1668,12 +1669,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-extract-unity-mono-full",
    "home": "custom-skills",
    "description": "Full extraction of a Unity Mono (non-IL2CPP) title beyond the census — textures/sprites to PNG, AnimationClips to JSON, VideoClips to bytes, every MonoBehaviour typetree via assembly-fed TypeTreeGenerator, ILSpy full decompile, and measured JSON data tables generated into a Rust tables module for the clean-room build. Use when a Unity Mono game's census counts exist but payloads (textures, animation, story/ScriptableObject data) are census-only or NOT-EXTRACTED.",
-   "version": "0147113115bb",
-   "content_sha256": "0147113115bbb3b6f126d17c3c3a64e530db30895d3c6ab8b807cc4cf96acbee",
+   "version": "cd44a954770e",
+   "content_sha256": "cd44a954770ef45466f11b2094eee1055a671e739f036de52293ad1efee98421",
    "token_cost": {
-    "body": 1552,
+    "body": 1969,
     "references": 3899,
-    "total": 5451
+    "total": 5868
    },
    "verification": {
     "status": "well-formed",
@@ -1695,12 +1696,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-fit-character-reference",
    "home": "custom-skills",
    "description": "Fit a character built by lumen's parametric factory to a reference mesh or drawing set with the lumen-fit reference-gap instrument: forward and reverse nearest-sample gap statistics (mean, RMS, p95, max, in millimetres), the density caveat carried in the result type, section readings, and held-out views the fitting was not tuned against. Use before claiming a factory character matches its reference, when a fit verdict needs numbers instead of an impression, or when a gap report must be reconciled against known census readings. Trigger keywords: lumen-fit refgap, reference fit, GapReport, density caveat, forward reverse gap, held-out view, fit measurement, angle weights, priority normalised, strictness instruction.",
-   "version": "52828a213f10",
-   "content_sha256": "52828a213f10d22ea7136d5461bc1f43b728e141d07d2bbc04da5495c4eff6b1",
+   "version": "21e0d5737eb0",
+   "content_sha256": "21e0d5737eb08881555bec6c29878845dc88405aa46884dc834ab8d1aba5fb93",
    "token_cost": {
-    "body": 1337,
+    "body": 1815,
     "references": 576,
-    "total": 1913
+    "total": 2391
    },
    "verification": {
     "status": "well-formed",
@@ -1722,12 +1723,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-groom-strand-hair",
    "home": "custom-skills",
    "description": "Author strand hair for lumen factory characters as frozen groom spec data: per-lock guide polylines, strand counts, curl turns and helix radius, and tint as a style id, expanded deterministically by build_groom and identified by groom_digest, anchored on the factory head and checked against the construction envelope. Use when hair must be specified and reproduced exactly, derived from a factory head, or refused as out of envelope. Trigger keywords: lumen-factory groom, GroomSpec, LockSpec, build_groom, groom_digest, envelope_check.",
-   "version": "4c43536e3af7",
-   "content_sha256": "4c43536e3af7922daf3c9dd5a7787e5fdbc2e20bb75cd957ddbb85f8ec951cb3",
+   "version": "083b27dc35e4",
+   "content_sha256": "083b27dc35e426d8b2f385f5c473729914500a73bc05e922cb2d91e7e2f2b9db",
    "token_cost": {
-    "body": 543,
+    "body": 980,
     "references": 333,
-    "total": 876
+    "total": 1313
    },
    "verification": {
     "status": "well-formed",
@@ -1749,12 +1750,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-ingest-fathom-video",
    "home": "custom-skills",
    "description": "Run fathom's media-ingest family: ingest one YouTube video into the digest-bound ingest store, read retained ingests by summary, paged inventory, or frame payload, delete ingests as an operator act, and work the Danbooru leg — screen-gated capture into the danbooru-re quarantine, then hash-re-verified observation of a retained capture. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `capture_danbooru_media`, `delete_video_ingest`, `ingest_youtube_video`, `observe_captured_media`, `read_video_ingest`. Use when a YouTube video must be ingested or a retained ingest read, paged, or deleted, or a Danbooru post must be captured behind its screen gate into quarantine or a retained capture observed. Trigger keywords: ingest_youtube_video, read_video_ingest, delete_video_ingest, capture_danbooru_media, observe_captured_media, video ingest, ingest store, danbooru capture, screen gate, danbooru-re quarantine, media observation.",
-   "version": "b6b87db2ebbf",
-   "content_sha256": "b6b87db2ebbfe7a5ab1e765418ebf4e1ede23655a4c05ec356e1cbc513032662",
+   "version": "346bc6c082bc",
+   "content_sha256": "346bc6c082bc6052fd3ff4e6b2d6b421c707092ee8b1a6f18dcf010887bc32d7",
    "token_cost": {
-    "body": 5790,
+    "body": 6168,
     "references": 1892,
-    "total": 7682
+    "total": 8060
    },
    "verification": {
     "status": "well-formed",
@@ -1776,12 +1777,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-archives",
    "home": "custom-skills",
    "description": "Inspect and extract plain archives with fathom's archive family: the signature-routed container census (ZIP in full, RAR in full, 7z refused by name), the ZIP central-directory census, the RAR4/RAR5 header walk, and RAR stored-entry extraction with per-entry codec/encryption refusals. The inspect/RAR sibling of the extraction family's extract_zip_archive. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `extract_rar_archive`, `inspect_archive_container`, `inspect_rar_archive`, `inspect_zip_archive`. Use when an archive's format or contents must be established by signature before anything is extracted, a ZIP or RAR archive must be censused entry by entry, or a RAR archive's stored entries must be extracted with every other entry dispositioned by name. Trigger keywords: extract_rar_archive, inspect_archive_container, inspect_rar_archive, inspect_zip_archive, archive census, ZIP census, RAR census, rar_codec_unsupported, ZIP64, SFX.",
-   "version": "7d6e0a9b45c4",
-   "content_sha256": "7d6e0a9b45c444503396a4fa1671a4edfa38cc5e8fbff32563ef6198871e9818",
+   "version": "db373ae4365d",
+   "content_sha256": "db373ae4365d81577f3c9684fe3ae6b16da4491dd071933eab04fb2475b62550",
    "token_cost": {
-    "body": 4452,
+    "body": 4830,
     "references": 1655,
-    "total": 6107
+    "total": 6485
    },
    "verification": {
     "status": "well-formed",
@@ -1803,12 +1804,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-binary-layout",
    "home": "custom-skills",
    "description": "Inspect native binaries with fathom's layout family: the PE exception-directory census with its divergence verdict, the PE resource census, direct container layout inspection, function matching across two builds, and the no-target number converter. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_pe_exception_directory`, `convert_number`, `inspect_binary_layout`, `inspect_pe_resources`, `match_functions_across_builds`. Use when a PE file's exception directory or resources must be censused, a binary's layout and mitigation candidates read, two builds' functions lined up, or an integer converted across bases and widths. Trigger keywords: census_pe_exception_directory, convert_number, inspect_binary_layout, inspect_pe_resources, match_functions_across_builds, PE resources, RUNTIME_FUNCTION, .pdata, cross-build matching.",
-   "version": "4c1b5b3ced02",
-   "content_sha256": "4c1b5b3ced02c7b6b6a3886fc21ee3c0ab11c0ad5ae3f987eca8d8bf965c4a14",
+   "version": "919332b22789",
+   "content_sha256": "919332b22789415e3aec3846df388507693bc23f1cce1c1b83c7620dd514e29b",
    "token_cost": {
-    "body": 4281,
+    "body": 4637,
     "references": 1791,
-    "total": 6072
+    "total": 6428
    },
    "verification": {
     "status": "well-formed",
@@ -1830,12 +1831,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-firmware",
    "home": "custom-skills",
    "description": "Inspect firmware images and EVM bytecode with fathom: whole-image format/signature/entropy inspection, the header-validated region map, extraction of validated regions with a sha256 manifest, and offline EVM dispatcher/selector inference. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `extract_firmware_regions`, `inspect_evm_bytecode`, `inspect_firmware`, `list_firmware_regions`. Use when a firmware image must be inspected or its regions mapped or extracted, or a blob of EVM bytecode (inline hex or a file) must be scanned for its dispatcher and inferred function selectors. Trigger keywords: extract_firmware_regions, inspect_evm_bytecode, inspect_firmware, list_firmware_regions, firmware regions, entropy profile, EVM bytecode, function selectors, PUSH4 dispatcher.",
-   "version": "6886b69c33f8",
-   "content_sha256": "6886b69c33f88914ce406871e9a8821f067555a506f3c31798447121647c7277",
+   "version": "31b48da00c19",
+   "content_sha256": "31b48da00c19a5191b87c126884537c2fdd850977f4871a57bc7aba4a17191c6",
    "token_cost": {
-    "body": 3796,
+    "body": 4185,
     "references": 1444,
-    "total": 5240
+    "total": 5629
    },
    "verification": {
     "status": "well-formed",
@@ -1857,12 +1858,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-gamemaker",
    "home": "custom-skills",
    "description": "Work GameMaker data.win files with fathom: the FORM chunk census (GEN8, STRG, chunk counts) and extraction of the AUDO chunk's embedded audio under a declared-size/span check, with a manifest. Covers 2 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `inspect_gamemaker_datawin`, `extract_gamemaker_audio`. Use when a GameMaker data.win must be censused (chunks, GEN8 names, STRG table, counts) or its embedded AUDO audio extracted with a manifest. Trigger keywords: inspect_gamemaker_datawin, extract_gamemaker_audio, GameMaker, data.win, FORM chunk, AUDO, GEN8, STRG.",
-   "version": "66b61f549eee",
-   "content_sha256": "66b61f549eeea570cc175479ac12536ae2e21226c29a80efe4cea0f28c3f6b5f",
+   "version": "da8e984ff7bf",
+   "content_sha256": "da8e984ff7bf669e40ee6a3860c071ded70a68ce4dfa3ae3a668668e613ea94e",
    "token_cost": {
-    "body": 1897,
+    "body": 2231,
     "references": 881,
-    "total": 2778
+    "total": 3112
    },
    "verification": {
     "status": "well-formed",
@@ -1884,12 +1885,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types",
    "home": "custom-skills",
    "description": "Inspect a Ghidra program's data types: the program inventory and categories, the wider valid-type census, search, sizes, struct layouts, enum values, and the two validators — with the program-vs-archive distinction (GHIDRA-F1) stated wherever it bites. Covers 10 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when a program's data types must be inventoried or searched, a type's size or a structure's layout or an enum's values must be read, or a type name/expression must be validated before it is used in a prototype, a report, or an authoring-side call. Trigger keywords: fathom ghidra data types, list_data_types, validate_data_type, get_type_size, struct layout, enum values, valid data types, GHIDRA-F1, program types vs builtins.",
-   "version": "f29332aa71e7",
-   "content_sha256": "f29332aa71e7897d7ed500df5f5ed58e7ec7108eecbe182b46e1a1fe8db353e2",
+   "version": "53846c09298e",
+   "content_sha256": "53846c09298eeddd85c842120b5c45faa00a5854e402382535f526674a994384",
    "token_cost": {
-    "body": 1268,
+    "body": 1646,
     "references": 8266,
-    "total": 9534
+    "total": 9912
    },
    "verification": {
     "status": "well-formed",
@@ -1911,12 +1912,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code",
    "home": "custom-skills",
    "description": "Inspect managed binaries with fathom's managed pack: decode the packed (MHY) IL2CPP metadata class into decoded.json + manifest.json with every structural identity checked before any output, and inventory stock .NET assemblies (identity, types, methods, P/Invoke, signature digests, #US strings) — including the honest managed:false finding for a native PE. Covers 2 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when a .NET assembly must be inventoried (what types, methods, P/Invokes, and user strings it declares), a PE must be classified managed vs native (with the NativeAOT screen), or a packed IL2CPP title's global/startup metadata must be decoded into image/assembly/method tables. Trigger keywords: decode_packed_il2cpp_metadata, inspect_managed_assembly, packed IL2CPP, MHY metadata, GameAssembly, global-metadata.dat, ECMA-335, TypeDef, MethodDef, ImplMap, NativeAOT screen, managed assembly inventory.",
-   "version": "41514f8055f6",
-   "content_sha256": "41514f8055f61cb260ad41b88e0c48100802e0b51a08a4aaa1899070a2bc0189",
+   "version": "431c3a73b94d",
+   "content_sha256": "431c3a73b94d6da468d090effc3e01ecbaac786a7d6e000599e2b485e376a2ff",
    "token_cost": {
-    "body": 3718,
+    "body": 4130,
     "references": 2235,
-    "total": 5953
+    "total": 6365
    },
    "verification": {
     "status": "well-formed",
@@ -1938,12 +1939,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes",
    "home": "custom-skills",
    "description": "Inspect 3D models with fathom's mesh family: the pack-level GLB rig census, the measured glTF geometry census, the glTF model census, the VRM census and humanoid verification, and the native FBX binary census. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_glb_rigpack`, `census_gltf_geometry`, `census_vrm`, `inspect_fbx_binary`, `inspect_gltf_model`, `verify_vrm_humanoid`. Use when a glTF, GLB, VRM, or FBX binary model must be inspected — its structure, its measured geometry, a directory's rig population, a VRM's expressions/springs/meta, or a humanoid mapping's correctness. Trigger keywords: census_glb_rigpack, census_gltf_geometry, census_vrm, inspect_fbx_binary, inspect_gltf_model, verify_vrm_humanoid, glTF, GLB, VRM, humanoid, FBX binary, manifold.",
-   "version": "259657d5761c",
-   "content_sha256": "259657d5761cfc800a843f36f5a83eeda85218bae398b0f5f450ef9113a5c046",
+   "version": "9ab87f172ed7",
+   "content_sha256": "9ab87f172ed767050be7241ce33514a89ed70278e78fe1d69132ebf7947332eb",
    "token_cost": {
-    "body": 5401,
+    "body": 5757,
     "references": 2325,
-    "total": 7726
+    "total": 8082
    },
    "verification": {
     "status": "well-formed",
@@ -1965,12 +1966,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-processes",
    "home": "custom-skills",
    "description": "Inspect the managed runtime inside a seat target with fathom's mono family: attach through the seat-only collector, census the runtime's own metadata (assemblies, classes, fields, methods), find live instances of a class, and resolve one member to its native address, field offset, or static value. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `mono_attach`, `mono_enum`, `mono_instances`, `mono_resolve`. Use when a seat target's managed runtime must be attached, its assemblies/classes/fields/methods censused as the runtime reports them, the live instances of a class found, or one method or field resolved to an address, offset, or value. Trigger keywords: mono_attach, mono_enum, mono_instances, mono_resolve, Mono, IL2CPP, managed runtime census, FINDMONOMETHOD, live instances.",
-   "version": "db24cf2577c7",
-   "content_sha256": "db24cf2577c771b7b8cfeb84efbf7b620e03a5c348bf18cc92ac66a18c0a5027",
+   "version": "199de2742db4",
+   "content_sha256": "199de2742db44a6902a06c515cb467aac27264dea36a76f07b760d06d17f6aed",
    "token_cost": {
-    "body": 4225,
+    "body": 4590,
     "references": 1658,
-    "total": 5883
+    "total": 6248
    },
    "verification": {
     "status": "well-formed",
@@ -1992,12 +1993,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime",
    "home": "custom-skills",
    "description": "Inspect a managed runtime (Mono or IL2CPP) inside a seat target with fathom's mono family (mono_attach / mono_enum / mono_instances / mono_resolve) over seat-session handles, through the seat-only collector the target was launched with: runtime census with content-derived census ids, live instance search with its mechanism and bound named, and member resolution — methods to native addresses, instance fields to byte offsets, static fields to values. Use when a lane faces a Unity/Mono/IL2CPP target and needs the managed view CE's Mono dissector gives: what classes exist, where their instances live, and how their fields are laid out. Trigger keywords: mono_attach, mono_enum, mono_instances, mono_resolve, mono, il2cpp, unity, managed runtime, fathom_mono.",
-   "version": "f94a06ce542a",
-   "content_sha256": "f94a06ce542af919cf08e3a9014eb5d388230b5fc157c4ef1fb9ada925c11b29",
+   "version": "8f23980fbbf9",
+   "content_sha256": "8f23980fbbf903c072313096067be1085efb48b0a5417dfbd64ceccd724d4c25",
    "token_cost": {
-    "body": 2713,
+    "body": 3090,
     "references": 219,
-    "total": 2932
+    "total": 3309
    },
    "verification": {
     "status": "well-formed",
@@ -2019,12 +2020,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-specialist",
    "home": "custom-skills",
    "description": "Route single-format artefacts to fathom's specialist analysers: aotopsy and blutter for Flutter/Dart AOT, jadart for pseudo-Dart decompilation, and the BEAM, GPU code-object, and Fyrox .rgs censuses — with inspect_artifact as the identification step that routes to them. Covers 7 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `aotopsy_analyze`, `blutter_analyze`, `inspect_artifact`, `inspect_beam_module`, `inspect_gpu_code_object`, `inspect_rgs_scene`, `jadart_decompile`. Use when an artefact belongs to one specialist format — a Flutter app (libapp.so pair, APK/IPA), a BEAM module, an AMDGPU/offload code object, a Fyrox .rgs scene — or an unknown artefact must be identified before routing. Trigger keywords: aotopsy_analyze, blutter_analyze, inspect_artifact, inspect_beam_module, inspect_gpu_code_object, inspect_rgs_scene, jadart_decompile, Flutter, Dart AOT, libapp.so, BEAM, AMDGPU, Fyrox.",
-   "version": "d1d08c7d04ee",
-   "content_sha256": "d1d08c7d04eedc150d2380a96b058fb2937c0ad29af09dba5fd65de50e9c8f14",
+   "version": "670f335a615b",
+   "content_sha256": "670f335a615bb7f968d9757908ff45230db500d4afdd67c2cda2540d54e9d508",
    "token_cost": {
-    "body": 6017,
+    "body": 6357,
     "references": 2245,
-    "total": 8262
+    "total": 8602
    },
    "verification": {
     "status": "well-formed",
@@ -2046,12 +2047,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-system4",
    "home": "custom-skills",
    "description": "Inspect AliceSoft System4 artefacts with fathom: the .afa archive census (encrypted index reported as such, signature carve of plain data), the .ain scenario census (section tiling, MSG layer state), and the EX data-table census (HEAD/DATA tiling, grammar counts, content never emitted). Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `inspect_system4_afa`, `inspect_system4_ain`, `inspect_system4_ex`. Use when an AliceSoft System4 title's .afa archive, .ain scenario, or EX data table must be censused — structure, tiling, carve signatures, field families, and counts. Trigger keywords: inspect_system4_afa, inspect_system4_ain, inspect_system4_ex, System4, AliceSoft, AFAH, AIN, AI2, EX HEAD, EXTF.",
-   "version": "34f8f7adb57e",
-   "content_sha256": "34f8f7adb57e62ee17dd74ae8a9bcae9eebfbed4232261a1d15bd0224b8d7fec",
+   "version": "96bfdfd8a0dd",
+   "content_sha256": "96bfdfd8a0dd9e955f75da5b254fd75d95403742e4a190a2c1eb91ad4fc329cb",
    "token_cost": {
-    "body": 3021,
+    "body": 3371,
     "references": 1221,
-    "total": 4242
+    "total": 4592
    },
    "verification": {
     "status": "well-formed",
@@ -2073,12 +2074,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-match-stylized-sheet",
    "home": "custom-skills",
    "description": "Match a stylised character to its standing drawing sheet with lumen-fit's sheet module: drawing-replay fitting that derives 3D landmarks from the sheet's marks (head ratio, eye-line fraction, jaw taper, named lock shapes) before any custom work, register separation recorded as three independent decisions (head, proportions, fill) that must agree on one stylised register, and verification that re-measures the marks from front and profile projections with the refgap instrument. Use when a cel or stylised-real character must hold its sheet's marks measurably. Trigger keywords: lumen-fit sheet, fit_from_drawing, DrawingMarks, RegisterDecisions, verify_fit, register separation, cel, stylised-real, angle weights, priority normalised, strictness instruction.",
-   "version": "94453e3e3be6",
-   "content_sha256": "94453e3e3be64acf8e2699e4b1cf056f5eddfccbd5cf1fd42855c47e89e1ac00",
+   "version": "86c6cda9452a",
+   "content_sha256": "86c6cda9452aeca3c5f52bac586081cc05e7ffa0102ed5218d82e3d1341accad",
    "token_cost": {
-    "body": 1227,
+    "body": 1746,
     "references": 573,
-    "total": 1800
+    "total": 2319
    },
    "verification": {
     "status": "well-formed",
@@ -2100,12 +2101,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-measure-fathom-animation",
    "home": "custom-skills",
    "description": "Measure and plan from reference video with fathom's video-analysis family: census a clip's animation techniques into a retained digest-bound census, measure region motion into a method-stated measure document, compare a measure against an authored motion bar quantity by quantity, and build the census-fed artefacts: clean-room original briefs, rebuild briefs, procedure guides over retained ingests. Covers 6 fathom tools (full section each). Use when a reference video's animation techniques must be censused, its motion measured in named regions, a measure checked against a motion bar, a clean-room original or rebuild brief built over a census, or a procedure guide composed or read over a retained ingest. Trigger keywords: census_animation_techniques, measure_reference_motion, compare_motion_to_bar, build_animation_original_brief, build_animation_rebuild_brief, build_video_guide, animation census, motion bar, rebuild brief, original brief, video guide, span_cluster_v1.",
-   "version": "3025e117db53",
-   "content_sha256": "3025e117db537e10f2e31e063844dfe9fb736c7c7cb2b2a3dcb3ec295c68e847",
+   "version": "17d36525ea48",
+   "content_sha256": "17d36525ea48e0e1f28738b47533dd6a0a31a687a72630a6a21552cb1453be7f",
    "token_cost": {
-    "body": 7455,
+    "body": 7866,
     "references": 2853,
-    "total": 10308
+    "total": 10719
    },
    "verification": {
     "status": "well-formed",
@@ -2127,12 +2128,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-bloch",
    "home": "custom-skills",
    "description": "Operate bloch, the estate's fleet memory CLI+MCP: codebase maps plus cross-repo memory (propose / promote / reclassify) under Bloch lane law — birth metadata from birth, content labels from the closed set, the lane wall at memory_promote, hash-bound proposals, and signet principal attestation. Use when filing, promoting, or reclassifying a lesson/memory, when a candidate is refused by name, or when checking what may cross lanes. Mechanism only in this skill. Trigger keywords: bloch, memory_propose, memory_promote, lane wall, birth metadata, content_label, origin_lane, reclassification, owner tap, signet attestation, content_sha256.",
-   "version": "d0a22162391d",
-   "content_sha256": "d0a22162391da3a098ffeffac78b3268422285941552bc8171402fd8fd5584c5",
+   "version": "22cc6e97ccac",
+   "content_sha256": "22cc6e97ccacdefae2d653adc85373a4d7741e87053e9412d4722f4a540e7cec",
    "token_cost": {
-    "body": 1875,
+    "body": 2293,
     "references": 377,
-    "total": 2252
+    "total": 2670
    },
    "verification": {
     "status": "well-formed",
@@ -2154,12 +2155,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-broadside",
    "home": "custom-skills",
    "description": "Broadside — the deterministic build, verify and deploy MCP for qompass.ai: 5 tools (broadside_status, broadside_live_check, broadside_build, broadside_verify, broadside_deploy) and 3 resources at version 0.2.0, registry identity ai.qompass/broadside. Every operation appends to the append-only broadside.receipt v1 log; broadside_deploy ships exactly one dist hash only behind a passing verify receipt for that identical hash, confirm:true on the call (per-call Owner confirmation, flowguard_broadside_deploy), and a live read-back. Use when broadside is named, when the qompass.ai site pipeline runs, or when a deploy, receipt, JWKS or canary question must be answered. Trigger keywords: broadside, broadside_deploy, broadside_verify, broadside_build, broadside_status, broadside_live_check, ai.qompass/broadside, dist hash, receipt log.",
-   "version": "bf7da4658a1a",
-   "content_sha256": "bf7da4658a1a9ea0e0b0a97b9f1e14fb9ae72fede097373a124ec231a69b719b",
+   "version": "db1bb44762f7",
+   "content_sha256": "db1bb44762f726ad663716806fbebc9129ec5ed1fa360bde74db8b6def171d85",
    "token_cost": {
-    "body": 1653,
+    "body": 2044,
     "references": 1033,
-    "total": 2686
+    "total": 3077
    },
    "verification": {
     "status": "well-formed",
@@ -2181,12 +2182,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-decepticon",
    "home": "custom-skills",
    "description": "Operate Decepticon (BitterSecurity, Apache-2.0), the autonomous red-team agent: operator-approved targets and read-only Rules of Engagement, Soundwave planning vs OPPLAN execution, specialist agents by kill-chain phase, two-network Kali sandbox, and its MCP server and operator skill. Written authorization only. Use when planning or running a Decepticon engagement. Trigger keywords: Decepticon, autonomous red team, RoE, OPPLAN, Soundwave, Sliver.",
-   "version": "fd15eeea9511",
-   "content_sha256": "fd15eeea951172087cf5708d9f7079938b0c745524afd4a74d7a1949d10479f7",
+   "version": "fa3a7a574487",
+   "content_sha256": "fa3a7a57448717008ca03dfdecc19f925a9ed1b89642f9b70b4378172b7e9b3f",
    "token_cost": {
-    "body": 2196,
+    "body": 2587,
     "references": 744,
-    "total": 2940
+    "total": 3331
    },
    "verification": {
     "status": "well-formed",
@@ -2208,12 +2209,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-eigenstyle",
    "home": "custom-skills",
    "description": "Operate the eigenstyle MCP server — the Owner's measured writing fingerprint as a tool: check_draft (CLOSE / DRIFTING / OFF-VOICE / UNRELIABLE verdicts with source number/URL accounting), get_exemplars, get_profile, ingest_sample, list_corpus, recompute_fingerprint. Use when scoring a draft against the server (not the Python reference), adding corpus samples with explicit attribution, or previewing a fingerprint recompute. Trigger keywords: eigenstyle, check_draft, ingest_sample, recompute_fingerprint, fingerprint bands, OFF-VOICE, exemplar bank.",
-   "version": "5b80056be5c8",
-   "content_sha256": "5b80056be5c8c736426e7b4dbaad1c7f818e30a59ff022dbe95b0aa273500277",
+   "version": "922e3ef1070e",
+   "content_sha256": "922e3ef1070ede511eeb453a8d33a0e1c1ff53681dea350bc206bee0f52d2c4b",
    "token_cost": {
-    "body": 613,
+    "body": 1013,
     "references": 249,
-    "total": 862
+    "total": 1262
    },
    "verification": {
     "status": "well-formed",
@@ -2235,12 +2236,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-android",
    "home": "custom-skills",
    "description": "Operate an attached Android device and its artefacts with fathom: census the device over adb, statically inventory APK files, install and pull APKs, launch and force-stop packages, read bounded logcat, and observe web pages in headless Chromium. Covers 8 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when an Android device must be censused or operated through fathom, an APK must be inventoried, installed, or pulled, an app must be launched or force-stopped, a device's logcat must be read, or a web page's DOM must be observed. Trigger keywords: census_android_device, force_stop_android_app, inspect_android_apk, install_android_apk, launch_android_activity, observe_browser, pull_android_apk, read_android_logcat, adb, APK inventory, logcat, headless Chromium DOM.",
-   "version": "9ac62ac8cbab",
-   "content_sha256": "9ac62ac8cbab7a0cd16e19beafa454ee73e185b475ee304024c511f4f4572009",
+   "version": "d545094661d6",
+   "content_sha256": "d545094661d681d72f113ec6ef3e67ca46f8b055a1e372c285ee2658c6b71519",
    "token_cost": {
-    "body": 7087,
+    "body": 7507,
     "references": 2439,
-    "total": 9526
+    "total": 9946
    },
    "verification": {
     "status": "well-formed",
@@ -2262,12 +2263,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-cri",
    "home": "custom-skills",
    "description": "Operate fathom's CRI Middleware family: census and extract CRI Atom ACB cue sheets (@UTF tables, AFS2 wave archive), census CRI Sofdec USM containers (chunk walk, stream codecs, encrypted-payload naming), demux USM elementary streams verbatim, and repair USM VP9 streams into IVF. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_cri_acb`, `census_cri_usm`, `demux_cri_usm`, `extract_cri_acb`, `repair_cri_usm_vp9`. Use when a CRI Atom ACB cue sheet must be censused or its AFS2 streams extracted, a Sofdec USM container must be censused or demuxed, or a USM's VP9 streams must be repaired into IVF. Trigger keywords: census_cri_acb, census_cri_usm, demux_cri_usm, extract_cri_acb, repair_cri_usm_vp9, CRI, ACB, AFS2, USM, Sofdec, CRID, @UTF, VP9 repair, HCA.",
-   "version": "cc285ab89062",
-   "content_sha256": "cc285ab89062cb0dcfda885fbd6ed1bd71427c755b11ffa04d97fe41dd4b9a7c",
+   "version": "571ed61721e3",
+   "content_sha256": "571ed61721e3127f5fe64e36561347e0b8363f42061124c68ec460ad6bdd5969",
    "token_cost": {
-    "body": 5204,
+    "body": 5626,
     "references": 2078,
-    "total": 7282
+    "total": 7704
    },
    "verification": {
     "status": "well-formed",
@@ -2289,12 +2290,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-ghidra-projects",
    "home": "custom-skills",
    "description": "Open a binary through fathom's Ghidra read side: program overview, project and cache state, analysis status, analyzer and option censuses — and the one deliberately unimplemented tool, list_open_programs, whose refusal is the contract. Covers 10 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `analysis_status`, `binary_overview`, `get_program_options`, `get_project_info`, `list_analyzers`, `list_open_programs`, `list_option_groups`, `list_project_files`, `list_projects`, `project_info`. Use when a binary must be opened or identified through Ghidra, its analysis state or analyzer/option configuration must be read, a cached project's contents must be censused, or a caller expects an open-programs listing that this build refuses by design. Trigger keywords: fathom ghidra project, binary_overview, analysis_status, list_projects, project_info, list_open_programs, get_program_options, list_analyzers, Ghidra cache, auto-analysis state.",
-   "version": "6b649fc909aa",
-   "content_sha256": "6b649fc909aaa3b68689e2c6d550f20a865773801d072c8da4a1603fb537ed6c",
+   "version": "fe9b083634cf",
+   "content_sha256": "fe9b083634cf3901abbf1b0704ea6ae866950539763568417c08405e3857fc31",
    "token_cost": {
-    "body": 1604,
+    "body": 2024,
     "references": 8190,
-    "total": 9794
+    "total": 10214
    },
    "verification": {
     "status": "well-formed",
@@ -2316,12 +2317,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-godot",
    "home": "custom-skills",
    "description": "Operate fathom's Godot family: inventory a PCK archive with MD5 cross-checks, extract its MD5-verified files, census the extracted project tree into estate-scene-spec/1 scenes, and read project saves, GST2 textures, and audio wrappers to typed documents, PNGs, and transcoded audio. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_godot_project`, `decode_godot_save`, `decode_godot_textures`, `extract_godot_pck`, `inspect_godot_pck`, `transcode_godot_audio`. Use when a Godot title must be worked with fathom — its PCK inventoried or extracted, its project tree censused, or its saves, textures, or audio wrappers decoded — as individual legs or as the pack-to-project flow. Trigger keywords: census_godot_project, decode_godot_save, decode_godot_textures, extract_godot_pck, inspect_godot_pck, transcode_godot_audio, Godot PCK, GDPC, project.godot, estate-scene-spec, .ctex, oggvorbisstr, Godot save decode.",
-   "version": "a5d92f4df2ad",
-   "content_sha256": "a5d92f4df2ad1a2b43338bf6e81731e51893e5df125f15e8f4023dc37927ff30",
+   "version": "15692497bd2d",
+   "content_sha256": "15692497bd2d839c05ee45d0e6a7eb2413aa67773d965dca2d95db53a0efa228",
    "token_cost": {
-    "body": 7515,
+    "body": 7947,
     "references": 2940,
-    "total": 10455
+    "total": 10887
    },
    "verification": {
     "status": "well-formed",
@@ -2343,12 +2344,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-intake",
    "home": "custom-skills",
    "description": "Operate fathom's corpus intake gate: sandbox preflight, corpus declaration, screening into quarantine, declaration verification, and the post-extraction translation cue. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `intake_preflight`, `intake_declare`, `intake_screen`, `intake_verify_declaration`, `intake_cue_translation`. Use when an artefact or corpus must enter the estate through fathom's gate, a declaration must be built or checked, a screen verdict must be read, or a completed extraction must emit its ardor cue. Trigger keywords: fathom intake, intake_preflight, intake_declare, intake_screen, intake_verify_declaration, intake_cue_translation, corpus declaration, SCREEN verdict, quarantine.",
-   "version": "ce0f813d0948",
-   "content_sha256": "ce0f813d094867e25c27af468830c71d68b47c4f00eb0a475a78cbb4411d4364",
+   "version": "a5ba6b0c28db",
+   "content_sha256": "a5ba6b0c28db6b968eccb3caefdf35f32e3f468bfc7504e1e2519362009b8120",
    "token_cost": {
-    "body": 4605,
+    "body": 5019,
     "references": 2037,
-    "total": 6642
+    "total": 7056
    },
    "verification": {
     "status": "well-formed",
@@ -2370,12 +2371,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-vn-engines",
    "home": "custom-skills",
    "description": "Operate the visual-novel engine formats with fathom: Ren'Py RPA archive census and extraction, .rpyc decompilation through the restricted pickle interpreter, and KiriKiri XP3 archive census and extraction — manifests throughout, protected and slot-2 content handled by rule, never by exception. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `decompile_rpyc`, `extract_renpy_archive`, `extract_xp3_archive`, `inspect_renpy_archive`, `inspect_xp3_archive`. Use when a Ren'Py RPA archive must be censused or extracted, .rpyc scripts decompiled to .rpy, or a KiriKiri XP3 archive censused or extracted. Trigger keywords: decompile_rpyc, extract_renpy_archive, extract_xp3_archive, inspect_renpy_archive, inspect_xp3_archive, Ren'Py, RPA, rpyc, RPC2, KiriKiri, XP3.",
-   "version": "172a95965163",
-   "content_sha256": "172a959651633e5b536064974328608fad31e0ac5f95c17df9cffcc00266da7c",
+   "version": "9f7f1f02deb3",
+   "content_sha256": "9f7f1f02deb3192a29b7231724176437c0dfcfac3754bb204c0f7cc253b38fb3",
    "token_cost": {
-    "body": 4246,
+    "body": 4704,
     "references": 1649,
-    "total": 5895
+    "total": 6353
    },
    "verification": {
     "status": "well-formed",
@@ -2397,12 +2398,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin",
    "home": "custom-skills",
    "description": "Work fathom's web pack: inspect HAR captures (inventory plus derived payload-exposure flags), and run the stand-in lifecycle — record a site's answers into a digest-sealed fathom-standin/1 recording (credential-shaped headers dropped at record time), verify it, replay it as a loopback-only mock server, and stop it with served/refused counts. web_notion_tree is covered on its pre-fetch refusal contracts only; no positive extraction is proven. Covers 6 fathom tools (full section each). Use when a HAR capture must be inventoried and its payload exposures assessed, a site's answers recorded into a replayable stand-in, a recording verified, or a verified recording replayed locally and stopped with its counts. A public Notion page's tree reaches only web_notion_tree's proven contracts. Trigger keywords: inspect_web_capture, web_notion_tree, web_standin_record, web_standin_start, web_standin_stop, web_standin_verify, HAR inventory, payload exposure, fathom-standin, stand-in recording, mock replay.",
-   "version": "87cfbf6e33a0",
-   "content_sha256": "87cfbf6e33a0bbe95990b2cf6c6b5f190483e83416db28af0e1b210ff79a9e62",
+   "version": "8e77548bc2f0",
+   "content_sha256": "8e77548bc2f08b4e36b017ebfd25832900a442a151abed73e268f776434d9d64",
    "token_cost": {
-    "body": 6085,
+    "body": 6511,
     "references": 2063,
-    "total": 8148
+    "total": 8574
    },
    "verification": {
     "status": "well-formed",
@@ -2424,12 +2425,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-ghost",
    "home": "custom-skills",
    "description": "Ghost — the control plane for the Ghost mail host (dovecot / postfix / rspamd): 21 ghost_* tools at version 0.1.0, registry identity ai.qompass/ghost, served by ghostd over MCP stdio (modern era only, 2026-07-28). Observe freely, act under the guard: observe-class tools are read-only; every action-class tool runs only behind a valid operator approval bound to the action's digest, or an in-scope Owner-flipped autonomy window — some actions are never autonomy-eligible in v1. Use when ghost is named, when mail, filter or host state on the Ghost host must be read, or when a guarded mail/host action is proposed. Trigger keywords: ghost, ghostd, ghost_status, ghost_mail_queue, ghost_dovecot_who, ghost_rspamd_stat, ghost_service_restart, ai.qompass/ghost. Not ghostpop (the frame-check instruments) — a name collision only.",
-   "version": "c071b540c461",
-   "content_sha256": "c071b540c46197c20197b7f6798023ff22be28e1ca468bf57a8b33cf4a784dca",
+   "version": "e1e128a98c2e",
+   "content_sha256": "e1e128a98c2e55b7c9177bb6ac2ed43976a4e33b4bf8cff28316c7a086bd5b49",
    "token_cost": {
-    "body": 1485,
+    "body": 1944,
     "references": 1726,
-    "total": 3211
+    "total": 3670
    },
    "verification": {
     "status": "well-formed",
@@ -2451,12 +2452,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-itchpack",
    "home": "custom-skills",
    "description": "Operate itchpack, the estate's itch.io packaging tool (CLI first + MCP face): validate a pack spec (itchpack-pack/1), run the D-1364 §4 policy gate over declared classes, stage a deterministic exact-set pack with hash manifests, verify it against its manifest, and prepare page-payload.json — then STOP. The upload is never itchpack's: the staged, verified pack hands off to the Owner-act butler push documented in the custom.ntranch connector doc. Use when planning, packaging, or verifying an itch pack, when a policy gate refusal needs reading, or when preparing a release up to — never past — the push. Trigger keywords: itchpack, itchpack_plan, itchpack_package, itchpack_verify_pack, pack spec, itchpack-pack/1, D-1364 policy gate, pack-manifest.json, page-payload.json, receipt.json, exact-set staging, butler handoff.",
-   "version": "60d96a073f67",
-   "content_sha256": "60d96a073f677f03808039bd62e1a7737b1b2d0854f6b63a3471d5c264e25eb3",
+   "version": "4583947d5b3e",
+   "content_sha256": "4583947d5b3e61bf4fe56fa1920fe5bd6398e742e600d942c221263930aa0c36",
    "token_cost": {
-    "body": 1565,
+    "body": 2002,
     "references": 2142,
-    "total": 3707
+    "total": 4144
    },
    "verification": {
     "status": "well-formed",
@@ -2478,12 +2479,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-maglia",
    "home": "custom-skills",
    "description": "Maglia — the estate's post-quantum VPN coordination plane (kernel WireGuard data plane, Rosenpass hybrid key plane, estate-built coordination plane): six maglia_* tools at 0.1.0, registry identity ai.qompass/maglia-mcp, served by the maglia-mcp stdio wrapper (modern era only, 2026-07-28) fronting maglia-coord on primo. Read the signed netmap and the audit chain; record presence, rotation schedule and audit alerts; enrol devices only behind a single-use Owner approval artefact bound to the device's public-key fingerprints, with the device pinned in the git-held policy. Use when maglia is named, when mesh membership, peer certificates or the audit chain must be read, or when a device enrolment is proposed. Trigger keywords: maglia, maglia-mcp, maglia-coord, maglia_enrol, maglia_netmap, maglia_presence, maglia_schedule, maglia_audit_dump, maglia_audit_alert, netmap, mesh enrolment. Not the WireGuard data plane itself (kernel) and not vongola (the gateway) — maglia is the coordination plane only.",
-   "version": "0906c285ad33",
-   "content_sha256": "0906c285ad3390975913215b7b50c07585f4e6a20d3088df421cce8556980e9e",
+   "version": "3043164bd673",
+   "content_sha256": "3043164bd67384e8698754c1c307724e68bec2a16052da7e03efc96d7b6da16e",
    "token_cost": {
-    "body": 2683,
+    "body": 3118,
     "references": 2799,
-    "total": 5482
+    "total": 5917
    },
    "verification": {
     "status": "well-formed",
@@ -2505,12 +2506,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-ontrack",
    "home": "custom-skills",
    "description": "OnTrack — Qompass AI's route-optimisation MCP server: 6 tools (app_status, parse_stop_file, geocode_stops, distance_matrix, optimize_route, export_route_csv) at version 0.2.0, registry identity ai.qompass/ontrack, over ontrack-core — parse → geocode → distance matrix → TSP solve (nearest-neighbour + 2-opt) → export, bounded at 64 stops, with haversine (offline, deterministic), osrm and google matrix backends, open/closed routes and a depot index, plus a loopback Streamable HTTP mode with bearer auth for the mobile bridge and an MCP Apps status board. Use when ontrack is named or a stop list must become an optimised route. Not the release skill: ontrack-release-publish (SK-0513) governs publishing the app and never mentions this server. Trigger keywords: ontrack, ontrack-mcp, optimize_route, parse_stop_file, geocode_stops, distance_matrix, export_route_csv, app_status, ai.qompass/ontrack.",
-   "version": "65cb12e46a8f",
-   "content_sha256": "65cb12e46a8f9993feab34a90a6b357fd38644f29dcd52fd55f2131583ebb3ea",
+   "version": "449570053cc0",
+   "content_sha256": "449570053cc063411fd6fb0595f721ef6e11aa15f7e151c58181bb209ff42214",
    "token_cost": {
-    "body": 1196,
+    "body": 1611,
     "references": 978,
-    "total": 2174
+    "total": 2589
    },
    "verification": {
     "status": "well-formed",
@@ -2532,12 +2533,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-qonfig",
    "home": "custom-skills",
    "description": "Use qonfig, the estate's dotfile manager (Rust port): parse, validate, plan, and apply link/clean/create/shell configs in YAML, JSON, or JSONC via its CLI, MCP server (modern era only), or A2A face; view a config as a 3D scene in its TUI. Use when working with qonfig configs, previewing or applying dotfile changes, or wiring qonfig into fleet tooling.",
-   "version": "c37bd6f3ef60",
-   "content_sha256": "c37bd6f3ef600d917337eeaa5bc9e49adbbe8de435c3bb64d8a8a8e176ced873",
+   "version": "adfb07334046",
+   "content_sha256": "adfb07334046104144a7a4503d62c42efa0ede425814d68276877aaaab3f8ab2",
    "token_cost": {
-    "body": 666,
+    "body": 1120,
     "references": 231,
-    "total": 897
+    "total": 1351
    },
    "verification": {
     "status": "well-formed",
@@ -2559,12 +2560,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-qudit",
    "home": "custom-skills",
    "description": "Qudit — Qompass AI's PC/laptop builder for SMB on-prem workstations, microservers and AI rigs: 6 tools (build_quote, build_validate, catalog_get_part, catalog_list_laptops, catalog_list_parts, qudit_status) at version 0.1.0, registry identity ai.qompass/qudit, over qudit-core — a parts catalog with per-record source citations, laptop repairability facts, build-script validation against the compatibility engine, and build-sheet generation. The same binary serves an A2A face (a2a-serve, loopback HTTP) and a paths doctor verb. Invocation is fail-closed: the --catalog requirement and XDG config defaults are part of operating it. Use when qudit is named, when a build sheet, compatibility validation, catalog or repairability question must be answered, or when its pricing-provider state matters. Trigger keywords: qudit, qudit-mcp, build_quote, build_validate, catalog_list_parts, catalog_list_laptops, qudit_status, ai.qompass/qudit.",
-   "version": "3834b460f7f6",
-   "content_sha256": "3834b460f7f6e9b60bf9e50de38af096470ec79893ca23458e25770b833a6ce6",
+   "version": "617dbb8a010a",
+   "content_sha256": "617dbb8a010a01e17ee05bc7c5ac238972981bc05e09e57d259aff3495f282cb",
    "token_cost": {
-    "body": 1329,
+    "body": 1743,
     "references": 1076,
-    "total": 2405
+    "total": 2819
    },
    "verification": {
     "status": "well-formed",
@@ -2586,12 +2587,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-qxet",
    "home": "custom-skills",
    "description": "Qxet — the fleet's content-addressed store for large binary artifacts (model weights, datasets, checkpoints): FastCDC chunking, SHA-256-addressed deduplicated chunks, canonical-JSON manifests, hash-verified fail-closed reads. Faces: the qxet CLI (qxet-cli) and qxet-serve (MCP modern era 2026-07-28 + A2A on 127.0.0.1:8735 + CLI verbs over one shared dispatch). Use when storing, fetching, listing, verifying, or garbage-collecting large artifacts with content IDs, or wiring qxet into a pipeline.",
-   "version": "25b9622a8757",
-   "content_sha256": "25b9622a87571fa679a75747d2b844b0ebc16fc7dda9387d87aac448208c35b8",
+   "version": "14654c912c0e",
+   "content_sha256": "14654c912c0e3a22c4371b44f267f66c8b7765675d2a37b9390edbcd160dd4b4",
    "token_cost": {
-    "body": 1641,
+    "body": 2095,
     "references": 248,
-    "total": 1889
+    "total": 2343
    },
    "verification": {
     "status": "well-formed",
@@ -2613,12 +2614,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-seahawk",
    "home": "custom-skills",
    "description": "Operate seahawk, the estate's authenticated MCP broker: Unreal Engine's built-in MCP behind token auth and class curation (read/write/execute, execute default-deny), the S4 computer-use provider, the Blender provider packs, and the TargetAdapter packs (Unity, Godot, generic-GUI floor) — all under an append-only op log. The deployed primo config serves the full 42-tool profile by default; the core profile is 4 tools. Use when brokering editor or GUI actions through seahawk, enabling an execute-class tool, or auditing what was applied. Trigger keywords: seahawk, broker, agent_token, operator_token, execute default-deny, op log, tool_profile, code.feedback, target.list, seahawk_fetch.",
-   "version": "cad02d125569",
-   "content_sha256": "cad02d125569f0b16f080380480513a58c2a179adbb93ad5a34cb7472bf11c49",
+   "version": "54ad42522d18",
+   "content_sha256": "54ad42522d18335dcc876fbdc261ec473fe7fd5834b293c25bc1373593be351a",
    "token_cost": {
-    "body": 1828,
+    "body": 2275,
     "references": 1841,
-    "total": 3669
+    "total": 4116
    },
    "verification": {
     "status": "well-formed",
@@ -2640,12 +2641,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-slipway",
    "home": "custom-skills",
    "description": "Operate slipway, the deterministic release MCP for the Owner's own Android apps: 15 tools in class order — read (slipway_status, toolchain, inspect, verify, release_check, certify, bundle_check), execute (build, install, device_open, device_verify, device_close, drive_app), consequential (sign, release) gated by the signed-authority chain, every action on the slipway.receipt log. Use when building, verifying, signing, or preparing a release of an estate Android app, or checking certification verdicts. Trigger keywords: slipway, release MCP, slipway_sign, slipway_release, certify, not_certified, receipt log, signed-authority.",
-   "version": "84779aaeda3a",
-   "content_sha256": "84779aaeda3aa5082620a8e66300d67fd184277639e66f5a32ed654e2339f8aa",
+   "version": "f7ffea37f9a4",
+   "content_sha256": "f7ffea37f9a46f6e3c8d3a8f3010d5d1c99b9fd0b34bad7c410d8551cd740d27",
    "token_cost": {
-    "body": 544,
+    "body": 963,
     "references": 312,
-    "total": 856
+    "total": 1275
    },
    "verification": {
     "status": "well-formed",
@@ -2667,12 +2668,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-tackle",
    "home": "custom-skills",
    "description": "Operate tackle, the live game-editor broker MCP: a running Unity editor connects to tackle's local bridge — the port is configurable (9770 is only the first-try default) and the address of record is the capability file the server publishes — and tackle exposes its scene and objects over stdio: 18 tools, U1 read core, U2 undo-grouped write core. Use when an agent needs to inspect or modify a live Unity scene through the broker instead of batchmode, or when checking tackle's standardization state. Trigger keywords: tackle, live editor broker, U1 read core, U2 write core, editor bridge, capability file, TACKLE_PORT.",
-   "version": "c05a85fa361e",
-   "content_sha256": "c05a85fa361ef949160a05ff158b868105d00b64815fe5ce2cec4437794aca1e",
+   "version": "7ed60cf75430",
+   "content_sha256": "7ed60cf75430a3bef61c253d8a798cc480d581653ecd66839a79881d3674b7f9",
    "token_cost": {
-    "body": 1147,
+    "body": 1539,
     "references": 1606,
-    "total": 2753
+    "total": 3145
    },
    "verification": {
     "status": "well-formed",
@@ -2694,12 +2695,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite",
    "home": "custom-skills",
    "description": "Use theodolite, the estate's headless LSP bridge MCP — 15 read tools over pinned LSP sessions (session_status, diagnostics, hover, definition, declaration, type_definition, implementation, references, document_symbols, workspace_symbols, completion, formatting, code_actions listing-only, rename_preview, session_restart), plus two apply tools under the mutation gate (deployed bridge.toml: mutation = \"off\" — read-only by config, not by construction). The deployed config is the estate config (byte-identical to the repo fixture `tests/fixtures/deployed-bridge.toml`): 75 servers / 23 checkers at the 2026-11-30 merge, extended 2026-12-22 with the diver-spec Python set (basedpyright, ty, pyrefly, ruff, jedi, ruff-check) and 20 languages (Nix and Markdown first by Owner ruling). Use when a lane needs LSP diagnostics or semantics without an editor, when choosing theodolite vs periscope, or when a zero-diagnostics result must be verified. Trigger keywords: theodolite, bridge.toml, mutation gate.",
-   "version": "c5900055019b",
-   "content_sha256": "c5900055019b211e65139cb900d0721b89d45d9f96ff10059599360f68253395",
+   "version": "687e340e4df3",
+   "content_sha256": "687e340e4df343dc906ecf7451845a7f71f6071c75d4d1c6d15667c04555a41f",
    "token_cost": {
-    "body": 2645,
+    "body": 3068,
     "references": 3426,
-    "total": 6071
+    "total": 6494
    },
    "verification": {
     "status": "well-formed",
@@ -2721,12 +2722,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-vongola",
    "home": "custom-skills",
    "description": "Operate vongola-mcp, the read-only operator instrumentation for the vongola TLS gateway: cert_status, log_counters, routes_list, tls_stats, upstream_health. Use when checking gateway certificate state, route/upstream health, or TLS statistics, and when reasoning about the gateway itself (Pingora clean-room proxy, TLS 1.3 + ML-KEM hybrid, never a Tor exit). Trigger keywords: vongola, vongola-mcp, cert_status, upstream_health, tls_stats, gateway daemon, daemon.unavailable.",
-   "version": "0d44e0694187",
-   "content_sha256": "0d44e069418741cb71def98ce9604fe9aff5569d691d643f14664424e31a0014",
+   "version": "a08e8fbbd552",
+   "content_sha256": "a08e8fbbd552bb90b30ad0a2df3fcb0cd0d27126770cd3894720f4d86a7bb5dd",
    "token_cost": {
-    "body": 1718,
+    "body": 2073,
     "references": 3128,
-    "total": 4846
+    "total": 5201
    },
    "verification": {
     "status": "well-formed",
@@ -2748,12 +2749,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-wannier",
    "home": "custom-skills",
    "description": "Work with wannier, the Qompass sibling of boudoir: a deterministic CLI scaffolder over the Qompass template catalogue AND an rmcp MCP server (the boudoir-pattern five tools over wannier's own catalogue; the CLI stays whole as the hand surface). Installed at /opt/wannier (0.4.0, verified 2026-12-19). Use when scaffolding from the Qompass catalogue, checking wannier's surface state, or citing the Bloch split (Qompass scaffolds and catalogue here; the other lane's templates live in boudoir). Trigger keywords: wannier, Qompass scaffolder, catalogue, template, boudoir sibling, flake.",
-   "version": "938854e68a9a",
-   "content_sha256": "938854e68a9ab0d73944b59df7b75144ac4b6ff5fbbf6aee7a925182fea7ce3b",
+   "version": "764d9d48fbed",
+   "content_sha256": "764d9d48fbed14319822b0edd09674b102b8b1c5539ac3d4fac661364bc8a43b",
    "token_cost": {
-    "body": 1524,
+    "body": 1890,
     "references": 1561,
-    "total": 3085
+    "total": 3451
    },
    "verification": {
     "status": "well-formed",
@@ -2775,12 +2776,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-prove-with-fathom",
    "home": "custom-skills",
    "description": "Package evidence into digest-sealed bundles, bind reconstruction claims into stored proofs, verify either one fresh, and write fathom-spec/1 spec records. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `export_evidence_bundle`, `verify_evidence_bundle`, `build_reconstruction_obligation_ledger`, `verify_reconstruction_proof`, `delete_reconstruction_proof`, `spec_record`. Use when evidence envelopes must be sealed into a verifiable bundle, a reconstruction's claims must be bound to its retained export as a proof and re-checked, a stored proof must be deleted by an operator, or a spec record must be written, validated, or diffed. Trigger keywords: export_evidence_bundle, verify_evidence_bundle, build_reconstruction_obligation_ledger, verify_reconstruction_proof, delete_reconstruction_proof, spec_record, reconstruction proof, obligation ledger, evidence bundle.",
-   "version": "d70c6ad3036d",
-   "content_sha256": "d70c6ad3036d0d227931abc928b28e09afa55c4c268e0cc9cda8b8f00b664469",
+   "version": "48ccafc66625",
+   "content_sha256": "48ccafc66625e181f90bdee8f023c6310e062c25052e3ddf413d02307dd249ac",
    "token_cost": {
-    "body": 5796,
+    "body": 6240,
     "references": 2409,
-    "total": 8205
+    "total": 8649
    },
    "verification": {
     "status": "well-formed",
@@ -2802,12 +2803,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-artefact-gates",
    "home": "custom-skills",
    "description": "Run fathom's three read-only artefact gates of record: the GGUF intake gate (pinned gguf-radar), the model-artefact gate (model_gate.py), and the serve-verdict census (serve-gate/1, P-11). Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `scan_gguf_artifact`, `scan_model_artifact`, `scan_serve_verdict`. Use when a model artefact must be gated before any load, a GGUF must be scanned, or a serve run's verdict artefact must be classified VALID or INVALID before its output is trusted. Trigger keywords: scan_gguf_artifact, scan_model_artifact, scan_serve_verdict, gguf-radar, model_gate, intake gate, serve verdict, P-11.",
-   "version": "c4336008ac6a",
-   "content_sha256": "c4336008ac6a156bd6a02e23806a9e08fbe7adec7637841bd12caf53f2ac10df",
+   "version": "e75fb87f0827",
+   "content_sha256": "e75fb87f08274e4b9788fc5cd3e794395ecef28f5a700468edfc35cb896b8e4b",
    "token_cost": {
-    "body": 2346,
+    "body": 2730,
     "references": 1201,
-    "total": 3547
+    "total": 3931
    },
    "verification": {
     "status": "well-formed",
@@ -2829,12 +2830,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-async-tasks",
    "home": "custom-skills",
    "description": "Operate fathom's task-shaped tools across sessions: submit a long-running extraction-class call as an MCP Task in one session, persist the handle, and collect the result by handle in a fresh session — including the no-re-discover rule (a collecting session that re-runs server/discover rebinds itself and orphans prior handles with 'unknown task'; go straight to tasks/get). Covers the persistent `fathom serve --http` requirement (the Tasks store is in-process memory; a stdio spawn dies with its session and takes its handles with it), polling at the server's stated pollIntervalMs, and TTL expiry handling. Use when a fathom call must outlive its session, when collecting a previously submitted fathom task, or when a collect fails with 'unknown task'. Trigger keywords: fathom tasks, submit collect, tasks/get, cross-session collect, unknown task, no-re-discover, task handle, SEP-2663 fathom.",
-   "version": "d921d1f2a3b8",
-   "content_sha256": "d921d1f2a3b8792f98c33898a8adf275063cf7c3ef5f90d562660b676c281e31",
+   "version": "068873419589",
+   "content_sha256": "068873419589f34bdc0af5b98570255466caf4af524d384632a7c4dd48c24700",
    "token_cost": {
-    "body": 1070,
+    "body": 1465,
     "references": 471,
-    "total": 1541
+    "total": 1936
    },
    "verification": {
     "status": "well-formed",
@@ -2856,12 +2857,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-dynamic-census",
    "home": "custom-skills",
    "description": "Run fathom's dynamic census over a core file: the scripted plain-gdb lane (dyn_census.py driver + fathom-dyn.sh wrapper on primo) that censuses a core's regions and searches declared patterns, emitting fathom-dyn-census 1 JSON where NT_FILE is the mapping truth and PT_LOAD is the content truth, elided regions are first-class, and every hit is stamped via core or backing-file. Also covers the live route: the watchpoint family (watch_set / watch_hits / watch_clear) over a seat session, via the fathom_watch_agent ptrace helper. Use when a core file needs a dynamic census for fathom RE work, when setting up or re-running the fathom-dyn gate battery, when a live target's address accesses need censusing, or when asked about launch/attach routes for a title (those are refusals without a per-title Owner execution ruling). Trigger keywords: fathom-dyn, dynamic census, dyn_census.py, core file census, NT_FILE, PT_LOAD, elided region, FATHOMDYN-ENV, FATHOMDYN-RULING, ptrace_scope, gcore, watch_set.",
-   "version": "da9f794d5808",
-   "content_sha256": "da9f794d580831b02f9305bbc3a133d9b2bc3c32cd48f69539e01f630ee1b4c2",
+   "version": "c4c5a8f2369f",
+   "content_sha256": "c4c5a8f2369fa1d29b2bcfddda0d9085af3174837a280f59f9d79e9e2430efae",
    "token_cost": {
-    "body": 2816,
+    "body": 3220,
     "references": 409,
-    "total": 3225
+    "total": 3629
    },
    "verification": {
     "status": "well-formed",
@@ -2883,12 +2884,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-game-pipeline",
    "home": "custom-skills",
    "description": "Compose fathom's game reverse-engineering pipeline end to end: census the game tree, extract per engine, decode the extracted payloads, and seal the run's evidence into a verified bundle — with the hand-off artefact and stop condition for each leg. The census/extraction leg is operated by ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games, decode classes by their own skills, and the bundle leg by ai-mcp-mcp-skill-over-mcp-async-prove-with-fathom; this skill is the composition none of them states. Use when a game title enters the RE pipeline and one lane must carry it from first census to sealed evidence. Trigger keywords: fathom game pipeline, census extract decode bundle, RE pipeline, end-to-end extraction.",
-   "version": "bf0595fb72d6",
-   "content_sha256": "bf0595fb72d615c14ad5142642268255bc2d7ea05686f2265a70694825babd18",
+   "version": "c249669eb3b8",
+   "content_sha256": "c249669eb3b8417102152f32993ac4f4eb173268de3dd078fc54b736b06048a5",
    "token_cost": {
-    "body": 1626,
+    "body": 2011,
     "references": 13639,
-    "total": 15265
+    "total": 15650
    },
    "verification": {
     "status": "well-formed",
@@ -2910,12 +2911,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-ghidra-il2cpp",
    "home": "custom-skills",
    "description": "The IL2CPP trio over a seeded Ghidra project + script.json map: apply the map, decompile a method, read cross-references. Coverage is CONTRACT-ONLY: the suite proves the target_unavailable refusal for a missing project; the positive paths are environment-bound and unproven. Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `il2cpp_apply`, `il2cpp_decompile`, `il2cpp_xrefs`. Use when an IL2CPP Ghidra project and its script.json map exist (or are believed to exist) under fathom's roots and the map must be applied, a method decompiled, or cross-references read — or a caller must be told, precisely, what is and is not proven about these tools. Trigger keywords: fathom il2cpp, il2cpp_apply, il2cpp_decompile, il2cpp_xrefs, script.json method map, IL2CPP Ghidra project, target_unavailable contract.",
-   "version": "df187a70d20e",
-   "content_sha256": "df187a70d20e1188d37b1f45f6521657b09532d7782dca5b12daf400c1dcda07",
+   "version": "5bcae52b3ef4",
+   "content_sha256": "5bcae52b3ef46b1eadd195e1d8e45144c5f496d57f768f9ed660038afb5b3bec",
    "token_cost": {
-    "body": 2909,
+    "body": 3358,
     "references": 1176,
-    "total": 4085
+    "total": 4534
    },
    "verification": {
     "status": "well-formed",
@@ -2937,12 +2938,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-memory-scans",
    "home": "custom-skills",
    "description": "Run fathom's live-process memory scans over a seat target: wildcard AOB pattern search, typed value scan sessions (open, narrow, page), and the estate session-table artefact that binds a target's scans, chains, structures, watchpoints, and patch records into one deterministic file. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `scan_aob`, `scan_new`, `scan_next`, `scan_results`, `session_table`. Use when a live seat target's memory must be searched by byte pattern or by typed value, a scan session must be narrowed or paged, or a session table must be written, read, or diffed as the record of a seat session's work. Trigger keywords: scan_aob, scan_new, scan_next, scan_results, session_table, AOB pattern, memory scan session, scan-<16 hex>, session table, value scan.",
-   "version": "c0e3b1ca5ebf",
-   "content_sha256": "c0e3b1ca5ebff242d6f093676ea74d4cee89c4884ea81f5ad5be3bd8d682e51c",
+   "version": "58999b523f1d",
+   "content_sha256": "58999b523f1dc494108a207259d046cb6192bee057f6877edc6e85700e4bc923",
    "token_cost": {
-    "body": 5845,
+    "body": 6243,
     "references": 2544,
-    "total": 8389
+    "total": 8787
    },
    "verification": {
     "status": "well-formed",
@@ -2964,12 +2965,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-pointer-scans",
    "home": "custom-skills",
    "description": "Work fathom's pointer and watchpoint family over a seat target: snapshot the pointer graph as a deterministic pointermap, scan it backwards for restart-surviving pointer chains, re-resolve chains against a live target or a second map, and arm, read, and clear hardware data watchpoints. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `pointer_rescan`, `pointer_scan`, `pointermap_snapshot`, `watch_clear`, `watch_hits`, `watch_set`. Use when an address found in a live target must be turned into a restart-surviving pointer chain, chains must be re-validated after a restart or against a second snapshot, or a memory address must be watched for writes/accesses with an exact hit census. Trigger keywords: pointer_rescan, pointer_scan, pointermap_snapshot, watch_clear, watch_hits, watch_set, pointermap, ptrmap-, pointer chain, watchpoint, watch-<16 hex>, hardware watch.",
-   "version": "21abb68af76a",
-   "content_sha256": "21abb68af76a78457b9c1fa207c942302de597995058808fa2e640d0fc92519d",
+   "version": "86865617491a",
+   "content_sha256": "86865617491ab75e068f54073a53f415b91efc82fbe20efb8a6f194e105794b8",
    "token_cost": {
-    "body": 5880,
+    "body": 6242,
     "references": 2115,
-    "total": 7995
+    "total": 8357
    },
    "verification": {
     "status": "well-formed",
@@ -2991,12 +2992,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-godot-pipeline",
    "home": "custom-skills",
    "description": "Run a Godot title through the estate pipeline: re-home census and inventory gates, PCK extraction, GST2 texture transcode to PNG via fathom decode_godot_textures under a seat config, the res://-path remap index, the three-target skeleton battery (Linux + Windows PE32+ + Android aarch64) with the freshness-no-op trap named, and the callable form of every step via the gantry MCP tools (pipeline_census, pipeline_transcode_textures, pipeline_skeleton_build, pipeline_inventory_validate). Proven end-to-end on Modification App 0.12.3 (6,999/6,999 textures, battery 9/9, checker --full CLEAN). Use when a Godot title enters the one-game-at-a-time pipeline, when a rung needs re-running, or when wiring a title's extraction outputs into its clean-room build. Trigger keywords: godot pipeline, GST2, ctex, scaledtex, decode_godot_textures, re-home, skeleton battery, remap index, check_game_home.",
-   "version": "994865a1774b",
-   "content_sha256": "994865a1774bb9bc0ef097aabc77c80aeef29b04d54e6a196e41d2ae62411712",
+   "version": "e76e4137ba87",
+   "content_sha256": "e76e4137ba878fcc2b4ff53260ddb5af2b9932729a495877a6519a9d3a631fc1",
    "token_cost": {
-    "body": 1608,
+    "body": 2064,
     "references": 767,
-    "total": 2375
+    "total": 2831
    },
    "verification": {
     "status": "well-formed",
@@ -3018,12 +3019,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory",
    "home": "custom-skills",
    "description": "Run memory scans against a running target with fathom's scan family (scan_new / scan_next / scan_results / scan_aob) over seat-session handles: first-scan type selection, unknown-value workflows, differential narrowing, AOB signature scans, and the session discipline that keeps a scan resumable and its artefact deterministic. Use when a lane needs a runtime value census — finding the address of a value that changes, identifying an unknown field by how it moves, or locating a byte signature in a live process. Trigger keywords: scan_new, scan_next, scan_results, scan_aob, seat session, memory scan, unknown initial value, increased by, AOB, fathom_memscan.",
-   "version": "0621041de589",
-   "content_sha256": "0621041de5898ed8eb9cafc4e622cba81e91b6ff3b7aa92025fe8df39cb31047",
+   "version": "ef91e5815d8c",
+   "content_sha256": "ef91e5815d8cc079e1c41684eab84ae86702923a96ed6ff0ad741a34d2edcade",
    "token_cost": {
-    "body": 1789,
+    "body": 2168,
     "references": 496,
-    "total": 2285
+    "total": 2664
    },
    "verification": {
     "status": "well-formed",
@@ -3045,12 +3046,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra",
    "home": "custom-skills",
    "description": "Search and scan a Ghidra program: byte patterns, instruction and inventory search, string census, IOC extraction, crypto / malware-behavior / anti-analysis detectors (blind spots stated), raw-byte disassembly, provider scripts, and user property maps. Covers 13 fathom tools (full section each): `detect_crypto_constants`, `detect_malware_behaviors`, `disassemble_bytes`, `extract_iocs_with_context`, `find_anti_analysis_techniques`, `get_property`, `list_properties`, `list_property_maps`, `list_scripts`, `list_strings`, `search_byte_patterns`, `search_instructions`, `search_inventory`. Use when bytes, instructions, names or strings must be found; IOCs, crypto constants, malware behaviors or anti-analysis techniques scanned for (blind spots stated); a byte range disassembled without a containing function; or provider scripts or user properties censused. Trigger keywords: fathom ghidra search, search_byte_patterns, search_instructions, list_strings, crypto constants, property maps.",
-   "version": "b70058eed2d1",
-   "content_sha256": "b70058eed2d1f26a3ca23a9ea27e5993584eba8ad9ff786ff926ff54a65681c5",
+   "version": "ef816aaf84d5",
+   "content_sha256": "ef816aaf84d5b608beb348ecf875512a6c426a273bf6653b6d6bf7b5949ee4de",
    "token_cost": {
-    "body": 1565,
+    "body": 1955,
     "references": 10732,
-    "total": 12297
+    "total": 12687
    },
    "verification": {
     "status": "well-formed",
@@ -3072,12 +3073,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-tag-fathom-ghidra-functions",
    "home": "custom-skills",
    "description": "Work Ghidra function tags through fathom: define tags, apply and remove them per function or in batch, comment tag definitions, and query both directions — a function's tags, and the functions carrying a tag. Covers 9 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `add_function_tag`, `batch_add_function_tags`, `batch_remove_function_tags`, `create_function_tag`, `get_function_tags`, `list_function_tags`, `remove_function_tag`, `search_functions_by_tag`, `set_function_tag_comment`. Use when functions in a Ghidra program need tagging or untagging, a tag must be defined or commented, the tags on a function must be read, or the functions carrying a tag must be found through fathom. Trigger keywords: create_function_tag, add_function_tag, batch_add_function_tags, search_functions_by_tag, get_function_tags, list_function_tags, ghidra function tags.",
-   "version": "748686b8f30b",
-   "content_sha256": "748686b8f30bcb1c956acb68ec746df8090215e2d7947b10fc843714f8d97a22",
+   "version": "3f5664e147cc",
+   "content_sha256": "3f5664e147cc8e34bf4e961dc129f685d4d7a1fd652b04c7f1fda67b84397bd0",
    "token_cost": {
-    "body": 1441,
+    "body": 1813,
     "references": 9193,
-    "total": 10634
+    "total": 11006
    },
    "verification": {
     "status": "well-formed",
@@ -3099,12 +3100,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-trace-fathom-ghidra-xrefs",
    "home": "custom-skills",
    "description": "Trace cross-references in a Ghidra program through fathom: read references into and out of an address, census defined data items (plain and ranked by referencedness), and assert or retract memory references by exact from/to pair. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `add_memory_reference`, `get_xrefs_from`, `get_xrefs_to`, `list_data_items`, `list_data_items_by_xrefs`, `remove_reference`. Use when references into or out of an address must be read, defined data items must be censused or ranked by how referenced they are, or a memory reference must be added or removed in a Ghidra program through fathom. Trigger keywords: get_xrefs_to, get_xrefs_from, list_data_items, list_data_items_by_xrefs, add_memory_reference, remove_reference, ghidra xrefs, cross-references.",
-   "version": "ac9e97111da2",
-   "content_sha256": "ac9e97111da2615cce3c62258a551174d94ff7253bb40a8ee8f2a69bc7cd1dd7",
+   "version": "33886ab3f2a9",
+   "content_sha256": "33886ab3f2a9f7d03094967787f5fda884dd306d69307584f1a28212d0528533",
    "token_cost": {
-    "body": 5275,
+    "body": 5625,
     "references": 1797,
-    "total": 7072
+    "total": 7422
    },
    "verification": {
     "status": "well-formed",
@@ -3126,12 +3127,12 @@
    "dir_name": "ai-mcp-mcp-skill-over-mcp-async-trace-fathom-pointer-chains",
    "home": "custom-skills",
    "description": "Find and maintain pointer chains into a running target with fathom's pointer family (pointermap_snapshot / pointer_scan / pointer_rescan) over seat-session handles, and carry chains between sessions in the fathom-session-table/1 artefact (session_table tool): the snapshot → scan → rescan workflow that survives a target restart, module-relative chain forms, and the determinism discipline of pointermap artefacts. Use when a lane needs a stable route to a value whose address moves every run — a field that must be re-found after relaunch, or a chain to hand to the dissect (L3) or patch (L6) lanes. Trigger keywords: pointermap_snapshot, pointer_scan, pointer_rescan, session_table, pointer chain, pointermap, rescan, fathom_pointers.",
-   "version": "ab56eb9465c6",
-   "content_sha256": "ab56eb9465c67b0a176672229d6930fc873a51e275b52f414c4f2e5ba967d2a4",
+   "version": "cc84c331cde1",
+   "content_sha256": "cc84c331cde1e9016288ec9b4eac3338a186f90e364a886a79d7d7b942fae6e6",
    "token_cost": {
-    "body": 1014,
+    "body": 1393,
     "references": 228,
-    "total": 1242
+    "total": 1621
    },
    "verification": {
     "status": "well-formed",
@@ -3153,12 +3154,12 @@
    "dir_name": "ai-mcp-mcp-task-async-author-task-surfaces",
    "home": "custom-skills",
    "description": "Author MCP Tasks surfaces (the io.modelcontextprotocol/tasks extension, SEP-2663, Stable 2026-07-28) on estate MCP servers: task-augmented tools/call returning CreateTaskResult with resultType \"task\", server-sole-decider negotiation, the -32021 missing-capability refusal, the five-state lifecycle driven by tasks/get, tasks/update and tasks/cancel, ttlMs and pollIntervalMs discipline, and status notifications. Conversion of an existing synchronous call to task-shape is never a default: it requires the standing rule's recorded trial-and-compare on the same workload first. Use when adding, reviewing, or ruling fit for a Tasks surface on any fleet MCP server, or when a call's duration or approval-wait shape is being considered for task conversion. Trigger keywords: MCP Tasks, SEP-2663, io.modelcontextprotocol/tasks, CreateTaskResult, task-augmented, tasks/get, long-running tool call.",
-   "version": "5ad4decaa5a2",
-   "content_sha256": "5ad4decaa5a212552d2052bc1d50fece42759046ef9f3e719f2018a82d6f2431",
+   "version": "05f1b354bb52",
+   "content_sha256": "05f1b354bb52ada362eadf27c844023a37743b09a2f6b0992e574a54d43398dd",
    "token_cost": {
-    "body": 3655,
-    "references": 2062,
-    "total": 5717
+    "body": 4151,
+    "references": 2096,
+    "total": 6247
    },
    "verification": {
     "status": "well-formed",
@@ -3180,12 +3181,12 @@
    "dir_name": "ai-mcp-mcp-tool-async-profile-annotations",
    "home": "custom-skills",
    "description": "Profile and cure MCP tool annotations on estate MCP servers: the four hints (readOnlyHint, destructiveHint, idempotentHint, openWorldHint) with spec meanings and omitted-defaults (readOnly false, destructive true, idempotent false, openWorld true — so an unannotated pure read presents as a destructive open-world write), deriving each tool's true profile from its handler (filesystem writes and overwrites, network reach, repeat-call effects), the fleet failure shapes (blanket write profiles marking deletes non-destructive, posture formulas whose idempotent rule degenerates, read-only tools that write), and the caveat that annotations are hints, never guarantees. Use when annotating MCP tools, auditing or curing a server's annotation profile, writing a capability doc's §3 table, or reviewing tools/list annotation output. Trigger keywords: annotate MCP tools, tool annotations, readOnlyHint, destructiveHint, idempotentHint, openWorldHint, ToolAnnotations, annotation profile, spec defaults.",
-   "version": "90854b1d0cd5",
-   "content_sha256": "90854b1d0cd5af4f6afddb8832bf29436518609f345b10e77e9792f0fe3c1aa1",
+   "version": "a91eaa9543f3",
+   "content_sha256": "a91eaa9543f3cf8a1c4f08a01a7f86e8000502a466e37a9d2ba4a7ff577e57ca",
    "token_cost": {
-    "body": 2918,
+    "body": 3357,
     "references": 1567,
-    "total": 4485
+    "total": 4924
    },
    "verification": {
     "status": "well-formed",
@@ -3207,12 +3208,12 @@
    "dir_name": "ai-mcp-mcp-tool-async-serve-luarocks-lifecycle",
    "home": "custom-skills",
    "description": "Serve the LuaRocks lifecycle as MCP tools and tasks on skillhost: make, update, test, validate, and publish as composable verbs — fast verbs as plain tools, long verbs task-shaped under SEP-2663, publish behind an approval hold — with the lifecycle skills served as resources under SEP-2640 and gunsmith/bespoke as the catalogue. Use when wiring the rock lifecycle into skillhost or a fleet MCP surface. Trigger keywords: rocks over MCP, skillhost, SEP-2640, SEP-2663.",
-   "version": "f92135e37371",
-   "content_sha256": "f92135e373715dc653141f0dead1c15e1401d86075d99ac9a27c0d51f7c6b37a",
+   "version": "436b93bf1a1c",
+   "content_sha256": "436b93bf1a1c716002bf750124159ddcd8bb16398d3bc72ccaff431a25055b35",
    "token_cost": {
-    "body": 1575,
+    "body": 2037,
     "references": 367,
-    "total": 1942
+    "total": 2404
    },
    "verification": {
     "status": "well-formed",
@@ -3234,12 +3235,12 @@
    "dir_name": "api-and-interface-design",
    "home": "custom-skills",
    "description": "Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.",
-   "version": "3027a5f35886",
-   "content_sha256": "3027a5f35886500eb19fa65da57d7eeedde588f6da196c1be741a1af7398cf69",
+   "version": "ef5b0d553e04",
+   "content_sha256": "ef5b0d553e04cc27000f7b9e3ef222e363fd0ee051415f1f07363f62c86c951c",
    "token_cost": {
     "body": 3693,
-    "references": 270,
-    "total": 3963
+    "references": 0,
+    "total": 3693
    },
    "verification": {
     "status": "well-formed",
@@ -3261,12 +3262,12 @@
    "dir_name": "azure-diagnostics",
    "home": "custom-skills",
    "description": "Debug Azure production issues using AppLens, Azure Monitor, resource health, and safe triage, including evidence-only diagnosis without live access. WHEN: debug production issues, troubleshoot app service, app service high CPU, app service deployment failure, troubleshoot container apps, container app 503 or target port mismatch, troubleshoot functions, function telemetry missing or stopped after a config/connection-string change, troubleshoot AKS, VM RDP, Linux SSH, VM black screen, can't connect to VM, reset VM password, NSG or firewall blocking, kubectl cannot connect, kube-system/CoreDNS failures, pod pending, crashloop, node not ready, upgrade failures, analyze logs, KQL, insights, image pull failures, cold start issues, health probe failures, resource health, root cause of errors, troubleshoot event hubs, troubleshoot service bus, messaging SDK error, AMQP connection failure, message lock lost, lock renewal during long-running processing, service bus dead letter.",
-   "version": "9df95cdb508c",
-   "content_sha256": "9df95cdb508c659fa3f46a9b50e7c58577b378b026f2bbb08f1babc1f5727d8a",
+   "version": "e24a2085ce3d",
+   "content_sha256": "e24a2085ce3da80df6a5b2041f94e38787651556f6dedd3498f19e12359e0e35",
    "token_cost": {
-    "body": 2018,
+    "body": 2479,
     "references": 12478,
-    "total": 14496
+    "total": 14957
    },
    "verification": {
     "status": "well-formed",
@@ -3288,12 +3289,12 @@
    "dir_name": "build-targets-ship",
    "home": "custom-skills",
    "description": "Build and ship estate games/apps for Android, Linux, and Windows from one deterministic core: where the three targets genuinely differ (windowing and input, packaging, GPU API, perf budgets, filesystem rules) and where a single practice serves all three (spec-driven content, frozen deterministic artefacts, census-gated inventories). Includes the rustup cross-target std check and the freshness-no-op trap for cross-compile steps. Use when scaffolding a title's three-target build, reviewing a build battery, choosing a packaging route, or writing per-target UI/input guidance. Trigger keywords: cross-target, Android build, Windows PE, aarch64, rustup target, packaging, three-target proof.",
-   "version": "e2b337a777a1",
-   "content_sha256": "e2b337a777a18518fd0cdbfdcacf30b41a906c4c44230a5e6e02c76fa33eb10d",
+   "version": "55fa27b2e799",
+   "content_sha256": "55fa27b2e799b72c1fc8178106d6c92ebac403785d13a092a28de751e04a8cec",
    "token_cost": {
-    "body": 995,
+    "body": 1413,
     "references": 473,
-    "total": 1468
+    "total": 1886
    },
    "verification": {
     "status": "well-formed",
@@ -3315,12 +3316,12 @@
    "dir_name": "bunker-binary-cache-operate",
    "home": "custom-skills",
    "description": "Work with bunker, the estate's Nix binary cache with post-quantum hybrid signing, from its current state: five binaries at primo /opt/bunker/bin (bunker, bunker-mcp, bunker-proxy, bunkeradm, bunkerd), the 8-tool MCP face (artifact_prune included, landed 2026-12-15) with MCP Tasks wiring on artifact_push + path_push, the triple-sign law (Ed25519 compatibility arm, advertised hybrid Ed25519+ML-DSA identity, SPHINCS+ third arm), the classical_public_key rule for stock-Nix consumers, file-based key custody, the bunker-proxy TLS front, and the production service at bunker.qompass.ai:4430 live since 2026-12-12. Use when a lane touches bunker caches, signing, custody, the bunker MCP face, the proxy, or the /opt install. Trigger keywords: bunker, bunkerd, bunkeradm, bunker-proxy, triple-sign, classical_public_key, narinfo, hybrid signing, SPHINCS.",
-   "version": "20f1e1a9884a",
-   "content_sha256": "20f1e1a9884a4e4e6105ad9a468f27656012b267db86cca6fbbd8b9b8e977281",
+   "version": "a9b20ccb379b",
+   "content_sha256": "a9b20ccb379be7816ec3efb25b80801164d2d6c885806693fab67b5d9d374c40",
    "token_cost": {
-    "body": 1861,
+    "body": 2280,
     "references": 1539,
-    "total": 3400
+    "total": 3819
    },
    "verification": {
     "status": "well-formed",
@@ -3342,12 +3343,12 @@
    "dir_name": "business-advertising-run",
    "home": "custom-skills",
    "description": "Plan, launch, change and evaluate paid advertising: business goal, audience, channel choice, creative, budget, staged approval and performance analysis. Use for any request to write, create or improve an ad, and for whether an image, claim, logo, likeness or copy may be used in advertising.",
-   "version": "65a15d593428",
-   "content_sha256": "65a15d593428072970b042440ea61efe8a7567ab21810b833a78cd676fb1429c",
+   "version": "6b36d2d18e3c",
+   "content_sha256": "6b36d2d18e3c6d4c38a0fd8b07fab3653784cf6bbf9f97a6926437c6ed2d2820",
    "token_cost": {
-    "body": 2792,
+    "body": 3230,
     "references": 337,
-    "total": 3129
+    "total": 3567
    },
    "verification": {
     "status": "well-formed",
@@ -3369,12 +3370,12 @@
    "dir_name": "business-briefs-produce",
    "home": "custom-skills",
    "description": "Produce a short, decision-first brief for one exact business: the finding that changes what the owner should do next, with date, source and next step. Use for a one-off business brief, a preview, or setting up and running a recurring brief on an approved schedule.",
-   "version": "484783ffd071",
-   "content_sha256": "484783ffd0718def2d1bc947db54da7e4909c43b074eb58a2ff1d72333f4a5cf",
+   "version": "395183e9c9cb",
+   "content_sha256": "395183e9c9cbde3404f1bd9049a2d43e17f0030e181f10c6be3f6743705ddaea",
    "token_cost": {
-    "body": 2631,
+    "body": 3067,
     "references": 333,
-    "total": 2964
+    "total": 3400
    },
    "verification": {
     "status": "well-formed",
@@ -3396,12 +3397,12 @@
    "dir_name": "business-finance-reconcile",
    "home": "custom-skills",
    "description": "Bookkeeping and invoicing: reconcile ledger, payment processor and bank records, explain differences, and create, send and chase invoices safely. Use for company reports, receivables, reconciliation questions, draft or live invoices, payment reminders, refunds and payout checks.",
-   "version": "84235f7dd714",
-   "content_sha256": "84235f7dd714fcf3bc6ae7df32ae417646624d416dc75c33ecbca36b551d7e40",
+   "version": "e5acd62456d7",
+   "content_sha256": "e5acd62456d7a125ecf07ab82531caae31952b40a78729fa84233bb7989e0073",
    "token_cost": {
-    "body": 1139,
+    "body": 1541,
     "references": 332,
-    "total": 1471
+    "total": 1873
    },
    "verification": {
     "status": "well-formed",
@@ -3423,12 +3424,12 @@
    "dir_name": "business-outreach-run",
    "home": "custom-skills",
    "description": "Plan, write, approve, send and measure customer outreach: audience and channel choice, consent and opt-out handling, message drafting, test sends, delivery reporting and follow-up. Use for newsletters, email or text campaigns, automations, win-back messages and small personal mailings.",
-   "version": "2038b4b12201",
-   "content_sha256": "2038b4b122015cccc195cd015ded28bceeb6b429f0bc08f4be03ca8fe1d70cd2",
+   "version": "980b7cc64ba5",
+   "content_sha256": "980b7cc64ba558469726a0ec385cac879b72fd6a55f4d6738cbdcb4184b24ee0",
    "token_cost": {
-    "body": 1394,
+    "body": 1841,
     "references": 330,
-    "total": 1724
+    "total": 2171
    },
    "verification": {
     "status": "well-formed",
@@ -3450,12 +3451,12 @@
    "dir_name": "business-store-operate",
    "home": "custom-skills",
    "description": "Run an online store day to day: catalog, inventory, orders, refunds, and fulfillment. Use for store operations, product changes, stock changes, order handling, partial refunds, print-on-demand listings, and freight.",
-   "version": "52e72814f51c",
-   "content_sha256": "52e72814f51cf71d53115118e9e11a58a6bfc418f3ea88533974e3e384932070",
+   "version": "bac9bc60d868",
+   "content_sha256": "bac9bc60d8683d26281e9b19af189875c019a1bc1fc3ca8420b588a405c3146a",
    "token_cost": {
-    "body": 1164,
+    "body": 1622,
     "references": 336,
-    "total": 1500
+    "total": 1958
    },
    "verification": {
     "status": "well-formed",
@@ -3477,12 +3478,12 @@
    "dir_name": "comms-email-manage",
    "home": "custom-skills",
    "description": "Find, triage, draft, send and clean up email from the right mailbox, keeping the thread, the recipients and the user's approval exact. Use for inbox questions, searching mail and attachments, replying, forwarding, drafting, counting unread mail, and archiving or labelling messages.",
-   "version": "275aae197d92",
-   "content_sha256": "275aae197d92125b9534bd85cc3fc2e91edf6fe9ca0255ecfd49b1d5eadc42d6",
+   "version": "4352382cf5b9",
+   "content_sha256": "4352382cf5b99f9ca819cb36c2477cb29dcb374ef096be14d8c9745f7de660ea",
    "token_cost": {
-    "body": 1839,
+    "body": 2241,
     "references": 326,
-    "total": 2165
+    "total": 2567
    },
    "verification": {
     "status": "well-formed",
@@ -3504,12 +3505,12 @@
    "dir_name": "comms-messaging-send",
    "home": "custom-skills",
    "description": "Message other people from the user's own accounts on messaging services, and carry a delegated conversation through to its result. Use when the user asks you to text, message or reply to a specific person or group, or to conduct an exchange on their behalf.",
-   "version": "43ebfdd30778",
-   "content_sha256": "43ebfdd30778d4dd60f5f4541b8bc3614f94ef23394024d717f20dfb9f5ecd16",
+   "version": "e795c86ccd13",
+   "content_sha256": "e795c86ccd13877750aaf588b28bbf32259e3a558f45d2fc62a4d32b0d24d87a",
    "token_cost": {
-    "body": 1371,
+    "body": 1823,
     "references": 335,
-    "total": 1706
+    "total": 2158
    },
    "verification": {
     "status": "well-formed",
@@ -3531,12 +3532,12 @@
    "dir_name": "comms-plain-repitch-run",
    "home": "custom-skills",
    "description": "Stop. That last message did not land: re-pitch it. User-invoked only — fires when the human says the last message did not land ('wait, what?', 'I don't follow', 'say that again plainly'), never on the model's own judgement. The re-pitch adds the missing context, speaks plainly with every term defined in the same breath, and changes the presentation only — never the facts, the numbers, or the decision being pitched. Simplification is the doorway, not the ceiling: the mechanism-level depth follows the plain opening.",
-   "version": "23a75d30d774",
-   "content_sha256": "23a75d30d77435c93a7639cd1c3cc4ec1b3d4a790d2bf5b73af0f66572f3b0c1",
+   "version": "e8680d29414b",
+   "content_sha256": "e8680d29414ba611ff661ba1ab04dfada2a7f721b598fffc3ceeb9f43e316ba3",
    "token_cost": {
-    "body": 501,
+    "body": 948,
     "references": 763,
-    "total": 1264
+    "total": 1711
    },
    "verification": {
     "status": "well-formed",
@@ -3558,12 +3559,12 @@
    "dir_name": "comms-social-analyse",
    "home": "custom-skills",
    "description": "Answer questions about how organic content performs on social accounts the user owns or manages: reach, views, engagement, follower growth, best posting times, audits, drops, and what to post next. Use also for quick caption or hashtag requests for those accounts. Not for paid advertising, publishing, or simple lookups of a post or follower list.",
-   "version": "727873feedc8",
-   "content_sha256": "727873feedc83623b9f33df69b4c1fb784f6c8f3cda3b6a6731fe59bdc2b09d2",
+   "version": "fdaee19d64ff",
+   "content_sha256": "fdaee19d64ff17bbb5ab4da44b3f9c392dae1facd883c5d9dc3ec96e818c9579",
    "token_cost": {
-    "body": 2141,
+    "body": 2568,
     "references": 327,
-    "total": 2468
+    "total": 2895
    },
    "verification": {
     "status": "well-formed",
@@ -8580,8 +8581,8 @@
    "dir_name": "docs-context7-fetch-library-docs",
    "home": "custom-skills",
    "description": "Fetch current, version-pinned library documentation through the ctx7 CLI (the Context7 hosted docs index): resolve a library name to its /org/project ID, then query docs or search across libraries, with estate cures on the upstream skill — no @latest installs, no ctx7 setup, no vendor skill enrolment, Owner-held credentials, and public-only queries. Use when the user mentions \"ctx7\" or \"context7\", or needs current docs for a named library or framework — verifying an API signature, checking version-specific behaviour, or answering where training data may be stale. Adapted from upstash/context7's context7-cli skill (MIT) under the intake at hatch ~/workspace/context7-intake-20261220/RECORD.md.",
-   "version": "42c1607186db",
-   "content_sha256": "42c1607186dbd10566fc20738acc6b524f65cfd7af5ec130f0373ff4fc7e4257",
+   "version": "96b01d49b2dd",
+   "content_sha256": "96b01d49b2dd155202db86b5d0cccfc011672a65939309bbbe908abb86cbbb89",
    "token_cost": {
     "body": 1744,
     "references": 1683,
@@ -13656,12 +13657,12 @@
    "dir_name": "github-personal",
    "home": "custom-skills",
    "description": "Call the GitHub REST API on the user's personal account: read and write repos, files, PRs, and issues.",
-   "version": "fc7ef07308f7",
-   "content_sha256": "fc7ef07308f7258f11d3177e7e4f6b5fd41f2863e60e48c499ae274131f93534",
+   "version": "9e2df6ac42be",
+   "content_sha256": "9e2df6ac42be21acfeac958d7233cb3f7b5ca647e4f28f7395bfb8429c8e8057",
    "token_cost": {
     "body": 1071,
-    "references": 433,
-    "total": 1504
+    "references": 0,
+    "total": 1071
    },
    "verification": {
     "status": "well-formed",
@@ -14196,8 +14197,8 @@
    "dir_name": "learn-srs-manage-cards",
    "home": "custom-skills",
    "description": "Operate the user's Anki collection through AnkiConnect — the estate's spaced-repetition practice for keeping studied material recallable over the long term. Cards carry definitions, terms, and facts the user has studied; Anki's scheduler brings each card back for review at expanding intervals, timed to when recall of it is fading, and the grade recorded at each review sets the next interval — days, then weeks, then months — so material prepared for a test or a course is still recallable long after it was first learned. Create and edit notes and flashcards, list, search, update, or delete decks and notes, and work through the cards scheduled as due, recording a grade for each card reviewed. The artefact changed is the Anki database — decks, notes, and card scheduling state. Not tutoring or teaching a topic, not course study notes, and not any other app's saved lists: use when the ask names Anki, decks, notes, or due cards, or asks for this spaced-review practice itself.",
-   "version": "3af4f37a6a25",
-   "content_sha256": "3af4f37a6a25215f8af38d399f618810fb78f7167b4cec4e9e9cf91efa252d91",
+   "version": "a9547e380d85",
+   "content_sha256": "a9547e380d853bd3aa7d4ec96d09b6e9d05eae8ffd80ae1e78edcf54debdfb25",
    "token_cost": {
     "body": 1699,
     "references": 3249,

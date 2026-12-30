@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-intake",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-intake",
     "home": "custom-skills",
     "description": "Operate fathom's corpus intake gate: sandbox preflight, corpus declaration, screening into quarantine, declaration verification, and the post-extraction translation cue. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `intake_preflight`, `intake_declare`, `intake_screen`, `intake_verify_declaration`, `intake_cue_translation`. Use when an artefact or corpus must enter the estate through fathom's gate, a declaration must be built or checked, a screen verdict must be read, or a completed extraction must emit its ardor cue. Trigger keywords: fathom intake, intake_preflight, intake_declare, intake_screen, intake_verify_declaration, intake_cue_translation, corpus declaration, SCREEN verdict, quarantine.",
-    "version": "ce0f813d0948",
-    "content_sha256": "ce0f813d094867e25c27af468830c71d68b47c4f00eb0a475a78cbb4411d4364",
+    "version": "a5ba6b0c28db",
+    "content_sha256": "a5ba6b0c28db6b968eccb3caefdf35f32e3f468bfc7504e1e2519362009b8120",
     "token_cost": {
-      "body": 4605,
+      "body": 5019,
       "references": 2037,
-      "total": 6642
+      "total": 7056
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "ce0f813d094867e25c27af468830c71d68b47c4f00eb0a475a78cbb4411d4364",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "a5ba6b0c28db6b968eccb3caefdf35f32e3f468bfc7504e1e2519362009b8120",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

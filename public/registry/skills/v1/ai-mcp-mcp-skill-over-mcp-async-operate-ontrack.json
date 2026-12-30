@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-operate-ontrack",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-ontrack",
     "home": "custom-skills",
     "description": "OnTrack — Qompass AI's route-optimisation MCP server: 6 tools (app_status, parse_stop_file, geocode_stops, distance_matrix, optimize_route, export_route_csv) at version 0.2.0, registry identity ai.qompass/ontrack, over ontrack-core — parse → geocode → distance matrix → TSP solve (nearest-neighbour + 2-opt) → export, bounded at 64 stops, with haversine (offline, deterministic), osrm and google matrix backends, open/closed routes and a depot index, plus a loopback Streamable HTTP mode with bearer auth for the mobile bridge and an MCP Apps status board. Use when ontrack is named or a stop list must become an optimised route. Not the release skill: ontrack-release-publish (SK-0513) governs publishing the app and never mentions this server. Trigger keywords: ontrack, ontrack-mcp, optimize_route, parse_stop_file, geocode_stops, distance_matrix, export_route_csv, app_status, ai.qompass/ontrack.",
-    "version": "65cb12e46a8f",
-    "content_sha256": "65cb12e46a8f9993feab34a90a6b357fd38644f29dcd52fd55f2131583ebb3ea",
+    "version": "449570053cc0",
+    "content_sha256": "449570053cc063411fd6fb0595f721ef6e11aa15f7e151c58181bb209ff42214",
     "token_cost": {
-      "body": 1196,
+      "body": 1611,
       "references": 978,
-      "total": 2174
+      "total": 2589
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "65cb12e46a8f9993feab34a90a6b357fd38644f29dcd52fd55f2131583ebb3ea",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "449570053cc063411fd6fb0595f721ef6e11aa15f7e151c58181bb209ff42214",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

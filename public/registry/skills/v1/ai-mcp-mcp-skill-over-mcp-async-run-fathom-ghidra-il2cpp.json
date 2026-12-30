@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-ghidra-il2cpp",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-ghidra-il2cpp",
     "home": "custom-skills",
     "description": "The IL2CPP trio over a seeded Ghidra project + script.json map: apply the map, decompile a method, read cross-references. Coverage is CONTRACT-ONLY: the suite proves the target_unavailable refusal for a missing project; the positive paths are environment-bound and unproven. Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `il2cpp_apply`, `il2cpp_decompile`, `il2cpp_xrefs`. Use when an IL2CPP Ghidra project and its script.json map exist (or are believed to exist) under fathom's roots and the map must be applied, a method decompiled, or cross-references read — or a caller must be told, precisely, what is and is not proven about these tools. Trigger keywords: fathom il2cpp, il2cpp_apply, il2cpp_decompile, il2cpp_xrefs, script.json method map, IL2CPP Ghidra project, target_unavailable contract.",
-    "version": "df187a70d20e",
-    "content_sha256": "df187a70d20e1188d37b1f45f6521657b09532d7782dca5b12daf400c1dcda07",
+    "version": "5bcae52b3ef4",
+    "content_sha256": "5bcae52b3ef46b1eadd195e1d8e45144c5f496d57f768f9ed660038afb5b3bec",
     "token_cost": {
-      "body": 2909,
+      "body": 3358,
       "references": 1176,
-      "total": 4085
+      "total": 4534
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "df187a70d20e1188d37b1f45f6521657b09532d7782dca5b12daf400c1dcda07",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "5bcae52b3ef46b1eadd195e1d8e45144c5f496d57f768f9ed660038afb5b3bec",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

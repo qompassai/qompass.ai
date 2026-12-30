@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-ingest-fathom-video",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-ingest-fathom-video",
     "home": "custom-skills",
     "description": "Run fathom's media-ingest family: ingest one YouTube video into the digest-bound ingest store, read retained ingests by summary, paged inventory, or frame payload, delete ingests as an operator act, and work the Danbooru leg — screen-gated capture into the danbooru-re quarantine, then hash-re-verified observation of a retained capture. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `capture_danbooru_media`, `delete_video_ingest`, `ingest_youtube_video`, `observe_captured_media`, `read_video_ingest`. Use when a YouTube video must be ingested or a retained ingest read, paged, or deleted, or a Danbooru post must be captured behind its screen gate into quarantine or a retained capture observed. Trigger keywords: ingest_youtube_video, read_video_ingest, delete_video_ingest, capture_danbooru_media, observe_captured_media, video ingest, ingest store, danbooru capture, screen gate, danbooru-re quarantine, media observation.",
-    "version": "b6b87db2ebbf",
-    "content_sha256": "b6b87db2ebbfe7a5ab1e765418ebf4e1ede23655a4c05ec356e1cbc513032662",
+    "version": "346bc6c082bc",
+    "content_sha256": "346bc6c082bc6052fd3ff4e6b2d6b421c707092ee8b1a6f18dcf010887bc32d7",
     "token_cost": {
-      "body": 5790,
+      "body": 6168,
       "references": 1892,
-      "total": 7682
+      "total": 8060
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "b6b87db2ebbfe7a5ab1e765418ebf4e1ede23655a4c05ec356e1cbc513032662",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "346bc6c082bc6052fd3ff4e6b2d6b421c707092ee8b1a6f18dcf010887bc32d7",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

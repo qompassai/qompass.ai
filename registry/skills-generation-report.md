@@ -1,15 +1,16 @@
 # Skills Registry — generation report
 
-- Snapshot: `sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c`
-- Generated at: 2026-12-30T02:27:52Z
+- Snapshot: `sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43`
+- Generated at: 2026-12-30T22:53:29Z
 - Census tool: gunsmith 0.16.0 (gunsmith census export, `gunsmith-census-export/1`)
-- Census export sha256: `66887592471bb499954f92f09051729872a44cb6ed91508ab1223e26b8023475`
-- Census export generated at: 2026-12-30T02:26:29Z
+- Census export sha256: `42ebcca38879344ea3fd7044ef45e46ae1b74b6da598396f748bcaec0f0dd64e`
+- Census export generated at: 2026-12-30T22:52:57Z
 - Adapter: build-skill-snapshot-from-export.py 1 — trees staged from primo (the census host), at the paths the census names; verbatim assertions held per skill (name, description byte length, issue lists).
 - Entries published: 645
 - Directories excluded by the SFW scope filter: 105
 - Entries withheld (not well-formed): 0
-- Prior entries removed by naming: 2
+- Entries withheld by name (Owner ruling): 0
+- Prior entries removed by naming: 0
 
 ## Method
 
@@ -31,7 +32,7 @@ by this generator and named below (DESIGN §4.2).
 
 ## Supersession
 
-This snapshot supersedes `sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f` (generated 2026-12-30T00:52:13Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f; this snapshot: gunsmith census export sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c). 2 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
+This snapshot supersedes `sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c` (generated 2026-12-30T02:27:52Z) whole, per DESIGN §4.3 — census basis changed (prior: gunsmith snapshot sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c; this snapshot: gunsmith census export sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43). 0 prior entries do not appear in this snapshot and are removed by naming below; retained entries carry their content-version history forward (history is keyed by content hash, so a version first seen under the prior census keeps its first-seen date).
 
 ## Exclusions (named, per DESIGN §4.2)
 
@@ -145,18 +146,21 @@ This snapshot supersedes `sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093
 
 - None.
 
+## Entries withheld by name — Owner ruling (named, per DESIGN §4.2)
+
+- None.
+
 ## Prior entries removed by naming (per DESIGN §4.2)
 
-- `ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sfw-pipes`
-- `game-sfw-sfx-voice-ftune`
+- None.
 
 ## Card layer (folded presentation layer, 2026-12-12)
 
-Population: the live skill corpus (731 skill directories with a SKILL.md). Listing rule: a skill is listed iff its SKILL.md frontmatter carries `content_label: sfw` under `metadata:` — 627 listed, 104 excluded (77 nsfw, 27 nsfw-pure, 0 unlabelled, 0 other). Card fields are derived mechanically from each skill's own SKILL.md (frontmatter + named body sections) — never hand-written per skill; a field whose source section does not exist falls back to a plain "not recorded" sentence.
+Population: the live skill corpus (821 skill directories with a SKILL.md). Listing rule: a skill is listed iff its SKILL.md frontmatter carries `content_label: sfw` under `metadata:` and it is not withheld by name (NAME_EXCLUSIONS) — 716 listed, 105 excluded (77 nsfw, 27 nsfw-pure, 0 unlabelled, 0 other, 1 withheld by name). Card fields are derived mechanically from each skill's own SKILL.md (frontmatter + named body sections) — never hand-written per skill; a field whose source section does not exist falls back to a plain "not recorded" sentence.
 
-Eval coverage: the gunsmith `skill_verify` verdicts of the skill-validation observe run of 2026-12-29 — 78 of 627 listed skills carry a verdict; the other 549 print "no eval recorded". Verdicts are carried verbatim, including a malformed verdict where the run recorded one.
+Eval coverage: the gunsmith `skill_verify` verdicts of the skill-validation observe run of 2026-12-30 — 166 of 716 listed skills carry a verdict; the other 550 print "no eval recorded". Verdicts are carried verbatim, including a malformed verdict where the run recorded one.
 
-Categories: Animation & Motion 76, Characters, Rigging & 3D 45, Game Production 74, MCP & Agent Tooling 119, Reverse Engineering & Extraction 95, Media, Audio & Video 18, Design & UX 33, Verification & Gates 29, Engineering & Infrastructure 27, Research & Knowledge 41.
+Categories: Animation & Motion 84, Characters, Rigging & 3D 76, Game Production 75, MCP & Agent Tooling 120, Reverse Engineering & Extraction 95, Media, Audio & Video 18, Design & UX 81, Verification & Gates 29, Engineering & Infrastructure 27, Research & Knowledge 41.
 
 ## Card-layer exclusions (named)
 
@@ -264,9 +268,10 @@ Categories: Animation & Motion 76, Characters, Rigging & 3D 45, Game Production 
 - `game-title-screen-strobe-assets` — metadata.content_label class: nsfw (dir: game-title-screen-strobe-assets)
 - `game-title-strobe-publish` — metadata.content_label class: nsfw (dir: game-title-strobe-publish)
 - `models-lora-extract` — metadata.content_label class: nsfw (dir: models-lora-extract)
+- `zzprobe-flat-check` — withheld by name — gunsmith PROBE serving exclusion (F-C4) — Owner ruling 2026-12-29 03:07 PT: the standing layout probe is withheld from publication by name (dir: zzprobe-flat-check)
 
 ## Layer reconciliation (by name)
 
-- Listed on the card layer but not in the census snapshot's entry list (1): `dev-slint-tiger-style-apply-tiger-style`. These carry a card (and a card page) but no census facts of record — no content hash, token cost, or census verification is shown for them until the census next reaches them.
-- Excluded on the card layer but not in the census snapshot's excluded list (0): none.
+- Listed on the card layer but not in the census snapshot's entry list (90): `dev-c-cross-build-apps`, `dev-c-fullstack-build-apps`, `dev-c-gtk-build-apps`, `dev-c-ncurses-build-tui-apps`, `dev-c-redteam-attack-code`, `dev-c-tdd-drive-development`, `dev-c-testing-write-tests`, `dev-cpp-android-ndk-build-apps`, `dev-cpp-drogon-build-webapps`, `dev-cpp-fullstack-build-apps`, `dev-cpp-imgui-build-apps`, `dev-cpp-qt-build-apps`, `dev-cpp-redteam-attack-code`, `dev-cpp-tdd-drive-development`, `dev-cpp-testing-write-tests`, `dev-csharp-aspnetcore-build-webapps`, `dev-csharp-avalonia-build-apps`, `dev-csharp-blazor-build-webapps`, `dev-csharp-fullstack-build-apps`, `dev-csharp-maui-build-apps`, `dev-csharp-redteam-attack-code`, `dev-csharp-tdd-drive-development`, `dev-csharp-testing-write-tests`, `dev-gdscript-fullstack-build-apps`, `dev-gdscript-godot-build-apps`, `dev-gdscript-redteam-attack-games`, `dev-gdscript-tdd-drive-development`, `dev-gdscript-testing-write-tests`, `dev-glsl-fullstack-build-apps`, `dev-glsl-redteam-attack-shaders`, `dev-glsl-tdd-drive-development`, `dev-glsl-testing-write-tests`, `dev-go-bubbletea-build-tui-apps`, `dev-go-fullstack-build-apps`, `dev-go-fyne-build-apps`, `dev-go-gin-build-webapps`, `dev-go-redteam-attack-code`, `dev-go-tdd-drive-development`, `dev-go-testing-write-tests`, `dev-go-wails-build-apps`, `dev-lua-fullstack-build-apps`, `dev-lua-lapis-build-webapps`, `dev-lua-love-build-apps`, `dev-lua-redteam-attack-code`, `dev-lua-tdd-drive-development`, `dev-lua-testing-write-tests`, `dev-nix-cross-packaging`, `dev-nix-fullstack-build-apps`, `dev-nix-redteam-attack-code`, `dev-nix-tdd-drive-development`, `dev-nix-testing-write-tests`, `dev-powershell-fullstack-build-apps`, `dev-powershell-redteam-attack-code`, `dev-powershell-tdd-drive-development`, `dev-powershell-testing-write-tests`, `dev-powershell-winforms-build-apps`, `dev-python-django-build-webapps`, `dev-python-fastapi-build-webapps`, `dev-python-fullstack-build-apps`, `dev-python-mobile-build-apps`, `dev-python-pyside-build-apps`, `dev-python-redteam-attack-code`, `dev-python-tdd-drive-development`, `dev-python-testing-write-tests`, `dev-python-textual-build-tui-apps`, `dev-rust-dioxus-build-apps`, `dev-rust-egui-build-apps`, `dev-rust-fullstack-build-apps`, `dev-rust-leptos-build-webapps`, `dev-rust-ratatui-build-tui-apps`, `dev-rust-redteam-attack-code`, `dev-rust-tauri-build-apps`, `dev-slint-tiger-style-apply-tiger-style`, `dev-sql-fullstack-build-apps`, `dev-sql-redteam-attack-data`, `dev-sql-tdd-drive-development`, `dev-sql-testing-write-tests`, `dev-typescript-capacitor-build-apps`, `dev-typescript-electron-build-apps`, `dev-typescript-fullstack-build-apps`, `dev-typescript-ink-build-tui-apps`, `dev-typescript-nextjs-build-webapps`, `dev-typescript-react-native-build-apps`, `dev-typescript-redteam-attack-code`, `dev-typescript-tdd-drive-development`, `dev-typescript-testing-write-tests`, `dev-wgsl-fullstack-build-apps`, `dev-wgsl-redteam-attack-shaders`, `dev-wgsl-tdd-drive-development`, `dev-wgsl-testing-write-tests`. These carry a card (and a card page) but no census facts of record — no content hash, token cost, or census verification is shown for them until the census next reaches them.
+- Excluded on the card layer but not in the census snapshot's excluded list (1): `zzprobe-flat-check`.
 - Excluded in the census snapshot but not on the card layer (1): `dev-slint-tiger-style-apply-tiger-style`.

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-game-pipeline",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-game-pipeline",
     "home": "custom-skills",
     "description": "Compose fathom's game reverse-engineering pipeline end to end: census the game tree, extract per engine, decode the extracted payloads, and seal the run's evidence into a verified bundle — with the hand-off artefact and stop condition for each leg. The census/extraction leg is operated by ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games, decode classes by their own skills, and the bundle leg by ai-mcp-mcp-skill-over-mcp-async-prove-with-fathom; this skill is the composition none of them states. Use when a game title enters the RE pipeline and one lane must carry it from first census to sealed evidence. Trigger keywords: fathom game pipeline, census extract decode bundle, RE pipeline, end-to-end extraction.",
-    "version": "bf0595fb72d6",
-    "content_sha256": "bf0595fb72d615c14ad5142642268255bc2d7ea05686f2265a70694825babd18",
+    "version": "c249669eb3b8",
+    "content_sha256": "c249669eb3b8417102152f32993ac4f4eb173268de3dd078fc54b736b06048a5",
     "token_cost": {
-      "body": 1626,
+      "body": 2011,
       "references": 13639,
-      "total": 15265
+      "total": 15650
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "bf0595fb72d615c14ad5142642268255bc2d7ea05686f2265a70694825babd18",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "c249669eb3b8417102152f32993ac4f4eb173268de3dd078fc54b736b06048a5",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

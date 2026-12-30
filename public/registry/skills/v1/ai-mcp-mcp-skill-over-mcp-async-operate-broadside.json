@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-operate-broadside",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-broadside",
     "home": "custom-skills",
     "description": "Broadside — the deterministic build, verify and deploy MCP for qompass.ai: 5 tools (broadside_status, broadside_live_check, broadside_build, broadside_verify, broadside_deploy) and 3 resources at version 0.2.0, registry identity ai.qompass/broadside. Every operation appends to the append-only broadside.receipt v1 log; broadside_deploy ships exactly one dist hash only behind a passing verify receipt for that identical hash, confirm:true on the call (per-call Owner confirmation, flowguard_broadside_deploy), and a live read-back. Use when broadside is named, when the qompass.ai site pipeline runs, or when a deploy, receipt, JWKS or canary question must be answered. Trigger keywords: broadside, broadside_deploy, broadside_verify, broadside_build, broadside_status, broadside_live_check, ai.qompass/broadside, dist hash, receipt log.",
-    "version": "bf7da4658a1a",
-    "content_sha256": "bf7da4658a1a9ea0e0b0a97b9f1e14fb9ae72fede097373a124ec231a69b719b",
+    "version": "db1bb44762f7",
+    "content_sha256": "db1bb44762f726ad663716806fbebc9129ec5ed1fa360bde74db8b6def171d85",
     "token_cost": {
-      "body": 1653,
+      "body": 2044,
       "references": 1033,
-      "total": 2686
+      "total": 3077
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "bf7da4658a1a9ea0e0b0a97b9f1e14fb9ae72fede097373a124ec231a69b719b",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "db1bb44762f726ad663716806fbebc9129ec5ed1fa360bde74db8b6def171d85",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

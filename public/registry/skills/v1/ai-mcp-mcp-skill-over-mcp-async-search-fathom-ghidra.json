@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-search-fathom-ghidra",
     "home": "custom-skills",
     "description": "Search and scan a Ghidra program: byte patterns, instruction and inventory search, string census, IOC extraction, crypto / malware-behavior / anti-analysis detectors (blind spots stated), raw-byte disassembly, provider scripts, and user property maps. Covers 13 fathom tools (full section each): `detect_crypto_constants`, `detect_malware_behaviors`, `disassemble_bytes`, `extract_iocs_with_context`, `find_anti_analysis_techniques`, `get_property`, `list_properties`, `list_property_maps`, `list_scripts`, `list_strings`, `search_byte_patterns`, `search_instructions`, `search_inventory`. Use when bytes, instructions, names or strings must be found; IOCs, crypto constants, malware behaviors or anti-analysis techniques scanned for (blind spots stated); a byte range disassembled without a containing function; or provider scripts or user properties censused. Trigger keywords: fathom ghidra search, search_byte_patterns, search_instructions, list_strings, crypto constants, property maps.",
-    "version": "b70058eed2d1",
-    "content_sha256": "b70058eed2d1f26a3ca23a9ea27e5993584eba8ad9ff786ff926ff54a65681c5",
+    "version": "ef816aaf84d5",
+    "content_sha256": "ef816aaf84d5b608beb348ecf875512a6c426a273bf6653b6d6bf7b5949ee4de",
     "token_cost": {
-      "body": 1565,
+      "body": 1955,
       "references": 10732,
-      "total": 12297
+      "total": 12687
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "b70058eed2d1f26a3ca23a9ea27e5993584eba8ad9ff786ff926ff54a65681c5",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "ef816aaf84d5b608beb348ecf875512a6c426a273bf6653b6d6bf7b5949ee4de",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

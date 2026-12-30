@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-tool-async-profile-annotations",
     "dir_name": "ai-mcp-mcp-tool-async-profile-annotations",
     "home": "custom-skills",
     "description": "Profile and cure MCP tool annotations on estate MCP servers: the four hints (readOnlyHint, destructiveHint, idempotentHint, openWorldHint) with spec meanings and omitted-defaults (readOnly false, destructive true, idempotent false, openWorld true — so an unannotated pure read presents as a destructive open-world write), deriving each tool's true profile from its handler (filesystem writes and overwrites, network reach, repeat-call effects), the fleet failure shapes (blanket write profiles marking deletes non-destructive, posture formulas whose idempotent rule degenerates, read-only tools that write), and the caveat that annotations are hints, never guarantees. Use when annotating MCP tools, auditing or curing a server's annotation profile, writing a capability doc's §3 table, or reviewing tools/list annotation output. Trigger keywords: annotate MCP tools, tool annotations, readOnlyHint, destructiveHint, idempotentHint, openWorldHint, ToolAnnotations, annotation profile, spec defaults.",
-    "version": "90854b1d0cd5",
-    "content_sha256": "90854b1d0cd5af4f6afddb8832bf29436518609f345b10e77e9792f0fe3c1aa1",
+    "version": "a91eaa9543f3",
+    "content_sha256": "a91eaa9543f3cf8a1c4f08a01a7f86e8000502a466e37a9d2ba4a7ff577e57ca",
     "token_cost": {
-      "body": 2918,
+      "body": 3357,
       "references": 1567,
-      "total": 4485
+      "total": 4924
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "90854b1d0cd5af4f6afddb8832bf29436518609f345b10e77e9792f0fe3c1aa1",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "a91eaa9543f3cf8a1c4f08a01a7f86e8000502a466e37a9d2ba4a7ff577e57ca",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

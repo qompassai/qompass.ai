@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-binary-layout",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-binary-layout",
     "home": "custom-skills",
     "description": "Inspect native binaries with fathom's layout family: the PE exception-directory census with its divergence verdict, the PE resource census, direct container layout inspection, function matching across two builds, and the no-target number converter. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_pe_exception_directory`, `convert_number`, `inspect_binary_layout`, `inspect_pe_resources`, `match_functions_across_builds`. Use when a PE file's exception directory or resources must be censused, a binary's layout and mitigation candidates read, two builds' functions lined up, or an integer converted across bases and widths. Trigger keywords: census_pe_exception_directory, convert_number, inspect_binary_layout, inspect_pe_resources, match_functions_across_builds, PE resources, RUNTIME_FUNCTION, .pdata, cross-build matching.",
-    "version": "4c1b5b3ced02",
-    "content_sha256": "4c1b5b3ced02c7b6b6a3886fc21ee3c0ab11c0ad5ae3f987eca8d8bf965c4a14",
+    "version": "919332b22789",
+    "content_sha256": "919332b22789415e3aec3846df388507693bc23f1cce1c1b83c7620dd514e29b",
     "token_cost": {
-      "body": 4281,
+      "body": 4637,
       "references": 1791,
-      "total": 6072
+      "total": 6428
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "4c1b5b3ced02c7b6b6a3886fc21ee3c0ab11c0ad5ae3f987eca8d8bf965c4a14",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "919332b22789415e3aec3846df388507693bc23f1cce1c1b83c7620dd514e29b",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

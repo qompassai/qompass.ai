@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-operate-qudit",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-qudit",
     "home": "custom-skills",
     "description": "Qudit — Qompass AI's PC/laptop builder for SMB on-prem workstations, microservers and AI rigs: 6 tools (build_quote, build_validate, catalog_get_part, catalog_list_laptops, catalog_list_parts, qudit_status) at version 0.1.0, registry identity ai.qompass/qudit, over qudit-core — a parts catalog with per-record source citations, laptop repairability facts, build-script validation against the compatibility engine, and build-sheet generation. The same binary serves an A2A face (a2a-serve, loopback HTTP) and a paths doctor verb. Invocation is fail-closed: the --catalog requirement and XDG config defaults are part of operating it. Use when qudit is named, when a build sheet, compatibility validation, catalog or repairability question must be answered, or when its pricing-provider state matters. Trigger keywords: qudit, qudit-mcp, build_quote, build_validate, catalog_list_parts, catalog_list_laptops, qudit_status, ai.qompass/qudit.",
-    "version": "3834b460f7f6",
-    "content_sha256": "3834b460f7f6e9b60bf9e50de38af096470ec79893ca23458e25770b833a6ce6",
+    "version": "617dbb8a010a",
+    "content_sha256": "617dbb8a010a01e17ee05bc7c5ac238972981bc05e09e57d259aff3495f282cb",
     "token_cost": {
-      "body": 1329,
+      "body": 1743,
       "references": 1076,
-      "total": 2405
+      "total": 2819
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "3834b460f7f6e9b60bf9e50de38af096470ec79893ca23458e25770b833a6ce6",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "617dbb8a010a01e17ee05bc7c5ac238972981bc05e09e57d259aff3495f282cb",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

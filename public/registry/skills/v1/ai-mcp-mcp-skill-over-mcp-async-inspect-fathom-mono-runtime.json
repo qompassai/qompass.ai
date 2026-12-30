@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-runtime",
     "home": "custom-skills",
     "description": "Inspect a managed runtime (Mono or IL2CPP) inside a seat target with fathom's mono family (mono_attach / mono_enum / mono_instances / mono_resolve) over seat-session handles, through the seat-only collector the target was launched with: runtime census with content-derived census ids, live instance search with its mechanism and bound named, and member resolution — methods to native addresses, instance fields to byte offsets, static fields to values. Use when a lane faces a Unity/Mono/IL2CPP target and needs the managed view CE's Mono dissector gives: what classes exist, where their instances live, and how their fields are laid out. Trigger keywords: mono_attach, mono_enum, mono_instances, mono_resolve, mono, il2cpp, unity, managed runtime, fathom_mono.",
-    "version": "f94a06ce542a",
-    "content_sha256": "f94a06ce542af919cf08e3a9014eb5d388230b5fc157c4ef1fb9ada925c11b29",
+    "version": "8f23980fbbf9",
+    "content_sha256": "8f23980fbbf903c072313096067be1085efb48b0a5417dfbd64ceccd724d4c25",
     "token_cost": {
-      "body": 2713,
+      "body": 3090,
       "references": 219,
-      "total": 2932
+      "total": 3309
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "f94a06ce542af919cf08e3a9014eb5d388230b5fc157c4ef1fb9ada925c11b29",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "8f23980fbbf903c072313096067be1085efb48b0a5417dfbd64ceccd724d4c25",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-meshes",
     "home": "custom-skills",
     "description": "Inspect 3D models with fathom's mesh family: the pack-level GLB rig census, the measured glTF geometry census, the glTF model census, the VRM census and humanoid verification, and the native FBX binary census. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_glb_rigpack`, `census_gltf_geometry`, `census_vrm`, `inspect_fbx_binary`, `inspect_gltf_model`, `verify_vrm_humanoid`. Use when a glTF, GLB, VRM, or FBX binary model must be inspected — its structure, its measured geometry, a directory's rig population, a VRM's expressions/springs/meta, or a humanoid mapping's correctness. Trigger keywords: census_glb_rigpack, census_gltf_geometry, census_vrm, inspect_fbx_binary, inspect_gltf_model, verify_vrm_humanoid, glTF, GLB, VRM, humanoid, FBX binary, manifold.",
-    "version": "259657d5761c",
-    "content_sha256": "259657d5761cfc800a843f36f5a83eeda85218bae398b0f5f450ef9113a5c046",
+    "version": "9ab87f172ed7",
+    "content_sha256": "9ab87f172ed767050be7241ce33514a89ed70278e78fe1d69132ebf7947332eb",
     "token_cost": {
-      "body": 5401,
+      "body": 5757,
       "references": 2325,
-      "total": 7726
+      "total": 8082
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "259657d5761cfc800a843f36f5a83eeda85218bae398b0f5f450ef9113a5c046",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "9ab87f172ed767050be7241ce33514a89ed70278e78fe1d69132ebf7947332eb",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

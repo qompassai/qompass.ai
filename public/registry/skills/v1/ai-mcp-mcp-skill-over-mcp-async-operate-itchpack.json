@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-operate-itchpack",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-itchpack",
     "home": "custom-skills",
     "description": "Operate itchpack, the estate's itch.io packaging tool (CLI first + MCP face): validate a pack spec (itchpack-pack/1), run the D-1364 §4 policy gate over declared classes, stage a deterministic exact-set pack with hash manifests, verify it against its manifest, and prepare page-payload.json — then STOP. The upload is never itchpack's: the staged, verified pack hands off to the Owner-act butler push documented in the custom.ntranch connector doc. Use when planning, packaging, or verifying an itch pack, when a policy gate refusal needs reading, or when preparing a release up to — never past — the push. Trigger keywords: itchpack, itchpack_plan, itchpack_package, itchpack_verify_pack, pack spec, itchpack-pack/1, D-1364 policy gate, pack-manifest.json, page-payload.json, receipt.json, exact-set staging, butler handoff.",
-    "version": "60d96a073f67",
-    "content_sha256": "60d96a073f677f03808039bd62e1a7737b1b2d0854f6b63a3471d5c264e25eb3",
+    "version": "4583947d5b3e",
+    "content_sha256": "4583947d5b3e61bf4fe56fa1920fe5bd6398e742e600d942c221263930aa0c36",
     "token_cost": {
-      "body": 1565,
+      "body": 2002,
       "references": 2142,
-      "total": 3707
+      "total": 4144
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "60d96a073f677f03808039bd62e1a7737b1b2d0854f6b63a3471d5c264e25eb3",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "4583947d5b3e61bf4fe56fa1920fe5bd6398e742e600d942c221263930aa0c36",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

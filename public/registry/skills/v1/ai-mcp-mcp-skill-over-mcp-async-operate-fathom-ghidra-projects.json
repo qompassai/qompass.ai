@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-ghidra-projects",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-ghidra-projects",
     "home": "custom-skills",
     "description": "Open a binary through fathom's Ghidra read side: program overview, project and cache state, analysis status, analyzer and option censuses — and the one deliberately unimplemented tool, list_open_programs, whose refusal is the contract. Covers 10 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `analysis_status`, `binary_overview`, `get_program_options`, `get_project_info`, `list_analyzers`, `list_open_programs`, `list_option_groups`, `list_project_files`, `list_projects`, `project_info`. Use when a binary must be opened or identified through Ghidra, its analysis state or analyzer/option configuration must be read, a cached project's contents must be censused, or a caller expects an open-programs listing that this build refuses by design. Trigger keywords: fathom ghidra project, binary_overview, analysis_status, list_projects, project_info, list_open_programs, get_program_options, list_analyzers, Ghidra cache, auto-analysis state.",
-    "version": "6b649fc909aa",
-    "content_sha256": "6b649fc909aaa3b68689e2c6d550f20a865773801d072c8da4a1603fb537ed6c",
+    "version": "fe9b083634cf",
+    "content_sha256": "fe9b083634cf3901abbf1b0704ea6ae866950539763568417c08405e3857fc31",
     "token_cost": {
-      "body": 1604,
+      "body": 2024,
       "references": 8190,
-      "total": 9794
+      "total": 10214
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "6b649fc909aaa3b68689e2c6d550f20a865773801d072c8da4a1603fb537ed6c",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "fe9b083634cf3901abbf1b0704ea6ae866950539763568417c08405e3857fc31",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

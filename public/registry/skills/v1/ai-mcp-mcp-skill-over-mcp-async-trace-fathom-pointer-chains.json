@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-trace-fathom-pointer-chains",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-trace-fathom-pointer-chains",
     "home": "custom-skills",
     "description": "Find and maintain pointer chains into a running target with fathom's pointer family (pointermap_snapshot / pointer_scan / pointer_rescan) over seat-session handles, and carry chains between sessions in the fathom-session-table/1 artefact (session_table tool): the snapshot → scan → rescan workflow that survives a target restart, module-relative chain forms, and the determinism discipline of pointermap artefacts. Use when a lane needs a stable route to a value whose address moves every run — a field that must be re-found after relaunch, or a chain to hand to the dissect (L3) or patch (L6) lanes. Trigger keywords: pointermap_snapshot, pointer_scan, pointer_rescan, session_table, pointer chain, pointermap, rescan, fathom_pointers.",
-    "version": "ab56eb9465c6",
-    "content_sha256": "ab56eb9465c67b0a176672229d6930fc873a51e275b52f414c4f2e5ba967d2a4",
+    "version": "cc84c331cde1",
+    "content_sha256": "cc84c331cde1e9016288ec9b4eac3338a186f90e364a886a79d7d7b942fae6e6",
     "token_cost": {
-      "body": 1014,
+      "body": 1393,
       "references": 228,
-      "total": 1242
+      "total": 1621
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "ab56eb9465c67b0a176672229d6930fc873a51e275b52f414c4f2e5ba967d2a4",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "cc84c331cde1e9016288ec9b4eac3338a186f90e364a886a79d7d7b942fae6e6",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

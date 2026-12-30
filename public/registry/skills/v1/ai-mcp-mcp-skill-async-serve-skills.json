@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-async-serve-skills",
     "dir_name": "ai-mcp-mcp-skill-async-serve-skills",
     "home": "custom-skills",
     "description": "Serve Agent Skills over MCP (the io.modelcontextprotocol/skills extension, SEP-2640, Final SEP at Beta lifecycle stage): skills as resources under skill:// URIs, enumeration via skills/list, fetch via skills/get, optional directory reads via resources/directory/read, per-file SHA-256 digests in sha256:{hex} form, verbatim-frontmatter manifest entries, and the identity rule that a served skill is identified by the pair server-identity + URI, never the URI alone. This is the authoring skill for the registry T2 serving build. Use when building, reviewing, or ruling fit for skills-serving on any fleet MCP server, and when portraying or explaining how skills, skills over MCP, MCP, extensions, adapters, tasks, and the harness fit together in any diagram, animation, page, or briefing. Trigger keywords: Skills over MCP, SEP-2640, io.modelcontextprotocol/skills, skill://, skills/list, skills/get, serve skills, registry T2.",
-    "version": "f69d1cf76096",
-    "content_sha256": "f69d1cf76096b2721c0104e1c2c82072af2df856adce7f592baf3f19deff8ceb",
+    "version": "e212d24dfca6",
+    "content_sha256": "e212d24dfca64941937903f3d71bef8d691e126923d2dda7460855bbd75666d5",
     "token_cost": {
-      "body": 4756,
-      "references": 1892,
-      "total": 6648
+      "body": 4223,
+      "references": 3346,
+      "total": 7569
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "f69d1cf76096b2721c0104e1c2c82072af2df856adce7f592baf3f19deff8ceb",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "e212d24dfca64941937903f3d71bef8d691e126923d2dda7460855bbd75666d5",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

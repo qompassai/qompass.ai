@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "docs-context7-fetch-library-docs",
     "dir_name": "docs-context7-fetch-library-docs",
     "home": "custom-skills",
     "description": "Fetch current, version-pinned library documentation through the ctx7 CLI (the Context7 hosted docs index): resolve a library name to its /org/project ID, then query docs or search across libraries, with estate cures on the upstream skill — no @latest installs, no ctx7 setup, no vendor skill enrolment, Owner-held credentials, and public-only queries. Use when the user mentions \"ctx7\" or \"context7\", or needs current docs for a named library or framework — verifying an API signature, checking version-specific behaviour, or answering where training data may be stale. Adapted from upstash/context7's context7-cli skill (MIT) under the intake at hatch ~/workspace/context7-intake-20261220/RECORD.md.",
-    "version": "42c1607186db",
-    "content_sha256": "42c1607186dbd10566fc20738acc6b524f65cfd7af5ec130f0373ff4fc7e4257",
+    "version": "96b01d49b2dd",
+    "content_sha256": "96b01d49b2dd155202db86b5d0cccfc011672a65939309bbbe908abb86cbbb89",
     "token_cost": {
       "body": 1744,
       "references": 1683,
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "42c1607186dbd10566fc20738acc6b524f65cfd7af5ec130f0373ff4fc7e4257",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "96b01d49b2dd155202db86b5d0cccfc011672a65939309bbbe908abb86cbbb89",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

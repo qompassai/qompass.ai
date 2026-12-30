@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-managed-code",
     "home": "custom-skills",
     "description": "Inspect managed binaries with fathom's managed pack: decode the packed (MHY) IL2CPP metadata class into decoded.json + manifest.json with every structural identity checked before any output, and inventory stock .NET assemblies (identity, types, methods, P/Invoke, signature digests, #US strings) — including the honest managed:false finding for a native PE. Covers 2 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when a .NET assembly must be inventoried (what types, methods, P/Invokes, and user strings it declares), a PE must be classified managed vs native (with the NativeAOT screen), or a packed IL2CPP title's global/startup metadata must be decoded into image/assembly/method tables. Trigger keywords: decode_packed_il2cpp_metadata, inspect_managed_assembly, packed IL2CPP, MHY metadata, GameAssembly, global-metadata.dat, ECMA-335, TypeDef, MethodDef, ImplMap, NativeAOT screen, managed assembly inventory.",
-    "version": "41514f8055f6",
-    "content_sha256": "41514f8055f61cb260ad41b88e0c48100802e0b51a08a4aaa1899070a2bc0189",
+    "version": "431c3a73b94d",
+    "content_sha256": "431c3a73b94d6da468d090effc3e01ecbaac786a7d6e000599e2b485e376a2ff",
     "token_cost": {
-      "body": 3718,
+      "body": 4130,
       "references": 2235,
-      "total": 5953
+      "total": 6365
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "41514f8055f61cb260ad41b88e0c48100802e0b51a08a4aaa1899070a2bc0189",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "431c3a73b94d6da468d090effc3e01ecbaac786a7d6e000599e2b485e376a2ff",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

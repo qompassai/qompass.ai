@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-ghidra-types",
     "home": "custom-skills",
     "description": "Inspect a Ghidra program's data types: the program inventory and categories, the wider valid-type census, search, sizes, struct layouts, enum values, and the two validators — with the program-vs-archive distinction (GHIDRA-F1) stated wherever it bites. Covers 10 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when a program's data types must be inventoried or searched, a type's size or a structure's layout or an enum's values must be read, or a type name/expression must be validated before it is used in a prototype, a report, or an authoring-side call. Trigger keywords: fathom ghidra data types, list_data_types, validate_data_type, get_type_size, struct layout, enum values, valid data types, GHIDRA-F1, program types vs builtins.",
-    "version": "f29332aa71e7",
-    "content_sha256": "f29332aa71e7897d7ed500df5f5ed58e7ec7108eecbe182b46e1a1fe8db353e2",
+    "version": "53846c09298e",
+    "content_sha256": "53846c09298eeddd85c842120b5c45faa00a5854e402382535f526674a994384",
     "token_cost": {
-      "body": 1268,
+      "body": 1646,
       "references": 8266,
-      "total": 9534
+      "total": 9912
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "f29332aa71e7897d7ed500df5f5ed58e7ec7108eecbe182b46e1a1fe8db353e2",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "53846c09298eeddd85c842120b5c45faa00a5854e402382535f526674a994384",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-fathom-web-standin",
     "home": "custom-skills",
     "description": "Work fathom's web pack: inspect HAR captures (inventory plus derived payload-exposure flags), and run the stand-in lifecycle — record a site's answers into a digest-sealed fathom-standin/1 recording (credential-shaped headers dropped at record time), verify it, replay it as a loopback-only mock server, and stop it with served/refused counts. web_notion_tree is covered on its pre-fetch refusal contracts only; no positive extraction is proven. Covers 6 fathom tools (full section each). Use when a HAR capture must be inventoried and its payload exposures assessed, a site's answers recorded into a replayable stand-in, a recording verified, or a verified recording replayed locally and stopped with its counts. A public Notion page's tree reaches only web_notion_tree's proven contracts. Trigger keywords: inspect_web_capture, web_notion_tree, web_standin_record, web_standin_start, web_standin_stop, web_standin_verify, HAR inventory, payload exposure, fathom-standin, stand-in recording, mock replay.",
-    "version": "87cfbf6e33a0",
-    "content_sha256": "87cfbf6e33a0bbe95990b2cf6c6b5f190483e83416db28af0e1b210ff79a9e62",
+    "version": "8e77548bc2f0",
+    "content_sha256": "8e77548bc2f08b4e36b017ebfd25832900a442a151abed73e268f776434d9d64",
     "token_cost": {
-      "body": 6085,
+      "body": 6511,
       "references": 2063,
-      "total": 8148
+      "total": 8574
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "87cfbf6e33a0bbe95990b2cf6c6b5f190483e83416db28af0e1b210ff79a9e62",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "8e77548bc2f08b4e36b017ebfd25832900a442a151abed73e268f776434d9d64",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

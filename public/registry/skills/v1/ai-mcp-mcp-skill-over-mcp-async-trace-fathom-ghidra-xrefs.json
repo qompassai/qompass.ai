@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-trace-fathom-ghidra-xrefs",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-trace-fathom-ghidra-xrefs",
     "home": "custom-skills",
     "description": "Trace cross-references in a Ghidra program through fathom: read references into and out of an address, census defined data items (plain and ranked by referencedness), and assert or retract memory references by exact from/to pair. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `add_memory_reference`, `get_xrefs_from`, `get_xrefs_to`, `list_data_items`, `list_data_items_by_xrefs`, `remove_reference`. Use when references into or out of an address must be read, defined data items must be censused or ranked by how referenced they are, or a memory reference must be added or removed in a Ghidra program through fathom. Trigger keywords: get_xrefs_to, get_xrefs_from, list_data_items, list_data_items_by_xrefs, add_memory_reference, remove_reference, ghidra xrefs, cross-references.",
-    "version": "ac9e97111da2",
-    "content_sha256": "ac9e97111da2615cce3c62258a551174d94ff7253bb40a8ee8f2a69bc7cd1dd7",
+    "version": "33886ab3f2a9",
+    "content_sha256": "33886ab3f2a9f7d03094967787f5fda884dd306d69307584f1a28212d0528533",
     "token_cost": {
-      "body": 5275,
+      "body": 5625,
       "references": 1797,
-      "total": 7072
+      "total": 7422
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "ac9e97111da2615cce3c62258a551174d94ff7253bb40a8ee8f2a69bc7cd1dd7",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "33886ab3f2a9f7d03094967787f5fda884dd306d69307584f1a28212d0528533",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

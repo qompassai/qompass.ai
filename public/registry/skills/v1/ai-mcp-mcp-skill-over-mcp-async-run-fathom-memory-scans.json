@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-memory-scans",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-memory-scans",
     "home": "custom-skills",
     "description": "Run fathom's live-process memory scans over a seat target: wildcard AOB pattern search, typed value scan sessions (open, narrow, page), and the estate session-table artefact that binds a target's scans, chains, structures, watchpoints, and patch records into one deterministic file. Covers 5 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `scan_aob`, `scan_new`, `scan_next`, `scan_results`, `session_table`. Use when a live seat target's memory must be searched by byte pattern or by typed value, a scan session must be narrowed or paged, or a session table must be written, read, or diffed as the record of a seat session's work. Trigger keywords: scan_aob, scan_new, scan_next, scan_results, session_table, AOB pattern, memory scan session, scan-<16 hex>, session table, value scan.",
-    "version": "c0e3b1ca5ebf",
-    "content_sha256": "c0e3b1ca5ebff242d6f093676ea74d4cee89c4884ea81f5ad5be3bd8d682e51c",
+    "version": "58999b523f1d",
+    "content_sha256": "58999b523f1dc494108a207259d046cb6192bee057f6877edc6e85700e4bc923",
     "token_cost": {
-      "body": 5845,
+      "body": 6243,
       "references": 2544,
-      "total": 8389
+      "total": 8787
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "c0e3b1ca5ebff242d6f093676ea74d4cee89c4884ea81f5ad5be3bd8d682e51c",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "58999b523f1dc494108a207259d046cb6192bee057f6877edc6e85700e4bc923",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

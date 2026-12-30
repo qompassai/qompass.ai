@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "bunker-binary-cache-operate",
     "dir_name": "bunker-binary-cache-operate",
     "home": "custom-skills",
     "description": "Work with bunker, the estate's Nix binary cache with post-quantum hybrid signing, from its current state: five binaries at primo /opt/bunker/bin (bunker, bunker-mcp, bunker-proxy, bunkeradm, bunkerd), the 8-tool MCP face (artifact_prune included, landed 2026-12-15) with MCP Tasks wiring on artifact_push + path_push, the triple-sign law (Ed25519 compatibility arm, advertised hybrid Ed25519+ML-DSA identity, SPHINCS+ third arm), the classical_public_key rule for stock-Nix consumers, file-based key custody, the bunker-proxy TLS front, and the production service at bunker.qompass.ai:4430 live since 2026-12-12. Use when a lane touches bunker caches, signing, custody, the bunker MCP face, the proxy, or the /opt install. Trigger keywords: bunker, bunkerd, bunkeradm, bunker-proxy, triple-sign, classical_public_key, narinfo, hybrid signing, SPHINCS.",
-    "version": "20f1e1a9884a",
-    "content_sha256": "20f1e1a9884a4e4e6105ad9a468f27656012b267db86cca6fbbd8b9b8e977281",
+    "version": "a9b20ccb379b",
+    "content_sha256": "a9b20ccb379be7816ec3efb25b80801164d2d6c885806693fab67b5d9d374c40",
     "token_cost": {
-      "body": 1861,
+      "body": 2280,
       "references": 1539,
-      "total": 3400
+      "total": 3819
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "20f1e1a9884a4e4e6105ad9a468f27656012b267db86cca6fbbd8b9b8e977281",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "a9b20ccb379be7816ec3efb25b80801164d2d6c885806693fab67b5d9d374c40",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

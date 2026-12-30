@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-unreal-assets",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-unreal-assets",
     "home": "custom-skills",
     "description": "Extract Unreal Engine assets with fathom's write-side Unreal tools: BLAKE3-verified IoStore chunk payloads, the deterministic cooked-values document, frozen torogao-motion-clip/2 spec conversions, SHA-1-verified pak payloads, and the AES-256 key-candidate hunt that reports fingerprints and only pak-verified keys. Covers 5 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when assets must come out of an Unreal title — chunk payloads from an IoStore container, cooked values as one JSON document, cooked assets converted to frozen spec documents, verified payloads from a pak — or AES-256 key candidates must be hunted in a binary and verified against a pak. Trigger keywords: convert_unreal_cooked_spec, extract_iostore_chunks, extract_unreal_cooked_values, extract_unreal_pak, scan_key_candidates, IoStore chunks, cooked values, cooked spec, pak extraction, AES key candidates, key hunt.",
-    "version": "6b875f19decd",
-    "content_sha256": "6b875f19decd63ec769f709d6eee706215d92c65f3d53aaa3fbb4297b8ff7d11",
+    "version": "740e57829b9c",
+    "content_sha256": "740e57829b9c0184a49344e8c23fd34ac966a702634cfdaa06808e88468faf63",
     "token_cost": {
-      "body": 6729,
+      "body": 7156,
       "references": 2889,
-      "total": 9618
+      "total": 10045
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "6b875f19decd63ec769f709d6eee706215d92c65f3d53aaa3fbb4297b8ff7d11",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "740e57829b9c0184a49344e8c23fd34ac966a702634cfdaa06808e88468faf63",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

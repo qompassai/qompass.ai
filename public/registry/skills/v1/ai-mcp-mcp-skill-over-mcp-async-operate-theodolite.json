@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-operate-theodolite",
     "home": "custom-skills",
     "description": "Use theodolite, the estate's headless LSP bridge MCP — 15 read tools over pinned LSP sessions (session_status, diagnostics, hover, definition, declaration, type_definition, implementation, references, document_symbols, workspace_symbols, completion, formatting, code_actions listing-only, rename_preview, session_restart), plus two apply tools under the mutation gate (deployed bridge.toml: mutation = \"off\" — read-only by config, not by construction). The deployed config is the estate config (byte-identical to the repo fixture `tests/fixtures/deployed-bridge.toml`): 75 servers / 23 checkers at the 2026-11-30 merge, extended 2026-12-22 with the diver-spec Python set (basedpyright, ty, pyrefly, ruff, jedi, ruff-check) and 20 languages (Nix and Markdown first by Owner ruling). Use when a lane needs LSP diagnostics or semantics without an editor, when choosing theodolite vs periscope, or when a zero-diagnostics result must be verified. Trigger keywords: theodolite, bridge.toml, mutation gate.",
-    "version": "c5900055019b",
-    "content_sha256": "c5900055019b211e65139cb900d0721b89d45d9f96ff10059599360f68253395",
+    "version": "687e340e4df3",
+    "content_sha256": "687e340e4df343dc906ecf7451845a7f71f6071c75d4d1c6d15667c04555a41f",
     "token_cost": {
-      "body": 2645,
+      "body": 3068,
       "references": 3426,
-      "total": 6071
+      "total": 6494
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "c5900055019b211e65139cb900d0721b89d45d9f96ff10059599360f68253395",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "687e340e4df343dc906ecf7451845a7f71f6071c75d4d1c6d15667c04555a41f",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

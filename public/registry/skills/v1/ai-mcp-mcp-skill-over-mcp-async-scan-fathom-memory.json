@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-scan-fathom-memory",
     "home": "custom-skills",
     "description": "Run memory scans against a running target with fathom's scan family (scan_new / scan_next / scan_results / scan_aob) over seat-session handles: first-scan type selection, unknown-value workflows, differential narrowing, AOB signature scans, and the session discipline that keeps a scan resumable and its artefact deterministic. Use when a lane needs a runtime value census — finding the address of a value that changes, identifying an unknown field by how it moves, or locating a byte signature in a live process. Trigger keywords: scan_new, scan_next, scan_results, scan_aob, seat session, memory scan, unknown initial value, increased by, AOB, fathom_memscan.",
-    "version": "0621041de589",
-    "content_sha256": "0621041de5898ed8eb9cafc4e622cba81e91b6ff3b7aa92025fe8df39cb31047",
+    "version": "ef91e5815d8c",
+    "content_sha256": "ef91e5815d8cc079e1c41684eab84ae86702923a96ed6ff0ad741a34d2edcade",
     "token_cost": {
-      "body": 1789,
+      "body": 2168,
       "references": 496,
-      "total": 2285
+      "total": 2664
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "0621041de5898ed8eb9cafc4e622cba81e91b6ff3b7aa92025fe8df39cb31047",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "ef91e5815d8cc079e1c41684eab84ae86702923a96ed6ff0ad741a34d2edcade",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

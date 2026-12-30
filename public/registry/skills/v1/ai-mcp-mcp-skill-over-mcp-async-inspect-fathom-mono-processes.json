@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-processes",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-mono-processes",
     "home": "custom-skills",
     "description": "Inspect the managed runtime inside a seat target with fathom's mono family: attach through the seat-only collector, census the runtime's own metadata (assemblies, classes, fields, methods), find live instances of a class, and resolve one member to its native address, field offset, or static value. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `mono_attach`, `mono_enum`, `mono_instances`, `mono_resolve`. Use when a seat target's managed runtime must be attached, its assemblies/classes/fields/methods censused as the runtime reports them, the live instances of a class found, or one method or field resolved to an address, offset, or value. Trigger keywords: mono_attach, mono_enum, mono_instances, mono_resolve, Mono, IL2CPP, managed runtime census, FINDMONOMETHOD, live instances.",
-    "version": "db24cf2577c7",
-    "content_sha256": "db24cf2577c771b7b8cfeb84efbf7b620e03a5c348bf18cc92ac66a18c0a5027",
+    "version": "199de2742db4",
+    "content_sha256": "199de2742db44a6902a06c515cb467aac27264dea36a76f07b760d06d17f6aed",
     "token_cost": {
-      "body": 4225,
+      "body": 4590,
       "references": 1658,
-      "total": 5883
+      "total": 6248
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "db24cf2577c771b7b8cfeb84efbf7b620e03a5c348bf18cc92ac66a18c0a5027",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "199de2742db44a6902a06c515cb467aac27264dea36a76f07b760d06d17f6aed",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

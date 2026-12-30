@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-extract-unity-mono-full",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-extract-unity-mono-full",
     "home": "custom-skills",
     "description": "Full extraction of a Unity Mono (non-IL2CPP) title beyond the census — textures/sprites to PNG, AnimationClips to JSON, VideoClips to bytes, every MonoBehaviour typetree via assembly-fed TypeTreeGenerator, ILSpy full decompile, and measured JSON data tables generated into a Rust tables module for the clean-room build. Use when a Unity Mono game's census counts exist but payloads (textures, animation, story/ScriptableObject data) are census-only or NOT-EXTRACTED.",
-    "version": "0147113115bb",
-    "content_sha256": "0147113115bbb3b6f126d17c3c3a64e530db30895d3c6ab8b807cc4cf96acbee",
+    "version": "cd44a954770e",
+    "content_sha256": "cd44a954770ef45466f11b2094eee1055a671e739f036de52293ad1efee98421",
     "token_cost": {
-      "body": 1552,
+      "body": 1969,
       "references": 3899,
-      "total": 5451
+      "total": 5868
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "0147113115bbb3b6f126d17c3c3a64e530db30895d3c6ab8b807cc4cf96acbee",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "cd44a954770ef45466f11b2094eee1055a671e739f036de52293ad1efee98421",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

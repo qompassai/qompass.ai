@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-firmware",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-firmware",
     "home": "custom-skills",
     "description": "Inspect firmware images and EVM bytecode with fathom: whole-image format/signature/entropy inspection, the header-validated region map, extraction of validated regions with a sha256 manifest, and offline EVM dispatcher/selector inference. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `extract_firmware_regions`, `inspect_evm_bytecode`, `inspect_firmware`, `list_firmware_regions`. Use when a firmware image must be inspected or its regions mapped or extracted, or a blob of EVM bytecode (inline hex or a file) must be scanned for its dispatcher and inferred function selectors. Trigger keywords: extract_firmware_regions, inspect_evm_bytecode, inspect_firmware, list_firmware_regions, firmware regions, entropy profile, EVM bytecode, function selectors, PUSH4 dispatcher.",
-    "version": "6886b69c33f8",
-    "content_sha256": "6886b69c33f88914ce406871e9a8821f067555a506f3c31798447121647c7277",
+    "version": "31b48da00c19",
+    "content_sha256": "31b48da00c19a5191b87c126884537c2fdd850977f4871a57bc7aba4a17191c6",
     "token_cost": {
-      "body": 3796,
+      "body": 4185,
       "references": 1444,
-      "total": 5240
+      "total": 5629
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "6886b69c33f88914ce406871e9a8821f067555a506f3c31798447121647c7277",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "31b48da00c19a5191b87c126884537c2fdd850977f4871a57bc7aba4a17191c6",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

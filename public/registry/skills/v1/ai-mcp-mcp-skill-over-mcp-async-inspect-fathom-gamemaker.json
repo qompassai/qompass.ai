@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-gamemaker",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-inspect-fathom-gamemaker",
     "home": "custom-skills",
     "description": "Work GameMaker data.win files with fathom: the FORM chunk census (GEN8, STRG, chunk counts) and extraction of the AUDO chunk's embedded audio under a declared-size/span check, with a manifest. Covers 2 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `inspect_gamemaker_datawin`, `extract_gamemaker_audio`. Use when a GameMaker data.win must be censused (chunks, GEN8 names, STRG table, counts) or its embedded AUDO audio extracted with a manifest. Trigger keywords: inspect_gamemaker_datawin, extract_gamemaker_audio, GameMaker, data.win, FORM chunk, AUDO, GEN8, STRG.",
-    "version": "66b61f549eee",
-    "content_sha256": "66b61f549eeea570cc175479ac12536ae2e21226c29a80efe4cea0f28c3f6b5f",
+    "version": "da8e984ff7bf",
+    "content_sha256": "da8e984ff7bf669e40ee6a3860c071ded70a68ce4dfa3ae3a668668e613ea94e",
     "token_cost": {
-      "body": 1897,
+      "body": 2231,
       "references": 881,
-      "total": 2778
+      "total": 3112
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "66b61f549eeea570cc175479ac12536ae2e21226c29a80efe4cea0f28c3f6b5f",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "da8e984ff7bf669e40ee6a3860c071ded70a68ce4dfa3ae3a668668e613ea94e",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

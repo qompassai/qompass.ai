@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-pointer-scans",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-pointer-scans",
     "home": "custom-skills",
     "description": "Work fathom's pointer and watchpoint family over a seat target: snapshot the pointer graph as a deterministic pointermap, scan it backwards for restart-surviving pointer chains, re-resolve chains against a live target or a second map, and arm, read, and clear hardware data watchpoints. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `pointer_rescan`, `pointer_scan`, `pointermap_snapshot`, `watch_clear`, `watch_hits`, `watch_set`. Use when an address found in a live target must be turned into a restart-surviving pointer chain, chains must be re-validated after a restart or against a second snapshot, or a memory address must be watched for writes/accesses with an exact hit census. Trigger keywords: pointer_rescan, pointer_scan, pointermap_snapshot, watch_clear, watch_hits, watch_set, pointermap, ptrmap-, pointer chain, watchpoint, watch-<16 hex>, hardware watch.",
-    "version": "21abb68af76a",
-    "content_sha256": "21abb68af76a78457b9c1fa207c942302de597995058808fa2e640d0fc92519d",
+    "version": "86865617491a",
+    "content_sha256": "86865617491ab75e068f54073a53f415b91efc82fbe20efb8a6f194e105794b8",
     "token_cost": {
-      "body": 5880,
+      "body": 6242,
       "references": 2115,
-      "total": 7995
+      "total": 8357
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "21abb68af76a78457b9c1fa207c942302de597995058808fa2e640d0fc92519d",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "86865617491ab75e068f54073a53f415b91efc82fbe20efb8a6f194e105794b8",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

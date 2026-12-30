@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "comms-plain-repitch-run",
     "dir_name": "comms-plain-repitch-run",
     "home": "custom-skills",
     "description": "Stop. That last message did not land: re-pitch it. User-invoked only — fires when the human says the last message did not land ('wait, what?', 'I don't follow', 'say that again plainly'), never on the model's own judgement. The re-pitch adds the missing context, speaks plainly with every term defined in the same breath, and changes the presentation only — never the facts, the numbers, or the decision being pitched. Simplification is the doorway, not the ceiling: the mechanism-level depth follows the plain opening.",
-    "version": "23a75d30d774",
-    "content_sha256": "23a75d30d77435c93a7639cd1c3cc4ec1b3d4a790d2bf5b73af0f66572f3b0c1",
+    "version": "e8680d29414b",
+    "content_sha256": "e8680d29414ba611ff661ba1ab04dfada2a7f721b598fffc3ceeb9f43e316ba3",
     "token_cost": {
-      "body": 501,
+      "body": 948,
       "references": 763,
-      "total": 1264
+      "total": 1711
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "23a75d30d77435c93a7639cd1c3cc4ec1b3d4a790d2bf5b73af0f66572f3b0c1",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "e8680d29414ba611ff661ba1ab04dfada2a7f721b598fffc3ceeb9f43e316ba3",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

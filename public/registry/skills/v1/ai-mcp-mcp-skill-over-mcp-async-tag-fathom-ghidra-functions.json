@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-tag-fathom-ghidra-functions",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-tag-fathom-ghidra-functions",
     "home": "custom-skills",
     "description": "Work Ghidra function tags through fathom: define tags, apply and remove them per function or in batch, comment tag definitions, and query both directions — a function's tags, and the functions carrying a tag. Covers 9 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `add_function_tag`, `batch_add_function_tags`, `batch_remove_function_tags`, `create_function_tag`, `get_function_tags`, `list_function_tags`, `remove_function_tag`, `search_functions_by_tag`, `set_function_tag_comment`. Use when functions in a Ghidra program need tagging or untagging, a tag must be defined or commented, the tags on a function must be read, or the functions carrying a tag must be found through fathom. Trigger keywords: create_function_tag, add_function_tag, batch_add_function_tags, search_functions_by_tag, get_function_tags, list_function_tags, ghidra function tags.",
-    "version": "748686b8f30b",
-    "content_sha256": "748686b8f30bcb1c956acb68ec746df8090215e2d7947b10fc843714f8d97a22",
+    "version": "3f5664e147cc",
+    "content_sha256": "3f5664e147cc8e34bf4e961dc129f685d4d7a1fd652b04c7f1fda67b84397bd0",
     "token_cost": {
-      "body": 1441,
+      "body": 1813,
       "references": 9193,
-      "total": 10634
+      "total": 11006
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "748686b8f30bcb1c956acb68ec746df8090215e2d7947b10fc843714f8d97a22",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "3f5664e147cc8e34bf4e961dc129f685d4d7a1fd652b04c7f1fda67b84397bd0",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

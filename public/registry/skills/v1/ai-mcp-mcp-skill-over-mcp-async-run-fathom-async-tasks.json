@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-async-tasks",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-async-tasks",
     "home": "custom-skills",
     "description": "Operate fathom's task-shaped tools across sessions: submit a long-running extraction-class call as an MCP Task in one session, persist the handle, and collect the result by handle in a fresh session — including the no-re-discover rule (a collecting session that re-runs server/discover rebinds itself and orphans prior handles with 'unknown task'; go straight to tasks/get). Covers the persistent `fathom serve --http` requirement (the Tasks store is in-process memory; a stdio spawn dies with its session and takes its handles with it), polling at the server's stated pollIntervalMs, and TTL expiry handling. Use when a fathom call must outlive its session, when collecting a previously submitted fathom task, or when a collect fails with 'unknown task'. Trigger keywords: fathom tasks, submit collect, tasks/get, cross-session collect, unknown task, no-re-discover, task handle, SEP-2663 fathom.",
-    "version": "d921d1f2a3b8",
-    "content_sha256": "d921d1f2a3b8792f98c33898a8adf275063cf7c3ef5f90d562660b676c281e31",
+    "version": "068873419589",
+    "content_sha256": "068873419589f34bdc0af5b98570255466caf4af524d384632a7c4dd48c24700",
     "token_cost": {
-      "body": 1070,
+      "body": 1465,
       "references": 471,
-      "total": 1541
+      "total": 1936
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "d921d1f2a3b8792f98c33898a8adf275063cf7c3ef5f90d562660b676c281e31",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "068873419589f34bdc0af5b98570255466caf4af524d384632a7c4dd48c24700",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

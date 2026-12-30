@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-dynamic-census",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-run-fathom-dynamic-census",
     "home": "custom-skills",
     "description": "Run fathom's dynamic census over a core file: the scripted plain-gdb lane (dyn_census.py driver + fathom-dyn.sh wrapper on primo) that censuses a core's regions and searches declared patterns, emitting fathom-dyn-census 1 JSON where NT_FILE is the mapping truth and PT_LOAD is the content truth, elided regions are first-class, and every hit is stamped via core or backing-file. Also covers the live route: the watchpoint family (watch_set / watch_hits / watch_clear) over a seat session, via the fathom_watch_agent ptrace helper. Use when a core file needs a dynamic census for fathom RE work, when setting up or re-running the fathom-dyn gate battery, when a live target's address accesses need censusing, or when asked about launch/attach routes for a title (those are refusals without a per-title Owner execution ruling). Trigger keywords: fathom-dyn, dynamic census, dyn_census.py, core file census, NT_FILE, PT_LOAD, elided region, FATHOMDYN-ENV, FATHOMDYN-RULING, ptrace_scope, gcore, watch_set.",
-    "version": "da9f794d5808",
-    "content_sha256": "da9f794d580831b02f9305bbc3a133d9b2bc3c32cd48f69539e01f630ee1b4c2",
+    "version": "c4c5a8f2369f",
+    "content_sha256": "c4c5a8f2369fa1d29b2bcfddda0d9085af3174837a280f59f9d79e9e2430efae",
     "token_cost": {
-      "body": 2816,
+      "body": 3220,
       "references": 409,
-      "total": 3225
+      "total": 3629
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "da9f794d580831b02f9305bbc3a133d9b2bc3c32cd48f69539e01f630ee1b4c2",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "c4c5a8f2369fa1d29b2bcfddda0d9085af3174837a280f59f9d79e9e2430efae",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T02:27:52Z",
+    "generated_at": "2026-12-30T22:53:29Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+    "source_snapshot_id": "sha256:bb6a4a0c168bc84e6ce4641f7f07b0c45957e74f49a1aa81bbdcb19bce02bb43"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-prove-with-fathom",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-prove-with-fathom",
     "home": "custom-skills",
     "description": "Package evidence into digest-sealed bundles, bind reconstruction claims into stored proofs, verify either one fresh, and write fathom-spec/1 spec records. Covers 6 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `export_evidence_bundle`, `verify_evidence_bundle`, `build_reconstruction_obligation_ledger`, `verify_reconstruction_proof`, `delete_reconstruction_proof`, `spec_record`. Use when evidence envelopes must be sealed into a verifiable bundle, a reconstruction's claims must be bound to its retained export as a proof and re-checked, a stored proof must be deleted by an operator, or a spec record must be written, validated, or diffed. Trigger keywords: export_evidence_bundle, verify_evidence_bundle, build_reconstruction_obligation_ledger, verify_reconstruction_proof, delete_reconstruction_proof, spec_record, reconstruction proof, obligation ledger, evidence bundle.",
-    "version": "d70c6ad3036d",
-    "content_sha256": "d70c6ad3036d0d227931abc928b28e09afa55c4c268e0cc9cda8b8f00b664469",
+    "version": "48ccafc66625",
+    "content_sha256": "48ccafc66625e181f90bdee8f023c6310e062c25052e3ddf413d02307dd249ac",
     "token_cost": {
-      "body": 5796,
+      "body": 6240,
       "references": 2409,
-      "total": 8205
+      "total": 8649
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "d70c6ad3036d0d227931abc928b28e09afa55c4c268e0cc9cda8b8f00b664469",
-        "snapshot_date": "2026-12-30T00:52:13Z"
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      },
+      {
+        "version": "48ccafc66625e181f90bdee8f023c6310e062c25052e3ddf413d02307dd249ac",
+        "snapshot_date": "2026-12-30T22:53:29Z"
       }
     ]
   }
