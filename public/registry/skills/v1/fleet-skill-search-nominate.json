@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T00:52:13Z",
+    "generated_at": "2026-12-30T02:27:52Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
+    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
   },
   "entry": {
     "name": "fleet-skill-search-nominate",
     "dir_name": "fleet-skill-search-nominate",
     "home": "custom-skills",
-    "description": "Search the derived skill catalog and NOMINATE candidate skills for a task: the catalog is a sharded artefact generated from the fleet skill census (276 canonical skills), split into SFW and NSFW scopes that are never merged (Bloch law — an NSFW-classified skill never appears in the SFW shard). A search reads a small index plus one to three category shards and returns a ranked nomination list carrying the census's own metadata (name, description, member, side classification, path). This skill nominates only: it never executes, loads, or edits a skill. Zero-dependency Rust tool (skill-catalog). Use when starting a task and the right estate skill is not already known, when several skills are confusable, or when checking whether a capability exists in the fleet at all. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
-    "version": "46c43aab4980",
-    "content_sha256": "46c43aab49808a9659635680307b8c116877ab717d7e6fdcda6f3695648135c4",
+    "description": "Search the derived skill catalog and NOMINATE candidate skills for a task: the catalog is a sharded artefact generated from the fleet skill census (276 canonical skills), split into per-lane scopes that are never merged (Bloch law — a skill classified for one lane never appears in the other lane's shard). A search reads a small index plus one to three category shards and returns a ranked nomination list carrying the census's own metadata (name, description, member, side classification, path). This skill nominates only: it never executes, loads, or edits a skill. Zero-dependency Rust tool (skill-catalog). Use when starting a task and the right estate skill is not already known, when several skills are confusable, or when checking whether a capability exists in the fleet at all. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
+    "version": "cbefa63f9cd5",
+    "content_sha256": "cbefa63f9cd54a0995de52884e9d3864d1606eb097ef8c26d133a50c812a0d8d",
     "token_cost": {
-      "body": 1884,
+      "body": 1897,
       "references": 353,
-      "total": 2237
+      "total": 2250
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "46c43aab49808a9659635680307b8c116877ab717d7e6fdcda6f3695648135c4",
-        "snapshot_date": "2026-12-29T05:33:54Z"
+        "snapshot_date": "2026-12-30T00:52:13Z"
+      },
+      {
+        "version": "cbefa63f9cd54a0995de52884e9d3864d1606eb097ef8c26d133a50c812a0d8d",
+        "snapshot_date": "2026-12-30T02:27:52Z"
       }
     ]
   }

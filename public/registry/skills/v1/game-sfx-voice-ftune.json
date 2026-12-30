@@ -1,0 +1,40 @@
+{
+  "format": "qompass-skill-index/1",
+  "snapshot": {
+    "generated_at": "2026-12-30T02:27:52Z",
+    "census_tool": "gunsmith",
+    "census_version": "0.16.0",
+    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
+  },
+  "entry": {
+    "name": "game-sfx-voice-ftune",
+    "dir_name": "game-sfx-voice-ftune",
+    "home": "custom-skills",
+    "description": "Fine-tune a character's voice effects: shape her (or his) performed voice along the scene's emotion arc by writing a performance sheet (per-segment level targets and dynamic-range bands, crest placement, floor discipline), verifying the generation seat before any take (model snapshot present and hashed, runtime importable, output seat exists, pins recorded), running directed continuous takes on estate-local voice routes under the character's locked voice of record, and accepting or re-taking by measured per-second RMS against the sheet — never by ear alone and never by gain-riding. This is per-character effect tuning, not stem assembly: the sheet is the tuning target and the take is tuned until it measures on it. Trigger when a character's voice effects need tuning to a scene's emotion arc, when an arc measures flat, when staging continuous takes after a sound-design sheet, or when the request is vague — \"she sounds bored\", \"the scene feels flat\", \"tune his voice\".",
+    "version": "d2d51836aa1d",
+    "content_sha256": "d2d51836aa1d2feaf8e792d07de02b1e1126f6bdcb90bb25f4321fbe59bdf440",
+    "token_cost": {
+      "body": 1461,
+      "references": 448,
+      "total": 1909
+    },
+    "verification": {
+      "status": "well-formed",
+      "issues": []
+    },
+    "provenance": {
+      "origin_lane": "",
+      "evidence": {
+        "strength": "",
+        "supporting-families": "",
+        "maturity": ""
+      }
+    },
+    "history": [
+      {
+        "version": "d2d51836aa1d2feaf8e792d07de02b1e1126f6bdcb90bb25f4321fbe59bdf440",
+        "snapshot_date": "2026-12-30T02:27:52Z"
+      }
+    ]
+  }
+}

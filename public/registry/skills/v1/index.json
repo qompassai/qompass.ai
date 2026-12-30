@@ -1,10 +1,10 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T00:52:13Z",
+    "generated_at": "2026-12-30T02:27:52Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
+    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
   },
   "entries": [
     {
@@ -81,10 +81,10 @@
     },
     {
       "name": "ai-mcp-mcp-skill-async-develop-meister",
-      "description": "Work on Meister, the Qompass lane's SFW game-maker MCP server (ai.qompass/meister): project spine above lumen — scaffold, canon, authored content, media handoff, playtest and release handoff for SFW titles as structured game data with provenance, behind a decide()-class gate on canonical writes. Use when editing meister code, docs or tests, adding or changing a meister tool, checking its bundled canon-core parity, syncing its version surfaces (Cargo.toml / server.json / agent-card), or deciding whether a capability belongs in meister, lumen, phlow or slipway. Trigger keywords: meister, ai.qompass/meister, SFW game maker, project spine, canon gate, meister-console.",
-      "version": "3319113bf8f3",
-      "content_sha256": "3319113bf8f3eaa33bd0f63cab9b5e3f62ff9550be7429cf63f42c17a794e5d1",
-      "token_cost": 3885,
+      "description": "Work on Meister, the Qompass lane's game-maker MCP server (ai.qompass/meister): project spine above lumen — scaffold, canon, authored content, media handoff, playtest and release handoff for Qompass titles as structured game data with provenance, behind a decide()-class gate on canonical writes. Use when editing meister code, docs or tests, adding or changing a meister tool, checking its bundled canon-core parity, syncing its version surfaces (Cargo.toml / server.json / agent-card), or deciding whether a capability belongs in meister, lumen, phlow or slipway. Trigger keywords: meister, ai.qompass/meister, game maker, project spine, canon gate, meister-console.",
+      "version": "cf37508b523f",
+      "content_sha256": "cf37508b523f25cdc100ee9aa78eaa836de2e795c616227cbc3258b81f0cf4f5",
+      "token_cost": 3886,
       "verification": "well-formed"
     },
     {
@@ -105,10 +105,10 @@
     },
     {
       "name": "ai-mcp-mcp-skill-async-develop-twilight",
-      "description": "Twilight — the SFW fleet's local-engines front desk: a Rust MCP server that detects and drives local model engines, and aligns fine-tuning and abliteration tracks for the lumen-side pipelines under intake, provenance, and measurement gates. Installed on primo at /opt/twilight, version 0.3.0, registry identity ai.qompass/twilight, 12 tools (twilight_info, engine_detect, engine_health, model_census, track_plan, dataset_manifest_create, finetune_run, abliteration_run, job_status, job_list, artefact_list, artefact_verify) plus an MCP Apps census board. Use when editing twilight, planning its next stage gate, or establishing its installed surface. Trigger keywords: twilight, local engines, engine_detect, model_census, finetune_run, abliteration_run, Slice C, stage gate, CHECKLIST.md, ai.qompass/twilight.",
-      "version": "aa204d0f562a",
-      "content_sha256": "aa204d0f562af7e36be1b27ba8b5106de3430c30b3deeae99b85d19174777831",
-      "token_cost": 4857,
+      "description": "Twilight — the Qompass fleet's local-engines front desk: a Rust MCP server that detects and drives local model engines, and aligns fine-tuning and abliteration tracks for the lumen-side pipelines under intake, provenance, and measurement gates. Installed on primo at /opt/twilight, version 0.3.0, registry identity ai.qompass/twilight, 12 tools (twilight_info, engine_detect, engine_health, model_census, track_plan, dataset_manifest_create, finetune_run, abliteration_run, job_status, job_list, artefact_list, artefact_verify) plus an MCP Apps census board. Use when editing twilight, planning its next stage gate, or establishing its installed surface. Trigger keywords: twilight, local engines, engine_detect, model_census, finetune_run, abliteration_run, Slice C, stage gate, CHECKLIST.md, ai.qompass/twilight.",
+      "version": "a607125f1da5",
+      "content_sha256": "a607125f1da58853660f7717e658cdef666c7c896e68a27e7dfc92b6d14d6cbf",
+      "token_cost": 4853,
       "verification": "well-formed"
     },
     {
@@ -209,10 +209,10 @@
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-author-garment-patterns",
-      "description": "Author garment patterns as data for lumen characters: panels in absolute millimetres under the garment-pattern/1 format, sew pairs verified for edge-length agreement at parse time, a per-panel bind-or-simulate placement decision, and bend-at-joint fit checks over a posed figure. The panel class vocabulary is closed and SFW-only. Use when a garment must be specified, sewn, and fitted measurably instead of sculpted by eye. Trigger keywords: lumen-garment, garment-pattern/1, PatternDoc, GTM-PATTERN, sew pair, bend line, bind simulate.",
-      "version": "663e59f18b9f",
-      "content_sha256": "663e59f18b9f6e20b41b38dff6dbbf51c820c5ea79616e8687affd685f04b983",
-      "token_cost": 1423,
+      "description": "Author garment patterns as data for lumen characters: panels in absolute millimetres under the garment-pattern/1 format, sew pairs verified for edge-length agreement at parse time, a per-panel bind-or-simulate placement decision, and bend-at-joint fit checks over a posed figure. The panel class vocabulary is closed. Use when a garment must be specified, sewn, and fitted measurably instead of sculpted by eye. Trigger keywords: lumen-garment, garment-pattern/1, PatternDoc, GTM-PATTERN, sew pair, bend line, bind simulate.",
+      "version": "5d5af725d83b",
+      "content_sha256": "5d5af725d83bb405dfa8c864f7c537e01ce3175321297b4f75f9e1df343286bc",
+      "token_cost": 1420,
       "verification": "well-formed"
     },
     {
@@ -394,97 +394,97 @@
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-dissect-fathom-structures",
       "description": "Recover the field layout of a structure in a running target with fathom's dissect family (dissect_structure / dissect_compare) over seat-session handles, and carry named structure definitions in the typed structures section of the fathom-session-table/1 artefact (session_table tool): type probing over instance buffers, cross-instance comparison that isolates the fields that vary, caller hints that outrank the heuristics, and content-derived structure ids. Use when a lane knows where a structure lives but not what its fields are — the step between finding a value (memscan) and naming the whole record around it, or before the patch lane (L6) writes through a layout. Trigger keywords: dissect_structure, dissect_compare, dissect, structure layout, field recovery, fathom_dissect.",
-      "version": "c948479f2a00",
-      "content_sha256": "c948479f2a00e22d90106934b9d91fb8cdec551d2b3f0ac9bb9e9cc1d7a48af6",
-      "token_cost": 1639,
+      "version": "2785d6728cdc",
+      "content_sha256": "2785d6728cdc3b0fd9c400bcb71e626e2e8ef3bbe24bceb65a69593bb1e4397b",
+      "token_cost": 2005,
       "verification": "well-formed"
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-document-fathom-ghidra",
       "description": "Transfer function documentation between Ghidra programs through fathom: read one function's documentation set, compare two programs' documentation with the hash-match plan and completeness measures, then apply per function or merge in bulk — in that order. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `apply_function_documentation`, `compare_programs_documentation`, `get_function_documentation`, `merge_program_documentation`. Use when documentation from an analysed Ghidra program must be carried to another program, two programs' documentation completeness must be compared, or one function's full documentation set must be read before a transfer. Trigger keywords: get_function_documentation, compare_programs_documentation, apply_function_documentation, merge_program_documentation, ghidra documentation transfer, hash-match plan.",
-      "version": "731e76a10eab",
-      "content_sha256": "731e76a10eabf9bf8b0b598a7512a82aa10f99ee1c261632daf7d1ae732020e8",
-      "token_cost": 5921,
+      "version": "eb8f1b37e4a7",
+      "content_sha256": "eb8f1b37e4a7d24a4a95901728150efd327ac17f226f7e0dbe7eccad2675b5c4",
+      "token_cost": 6375,
       "verification": "well-formed"
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-drive-cheatengine",
       "description": "Use the Cheat Engine MCP bridge (MIT) for memory analysis and reverse engineering: Python MCP server over a named pipe or TCP relay to a Lua bridge inside Cheat Engine, ~180 tools for scanning, pointer chains, disassembly, breakpoints, and structure dissection. Use for estate RE work on your own systems and binaries. Trigger keywords: Cheat Engine, MCP bridge, memory scan, pointer chain, AOB, dissect structure, DBVM.",
-      "version": "82f8d540bfce",
-      "content_sha256": "82f8d540bfce2f29f3fdeaa0a058e71f3c6ec13388151e9ff9db152845276c0e",
-      "token_cost": 1644,
+      "version": "6fd2ce2568e4",
+      "content_sha256": "6fd2ce2568e4533f7946047ae669eb4c77483ee9b485d0aa07a77d21c775bd6f",
+      "token_cost": 2072,
       "verification": "well-formed"
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-drive-fathom",
       "description": "Drive fathom, the estate's reverse-engineering MCP server, from its /opt install: profile-based tool surfaces (core 17 tools by default; apple/art/games/ghidra/js/managed/media/observe/web packs; full = 352 tools), the folded-in model-intake gates (scan_gguf_artifact, scan_model_artifact), and the handshake discipline for its modern-era-only rmcp face. Use when a lane needs fathom's census, extraction, disassembly, or intake-scan tools, or needs to know which profile a surface lives in. Trigger keywords: fathom, fathom serve, --profile, scan_gguf_artifact, scan_model_artifact, tools/list census.",
-      "version": "3beb316107ee",
-      "content_sha256": "3beb316107ee0134686bab1edfff8665ba29f45b278440b52e60147f1d2cde00",
-      "token_cost": 9784,
+      "version": "e484ea6f993f",
+      "content_sha256": "e484ea6f993fbcebe435aa0abb4e3a417a9936dcc6d2306e816f8bd6cccc1bf6",
+      "token_cost": 10173,
       "verification": "well-formed"
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-drive-lumen",
-      "description": "Drive lumen, the estate's SFW game engine and torogao's SFW sibling, from its /opt install: the lumen MCP face, lumen-factory, the GeoFunc geometry host (geofunc_probe, registry at /opt/lumen/specs/geofunc), and the host-state caveat that blocks serve smoke on primo. Use when a lane needs lumen's installed surface, its version of record, or the GeoFunc durable home. Trigger keywords: lumen, lumen-factory, geofunc_probe, lumen-policy, /opt/lumen.",
-      "version": "ad97c059de6e",
-      "content_sha256": "ad97c059de6edaeb033ce9d9879bb40f6129969b9447af9858dfd09c73e6d64e",
-      "token_cost": 1290,
+      "description": "Drive lumen, the estate's game engine and torogao's sibling, from its /opt install: the lumen MCP face, lumen-factory, the GeoFunc geometry host (geofunc_probe, registry at /opt/lumen/specs/geofunc), and the host-state caveat that blocks serve smoke on primo. Use when a lane needs lumen's installed surface, its version of record, or the GeoFunc durable home. Trigger keywords: lumen, lumen-factory, geofunc_probe, lumen-policy, /opt/lumen.",
+      "version": "60ba536d904d",
+      "content_sha256": "60ba536d904d68fa2ffdac40ce17687c41611d8da137f1bf7c399b6f445b0e14",
+      "token_cost": 1649,
       "verification": "well-formed"
     },
     {
-      "name": "ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sfw-pipes",
-      "description": "Drive the Qompass lane's SFW content pipelines homed in lumen — genesis, canon census, content graphs, keeper chains, determinism+ship — on the Describe→Propose→Freeze→Emit→Prove spine, with lane stamping and typed refusals; plus the engine-era lumen — engine-session/1 freeze/replay, generation-record/1 provenance, CLI/MCP parity faces, and lumen as torogao's SFW sibling under the independence ruling. Use when producing or gating SFW game content (Niflheim, Versemend, future Qompass titles) through the lumen pipes, running a pipe gate, checking a run's conformance, freezing or replaying an engine session, or checking a generation record's provenance.",
-      "version": "88ad131bdca9",
-      "content_sha256": "88ad131bdca9b5c0bb5ebc6b2e80a9ab24436bfe14f59e82e3068164341f91d2",
-      "token_cost": 9000,
+      "name": "ai-mcp-mcp-skill-over-mcp-async-drive-lumen-pipes",
+      "description": "Drive the Qompass lane's content pipelines homed in lumen — genesis, canon census, content graphs, keeper chains, determinism+ship — on the Describe→Propose→Freeze→Emit→Prove spine, with lane stamping and typed refusals; plus the engine-era lumen — engine-session/1 freeze/replay, generation-record/1 provenance, CLI/MCP parity faces, and lumen as torogao's sibling under the independence ruling. Use when producing or gating Qompass game content (Niflheim, Versemend, future Qompass titles) through the lumen pipes, running a pipe gate, checking a run's conformance, freezing or replaying an engine session, or checking a generation record's provenance.",
+      "version": "0d47c353f090",
+      "content_sha256": "0d47c353f090f87f410c7d38aaa034de6ba7ee031f689d939e36eaaeeb924636",
+      "token_cost": 9461,
       "verification": "well-formed"
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-drive-lumen-sprite-to-3d",
       "description": "Drive lumen's parametric 2D-sprite-to-3D character factory, the production route: identity lock against the keeper-governed foundry spec, build_character.py (D-654 builder) authoring skeleton, weights and the Fac_ panel from the spec, panel completion by panel algebra, R-6 springs derive+probe, and the A10.1/A10.2 gates, exporting glTF/GLB-first. Trigger when the Owner asks to build a character from a foundry spec, run the parametric factory or fleet rig builds, complete a Fac_ panel, derive springs, or export a built character to an engine.",
-      "version": "f790f82942af",
-      "content_sha256": "f790f82942af71508d336ec8f67f6f385464fdc261b998dfbbe8e16921c6a51e",
-      "token_cost": 11346,
+      "version": "c87c1933345b",
+      "content_sha256": "c87c1933345b73a2ca2d9bf3bc04f1e208b57610eeac7c82b3fce02b414a79ee",
+      "token_cost": 11801,
       "verification": "well-formed"
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-expand-scoped-monobehaviours",
       "description": "Recover MonoBehaviour payload values that a whole-holding fathom expansion loses to its per-run retention/sample cap, by expanding one SerializedFile at a time (largest asset file first), each in its own scope directory with the Managed tree in scope, then joining values to classes through the per-object (file, path_id) index. Use when a Unity Mono title's ScriptableObject settings (achievements, dialogue wiring, content-filter buckets, unlock tables) or PlayMaker FSM tuning values are decoded-and-digested but not value-retained, when a record names an expansion retention gap, or when a clean-room build needs the recovered value layer from proof-retained JSON. Covers fathom's `expand_unity_monobehaviours` used per-scope; the tool's own operation is the sibling census skill. Trigger keywords: scoped expansion, per-file expansion, retention cap, value samples, expand_unity_monobehaviours, ScriptableObject payload recovery, FSM tuning values, @r4 float.",
-      "version": "43e44607edb9",
-      "content_sha256": "43e44607edb970524941985ea66f66656dc2dac8b988016324be0889aa415f0b",
-      "token_cost": 2458,
+      "version": "ba753e273f6f",
+      "content_sha256": "ba753e273f6f6f7207904351d19f617e88d812e7a166a62d98fbf7d47b1dbbc1",
+      "token_cost": 2933,
       "verification": "well-formed"
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-dialogue",
       "description": "Work a game's dialogue and story layer with fathom's dialogue family: the read-only multi-engine dialogue census (Ren'Py, Tyrano, Naninovel, Yarn/Ink), the MV/MZ dialogue.jsonl extraction (Show Text + choices, speakers resolved), and the MV/MZ story-graph reconstruction (transfer, call, and branch edges with defects as diagnostics). Covers 3 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `census_dialogue_tree`, `extract_rpgmaker_dialogue`, `reconstruct_rpgmaker_story_graph`. Use when a game tree's dialogue/story layer must be censused across engines, an MV/MZ title's dialogue must be dumped with speakers and counts for translation or review, or its story graph must be reconstructed from the event programs. Trigger keywords: census_dialogue_tree, extract_rpgmaker_dialogue, reconstruct_rpgmaker_story_graph, dialogue census, dialogue.jsonl, story graph, Ren'Py dialogue, Show Text, transfer edges.",
-      "version": "b79dcde43413",
-      "content_sha256": "b79dcde43413df68a125c8ac6656c10e8dc318c67f876864bbf447785a12c3b2",
-      "token_cost": 4979,
+      "version": "0e152b564e0c",
+      "content_sha256": "0e152b564e0cd0c2eb2e84f4a2c4682efe597aa9697582cbdb2654460efd58e5",
+      "token_cost": 5415,
       "verification": "well-formed"
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-game-assets",
       "description": "Extract assets from game bundles and archives with fathom's write-side games tools: bundle payload extraction, object-level payload documents, AudioClip extraction and decode, Texture2D decode, CRC-verified ZIP extraction, and the census-driven normalization pre-pass — every outcome a manifest entry, every write confined to the configured roots. Covers 6 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when assets must come out of a game title — payloads from a Unity bundle or SerializedFile, object-level documents, decoded audio clips or textures, the files of a ZIP archive, or a whole asset tree normalized so standard loaders can read it. Trigger keywords: extract_unity_bundle, extract_unity_payloads, extract_unity_audio_clips, decode_unity_textures, extract_zip_archive, normalize_asset_tree, bundle extraction, payload extraction, texture decode, zip extraction, asset normalization.",
-      "version": "aa2ff0bcaad7",
-      "content_sha256": "aa2ff0bcaad7afb1943ce5c4f983e591f5d44894e61802bc915bfad887d6cccf",
-      "token_cost": 10205,
+      "version": "9d50ff56a99e",
+      "content_sha256": "9d50ff56a99e38716ad7f7d50321782464c725406149455823bb3158e8e6348d",
+      "token_cost": 10693,
       "verification": "well-formed"
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-games",
       "description": "Call fathom's game-extract lane: the clean-room reverse-engineering MCP's census and extraction tools for shipped game trees — Unity bundles and SerializedFiles, Live2D Cubism moc3 models, Ren'Py RPA, RPG Maker RGSS and MV/MZ media, Unreal pak / uasset / IoStore, GameMaker data.win, KiriKiri XP3, cross-engine audio, meshes, rigs, dialogue, and UI structure — under default-deny allow_tools config, confined atomic outputs, and a manifest entry for every outcome. The tools exist server-side; this skill is the tool-calling reference: exact config, build and launch discipline, proof numbers, and the named gaps the reader declines to route around. Trigger keywords: fathom census, game tree census, extract unity bundle, census cubism model, moc3 census, engine fingerprint.",
-      "version": "caa1eaf3eb86",
-      "content_sha256": "caa1eaf3eb86cd4b351b690e7586c171e78f468ad6ef69d9c65e7471b82b7364",
-      "token_cost": 11441,
+      "version": "84be1b379096",
+      "content_sha256": "84be1b379096c54f10caf847e7f448747769438f7013666967a92361f1c8e663",
+      "token_cost": 11904,
       "verification": "well-formed"
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-rpgmaker",
       "description": "Extract RPG Maker material with fathom's RPG Maker family: the RGSS archive census and extraction (RGSSAD v1/v3), MV/MZ encrypted audio and image decryption with per-file verification, the SRD compressed-data restoration to plain JSON, and the event-command parse into torogao-scene/1 event graphs. Covers 6 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when an RGSS archive must be censused or extracted, an MV/MZ title's encrypted audio or images decrypted, a compressed-only MV/MZ database restored to plain JSON, or MV/MZ event programs parsed into scene-spec event graphs. Trigger keywords: extract_rgss_archive, inspect_rgss_archive, extract_rpgmaker_mv_audio, extract_rpgmaker_mv_data, extract_rpgmaker_mv_event_graphs, extract_rpgmaker_mv_images, RGSSAD, rpgmvo, rpgmvp, SRD Data Compressor, event graphs, torogao-scene.",
-      "version": "b91c873f6d84",
-      "content_sha256": "b91c873f6d84ad3dc96875618f5418a3e8a790e89a58662e704942dcb69f9739",
-      "token_cost": 7927,
+      "version": "117740bdef53",
+      "content_sha256": "117740bdef53f82b5540d6ccbb499a403baff74ec65086a5bd876cc5ccc38dfd",
+      "token_cost": 8434,
       "verification": "well-formed"
     },
     {
@@ -633,10 +633,10 @@
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-operate-bloch",
-      "description": "Operate bloch, the estate's fleet memory CLI+MCP: codebase maps plus cross-repo memory (propose / promote / reclassify) under Bloch lane law — birth metadata from birth, content labels from the closed set, the lane wall at memory_promote, hash-bound proposals, and signet principal attestation. Use when filing, promoting, or reclassifying a lesson/memory, when a candidate is refused by name, or when checking what may cross lanes. SFW mechanism only in this skill. Trigger keywords: bloch, memory_propose, memory_promote, lane wall, birth metadata, content_label, origin_lane, reclassification, owner tap, signet attestation, content_sha256.",
-      "version": "4ce00b4a2096",
-      "content_sha256": "4ce00b4a2096325107388fcb02248882ebb00442208e1fbfd28e5453f4a65443",
-      "token_cost": 2241,
+      "description": "Operate bloch, the estate's fleet memory CLI+MCP: codebase maps plus cross-repo memory (propose / promote / reclassify) under Bloch lane law — birth metadata from birth, content labels from the closed set, the lane wall at memory_promote, hash-bound proposals, and signet principal attestation. Use when filing, promoting, or reclassifying a lesson/memory, when a candidate is refused by name, or when checking what may cross lanes. Mechanism only in this skill. Trigger keywords: bloch, memory_propose, memory_promote, lane wall, birth metadata, content_label, origin_lane, reclassification, owner tap, signet attestation, content_sha256.",
+      "version": "d0a22162391d",
+      "content_sha256": "d0a22162391da3a098ffeffac78b3268422285941552bc8171402fd8fd5584c5",
+      "token_cost": 2252,
       "verification": "well-formed"
     },
     {
@@ -817,10 +817,10 @@
     },
     {
       "name": "ai-mcp-mcp-skill-over-mcp-async-operate-wannier",
-      "description": "Work with wannier, the SFW sibling of boudoir: a deterministic CLI scaffolder over the SFW template catalogue AND an rmcp MCP server (the boudoir-pattern five tools over wannier's own catalogue; the CLI stays whole as the hand surface). Installed at /opt/wannier (0.4.0, verified 2026-12-19). Use when scaffolding from the SFW catalogue, checking wannier's surface state, or citing the Bloch split (SFW scaffolds and catalogue here; NSFW templates live in boudoir). Trigger keywords: wannier, SFW scaffolder, catalogue, template, boudoir sibling, flake.",
-      "version": "e28ee7e899fc",
-      "content_sha256": "e28ee7e899fc6f44bcef47edd62208c6198c5e2433ccdebaa04cd64a9b61bbce",
-      "token_cost": 3081,
+      "description": "Work with wannier, the Qompass sibling of boudoir: a deterministic CLI scaffolder over the Qompass template catalogue AND an rmcp MCP server (the boudoir-pattern five tools over wannier's own catalogue; the CLI stays whole as the hand surface). Installed at /opt/wannier (0.4.0, verified 2026-12-19). Use when scaffolding from the Qompass catalogue, checking wannier's surface state, or citing the Bloch split (Qompass scaffolds and catalogue here; the other lane's templates live in boudoir). Trigger keywords: wannier, Qompass scaffolder, catalogue, template, boudoir sibling, flake.",
+      "version": "938854e68a9a",
+      "content_sha256": "938854e68a9ab0d73944b59df7b75144ac4b6ff5fbbf6aee7a925182fea7ce3b",
+      "token_cost": 3085,
       "verification": "well-formed"
     },
     {
@@ -1290,41 +1290,41 @@
     {
       "name": "dev-anim-lumen-batch-sampler",
       "description": "Sample animation in lumen with lumen-batch-sampler, the deterministic batch curve sampler: clips registered by name, bones as a flat parent array, curves addressed by generic CurveId bindings to (bone, channel), weighted multi-clip sampling, and the Animage-shaped component contract. Use when lumen work needs batch curve sampling, a clip Registry, a Skeleton over flat bone arrays, sample_batch over WeightedClip entries, pose_bytes or pose_hash determinism checks, or AnimageComponent evaluation with typed ControlParam values. Trigger keywords: lumen-batch-sampler, batch sampler, CurveId, sample_batch, WeightedClip, AnimageComponent, ControlParam, pose_hash, NapAnimator, Animage.",
-      "version": "ff8bbed42b6b",
-      "content_sha256": "ff8bbed42b6b141e94723a2030a136b3f8895424157404322880b734a00b97b5",
-      "token_cost": 2812,
+      "version": "710a1c10e3eb",
+      "content_sha256": "710a1c10e3ebd865dc6c5b961d57db3ef38c5aeebea065f170b7e896a5568b94",
+      "token_cost": 2810,
       "verification": "well-formed"
     },
     {
       "name": "dev-anim-lumen-cine-vocab",
       "description": "Author cinematic vocabulary as data in lumen with lumen-cine: the six-kind track catalogue (AnimationOverride, LookAt, Dialogue, Audio, MaterialRecord, TextureSheet) with typed clip payloads, the camera-sequence model (Shot, CameraSequence, SequenceCollection, Composite) with its full state-event vocabulary, and time-effect tracks (Freeze, Slow) with hold-last scale_at and a fixed-substep advance integrator. Use when lumen work needs a cinematic track type, a camera sequence or composite, state events such as DisableHud or BlackCurtain, or keyable time freeze and slow-down. Trigger keywords: lumen-cine, TrackKind, ClipPayload, CameraSequence, StateEvent, TimeTrack, TimeEffect, MoleMole Timeline, PipelineCamera, time freeze.",
-      "version": "0b0c1bc872f4",
-      "content_sha256": "0b0c1bc872f4ebbe8857f2863c2194fb3abb36a42916b1cfc67d6a66e7396b53",
-      "token_cost": 2649,
+      "version": "c9ab1c422672",
+      "content_sha256": "c9ab1c42267237a7938c62755babfb9bb9ed45e1570ccf3de04fe36b3eafdc49",
+      "token_cost": 2647,
       "verification": "well-formed"
     },
     {
       "name": "dev-anim-lumen-crowd",
       "description": "Build crowd animation data in lumen with lumen-crowd: a deterministic clip-texture baker over lumen-batch-sampler (frames x bones x 10 channels, vertical atlas layout, pose_at round-trip), a OneState-class CPU graph sampler (clip, speed, looping, per-agent phase), and a prioritised montage data model over agent ranges with deterministic evaluation. Use when lumen work needs crowd animation, a clip texture or atlas bake, ClipTexture, bake_clip_texture, a OneState graph, sample_one_state, or a Montage over agent ranges. Trigger keywords: lumen-crowd, ClipTexture, bake_clip_texture, OneState, montage, NPCCrowd, crowd animation, clip atlas.",
-      "version": "30d89d5c7fb0",
-      "content_sha256": "30d89d5c7fb028fc14b7ddf55a2ec2d1ef8d24cb48b9279efd842367f4a46744",
-      "token_cost": 2541,
+      "version": "1b55edd063f9",
+      "content_sha256": "1b55edd063f966f96fa393b9dee0469c7a0622bdf5ec08da48e9c771a1c870ed",
+      "token_cost": 2539,
       "verification": "well-formed"
     },
     {
       "name": "dev-anim-lumen-face-conductor",
       "description": "Drive lumen faces with lumen-face-conductor, the dual-track facial conductor above lumen-viseme and lumen-facestate: independent phoneme and emotion tracks with caches and generation counters, atomic set_phoneme_and_emotion, clip-form and frame-form authoring, shape-manager combined channels, eye keys and gaze control, a deterministic blink track, phoneme markers on dialogue timing, and SHA-256-carrying baked sequences played back hold-last. Use when lumen work needs a facial conductor, emotion track, blink track, phoneme markers, or baked facial playback. Trigger keywords: lumen-face-conductor, Conductor, set_phoneme_and_emotion, BlinkTrack, PhonemeMarker, BakedPlayer, miHoYoEmotion, baked face sequence.",
-      "version": "b83f9e08e73d",
-      "content_sha256": "b83f9e08e73dbdec62fa93c93252783a1f71bd1f5130af1635fa7dbfc0bfe103",
-      "token_cost": 2644,
+      "version": "f4ef47932c39",
+      "content_sha256": "f4ef47932c396fb925aaeb709cf90027d507c262102220d21da0b2786600734d",
+      "token_cost": 2642,
       "verification": "well-formed"
     },
     {
       "name": "dev-anim-lumen-pbd-deform",
       "description": "Deform generated meshes in lumen with lumen-pbd, the deterministic fixed-step position-based-dynamics solver: ribbon and rectangle mesh generation, the six landed constraint classes (Distance, Fix, Volume, AngleLimit, AngleMotor, Joint), Sphere/Capsule/Box primitive colliders with push-out, generated-bone handoff, and frozen position bakes. Use when lumen work needs a PBD solver, ribbon or rectangle mesh generation, a named PBD constraint or primitive collider, particle-to-bone handoff, or a deterministic deform bake. Trigger keywords: lumen-pbd, PBD, position based dynamics, ribbon mesh, rectangle mesh, AngleMotor, capsule collider, bone handoff, PBDDeform.",
-      "version": "e702cf5d06f0",
-      "content_sha256": "e702cf5d06f0a01de6775bf317dfb285e873521dd2ec07f2675b45f3f30354f8",
-      "token_cost": 2621,
+      "version": "7af3950d89f2",
+      "content_sha256": "7af3950d89f20bb6c698413acbf1fbad0cc55dc31160282a33a033236f58c07e",
+      "token_cost": 2619,
       "verification": "well-formed"
     },
     {
@@ -2481,17 +2481,17 @@
     },
     {
       "name": "dev-vulkan-lumen-compute-simulation",
-      "description": "Build or review Vulkan compute and simulation pipelines for lumen, the estate SFW engine: GPGPU work that is not drawing — particle systems, spring and cloth secondary motion, fluid-style effects, compute bakes for the cel pipeline, texture synthesis. Use when a lumen feature needs a compute shader, a simulation step, an async compute or transfer queue, a deterministic GPU reduction, subgroup operations, or a fragment-vs-compute-vs-CPU placement decision. Covers dispatch and workgroup contracts on Vulkan 1.4-era limits, scalar block layout, timeline-semaphore double buffering, fixed-timestep simulation under the frozen-spec determinism law, and CPU-reference twin gates. Trigger keywords: lumen compute, vkCmdDispatch, workgroup, simulation, particles, async compute, timeline semaphore, subgroup, SPIR-V compute.",
-      "version": "7bd3c1f15847",
-      "content_sha256": "7bd3c1f158474092dbc9fde1ceb18c691fbe680f106808a3622328b0d8b28fb8",
-      "token_cost": 5704,
+      "description": "Build or review Vulkan compute and simulation pipelines for lumen, the estate's game engine: GPGPU work that is not drawing — particle systems, spring and cloth secondary motion, fluid-style effects, compute bakes for the cel pipeline, texture synthesis. Use when a lumen feature needs a compute shader, a simulation step, an async compute or transfer queue, a deterministic GPU reduction, subgroup operations, or a fragment-vs-compute-vs-CPU placement decision. Covers dispatch and workgroup contracts on Vulkan 1.4-era limits, scalar block layout, timeline-semaphore double buffering, fixed-timestep simulation under the frozen-spec determinism law, and CPU-reference twin gates. Trigger keywords: lumen compute, vkCmdDispatch, workgroup, simulation, particles, async compute, timeline semaphore, subgroup, SPIR-V compute.",
+      "version": "97a754800c91",
+      "content_sha256": "97a754800c91140b78eba40afadef9a0da8b199b84ac246fd7705cbc1b98c113",
+      "token_cost": 5703,
       "verification": "well-formed"
     },
     {
       "name": "dev-vulkan-lumen-scene-tooling",
-      "description": "Build or review Vulkan scene tooling for lumen, the estate SFW engine: render-graph construction, descriptor strategy, pipeline acquisition, GPU-driven submission, streaming, and renderer-side asset conditioning. Use when lumen work needs a render graph or pass structure, a binding-model decision (descriptor sets, push descriptors, descriptor buffers, descriptor heap), indirect draws or GPU culling, mesh shaders, texture or geometry streaming, lightmap UV conditioning for bakes, offline frame rendering, or renderer profiling with timestamps or RenderDoc. Covers the descriptor ladder on Vulkan 1.4-era facts, graph-derived barriers, and determinism-safe pipeline strategy. Trigger keywords: lumen render graph, descriptor heap, push descriptors, descriptor buffer, indirect draw, mesh shader, host image copy, streaming, lightmap UV, RenderDoc, vkCmdDrawIndirect.",
-      "version": "6f3a95c209e0",
-      "content_sha256": "6f3a95c209e0085c1ddd65dc35b200b213c54c8e0317d2e5cf97fddb1d6d1d1e",
+      "description": "Build or review Vulkan scene tooling for lumen, the estate's game engine: render-graph construction, descriptor strategy, pipeline acquisition, GPU-driven submission, streaming, and renderer-side asset conditioning. Use when lumen work needs a render graph or pass structure, a binding-model decision (descriptor sets, push descriptors, descriptor buffers, descriptor heap), indirect draws or GPU culling, mesh shaders, texture or geometry streaming, lightmap UV conditioning for bakes, offline frame rendering, or renderer profiling with timestamps or RenderDoc. Covers the descriptor ladder on Vulkan 1.4-era facts, graph-derived barriers, and determinism-safe pipeline strategy. Trigger keywords: lumen render graph, descriptor heap, push descriptors, descriptor buffer, indirect draw, mesh shader, host image copy, streaming, lightmap UV, RenderDoc, vkCmdDrawIndirect.",
+      "version": "603538c862aa",
+      "content_sha256": "603538c862aa9b360fecd16ebf4ddf9c28f2300c7252e196d1f97da90b488277",
       "token_cost": 4828,
       "verification": "well-formed"
     },
@@ -2969,18 +2969,18 @@
     },
     {
       "name": "fleet-skill-search-nominate",
-      "description": "Search the derived skill catalog and NOMINATE candidate skills for a task: the catalog is a sharded artefact generated from the fleet skill census (276 canonical skills), split into SFW and NSFW scopes that are never merged (Bloch law — an NSFW-classified skill never appears in the SFW shard). A search reads a small index plus one to three category shards and returns a ranked nomination list carrying the census's own metadata (name, description, member, side classification, path). This skill nominates only: it never executes, loads, or edits a skill. Zero-dependency Rust tool (skill-catalog). Use when starting a task and the right estate skill is not already known, when several skills are confusable, or when checking whether a capability exists in the fleet at all. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
-      "version": "46c43aab4980",
-      "content_sha256": "46c43aab49808a9659635680307b8c116877ab717d7e6fdcda6f3695648135c4",
-      "token_cost": 2237,
+      "description": "Search the derived skill catalog and NOMINATE candidate skills for a task: the catalog is a sharded artefact generated from the fleet skill census (276 canonical skills), split into per-lane scopes that are never merged (Bloch law — a skill classified for one lane never appears in the other lane's shard). A search reads a small index plus one to three category shards and returns a ranked nomination list carrying the census's own metadata (name, description, member, side classification, path). This skill nominates only: it never executes, loads, or edits a skill. Zero-dependency Rust tool (skill-catalog). Use when starting a task and the right estate skill is not already known, when several skills are confusable, or when checking whether a capability exists in the fleet at all. Explicitly NOT an MCP tool: no state, no enforcement, no daemon.",
+      "version": "cbefa63f9cd5",
+      "content_sha256": "cbefa63f9cd54a0995de52884e9d3864d1606eb097ef8c26d133a50c812a0d8d",
+      "token_cost": 2250,
       "verification": "well-formed"
     },
     {
       "name": "fleet-skill-trust-record",
       "description": "Record and use skill outcome evidence: verification-strength labels, maturity tiers with Wilson-interval trust, and outcome-ranked skill retrieval (D-1068, from the Zep Agent Skills adaptation pass). Use when finishing a task that used a skill (record the outcome), when choosing between candidate skills (re-rank by verified outcomes), when a learned skill is admitted or promoted (set its evidence block), or when auditing whether frontmatter maturity still matches the recorded evidence.",
-      "version": "daedb9683f70",
-      "content_sha256": "daedb9683f7050f36a4de2da841e330a13b5c3e8b1603925622432d754128a32",
-      "token_cost": 12792,
+      "version": "f06e1e175c90",
+      "content_sha256": "f06e1e175c908c4de005f069a2640d18a9f03f50964f138f0f6f388d94c594cc",
+      "token_cost": 13410,
       "verification": "well-formed"
     },
     {
@@ -3113,10 +3113,10 @@
     },
     {
       "name": "game-2d-author-weighted-mesh-puppet",
-      "description": "Author animation in the weighted-mesh 2D skeletal puppet grammar — the Spine-class portrait/dialogue puppet: every body piece a separate weighted mesh on one atlas page, expression as pre-drawn face part-sets swapped over a shared base, the idle as one strict commensurate cycle of small rotations distributed across the body chain plus per-bone breathing scale, blinks baked as eye-bone scale pulses into the long idle only, and reactions as named animations over the same body cycle — on the estate route with grammar-timed face transitions, not a t=0 swap (see §5). Reference implementation measured from Elven Watcher's Elf_Queen (Spine 4.1, 122 bones). Use when building or animating a 2D puppet character for dialogue/portrait scenes in SFW or NSFW workflows, and when mapping this grammar onto torogao's puppet route, torogao-motion-clip/2, and torogao-facecurves/1. Trigger keywords: weighted-mesh puppet, Spine-class puppet, portrait puppet, dialogue puppet, part-set face, baked blink, attachment swap.",
-      "version": "1a1bb1029374",
-      "content_sha256": "1a1bb1029374955bb5a71fccd043bb2b8ede1b15c003813e4d1b6838c27a2681",
-      "token_cost": 9271,
+      "description": "Author animation in the weighted-mesh 2D skeletal puppet grammar — the Spine-class portrait/dialogue puppet: every body piece a separate weighted mesh on one atlas page, expression as pre-drawn face part-sets swapped over a shared base, the idle as one strict commensurate cycle of small rotations distributed across the body chain plus per-bone breathing scale, blinks baked as eye-bone scale pulses into the long idle only, and reactions as named animations over the same body cycle — on the estate route with grammar-timed face transitions, not a t=0 swap (see §5). Reference implementation measured from Elven Watcher's Elf_Queen (Spine 4.1, 122 bones). Use when building or animating a 2D puppet character for dialogue/portrait scenes in either lane's workflows, and when mapping this grammar onto torogao's puppet route, torogao-motion-clip/2, and torogao-facecurves/1. Trigger keywords: weighted-mesh puppet, Spine-class puppet, portrait puppet, dialogue puppet, part-set face, baked blink, attachment swap.",
+      "version": "5fa99b36b990",
+      "content_sha256": "5fa99b36b990fd54588ea61b22943fe9d939c8cf259c31cf51168e1bc1b26f6b",
+      "token_cost": 9269,
       "verification": "well-formed"
     },
     {
@@ -3984,11 +3984,11 @@
       "verification": "well-formed"
     },
     {
-      "name": "game-sfw-sfx-voice-ftune",
-      "description": "Fine-tune a character's SFW voice effects: shape her (or his) performed voice along the scene's emotion arc by writing a performance sheet (per-segment level targets and dynamic-range bands, crest placement, floor discipline), verifying the generation seat before any take (model snapshot present and hashed, runtime importable, output seat exists, pins recorded), running directed continuous takes on estate-local voice routes under the character's locked voice of record, and accepting or re-taking by measured per-second RMS against the sheet — never by ear alone and never by gain-riding. This is per-character effect tuning, not stem assembly: the sheet is the tuning target and the take is tuned until it measures on it. Trigger when a character's voice effects need tuning to a scene's emotion arc, when an arc measures flat, when staging continuous takes after a sound-design sheet, or when the request is vague — \"she sounds bored\", \"the scene feels flat\", \"tune his voice\".",
-      "version": "e854277c47df",
-      "content_sha256": "e854277c47df0063a5ee58472a94c3cc3de66b4bb1e0373f9d5089eff7fce76e",
-      "token_cost": 1913,
+      "name": "game-sfx-voice-ftune",
+      "description": "Fine-tune a character's voice effects: shape her (or his) performed voice along the scene's emotion arc by writing a performance sheet (per-segment level targets and dynamic-range bands, crest placement, floor discipline), verifying the generation seat before any take (model snapshot present and hashed, runtime importable, output seat exists, pins recorded), running directed continuous takes on estate-local voice routes under the character's locked voice of record, and accepting or re-taking by measured per-second RMS against the sheet — never by ear alone and never by gain-riding. This is per-character effect tuning, not stem assembly: the sheet is the tuning target and the take is tuned until it measures on it. Trigger when a character's voice effects need tuning to a scene's emotion arc, when an arc measures flat, when staging continuous takes after a sound-design sheet, or when the request is vague — \"she sounds bored\", \"the scene feels flat\", \"tune his voice\".",
+      "version": "d2d51836aa1d",
+      "content_sha256": "d2d51836aa1d2feaf8e792d07de02b1e1126f6bdcb90bb25f4321fbe59bdf440",
+      "token_cost": 1909,
       "verification": "well-formed"
     },
     {
@@ -4105,10 +4105,10 @@
     },
     {
       "name": "gunsmith-registry-operate",
-      "description": "Operate gunsmith, the SFW artefact-registry twin (bespoke is the restricted twin): register artefact cards, file task contracts, submit gate receipts, and read task-run verdicts — with the producer-resolution order, the receipt envelope the parser accepts (a wrapped envelope is refused and restated in the error), the sibling-scan baseline semantics, the self-excluded binding digest for records inside an output root, and the census-export provenance contract, as cured 2026-12-17 and lockstep-ported with the bespoke twin. Use when registering outputs with gunsmith, when task-run reports a wrong producer or an unregistered emitted child, when a receipt is refused, when lane close refuses at step 3 on the record artefact, or when census-export fails. Trigger keywords: gunsmith, artifact-register, artifact-gates, task-contract, task-run, producer, receipt, census-export, lane-close-check, record output, emitted child, binding_manifest_digest, card verify, card regenerate, skill-verify, skills-list.",
-      "version": "1257a170b025",
-      "content_sha256": "1257a170b025c1f800a0ef179a30438f541efd4438a64c66e7bef19156ecafca",
-      "token_cost": 6347,
+      "description": "Operate gunsmith, the Qompass artefact-registry twin (bespoke is the restricted twin): register artefact cards, file task contracts, submit gate receipts, and read task-run verdicts — with the producer-resolution order, the receipt envelope the parser accepts (a wrapped envelope is refused and restated in the error), the sibling-scan baseline semantics, the self-excluded binding digest for records inside an output root, and the census-export provenance contract, as cured 2026-12-17 and lockstep-ported with the bespoke twin. Use when registering outputs with gunsmith, when task-run reports a wrong producer or an unregistered emitted child, when a receipt is refused, when lane close refuses at step 3 on the record artefact, or when census-export fails. Trigger keywords: gunsmith, artifact-register, artifact-gates, task-contract, task-run, producer, receipt, census-export, lane-close-check, record output, emitted child, binding_manifest_digest, card verify, card regenerate, skill-verify, skills-list.",
+      "version": "e9b01cf41d19",
+      "content_sha256": "e9b01cf41d19f35542fc31919d9422d5d77a35c9766b6a3c61b79f16b40e3f77",
+      "token_cost": 6348,
       "verification": "well-formed"
     },
     {

@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T00:52:13Z",
+    "generated_at": "2026-12-30T02:27:52Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
+    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
   },
   "entry": {
     "name": "dev-vulkan-lumen-compute-simulation",
     "dir_name": "dev-vulkan-lumen-compute-simulation",
     "home": "custom-skills",
-    "description": "Build or review Vulkan compute and simulation pipelines for lumen, the estate SFW engine: GPGPU work that is not drawing — particle systems, spring and cloth secondary motion, fluid-style effects, compute bakes for the cel pipeline, texture synthesis. Use when a lumen feature needs a compute shader, a simulation step, an async compute or transfer queue, a deterministic GPU reduction, subgroup operations, or a fragment-vs-compute-vs-CPU placement decision. Covers dispatch and workgroup contracts on Vulkan 1.4-era limits, scalar block layout, timeline-semaphore double buffering, fixed-timestep simulation under the frozen-spec determinism law, and CPU-reference twin gates. Trigger keywords: lumen compute, vkCmdDispatch, workgroup, simulation, particles, async compute, timeline semaphore, subgroup, SPIR-V compute.",
-    "version": "7bd3c1f15847",
-    "content_sha256": "7bd3c1f158474092dbc9fde1ceb18c691fbe680f106808a3622328b0d8b28fb8",
+    "description": "Build or review Vulkan compute and simulation pipelines for lumen, the estate's game engine: GPGPU work that is not drawing — particle systems, spring and cloth secondary motion, fluid-style effects, compute bakes for the cel pipeline, texture synthesis. Use when a lumen feature needs a compute shader, a simulation step, an async compute or transfer queue, a deterministic GPU reduction, subgroup operations, or a fragment-vs-compute-vs-CPU placement decision. Covers dispatch and workgroup contracts on Vulkan 1.4-era limits, scalar block layout, timeline-semaphore double buffering, fixed-timestep simulation under the frozen-spec determinism law, and CPU-reference twin gates. Trigger keywords: lumen compute, vkCmdDispatch, workgroup, simulation, particles, async compute, timeline semaphore, subgroup, SPIR-V compute.",
+    "version": "97a754800c91",
+    "content_sha256": "97a754800c91140b78eba40afadef9a0da8b199b84ac246fd7705cbc1b98c113",
     "token_cost": {
       "body": 1999,
-      "references": 3705,
-      "total": 5704
+      "references": 3704,
+      "total": 5703
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "7bd3c1f158474092dbc9fde1ceb18c691fbe680f106808a3622328b0d8b28fb8",
-        "snapshot_date": "2026-12-29T05:33:54Z"
+        "snapshot_date": "2026-12-30T00:52:13Z"
+      },
+      {
+        "version": "97a754800c91140b78eba40afadef9a0da8b199b84ac246fd7705cbc1b98c113",
+        "snapshot_date": "2026-12-30T02:27:52Z"
       }
     ]
   }

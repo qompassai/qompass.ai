@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T00:52:13Z",
+    "generated_at": "2026-12-30T02:27:52Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
+    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
   },
   "entry": {
     "name": "game-2d-author-weighted-mesh-puppet",
     "dir_name": "game-2d-author-weighted-mesh-puppet",
     "home": "custom-skills",
-    "description": "Author animation in the weighted-mesh 2D skeletal puppet grammar — the Spine-class portrait/dialogue puppet: every body piece a separate weighted mesh on one atlas page, expression as pre-drawn face part-sets swapped over a shared base, the idle as one strict commensurate cycle of small rotations distributed across the body chain plus per-bone breathing scale, blinks baked as eye-bone scale pulses into the long idle only, and reactions as named animations over the same body cycle — on the estate route with grammar-timed face transitions, not a t=0 swap (see §5). Reference implementation measured from Elven Watcher's Elf_Queen (Spine 4.1, 122 bones). Use when building or animating a 2D puppet character for dialogue/portrait scenes in SFW or NSFW workflows, and when mapping this grammar onto torogao's puppet route, torogao-motion-clip/2, and torogao-facecurves/1. Trigger keywords: weighted-mesh puppet, Spine-class puppet, portrait puppet, dialogue puppet, part-set face, baked blink, attachment swap.",
-    "version": "1a1bb1029374",
-    "content_sha256": "1a1bb1029374955bb5a71fccd043bb2b8ede1b15c003813e4d1b6838c27a2681",
+    "description": "Author animation in the weighted-mesh 2D skeletal puppet grammar — the Spine-class portrait/dialogue puppet: every body piece a separate weighted mesh on one atlas page, expression as pre-drawn face part-sets swapped over a shared base, the idle as one strict commensurate cycle of small rotations distributed across the body chain plus per-bone breathing scale, blinks baked as eye-bone scale pulses into the long idle only, and reactions as named animations over the same body cycle — on the estate route with grammar-timed face transitions, not a t=0 swap (see §5). Reference implementation measured from Elven Watcher's Elf_Queen (Spine 4.1, 122 bones). Use when building or animating a 2D puppet character for dialogue/portrait scenes in either lane's workflows, and when mapping this grammar onto torogao's puppet route, torogao-motion-clip/2, and torogao-facecurves/1. Trigger keywords: weighted-mesh puppet, Spine-class puppet, portrait puppet, dialogue puppet, part-set face, baked blink, attachment swap.",
+    "version": "5fa99b36b990",
+    "content_sha256": "5fa99b36b990fd54588ea61b22943fe9d939c8cf259c31cf51168e1bc1b26f6b",
     "token_cost": {
-      "body": 6089,
+      "body": 6087,
       "references": 3182,
-      "total": 9271
+      "total": 9269
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "1a1bb1029374955bb5a71fccd043bb2b8ede1b15c003813e4d1b6838c27a2681",
-        "snapshot_date": "2026-12-29T05:33:54Z"
+        "snapshot_date": "2026-12-30T00:52:13Z"
+      },
+      {
+        "version": "5fa99b36b990fd54588ea61b22943fe9d939c8cf259c31cf51168e1bc1b26f6b",
+        "snapshot_date": "2026-12-30T02:27:52Z"
       }
     ]
   }

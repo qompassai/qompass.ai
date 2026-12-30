@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T00:52:13Z",
+    "generated_at": "2026-12-30T02:27:52Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
+    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-document-fathom-ghidra",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-document-fathom-ghidra",
     "home": "custom-skills",
     "description": "Transfer function documentation between Ghidra programs through fathom: read one function's documentation set, compare two programs' documentation with the hash-match plan and completeness measures, then apply per function or merge in bulk — in that order. Covers 4 fathom tools with a full section each (call shape, worked example, verification, near-miss neighbours, failure modes): `apply_function_documentation`, `compare_programs_documentation`, `get_function_documentation`, `merge_program_documentation`. Use when documentation from an analysed Ghidra program must be carried to another program, two programs' documentation completeness must be compared, or one function's full documentation set must be read before a transfer. Trigger keywords: get_function_documentation, compare_programs_documentation, apply_function_documentation, merge_program_documentation, ghidra documentation transfer, hash-match plan.",
-    "version": "731e76a10eab",
-    "content_sha256": "731e76a10eabf9bf8b0b598a7512a82aa10f99ee1c261632daf7d1ae732020e8",
+    "version": "eb8f1b37e4a7",
+    "content_sha256": "eb8f1b37e4a7d24a4a95901728150efd327ac17f226f7e0dbe7eccad2675b5c4",
     "token_cost": {
-      "body": 4386,
+      "body": 4840,
       "references": 1535,
-      "total": 5921
+      "total": 6375
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "731e76a10eabf9bf8b0b598a7512a82aa10f99ee1c261632daf7d1ae732020e8",
-        "snapshot_date": "2026-12-29T05:33:54Z"
+        "snapshot_date": "2026-12-30T00:52:13Z"
+      },
+      {
+        "version": "eb8f1b37e4a7d24a4a95901728150efd327ac17f226f7e0dbe7eccad2675b5c4",
+        "snapshot_date": "2026-12-30T02:27:52Z"
       }
     ]
   }

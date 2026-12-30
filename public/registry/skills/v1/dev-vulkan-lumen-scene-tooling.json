@@ -1,18 +1,18 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T00:52:13Z",
+    "generated_at": "2026-12-30T02:27:52Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
+    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
   },
   "entry": {
     "name": "dev-vulkan-lumen-scene-tooling",
     "dir_name": "dev-vulkan-lumen-scene-tooling",
     "home": "custom-skills",
-    "description": "Build or review Vulkan scene tooling for lumen, the estate SFW engine: render-graph construction, descriptor strategy, pipeline acquisition, GPU-driven submission, streaming, and renderer-side asset conditioning. Use when lumen work needs a render graph or pass structure, a binding-model decision (descriptor sets, push descriptors, descriptor buffers, descriptor heap), indirect draws or GPU culling, mesh shaders, texture or geometry streaming, lightmap UV conditioning for bakes, offline frame rendering, or renderer profiling with timestamps or RenderDoc. Covers the descriptor ladder on Vulkan 1.4-era facts, graph-derived barriers, and determinism-safe pipeline strategy. Trigger keywords: lumen render graph, descriptor heap, push descriptors, descriptor buffer, indirect draw, mesh shader, host image copy, streaming, lightmap UV, RenderDoc, vkCmdDrawIndirect.",
-    "version": "6f3a95c209e0",
-    "content_sha256": "6f3a95c209e0085c1ddd65dc35b200b213c54c8e0317d2e5cf97fddb1d6d1d1e",
+    "description": "Build or review Vulkan scene tooling for lumen, the estate's game engine: render-graph construction, descriptor strategy, pipeline acquisition, GPU-driven submission, streaming, and renderer-side asset conditioning. Use when lumen work needs a render graph or pass structure, a binding-model decision (descriptor sets, push descriptors, descriptor buffers, descriptor heap), indirect draws or GPU culling, mesh shaders, texture or geometry streaming, lightmap UV conditioning for bakes, offline frame rendering, or renderer profiling with timestamps or RenderDoc. Covers the descriptor ladder on Vulkan 1.4-era facts, graph-derived barriers, and determinism-safe pipeline strategy. Trigger keywords: lumen render graph, descriptor heap, push descriptors, descriptor buffer, indirect draw, mesh shader, host image copy, streaming, lightmap UV, RenderDoc, vkCmdDrawIndirect.",
+    "version": "603538c862aa",
+    "content_sha256": "603538c862aa9b360fecd16ebf4ddf9c28f2300c7252e196d1f97da90b488277",
     "token_cost": {
       "body": 1861,
       "references": 2967,
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "6f3a95c209e0085c1ddd65dc35b200b213c54c8e0317d2e5cf97fddb1d6d1d1e",
-        "snapshot_date": "2026-12-29T05:33:54Z"
+        "snapshot_date": "2026-12-30T00:52:13Z"
+      },
+      {
+        "version": "603538c862aa9b360fecd16ebf4ddf9c28f2300c7252e196d1f97da90b488277",
+        "snapshot_date": "2026-12-30T02:27:52Z"
       }
     ]
   }

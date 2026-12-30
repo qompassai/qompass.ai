@@ -536,7 +536,7 @@ CARD_OVERRIDES = {
     "local-kinetic-ui": "anim",
     "local-leptos": "eng",
     "local-lumen": "game",
-    "local-lumen-sfw-pipes": "game",
+    "local-lumen-pipes": "game",
     "local-manga-pages": "media",
     "local-md-table-format": "research",
     "local-media-qa-gate": "verify",

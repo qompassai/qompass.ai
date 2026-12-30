@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T00:52:13Z",
+    "generated_at": "2026-12-30T02:27:52Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
+    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-game-assets",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-game-assets",
     "home": "custom-skills",
     "description": "Extract assets from game bundles and archives with fathom's write-side games tools: bundle payload extraction, object-level payload documents, AudioClip extraction and decode, Texture2D decode, CRC-verified ZIP extraction, and the census-driven normalization pre-pass — every outcome a manifest entry, every write confined to the configured roots. Covers 6 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when assets must come out of a game title — payloads from a Unity bundle or SerializedFile, object-level documents, decoded audio clips or textures, the files of a ZIP archive, or a whole asset tree normalized so standard loaders can read it. Trigger keywords: extract_unity_bundle, extract_unity_payloads, extract_unity_audio_clips, decode_unity_textures, extract_zip_archive, normalize_asset_tree, bundle extraction, payload extraction, texture decode, zip extraction, asset normalization.",
-    "version": "aa2ff0bcaad7",
-    "content_sha256": "aa2ff0bcaad7afb1943ce5c4f983e591f5d44894e61802bc915bfad887d6cccf",
+    "version": "9d50ff56a99e",
+    "content_sha256": "9d50ff56a99e38716ad7f7d50321782464c725406149455823bb3158e8e6348d",
     "token_cost": {
-      "body": 7323,
+      "body": 7811,
       "references": 2882,
-      "total": 10205
+      "total": 10693
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "aa2ff0bcaad7afb1943ce5c4f983e591f5d44894e61802bc915bfad887d6cccf",
-        "snapshot_date": "2026-12-29T05:33:54Z"
+        "snapshot_date": "2026-12-30T00:52:13Z"
+      },
+      {
+        "version": "9d50ff56a99e38716ad7f7d50321782464c725406149455823bb3158e8e6348d",
+        "snapshot_date": "2026-12-30T02:27:52Z"
       }
     ]
   }

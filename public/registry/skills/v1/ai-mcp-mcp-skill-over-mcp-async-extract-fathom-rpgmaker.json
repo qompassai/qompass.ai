@@ -1,22 +1,22 @@
 {
   "format": "qompass-skill-index/1",
   "snapshot": {
-    "generated_at": "2026-12-30T00:52:13Z",
+    "generated_at": "2026-12-30T02:27:52Z",
     "census_tool": "gunsmith",
     "census_version": "0.16.0",
-    "source_snapshot_id": "sha256:cc037f9d40f757cdc1497041269d3ffb414c9406de24093f1735f3b6724d057f"
+    "source_snapshot_id": "sha256:e021c06812df1b6a78da328add07927334b27cb36311855c40d3744a82c9c66c"
   },
   "entry": {
     "name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-rpgmaker",
     "dir_name": "ai-mcp-mcp-skill-over-mcp-async-extract-fathom-rpgmaker",
     "home": "custom-skills",
     "description": "Extract RPG Maker material with fathom's RPG Maker family: the RGSS archive census and extraction (RGSSAD v1/v3), MV/MZ encrypted audio and image decryption with per-file verification, the SRD compressed-data restoration to plain JSON, and the event-command parse into torogao-scene/1 event graphs. Covers 6 fathom tools, each with a full section (call shape, worked example, verification, near-miss neighbours, failure modes). Use when an RGSS archive must be censused or extracted, an MV/MZ title's encrypted audio or images decrypted, a compressed-only MV/MZ database restored to plain JSON, or MV/MZ event programs parsed into scene-spec event graphs. Trigger keywords: extract_rgss_archive, inspect_rgss_archive, extract_rpgmaker_mv_audio, extract_rpgmaker_mv_data, extract_rpgmaker_mv_event_graphs, extract_rpgmaker_mv_images, RGSSAD, rpgmvo, rpgmvp, SRD Data Compressor, event graphs, torogao-scene.",
-    "version": "b91c873f6d84",
-    "content_sha256": "b91c873f6d84ad3dc96875618f5418a3e8a790e89a58662e704942dcb69f9739",
+    "version": "117740bdef53",
+    "content_sha256": "117740bdef53f82b5540d6ccbb499a403baff74ec65086a5bd876cc5ccc38dfd",
     "token_cost": {
-      "body": 5864,
+      "body": 6371,
       "references": 2063,
-      "total": 7927
+      "total": 8434
     },
     "verification": {
       "status": "well-formed",
@@ -33,7 +33,11 @@
     "history": [
       {
         "version": "b91c873f6d84ad3dc96875618f5418a3e8a790e89a58662e704942dcb69f9739",
-        "snapshot_date": "2026-12-29T05:33:54Z"
+        "snapshot_date": "2026-12-30T00:52:13Z"
+      },
+      {
+        "version": "117740bdef53f82b5540d6ccbb499a403baff74ec65086a5bd876cc5ccc38dfd",
+        "snapshot_date": "2026-12-30T02:27:52Z"
       }
     ]
   }
