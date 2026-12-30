@@ -152,6 +152,18 @@ done
 # src/pages/skill_registry_data.rs is the one place to add a skill.
 mapfile -t SKILL_ROUTES < <(grep -o 'href="/solutions/skills/[a-z0-9-]*"' "$DIST/solutions/skills/index.html" \
     | sed -e 's/^href="//' -e 's/"$//' | sort -u)
+# Census-only entries — published in the machine index but carrying
+# no card (the repo:Diver registrations) — get their census page
+# too: SKILL_ENTRIES is the population of record; the card scrape
+# above only reaches the card-carrying subset.
+mapfile -t INDEX_ROUTES < <(python3 -c '
+import json
+d = json.load(open("public/registry/skills/v1/index.json"))
+for e in d["entries"]:
+    print("/solutions/skills/" + e["name"])
+')
+SKILL_ROUTES+=("${INDEX_ROUTES[@]}")
+mapfile -t SKILL_ROUTES < <(printf '%s\n' "${SKILL_ROUTES[@]}" | sort -u)
 if [ "${#SKILL_ROUTES[@]}" -eq 0 ]; then
     echo "prerender: /solutions/skills links no skill pages" >&2
     exit 1
