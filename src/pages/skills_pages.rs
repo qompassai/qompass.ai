@@ -327,8 +327,8 @@ pub fn SkillsIndex() -> impl IntoView {
                 </p>
                 <p>
                     "The census snapshot this registry speaks for carries "
-                    {census_count} " entries. " {uncensused} " listed "
-                    "skills are not among them: they carry a card, and a "
+                    {census_count} " entries. Listed skills not among "
+                    "them: " {uncensused} ". They carry a card, and a "
                     "card page, but no census facts — no content hash, "
                     "token cost, or census verification is shown for them "
                     "until the census reaches them. They are named in "
